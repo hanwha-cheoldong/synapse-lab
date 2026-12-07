@@ -23,6 +23,7 @@ export type BotItemWriteView = {
   created?: boolean
   unchanged?: boolean
   advice?: { codes: string[]; tip: string }
+  note?: string
 }
 
 export type BotItemListView = {
@@ -76,6 +77,9 @@ export function formatBotItemWrite(view: BotItemWriteView): string {
   ]
   if (view.advice) {
     lines.push(view.advice.tip)
+  }
+  if (view.note) {
+    lines.push(view.note)
   }
   return lines.join('\n')
 }

@@ -116,7 +116,22 @@ const SET = defineMethod({
     // A tip back to the bot when its ask may be hard to read; the ask is already posted as written.
     const advice =
       status === 'needs_you' && result.eventId !== null ? botItemAskAdvice({ comment, ask }) : null
-    return advice ? { ...result, advice } : result
+    const askNote =
+      status === 'needs_you' &&
+      result.eventId !== null &&
+      advice?.codes[0] !== 'prose_choices' &&
+      advice?.codes[0] !== 'no_question'
+        ? !ask
+          ? "Note: --status needs-you was set without --ask or --option. If you are asking your owner for a decision, re-run with --ask '<question?>' --option '<choice> | <detail>' [--recommended <n>] so quick-reply buttons appear."
+          : ask.questions.some((question) => question.options.length === 0)
+            ? "Note: --ask was set without --option. If your owner should choose from options, re-run with --option '<choice> | <detail>' [--recommended <n>] so quick-reply buttons appear."
+            : undefined
+        : undefined
+    return {
+      ...result,
+      ...(advice ? { advice } : {}),
+      ...(askNote ? { note: askNote } : {})
+    }
   }
 })
 

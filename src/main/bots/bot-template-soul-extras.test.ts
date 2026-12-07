@@ -29,8 +29,11 @@ describe('bot template owner-question relay rules', () => {
     expect(soul).toContain('소유자 확인 중')
     expect(soul).toContain('orca orchestration reply --id <msg>')
     expect(soul).toContain('Needs you')
+    expect(soul).toContain("--ask '<question?>'")
+    expect(soul).toContain("--option '<choice> | <detail>'")
     expect(soul).toContain('without altering or adding to it')
     expect(soul).toContain('Never invent an owner decision on my own')
+    expect(soul).toContain('Never set an item to `needs-you` with only `--comment`')
   })
 
   it('product-planning SOUL includes ask_question choice buttons for handoff approval while keeping existing guards', () => {

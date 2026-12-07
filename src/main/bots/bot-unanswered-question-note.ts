@@ -10,7 +10,7 @@ import type { BotNeedsYouItem, BotTurnNote } from './bot-active-work'
 // From transcripts: 91% of the owner's replies come within 2 other turns of a question.
 export const UNANSWERED_QUESTION_NOTE_EVERY_TURNS = 5
 
-export const BOT_UNANSWERED_QUESTION_NOTE = `[Orca: if you asked your owner a question in this chat that was cut off (such as by a restart) or stayed unanswered across several turns and still matters, move it to an item as Needs you—do not move a question currently waiting on an active chat card. Skip questions already on an item and items your owner snoozed. Read the item with ${BOT_ORCA_CLI} bot item show <n>, then use ${BOT_ORCA_CLI} bot item set <n> --expected-version <Version from show> --status needs-you --comment '<context>' --ask '<question>', adding --option '...' per choice when it has choices. Add an item if you need one.]`
+export const BOT_UNANSWERED_QUESTION_NOTE = `[Orca: if you asked your owner a question in this chat that was cut off (such as by a restart) or stayed unanswered across several turns and still matters, move it to an item as Needs you—do not move a question currently waiting on an active chat card. Skip questions already on an item and items your owner snoozed. Read the item with ${BOT_ORCA_CLI} bot item show <n>, then use ${BOT_ORCA_CLI} bot item set <n> --expected-version <Version from show> --status needs-you --comment '<context>' --ask '<question?>' --option '<choice> | <detail>' (with --recommended <n> if recommending one)—never plain --comment alone when asking for a decision. Add an item if you need one.]`
 
 /** The id items name a chat by: its /clear root. */
 function chatRoot(sessionId: string): string {

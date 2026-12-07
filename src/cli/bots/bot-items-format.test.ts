@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { BotItem, BotItemEvent } from '../../shared/bots/bot-items'
-import { formatBotItemShow } from './bot-items-format'
+import { formatBotItemShow, formatBotItemWrite } from './bot-items-format'
 
 const item: BotItem = {
   uid: 'i-1',
@@ -80,5 +80,20 @@ describe('formatBotItemShow', () => {
     expect(formatBotItemShow({ item: { ...item, links: links(52) }, events: [] }, 4_000)).toContain(
       '  2 earlier links; --json lists them all'
     )
+  })
+})
+
+describe('formatBotItemWrite', () => {
+  it('prints advice tip and missing-ask/option note lines when present', () => {
+    const rendered = formatBotItemWrite({
+      item: { ...item, status: 'needs_you' },
+      eventId: 'e4',
+      advice: { codes: ['jargon'], tip: 'Posted. Tip: Say in plain words.' },
+      note: 'Note: --status needs-you was set without --ask or --option.'
+    })
+
+    expect(rendered).toContain('item 7 · Needs you · Header polish · Home Chat')
+    expect(rendered).toContain('Posted. Tip: Say in plain words.')
+    expect(rendered).toContain('Note: --status needs-you was set without --ask or --option.')
   })
 })
