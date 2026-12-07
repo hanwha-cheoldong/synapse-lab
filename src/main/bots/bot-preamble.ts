@@ -2,6 +2,10 @@
 import { AGENT_STATUS_RULE } from '../../shared/orchestration/mailbox/agent-status-rule'
 import { join } from 'node:path'
 import { isBotAgent, type Bot, type BotAgent } from '../../shared/bot-types'
+import {
+  DEV_BOT_TOKEN_QUOTA_RULES,
+  isDevBotTemplateId
+} from '../../shared/bots/dev-bot-token-quota-rules'
 import { BOT_MEMORY_INDEX_LINE_CAP, loadedBotMemoryLines } from '../../shared/bot-memory-lines'
 import { fenceQuotedText } from '../../shared/quoted-text-fence'
 import { BOT_QUIET_MARKER } from '../../shared/bot-quiet-result'
@@ -178,6 +182,7 @@ export function buildBotPreamble(input: {
   name: string
   /** The bot's own agent, which its workers start on. */
   agent: BotAgent
+  templateId?: string
   soul: string | null
   memory: string | null
 }): string {
@@ -188,7 +193,10 @@ export function buildBotPreamble(input: {
     `## SOUL.md\n\n${input.soul?.trim() || '(empty)'}`,
     botNameLine(input.name),
     `## MEMORY.md\n\n${quotedBotMemory(input.memory)}`,
-    rules
+    rules,
+    ...(isDevBotTemplateId(input.templateId)
+      ? [`## Token & Quota Rules\n\n${DEV_BOT_TOKEN_QUOTA_RULES.join('\n')}`]
+      : [])
   ].join('\n\n')
 }
 
@@ -232,18 +240,23 @@ export async function readBotHomeFiles(
 /** Read when a conversation's agent starts; a running chat hears of later edits from its turn context. */
 export async function readBotPreamble(
   fs: Pick<BotHomeFilesystem, 'readText'>,
-  bot: Pick<Bot, 'name' | 'agent'>,
+  bot: Pick<Bot, 'name' | 'agent' | 'templateId'>,
   folder: string,
   onRead?: (files: BotHomeFiles) => void
 ): Promise<string> {
   const files = await readBotHomeFiles(fs, folder)
   onRead?.(files)
-  return buildBotPreamble({ name: bot.name, agent: bot.agent, ...files })
+  return buildBotPreamble({
+    name: bot.name,
+    agent: bot.agent,
+    templateId: bot.templateId,
+    ...files
+  })
 }
 
 /** The preamble for a session in a bot's home workspace, read from the folder it runs in; null elsewhere. */
 export async function botSessionPreamble<
-  B extends Pick<Bot, 'name' | 'agent' | 'folderWorkspaceId'>
+  B extends Pick<Bot, 'name' | 'agent' | 'folderWorkspaceId' | 'templateId'>
 >(
   bots: readonly B[],
   session: {
@@ -264,7 +277,10 @@ export async function botSessionPreamble<
     return null
   }
   const agent = botSessionAgent(bot.agent, session.provider)
-  return readBotPreamble(fs, { name: bot.name, agent }, session.launchDirectory, (files) =>
-    onRead?.(bot, files, agent)
+  return readBotPreamble(
+    fs,
+    { name: bot.name, agent, templateId: bot.templateId },
+    session.launchDirectory,
+    (files) => onRead?.(bot, files, agent)
   )
 }

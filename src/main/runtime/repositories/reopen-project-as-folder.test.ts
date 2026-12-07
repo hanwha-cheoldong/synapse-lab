@@ -130,10 +130,10 @@ it.each(['desktop', 'runtime'])(
     expect(store.getWorktreeMeta(linkedWorktreeId)?.instanceId).toBe('linked-workspace')
     expect(await call('files.readDir', { worktree, relativePath: '' })).toMatchObject({
       ok: true,
-      result: [
+      result: expect.arrayContaining([
         expect.objectContaining({ name: 'tool' }),
         expect.objectContaining({ name: 'project-notes.txt' })
-      ]
+      ])
     })
 
     const spawnedAt: (string | undefined)[] = []

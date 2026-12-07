@@ -1,4 +1,5 @@
 // Known template/proposal SOUL.md lines mapped to i18n keys for the read-only preview.
+import { DEV_BOT_TOKEN_QUOTA_RULES } from '../../../../../shared/bots/dev-bot-token-quota-rules'
 import {
   SYNAPSE_LAB_DEV_DO_RULES,
   SYNAPSE_LAB_DEV_DONT_RULES
@@ -17,8 +18,10 @@ export const KNOWN_LINES: ReadonlyMap<string, { key: string; fallback: string }>
     'bots.soul.readOnlyStart',
     'Change anything (comments, labels, pull requests, posts anywhere but here) until my owner says I can. I start by reading and reporting only.'
   ),
-  ...ruleEntries('bots.templates.synapse-lab-dev.soulDo', SYNAPSE_LAB_DEV_DO_RULES),
+  ...ruleEntries('bots.templates.synapse-lab-dev.soulDo', SYNAPSE_LAB_DEV_DO_RULES.slice(0, 6)),
   ...ruleEntries('bots.templates.synapse-lab-dev.soulDont', SYNAPSE_LAB_DEV_DONT_RULES),
+  entry('bots.devTokenQuota.0', (DEV_BOT_TOKEN_QUOTA_RULES[0] ?? '').slice('- '.length)),
+  entry('bots.devTokenQuota.1', (DEV_BOT_TOKEN_QUOTA_RULES[1] ?? '').slice('- '.length)),
   entry(
     'bots.templates.android-dev.soulDo.0',
     'Plan every non-trivial feature or refactor with `android-planner` (Requirements -> Search-First & Architecture Review -> Phased Steps -> Testing Strategy & Risks) before editing code.'

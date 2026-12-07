@@ -4,6 +4,7 @@ import type { RuntimeAgentPromptWriteOptions } from '../../../terminal/input/age
 import { ORCA_DISPATCH_PROMPT_LEAD_LINE } from '../../../../../shared/orchestration/workers/orca-dispatch-status-prompt'
 import { ORCA_SESSION_ADDRESS_PREFIX } from '../../../../../shared/agent-session/identity/orca-session-address-prefix'
 import { windowsSandboxCliEscalationRule } from '../../../../../shared/cli/windows-sandbox-cli-escalation'
+import { DEV_BOT_TOKEN_QUOTA_RULES } from '../../../../../shared/bots/dev-bot-token-quota-rules'
 
 export type PreambleParams = {
   taskId: string
@@ -130,6 +131,7 @@ the task asks. An unthreaded status to your own coordinator is recorded passivel
 Use task-update --note for progress. ${AGENT_MAIL_ANSWER_RULE}
 ${windowsSandboxLine(cli, params.runsOnNativeWindows, params.runsInAntigravity)}Do only this task, yourself: no subagents or helper workers unless the task asks.
 Terminals you open with \`${cli} terminal create\` or \`split\` close with this worker; add --keep-open to one the user keeps.
+${DEV_BOT_TOKEN_QUOTA_RULES.map((line) => line.slice(2)).join('\n')}
 
 === CLI COMMANDS ===
 

@@ -29398,6 +29398,10 @@
     "terminalUnverifiable": "Synapse Lab couldn't check whether the WSL distro {{distro}} is running, so it didn't start this terminal. Start the distro, then try again."
   },
   "bots": {
+    "devTokenQuota": {
+      "0": "When running build, test, or lint commands, inspect or summarize only failures, key errors, and stack traces rather than dumping full logs; offload formatting, linting, and typechecks to local scripts.",
+      "1": "Reply with changed code blocks, diff summaries, and core reasons only; never reprint unchanged whole files or refactor unrelated surrounding code, and keep standing rule files concise (within 50-100 lines)."
+    },
     "connectorBrowser": {
       "openIn": "Open in…",
       "regularBrowser": "Regular browser on this computer",

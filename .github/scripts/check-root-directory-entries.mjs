@@ -13,7 +13,9 @@ function readRootEntries(sha) {
 // These reviewed additions stay listed until the base tree carries them.
 const REVIEWED_ROOT_ENTRIES = new Set([
   '.claude',
+  '.claudeignore',
   '.coderabbit.yaml',
+  '.cursorignore',
   '.mcp.json',
   'cloud',
   'opencode.json'
