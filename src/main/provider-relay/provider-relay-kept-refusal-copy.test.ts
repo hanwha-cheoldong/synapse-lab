@@ -30,15 +30,15 @@ it('a failed reattach names a newer Orca only when its daemon start still keeps 
   const settle = (newerRefused: boolean) =>
     settleEndedKeptProviderRelay(CHAT, RUNNING, { newerRefused, connected: false })
   expect(await refusalText(settle(true))).toBe(
-    "This chat's agent may still be running under a newer version of Orca, so this version won't start a second one. Update Orca to reconnect to it."
+    "This chat's agent may still be running under a newer version of Synapse Lab, so this version won't start a second one. Update Synapse Lab to reconnect to it."
   )
   expect(await refusalText(settle(false))).toBe(
-    "Orca can't reach this chat's agent, which may still be running, so it won't start a second one. Send again once Orca reconnects to it."
+    "Synapse Lab can't reach this chat's agent, which may still be running, so it won't start a second one. Send again once Synapse Lab reconnects to it."
   )
   // Not kept, only unproven: no newer Orca is known to hold it.
   installProviderRelayRunGate(async () => 'unknown')
   expect(await refusalText(settle(true))).toBe(
-    "Orca can't reach this chat's agent, which may still be running, so it won't start a second one. Send again once Orca reconnects to it."
+    "Synapse Lab can't reach this chat's agent, which may still be running, so it won't start a second one. Send again once Synapse Lab reconnects to it."
   )
 })
 

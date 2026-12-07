@@ -42,12 +42,8 @@ describe('Orca cloud auth config read from the installed app environment', () =>
         true
       )
     ).toMatchObject({
-      configured: true,
-      config: {
-        apiBaseUrl: 'https://login.onorca.dev',
-        authorizeEndpoint: 'https://login.onorca.dev/v1/desktop/auth/authorize',
-        clientId: 'orca-desktop'
-      }
+      configured: false,
+      setupMessage: 'Synapse Lab Cloud sign-in is not configured for this build.'
     })
   })
 

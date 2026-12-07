@@ -1,3 +1,5 @@
+import { ECC_LICENSE_FILES } from './ecc-license'
+
 export const SKILL = `---
 name: swift-code-review
 description: Swift and iOS code reviewer — severity-ranked checks for safety, error handling, Swift Concurrency, ARC memory management, protocol-oriented design, SwiftUI, and Xcode/SPM hygiene.
@@ -50,3 +52,5 @@ Fix: Concrete minimal fix.
 Verdict: APPROVE (no CRITICAL/HIGH) | BLOCK (fix CRITICAL/HIGH first)
 \`\`\`
 `
+
+export const SKILL_FILES = ECC_LICENSE_FILES

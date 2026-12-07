@@ -6,7 +6,7 @@ describe('formatAttached', () => {
     expect(
       formatAttached({ files: 1, posts: 1, place: '#general', queued: true, unconfirmed: true })
     ).toBe(
-      "The file went to Orca Cloud, which posts it to #general shortly. Orca couldn't confirm it posted; read the thread before sending it again."
+      "The file went to Orca Cloud, which posts it to #general shortly. Synapse Lab couldn't confirm it posted; read the thread before sending it again."
     )
   })
 
@@ -14,7 +14,7 @@ describe('formatAttached', () => {
     expect(
       formatAttached({ files: 2, posts: 1, place: '#general', queued: true, unconfirmed: true })
     ).toBe(
-      "2 files went to Orca Cloud, which posts them to #general shortly. Orca couldn't confirm they posted; read the thread before sending them again."
+      "2 files went to Orca Cloud, which posts them to #general shortly. Synapse Lab couldn't confirm they posted; read the thread before sending them again."
     )
   })
 })

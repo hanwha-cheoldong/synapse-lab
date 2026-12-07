@@ -532,10 +532,12 @@ describe('Conventional Branch names with real Git', () => {
 
   it('suffixes a name that is a folder of a remote-tracking branch', async () => {
     const f = await fixture()
-    const request = { branchNameOverride: undefined, branchIntent: 'create-new' } as const
-    expect((await f.candidate({ ...request, name: 'feature' })).branchName).toBe('feature-2')
-    expect((await f.candidate({ ...request, name: 'feature/nested' })).branchName).toBe(
-      'feature/nested-2'
+    const request = { branchIntent: 'create-new' } as const
+    expect((await f.candidate({ ...request, branchNameOverride: 'feature' })).branchName).toBe(
+      'feature-2'
     )
+    expect(
+      (await f.candidate({ ...request, branchNameOverride: 'feature/nested' })).branchName
+    ).toBe('feature/nested-2')
   })
 })
