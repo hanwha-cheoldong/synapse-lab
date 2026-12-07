@@ -6,6 +6,8 @@ import type { Bot } from '../../shared/bot-types'
 import { localBotHomeFilesystem, writeBotHome } from './bot-home'
 import { templateProposalSoul } from './bot-template-soul-extras'
 import { SKILL as WORK_BREAKDOWN_SKILL } from './bot-template-skills/work-breakdown'
+import { SKILL as PRD_AUTHORING_SKILL } from './bot-template-skills/prd-authoring'
+import { SKILL as PRODUCT_CAPABILITY_SKILL } from './bot-template-skills/product-capability'
 
 const DEV_TEMPLATE_IDS = ['synapse-lab-dev', 'android-dev', 'ios-dev', 'mobile-web-dev'] as const
 
@@ -42,6 +44,20 @@ describe('bot template owner-question relay rules', () => {
     expect(soul).toContain(
       'One approval covers pre-implementation review (`--type question`) through implementation (`--type handoff`)'
     )
+  })
+
+  it('product-planning SOUL and skills include clickable choice guidance with TBD/OPEN and fallback rules', () => {
+    const soul = templateProposalSoul('제품 기획', { purpose: 'Test purpose' }, 'product-planning')
+    expect(soul).toBeDefined()
+    expect(soul).toContain(
+      'When confirming requirements, unresolved scope, priority, or platform decisions'
+    )
+    expect(soul).toContain('keep unknowns `TBD` or `OPEN`')
+    expect(soul).toContain('fall back to plain text or `Needs you` where cards are unsupported')
+    expect(PRD_AUTHORING_SKILL).toContain(
+      'clickable choice buttons when offering options in active chat'
+    )
+    expect(PRODUCT_CAPABILITY_SKILL).toContain('present clickable options')
   })
 
   it('work-breakdown skill documents the owner-decision question relay rule', () => {
