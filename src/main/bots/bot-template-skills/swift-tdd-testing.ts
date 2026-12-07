@@ -1,3 +1,5 @@
+import { ECC_LICENSE_FILES } from './ecc-license'
+
 export const SKILL = `---
 name: swift-tdd-testing
 description: TDD workflow and Swift/iOS testing patterns using Swift Testing (@Test, #expect), XCTest, Protocol-based DI mocks/fakes, async/actor testing, and 80%+ code coverage.
@@ -49,3 +51,5 @@ func rejectsInvalidEmail(input: String) {
 - Happy path, empty states, \`nil\`/invalid inputs, network/Keychain/permission failures, actor concurrency, task cancellation, and boundary conditions.
 - Avoid testing private implementation details or brittle UI-only timing; test observable state transitions and domain invariants.
 `
+
+export const SKILL_FILES = ECC_LICENSE_FILES
