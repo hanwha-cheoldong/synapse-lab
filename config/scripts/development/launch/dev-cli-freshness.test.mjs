@@ -123,31 +123,21 @@ describe('dev CLI freshness', () => {
 
   it('adopts an existing newer standalone build without rebuilding, and rejects an older one', () => {
     const root = createTempRepo()
-    const past = new Date(Date.now() - 60_000)
     const inputPath = path.join(root, 'src', 'cli', 'index.ts')
-    utimesSync(inputPath, past, past)
-    for (const rel of [
-      'package.json',
-      path.join('config', 'tsconfig.cli.json'),
-      path.join('config', 'tsconfig.build.cli.json'),
-      path.join('src', 'cli', 'runtime', 'session-tool-caller.ts'),
-      path.join('src', 'shared', 'agent-session', 'caller-env.ts'),
-      path.join('src', 'main', 'mcp-servers', 'agent-files', 'mcp-connect-bridge.ts')
-    ]) {
-      utimesSync(path.join(root, rel), past, past)
-    }
 
     emitFakeCliBuild(root)
     writeFileSync(
       path.join(root, 'out', 'package.json'),
       JSON.stringify({ name: 'orca-compiled-output', type: 'commonjs', private: true })
     )
+    const newerOutput = new Date(Date.now() + 60_000)
+    utimesSync(path.join(root, 'out', 'cli', 'index.js'), newerOutput, newerOutput)
     expect(isDevCliFresh(root)).toBe(true)
 
     // Make input newer than output and remove snapshot to simulate stale pre-existing build.
     rmSync(path.join(root, 'out', 'cli', '.orca-dev-cli-inputs.json'), { force: true })
-    const future = new Date(Date.now() + 60_000)
-    utimesSync(inputPath, future, future)
+    const newerInput = new Date(Date.now() + 120_000)
+    utimesSync(inputPath, newerInput, newerInput)
     expect(isDevCliFresh(root)).toBe(false)
   })
 })
