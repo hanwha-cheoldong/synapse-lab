@@ -20,7 +20,8 @@ export const KNOWN_LINES: ReadonlyMap<string, { key: string; fallback: string }>
   ),
   ...ruleEntries('bots.templates.synapse-lab-dev.soulDo', SYNAPSE_LAB_DEV_DO_RULES.slice(0, 6)),
   ...ruleEntries('bots.templates.synapse-lab-dev.soulDont', SYNAPSE_LAB_DEV_DONT_RULES),
-  ...ruleEntries('bots.devTokenQuota', DEV_BOT_TOKEN_QUOTA_RULES),
+  entry('bots.devTokenQuota.0', (DEV_BOT_TOKEN_QUOTA_RULES[0] ?? '').slice('- '.length)),
+  entry('bots.devTokenQuota.1', (DEV_BOT_TOKEN_QUOTA_RULES[1] ?? '').slice('- '.length)),
   entry(
     'bots.templates.android-dev.soulDo.0',
     'Plan every non-trivial feature or refactor with `android-planner` (Requirements -> Search-First & Architecture Review -> Phased Steps -> Testing Strategy & Risks) before editing code.'
