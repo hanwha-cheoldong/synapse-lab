@@ -1933,6 +1933,10 @@ async function performLocalWorktreeCreate(
     })
   }
 
+  const { ensureWorkspaceIgnores } =
+    await import('../../workspaces/ignores/ensure-workspace-ignores')
+  await ensureWorkspaceIgnores(created.path, { gitOptions: localWorktreeGitOptions })
+
   // Created branch hooks are authoritative; benign divergence from primary must not disable setup (#1280).
   let setup: CreateWorktreeResult['setup']
   let defaultTabs: CreateWorktreeResult['defaultTabs']
