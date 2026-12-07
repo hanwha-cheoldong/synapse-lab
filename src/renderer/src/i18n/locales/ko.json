@@ -28182,6 +28182,15 @@
       "quickCommandsMenuFormerTitle": "빠른 명령어 메뉴 전환"
     }
   },
+  "antigravityAccountStore": {
+    "readFailed": "Antigravity 계정 스냅샷을 읽을 수 없습니다(실패 단계: {{stage}}). 기존 보관소는 그대로 유지되었습니다.",
+    "stage": {
+      "fileAccess": "파일 접근",
+      "decryption": "복호화",
+      "jsonParsing": "JSON 파싱",
+      "accountValidation": "계정 검증"
+    }
+  },
   "gpuFallback": {
     "recoveredLaunch": {
       "keepSafeButton": "안전 모드 유지",

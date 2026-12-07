@@ -5,6 +5,7 @@ import {
 } from '../credentials/credential-file-io'
 import { lstat, mkdir, readFile, stat } from 'node:fs/promises'
 import { dirname } from 'node:path'
+import { translateMain } from '../i18n/main-i18n'
 import { getSecretStore } from '../../shared/secure-storage/secret-store'
 import { writeCredentialFileAtomic } from '../credentials/integration-credential-file'
 import type { AntigravityAccountSummary } from '../../shared/agent-accounts/antigravity/antigravity-account-types'
@@ -17,6 +18,13 @@ import {
 } from './native-account-usage-reading'
 
 export type { StoredAntigravityUsage }
+
+const STAGE_LABELS = {
+  fileAccess: 'file access',
+  decryption: 'decryption',
+  jsonParsing: 'JSON parsing',
+  accountValidation: 'account validation'
+} as const
 
 export type StoredAntigravityAccount = AntigravityAccountSummary & {
   credentials: string
@@ -129,8 +137,7 @@ export function createEncryptedAntigravityAccountStore(
           return { accounts: [], selectedAccountId: null }
         }
         requireProtection()
-        let stage: 'file access' | 'decryption' | 'JSON parsing' | 'account validation' =
-          'file access'
+        let stage: 'fileAccess' | 'decryption' | 'jsonParsing' | 'accountValidation' = 'fileAccess'
         try {
           const stat = await lstat(path)
           if (
@@ -149,9 +156,9 @@ export function createEncryptedAntigravityAccountStore(
           }
           stage = 'decryption'
           const decrypted = getSecretStore().decryptString(raw)
-          stage = 'JSON parsing'
+          stage = 'jsonParsing'
           const value: unknown = JSON.parse(decrypted)
-          stage = 'account validation'
+          stage = 'accountValidation'
           if (
             !isRecord(value) ||
             !Array.isArray(value.accounts) ||
@@ -228,7 +235,13 @@ export function createEncryptedAntigravityAccountStore(
           }
         } catch {
           throw new Error(
-            `Antigravity account snapshots could not be read (failed stage: ${stage}); the existing vault was preserved.`
+            translateMain(
+              'antigravityAccountStore.readFailed',
+              'Antigravity account snapshots could not be read (failed stage: {{stage}}); the existing vault was preserved.',
+              {
+                stage: translateMain(`antigravityAccountStore.stage.${stage}`, STAGE_LABELS[stage])
+              }
+            )
           )
         }
       })

@@ -28443,6 +28443,15 @@
       "quickCommandsMenuFormerTitle": "Toggle Quick Commands menu"
     }
   },
+  "antigravityAccountStore": {
+    "readFailed": "Antigravity account snapshots could not be read (failed stage: {{stage}}); the existing vault was preserved.",
+    "stage": {
+      "fileAccess": "file access",
+      "decryption": "decryption",
+      "jsonParsing": "JSON parsing",
+      "accountValidation": "account validation"
+    }
+  },
   "gpuFallback": {
     "recoveredLaunch": {
       "keepSafeButton": "Keep Safe Mode",
