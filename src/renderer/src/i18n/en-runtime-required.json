@@ -135,6 +135,14 @@
       "wslTranscriptFsSlow": "WSL transcript files are temporarily unavailable because filesystem access is taking too long. Try again shortly or restart Synapse Lab if the issue continues."
     }
   },
+  "antigravityAccountStore": {
+    "stage": {
+      "accountValidation": "account validation",
+      "decryption": "decryption",
+      "fileAccess": "file access",
+      "jsonParsing": "JSON parsing"
+    }
+  },
   "app": {
     "recoverableError": {
       "rootDescription": "The app shell could not finish rendering. Retry to remount it, or relaunch Synapse Lab if the error persists.",
