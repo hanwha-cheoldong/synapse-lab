@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import type { Socket } from 'node:net'
 import { setImmediate as waitForImmediate } from 'node:timers/promises'
 import { DaemonEndpointLifecycle } from '../endpoint/publication/daemon-endpoint-lifecycle'
+import { ensureDaemonSocketDirAsync } from '../endpoint/publication/daemon-socket-endpoint-path'
 import { DaemonHealthRequests } from '../health/daemon-health-requests'
 import { createNoopDaemonFileLog, type DaemonFileLog } from '../observability/daemon-file-log'
 import {
@@ -176,6 +177,7 @@ export class DaemonRelayServer {
     if (!this.lifecycle.isAcceptingWork()) {
       return
     }
+    await ensureDaemonSocketDirAsync(this.endpoint.bindPath())
     await this.lifecycle.start((socket) => this.connections.accept(socket))
   }
 

@@ -190,21 +190,21 @@ describe('opening a v51-v55 database from main or an earlier sharing build', () 
     })
   }
 
-  it('lets origin/main OrchestrationDb open, create, and read dispatches on a DB stamped by this branch', () => {
+  it('lets origin/merge OrchestrationDb open, create, and read dispatches on a DB stamped by this branch', () => {
     const { path, dispatchId } = seed()
     const repoRoot = resolve(import.meta.dirname, '../../../../../..')
 
-    let hasOriginMain = false
+    let hasOriginMerge = false
     try {
-      execFileSync('git', ['rev-parse', '--verify', 'origin/main'], {
+      execFileSync('git', ['rev-parse', '--verify', 'origin/merge'], {
         cwd: repoRoot,
         stdio: 'ignore'
       })
-      hasOriginMain = true
+      hasOriginMerge = true
     } catch {
-      hasOriginMain = false
+      hasOriginMerge = false
     }
-    if (!hasOriginMain) {
+    if (!hasOriginMerge) {
       const raw = new Database(path)
       try {
         const columns = raw
@@ -233,7 +233,7 @@ describe('opening a v51-v55 database from main or an earlier sharing build', () 
         '--format=tar',
         '-o',
         tarPath,
-        'origin/main',
+        'origin/merge',
         '--',
         'src/main',
         'src/shared',
