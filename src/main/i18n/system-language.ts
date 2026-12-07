@@ -1,14 +1,25 @@
-import { app } from 'electron'
 import { detectUiLanguage, type UiLanguageDetection } from '../../shared/i18n/ui-locale'
 
+export type NativeLanguageSource = {
+  isReady(): boolean
+  getPreferredSystemLanguages(): string[]
+}
+
 let snapshot: UiLanguageDetection | null | undefined
+let nativeSource: NativeLanguageSource | null = null
+
+/** Electron-free so the headless runtime can import this; the desktop host registers the source. */
+export function setNativeLanguageSource(source: NativeLanguageSource | null): void {
+  nativeSource = source
+  snapshot = undefined
+}
 
 export function getSystemLanguageDetection(
   browserPreferences?: readonly string[]
 ): UiLanguageDetection | null {
   if (snapshot === undefined) {
     try {
-      if (!app.isReady()) {
+      if (nativeSource && !nativeSource.isReady()) {
         // Pre-ready startup-failure dialogs still need a language; cache only the post-ready read.
         return readNativeLanguageDetection()
       }
@@ -25,7 +36,10 @@ export function getSystemLanguageDetection(
 
 function readNativeLanguageDetection(): UiLanguageDetection | null {
   try {
-    const preferences = app.getPreferredSystemLanguages()
+    if (!nativeSource) {
+      return null
+    }
+    const preferences = nativeSource.getPreferredSystemLanguages()
     return preferences.length ? detectUiLanguage(preferences, 'native') : null
   } catch {
     return null
