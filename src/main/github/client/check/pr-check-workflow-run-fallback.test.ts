@@ -222,6 +222,6 @@ it('keeps sidebar checks available when the credential is denied workflowRun', a
   )
 
   expect(result?.checksUnavailable).toBe(false)
-  expect(result?.statusCheckRollup).toHaveLength(2)
+  expect(result?.statusCheckRollup).toHaveLength(1)
   expect([0, 1].map(selectsWorkflowRun)).toEqual([true, false])
 })

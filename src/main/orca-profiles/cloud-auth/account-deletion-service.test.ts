@@ -49,6 +49,8 @@ describe('account-deletion-service', () => {
   beforeEach(() => {
     vi.useFakeTimers()
     vi.setSystemTime(FIXED_NOW_MS)
+    vi.stubEnv('ORCA_CLOUD_API_URL', 'https://login.onorca.dev')
+    vi.stubEnv('ORCA_CLOUD_CLIENT_ID', 'orca-desktop')
     installFakeAppEnvironment({ isPackaged: () => true })
     state.profile = {
       id: 'local-default',
@@ -75,6 +77,7 @@ describe('account-deletion-service', () => {
   })
 
   afterEach(() => {
+    vi.unstubAllEnvs()
     vi.useRealTimers()
     installFakeAppEnvironment()
   })

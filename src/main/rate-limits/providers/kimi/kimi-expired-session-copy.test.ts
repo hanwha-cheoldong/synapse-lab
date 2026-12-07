@@ -104,7 +104,7 @@ describe('Kimi expired-session shared usage copy', () => {
   it('shared copy keeps generic text for other Kimi errors and raw text for unknown phrases', async () => {
     const t = await translatorFor(readCatalog('en'))
     const generic =
-      'Run kimi in a terminal on the computer running Orca and wait for it to start, then retry usage.'
+      'Run kimi in a terminal on the computer running Synapse Lab and wait for it to start, then retry usage.'
     const unknown = 'Kimi session expired — run kimi somewhere else, then retry usage.'
     const delegated = { failureKind: 'delegated-refresh-required' }
     expect(
