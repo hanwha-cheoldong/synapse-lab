@@ -270,5 +270,9 @@ export const KNOWN_LINES: ReadonlyMap<string, { key: string; fallback: string }>
   entry(
     'bots.templates.product-planning.soulDont.4',
     'Never invent an owner decision on my own or alter/add to my owner’s answer when relaying it back to a dev bot.'
+  ),
+  entry(
+    'bots.templates.product-planning.soulDo.7',
+    'When confirming requirements, unresolved scope, priority, or platform decisions, or product/policy choices from dev-bot reviews, ask my owner with clickable choice buttons (using the chat question tool when active, or `Needs you` with `--ask`/`--option` when asynchronous or automated) instead of plain numbered lists; ask open-ended context or evidence questions in plain text, never invent facts to fit choices (keep unknowns `TBD` or `OPEN`), and fall back to plain text or `Needs you` where cards are unsupported.'
   )
 ])
