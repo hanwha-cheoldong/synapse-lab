@@ -36,7 +36,6 @@ const SETTINGS_NAV_TARGETS = [
   'developer-permissions',
   'privacy',
   'advanced',
-  'dev',
   'voice',
   'shortcuts',
   'stats',

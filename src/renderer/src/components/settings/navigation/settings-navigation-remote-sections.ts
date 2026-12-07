@@ -23,7 +23,6 @@ import { getRepoKindLabel, isFolderRepo } from '../../../../../shared/repository
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import {
   Blocks,
-  Bug,
   Cable,
   FlaskConical,
   Server,
@@ -37,7 +36,6 @@ export function buildRemoteSettingsSections(
   {
     isMac,
     isWebClient,
-    isDev,
     optInOnlyExperiments,
     accountSelfDeleteAvailable = false
   }: SettingsNavigationBuildOptions,
@@ -103,24 +101,6 @@ export function buildRemoteSettingsSections(
               includeDeleteAccount: accountSelfDeleteAvailable
             }),
             group: 'advanced'
-          }
-        ]
-      : []),
-    // Packaged/web builds must reject dev navigation even when callers pass isDev=true.
-    ...(showDesktopOnlySettings && import.meta.env.DEV && isDev
-      ? [
-          {
-            id: 'dev',
-            title: t('auto.hooks.useSettingsNavigationMetadata.dev', 'Dev Tools'),
-            description: t(
-              'auto.hooks.useSettingsNavigationMetadata.devDescription',
-              'Dev-only tools for exercising UI states.'
-            ),
-            // Use a distinct icon from sibling Advanced settings so adjacent rows remain distinguishable.
-            icon: Bug,
-            searchEntries: getDevToolsPaneSearchEntries(t),
-            group: 'advanced',
-            badge: t('auto.hooks.useSettingsNavigationMetadata.devBadge', 'Dev')
           }
         ]
       : []),
@@ -211,29 +191,5 @@ export function buildProjectSettingsSections(
         group: 'repositories'
       }
     })
-  ]
-}
-
-function getDevToolsPaneSearchEntries(
-  t: Translate = translate
-): SettingsNavSection['searchEntries'] {
-  return [
-    {
-      title: t(
-        'auto.hooks.useSettingsNavigationMetadata.devSearchNotificationPlayground',
-        'Notification playground'
-      ),
-      description: t(
-        'auto.hooks.useSettingsNavigationMetadata.devSearchNotificationPlaygroundDescription',
-        'Trigger representative toast and notification UI states.'
-      ),
-      keywords: [
-        t('auto.hooks.useSettingsNavigationMetadata.devSearchKeywordDev', 'dev'),
-        t('auto.hooks.useSettingsNavigationMetadata.devSearchKeywordToast', 'toast'),
-        t('auto.hooks.useSettingsNavigationMetadata.devSearchKeywordSonner', 'sonner'),
-        t('auto.hooks.useSettingsNavigationMetadata.devSearchKeywordError', 'error'),
-        t('auto.hooks.useSettingsNavigationMetadata.devSearchKeywordNotification', 'notification')
-      ]
-    }
   ]
 }
