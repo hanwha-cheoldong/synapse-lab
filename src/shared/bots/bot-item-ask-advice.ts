@@ -26,7 +26,8 @@ const PIECE_LIMIT = 200
 
 const TIPS: Record<BotItemAskAdviceCode, string> = {
   prose_choices: 'Give the choices as --option values after --ask, so they show as quick replies.',
-  no_question: 'Lead with the question itself, ending in a question mark.',
+  no_question:
+    "Pass the question with --ask '<question?>' and choices with --option '<choice> | <detail>', ending the question in a question mark.",
   long_question: 'Keep the question to one line under 140 characters; put the why in --comment.',
   long_context:
     'Keep --comment short or link to details; longer context fits in the same call with --comment-file instead.',

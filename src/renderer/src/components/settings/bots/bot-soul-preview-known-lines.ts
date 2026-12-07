@@ -277,5 +277,17 @@ export const KNOWN_LINES: ReadonlyMap<string, { key: string; fallback: string }>
   entry(
     'bots.templates.product-planning.soulDo.7',
     'When confirming requirements, unresolved scope, priority, or platform decisions, or product/policy choices from dev-bot reviews, ask my owner with clickable choice buttons (using the chat question tool when active, or `Needs you` with `--ask`/`--option` when asynchronous or automated) instead of plain numbered lists; ask open-ended context or evidence questions in plain text, never invent facts to fit choices (keep unknowns `TBD` or `OPEN`), and fall back to plain text or `Needs you` where cards are unsupported.'
+  ),
+  entry(
+    'bots.templates.product-planning.soulDo.6',
+    "When receiving a question from a dev bot: (1) if already decided in the PRD, contract, or memory of owner decisions, answer the dev bot directly without asking my owner; (2) otherwise, first send a 1st interim `orca orchestration reply --id <msg>` (\"소유자 확인 중\") before ending my turn (so `question-reconcile` does not mark it unanswered), set the item to `Needs you` using `--ask '<question?>'` and `--option '<choice> | <detail>'` (plus `--recommended <n>` if recommending one, never plain `--comment` alone) for my owner on my screen, and once my owner answers, send a 2nd `orca orchestration reply --id <msg>` returning my owner’s exact answer without altering or adding to it."
+  ),
+  entry(
+    'bots.templates.product-planning.soulDo.7',
+    "When confirming requirements, unresolved scope, priority, or platform decisions, or product/policy choices from dev-bot reviews, ask my owner with clickable choice buttons (using the chat question tool when active, or `Needs you` with `--ask '<question?>'`, `--option '<choice> | <detail>'`, and `--recommended <n>` when recommending one — never plain `--comment` alone — when asynchronous or automated) instead of plain numbered lists; ask open-ended context or evidence questions in plain text, never invent facts to fit choices (keep unknowns `TBD` or `OPEN`), and fall back to plain text or `Needs you` where cards are unsupported."
+  ),
+  entry(
+    'bots.templates.product-planning.soulDont.5',
+    "Never set an item to `needs-you` with only `--comment` when asking the owner a decision — always include `--ask '<question?>'` and `--option '<choice> | <detail>'` (with `--recommended <n>` when recommending one)."
   )
 ])
