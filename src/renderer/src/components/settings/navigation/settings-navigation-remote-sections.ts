@@ -31,6 +31,7 @@ import {
   Wrench
 } from 'lucide-react'
 import type { SettingsNavigationBuildOptions } from './settings-navigation-build-options'
+import { isSynapseCloudUiEnabled } from '../../../../../shared/feature-gates/synapse-account-ui'
 
 export function buildRemoteSettingsSections(
   {
@@ -98,7 +99,8 @@ export function buildRemoteSettingsSections(
             ),
             icon: Wrench,
             searchEntries: getAdvancedPaneSearchEntries({
-              includeDeleteAccount: accountSelfDeleteAvailable
+              includeDeleteAccount:
+                isSynapseCloudUiEnabled('accountSettings') && accountSelfDeleteAvailable
             }),
             group: 'advanced'
           }

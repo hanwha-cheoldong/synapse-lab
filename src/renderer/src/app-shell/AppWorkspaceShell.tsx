@@ -23,6 +23,7 @@ import { RightSidebarToggle } from './chrome/RightSidebarToggle'
 import { TitlebarMainStrip } from './chrome/TitlebarMainStrip'
 import type { AppChromeLayout } from './chrome/use-app-chrome-layout'
 import type { FloatingWorkspacePanelState } from '../components/floating-terminal/workspace/use-floating-workspace-panel'
+import { isSynapseCloudUiEnabled } from '../../../shared/feature-gates/synapse-account-ui'
 
 // Skips the shell render each workspace switch causes; its props only change on toggle.
 const MemoFloatingTerminalToggleButton = memo(FloatingTerminalToggleButton)
@@ -145,20 +146,26 @@ function ActivePage({ layout }: { layout: AppChromeLayout }): React.JSX.Element 
     <>
       {activeView === 'settings' ? <Settings /> : null}
       {activeView === 'skills' ? <SkillsPage /> : null}
-      {activeView === 'artifacts' ? <ArtifactsPage /> : null}
+      {isSynapseCloudUiEnabled('artifactSharing') && activeView === 'artifacts' ? (
+        <ArtifactsPage />
+      ) : null}
       {activeView === 'tasks' ? <TaskPage /> : null}
       {activeView === 'automations' ? <AutomationsPage /> : null}
       {activeView === 'activity' ? <ActivityPrototypePage /> : null}
       {activeView === 'space' ? <WorkspaceSpacePage /> : null}
       {activeView === 'mobile' ? <MobilePage /> : null}
       {activeView === 'plugins' ? <PluginsPage /> : null}
-      <BotShareReceiveMount />
+      {isSynapseCloudUiEnabled('botSharing') ? <BotShareReceiveMount /> : null}
       <BotTemplatesMount />
       <HandToBotMount />
-      <SlackSetupMount />
-      <Suspense fallback={null}>
-        <GitHubInstallMount />
-      </Suspense>
+      {isSynapseCloudUiEnabled('botCloudConnectors') ? (
+        <>
+          <SlackSetupMount />
+          <Suspense fallback={null}>
+            <GitHubInstallMount />
+          </Suspense>
+        </>
+      ) : null}
       {activeView === 'terminal' && creationLayoutActive && activePendingCreationId ? (
         <PendingCreationSurface
           creationId={activePendingCreationId}

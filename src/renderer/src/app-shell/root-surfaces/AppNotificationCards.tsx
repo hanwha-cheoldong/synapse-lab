@@ -6,6 +6,7 @@ import { NotificationCardStack } from '../../components/notifications/Notificati
 import { StarNagCard } from '../../components/star-nag/StarNagCard'
 import { WorkspaceCleanupRunCard } from '../../components/workspace-cleanup/removal/run/WorkspaceCleanupRunCard'
 import { OverlayBoundary } from './app-root-surface-boundaries'
+import { isSynapseCloudUiEnabled } from '../../../../shared/feature-gates/synapse-account-ui'
 
 const AgentCliUpdateCard = lazy(() =>
   import('../../components/agent-cli-update/AgentCliUpdateCard').then((module) => ({
@@ -68,11 +69,13 @@ export function AppNotificationCards({
           </OverlayBoundary>
         </Suspense>
       ) : null}
-      <Suspense fallback={null}>
-        <OverlayBoundary boundaryId="overlay.unexpected-signout" resetKey={activeView}>
-          <UnexpectedSignoutCard />
-        </OverlayBoundary>
-      </Suspense>
+      {isSynapseCloudUiEnabled('unexpectedSignoutCard') ? (
+        <Suspense fallback={null}>
+          <OverlayBoundary boundaryId="overlay.unexpected-signout" resetKey={activeView}>
+            <UnexpectedSignoutCard />
+          </OverlayBoundary>
+        </Suspense>
+      ) : null}
       <OverlayBoundary boundaryId="overlay.workspace-cleanup-run" resetKey={activeView}>
         <WorkspaceCleanupRunCard />
       </OverlayBoundary>

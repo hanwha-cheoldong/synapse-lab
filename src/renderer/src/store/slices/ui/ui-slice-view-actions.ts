@@ -2,6 +2,7 @@ import type { UISlice, UISliceGet, UISliceSet } from './ui-slice-contract'
 import { rewindHistoryIndexPastView } from './workspace-navigation-history'
 import { isAutomationsHistoryEntry } from './automations-page-location'
 import { appendAutomationsPageEntry } from './automations-page-history'
+import { isSynapseCloudUiEnabled } from '../../../../../shared/feature-gates/synapse-account-ui'
 
 export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<UISlice> {
   return {
@@ -103,6 +104,9 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
     botTemplateSelected: null,
     selectBotTemplate: (templateId) => set({ botTemplateSelected: templateId }),
     openSkillShare: (shareId) => {
+      if (!isSynapseCloudUiEnabled('skillSharing')) {
+        return
+      }
       get().recordViewVisit('skills')
       set((state) => ({
         activeView: 'skills',
@@ -113,6 +117,9 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
     },
     clearPendingSkillShare: () => set({ pendingSkillShareId: null }),
     openSkillsSharedLinks: () => {
+      if (!isSynapseCloudUiEnabled('skillSharing')) {
+        return
+      }
       get().recordViewVisit('skills')
       set((state) => ({
         activeView: 'skills',
@@ -123,6 +130,9 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
     },
     clearPendingSkillsSharedView: () => set({ pendingSkillsSharedView: false }),
     openArtifactsPage: () => {
+      if (!isSynapseCloudUiEnabled('artifactSharing')) {
+        return
+      }
       get().recordViewVisit('artifacts')
       set((state) => ({
         activeView: 'artifacts',

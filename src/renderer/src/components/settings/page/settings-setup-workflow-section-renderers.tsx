@@ -18,11 +18,15 @@ import { getSettingsHostServerName, type SettingsRenderContext } from './setting
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { WorkspaceCleanupSettingsPane } from '../workspace-cleanup/WorkspaceCleanupSettingsPane'
 import { runtimeTargetEnvironmentId } from '@/runtime/rpc/targets/runtime-client-target'
+import { isSynapseCloudUiEnabled } from '../../../../../shared/feature-gates/synapse-account-ui'
 
 export function renderOrcaAccountSettingsSection(
   context: SettingsRenderContext,
   t: Translate = translate
 ): React.JSX.Element | null {
+  if (!isSynapseCloudUiEnabled('accountSettings')) {
+    return null
+  }
   const { model, navigation, view } = context
   const serverName = getSettingsHostServerName(model, t)
   return model.showDesktopOnlySettings ? (
@@ -193,7 +197,10 @@ export function renderAutomationsSettingsSection(
 export function renderArtifactsSettingsSection(
   context: SettingsRenderContext,
   t: Translate = translate
-): React.JSX.Element {
+): React.JSX.Element | null {
+  if (!isSynapseCloudUiEnabled('artifactSharing')) {
+    return null
+  }
   const { model, navigation, view } = context
   return (
     <SettingsSection
@@ -220,7 +227,10 @@ export function renderArtifactsSettingsSection(
 export function renderShareSkillsSettingsSection(
   context: SettingsRenderContext,
   t: Translate = translate
-): React.JSX.Element {
+): React.JSX.Element | null {
+  if (!isSynapseCloudUiEnabled('skillSharing')) {
+    return null
+  }
   const { navigation, view } = context
   return (
     <SettingsSection
@@ -244,6 +254,9 @@ export function renderSharedLinksSettingsSection(
   context: SettingsRenderContext,
   t: Translate = translate
 ): React.JSX.Element | null {
+  if (!isSynapseCloudUiEnabled('botSharing')) {
+    return null
+  }
   const { navigation, view } = context
   if (!navigation.navSections.some((section) => section.id === 'shared-links')) {
     return null

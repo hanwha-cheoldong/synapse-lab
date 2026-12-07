@@ -16,6 +16,7 @@ import { GoogleIcon } from '../icons/GoogleIcon'
 import { LinearIcon } from '../icons/LinearIcon'
 import { SlackIcon } from '../icons/SlackIcon'
 import { useWebhooksConnector } from './webhooks/use-webhooks-connector'
+import { isSynapseCloudUiEnabled } from '../../../../shared/feature-gates/synapse-account-ui'
 
 export type BotConnector = {
   id: 'slack' | 'discord' | 'google' | 'linear' | 'github' | 'webhooks'
@@ -44,6 +45,11 @@ export const BOT_CONNECTORS: readonly BotConnector[] = [
     add: 'chat'
   }
 ]
+
+/** Only Google works with local OAuth; Cloud connectors follow the central feature gate. */
+export function isVisibleBotConnector(connector: BotConnector): boolean {
+  return connector.id === 'google' || isSynapseCloudUiEnabled('botCloudConnectors')
+}
 
 /** The connectors that link an account, for lists of linked accounts across bots. */
 export const ACCOUNT_CONNECTORS = BOT_CONNECTORS.filter((connector) => connector.add === 'link')
@@ -86,13 +92,18 @@ export function useBotConnectorState(bot: Bot): {
   // Slack, Linear and GitHub set up on the bot's host; an older one can't from here.
   const setUpHere = useBotHostHas(bot.hostId, BOTS_CONNECTORS_RUNTIME_CAPABILITY)
   return {
-    catalog: BOT_CONNECTORS.filter((connector) => connector.id !== 'webhooks' || webhooks !== null),
+    catalog: BOT_CONNECTORS.filter(
+      (connector) =>
+        isVisibleBotConnector(connector) && (connector.id !== 'webhooks' || webhooks !== null)
+    ),
     available: (connector) =>
-      connector.id === 'webhooks'
+      isVisibleBotConnector(connector) &&
+      (connector.id === 'webhooks'
         ? webhooks !== null
-        : accountAvailable(connector) && (setUpHere || connector.id === 'google'),
+        : accountAvailable(connector) && (setUpHere || connector.id === 'google')),
     added: (connector) =>
-      connector.id === 'webhooks' ? webhooks === 'added' : connectorAdded(bot, connector.id)
+      isVisibleBotConnector(connector) &&
+      (connector.id === 'webhooks' ? webhooks === 'added' : connectorAdded(bot, connector.id))
   }
 }
 

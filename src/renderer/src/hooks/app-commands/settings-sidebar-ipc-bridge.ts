@@ -13,6 +13,7 @@ import { showWorkspaceListThen } from '../../components/app-rail/app-rail-naviga
 import { openPluginInstallLink } from '../../store/plugins/navigation/plugin-preview-request'
 import { emitProviderAccountOrderChanged } from '@/lib/provider-account-order-window-event'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
+import { isSynapseCloudUiEnabled } from '../../../../shared/feature-gates/synapse-account-ui'
 
 function getShortcutPlatform(): NodeJS.Platform {
   if (navigator.userAgent.includes('Mac')) {
@@ -32,7 +33,9 @@ export function registerSettingsAndSidebarIpcBridge(unsubs: (() => void)[]): voi
   )
 
   const unsubscribeOpenSkillShare = window.api.ui.onOpenSkillShare?.((shareId) => {
-    useAppStore.getState().openSkillShare(shareId)
+    if (isSynapseCloudUiEnabled('skillSharing')) {
+      useAppStore.getState().openSkillShare(shareId)
+    }
   })
   if (unsubscribeOpenSkillShare) {
     unsubs.push(unsubscribeOpenSkillShare)
@@ -52,7 +55,7 @@ export function registerSettingsAndSidebarIpcBridge(unsubs: (() => void)[]): voi
   if (pendingSkillShare && typeof pendingSkillShare.then === 'function') {
     void pendingSkillShare
       .then((shareId) => {
-        if (shareId) {
+        if (shareId && isSynapseCloudUiEnabled('skillSharing')) {
           useAppStore.getState().openSkillShare(shareId)
         }
       })

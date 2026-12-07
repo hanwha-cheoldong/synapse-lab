@@ -29876,7 +29876,8 @@
       "emptyNote": "Let people reach {{name}} in Slack, GitHub and Linear, and let it work in your Google and other apps.",
       "add": "Add",
       "needYou_one": "{{count}} needs you",
-      "needYou_other": "{{count}} need you"
+      "needYou_other": "{{count}} need you",
+      "emptyNoteLocal": "Let {{name}} work in your Google and other apps."
     },
     "files": {
       "tab": "Files"

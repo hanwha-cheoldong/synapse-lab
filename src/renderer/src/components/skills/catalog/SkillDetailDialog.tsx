@@ -18,6 +18,7 @@ import type { DiscoveredSkill } from '../../../../../shared/skills/discovery/ski
 import { sourceKindLabel } from '../presentation/skill-display-labels'
 import { skillAgentLabel } from './skill-agent-filter'
 import { uiDateTimeFormat } from '@/i18n/ui-intl-formatters'
+import { isSynapseCloudUiEnabled } from '../../../../../shared/feature-gates/synapse-account-ui'
 
 const UPDATED_OPTIONS: Intl.DateTimeFormatOptions = {
   year: 'numeric',
@@ -175,10 +176,12 @@ export function SkillDetailDialog({
               </TooltipContent>
             ) : null}
           </Tooltip>
-          <Button type="button" size="sm" disabled={!shareable} onClick={onShare}>
-            <Share2 className="size-3.5" />
-            {t('auto.components.skills.SkillCard.d25a1b8ae6', 'Share skill')}
-          </Button>
+          {isSynapseCloudUiEnabled('skillSharing') ? (
+            <Button type="button" size="sm" disabled={!shareable} onClick={onShare}>
+              <Share2 className="size-3.5" />
+              {t('auto.components.skills.SkillCard.d25a1b8ae6', 'Share skill')}
+            </Button>
+          ) : null}
         </DialogFooter>
       </DialogContent>
     </Dialog>

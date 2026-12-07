@@ -12,6 +12,10 @@ vi.mock('sonner', () => ({ toast: { success: mocks.success, error: mocks.error, 
 vi.mock('@/lib/connector-connect-state', () => ({ redeemConnectorLink: mocks.redeem }))
 vi.mock('@/lib/connector-setup-open', () => ({ isConnectorSetupOpen: () => false }))
 vi.mock('@/lib/bot-access-requests', () => ({ watchAccessRequests: () => () => {} }))
+vi.mock('../../../../shared/feature-gates/synapse-account-ui', () => ({
+  SYNAPSE_CLOUD_UI_ENABLED: true,
+  isSynapseCloudUiEnabled: () => true
+}))
 vi.mock('../../store', () => ({
   useAppStore: {
     getState: () => ({
