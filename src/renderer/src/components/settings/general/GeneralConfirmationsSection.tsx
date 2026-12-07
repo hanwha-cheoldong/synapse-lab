@@ -7,6 +7,7 @@ import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
 import { SettingsSwitchRow } from '../form-controls/SettingsFormControls'
 import { matchesSettingsSearch } from '../search/settings-search'
+import { isSynapseCloudUiEnabled } from '../../../../../shared/feature-gates/synapse-account-ui'
 
 export function GeneralConfirmationsSection({
   settings,
@@ -51,12 +52,16 @@ export function GeneralConfirmationsSection({
       checked: !settings.skipDeleteChatConfirm,
       onChange: () => updateSettings({ skipDeleteChatConfirm: !settings.skipDeleteChatConfirm })
     },
-    {
-      ...entries.artifact,
-      checked: !settings.skipDeleteArtifactConfirm,
-      onChange: () =>
-        updateSettings({ skipDeleteArtifactConfirm: !settings.skipDeleteArtifactConfirm })
-    }
+    ...(isSynapseCloudUiEnabled('artifactSharing')
+      ? [
+          {
+            ...entries.artifact,
+            checked: !settings.skipDeleteArtifactConfirm,
+            onChange: () =>
+              updateSettings({ skipDeleteArtifactConfirm: !settings.skipDeleteArtifactConfirm })
+          }
+        ]
+      : [])
   ].filter((row) => matchesSettingsSearch(query, row))
   if (rows.length === 0) {
     return null

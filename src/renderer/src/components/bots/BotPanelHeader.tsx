@@ -37,6 +37,7 @@ import { useBotStatusWorkerWorkspaces } from './use-bot-worker-statuses'
 import { useBotUsageLimitStops } from './use-bot-usage-limit-stops'
 import { UsageLimitStopMark } from './BotUsageLimitMark'
 import { folderWorkspaceKey } from '../../../../shared/workspace/identity/workspace-scope'
+import { isSynapseCloudUiEnabled } from '../../../../shared/feature-gates/synapse-account-ui'
 
 type BotNowCounts = Pick<BotNow, 'needsYou' | 'working'>
 
@@ -250,6 +251,7 @@ function BotPanelHeaderActions({
   const t = useTranslate()
   const moreLabel = t('bots.panel.more', 'More')
   const { sharing, setSharing, sharingOffered } = useBotPanelSharing()
+  const botSharingEnabled = isSynapseCloudUiEnabled('botSharing')
   return (
     <>
       <Tooltip>
@@ -283,7 +285,7 @@ function BotPanelHeaderActions({
             </TooltipContent>
           </Tooltip>
           <DropdownMenuContent align="end">
-            {sharingOffered ? (
+            {botSharingEnabled && sharingOffered ? (
               <DropdownMenuItem onSelect={() => setSharing('people')}>
                 <UserPlus />
                 {t('bots.teamShare.shareWithTeammates', 'Share with teammates…')}
@@ -299,12 +301,14 @@ function BotPanelHeaderActions({
               {bot.paused ? <Play /> : <Pause />}
               {bot.paused ? t('bots.row.resume', 'Resume bot') : t('bots.row.pause', 'Pause bot')}
             </DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => setSharing('copy')}>
-              <Share2 />
-              {sharingOffered
-                ? t('bots.share.shareCopy', 'Send a copy…')
-                : t('bots.share.shareBot', 'Share bot…')}
-            </DropdownMenuItem>
+            {botSharingEnabled ? (
+              <DropdownMenuItem onSelect={() => setSharing('copy')}>
+                <Share2 />
+                {sharingOffered
+                  ? t('bots.share.shareCopy', 'Send a copy…')
+                  : t('bots.share.shareBot', 'Share bot…')}
+              </DropdownMenuItem>
+            ) : null}
             {folderPath ? (
               <>
                 <DropdownMenuSeparator />

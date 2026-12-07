@@ -1,6 +1,7 @@
 import type { UISlice, UISliceGet, UISliceSet } from './ui-slice-contract'
 import { isSettingsNavigationTarget } from '../../../components/settings/navigation/settings-navigation-types'
 import { isFloatingWorkspaceInSettings } from '../../../../../shared/settings/floating-workspace-cohort'
+import { isSynapseCloudUiEnabled } from '../../../../../shared/feature-gates/synapse-account-ui'
 
 export function createUiSettingsActions(set: UISliceSet, get: UISliceGet): Partial<UISlice> {
   return {
@@ -28,6 +29,15 @@ export function createUiSettingsActions(set: UISliceSet, get: UISliceGet): Parti
       }
       // New profiles never get this section, so a link to it falls back to the default section.
       if (target.pane === 'floating-workspace' && !isFloatingWorkspaceInSettings(get().settings)) {
+        set({ settingsNavigationTarget: null })
+        return
+      }
+      if (
+        (target.pane === 'orca-account' && !isSynapseCloudUiEnabled('accountSettings')) ||
+        (target.pane === 'artifacts' && !isSynapseCloudUiEnabled('artifactSharing')) ||
+        (target.pane === 'share-skills' && !isSynapseCloudUiEnabled('skillSharing')) ||
+        (target.pane === 'shared-links' && !isSynapseCloudUiEnabled('botSharing'))
+      ) {
         set({ settingsNavigationTarget: null })
         return
       }

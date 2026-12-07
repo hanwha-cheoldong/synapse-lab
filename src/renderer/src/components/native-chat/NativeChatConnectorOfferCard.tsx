@@ -31,6 +31,7 @@ import { useOrcaCloudNeedsSignIn } from '../bots/orca-cloud-signed-out'
 import { BotConnectorsHostNotice, useServerNoticeState } from '../bots/BotConnectorsHostNotice'
 import { useBotHostLabel } from '../bots/use-bot-host-label'
 import { GhSignedOutLine, useGhSignedOutHost } from '../bots/github/GhSignedOutLine'
+import { isSynapseCloudUiEnabled } from '../../../../shared/feature-gates/synapse-account-ui'
 
 type OfferProps = {
   bot: Bot
@@ -249,9 +250,18 @@ export function NativeChatConnectorOfferCard({
   messageId: string
   /** The host's line, for a bot this window doesn't list. */
   fallback: string
-}): React.JSX.Element {
+}): React.JSX.Element | null {
   // The bot on the host this chat runs on: ids are random per host, so another host's may match.
   const { bot } = useCardBot(offer.botId)
+  if (!offer.signIn && offer.source === 'google') {
+    if (!bot) {
+      return <p className="text-sm text-chat-foreground-faint">{fallback}</p>
+    }
+    return <NativeChatGoogleOfferCard bot={bot} messageId={messageId} />
+  }
+  if (!isSynapseCloudUiEnabled('botCloudConnectors')) {
+    return null
+  }
   if (!bot) {
     return <p className="text-sm text-chat-foreground-faint">{fallback}</p>
   }

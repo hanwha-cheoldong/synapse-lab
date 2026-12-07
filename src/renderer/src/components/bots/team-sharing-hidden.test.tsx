@@ -4,6 +4,10 @@
 // filters stay hidden, whatever share list is stored; switching off live takes them away.
 import { act, cleanup, fireEvent, render, renderHook, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+vi.mock('../../../../shared/feature-gates/synapse-account-ui', () => ({
+  SYNAPSE_CLOUD_UI_ENABLED: true,
+  isSynapseCloudUiEnabled: () => true
+}))
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { ConfirmationDialogProvider } from '@/components/dismiss/confirmation/confirmation-dialog'
 import { BotsSettingsPane } from '@/components/settings/bots/BotsSettingsPane'

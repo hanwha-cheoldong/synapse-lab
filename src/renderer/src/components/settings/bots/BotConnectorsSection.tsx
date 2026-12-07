@@ -7,7 +7,8 @@ import {
   type BotConnectorEntry,
   useBotConnectorInventory
 } from '@/components/bots/bot-connector-entries'
-import { ACCOUNT_CONNECTORS } from '@/components/bots/bot-connectors'
+import { ACCOUNT_CONNECTORS, isVisibleBotConnector } from '@/components/bots/bot-connectors'
+import { isSynapseCloudUiEnabled } from '../../../../../shared/feature-gates/synapse-account-ui'
 import {
   BotComposioAppRow,
   BotComposioProblemRow
@@ -95,16 +96,24 @@ function NoConnectors({ bot, onAdd }: { bot: Bot; onAdd: (() => void) | null }):
   return (
     <div className="flex flex-col items-center gap-3 px-4 py-8 text-center">
       <div className="flex gap-2">
-        {ACCOUNT_CONNECTORS.filter((connector) => connector.available).map((connector) => (
+        {ACCOUNT_CONNECTORS.filter(
+          (connector) => connector.available && isVisibleBotConnector(connector)
+        ).map((connector) => (
           <BotAppBrandLogo key={connector.id} app={connector} />
         ))}
       </div>
       <p className="max-w-64 text-xs leading-5 text-muted-foreground">
-        {t(
-          'bots.connectors.emptyNote',
-          'Let people reach {{name}} in Slack, GitHub and Linear, and let it work in your Google and other apps.',
-          { name: bot.name }
-        )}
+        {isSynapseCloudUiEnabled('botCloudConnectors')
+          ? t(
+              'bots.connectors.emptyNote',
+              'Let people reach {{name}} in Slack, GitHub and Linear, and let it work in your Google and other apps.',
+              { name: bot.name }
+            )
+          : t(
+              'bots.connectors.emptyNoteLocal',
+              'Let {{name}} work in your Google and other apps.',
+              { name: bot.name }
+            )}
       </p>
       {onAdd ? (
         <Button size="sm" onClick={onAdd}>
@@ -177,7 +186,9 @@ export function BotConnectorsSection({
   const webhooks = useWebhooksConnector(bot)
   const inventory = useBotConnectorInventory(bot, 'apps')
   const entries = inventory.entries.filter(
-    (entry) => entry.kind !== 'webhooks' || webhooks === 'added'
+    (entry) =>
+      (entry.kind === 'google' || isSynapseCloudUiEnabled('botCloudConnectors')) &&
+      (entry.kind !== 'webhooks' || webhooks === 'added')
   )
   const page = useBotConnectorPage(
     bot,
@@ -218,7 +229,9 @@ export function BotConnectorsSection({
               page={page}
               notices={
                 <>
-                  <BotCloudSignInNotice bot={bot} webhooks={webhooks === 'added'} />
+                  {isSynapseCloudUiEnabled('botCloudConnectors') ? (
+                    <BotCloudSignInNotice bot={bot} webhooks={webhooks === 'added'} />
+                  ) : null}
                   <BotConnectorsHostNotice bot={bot} />
                 </>
               }

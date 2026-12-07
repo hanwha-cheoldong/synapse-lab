@@ -1,6 +1,7 @@
 import { getAutomaticUpdatesSettingCopy } from '../updates/automatic-updates-copy'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { getGeneralConfirmationSearchEntries } from './general-confirmations-search'
+import { isSynapseCloudUiEnabled } from '../../../../../shared/feature-gates/synapse-account-ui'
 import { getGeneralSubPageTitle } from './general-sub-pages'
 import { GENERAL_SETTING_ANCHORS, generalSetting } from './general-setting-anchors'
 import type { SettingsSearchEntry } from '../search/settings-search'
@@ -223,7 +224,12 @@ export function getGeneralPaneSearchEntries(
   return [
     ...getGeneralWorkspaceSearchEntries(),
     ...getGeneralNavigationSearchEntries(),
-    ...Object.values(getGeneralConfirmationSearchEntries()),
+    ...Object.values(getGeneralConfirmationSearchEntries()).filter(
+      (entry) =>
+        isSynapseCloudUiEnabled('artifactSharing') ||
+        !('id' in entry) ||
+        entry.id !== 'general-skip-delete-artifact-confirm'
+    ),
     ...getGeneralDestinationSearchEntries(),
     ...(options.includeProjectRuntime === false ? [] : getGeneralProjectRuntimeSearchEntries()),
     ...getGeneralEditorSearchEntries(),

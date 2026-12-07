@@ -17,6 +17,7 @@ import { useIntlLocale, useTranslate, type Translate } from '@/i18n/use-translat
 import { formatClipboardFilePath } from '@/lib/clipboard/clipboard-file-path'
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import type { DiscoveredSkill, SkillProvider } from '../../../../../shared/skills/discovery/skills'
+import { isSynapseCloudUiEnabled } from '../../../../../shared/feature-gates/synapse-account-ui'
 import { sourceKindLabel } from '../presentation/skill-display-labels'
 import {
   SkillRowContextActions,
@@ -111,13 +112,17 @@ export function SkillRow({
       icon: <Info />,
       onSelect: onOpenDetail
     },
-    {
-      key: 'share',
-      label: t('auto.components.skills.SkillCard.d25a1b8ae6', 'Share skill'),
-      icon: <Share2 />,
-      disabled: !shareable,
-      onSelect: onShare
-    },
+    ...(isSynapseCloudUiEnabled('skillSharing')
+      ? [
+          {
+            key: 'share',
+            label: t('auto.components.skills.SkillCard.d25a1b8ae6', 'Share skill'),
+            icon: <Share2 />,
+            disabled: !shareable,
+            onSelect: onShare
+          }
+        ]
+      : []),
     {
       key: 'reveal',
       label: t('auto.components.skills.SkillsPage.dc4c3328ee', 'Reveal file'),

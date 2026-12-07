@@ -14,6 +14,7 @@ import { WorkspaceCleanupSettingsPane } from '../workspace-cleanup/WorkspaceClea
 import { getWorkspaceCleanupSettingsSearchParts } from '../workspace-cleanup/workspace-cleanup-settings-search'
 import { useBotSettingsAccounts, useBotSettingsComputers } from './bot-settings-computers'
 import { BotAccountGroup, BotComputerGroup } from './BotSettingsGroups'
+import { isSynapseCloudUiEnabled } from '../../../../../shared/feature-gates/synapse-account-ui'
 
 /** The bots switch and this computer's bot settings, then each Orca account and each computer with bots. */
 export function BotsSettingsPane({
@@ -104,9 +105,11 @@ export function BotsSettingsPane({
       ) : null}
       {enabled ? (
         <div className="space-y-6">
-          {accounts.map((account) => (
-            <BotAccountGroup key={account.email ?? ''} account={account} />
-          ))}
+          {isSynapseCloudUiEnabled('botCloudConnectors')
+            ? accounts.map((account) => (
+                <BotAccountGroup key={account.email ?? ''} account={account} />
+              ))
+            : null}
           {computers.map((computer) => (
             <BotComputerGroup key={computer.hostId} computer={computer} />
           ))}

@@ -1,5 +1,9 @@
 // @vitest-environment happy-dom
-import { afterEach, beforeEach, expect, it } from 'vitest'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+vi.mock('../../../../shared/feature-gates/synapse-account-ui', () => ({
+  SYNAPSE_CLOUD_UI_ENABLED: true,
+  isSynapseCloudUiEnabled: () => true
+}))
 import { useAppStore } from '@/store/index'
 import type { AppState } from '@/store/types'
 import { TOGGLE_WORKSPACE_BOARD_EVENT } from '@/components/sidebar/workspace-board/surface/useWorkspaceBoardPanel'

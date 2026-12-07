@@ -16,6 +16,7 @@ import {
   type PreparedArtifactRequest
 } from './artifact-publish-flow'
 import { OrcaSignInButton, OrcaSignInWaitNotice } from '../orca-profiles/OrcaSignInProgress'
+import { isSynapseCloudUiEnabled } from '../../../../shared/feature-gates/synapse-account-ui'
 
 type PublishedLinkLookup = {
   key: string
@@ -23,17 +24,7 @@ type PublishedLinkLookup = {
   shareUrl: string | null
 }
 
-export function ArtifactPublishButton({
-  sourceKey,
-  createRequest,
-  className,
-  variant = 'ghost',
-  size = 'icon-sm',
-  disabled,
-  anchorRef,
-  open: controlledOpen,
-  onOpenChange
-}: {
+type ArtifactPublishButtonProps = {
   sourceKey: string
   createRequest: ArtifactRequestSource
   className?: string
@@ -48,7 +39,26 @@ export function ArtifactPublishButton({
       open: boolean
       onOpenChange: (open: boolean) => void
     }
-)): React.JSX.Element {
+)
+
+export function ArtifactPublishButton(props: ArtifactPublishButtonProps): React.JSX.Element | null {
+  if (!isSynapseCloudUiEnabled('artifactSharing')) {
+    return null
+  }
+  return <ArtifactPublishButtonInner {...props} />
+}
+
+function ArtifactPublishButtonInner({
+  sourceKey,
+  createRequest,
+  className,
+  variant = 'ghost',
+  size = 'icon-sm',
+  disabled,
+  anchorRef,
+  open: controlledOpen,
+  onOpenChange
+}: ArtifactPublishButtonProps): React.JSX.Element {
   const t = useTranslate()
   const [ownOpen, setOwnOpen] = useState(false)
   const open = controlledOpen ?? ownOpen

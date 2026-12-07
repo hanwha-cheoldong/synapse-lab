@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { Info, Loader2, RotateCw } from 'lucide-react'
 import { isOrcaAccountSelfDeleteAvailable } from '../../../../../shared/orca-profiles/account-deletion'
+import { isSynapseCloudUiEnabled } from '../../../../../shared/feature-gates/synapse-account-ui'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { useOrcaProfileAuthStatusRefresh } from '@/components/orca-profiles/use-orca-profile-auth-status-refresh'
@@ -28,7 +29,10 @@ export function AdvancedPane({ settings, updateSettings }: AdvancedPaneProps): R
   const t = useTranslate()
   const searchQuery = useAppStore((s) => s.settingsSearchQuery)
   const authStatus = useAppStore((s) => s.orcaProfileAuthStatus)
-  const showAccountDeletion = !isWebClientLocation() && isOrcaAccountSelfDeleteAvailable(authStatus)
+  const showAccountDeletion =
+    isSynapseCloudUiEnabled('accountSettings') &&
+    !isWebClientLocation() &&
+    isOrcaAccountSelfDeleteAvailable(authStatus)
   useOrcaProfileAuthStatusRefresh()
   const mountedRef = useMountedRef()
   const http1CompatibilityInitialRef = useRef(Boolean(settings.electronHttp1CompatibilityMode))

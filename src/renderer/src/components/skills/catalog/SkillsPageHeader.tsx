@@ -11,6 +11,7 @@ import {
 import { useTranslate } from '@/i18n/use-translate'
 import { SkillsSourcesPopover } from './SkillsSourcesPopover'
 import type { SkillSourceInventoryEntry } from './skill-source-inventory'
+import { isSynapseCloudUiEnabled } from '../../../../../shared/feature-gates/synapse-account-ui'
 
 export function SkillsPageHeader({
   skillCount,
@@ -78,21 +79,25 @@ export function SkillsPageHeader({
             busy={refreshing}
             onRefresh={onRefresh}
           />
-          <RailPageSecondaryButton
-            icon={<Share2 className="size-3.5" />}
-            label={shareLabel}
-            aria-label={shareLabel}
-            onClick={onStartShare}
-          />
+          {isSynapseCloudUiEnabled('skillSharing') ? (
+            <RailPageSecondaryButton
+              icon={<Share2 className="size-3.5" />}
+              label={shareLabel}
+              aria-label={shareLabel}
+              onClick={onStartShare}
+            />
+          ) : null}
           <RailPageMoreMenu>
             <DropdownMenuItem onSelect={onManageInstalls}>
               <History />
               {t('auto.components.skills.SkillsPage.c13b82793c', 'Manage installs')}
             </DropdownMenuItem>
-            <DropdownMenuItem onSelect={onOpenSharedLinks}>
-              <Link2 />
-              {t('auto.components.skills.SkillsPage.sharedLinks', 'Shared links')}
-            </DropdownMenuItem>
+            {isSynapseCloudUiEnabled('skillSharing') ? (
+              <DropdownMenuItem onSelect={onOpenSharedLinks}>
+                <Link2 />
+                {t('auto.components.skills.SkillsPage.sharedLinks', 'Shared links')}
+              </DropdownMenuItem>
+            ) : null}
             <Tooltip>
               <TooltipTrigger asChild>
                 <span className="pointer-events-auto block">
