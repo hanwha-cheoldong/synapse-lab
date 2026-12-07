@@ -12,9 +12,6 @@ export const PUSH_LIMITS = {
   clockSkewToleranceMs: 30_000,
   sessionTtlMs: 24 * 60 * 60 * 1000,
   notificationTtlSeconds: 5 * 60,
-  maxBadgeCount: 99_999,
-  // The desktop's push registration lease; a phone renews it while it uses that host.
-  registrationLeaseMs: 7 * 24 * 60 * 60 * 1000,
   // Rate-limit unauthenticated challenge/session writes before generating keys.
   unauthenticatedRequestsPerMinutePerIp: 30,
   authenticatedRequestsPerMinutePerIp: 6_000,
@@ -22,8 +19,8 @@ export const PUSH_LIMITS = {
 } as const
 
 export const PUSH_DEFAULTS = {
-  apnsTopic: 'com.hanwha.adehone.mobile',
-  androidChannelId: 'adehone-desktop'
+  apnsTopic: 'com.hanwha.synapselab.mobile',
+  androidChannelId: 'synapse-lab-desktop'
 } as const
 
 export const PUSH_HOST_FINGERPRINT_LENGTH = 16

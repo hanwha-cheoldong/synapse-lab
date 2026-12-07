@@ -62,8 +62,9 @@ function inCI(): boolean {
 
 export function resolveObservabilityConsent(): ObservabilityConsent {
   const dnt = envOn('DO_NOT_TRACK')
-  const orcaDisabled = envOn('ORCA_TELEMETRY_DISABLED')
-  const diagnosticsDisabled = envOn('ORCA_DIAGNOSTICS_DISABLED')
+  const orcaDisabled = envOn('SYNAPSE_LAB_TELEMETRY_DISABLED') || envOn('ORCA_TELEMETRY_DISABLED')
+  const diagnosticsDisabled =
+    envOn('SYNAPSE_LAB_DIAGNOSTICS_DISABLED') || envOn('ORCA_DIAGNOSTICS_DISABLED')
   const ci = inCI()
 
   if (ci) {

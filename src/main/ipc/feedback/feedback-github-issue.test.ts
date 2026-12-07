@@ -19,7 +19,8 @@ vi.mock('../../github/attachments/image-attachment-upload', () => ({
 }))
 
 import { submitFeedbackToGitHubIssue } from './feedback-github-issue'
-import { buildFeedbackNewIssueUrl } from '../../../shared/feedback/adehone-feedback-issue'
+import { buildFeedbackNewIssueUrl } from '../../../shared/feedback/synapse-lab-feedback-issue'
+import { SYNAPSE_LAB_VERSION } from '../../../shared/app-display-version'
 import {
   formatClientEnvironmentFooter,
   stripClientEnvironmentFooter
@@ -35,27 +36,28 @@ describe('submitFeedbackToGitHubIssue', () => {
     })
   })
 
-  it('creates an issue in hanwha-cheoldong/adehone with uploaded screenshots', async () => {
+  it('creates an issue in hanwha-cheoldong/synapse-lab with uploaded screenshots', async () => {
     uploadGitHubImageMock.mockResolvedValue({
       url: 'https://github.com/user-attachments/assets/abc-123'
     })
     ghExecFileAsyncMock.mockResolvedValue({
       stdout: JSON.stringify({
         number: 42,
-        html_url: 'https://github.com/hanwha-cheoldong/adehone/issues/42'
+        html_url: 'https://github.com/hanwha-cheoldong/synapse-lab/issues/42'
       }),
       stderr: ''
     })
 
     const result = await submitFeedbackToGitHubIssue({
-      feedback: 'Button is misaligned\nMore details\n\n---\nAdehone: 1.4.214\nOS: darwin (arm64)',
+      feedback:
+        'Button is misaligned\nMore details\n\n---\nSynapse Lab: 1.4.214\nOS: darwin (arm64)',
       images: [{ contentType: 'image/png', data: new Uint8Array([1, 2, 3]) }]
     })
 
     expect(result).toEqual({
       ok: true,
       issueNumber: 42,
-      issueUrl: 'https://github.com/hanwha-cheoldong/adehone/issues/42',
+      issueUrl: 'https://github.com/hanwha-cheoldong/synapse-lab/issues/42',
       imagesUploaded: 1,
       imagesFailedCount: 0
     })
@@ -65,7 +67,7 @@ describe('submitFeedbackToGitHubIssue', () => {
       'api',
       '-X',
       'POST',
-      'repos/hanwha-cheoldong/adehone/issues',
+      'repos/hanwha-cheoldong/synapse-lab/issues',
       '--input',
       '-'
     ])
@@ -88,7 +90,7 @@ describe('submitFeedbackToGitHubIssue', () => {
     ghExecFileAsyncMock.mockResolvedValue({
       stdout: JSON.stringify({
         number: 43,
-        html_url: 'https://github.com/hanwha-cheoldong/adehone/issues/43'
+        html_url: 'https://github.com/hanwha-cheoldong/synapse-lab/issues/43'
       }),
       stderr: ''
     })
@@ -101,7 +103,7 @@ describe('submitFeedbackToGitHubIssue', () => {
     expect(result).toEqual({
       ok: true,
       issueNumber: 43,
-      issueUrl: 'https://github.com/hanwha-cheoldong/adehone/issues/43',
+      issueUrl: 'https://github.com/hanwha-cheoldong/synapse-lab/issues/43',
       imagesUploaded: 0,
       imagesFailedCount: 1
     })
@@ -142,15 +144,17 @@ describe('submitFeedbackToGitHubIssue', () => {
   })
 })
 
-describe('Adehone feedback URL and environment footer', () => {
-  it('builds a hanwha-cheoldong/adehone new-issue URL and formats Adehone environment footer', () => {
+describe('Synapse Lab feedback URL and environment footer', () => {
+  it('builds a hanwha-cheoldong/synapse-lab new-issue URL and formats Synapse Lab environment footer', () => {
     const footer = formatClientEnvironmentFooter({
       appVersion: '1.4.214',
       platform: 'darwin',
       osRelease: '24.0.0',
       arch: 'arm64'
     })
-    expect(footer).toBe('---\nAdehone: 0.1.0 (Orca 1.4.214)\nOS: darwin 24.0.0 (arm64)')
+    expect(footer).toBe(
+      `---\nSynapse Lab: ${SYNAPSE_LAB_VERSION} (Orca 1.4.214)\nOS: darwin 24.0.0 (arm64)`
+    )
     expect(stripClientEnvironmentFooter(`Hello\n\n${footer}`)).toBe('Hello\n\n')
     expect(stripClientEnvironmentFooter('Hello\n\n---\nOrca: 1.4.214\nOS: darwin (arm64)')).toBe(
       'Hello\n\n'
@@ -158,9 +162,11 @@ describe('Adehone feedback URL and environment footer', () => {
 
     const parsed = new URL(buildFeedbackNewIssueUrl(`Hello world\n\n${footer}`))
     expect(`${parsed.origin}${parsed.pathname}`).toBe(
-      'https://github.com/hanwha-cheoldong/adehone/issues/new'
+      'https://github.com/hanwha-cheoldong/synapse-lab/issues/new'
     )
     expect(parsed.searchParams.get('title')).toBe('[Feedback]: Hello world')
-    expect(parsed.searchParams.get('body')).toContain('Adehone: 0.1.0 (Orca 1.4.214)')
+    expect(parsed.searchParams.get('body')).toContain(
+      `Synapse Lab: ${SYNAPSE_LAB_VERSION} (Orca 1.4.214)`
+    )
   })
 })

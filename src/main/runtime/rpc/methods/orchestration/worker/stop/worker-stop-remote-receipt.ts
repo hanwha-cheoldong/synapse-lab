@@ -31,7 +31,7 @@ export function remoteHelpers(
 ): Pick<WorkerStopReceipt, 'helpers' | 'helperWarning' | 'helperStopError'> {
   if (!status.capabilities?.includes(ORCHESTRATION_WORKER_STOP_HELPERS_RUNTIME_CAPABILITY)) {
     return {
-      helperWarning: `${serverName} runs an older Orca that leaves helpers this worker started there running; update it to stop them with the worker.`
+      helperWarning: `${serverName} runs an older Synapse Lab that leaves helpers this worker started there running; update it to stop them with the worker.`
     }
   }
   if (remote.helpers !== undefined && !Array.isArray(remote.helpers)) {

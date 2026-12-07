@@ -6,7 +6,7 @@ const capturedTemplates: Electron.MenuItemConstructorOptions[][] = []
 
 vi.mock('electron', () => ({
   app: {
-    name: 'Adehone',
+    name: 'Synapse Lab',
     getLocale: () => 'ko-KR'
   },
   BrowserWindow: {
@@ -33,7 +33,7 @@ const LOCALES_DIR = path.resolve(__dirname, '../../renderer/src/i18n/locales')
 function registerTestAppMenu(): Electron.MenuItemConstructorOptions[] {
   capturedTemplates.length = 0
   registerAppMenu({
-    appMenuLabel: 'Adehone',
+    appMenuLabel: 'Synapse Lab',
     onOpenSettings: vi.fn(),
     onOpenWorktreePalette: vi.fn(),
     onOpenSetupGuide: vi.fn(),
@@ -57,7 +57,7 @@ function registerTestAppMenu(): Electron.MenuItemConstructorOptions[] {
   return capturedTemplates.at(-1) ?? []
 }
 
-describe('registerAppMenu Adehone branding', () => {
+describe('registerAppMenu Synapse Lab branding', () => {
   const originalPlatform = process.platform
 
   beforeEach(() => {
@@ -69,7 +69,7 @@ describe('registerAppMenu Adehone branding', () => {
     await setMainUiLanguage('en')
   })
 
-  it('uses Adehone (not Orca) for Korean macOS pull-down menu about and hide items', async () => {
+  it('uses Synapse Lab (not Orca) for Korean macOS pull-down menu about and hide items', async () => {
     await setMainUiLanguage('ko')
     const template = registerTestAppMenu()
     const macAppMenu = template[0]
@@ -79,12 +79,12 @@ describe('registerAppMenu Adehone branding', () => {
     const hideItem = submenu.find((item) => item.role === 'hide')
     const quitItem = submenu.find((item) => item.role === 'quit')
 
-    expect(aboutItem?.label).toBe('Adehone 정보')
-    expect(hideItem?.label).toBe('Adehone 숨기기')
-    expect(quitItem?.label).toBe('Adehone 종료')
+    expect(aboutItem?.label).toBe('Synapse Lab 정보')
+    expect(hideItem?.label).toBe('Synapse Lab 숨기기')
+    expect(quitItem?.label).toBe('Synapse Lab 종료')
   })
 
-  it('uses Adehone (not Orca) for non-macOS Help about fallback', async () => {
+  it('uses Synapse Lab (not Orca) for non-macOS Help about fallback', async () => {
     Object.defineProperty(process, 'platform', { value: 'linux', configurable: true })
     await setMainUiLanguage('en')
     const template = registerTestAppMenu()
@@ -92,10 +92,10 @@ describe('registerAppMenu Adehone branding', () => {
     const submenu = Array.isArray(helpMenu?.submenu) ? helpMenu.submenu : []
     const aboutItem = submenu.find((item) => item.role === 'about')
 
-    expect(aboutItem?.label).toBe('About Adehone')
+    expect(aboutItem?.label).toBe('About Synapse Lab')
   })
 
-  it('keeps menu.about and menu.hide branded as Adehone across all locale catalogs', () => {
+  it('keeps menu.about and menu.hide branded as Synapse Lab across all locale catalogs', () => {
     for (const file of fs.readdirSync(LOCALES_DIR).sort()) {
       if (!file.endsWith('.json')) {
         continue
@@ -106,11 +106,11 @@ describe('registerAppMenu Adehone branding', () => {
           ? raw.menu
           : null
       if (menu && 'about' in menu && typeof menu.about === 'string') {
-        expect(menu.about, `${file} menu.about`).toContain('Adehone')
+        expect(menu.about, `${file} menu.about`).toContain('Synapse Lab')
         expect(menu.about, `${file} menu.about`).not.toMatch(/orca/i)
       }
       if (menu && 'hide' in menu && typeof menu.hide === 'string') {
-        expect(menu.hide, `${file} menu.hide`).toContain('Adehone')
+        expect(menu.hide, `${file} menu.hide`).toContain('Synapse Lab')
         expect(menu.hide, `${file} menu.hide`).not.toMatch(/orca/i)
       }
     }

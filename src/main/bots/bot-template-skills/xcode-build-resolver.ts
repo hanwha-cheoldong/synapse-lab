@@ -1,3 +1,5 @@
+import { ECC_LICENSE_FILES } from './ecc-license'
+
 export const SKILL = `---
 name: xcode-build-resolver
 description: Swift/Xcode build resolver and signing/entitlements specialist — surgical build error resolution, Swift 6 concurrency fixes, SPM/CocoaPods troubleshooting, and deployment target/secret guardrails.
@@ -33,3 +35,5 @@ Fix Swift compilation errors, Xcode build failures, SPM/CocoaPods dependency iss
 - Keep privacy usage descriptions (\`NSCameraUsageDescription\`, \`NSFaceIDUsageDescription\`, etc.) minimal and accurate, and audit \`*.entitlements\` diffs (\`keychain-access-groups\`, \`aps-environment\`, \`associated-domains\`).
 - Never commit \`.p12\`, \`.mobileprovision\`, \`AuthKey_*.p8\`, \`ExportOptions.plist\` secrets, or hardcoded API keys.
 `
+
+export const SKILL_FILES = ECC_LICENSE_FILES

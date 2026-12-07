@@ -1,7 +1,6 @@
 export const APP_ICON_OPTIONS = [
-  { id: 'classic', label: 'Classic Orca' },
-  { id: 'watercolor', label: 'Watercolor Orca' },
-  { id: 'blue', label: 'Blue Orca' }
+  { id: 'dark', label: 'Synapse Dark' },
+  { id: 'light', label: 'Synapse Light' }
 ] as const
 
 export type BuiltInAppIconId = (typeof APP_ICON_OPTIONS)[number]['id']
@@ -11,14 +10,26 @@ export const CUSTOM_APP_ICON_ID = 'custom'
 
 export type AppIconId = BuiltInAppIconId | typeof CUSTOM_APP_ICON_ID
 
-export const DEFAULT_APP_ICON_ID: BuiltInAppIconId = 'classic'
+export const DEFAULT_APP_ICON_ID: BuiltInAppIconId = 'dark'
+
+const LEGACY_APP_ICON_ID_MAP: Record<string, BuiltInAppIconId> = {
+  classic: 'dark',
+  blue: 'dark',
+  watercolor: 'light'
+}
 
 function isAppIconId(value: unknown): value is AppIconId {
   return value === CUSTOM_APP_ICON_ID || APP_ICON_OPTIONS.some((option) => option.id === value)
 }
 
 export function normalizeAppIconId(value: unknown): AppIconId {
-  return isAppIconId(value) ? value : DEFAULT_APP_ICON_ID
+  if (isAppIconId(value)) {
+    return value
+  }
+  if (typeof value === 'string' && value in LEGACY_APP_ICON_ID_MAP) {
+    return LEGACY_APP_ICON_ID_MAP[value]
+  }
+  return DEFAULT_APP_ICON_ID
 }
 
 export const CUSTOM_APP_ICON_MAX_BYTES = 10 * 1024 * 1024

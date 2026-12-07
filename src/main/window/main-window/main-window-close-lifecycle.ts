@@ -117,10 +117,10 @@ export function installMainWindowCloseLifecycle(args: {
     if (nativeSettings.getUI().trayMinimizeNoticeShown !== true) {
       try {
         new Notification({
-          title: 'Adehone',
+          title: 'Synapse Lab',
           body: translateMain(
             'tray.minimizeNotice.body',
-            'Adehone is still running in the system tray'
+            'Synapse Lab is still running in the system tray'
           )
         }).show()
       } catch {

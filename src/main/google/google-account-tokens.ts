@@ -116,7 +116,7 @@ export async function googleAccessToken(
   const record = await refreshGoogleAccount(email, deps)
   if (record.status !== 'connected' || !record.accessToken) {
     throw new GoogleAccountUnavailableError(
-      `${record.reason ?? 'Google access ended.'} Reconnect ${record.email} in Orca.`
+      `${record.reason ?? 'Google access ended.'} Reconnect ${record.email} in Synapse Lab.`
     )
   }
   return record.accessToken

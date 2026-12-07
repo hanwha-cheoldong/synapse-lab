@@ -1,11 +1,11 @@
 export const SKILL = `---
 name: electron-testing-proof
-description: How to prove an Adehone change works by running it, when a committed test is justified, and how to check the UI without showing windows. Use for any bug fix or feature before saying it works.
+description: How to prove an Synapse Lab change works by running it, when a committed test is justified, and how to check the UI without showing windows. Use for any bug fix or feature before saying it works.
 ---
 
 # Electron Testing and Proof
 
-Repository paths are relative to the Adehone workspace. Read "Tests are the exception" and "Electron UI Validation" in \`AGENTS.md\`; they win over this skill.
+Repository paths are relative to the Synapse Lab workspace. Read "Tests are the exception" and "Electron UI Validation" in \`AGENTS.md\`; they win over this skill.
 
 ## Prove by Running
 Pick the cheapest run that exercises the real behaviour: a CLI command, a script, a component screenshot, or the app. For a bug, show the failure before the fix and its absence after. Record the command, the environment, and what you observed.
@@ -22,7 +22,7 @@ While iterating, run only what you touched, with the commands in \`AGENTS.md\`.
 
 Rules:
 - Never show a window, bring it to the front, focus the app, or activate it through the OS.
-- Do not use computer-use to check Orca/Adehone UI.
+- Do not use computer-use to check Orca/Synapse Lab UI.
 - Native-focus and visible-window tests belong on an isolated display or CI, not the user's desktop.
 - Rebuild changed launch-policy code before running the app; an old build wrapper is not safe.
 - Use an isolated profile where the repository provides one, and close what you started.

@@ -16,6 +16,7 @@ import type {
   PluginMarketplaceInstallPreview
 } from '../catalog/plugin-marketplace-installer'
 import { marketplaceInstallOf } from '../catalog/plugin-marketplace-install-origin'
+import { installedCatalogSource } from '../../../shared/plugins/catalog/plugin-installed-catalog'
 import type { PluginMarketplaceService } from '../catalog/plugin-marketplace-service'
 import type {
   PluginMarketplaceListing,
@@ -218,13 +219,13 @@ export async function catalogUpdateCandidate(
 ): Promise<PluginCliInstallCandidate | PluginCliSettledCandidate> {
   const installed = marketplaceInstallOf(entry)
   const state = installed
-    ? (await catalogs.marketplace.listSources()).find((source) => source.id === installed.sourceId)
+    ? installedCatalogSource(installed.marketplace, await catalogs.marketplace.listSources())
     : undefined
   if (!installed || !state) {
     if (settleDropped) {
       return {
         status: 'pinned',
-        reason: 'Its catalog was removed from this Orca host, so it no longer updates.'
+        reason: 'Its catalog was removed from this Synapse Lab host, so it no longer updates.'
       }
     }
     throw installFailed(

@@ -2,12 +2,12 @@ import { ECC_LICENSE_FILES } from './ecc-license'
 
 export const SKILL = `---
 name: electron-code-review
-description: Severity-ranked review of Adehone changes for correctness, TypeScript, React, Electron boundaries, and repository rules. Use when reviewing a pull request or your own diff before reporting done.
+description: Severity-ranked review of Synapse Lab changes for correctness, TypeScript, React, Electron boundaries, and repository rules. Use when reviewing a pull request or your own diff before reporting done.
 ---
 
 # Electron Code Review
 
-Report findings; do not rewrite the code unless asked. Repository paths are relative to the Adehone workspace.
+Report findings; do not rewrite the code unless asked. Repository paths are relative to the Synapse Lab workspace.
 
 ## Scope
 - Compare against the real base: the pull request's base branch, or the base named by \`AGENTS.md\` or the task. Do not assume \`main\`.

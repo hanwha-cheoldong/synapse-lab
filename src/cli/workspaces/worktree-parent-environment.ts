@@ -13,7 +13,7 @@ import { getOptionalStringFlag } from '../arguments/flags'
 import { mayNameFolderWorkspace } from '../workspace-selection/folder-workspace-selector'
 import { isLocalEnvironmentSelector, LOCAL_ENVIRONMENT } from '../hosts/local-environment-selector'
 import { RuntimeClient } from '../runtime/client'
-import { RuntimeClientError } from '../runtime/connection/types'
+import { RuntimeClientError, type RuntimeCallOptions } from '../runtime/connection/types'
 import type { RuntimeRpcSuccess } from '../../shared/remote-runtime/rpc/runtime-rpc-envelope'
 import { quoteCliCommandArgument } from '../arguments/shell-command-quote'
 import { describeClientEnvironment, environmentLabel } from './workspace-address'
@@ -127,7 +127,7 @@ async function assertChildSavesCrossStoreParents(client: RuntimeClient): Promise
   const environment = await describeClientEnvironment(client)
   throw new RuntimeClientError(
     'incompatible_runtime',
-    `Update Orca in ${environmentLabel(environment)} to nest workspaces under a parent in another environment. Nothing was changed.`,
+    `Update Synapse Lab in ${environmentLabel(environment)} to nest workspaces under a parent in another environment. Nothing was changed.`,
     { environment: environment.id, requires: WORKTREE_CROSS_STORE_LINEAGE_RUNTIME_CAPABILITY }
   )
 }
@@ -223,7 +223,7 @@ export async function resolveCrossEnvironmentParent(
       ? ((await getOptionalParentSelector(flags, cwd, parentClient)) ?? raw)
       : raw
     const parent = await parentClient
-      .call<{ worktree: RuntimeWorktreeRecord }>('worktree.show', {
+      .call<{ worktree: RuntimeWorktreeRecord; botOwned?: true }>('worktree.show', {
         worktree: selector,
         ...(mayNameFolderWorkspace(selector) ? { matchFolderWorkspaces: true } : {})
       })
@@ -237,7 +237,7 @@ export async function resolveCrossEnvironmentParent(
     if (!installationId) {
       throw new RuntimeClientError(
         'incompatible_runtime',
-        `Update Orca in ${environment.name} so workspaces in other environments can name it as a parent. Nothing was changed.`,
+        `Update Synapse Lab in ${environment.name} so workspaces in other environments can name it as a parent. Nothing was changed.`,
         {
           environment: environment.route,
           requires: WORKTREE_CROSS_STORE_LINEAGE_RUNTIME_CAPABILITY
@@ -247,10 +247,10 @@ export async function resolveCrossEnvironmentParent(
     if (!ref) {
       throw new RuntimeClientError(
         'invalid_argument',
-        "Couldn't confirm the parent's workspace identity. Refresh it in the Orca app and try again."
+        "Couldn't confirm the parent's workspace identity. Refresh it in the Synapse Lab app and try again."
       )
     }
-    return ref
+    return parent.result.botOwned ? { ...ref, botOwned: true } : ref
   } catch (error) {
     throw unavailableError(error, environment)
   }
@@ -265,10 +265,13 @@ export async function callNamingParentEnvironment<
 >(
   client: RuntimeClient,
   method: 'worktree.create' | 'worktree.set',
-  params: Params
+  params: Params,
+  options?: RuntimeCallOptions
 ): Promise<RuntimeRpcSuccess<T>> {
   try {
-    return await client.call<T>(method, params)
+    return options
+      ? await client.call<T>(method, params, options)
+      : await client.call<T>(method, params)
   } catch (error) {
     const parentSelector = params.parentWorktree ?? params.parentWorkspace
     // A selector_* error here may be the child's own selector; only lineage codes name the parent.

@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs'
-import { mkdir, writeFile } from 'node:fs/promises'
+import { lstat, mkdir, readFile } from 'node:fs/promises'
 import { dirname, isAbsolute, join } from 'node:path'
 import { DEV_COMMAND_NAME, DEV_LAUNCHER_DIR } from '../installation/cli-install-constants'
 import {
@@ -7,6 +7,7 @@ import {
   isAbsoluteForPlatform
 } from '../command-paths/cli-install-path-format'
 import { quotePosixShellDoubleQuotedApostrophe } from '../../../shared/shell/launch/shell-argument-quoting'
+import { durableWriteTempPath, writeFileDurable } from '../../filesystem/durable-file-write'
 
 export async function ensureDevLauncher(args: {
   platform: NodeJS.Platform
@@ -35,32 +36,60 @@ export async function ensureDevLauncher(args: {
     args.platform === 'win32'
       ? buildWindowsDevLauncher(args.execPath, args.cliEntryPath, args.userDataPath)
       : buildUnixCliLauncher(args.execPath, args.cliEntryPath, args.userDataPath)
-  await writeFile(launcherPath, content, {
-    encoding: 'utf8',
-    mode: args.platform === 'win32' ? undefined : 0o755
-  })
+  await replaceDevLauncher(launcherPath, content)
   if (args.commandName === DEV_COMMAND_NAME && args.platform !== 'win32') {
     // Why: dev PTYs prepend this dir to PATH, so keep a local `orca` alias without claiming the global command.
-    await writeFile(join(dirname(launcherPath), 'orca'), content, {
-      encoding: 'utf8',
-      mode: 0o755
-    })
+    await replaceDevLauncher(join(dirname(launcherPath), 'orca'), content)
   }
   return launcherPath
+}
+
+// Why rename: CLI registration can leave a link to the installed launcher here; writing through it breaks that app's signature.
+function replaceDevLauncher(path: string, content: string): Promise<void> {
+  return writeFileDurable(durableWriteTempPath(path), path, content, 0o755)
+}
+
+// Dev folders vary by profile and checkout, so they are recognized by what the dev writers put in them.
+export async function isDevProfileCommand(commandPath: string): Promise<boolean> {
+  return (
+    (await isGeneratedDevLauncher(commandPath)) ||
+    (await isGeneratedDevLauncher(join(dirname(commandPath), DEV_COMMAND_NAME)))
+  )
+}
+
+async function isGeneratedDevLauncher(path: string): Promise<boolean> {
+  try {
+    // A link proves nothing: dev CLI registration links `orca-dev` into shared folders.
+    if (!(await lstat(path)).isFile()) {
+      return false
+    }
+    const content = await readFile(path, 'utf8')
+    if (content.includes('export ORCA_DEV_CLI_INVOCATION=1')) {
+      return true
+    }
+    const cliPath = extractManagedUnixLauncherTarget(content)
+    // Older packaged launchers share this format but run from app.asar.unpacked.
+    return cliPath !== null && !cliPath.includes('app.asar.unpacked')
+  } catch {
+    return false
+  }
 }
 
 export function buildUnixCliLauncher(
   execPathValue: string,
   cliEntryPath: string,
   userDataPath: string,
-  runtime: 'electron' | 'node' = 'electron'
+  runtime: 'electron' | 'node' | 'bun-compiled' = 'electron'
 ): string {
-  if (runtime === 'node') {
+  if (runtime === 'node' || runtime === 'bun-compiled') {
+    const bunModeLine = runtime === 'bun-compiled' ? '\nexport BUN_BE_BUN=1' : ''
+    // Prevent BUN_BE_BUN interpreter mode from autoloading cwd bunfig.toml preloads or .env files.
+    const bunSecurityFlags = runtime === 'bun-compiled' ? ' --config=/dev/null --no-env-file' : ''
     return `#!/usr/bin/env sh
 set -eu
-export ORCA_USER_DATA_PATH=${quotePosixShellDoubleQuotedApostrophe(userDataPath)}
-unset NODE_OPTIONS NODE_REPL_EXTERNAL_MODULE ELECTRON_RUN_AS_NODE
-exec ${quotePosixShellDoubleQuotedApostrophe(execPathValue)} ${quotePosixShellDoubleQuotedApostrophe(cliEntryPath)} "$@"
+export ORCA_USER_DATA_PATH=${quotePosixShellDoubleQuotedApostrophe(userDataPath)}${bunModeLine}
+unset BUN_OPTIONS NODE_OPTIONS NODE_REPL_EXTERNAL_MODULE ELECTRON_RUN_AS_NODE
+exec ${quotePosixShellDoubleQuotedApostrophe(execPathValue)}${bunSecurityFlags} ${quotePosixShellDoubleQuotedApostrophe(cliEntryPath)} "$@"
 `
   }
   return `#!/usr/bin/env bash
@@ -86,16 +115,18 @@ export function buildWindowsDevLauncher(
   userDataPath: string
 ): string {
   return `@echo off
-setlocal
+setlocal DisableDelayedExpansion
 set "ELECTRON=${escapeWindowsBatchValue(execPathValue)}"
 set "CLI=${escapeWindowsBatchValue(cliEntryPath)}"
 set "ORCA_USER_DATA_PATH=${escapeWindowsBatchValue(userDataPath)}"
+setlocal EnableDelayedExpansion
 if not defined ORCA_APP_EXECUTABLE (
-  set "ORCA_APP_EXECUTABLE=%ELECTRON%"
+  set "ORCA_APP_EXECUTABLE=!ELECTRON!"
   set "ORCA_APP_EXECUTABLE_NEEDS_APP_ROOT=1"
 )
-set "ORCA_NODE_OPTIONS=%NODE_OPTIONS%"
-set "ORCA_NODE_REPL_EXTERNAL_MODULE=%NODE_REPL_EXTERNAL_MODULE%"
+set "ORCA_NODE_OPTIONS=!NODE_OPTIONS!"
+set "ORCA_NODE_REPL_EXTERNAL_MODULE=!NODE_REPL_EXTERNAL_MODULE!"
+setlocal DisableDelayedExpansion
 set NODE_OPTIONS=
 set NODE_REPL_EXTERNAL_MODULE=
 set ELECTRON_RUN_AS_NODE=1
@@ -105,7 +136,7 @@ set ELECTRON_RUN_AS_NODE=1
 
 export function buildWindowsForwarder(launcherPath: string): string {
   return `@echo off
-setlocal
+setlocal DisableDelayedExpansion
 set "ORCA_LAUNCHER=${escapeWindowsBatchValue(launcherPath)}"
 "%ORCA_LAUNCHER%" %*
 `

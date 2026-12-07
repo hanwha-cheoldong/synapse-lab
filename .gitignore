@@ -106,9 +106,8 @@ docs/**
 !docs/styleguide/**
 !docs/agents-md-refs/
 !docs/agents-md-refs/**
-!docs/agent-skill-sharing-implementation-checklist.md
 !docs/mobile-terminal-shortcut-bar.md
-!docs/ADEHONE_REBRANDING_GUIDE.md
+!docs/SYNAPSE_LAB_REBRANDING_GUIDE.md
 
 .stably/*
 !.stably/docs/

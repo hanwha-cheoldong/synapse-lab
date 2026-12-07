@@ -26,6 +26,7 @@ export type CloseWith = (
 ) => Promise<boolean>
 
 export function useOnboardingFlowActions({
+  canNavigate,
   isFinalStep,
   busyLabel,
   setBusyLabel,
@@ -100,6 +101,7 @@ export function useOnboardingFlowActions({
   const next = useCallback(
     async (advancedVia: 'button' | 'keyboard' = 'button') => {
       if (
+        !canNavigate() ||
         nextInFlightRef.current ||
         busyLabel ||
         (currentStep.id === 'starter_bots' && starterBotsLoading)
@@ -113,7 +115,7 @@ export function useOnboardingFlowActions({
         : undefined
       try {
         const result = await persistCurrentStep()
-        if (result.ok) {
+        if (result.ok && canNavigate()) {
           trackCurrentStepCompleted(advancedVia)
           if (isFinalStep) {
             setBusyLabel(
@@ -149,7 +151,9 @@ export function useOnboardingFlowActions({
               )
             }
           }
-          setStepIndex(nextIndex)
+          if (canNavigate()) {
+            setStepIndex(nextIndex)
+          }
         }
       } finally {
         setBusyLabel(null)
@@ -158,6 +162,7 @@ export function useOnboardingFlowActions({
     },
     [
       busyLabel,
+      canNavigate,
       complete,
       currentStep.id,
       currentStep.stepNumber,
@@ -176,7 +181,7 @@ export function useOnboardingFlowActions({
   )
 
   const setUpLater = useCallback(async () => {
-    if (nextInFlightRef.current || busyLabel || isFinalStep) {
+    if (!canNavigate() || nextInFlightRef.current || busyLabel || isFinalStep) {
       return
     }
     nextInFlightRef.current = true
@@ -205,6 +210,7 @@ export function useOnboardingFlowActions({
       })
       if (
         !preferencesSaved ||
+        !canNavigate() ||
         !(await complete(workspaceExecutionHostId, 'workspace', agent, true))
       ) {
         return
@@ -235,6 +241,7 @@ export function useOnboardingFlowActions({
     }
   }, [
     busyLabel,
+    canNavigate,
     complete,
     consumeStepDurationMs,
     currentStep.id,
@@ -254,6 +261,7 @@ export function useOnboardingFlowActions({
   ])
 
   const dismissOnboarding = useOnboardingDismiss({
+    canNavigate,
     inFlightRef: nextInFlightRef,
     busyLabel,
     setBusyLabel,
@@ -265,14 +273,18 @@ export function useOnboardingFlowActions({
   })
 
   const back = useCallback(() => {
-    setStepIndex((index) => resolveStepIndex(index - 1, skipOptions, 'backward'))
-  }, [setStepIndex, skipOptions])
+    if (canNavigate()) {
+      setStepIndex((index) => resolveStepIndex(index - 1, skipOptions, 'backward'))
+    }
+  }, [canNavigate, setStepIndex, skipOptions])
 
   const jumpToStep = useCallback(
     (idx: number) => {
-      setStepIndex(resolveStepIndex(idx, skipOptions, idx < stepIndex ? 'backward' : 'forward'))
+      if (canNavigate()) {
+        setStepIndex(resolveStepIndex(idx, skipOptions, idx < stepIndex ? 'backward' : 'forward'))
+      }
     },
-    [setStepIndex, skipOptions, stepIndex]
+    [canNavigate, setStepIndex, skipOptions, stepIndex]
   )
 
   return { next, setUpLater, dismissOnboarding, back, jumpToStep }

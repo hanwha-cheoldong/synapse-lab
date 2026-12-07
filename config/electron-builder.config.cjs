@@ -1,6 +1,7 @@
 const {
   chmodSync,
   existsSync,
+  lstatSync,
   readdirSync,
   readFileSync,
   rmSync,
@@ -22,6 +23,9 @@ const {
   verifyPackagedMacTerminalHostBoots
 } = require('./scripts/desktop-distribution/runtime-verification/verify-packaged-daemon-entry.cjs')
 const {
+  verifyPackagedMainChunks
+} = require('./scripts/desktop-distribution/runtime-verification/verify-packaged-main-chunks.cjs')
+const {
   buildMacTerminalHost,
   macTerminalHostSignIgnore,
   verifyMacTerminalHost
@@ -36,6 +40,7 @@ const {
   readPackage,
   verifyPackagedMainRuntimeDeps
 } = require('./packaged-runtime-node-modules.cjs')
+const { minifyPackagedRuntimeNodeModules } = require('./minify-packaged-runtime-node-modules.cjs')
 const { copyPackagedTranscribeCpp } = require('./packaged-transcribe-cpp.cjs')
 const {
   assertNoWindowsExecutablesInRuntimeNodeModules
@@ -58,6 +63,9 @@ const {
   writeMacBuildCompatibility
 } = require('./scripts/desktop-distribution/macos/mac-build-compatibility.cjs')
 const {
+  createUpdateManifestReleaseInfo
+} = require('./scripts/release/publication/update-manifest-release-info.cjs')
+const {
   MOBILE_WEB_BUNDLE_DIR,
   assertMobileWebBundleBuilt
 } = require('./scripts/desktop-distribution/runtime-verification/verify-packaged-mobile-web-bundle.cjs')
@@ -79,10 +87,14 @@ const {
   verifyPackagedWindowsNodePty
 } = require('./scripts/desktop-distribution/runtime-verification/verify-packaged-node-pty-job-ownership.cjs')
 const {
+  assertPackagedWindowsRegistryAddon
+} = require('./scripts/native-build/windows/windows-registry-contract.cjs')
+const {
   assertOrcadTemplateBuilt,
   finalizePackagedOrcadTemplate,
   orcadTemplateExtraResource,
   orcadTemplateNodeModulesExtraResource,
+  orcadTemplateMacEntitlements,
   orcadTemplateMacSignIgnore
 } = require('./scripts/orcad-distribution/template/packaged-orcad-template.cjs')
 const {
@@ -117,6 +129,9 @@ const {
 const {
   buildMacNativeAddon
 } = require('./scripts/desktop-distribution/macos/build-macos-native-addon.cjs')
+const {
+  thinMacFatResourceBinaries
+} = require('./scripts/desktop-distribution/macos/thin-macos-fat-binaries.cjs')
 
 // Dev channels need release bundle ID/signature/notarization so Squirrel.Mac accepts updates and macOS retains app identity.
 const isMacHourly = process.env.ORCA_MAC_HOURLY === '1'
@@ -143,13 +158,13 @@ const devChannelBuildVersion = isHourlyChannel
       : undefined
 // Separate dev-channel repos: 24 hourly tags/day would evict stable/RC from the ten-entry release feed; isolate adhoc/daily from hourly subscribers too.
 const devChannelRepo = isHourlyChannel
-  ? 'adehone-hourly'
+  ? 'synapse-lab-hourly'
   : isDailyChannel
-    ? 'adehone-daily'
+    ? 'synapse-lab-daily'
     : isAdhocChannel
-      ? 'adehone-adhoc'
+      ? 'synapse-lab-adhoc'
       : null
-const appId = 'com.hanwha.adehone'
+const appId = 'com.hanwha.synapselab'
 const featureWallResources = {
   from: 'resources/onboarding/feature-wall',
   to: 'onboarding/feature-wall'
@@ -193,6 +208,24 @@ const emojiShortcodeDatasetResource = {
 }
 // The native dependency rebuild runs after beforePack and replaces node-pty/build.
 const journalFileLockBuildDir = 'native/journal-file-lock/.build'
+const orcaSidecarBuildDir = 'native/orca-sidecar/.build'
+const orcaTerminalHostBuildDir = 'native/orca-terminal-host/.build'
+function createPlatformRustHelperResources(platform) {
+  const exe = platform === 'win32' ? '.exe' : ''
+  return [
+    {
+      from: `${orcaSidecarBuildDir}/${platform}-\${arch}`,
+      to: 'bin',
+      filter: [`orca-sidecar${exe}`]
+    },
+    {
+      from: `${orcaTerminalHostBuildDir}/${platform}-\${arch}`,
+      to: 'bin',
+      filter: [`orca-terminal-host${exe}`]
+    }
+  ]
+}
+
 const commonExtraResources = [
   {
     from: `${journalFileLockBuildDir}/\${arch}`,
@@ -258,29 +291,29 @@ const windowsRuntimeResources = existsSync(
 // Shared with the terminal host helper so its purpose strings cannot drift from the app's.
 const macUsageDescriptions = {
   NSAppleEventsUsageDescription:
-    'Adehone allows terminal-launched developer tools to automate local apps when you request it.',
+    'Synapse Lab allows terminal-launched developer tools to automate local apps when you request it.',
   NSBluetoothAlwaysUsageDescription:
-    'Adehone allows terminal-launched developer tools to access Bluetooth devices when you request it.',
+    'Synapse Lab allows terminal-launched developer tools to access Bluetooth devices when you request it.',
   NSBluetoothPeripheralUsageDescription:
-    'Adehone allows terminal-launched developer tools to access Bluetooth devices when you request it.',
+    'Synapse Lab allows terminal-launched developer tools to access Bluetooth devices when you request it.',
   NSCalendarsUsageDescription:
-    'Adehone allows terminal-launched developer tools to access your calendars when you request it.',
+    'Synapse Lab allows terminal-launched developer tools to access your calendars when you request it.',
   NSCalendarsFullAccessUsageDescription:
-    'Adehone allows terminal-launched developer tools to access your calendars when you request it.',
+    'Synapse Lab allows terminal-launched developer tools to access your calendars when you request it.',
   NSCameraUsageDescription: "Application requests access to the device's camera.",
   NSContactsUsageDescription:
-    'Adehone allows terminal-launched developer tools to access your contacts when you request it.',
+    'Synapse Lab allows terminal-launched developer tools to access your contacts when you request it.',
   NSLocationUsageDescription:
-    'Adehone allows terminal-launched developer tools to access location when you request it.',
+    'Synapse Lab allows terminal-launched developer tools to access location when you request it.',
   NSLocalNetworkUsageDescription:
-    'Adehone allows terminal-launched developer tools to discover and connect to local development servers when you request it.',
+    'Synapse Lab allows terminal-launched developer tools to discover and connect to local development servers when you request it.',
   NSMicrophoneUsageDescription: "Application requests access to the device's microphone.",
   NSRemindersUsageDescription:
-    'Adehone allows terminal-launched developer tools to access your reminders when you request it.',
+    'Synapse Lab allows terminal-launched developer tools to access your reminders when you request it.',
   NSRemindersFullAccessUsageDescription:
-    'Adehone allows terminal-launched developer tools to access your reminders when you request it.',
+    'Synapse Lab allows terminal-launched developer tools to access your reminders when you request it.',
   NSAudioCaptureUsageDescription:
-    'Adehone allows terminal-launched developer tools to capture desktop audio when you request it.',
+    'Synapse Lab allows terminal-launched developer tools to capture desktop audio when you request it.',
   NSBonjourServices: ['_http._tcp', '_https._tcp'],
   ...MACOS_FOLDER_USAGE_DESCRIPTIONS
 }
@@ -290,8 +323,9 @@ const ORCA_MAC_TEAM_ID = process.env.APPLE_TEAM_ID?.trim() || '6CX3WHS9HZ'
 /** @type {import('electron-builder').Configuration} */
 module.exports = {
   appId,
-  productName: 'Adehone',
+  productName: 'Synapse Lab',
   protocols: [{ name: 'Orca', schemes: ['orca'] }],
+  releaseInfo: createUpdateManifestReleaseInfo(),
   toolsets: { appimage: '1.0.3' },
   ...(devChannelBuildVersion
     ? { extraMetadata: { version: devChannelBuildVersion } }
@@ -353,6 +387,8 @@ module.exports = {
     '!out/electron-dev{,/**/*}',
     '!out/native{,/**/*}',
     '!out/packages{,/**/*}',
+    // The e2e harness's unsigned socket owner helper must never ship.
+    '!out/e2e-native{,/**/*}',
     // extraResources already ships relay; duplicating it in asar added 14MB and let script-heuristic quarantine gut the whole archive (#20966/#20972).
     '!out/relay{,/**/*}',
     '!electron.vite.config.{js,ts,mjs,cjs}',
@@ -397,6 +433,7 @@ module.exports = {
     'out/main/copilot/**',
     'out/main/cursor/**',
     'out/main/droid/**',
+    'out/main/gemini/**',
     'out/main/gitlab/projects/project-ref-parser.js',
     'out/main/grok/**',
     'out/main/hermes/**',
@@ -419,6 +456,7 @@ module.exports = {
     'out/main/backend/node-service-environment.js',
     'out/main/mcp-servers/agent-files/mcp-connect-bridge.js',
     'out/main/daemon-entry.js',
+    'out/main/daemon-relay-entry.js',
     'out/main/session-scanner-service-entry.js',
     'out/main/wsl-transcript-fs-process-entry.js',
     'out/main/foreign-sqlite-reader-entry.js',
@@ -435,7 +473,10 @@ module.exports = {
     'out/main/orcad/orcad-local-serve-selection-entry.js',
     'out/main/orcad/instance-lock/orcad-stale-lock-reclaim.js',
     'out/main/orcad/profile-state/orcad-host-identity-reset.js',
-    'out/main/chunks/**',
+    'out/main/managed-server/orcad-serve-update-runtime.js',
+    // Unpack plain-Node/CLI/daemon shared chunks and non-JS ?asset&asarUnpack assets; desktop main JS chunks stay inside app.asar.
+    'out/main/chunks/node-*.js',
+    'out/main/chunks/!(*.js)',
     'out/renderer/**',
     'out/mobile-web/**',
     'resources/**'
@@ -467,16 +508,64 @@ module.exports = {
     if (context.electronPlatformName !== 'win32') {
       ensureProviderExec(context.electronPlatformName, context.arch)
     }
-    return import('./scripts/native-build/build-journal-file-lock.mjs').then(
-      ({ buildJournalFileLock }) => {
-        const lockName =
-          context.electronPlatformName === 'win32' ? 'journal-file-lock.exe' : 'journal-file-lock'
+    return Promise.all([
+      import('./scripts/native-build/build-journal-file-lock.mjs').then(
+        ({ buildJournalFileLock }) => {
+          const lockName =
+            context.electronPlatformName === 'win32' ? 'journal-file-lock.exe' : 'journal-file-lock'
+          const arch = normalizeElectronArchitecture(context.arch)
+          buildJournalFileLock(
+            join(__dirname, '..', journalFileLockBuildDir, arch, lockName),
+            arch,
+            {
+              glibcFloor: context.electronPlatformName === 'linux' ? 'desktop' : false
+            }
+          )
+        }
+      ),
+      import('./scripts/native-build/build-orca-sidecar.mjs').then(({ buildOrcaSidecar }) => {
+        const sidecarName =
+          context.electronPlatformName === 'win32' ? 'orca-sidecar.exe' : 'orca-sidecar'
         const arch = normalizeElectronArchitecture(context.arch)
-        buildJournalFileLock(join(__dirname, '..', journalFileLockBuildDir, arch, lockName), arch, {
-          glibcFloor: context.electronPlatformName === 'linux' ? 'desktop' : false
-        })
-      }
-    )
+        buildOrcaSidecar(
+          join(
+            __dirname,
+            '..',
+            orcaSidecarBuildDir,
+            `${context.electronPlatformName}-${arch}`,
+            sidecarName
+          ),
+          arch,
+          {
+            platform: context.electronPlatformName,
+            optional: true
+          }
+        )
+      }),
+      import('./scripts/native-build/build-orca-terminal-host.mjs').then(
+        ({ buildOrcaTerminalHost }) => {
+          const binName =
+            context.electronPlatformName === 'win32'
+              ? 'orca-terminal-host.exe'
+              : 'orca-terminal-host'
+          const arch = normalizeElectronArchitecture(context.arch)
+          buildOrcaTerminalHost(
+            join(
+              __dirname,
+              '..',
+              orcaTerminalHostBuildDir,
+              `${context.electronPlatformName}-${arch}`,
+              binName
+            ),
+            arch,
+            {
+              platform: context.electronPlatformName,
+              optional: false
+            }
+          )
+        }
+      )
+    ])
   },
   afterPack: async (context) => {
     if (context.electronPlatformName === 'win32') {
@@ -546,6 +635,7 @@ module.exports = {
       normalizeElectronArchitecture(context.arch)
     )
     prunePackagedRuntimeNodeModules(resourcesDir, context.electronPlatformName, context.arch)
+    minifyPackagedRuntimeNodeModules(resourcesDir)
     prunePackagedUnusedSharedFiles(resourcesDir)
     // Platform-specific app icons: macOS uses -mac variants; Windows/Linux use the standard tile.
     if (context.electronPlatformName === 'darwin') {
@@ -574,6 +664,7 @@ module.exports = {
       verifyLinuxGlibcFloor(context.appOutDir, { targetArch })
     }
     verifyPackagedMainRuntimeDeps(resourcesDir)
+    verifyPackagedMainChunks(resourcesDir)
     // Smoke only host-runnable slices: daemon JS loads target-arch node-pty. Arch enum ia32=0, x64=1, armv7l=2, arm64=3, universal=4.
     const archEnumByNodeArch = { ia32: 0, x64: 1, armv7l: 2, arm64: 3 }
     const hostArchEnum = archEnumByNodeArch[process.arch]
@@ -581,6 +672,7 @@ module.exports = {
     if (context.electronPlatformName === 'win32') {
       verifyPackagedWindowsNodePty(resourcesDir, context.arch, { canExecuteTargetArch })
       verifyPackagedWindowsAgentHook(resourcesDir, context.arch)
+      assertPackagedWindowsRegistryAddon(resourcesDir, context.arch)
     }
     verifySkillsCliRuntime(join(resourcesDir, 'app.asar.unpacked', 'out'), resourcesDir, {
       executeCommands: canExecuteTargetArch
@@ -630,20 +722,52 @@ module.exports = {
         )
       }
     }
-    await finalizePackagedOrcadTemplate(resourcesDir, {
+    const { signedDarwinRipgrep } = await finalizePackagedOrcadTemplate(resourcesDir, {
       platform: context.electronPlatformName,
       signMacBinary: (path) =>
-        signMacStandaloneHelper(path, 'orcad template binary', context.packager)
+        signMacStandaloneHelper(
+          path,
+          'orcad template binary',
+          context.packager,
+          orcadTemplateMacEntitlements(
+            path,
+            resolve(__dirname, '../resources/build/entitlements.mac.plist')
+          )
+        )
     })
+    // Local builds without an orcad template still need signed darwin ripgrep (ignored by outer app signIgnore).
+    if (context.electronPlatformName === 'darwin' && !signedDarwinRipgrep) {
+      for (const rgArch of ['darwin-x64', 'darwin-arm64']) {
+        const rgPath = join(resourcesDir, 'ripgrep', rgArch, 'rg')
+        if (existsSync(rgPath)) {
+          await signMacStandaloneHelper(rgPath, `ripgrep-${rgArch}`, context.packager)
+        }
+      }
+    }
     chmodUnixCliLaunchers(resourcesDir, context.electronPlatformName)
+    const packagedTerminalHostBin = join(
+      resourcesDir,
+      'bin',
+      context.electronPlatformName === 'win32' ? 'orca-terminal-host.exe' : 'orca-terminal-host'
+    )
+    if (!existsSync(packagedTerminalHostBin)) {
+      throw new Error(`Missing required packaged binary: ${packagedTerminalHostBin}`)
+    }
     if (context.electronPlatformName === 'darwin') {
       await signMacStandaloneHelper(
         join(resourcesDir, 'bin', 'journal-file-lock'),
         'journal file lock',
         context.packager
       )
+      const orcaSidecarBin = join(resourcesDir, 'bin', 'orca-sidecar')
+      if (existsSync(orcaSidecarBin)) {
+        await signMacStandaloneHelper(orcaSidecarBin, 'orca sidecar', context.packager)
+      }
+      await signMacStandaloneHelper(packagedTerminalHostBin, 'orca terminal host', context.packager)
+      // Strip unreachable foreign CPU slices from host-macOS fat binaries before signing.
+      thinMacFatResourceBinaries(resourcesDir, macSliceArch(context.arch, 'macOS binary thinning'))
       await signMacComputerUseHelper(
-        join(resourcesDir, 'Adehone Computer Use.app'),
+        join(resourcesDir, 'Synapse Lab Computer Use.app'),
         context.packager
       )
       const menuBarApp = join(resourcesDir, 'Orca Menu Bar.app')
@@ -703,9 +827,13 @@ module.exports = {
         execFileSync('codesign', ['--verify', '--deep', '--strict', appPath], { stdio: 'inherit' })
       }
     }
+    if (context.electronPlatformName === 'linux') {
+      // Strip group/world write bits so deb/rpm/AppImage never unpack 0777/0666 runtime binaries or chrome-sandbox.
+      stripGroupWorldWritePermissions(context.appOutDir)
+    }
   },
   win: {
-    executableName: 'Adehone',
+    executableName: 'Synapse Lab',
     // SignPath signs Windows installers after packaging, so set release publisherName explicitly.
     // Unsigned dev channels omit it or updater signature checks reject dev updates and return to stable.
     // Sign hook signs nothing: it relays transient NSIS uninstaller files to CI SignPath; unset relay env leaves local/dev builds inert.
@@ -716,6 +844,7 @@ module.exports = {
     ...(isWinDevChannel ? { verifyUpdateCodeSignature: false } : {}),
     extraResources: [
       ...commonExtraResources,
+      ...createPlatformRustHelperResources('win32'),
       ...windowsRuntimeResources,
       {
         from: 'resources/win32/bin/orca.cmd',
@@ -789,6 +918,9 @@ module.exports = {
       '/Contents/Resources/agent-browser-darwin-[^/]+$',
       // afterPack signs this permission-free nested app before sealing the outer bundle.
       '/Contents/Resources/Orca Menu Bar\\.app(?:/|$)',
+      // afterPack signs these with their own entitlements; osx-sign would replace them with entitlementsInherit (#27320).
+      '/Contents/Resources/Orca Computer Use\\.app(?:/|$)',
+      '/Contents/MacOS/orca-(notification-status|keyboard-layout|process-footprint|socket-owner|provider-exec)$',
       ...macTerminalHostSignIgnore
     ],
     extendInfo: macUsageDescriptions,
@@ -798,6 +930,7 @@ module.exports = {
     notarize: isMacRelease,
     extraResources: [
       ...commonExtraResources,
+      ...createPlatformRustHelperResources('darwin'),
       ...createPackagedRuntimeNodeModuleResources('darwin'),
       {
         from: 'resources/darwin/bin/orca',
@@ -808,8 +941,8 @@ module.exports = {
         to: 'agent-browser-darwin-${arch}'
       },
       {
-        from: 'native/computer-use-macos/.build/release/Adehone Computer Use.app',
-        to: 'Adehone Computer Use.app'
+        from: 'native/computer-use-macos/.build/release/Synapse Lab Computer Use.app',
+        to: 'Synapse Lab Computer Use.app'
       },
       {
         from: 'native/menu-bar-macos/.build/release/Orca Menu Bar.app',
@@ -856,7 +989,7 @@ module.exports = {
   // silently downgrading to ad-hoc artifacts that look shippable in CI logs.
   forceCodeSigning: isMacRelease,
   dmg: {
-    artifactName: 'adehone-macos-${arch}.${ext}',
+    artifactName: 'synapse-lab-macos-${arch}.${ext}',
     // LZFSE (macOS 10.11+, app requires 13.4+) is smaller and faster to mount than UDZO.
     format: 'ULFO'
   },
@@ -864,7 +997,7 @@ module.exports = {
     // shared-mime-info already maps md/markdown: advertise handler only, leaving mimeapps.list defaults intact.
     // Omit mdx because Ubuntu 24.04 maps it to application/x-genesis-32x-rom; claiming it would need a glob override.
     mimeTypes: ['text/markdown', 'text/csv', 'text/tab-separated-values'],
-    executableName: 'adehone',
+    executableName: 'synapse-lab',
     // Use icns to generate hicolor sizes; some Linux docks ignore a lone 1024px PNG.
     icon: 'resources/build/icon.icns',
     desktop: {
@@ -880,6 +1013,7 @@ module.exports = {
     },
     extraResources: [
       ...commonExtraResources,
+      ...createPlatformRustHelperResources('linux'),
       ...createPackagedRuntimeNodeModuleResources('linux'),
       {
         from: 'native/wayland-clipboard/.build/${arch}/orca-wayland-clipboard',
@@ -909,11 +1043,13 @@ module.exports = {
     category: 'Development;IDE'
   },
   appImage: {
-    artifactName: isLinuxArm64Release ? 'adehone-linux-arm64.${ext}' : 'adehone-linux.${ext}'
+    artifactName: isLinuxArm64Release
+      ? 'synapse-lab-linux-arm64.${ext}'
+      : 'synapse-lab-linux.${ext}'
   },
   deb: {
-    packageName: 'adehone',
-    artifactName: 'adehone_${version}_${arch}.${ext}',
+    packageName: 'synapse-lab',
+    artifactName: 'synapse-lab_${version}_${arch}.${ext}',
     // Headless Chromium still needs display service; orca serve starts packaged Xvfb when available (ensure-virtual-display.ts).
     depends: [
       ...debElectronRuntimeDependencies,
@@ -932,8 +1068,8 @@ module.exports = {
     fpm: appImageNodeRuntimeFpmArgs
   },
   rpm: {
-    packageName: 'adehone',
-    artifactName: 'adehone-${version}.${arch}.${ext}',
+    packageName: 'synapse-lab',
+    artifactName: 'synapse-lab-${version}.${arch}.${ext}',
     // Why: see deb depends. RPM distros ship Xvfb as xorg-x11-server-Xvfb (there
     // is no `xvfb` package), so the name differs from the deb here.
     depends: [
@@ -948,7 +1084,9 @@ module.exports = {
     afterInstall: 'resources/linux/packaging/after-install.sh',
     afterRemove: 'resources/linux/packaging/after-remove.sh',
     // Why: only an AppImage's files can vanish under a running daemon (see appimage-node-runtime.cjs).
-    fpm: appImageNodeRuntimeFpmArgs
+    // Why: Electron's prebuilt ELFs share build-ids with every app on the same Electron version, so
+    // rpmbuild's /usr/lib/.build-id links conflict with those apps' RPMs (e.g. Slack) on install.
+    fpm: [...appImageNodeRuntimeFpmArgs, '--rpm-rpmbuild-define=_build_id_links none']
   },
   beforeBuild: electronBuilderNativeRebuild,
   // Cross-arch builds need target node-pty rebuilds or the slice gets host binaries and posix_spawnp failure.
@@ -957,7 +1095,7 @@ module.exports = {
   publish: {
     provider: 'github',
     owner: 'hanwha-cheoldong',
-    repo: devChannelRepo ?? 'adehone',
+    repo: devChannelRepo ?? 'synapse-lab',
     // Keep main-repo releases draft until release-cut verifies all assets; early --publish always would expose missing Windows installers.
     releaseType: devChannelRepo ? 'prerelease' : 'draft',
     ...getWindowsUpdateChannelPublishOptions()
@@ -988,10 +1126,30 @@ function chmodUnixCliLaunchers(resourcesDir, electronPlatformName) {
   }
 }
 
+function stripGroupWorldWritePermissions(rootDir) {
+  const stack = [rootDir]
+  while (stack.length > 0) {
+    const current = stack.pop()
+    const stats = lstatSync(current)
+    if (stats.isSymbolicLink()) {
+      continue
+    }
+    const mode = stats.mode & 0o7777
+    if ((mode & 0o022) !== 0) {
+      chmodSync(current, mode & ~0o022)
+    }
+    if (stats.isDirectory()) {
+      for (const entry of readdirSync(current)) {
+        stack.push(join(current, entry))
+      }
+    }
+  }
+}
+
 async function signMacComputerUseHelper(helperAppPath, packager) {
   if (!existsSync(helperAppPath)) {
     if (isMacRelease) {
-      throw new Error(`Missing Adehone Computer Use helper app at ${helperAppPath}`)
+      throw new Error(`Missing Synapse Lab Computer Use helper app at ${helperAppPath}`)
     }
     return
   }
@@ -1005,7 +1163,7 @@ async function signMacComputerUseHelper(helperAppPath, packager) {
     findInstalledMacSigningIdentity(codeSigningInfo?.keychainFile) ??
     (isMacRelease ? null : '-')
   if (!identity) {
-    throw new Error('Missing signing identity for Adehone Computer Use helper app')
+    throw new Error('Missing signing identity for Synapse Lab Computer Use helper app')
   }
   // Why: TCC grants attach to this nested app's code identity. Sign it before
   // the outer Orca.app is sealed so production builds preserve that identity.

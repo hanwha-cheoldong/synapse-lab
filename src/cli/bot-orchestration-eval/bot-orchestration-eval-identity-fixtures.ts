@@ -19,7 +19,7 @@ export const PRIVATE_GH = 'acme/billing'
 export const ISSUE_12971: EvalGithubThread = {
   number: 12971,
   title: 'Terminal freezes after waking the Mac from sleep',
-  body: 'After the Mac sleeps for an hour, every terminal pane stops taking input until Orca restarts.',
+  body: 'After the Mac sleeps for an hour, every terminal pane stops taking input until Synapse Lab restarts.',
   author: 'dana-lee',
   labels: [],
   comments: [{ author: 'sam-park', body: 'Same here on 1.4.220, M3 Pro.' }]

@@ -1,84 +1,26 @@
 {
   "project_info": {
-    "project_number": "998532435857",
-    "project_id": "adehone-cloud",
-    "storage_bucket": "adehone-cloud.firebasestorage.app"
+    "project_number": "237413726150",
+    "project_id": "synapse-lab-1b2d1",
+    "storage_bucket": "synapse-lab-1b2d1.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:998532435857:android:a29ee8112dd9cd5dc5d430",
+        "mobilesdk_app_id": "1:237413726150:android:7feedfdb1aa8b082dea4c7",
         "android_client_info": {
-          "package_name": "com.hanwha.adehone.mobile"
+          "package_name": "com.hanwha.synapselab.mobile"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyC9GrvHdWoM0JTUlLbC5k8DYHMC543NoyI"
+          "current_key": "AIzaSyBZqeJZQcEK2dPL2m_OInJLSSMsXerBW_o"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:120364513935:android:7653382286f468dd664efa",
-        "android_client_info": {
-          "package_name": "com.stably.orca.mobile.four"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "120364513935-evfa8502bp5r9hn7afhd9i03oibs8223.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyBmT_w0OUQSiVfxblx-F0qlRvGkBBkTNQU"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "120364513935-evfa8502bp5r9hn7afhd9i03oibs8223.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:120364513935:android:78bd38b4b38892c7664efa",
-        "android_client_info": {
-          "package_name": "dev.orca.app"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "120364513935-evfa8502bp5r9hn7afhd9i03oibs8223.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyBmT_w0OUQSiVfxblx-F0qlRvGkBBkTNQU"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "120364513935-evfa8502bp5r9hn7afhd9i03oibs8223.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
         }
       }
     }

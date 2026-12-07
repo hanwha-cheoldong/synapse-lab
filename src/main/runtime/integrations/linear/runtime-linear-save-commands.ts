@@ -66,7 +66,7 @@ export class RuntimeLinearSaveCommands extends RuntimeLinearCommentCommands {
         if (Object.keys(fields).length === 0) {
           throw linearError('linear_write_failed', 'No issue fields were provided to save.')
         }
-        const alreadySet = await this.linearSavedIssueMatchesIntent(current, fields)
+        const alreadySet = await this.linearIssueMatchesIntent(current, fields, 'source')
         return { target, current, fields, alreadySet }
       },
       async ({ target, current, fields, alreadySet }, options) => {
@@ -79,7 +79,7 @@ export class RuntimeLinearSaveCommands extends RuntimeLinearCommentCommands {
           target.workspaceId,
           options
         )
-        if (!(await this.linearSavedIssueMatchesIntent(saved, fields))) {
+        if (!(await this.linearIssueMatchesIntent(saved, fields, 'markdown'))) {
           throw new LinearWriteFailure('unconfirmed', 'Linear issue save could not be confirmed.')
         }
         return saved
@@ -87,7 +87,7 @@ export class RuntimeLinearSaveCommands extends RuntimeLinearCommentCommands {
       ({ target }, cause) =>
         linearError(
           'linear_write_unconfirmed',
-          'Linear may have applied the issue save, but Orca could not confirm it.',
+          'Linear may have applied the issue save, but Synapse Lab could not confirm it.',
           {
             nextSteps: [
               `Run \`orca linear issue ${target.issue.identifier} --workspace ${target.workspaceId} --json\` before retrying.`
@@ -150,7 +150,7 @@ export class RuntimeLinearSaveCommands extends RuntimeLinearCommentCommands {
       ({ target }, cause) =>
         linearError(
           'linear_write_unconfirmed',
-          'Linear may have applied the task update, but Orca could not confirm it.',
+          'Linear may have applied the task update, but Synapse Lab could not confirm it.',
           {
             nextSteps: [
               `Run \`orca linear issue ${target.issue.identifier} --workspace ${target.workspaceId} --json\` and check the updated field before retrying.`

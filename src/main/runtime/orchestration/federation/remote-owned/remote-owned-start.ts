@@ -115,6 +115,7 @@ export function serverStartOptions(params: WorkerStartInput) {
     parent: _parent,
     chatLineage: _chatLineage,
     inheritedLaunchPreferences: _inheritedLaunchPreferences,
+    inheritedWorktree: _inheritedWorktree,
     ...options
   } = params
   return options
@@ -149,7 +150,7 @@ export async function startRemoteOwnedWorker(
   if (startParams.terminal) {
     throw new OrchestrationError(
       'invalid_argument',
-      '--terminal names a terminal on this Orca, so it cannot be used with --on. No effects were applied.',
+      '--on starts a fresh worker and cannot reuse a session; omit --terminal to start one with the Task and its brief. No effects were applied.',
       { effectsApplied: false }
     )
   }
@@ -226,6 +227,7 @@ export async function startRemoteOwnedWorker(
   try {
     const called = await callRemoteStartWithRetryLaunchFallback({
       inherited: params.inheritedLaunchPreferences,
+      retryWorktree: params,
       model: options.model,
       effort: options.effort,
       send: ({ model, effort }) =>
@@ -269,7 +271,7 @@ export async function startRemoteOwnedWorker(
       // A reset already removed the reservation; a re-made pairing keeps it, so a later start of the Task there is refused here.
       throw new OrchestrationError(
         'run_not_found',
-        `Run ${run.id} was reset, or its pairing with ${server.name} re-made, while this start was waiting, so this Orca records nothing for the worker it started there (Dispatch ${started.data.dispatchId}).`,
+        `Run ${run.id} was reset, or its pairing with ${server.name} re-made, while this start was waiting, so this Synapse Lab records nothing for the worker it started there (Dispatch ${started.data.dispatchId}).`,
         { server: server.name }
       )
     }

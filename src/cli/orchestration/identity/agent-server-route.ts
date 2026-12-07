@@ -94,7 +94,7 @@ export async function requirePeerMailCarrier(ctx: HandlerContext): Promise<void>
   if (!result.capabilities?.includes(ORCHESTRATION_PEER_MAIL_RUNTIME_CAPABILITY)) {
     throw new RuntimeClientError(
       'server_mail_unsupported',
-      'The Orca running here is too old to carry mail to another server. Update or restart Orca here, then send again. Nothing was sent.'
+      'The Synapse Lab running here is too old to carry mail to another server. Update or restart Synapse Lab here, then send again. Nothing was sent.'
     )
   }
   // An Orca without it would drop the unknown field and deliver the mail here instead.

@@ -51,7 +51,7 @@ export const publishHermesSessionToolEnv: PublishSharedToolProcessSessionEnv = a
   const gateway = sessionEnvSupported ? await ensureHermesGatewayPluginCurrent(home) : 'stale'
   if (mustReach && gateway !== 'current') {
     throw new AgentSessionAcquisitionRefusal(
-      "Hermes' gateway runs an older Orca plugin and did not reload it.",
+      "Hermes' gateway runs an older Synapse Lab plugin and did not reload it.",
       'botToolsGatewayOutdated'
     )
   }

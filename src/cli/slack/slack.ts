@@ -34,7 +34,7 @@ export function refuseOtherSource(input: string | undefined): void {
 const isSlackRef = (ref: string) => ref.startsWith('slack:')
 
 const FIND_FORMS =
-  'Look a channel or person up with `orca slack find <#channel, link or @name>`, or search messages with `orca slack find --search "<words>" [--workspace <name>]`.'
+  "Look a channel or person up with `orca slack find <#channel, link or @name>`, or search messages with `orca slack find --search '<words>' [--workspace <name>]`."
 
 /** A search runs in a workspace, named by --workspace when no place is given; with neither, the host
  *  searches the workspace of the conversation the run answers. */
@@ -116,7 +116,7 @@ const attach: CommandHandler = async ({ flags, client, json, cwd }) => {
   if (!staged.result.upload) {
     throw new RuntimeClientError(
       'cloud_lacks_direct_files',
-      "Orca Cloud didn't say where to send the file; nothing was posted. Update Orca and try again."
+      "Orca Cloud didn't say where to send the file; nothing was posted. Update Synapse Lab and try again."
     )
   }
   await uploadFile(staged.result.upload.url, file)

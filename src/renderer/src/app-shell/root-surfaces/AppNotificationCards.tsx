@@ -31,6 +31,7 @@ const UnexpectedSignoutCard = lazy(() =>
 
 // Temporarily disabled while fixing a bug where the card can stay stuck open.
 const AGENT_CLI_UPDATE_CARD_ENABLED = false
+const STAR_NAG_CARD_ENABLED = false
 
 /** The bottom-right notification stack and every card that shares it. */
 export function AppNotificationCards({
@@ -75,9 +76,11 @@ export function AppNotificationCards({
       <OverlayBoundary boundaryId="overlay.workspace-cleanup-run" resetKey={activeView}>
         <WorkspaceCleanupRunCard />
       </OverlayBoundary>
-      <OverlayBoundary boundaryId="overlay.star-nag" resetKey={activeView}>
-        <StarNagCard />
-      </OverlayBoundary>
+      {STAR_NAG_CARD_ENABLED ? (
+        <OverlayBoundary boundaryId="overlay.star-nag" resetKey={activeView}>
+          <StarNagCard />
+        </OverlayBoundary>
+      ) : null}
       <OverlayBoundary boundaryId="overlay.codex-shared-settings-notice" resetKey={activeView}>
         <CodexSharedSettingsNoticeCard />
       </OverlayBoundary>

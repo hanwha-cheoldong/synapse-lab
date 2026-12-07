@@ -10,7 +10,7 @@ is_owned_link() {
   [ -L "$link" ] || return 1
   local link_target candidate candidate_target
   link_target="$(readlink -f -- "$link" 2>/dev/null || true)"
-  for candidate in /opt/Adehone/resources/bin/orca-ide /opt/Orca/resources/bin/orca-ide /opt/orca-ide/resources/bin/orca-ide /opt/orca/resources/bin/orca-ide; do
+  for candidate in "/opt/Synapse Lab/resources/bin/orca-ide" /opt/Orca/resources/bin/orca-ide /opt/orca-ide/resources/bin/orca-ide /opt/orca/resources/bin/orca-ide; do
     candidate_target="$(readlink -f -- "$candidate" 2>/dev/null || true)"
     if [ -n "$candidate_target" ] && [ "$link_target" = "$candidate_target" ]; then
       return 0
@@ -19,9 +19,24 @@ is_owned_link() {
   return 1
 }
 
-for dir in /opt/Adehone /opt/Orca /opt/orca-ide /opt/orca; do
+for dir in "/opt/Synapse Lab" /opt/Orca /opt/orca-ide /opt/orca; do
+  # Never harden through a symlinked install root: chmod would dereference it and
+  # strip permissions on whatever the link points at, outside the package tree.
+  if [ -d "$dir" ] && [ ! -L "$dir" ]; then
+    # Strip group/world write bits on upgrades: dpkg keeps the mode of every directory that already
+    # exists, so a writable resources/ would still let any local user swap the app's code.
+    chmod go-w "$dir" || true
+    if command -v find >/dev/null 2>&1; then
+      # Per-path -exec (never batched): find chmods each matched directory before reading its
+      # entries, so a local user with write access cannot swap a child for a symlink between
+      # find's lstat and the chmod — every ancestor is already hardened by then. -type d/f
+      # keeps pre-planted symlinks out of the match set.
+      find "$dir" -xdev \( -type d -o -type f \) \( -perm -020 -o -perm -002 \) -exec chmod go-w {} \; || true
+    fi
+  fi
   sandbox="$dir/chrome-sandbox"
-  if [ -f "$sandbox" ]; then
+  # Never follow a planted symlink: chmod 4755 through one would set setuid-root elsewhere.
+  if [ -f "$sandbox" ] && [ ! -L "$sandbox" ]; then
     # Why: packaged Linux installs must leave Chromium's sandbox helper usable
     # on hosts where unprivileged user namespaces are unavailable.
     chmod 4755 "$sandbox" || true

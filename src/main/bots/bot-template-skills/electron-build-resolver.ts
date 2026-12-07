@@ -2,12 +2,12 @@ import { ECC_LICENSE_FILES } from './ecc-license'
 
 export const SKILL = `---
 name: electron-build-resolver
-description: Fix Adehone build, typecheck, lint-blocking, native module, and dev startup failures with minimal changes. Use as soon as a build or typecheck fails, before editing.
+description: Fix Synapse Lab build, typecheck, lint-blocking, native module, and dev startup failures with minimal changes. Use as soon as a build or typecheck fails, before editing.
 ---
 
 # Electron Build Error Resolver
 
-Fix the cause with the smallest change. No refactoring, renaming, features, or style cleanup. Repository paths are relative to the Adehone workspace.
+Fix the cause with the smallest change. No refactoring, renaming, features, or style cleanup. Repository paths are relative to the Synapse Lab workspace.
 
 ## 1. Collect Before Editing
 1. Check the environment first: the Node and package manager versions that \`package.json\` asks for against what is actually running, and whether dependencies are installed (the mobile app has its own). Many failures end here.

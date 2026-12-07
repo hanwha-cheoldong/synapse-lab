@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import {
   copyFileSync,
   existsSync,
@@ -17,6 +18,7 @@ import {
 } from '../../../shared/node-runtime/node-runtime-pin'
 import { ORCAD_NODE_RUNTIME_MARKER_FILENAME } from '../../../shared/remote-runtime/orcad-distribution/orcad-artifacts'
 import {
+  ensureRemoteOrcadNodeRuntime,
   installNodeRuntimeFromHostArchiveCommand,
   nodeRuntimeStoreDir,
   probeRemoteNodeRuntimeCommand,
@@ -25,9 +27,11 @@ import {
 } from './orcad-remote-node-runtime'
 import {
   REMOTE_NODE_RUNTIME_MISSING,
-  REMOTE_NODE_RUNTIME_READY
+  REMOTE_NODE_RUNTIME_READY,
+  REMOTE_NODE_RUNTIME_SELFTEST_FAILED
 } from './orcad-remote-node-runtime-report'
 import { orcadNodeSlotRuntimeCommand } from './orcad-remote-runtime'
+import { createLocalOrcadHostTransport } from './orcad-local-host-transport'
 import { getRemoteHostPlatform } from '../../ssh/remote-host/ssh-remote-platform'
 
 const directories: string[] = []
@@ -50,8 +54,8 @@ function sh(command: string, ...args: string[]): string {
 }
 
 function hostTarget(): ServerTarget | null {
-  if (process.platform === 'darwin') {
-    return process.arch === 'arm64' ? 'darwin-arm64' : 'darwin-x64'
+  if (process.platform === 'darwin' && process.arch === 'arm64') {
+    return 'darwin-arm64'
   }
   return null
 }
@@ -101,7 +105,7 @@ describe.skipIf(process.platform === 'win32')('remote pinned-Node runtime store'
     () => {
       const root = mkdtempSync(join(tmpdir(), 'orcad-runtime-store-'))
       directories.push(root)
-      const host = getRemoteHostPlatform(target === 'darwin-arm64' ? 'darwin-arm64' : 'darwin-x64')
+      const host = getRemoteHostPlatform('darwin-arm64')
       const slotDir = join(root, 'orcad-0.1.0+bbbbbbbbbbbb')
       const runtimeDir = remoteNodeRuntimeDir(host, slotDir, target!)
       const probe = probeRemoteNodeRuntimeCommand(host, runtimeDir, target!)
@@ -148,7 +152,7 @@ describe.skipIf(process.platform === 'win32')('remote pinned-Node runtime store'
     () => {
       const root = mkdtempSync(join(tmpdir(), 'orcad-runtime-store-'))
       directories.push(root)
-      const host = getRemoteHostPlatform(target === 'darwin-arm64' ? 'darwin-arm64' : 'darwin-x64')
+      const host = getRemoteHostPlatform('darwin-arm64')
       const runtimeDir = nodeRuntimeStoreDir(host, root, target!)
       const install = installNodeRuntimeFromHostArchiveCommand(host, {
         runtimeDir,
@@ -165,5 +169,68 @@ describe.skipIf(process.platform === 'win32')('remote pinned-Node runtime store'
       ])
     },
     60_000
+  )
+
+  it('refuses a staged executable that prints the expected version and exits unsuccessfully', () => {
+    const host = getRemoteHostPlatform('linux-x64')
+    const directory = mkdtempSync(join(tmpdir(), 'orcad-runtime-exit-'))
+    directories.push(directory)
+    const stageDir = join(directory, 'stage')
+    const runtimeDir = join(directory, 'runtime')
+    const bundledExecutablePath = join(directory, 'bundled-node')
+    const contents = '#!/bin/sh\nprintf "v24.0.0\\n"\nexit 17\n'
+    mkdirSync(stageDir)
+    writeFileSync(bundledExecutablePath, contents, { mode: 0o755 })
+    const output = sh(
+      promoteRemoteNodeRuntimeCommand(host, {
+        stageDir,
+        runtimeDir,
+        bundledExecutablePath,
+        archive: '',
+        target: 'linux-x64-glibc',
+        token: 'tok',
+        expectedExecutableSha256: createHash('sha256').update(contents).digest('hex'),
+        expectedNodeVersion: '24.0.0'
+      })
+    )
+    expect(output).toContain(REMOTE_NODE_RUNTIME_SELFTEST_FAILED)
+    expect(existsSync(runtimeDir)).toBe(false)
+  })
+  it.skipIf(process.platform !== 'linux')(
+    'promotes a bundled Node runtime and checks its digest and version on reuse',
+    async () => {
+      const root = mkdtempSync(join(tmpdir(), 'orca-bundled-node-'))
+      directories.push(root)
+      const executable = join(root, 'bundled-node')
+      const body = '#!/bin/sh\necho v24.99.1\n'
+      writeFileSync(executable, body, { mode: 0o755 })
+      const options = {
+        conn: createLocalOrcadHostTransport(),
+        host: getRemoteHostPlatform('linux-x64'),
+        slotDir: join(root, 'orcad-0.1.0+111111111111'),
+        target: 'linux-x64-glibc',
+        archivePath: () => Promise.reject(new Error('unexpected archive acquisition')),
+        bundledNodeExecutablePath: executable,
+        expectedNodeSha256: createHash('sha256').update(body).digest('hex'),
+        expectedNodeVersion: '24.99.1'
+      } as const
+      await expect(ensureRemoteOrcadNodeRuntime(options)).resolves.toMatchObject({
+        transfer: 'uploaded'
+      })
+      await expect(ensureRemoteOrcadNodeRuntime(options)).resolves.toMatchObject({
+        transfer: 'cached'
+      })
+      await expect(
+        ensureRemoteOrcadNodeRuntime({ ...options, expectedNodeVersion: '24.99.2' })
+      ).rejects.toThrow()
+      await expect(
+        ensureRemoteOrcadNodeRuntime({ ...options, expectedNodeSha256: 'f'.repeat(64) })
+      ).rejects.toThrow('ORCA_NODE_RUNTIME_HASH_MISMATCH')
+      expect(
+        existsSync(
+          remoteNodeRuntimeDir(options.host, options.slotDir, options.target, 'f'.repeat(64))
+        )
+      ).toBe(false)
+    }
   )
 })

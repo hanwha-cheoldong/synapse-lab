@@ -1,7 +1,7 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, MoreHorizontal } from 'lucide-react'
 import { SidebarToggleIcon } from '@/components/icons/SidebarToggleIcon'
-import logo from '../../../../../resources/logo.svg'
+import { SynapseMonoLogo } from '@/components/icons/SynapseMonoLogo'
 import { useTranslate } from '@/i18n/use-translate'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { keepPaneFocusPressProps } from '@/lib/overlay-interaction/focus-keeping-press'
@@ -148,7 +148,7 @@ export function TitlebarLeftControls({ layout }: { layout: AppChromeLayout }): R
         ) : hasCustomTitleBar ? (
           /* Replace native Windows/Linux chrome with logo and application-menu access. */
           <>
-            <img src={logo} alt="" aria-hidden className="titlebar-logo" />
+            <SynapseMonoLogo className="titlebar-logo" />
             <Tooltip>
               <TooltipTrigger asChild>
                 <button
@@ -172,9 +172,12 @@ export function TitlebarLeftControls({ layout }: { layout: AppChromeLayout }): R
         {showSidebar && !hasCustomTitleBar && showTitlebarAppName && (
           <ContextMenu onOpenChange={setAppNameMenuOpen}>
             <ContextMenuTrigger asChild>
-              <div className="titlebar-app-name" aria-label={t('auto.App.5096cbbc86', 'Adehone')}>
+              <div
+                className="titlebar-app-name"
+                aria-label={t('auto.App.5096cbbc86', 'Synapse Lab')}
+              >
                 <span className="titlebar-app-name-main">
-                  {t('auto.App.5096cbbc86', 'Adehone')}
+                  {t('auto.App.5096cbbc86', 'Synapse Lab')}
                 </span>
               </div>
             </ContextMenuTrigger>

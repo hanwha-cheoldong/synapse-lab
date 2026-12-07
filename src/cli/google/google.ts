@@ -28,6 +28,7 @@ import { type AuthInterruptSource, processInterrupts } from '../accounts/auth-in
 import { findBot } from '../bots/bot'
 import { driveHostSignIn } from '../accounts/host-sign-in-driver'
 import { resolveCallerFilePath } from '../arguments/caller-file-path'
+import { decodeInputText } from '../arguments/flag-or-stdin-payload'
 
 export function prepare(ctx: HandlerContext, command: string): void {
   rejectRemoteSelectionFlags(
@@ -44,7 +45,7 @@ async function assertGoogleBotAccounts(ctx: HandlerContext): Promise<void> {
   if (!status.result.capabilities?.includes(GOOGLE_BOT_ACCOUNTS_RUNTIME_CAPABILITY)) {
     throw new RuntimeClientError(
       'incompatible_runtime',
-      `Update Orca on ${status.result.machineName?.trim() || 'this computer'} to choose accounts.`
+      `Update Synapse Lab on ${status.result.machineName?.trim() || 'this computer'} to choose accounts.`
     )
   }
 }
@@ -194,15 +195,15 @@ export const GOOGLE_HANDLERS: Record<string, CommandHandler> = {
   'google client import': async (ctx) => {
     prepare(ctx, 'orca google client import')
     const path = resolveCallerFilePath(getRequiredStringFlag(ctx.flags, 'file'), ctx.cwd)
-    let file: string
+    let bytes: Buffer
     try {
-      file = readFileSync(path, 'utf-8')
+      bytes = readFileSync(path)
     } catch {
       throw new RuntimeClientError('invalid_argument', `Can't read ${path}.`)
     }
     const result = await ctx.client.call<{ client: GoogleClientView }>('google.client.import', {
       ...caller(),
-      file
+      file: decodeInputText(bytes, path)
     })
     printResult(result, ctx.json, ({ client }) =>
       [`Saved. ${clientLine(client)}`, 'Next: `orca google connect`.'].join('\n')
@@ -275,7 +276,7 @@ export const GOOGLE_HANDLERS: Record<string, CommandHandler> = {
     if (accounts && result.result.bot.google && !result.result.bot.accounts) {
       throw new RuntimeClientError(
         'incompatible_runtime',
-        `This Orca didn't keep the account list: ${result.result.bot.name} now has every Google account. Run \`orca google bot --bot ${bot.id} --off\`, update Orca, then try again.`
+        `This Synapse Lab didn't keep the account list: ${result.result.bot.name} now has every Google account. Run \`orca google bot --bot ${bot.id} --off\`, update Synapse Lab, then try again.`
       )
     }
     printResult(result, ctx.json, ({ bot: saved, warning }) =>

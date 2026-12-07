@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-electron/
+out/
+release/
+build/
+*.asar
+*.min.js
+*.map
+package-lock.json
+yarn.lock
+pnpm-lock.yaml

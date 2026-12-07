@@ -31,7 +31,7 @@ export function installOrcadUsageService(
   const start = (): Promise<ReturnType<typeof createUsageService>> => {
     if (abort.signal.aborted) {
       return Promise.reject(
-        new Error('Usage service is stopping. Try again after Orca reconnects.')
+        new Error('Usage service is stopping. Try again after Synapse Lab reconnects.')
       )
     }
     if (service) {
@@ -61,6 +61,7 @@ export function installOrcadUsageService(
   registerCleanup(async () => {
     abort.abort(new Error('Usage service is stopping.'))
     await (await service?.catch(() => null))?.stop()
+    worktrees.dispose()
     await worktrees.flush()
   })
   provideHostUsageAnalytics(async (call) => (await start()).invoke(call.method, call.params, false))

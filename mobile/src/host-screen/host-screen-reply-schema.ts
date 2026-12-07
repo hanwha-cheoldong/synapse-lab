@@ -175,7 +175,9 @@ export const worktreeArchiveHookTrustSchema = z
         .looseObject({
           contentHash: z.string().min(1),
           scriptContent: z.string(),
-          configFileName: salvagedOptional('configFileName', z.string())
+          configFileName: salvagedOptional('configFileName', z.string()),
+          // The folder every workspace shares, where a folder owner's archive runs; older hosts omit it.
+          sharedFolder: z.string().optional()
         })
         .nullable()
     )

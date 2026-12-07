@@ -1,11 +1,11 @@
 export const SKILL = `---
 name: electron-architecture
-description: Electron process structure, preload, and IPC contracts in Adehone. Use when adding or changing anything that crosses main, preload, renderer, utility processes, or a remote host.
+description: Electron process structure, preload, and IPC contracts in Synapse Lab. Use when adding or changing anything that crosses main, preload, renderer, utility processes, or a remote host.
 ---
 
 # Electron Architecture and IPC
 
-Repository paths are relative to the Adehone workspace. Read its \`AGENTS.md\` first; follow the structure the code already has, and extend it. Do not introduce a parallel layout or IPC style from this guide.
+Repository paths are relative to the Synapse Lab workspace. Read its \`AGENTS.md\` first; follow the structure the code already has, and extend it. Do not introduce a parallel layout or IPC style from this guide.
 
 ## Process Roles
 | Process | Owns | Must not |

@@ -1,4 +1,18 @@
 {
+  "queueBatch": {
+    "changed": "The queue changed. Check the latest messages and try again.",
+    "stopping": "Wait for the agent to stop before sending the queue.",
+    "working": "Wait for the agent to finish before sending the queue.",
+    "unavailable": "Wait for the conversation to be ready before sending the queue.",
+    "prompt": "Answer the pending request before sending the queue.",
+    "editing": "Finish editing the queued message before sending the queue.",
+    "held": "A queued message is held and must be sent on its own.",
+    "command": "Queued slash commands must be sent on their own.",
+    "separate": "A queued message must be delivered separately.",
+    "settings": "Queued messages use different settings.",
+    "limits": "The queued messages exceed the limits for one message.",
+    "incomplete": "The full queue must be loaded to send all messages."
+  },
   "settings": {
     "appearance": {
       "theme": {
@@ -24,9 +38,9 @@
     "aboutScreen": {
       "title": "About",
       "tagline": "Open-source agent IDE for 100x builders",
-      "website": "Adehone website",
-      "sourceCode": "Adehone source code",
-      "socialProfile": "Adehone on X",
+      "website": "Synapse Lab website",
+      "sourceCode": "Synapse Lab source code",
+      "socialProfile": "Synapse Lab on X",
       "openLinkFailed": "Could not open the link. Try again."
     },
     "appUpdateSettingsRows": {
@@ -41,13 +55,13 @@
       "lastCheckedHours_other": "Last checked {{count}}h ago",
       "lastCheckedDays_one": "Last checked {{count}}d ago",
       "lastCheckedDays_other": "Last checked {{count}}d ago",
-      "updateToVersion": "Update to Adehone {{version}}",
+      "updateToVersion": "Update to Synapse Lab {{version}}",
       "checkUpdatesStatus": "Check for updates, {{status}}",
       "checkUpdates": "Check for updates"
     },
     "browserSettingsScreen": {
       "askEachTime": "Ask each time",
-      "desktopBrowser": "Adehone browser on desktop",
+      "desktopBrowser": "Synapse Lab browser on desktop",
       "phoneBrowser": "Phone browser",
       "title": "Browser",
       "loadFailed": "Could not load browser preferences. Try again.",
@@ -105,11 +119,11 @@
       "pairDesktop": "Pair a desktop and try again.",
       "connectDesktop": "Connect a desktop and try again.",
       "desktopUnreachable": "Could not reach the desktop. Try again.",
-      "accepted": "Accepted by Adehone’s push service. Check for the notification.",
+      "accepted": "Accepted by Synapse Lab’s push service. Check for the notification.",
       "rateLimited": "Too many notifications. Try again later.",
-      "pushServiceFailed": "Could not send through Adehone’s push service. Try again.",
-      "hostClockSkew": "The clock on {{host}} is off by {{seconds}} seconds, so Adehone’s push service refused it. Set its clock to the correct time and try again.",
-      "hostClockSkewDuration": "The clock on {{host}} is off by {{duration}}, so Adehone’s push service refused it. Set its clock to the correct time and try again.",
+      "pushServiceFailed": "Could not send through Synapse Lab’s push service. Try again.",
+      "hostClockSkew": "The clock on {{host}} is off by {{seconds}} seconds, so Synapse Lab’s push service refused it. Set its clock to the correct time and try again.",
+      "hostClockSkewDuration": "The clock on {{host}} is off by {{duration}}, so Synapse Lab’s push service refused it. Set its clock to the correct time and try again.",
       "sendFailed": "Could not send push test.",
       "troubleReceivingAlerts": "Having trouble receiving alerts?",
       "description": "Test push delivery, or a local notification when push is unavailable.",
@@ -119,11 +133,11 @@
       "localTitle": "Test notification",
       "localBody": "Local notification test from this phone.",
       "localScheduled": "{{reason}} Local test scheduled. Check for the notification. This checks display only; it does not verify agent alert delivery.",
-      "disabled": "Notifications are turned off in Adehone. Enable notifications and try again.",
+      "disabled": "Notifications are turned off in Synapse Lab. Enable notifications and try again.",
       "osDisabled": "Notifications are turned off in system settings. Allow notifications and try again.",
       "noToken": "No push token is available on this phone.",
       "registrationPending": "Push registration is not ready on this desktop. Try again shortly.",
-      "liveFallbackScheduled": "{{reason}} Local test scheduled. Check for the notification. Live alerts are available while Adehone is running and connected.",
+      "liveFallbackScheduled": "{{reason}} Local test scheduled. Check for the notification. Live alerts are available while Synapse Lab is running and connected.",
       "needsNewerOrca": "Push notifications need a newer version."
     },
     "notificationSettingsScreen": {
@@ -208,12 +222,12 @@
         "empty": "No changes yet."
       },
       "githubStatus": {
-        "notInstalled": "Adehone not installed",
+        "notInstalled": "Synapse Lab not installed",
         "unlinked": "Not linked"
       },
       "linearStatus": {
         "unlinked": "Not linked",
-        "notInstalled": "Adehone not installed"
+        "notInstalled": "Synapse Lab not installed"
       },
       "memoryAlreadySaved": "That fact is already in memory.",
       "memoryNoFact": "Add some words first."
@@ -253,7 +267,7 @@
     "offline": {
       "waitingFor": "Waiting for {{host}}",
       "waiting": "Waiting for host",
-      "message": "Check that the host is awake and Adehone is running.",
+      "message": "Check that the host is awake and Synapse Lab is running.",
       "reconnect": "Reconnect"
     },
     "noMatch": {
@@ -261,7 +275,8 @@
       "clearSearch": "Clear search"
     },
     "waitingForHost": "Waiting for host…",
-    "connectingToHost": "Connecting to host…"
+    "connectingToHost": "Connecting to host…",
+    "loading": "Loading…"
   },
   "host": {
     "edit": {
@@ -271,8 +286,8 @@
       "connectionPreview": "Connects to {{endpoint}}",
       "updateStepsServiceManager": "Update it with its package manager or service manager.",
       "updateStepsSourceCheckout": "Update it from its source checkout.",
-      "updateStepsServer": "Update Adehone on the server, then restart it.",
-      "orcaVersion": "Adehone version",
+      "updateStepsServer": "Update Synapse Lab on the server, then restart it.",
+      "orcaVersion": "Synapse Lab version",
       "computerNotFound": "This computer isn’t on this phone.",
       "computerRemoved": "This computer was removed.",
       "couldNotLoad": "Couldn’t load this computer.",
@@ -280,7 +295,7 @@
       "editComputer": "Edit computer",
       "save": "Save",
       "removeComputer": "Remove computer",
-      "updateStepsDesktop": "On the computer, open Adehone and check for updates."
+      "updateStepsDesktop": "On the computer, open Synapse Lab and check for updates."
     },
     "updates": {
       "cliFailedTitle": "{{product}} update failed",
@@ -301,47 +316,50 @@
       "title": "Updates",
       "updateAll": "Update all",
       "doneNote": "Updated rows leave the list next time you open this screen.",
-      "orca": "Adehone",
+      "orca": "Synapse Lab",
       "updatingTo": "Updating to {{version}}…",
       "hide": "Hide",
       "version": "Version",
-      "updateOrca": "Update Adehone",
-      "restarting": "Restarting Adehone on {{host}}…",
+      "updateOrca": "Update Synapse Lab",
+      "restarting": "Restarting Synapse Lab on {{host}}…",
       "notBack": "{{host}} hasn’t come back",
       "mayStillInstall": "It may still be installing.",
       "checkAgain": "Check again",
       "couldntUpdate": "Couldn’t update",
-      "restartOrca": "Restart Adehone",
+      "restartOrca": "Restart Synapse Lab",
       "downloading": "Downloading",
       "percent": "{{percent}}%",
       "download": "Download",
       "failedGeneric": "The update stopped before it finished.",
       "failedManual": "This computer has to be updated by hand.",
+      "failedPolicy": "This update is not allowed by your update policy.",
+      "failedVersionMismatch": "The downloaded update changed before installation. Check again before retrying.",
       "failedGone": "The computer no longer offers this update.",
       "failedDownload": "The download was interrupted.",
       "failedTimeout": "The computer stopped answering about the update.",
       "failedOffline": "Lost the connection to the computer.",
-      "impactUnknown": "Couldn’t check what’s running there. Agents and terminals Adehone runs itself will stop.",
+      "impactUnknown": "Couldn’t check what’s running there. Agents and terminals Synapse Lab runs itself will stop.",
       "willRestart": "Will restart",
       "moreRestart": "{{number}} more",
       "chat": "Chat",
       "terminals_one": "{{count}} terminal",
       "terminals_other": "{{count}} terminals",
       "upToDate": "Up to date",
-      "alreadyCurrent": "Adehone is up to date",
+      "alreadyCurrent": "Synapse Lab is up to date",
       "serverUpdateAnyway": "Update {{server}} anyway?",
       "updateAnyway": "Update anyway",
       "notNow": "Not now",
-      "updateAnywayUncounted": "Adehone couldn’t count the terminals on this host. The update goes ahead only if no terminal daemon is running there, and any terminals Adehone’s server runs itself will end.",
-      "updateAnywayCounted": "Terminals are running on this host. They keep running through the update, and their panes reconnect when Adehone’s server restarts.",
+      "updateAnywayUncounted": "Synapse Lab couldn’t count the terminals on this host. The update goes ahead only if no terminal daemon is running there, and any terminals Synapse Lab’s server runs itself will end.",
+      "updateAnywayCounted": "Terminals are running on this host. They keep running through the update, and their panes reconnect when Synapse Lab’s server restarts.",
       "serverUpdatedTo": "{{server}} updated to {{version}}",
-      "sshTerminal": "SSH terminal"
+      "sshTerminal": "SSH terminal",
+      "updateComputerFirst": "Update {{computer}} first"
     },
     "updateNotice": {
-      "toast": "Needs a newer Adehone on {{host}}",
+      "toast": "Needs a newer Synapse Lab on {{host}}",
       "update": "Update",
       "howToUpdate": "How to update",
-      "title": "Update Adehone on {{host}}"
+      "title": "Update Synapse Lab on {{host}}"
     }
   },
   "app": {
@@ -352,7 +370,7 @@
       "stepProgress": "Step {{step}} of {{total}}"
     },
     "notifications": {
-      "description": "Get agent alerts even when the app is closed. Delivered through Adehone’s push service and Apple or Google."
+      "description": "Get agent alerts even when the app is closed. Delivered through Synapse Lab’s push service and Apple or Google."
     },
     "pairConfirm": {
       "pairingFailed": "Pairing failed: {{error}}",
@@ -361,10 +379,12 @@
       "backToHome": "Back to home",
       "pairThisComputer": "Pair with this computer?",
       "onlyYourOwn": "Only pair with a computer you trust.",
-      "pairNamedServer": "Pair with {{server}}?"
+      "pairNamedServer": "Pair with {{server}}?",
+      "addressLabel": "Address",
+      "keyFingerprintLabel": "Key fingerprint"
     },
     "pairScan": {
-      "invalidQrCode": "Not a valid Adehone QR code",
+      "invalidQrCode": "Not a valid Synapse Lab QR code",
       "invalidPairingCode": "Not a valid pairing code — copy it from your computer and paste again",
       "pairingFailed": "Pairing failed: {{error}}",
       "openSettings": "Open Settings",
@@ -372,14 +392,14 @@
       "pasteCodeMessage": "Copy the code shown under the QR on your computer.",
       "pasteCodePlaceholder": "orca://pair?code=... or paste the code",
       "connecting": "Connecting…",
-      "runtimeAccessLink": "This link is for another Adehone app. Scan the code in Settings → Mobile on your computer, or run orca pair --mobile on your server.",
+      "runtimeAccessLink": "This link is for another Synapse Lab app. Scan the code in Settings → Mobile on your computer, or run orca pair --mobile on your server.",
       "couldNotPair": "Couldn’t pair",
       "pasteCode": "Paste code",
       "retry": "Try again",
       "cameraOff": "Camera is off",
       "allowCameraOrPaste": "Allow the camera to scan, or paste the code.",
       "allowCamera": "Allow camera",
-      "pointAtCode": "Point at the code in Adehone on your computer",
+      "pointAtCode": "Point at the code in Synapse Lab on your computer",
       "scanCode": "Scan code",
       "downloadCodeScanned": "That’s the download code. Scan the pairing code in Settings → Mobile on your computer."
     },
@@ -410,7 +430,7 @@
       "weightMedium": "Medium",
       "fontPickerTitle": "Terminal font",
       "fontsOnDevice": "On this device",
-      "fontsIncluded": "Included with Adehone",
+      "fontsIncluded": "Included with Synapse Lab",
       "systemMono": "System mono",
       "defaultFont": "Default",
       "resetFont": "Reset font settings",
@@ -431,15 +451,15 @@
   },
   "appMove": {
     "play": {
-      "title": "Adehone is now on Google Play",
+      "title": "Synapse Lab is now on Google Play",
       "description": "This app still works, but updates now come from Google Play. Switching takes a few minutes.",
-      "installTitle": "Install Adehone from Google Play",
+      "installTitle": "Install Synapse Lab from Google Play",
       "installDescription": "You can do this now, wherever you are.",
       "openGooglePlay": "Open Google Play",
       "cantUseGooglePlay": "I can't use Google Play"
     },
     "download": {
-      "title": "Get the new Adehone app",
+      "title": "Get the new Synapse Lab app",
       "description": "This app still works, but updates and security fixes now come through the new app. Switching takes a few minutes.",
       "installTitle": "Download the new app",
       "installDescription": "If your phone asks, allow your browser to install apps.",
@@ -448,7 +468,7 @@
       "keepThisVersionNote": "You'll miss security fixes. We'll remind you in a week."
     },
     "pairTitle": "Pair it with your computer",
-    "pairDescription": "In Adehone on your computer, go to Settings → Mobile and scan the code.",
+    "pairDescription": "In Synapse Lab on your computer, go to Settings → Mobile and scan the code.",
     "deleteTitle": "Delete this app",
     "deleteDescription": "Once the new app shows your agents. Until then, keep using this one.",
     "dataKept": "Your agents, chats and workspaces are saved on your computer, so you'll see them all in the new app.",
@@ -494,13 +514,18 @@
       "usageSignInLabel": "Signed out"
     },
     "usage": {
-      "percentLeft": "{{value}}% left"
+      "percentLeft": "{{value}}% left",
+      "noBalanceReported": "No balance reported",
+      "insufficientBalance": "Insufficient balance for API calls",
+      "currencyBalance": "Balance ({{currency}})",
+      "balance": "Balance",
+      "balanceBreakdown": "Topped up {{toppedUp}} · Granted {{granted}}"
     },
     "hostSignIn": {
       "errors": {
         "ownerSilent": "The device that started this sign-in stopped answering.",
         "superseded": "An account change on this host stopped the sign-in. Start it again.",
-        "noPrompt": "The server's login command didn't show a sign-in link within a minute. Update Adehone on the server, then try again.",
+        "noPrompt": "The server's login command didn't show a sign-in link within a minute. Update Synapse Lab on the server, then try again.",
         "failed": "Sign-in failed. Try again."
       },
       "titleClaude": "Sign in to Claude",
@@ -541,7 +566,7 @@
       "resumeFailed": "Failed to resume session.",
       "title": "Agent history",
       "refreshSessions": "Refresh agent sessions",
-      "placeholder": "Search sessions, repo:, path:",
+      "placeholder": "Search",
       "skipped_one": "{{count}} transcript skipped",
       "skipped_other": "{{count}} transcripts skipped",
       "noSessions": "No agent sessions",
@@ -591,7 +616,8 @@
       "activeLabel": "Filter & sort, {{count}} active",
       "reset": "Reset",
       "done": "Done",
-      "sortBy": "Sort by"
+      "sortBy": "Sort by",
+      "scope": "Sessions from"
     },
     "actions": {
       "resume": "Resume"
@@ -623,7 +649,7 @@
         "reconnecting": "Reconnecting",
         "authFailed": "Needs pairing again"
       },
-      "sendReport": "Send report to Adehone",
+      "sendReport": "Send report to Synapse Lab",
       "sendHint": "Redacted: never terminal contents or credentials.",
       "connectionLog": "Connection log",
       "pickComputer": "Connection log for {{name}}, choose computer",
@@ -646,17 +672,17 @@
       "title": "Workspace updates"
     },
     "troubleshootCommonIssues": {
-      "allowNotifications": "Check that system settings allow Adehone notifications and that Focus or Do Not Disturb is off.",
+      "allowNotifications": "Check that system settings allow Synapse Lab notifications and that Focus or Do Not Disturb is off.",
       "notificationNetwork": "Try cellular or another Wi-Fi network. If alerts arrive after switching, your network may be delaying delivery.",
       "sameNetwork": "Both devices must be on the same LAN (unless connected through Tailscale).",
       "sameSubnet": "Ethernet and WiFi must share the same subnet.",
       "reconnectWifi": "Try reconnecting WiFi on both devices.",
       "linuxFirewall": "Linux: sudo ufw allow {{port}}",
-      "macosFirewall": "macOS: System Settings → Network → Firewall — allow Adehone.",
-      "windowsFirewall": "Windows: Defender Firewall → Allow app — enable Adehone for Private networks.",
+      "macosFirewall": "macOS: System Settings → Network → Firewall — allow Synapse Lab.",
+      "windowsFirewall": "Windows: Defender Firewall → Allow app — enable Synapse Lab for Private networks.",
       "restrictedNetwork": "Corporate/school networks may block P2P — try a personal hotspot.",
-      "openDesktop": "Adehone must be open on your desktop to accept connections.",
-      "restartDesktop": "Try restarting Adehone — the companion server starts on launch.",
+      "openDesktop": "Synapse Lab must be open on your desktop to accept connections.",
+      "restartDesktop": "Try restarting Synapse Lab — the companion server starts on launch.",
       "pairAfterUpdate": "After an update, you may need to re-pair via QR code.",
       "wifiSignal": "Check WiFi signal strength on your phone.",
       "retryHost": "Go back to the host list and tap your host to retry.",
@@ -669,7 +695,7 @@
       "disableVpn": "Disable that VPN or enable split tunneling / \"Allow LAN\".",
       "notificationsIssue": "Notifications don’t arrive",
       "wifiIssue": "Not on the same Wi-Fi",
-      "desktopIssue": "Adehone isn’t running on the computer",
+      "desktopIssue": "Synapse Lab isn’t running on the computer",
       "timeoutIssue": "The connection times out",
       "tailscaleIssue": "Tailscale can’t reach it",
       "vpnIssue": "Another VPN is on",
@@ -749,13 +775,13 @@
   },
   "dictation": {
     "setup": {
-      "serverUpdateRequired": "Update Adehone on this server to use voice dictation.",
-      "alreadyActive": "Dictation is already in use on the computer or another phone. Update Adehone on the computer to dictate from several devices at once.",
+      "serverUpdateRequired": "Update Synapse Lab on this server to use voice dictation.",
+      "alreadyActive": "Dictation is already in use on the computer or another phone. Update Synapse Lab on the computer to dictate from several devices at once.",
       "sessionLimit": "Too many devices are dictating on this computer. Try again when one finishes.",
       "modelBusy": "Another device is dictating with a different speech model. Try again when it finishes.",
       "repairRequired": "Re-pair this phone with the computer to use dictation.",
       "sessionLost": "Dictation lost its connection to the computer. Try again.",
-      "desktopUpdateRequired": "Update the paired desktop Adehone app to use mobile voice settings.",
+      "desktopUpdateRequired": "Update the paired desktop Synapse Lab app to use mobile voice settings.",
       "loadFailed": "Failed to load dictation models",
       "downloadFailed": "Failed to start download",
       "deleteFailed": "Failed to delete model",
@@ -822,14 +848,14 @@
   },
   "home": {
     "appUpdateCard": {
-      "title": "Adehone {{version}} is available",
-      "updateAccessibilityLabel": "Adehone {{version}} is available, tap to update",
-      "dismissAccessibilityLabel": "Dismiss Adehone {{version}} update",
+      "title": "Synapse Lab {{version}} is available",
+      "updateAccessibilityLabel": "Synapse Lab {{version}} is available, tap to update",
+      "dismissAccessibilityLabel": "Dismiss Synapse Lab {{version}} update",
       "update": "Update"
     },
     "emptyState": {
       "connectComputer": "Connect your computer",
-      "openSettingsMobile": "Open Adehone on your computer, then Settings → Mobile."
+      "openSettingsMobile": "Open Synapse Lab on your computer, then Settings → Mobile."
     },
     "listFooter": {
       "openTasksOn": "Open Tasks on"
@@ -841,7 +867,7 @@
       "pairingCheckFailed": "Could not check pairing",
       "tryAgain": "Please try again.",
       "removeComputerFailed": "Couldn’t remove computer",
-      "sameNetworkOnly": "Connects on the same Wi-Fi or Tailscale. To connect from anywhere, sign in to Adehone on your computer and pair again.",
+      "sameNetworkOnly": "Connects on the same Wi-Fi or Tailscale. To connect from anywhere, sign in to Synapse Lab on your computer and pair again.",
       "removeComputerTitle": "Remove computer",
       "removeComputerMessage": "Remove “{{name}}”? You can pair it again later."
     },
@@ -868,7 +894,8 @@
       "scheduled": "Scheduled",
       "toggleFailed": "Couldn’t update {{name}}",
       "pairComputer": "Pair a computer to view and run automations.",
-      "needsNewerOrca": "Automations need a newer version."
+      "needsNewerOrca": "Automations need a newer version.",
+      "loading": "Loading automations…"
     },
     "tabs": {
       "automations": "Automations",
@@ -887,7 +914,7 @@
       "active": "Active",
       "emptyTitle": "No usage yet",
       "pairComputer": "Pair a computer to see agent account usage.",
-      "addAccountsOnComputer": "Add accounts in Adehone on your computer, in Settings → Accounts.",
+      "addAccountsOnComputer": "Add accounts in Synapse Lab on your computer, in Settings → Accounts.",
       "openComputerAccountsHint": "Opens this computer’s accounts"
     },
     "activeAgents": {
@@ -897,22 +924,29 @@
     "bots": {
       "noBotsTitle": "No bots yet",
       "seeAll": "See all bots",
-      "offOneBody": "To turn them on, open Adehone on {{host}} and go to Settings › Bots › Enable bots.",
-      "offServerBody": "To turn them on, open Adehone on {{desktop}} and go to Settings › Bots › Enable bots on {{host}}.",
+      "offOneBody": "To turn them on, open Synapse Lab on {{host}} and go to Settings › Bots › Enable bots.",
+      "offServerBody": "To turn them on, open Synapse Lab on {{desktop}} and go to Settings › Bots › Enable bots on {{host}}.",
       "offManyTitle": "Bots are off on your computers",
-      "offManyBody": "To turn them on, open Adehone on each computer and go to Settings › Bots › Enable bots.",
+      "offManyBody": "To turn them on, open Synapse Lab on each computer and go to Settings › Bots › Enable bots.",
       "waits": {
-        "questions_one": "question",
+        "questions_one": "{{count}} question",
         "questions_other": "{{count}} questions",
-        "access_one": "access request",
+        "access_one": "{{count}} access request",
         "access_other": "{{count}} access requests",
-        "workers_one": "worker",
+        "workers_one": "{{count}} worker",
         "workers_other": "{{count}} workers",
-        "items_one": "item",
+        "items_one": "{{count}} item",
         "items_other": "{{count}} items"
       },
       "pairComputer": "Pair a computer to see its bots here.",
-      "needsNewerOrca": "Bots need a newer version."
+      "needsNewerOrca": "Bots need a newer version.",
+      "search": "Search bots",
+      "filterNeedsYou": "Needs you only",
+      "filterPaused": "Paused",
+      "filterPausedLabel": "Show paused bots",
+      "clearSearchAndFilters": "Clear search and filters",
+      "newGroupOn": "New group on",
+      "new": "New bot or group"
     },
     "computers": {
       "pairComputer": "Pair a computer"
@@ -969,12 +1003,12 @@
       "ignoredNamesCount": "{{names}} +{{value0}}",
       "ignoredUnchecked": "Ignored files could not be fully checked",
       "removeTitle": "Remove workspace",
-      "removeFolderMessage": "Remove \"{{name}}\" from Adehone? The folder on disk is kept."
+      "removeFolderMessage": "Remove \"{{name}}\" from Synapse Lab? The folder on disk is kept."
     },
     "hostScreenOverlays": {
       "deleteConfirmMessage": "Delete \"{{name}}\" ({{branch}})?",
-      "deleteDestroysEnvironment": "This also destroys the environment \"{{environment}}\" that Adehone created for it, with any uncommitted work and running terminals on it.",
-      "deleteKeepsEnvironment": "The environment \"{{environment}}\" that Adehone created for it keeps running: its recipe has no destroy step.",
+      "deleteDestroysEnvironment": "This also destroys the environment \"{{environment}}\" that Synapse Lab created for it, with any uncommitted work and running terminals on it.",
+      "deleteKeepsEnvironment": "The environment \"{{environment}}\" that Synapse Lab created for it keeps running: its recipe has no destroy step.",
       "sleep": "Sleep",
       "unpin": "Unpin",
       "pin": "Pin",
@@ -1004,7 +1038,7 @@
       "checksPassing": "Checks: Passing",
       "checksFailing": "Checks: Failing",
       "checksPending": "Checks: Pending",
-      "createdFromCli": "Created from Adehone CLI",
+      "createdFromCli": "Created from Synapse Lab CLI",
       "createdByNamedAutomation": "Created by automation “{{name}}”",
       "createdByAutomation": "Created by automation",
       "openLinkWithTitle": "Open {{label}}, {{title}}",
@@ -1058,11 +1092,10 @@
       "cardLayout": "Card layout",
       "showProperties": "Show properties",
       "cardDisplay": "Card display",
-      "hideSleeping": "Hide sleeping",
+      "showSleeping": "Sleeping",
       "exceptDefaultBranch": "Except default branch",
-      "hideDefaultBranch": "Hide default branch",
+      "showDefaultBranch": "Default branch",
       "show": "Show",
-      "filters": "Filters",
       "localMac": "Local Mac",
       "localWindows": "Local Windows",
       "localLinux": "Local Linux",
@@ -1072,10 +1105,10 @@
       "done": "Done",
       "reset": "Reset",
       "computers": "Computers",
-      "hideAutomationWorkspaces": "Hide automation workspaces",
-      "hideCliWorkspaces": "Hide CLI workspaces",
-      "hideOtherDevicesWorkspaces": "Hide other devices’ workspaces",
-      "hideNoBranch": "Hide workspaces with no branch",
+      "showAutomationWorkspaces": "Automations",
+      "showCliWorkspaces": "CLI",
+      "showOtherDevicesWorkspaces": "Other devices",
+      "showNoBranch": "No branch",
       "saving": "Saving…",
       "stillSaving": "Still saving…"
     },
@@ -1090,7 +1123,7 @@
       "hostNotFound": "Host not found"
     },
     "serverOwnPairing": {
-      "updateDesktop": "Update Adehone on {{desktop}} to keep {{server}} reachable.",
+      "updateDesktop": "Update Synapse Lab on {{desktop}} to keep {{server}} reachable.",
       "failed": "Could not reach {{server}}. Try again while {{desktop}} is awake.",
       "thisServer": "this server",
       "keepReachable": "Keep {{server}} reachable",
@@ -1100,7 +1133,7 @@
   "webShell": {
     "shellStateScreen": {
       "isolationUnavailable": "This device's WebView is too old to open the workspace safely.",
-      "isolationUnavailableAndroid": "Adehone needs Android System WebView or Chrome 101 or newer. Update it from the Play Store, or pick a newer one in Developer options > WebView implementation.",
+      "isolationUnavailableAndroid": "Synapse Lab needs Android System WebView or Chrome 99 or newer. Update it from the Play Store, or pick a newer one in Developer options > WebView implementation.",
       "webViewInUse": "This device has {{name}} {{version}}.",
       "downloadFailed": "The latest app could not be downloaded from this host.",
       "hostProfileUnreadable": "Could not read this host on your device. Try again.",
@@ -1112,18 +1145,30 @@
       "openingWorkspace": "Opening workspace",
       "checkingHost": "Checking host",
       "downloadingLatestApp": "Downloading the latest app",
-      "downloadProgressFromHost": "from {{host}} · {{progress}}"
+      "downloadProgressFromHost": "from {{host}} · {{progress}}",
+      "sameBuildFailed": "Your computer is still serving the same app build. Update Orca on your computer or check diagnostics.",
+      "generationUnreadableDetail": "The cached app files could not be read.",
+      "pageFaultDetail": "The app ran into an error while opening.",
+      "documentLoadTimeoutDetail": "The app took too long to load.",
+      "pageReadyTimeoutDetail": "The app loaded, but did not finish starting.",
+      "documentLoadFailedDetail": "The page could not be loaded.",
+      "diagnostics": "Diagnostics"
     },
     "pageRouteUnavailable": {
-      "updateTitle": "Update Adehone",
-      "updateMessage": "This screen needs a newer Adehone on your phone or on {{host}}.",
-      "updateMessageNoHost": "This screen needs a newer Adehone.",
+      "updateTitle": "Update Synapse Lab",
+      "updateMessage": "This screen needs a newer Synapse Lab on your phone or on {{host}}.",
+      "updateMessageNoHost": "This screen needs a newer Synapse Lab.",
       "serverTitle": "Can’t reach this server",
       "serverMessage": "Your phone can’t reach this workspace’s server through {{host}}.",
       "updateFeature": "This screen needs a newer version."
     },
     "downloadProgress": {
       "megabytes": "{{received}} of {{total}} MB"
+    },
+    "iosTooOld": {
+      "update": "Orca needs iOS {{version}} or newer. Update it in Settings > General > Software Update.",
+      "cannotUpdate": "Orca needs iOS {{version}} or newer, which this device can’t install.",
+      "noUpdateOffered": "If no update is offered, Orca can’t run on this device."
     }
   },
   "navigation": {
@@ -1153,7 +1198,7 @@
       "notWhileViewing": "Not for the workspace I’m viewing"
     },
     "desktopChannel": {
-      "silentName": "Adehone silent notifications",
+      "silentName": "Synapse Lab silent notifications",
       "name": "Desktop Notifications"
     }
   },
@@ -1161,14 +1206,14 @@
     "onboardingPage": {
       "sessionViewTitle": "How should sessions open?",
       "notificationsTitle": "Don’t miss when an agent needs you",
-      "useChatUi": "Use Chat UI",
+      "useChatUi": "Use chat",
       "keepTerminal": "Keep terminal",
       "openInTerminal": "Open sessions in the terminal",
       "enableNotifications": "Enable notifications",
       "notNow": "Not now",
       "skipNotifications": "Skip notifications for now",
-      "sessionViewLine": "You can change this any time in Settings → Chat UI.",
-      "notificationsLine": "Adehone’s push service tells this phone when an agent finishes or needs you while your computer is idle."
+      "sessionViewLine": "You can change this any time in Settings → Chat.",
+      "notificationsLine": "Synapse Lab’s push service tells this phone when an agent finishes or needs you while your computer is idle."
     },
     "notificationOnboardingPreview": {
       "codexFinished": "Codex finished",
@@ -1181,10 +1226,11 @@
   "connection": {
     "connectionHealth": {
       "signInRequired": "Sign-in required on {{host}}",
-      "signInDetail": "Sign in to Adehone on your desktop to reconnect",
+      "signInDetail": "Sign in to Synapse Lab on your desktop to reconnect",
       "hostOffline": "{{host}} is offline",
-      "hostOfflineDetail": "Check it's awake, Adehone is running, and you're signed in",
+      "hostOfflineDetail": "Check it's awake, Synapse Lab is running, and you're signed in",
       "relayAccessRefused": "Relay refused access for {{host}}",
+      "relayAccessRefreshDetail": "Connect once on {{host}}’s network to refresh Relay access, or re-pair",
       "rePairDetail": "Re-pair with your desktop",
       "relayUnreachable": "Can't reach Relay",
       "checkConnection": "Check your connection",
@@ -1251,13 +1297,14 @@
       "permission": "Needs attention"
     },
     "hostWorkspaceListStates": {
-      "checkHost": "Check that your computer is awake and Adehone is running",
+      "checkHost": "Check that your computer is awake and Synapse Lab is running",
       "loadFailed": "Couldn’t load workspaces",
       "pairingRefused": "Pairing was refused",
-      "pairAgain": "Pair again from Adehone on your computer.",
+      "pairAgain": "Pair again from Synapse Lab on your computer.",
       "clearFilters": "Clear filters",
       "noFilterMatches": "No workspaces match filters",
       "empty": "No workspaces",
+      "tapPlusToStart": "Tap + to start one",
       "reopen": "Reopen to update",
       "reopenDetail": "This host lists workspaces in a way this page does not know yet.",
       "loading": "Loading workspaces…"
@@ -1293,6 +1340,11 @@
     },
     "authFailedBannerActions": {
       "repair": "Re-pair"
+    },
+    "desktopLinkPairing": {
+      "message": "This phone was paired with a link for another Orca app, so its chats are hidden. Pair again with the code in Settings → Mobile on your computer, or run orca pair --mobile on your server.",
+      "repair": "Pair again",
+      "title": "Chats are hidden on this phone"
     },
     "codexResetCreditAction": {
       "earnedReset": "Earned Codex rate-limit reset",
@@ -1333,7 +1385,7 @@
     "jiraConnectPrompt": {
       "connectOnDesktop": "Connect Jira on your desktop",
       "credentialUnreadable": "Jira is saved but unreadable: {{credentialError}}",
-      "connectHint": "Add your Jira site in Adehone desktop under Settings → Integrations, then check again.",
+      "connectHint": "Add your Jira site in Synapse Lab desktop under Settings → Integrations, then check again.",
       "checkAgain": "Check again",
       "connectTitle": "Connect your Jira account",
       "connectMessage": "Browse and start work on your assigned Jira issues directly from Tasks.",
@@ -1388,7 +1440,7 @@
       "terminal": "Terminal",
       "newAgentSession": "New Agent Session",
       "statusUnreadable": "Could not read this host's status. Retrying…",
-      "copyNotes": "Copy Notes",
+      "copyNotes": "Copy notes",
       "sendUnsentNotes": "Send Unsent Notes",
       "clearSentNotes": "Clear Sent Notes",
       "openInSession": "Open in Session",
@@ -1408,7 +1460,7 @@
       "unstageFile": "Unstage",
       "addFileNote": "Add File Note",
       "pullRequest": "Pull Request",
-      "discardChanges": "Discard Changes",
+      "discardChanges": "Discard changes",
       "rangeLine": "Line {{line}}",
       "rangeLines": "Lines {{startLine}}–{{line}}",
       "rangePlaceholder": "What should change here?",
@@ -1423,7 +1475,6 @@
       "editFileNote": "Edit file note",
       "stale": "Stale",
       "untracked": "Untracked",
-      "notStaged": "Not staged",
       "viewed": "Viewed",
       "renamedFrom": "Renamed from {{oldPath}}",
       "threadsWhenInSync_one": "Its GitHub comment shows here once this branch matches the pull request.",
@@ -1445,6 +1496,7 @@
       "jumpToFile": "{{fileName}}, jump to another file"
     },
     "diffReviewLine": {
+      "fileLine": "Line {{number}}, {{text}}",
       "addedLineNumber": "Added line {{number}}",
       "addedLine": "Added line",
       "deletedLineNumber": "Deleted line {{number}}",
@@ -1468,9 +1520,7 @@
     },
     "htmlPreview": {
       "previewRenderedHtml": "Preview rendered HTML",
-      "preview": "Preview",
       "viewHtmlSource": "View HTML source",
-      "source": "Source",
       "title": "HTML preview"
     },
     "prSidebar": {
@@ -1557,20 +1607,20 @@
       "where": "Where"
     },
     "protocolBlockScreen": {
-      "updateMobileTitle": "Update Adehone Mobile",
+      "updateMobileTitle": "Update Synapse Lab Mobile",
       "refreshWorkspaceTitle": "Refresh the mobile workspace",
       "refreshWorkspaceBody": "The workspace cached for this host is older than the host expects. Reconnect to this host to download the current one.",
-      "desktopUpdateFeature": "This phone needs a newer Adehone there. On the computer, open Adehone and check for updates.",
-      "mobileTooOldAppStore": "This host needs a newer Adehone Mobile app. Update Adehone Mobile from the App Store, then try this host again.",
-      "mobileTooOldGooglePlay": "This host needs a newer Adehone Mobile app. Update Adehone Mobile from Google Play, then try this host again.",
-      "mobileTooOldGitHubReleases": "This host needs a newer Adehone Mobile app. Update Adehone Mobile from GitHub Releases, then try this host again.",
-      "workspaceNeedsUpdateAppStore": "This host's mobile workspace needs a newer Adehone Mobile app. Update Adehone Mobile from the App Store, then try this host again.",
-      "workspaceNeedsUpdateGooglePlay": "This host's mobile workspace needs a newer Adehone Mobile app. Update Adehone Mobile from Google Play, then try this host again.",
-      "workspaceNeedsUpdateGitHubReleases": "This host's mobile workspace needs a newer Adehone Mobile app. Update Adehone Mobile from GitHub Releases, then try this host again.",
+      "desktopUpdateFeature": "This phone needs a newer Synapse Lab there. On the computer, open Synapse Lab and check for updates.",
+      "mobileTooOldAppStore": "This host needs a newer Synapse Lab Mobile app. Update Synapse Lab Mobile from the App Store, then try this host again.",
+      "mobileTooOldGooglePlay": "This host needs a newer Synapse Lab Mobile app. Update Synapse Lab Mobile from Google Play, then try this host again.",
+      "mobileTooOldGitHubReleases": "This host needs a newer Synapse Lab Mobile app. Update Synapse Lab Mobile from GitHub Releases, then try this host again.",
+      "workspaceNeedsUpdateAppStore": "This host's mobile workspace needs a newer Synapse Lab Mobile app. Update Synapse Lab Mobile from the App Store, then try this host again.",
+      "workspaceNeedsUpdateGooglePlay": "This host's mobile workspace needs a newer Synapse Lab Mobile app. Update Synapse Lab Mobile from Google Play, then try this host again.",
+      "workspaceNeedsUpdateGitHubReleases": "This host's mobile workspace needs a newer Synapse Lab Mobile app. Update Synapse Lab Mobile from GitHub Releases, then try this host again.",
       "openAppStore": "Open App Store",
       "openGooglePlay": "Open Google Play",
       "openGitHubReleases": "Open GitHub Releases",
-      "getVersion": "Get Adehone {{version}}",
+      "getVersion": "Get Synapse Lab {{version}}",
       "refreshRecoveryNote": "If this message stays, remove this host and pair it again.",
       "updateRecoveryNote": "Already updated? Go back to Hosts and refresh the connection. If this message stays, remove this host and pair it again.",
       "backToHosts": "Back to hosts"
@@ -1586,11 +1636,13 @@
       "runArchiveTitle": "Run archive script from {{repoName}}?",
       "archiveScriptChangedTitle": "{{repoName}}'s archive script changed",
       "archiveDescription": "This repository's {{fileName}} runs before the workspace is deleted. Only run it if you trust this repository.",
+      "archiveSharedFolderDescription": "Every workspace in this project shares the folder {{folder}}. This project's {{fileName}} archive script runs there before the workspace is deleted. Only run it if you trust this project.",
+      "archiveSharedFolderUnnamedDescription": "Every workspace in this project shares one folder. This project's {{fileName}} archive script runs there before the workspace is deleted. Only run it if you trust this project.",
       "archiveScriptLabel": "Archive script",
       "newArchiveScriptLabel": "New archive script",
       "runOnce": "Run once",
       "alwaysTrust": "Always trust",
-      "alwaysTrustScope": "Always trust runs future shared config changes (adehone.yaml or orca.yaml) in {{repoName}} without asking.",
+      "alwaysTrustScope": "Always trust runs future shared config changes (synapse-lab.yaml or orca.yaml) in {{repoName}} without asking.",
       "branchDiffersTitle": "This workspace's branch has different setup commands",
       "branchDiffersDescription": "The workspace was created, but its setup didn't run: its branch's {{fileName}} differs from what you approved. Run it in this workspace only if you trust this repository.",
       "branchSetupLabel": "Branch's setup script"
@@ -1697,6 +1749,11 @@
       "disableLineWrap": "Disable line wrap",
       "codeLabel": "Code"
     },
+    "markdownCarousel": {
+      "label": "Image carousel",
+      "previous": "Previous image",
+      "next": "Next image"
+    },
     "markdownCallout": {
       "note": "Note",
       "tip": "Tip",
@@ -1708,7 +1765,7 @@
       "dismissDrawer": "Dismiss drawer"
     },
     "newWorktreeAgentSelection": {
-      "blankTerminal": "Blank Terminal"
+      "blankTerminal": "Blank terminal"
     },
     "useCodexResetCreditAction": {
       "hostAccount": "{{identity}} on the host",
@@ -1761,7 +1818,6 @@
       "title": "Files",
       "search": "Jump to file",
       "noMatches": "No files match",
-      "current": "current",
       "viewedFile": "{{path}} viewed"
     },
     "native-chat": {
@@ -1793,7 +1849,8 @@
         "permissionFullAccessCodexDescription": "Never asks; can edit any file and use the network",
         "permissionFullAccessDescription": "Never asks before edits or commands",
         "permissionAgentSettings": "{{agent}} settings",
-        "permissionFromAgentSettings": "{{mode}}, from {{agent}} settings"
+        "permissionFromAgentSettings": "{{mode}}, from {{agent}} settings",
+        "clearDescription": "Clear conversation context"
       },
       "goal": {
         "sentAsGoal": "Sent as goal"
@@ -1857,6 +1914,14 @@
         "runningCount": "{{count}} running",
         "workersRegion": "Workers",
         "stopOnComputer": "Stop or clear workers on the computer they run on"
+      },
+      "slashCommandDescriptions": {
+        "newChat": "Start a new chat",
+        "compactContext": "Compact conversation context",
+        "mcpManage": "Manage MCP servers",
+        "model": "Choose the model",
+        "effort": "Choose reasoning effort",
+        "planSwitch": "Switch to Plan mode"
       }
     },
     "hostOfflineBanner": {
@@ -1878,6 +1943,18 @@
     },
     "diffReviewScreen": {
       "backToDiff": "Back to diff"
+    },
+    "terminalToolbarSettings": {
+      "toolbar": "Toolbar",
+      "footer": "Swipe an item left to remove it. Mic and keyboard stay at the end.",
+      "footerEditing": "Mic and keyboard stay at the end.",
+      "addToToolbar": "Add to toolbar",
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "dpad": "D-pad",
+      "shortcuts": "Shortcuts",
+      "paste": "Paste",
+      "history": "History"
     }
   },
   "pullRequest": {
@@ -2063,7 +2140,8 @@
       "willMergeWhenReady": "Will merge when ready",
       "mergeWhenReady": "Merge when ready",
       "viewedOf": "{{viewed}} of {{total}} viewed",
-      "commentsOnFiles": "{{comments}} comments on {{files}} files",
+      "fileComments_one": "{{count}} comment",
+      "fileComments_other": "{{count}} comments",
       "filesChanged_one": "{{count}} file changed",
       "filesChanged_other": "{{count}} files changed",
       "editDescription": "Edit description",
@@ -2127,13 +2205,19 @@
       "namesAndMore": "{{names}} and {{count}} more",
       "running": "{{count}} running",
       "filterComments": "Filter comments",
+      "unresolved": "Unresolved",
+      "all": "All",
+      "resolved": "Resolved",
+      "commentsSubtitleUnresolved": "#{{number}} · {{count}} unresolved",
+      "commentsSubtitleAll": "#{{number}} · {{count}} in all",
+      "comment": "Comment",
+      "previewSuggestion": "Suggested change",
+      "previewNoText": "Code or images only",
+      "showAll": "Show all",
       "commentOnPr": "Comment on #{{number}}…",
-      "unresolvedCount": "Unresolved {{count}}",
       "allCount": "All {{count}}",
       "noUnresolved": "No unresolved threads.",
-      "resolvedCount": "Resolved {{count}}",
       "hideBots": "Hide bots",
-      "bot": "bot",
       "commentActions": "More for this comment",
       "replyAndMore": "{{body}} (+{{count}} more)",
       "severityCritical": "Critical",
@@ -2212,8 +2296,7 @@
       "existingHint": "New commits go on this branch.",
       "newHint": "Create a new local branch",
       "newName": "New branch name",
-      "automaticName": "Automatic name",
-      "hostUpdateRequired": "Update Adehone on the workspace host to reuse a branch or explicitly create a separate branch."
+      "automaticName": "Automatic name"
     },
     "activity": {
       "permission": "Needs permission"
@@ -2221,8 +2304,8 @@
   },
   "browser": {
     "clientHost": {
-      "openOnNamed": "Open on {{device}}",
-      "openOn": "Open on another computer",
+      "openOnNamed": "Showing on {{device}}",
+      "openOn": "Showing on another computer",
       "offlineNamed": "{{device}} is offline",
       "offline": "The computer showing this page is offline"
     },
@@ -2259,7 +2342,7 @@
       "typingFailed": "Typing didn't reach the page"
     },
     "stream": {
-      "updateApp": "Update the Adehone app to stream browser tabs here.",
+      "updateApp": "Update the Synapse Lab app to stream browser tabs here.",
       "hostCannotStream": "This host can't stream browser tabs here.",
       "checking": "Checking desktop browser streaming support.",
       "pageUnavailable": "Browser page is not available yet.",
@@ -2271,13 +2354,13 @@
       "connectionNotSecure": "Connection isn't secure",
       "certificateNameMismatch": "The certificate doesn't match {{value0}}.",
       "certificateDateInvalid": "The certificate for {{value0}} isn't valid at the current date and time.",
-      "certificateAuthorityInvalid": "Adehone doesn't trust the authority that issued the certificate for {{value0}}.",
-      "certificateVerificationFailed": "Adehone couldn't verify the certificate for {{value0}}.",
-      "proceedUnsafe": "Proceed Anyway (Unsafe)",
+      "certificateAuthorityInvalid": "Synapse Lab doesn't trust the authority that issued the certificate for {{value0}}.",
+      "certificateVerificationFailed": "Synapse Lab couldn't verify the certificate for {{value0}}.",
+      "proceedUnsafe": "Proceed anyway (unsafe)",
       "connecting": "Connecting…",
       "certificateChallengeExpired": "This certificate approval expired. Retry the page to request a new one.",
       "certificateChallengeChanged": "The certificate request changed. Retry the page and review the new warning.",
-      "certificateProceedFailed": "Adehone could not approve this certificate request. Retry the page and try again.",
+      "certificateProceedFailed": "Synapse Lab could not approve this certificate request. Retry the page and try again.",
       "certificateChallengeUnavailable": "This certificate request is no longer available. Retry the page to request a new one."
     },
     "pagePrompt": {
@@ -2289,28 +2372,28 @@
       "openFailed": "Couldn't open an app for this {{scheme}} link.",
       "localFiles": "Local files",
       "ask": {
-        "camera": "Use your camera",
-        "microphone": "Use your microphone",
-        "location": "Know your location",
+        "camera": "Use the camera",
+        "microphone": "Use the microphone",
+        "location": "Get the computer’s location",
         "notifications": "Show notifications",
         "clipboard": "See text and images copied to the clipboard",
-        "midi": "Use your MIDI devices",
-        "windowManagement": "Manage windows on all your displays",
-        "idleDetection": "Know when you are actively using this device",
-        "localNetwork": "Access apps on this device and devices on your local network"
+        "midi": "Use connected MIDI devices",
+        "windowManagement": "Manage windows on all connected displays",
+        "idleDetection": "Know when someone is actively using the computer",
+        "localNetwork": "Access apps on the computer and devices on its local network"
       },
-      "fileTitle": "This file wants to",
-      "permissionTitle": "{{site}} wants to",
+      "fileTitle": "All local files in this browser share these permissions on the host computer",
+      "permissionTitle": "On the computer running this page, {{site}} wants to:",
       "block": "Block",
       "allow": "Allow",
       "signInTitle": "Sign in",
       "signInDescription": "{{origin}} is asking for a username and password.",
-      "signInInsecure": "Your connection to this site isn't private.",
+      "signInInsecure": "The computer running this page has an unencrypted connection to this site.",
       "signInRetry": "That username or password didn't work.",
       "signIn": "Sign in",
-      "openLinkTitle": "Open this {{scheme}} link?",
-      "openLinkDescription": "{{origin}} wants to open another application.",
-      "openLinkAnonymous": "A page in the browser wants to open another application.",
+      "openLinkTitle": "Open this {{scheme}} link on this device?",
+      "openLinkDescription": "{{origin}} wants to open another app on this device.",
+      "openLinkAnonymous": "A page in the browser wants to open another app on this device.",
       "openLink": "Open link",
       "username": "Username",
       "password": "Password"
@@ -2334,8 +2417,6 @@
     "fileMarkdownPreview": {
       "viewSource": "View Markdown source",
       "viewPreview": "View rendered Markdown preview",
-      "copyLoadedSource": "Copy loaded Markdown source",
-      "copySource": "Copy Markdown source",
       "previewMode": "Preview",
       "sourceMode": "Source"
     },
@@ -2343,7 +2424,9 @@
       "loadFailed": "Unable to load media",
       "downloading": "Downloading {{bytes}} of {{total}}",
       "loading": "Loading media...",
-      "needsNewerOrca": "Previewing media needs a newer version."
+      "needsNewerOrca": "Previewing media needs a newer version.",
+      "updateRequired": "Update Orca Mobile to play media in this workspace",
+      "unsupportedCodec": "Unable to play this media file. Its codec may not be supported on this device."
     },
     "filePreviewBody": {
       "emptyFile": "Empty file",
@@ -2352,7 +2435,12 @@
     "filePreviewEditableSource": {
       "editorLabel": "{{title}} editor"
     },
+    "filePreviewActions": {
+      "openInSession": "Open in session",
+      "saveFirst": "Save your changes first"
+    },
     "filePreviewScreen": {
+      "fileActions": "More file actions",
       "loading": "Loading preview...",
       "loadFailed": "Unable to load preview",
       "title": "Preview",
@@ -2361,7 +2449,6 @@
       "saveArtifact": "Save terminal artifact",
       "fileTitle": "File",
       "openFailed": "Unable to open file",
-      "chooseWorkspaceFile": "Choose a file inside this workspace.",
       "discardTitle": "Discard changes?",
       "discardMessage": "Unsaved edits will be lost.",
       "discardMessageSaving": "The save in progress may not finish. Unsaved edits will be lost.",
@@ -2381,8 +2468,9 @@
       "tooLargeToSave": "Too large to save from your phone"
     },
     "filePreviewSourceText": {
-      "previewLabel": "File preview",
-      "truncatedNote": "Preview truncated. File size: {{size}}."
+      "truncatedNote": "Preview truncated. File size: {{size}}.",
+      "lineNotLoaded": "Line {{line}} isn't in the loaded part. Showing the end.",
+      "linePastEnd": "Line {{line}} is past the end of the file. Showing the end."
     },
     "markdownPreviewImage": {
       "loadFailed": "Unable to load image",
@@ -2392,10 +2480,21 @@
     },
     "pdfPreview": {
       "openFailed": "Unable to open this PDF",
-      "updateRequired": "Update Adehone Mobile to open PDFs",
+      "updateRequired": "Update Synapse Lab Mobile to open PDFs",
       "opening": "Opening PDF...",
       "open": "Open PDF",
-      "needsNewerOrca": "Opening PDFs needs a newer version."
+      "needsNewerOrca": "Opening PDFs needs a newer version.",
+      "noViewer": "No app on this phone can open PDFs"
+    },
+    "documentPreview": {
+      "openFailed": "Unable to open this document",
+      "updateRequired": "Update Orca Mobile to open Office documents",
+      "opening": "Opening document...",
+      "open": "Open document",
+      "needsNewerOrca": "Opening Office documents needs a newer version.",
+      "noViewer": "No app on this phone can open this document",
+      "tooLarge": "Files larger than 256 MB can’t be opened on the phone",
+      "attachmentNeedsUpdate": "Update Orca Mobile to open chat attachments in another app."
     },
     "fileExplorerRow": {
       "loading": "Loading…",
@@ -2410,10 +2509,10 @@
       "ignored": "Ignored by .gitignore"
     },
     "fileExplorerRowActions": {
-      "copyName": "Copy Name",
-      "copyRelativePath": "Copy Relative Path",
-      "newFile": "New File",
-      "newFolder": "New Folder",
+      "copyName": "Copy name",
+      "copyRelativePath": "Copy path",
+      "newFile": "New file",
+      "newFolder": "New folder",
       "rename": "Rename",
       "duplicate": "Duplicate",
       "create": "Create",
@@ -2432,9 +2531,9 @@
       "share": "Share",
       "shareFailed": "Couldn't share {{name}}",
       "shareTooLarge": "Files larger than 256 MB can’t be shared from the phone",
-      "shareHostOutdated": "Update Adehone where this workspace runs to share files",
-      "uploadHere": "Upload Here",
-      "uploadFiles": "Upload Files",
+      "shareHostOutdated": "Update Synapse Lab where this workspace runs to share files",
+      "uploadHere": "Upload here",
+      "uploadFiles": "Upload files",
       "noFreeCopyName": "No free name for a copy of {{name}}"
     },
     "fileExplorerUpload": {
@@ -2486,12 +2585,18 @@
       "changedSince": "Changed on desktop since your edits from {{time}}",
       "discard": "Discard",
       "restore": "Restore",
-      "copyMyEdits": "Copy My Edits"
+      "copyMyEdits": "Copy my edits"
+    },
+    "markdownFileLink": {
+      "openFailed": "Couldn't open {{path}}",
+      "timedOut": "Timed out opening {{path}}",
+      "timedOutHost": "Timed out waiting for the host",
+      "notFound": "File not found on host: {{path}}",
+      "directory": "Cannot open directory: {{path}}"
     }
   },
   "session": {
     "browserTabActionSheet": {
-      "title": "Browser",
       "hardReload": "Hard reload"
     },
     "terminalLiveInputStatus": {
@@ -2509,9 +2614,6 @@
       "discard": "Discard",
       "copyLoaded": "Copy loaded",
       "loading": "Loading document…"
-    },
-    "nativeChatCardHeaderAction": {
-      "collapse": "Collapse"
     },
     "nativeChatFloatingControls": {
       "scrollToLatest": "Scroll to latest"
@@ -2533,11 +2635,11 @@
       "images_other": "{{count}} images",
       "sendAgainHint": "Send this message again",
       "steerHint": "Submit without interrupting the model",
-      "sendHint": "Send this message",
-      "steer": "Steer",
-      "send": "Send",
+      "interrupt": "Interrupt & send",
+      "interruptHint": "Stop the agent's current turn and send this message now",
       "moreActions": "More actions",
-      "you": "You"
+      "you": "You",
+      "sendNow": "Send now"
     },
     "queuedMessageComposer": {
       "commandsNotAllowed": "Commands can't be saved in a queued message.",
@@ -2554,6 +2656,9 @@
       "keysModeLabel": "Keys mode: typing goes straight to the terminal. Switch to Message mode",
       "messageModeLabel": "Message mode: write, then send. Switch to Keys mode",
       "moreKeys": "More keys and actions",
+      "latchOnce": "For the next key",
+      "latchLocked": "Locked",
+      "latchWithState": "{{key}}, {{state}}",
       "showKeyboard": "Show keyboard",
       "pasteFromClipboard": "Paste from clipboard"
     },
@@ -2572,7 +2677,8 @@
     },
     "contentRow": {
       "dismissCreationWarning": "Dismiss workspace creation warning",
-      "setupNeedsNewerOrca": "Setup was approved. Running it here needs a newer version."
+      "setupNeedsNewerOrca": "Setup was approved. Running it here needs a newer version.",
+      "dismissSetupUpdateNotice": "Dismiss update notice"
     },
     "diffLineRow": {
       "diffLineLabel": "{{title}} diff line {{line}}",
@@ -2603,11 +2709,10 @@
       "quickCommands": "Quick commands",
       "sourceControl": "Source control",
       "itemsNeedYou": "Items, {{count}} need you",
-      "items": "Items",
-      "textSize": "Text size"
+      "items": "Items"
     },
     "headerMoreActionsSheet": {
-      "agentHistory": "Agent History",
+      "agentHistory": "Agent history",
       "agentHistoryHint": "Browse and resume agent sessions",
       "checks": "Checks"
     },
@@ -2619,14 +2724,12 @@
       "terminal": "Terminal",
       "browser": "Browser",
       "markdownNote": "Markdown note",
-      "sendReviewNotes": "Send Review Notes",
+      "sendReviewNotes": "Send review notes",
       "notesHint": "Choose an agent session for the current notes.",
-      "copyNotes": "Copy Notes",
+      "copyNotes": "Copy notes",
       "notesCopied": "Notes copied",
       "copyNotesFailed": "Couldn't copy notes",
-      "markdown": "Markdown",
       "copyPath": "Copy path",
-      "file": "File",
       "chat": "Chat",
       "cli": "CLI",
       "cliOnly": "CLI only",
@@ -2635,7 +2738,7 @@
       "editsOnPhone": "Your edits are only on this phone.",
       "saveAll": "Save all",
       "dontSave": "Don’t save",
-      "discardChanges": "Discard Changes",
+      "discardChanges": "Discard changes",
       "discardMessage": "Replace the phone draft with the latest desktop file?",
       "discard": "Discard",
       "shortcut": "Shortcut",
@@ -2643,7 +2746,7 @@
       "renameTerminal": "Rename terminal",
       "renameTerminalFailed": "Couldn't rename the terminal. {{reason}}",
       "terminalName": "Terminal name",
-      "allowAutoClose": "Allow Auto-Close",
+      "allowAutoClose": "Allow auto-close",
       "agents": "Agents",
       "shellPowerShell": "PowerShell",
       "shellCmd": "CMD Prompt",
@@ -2652,7 +2755,10 @@
       "terminalWithShell": "Terminal: {{shell}}",
       "more": "More",
       "linkCopied": "Link copied",
-      "copyLinkFailed": "Couldn't copy link"
+      "copyLinkFailed": "Couldn't copy link",
+      "renameChatFailed": "Couldn't rename the chat. {{reason}}",
+      "renameChat": "Rename chat",
+      "chatName": "Chat name"
     },
     "tabStrip": {
       "checkingCapabilities": "Checking desktop capabilities — try again in a moment"
@@ -2711,8 +2817,8 @@
     },
     "aiVaultResumePreparation": {
       "openInChat": "This {{agent}} conversation is open in a chat. Refresh Session History to open it.",
-      "ownershipUnknown": "Adehone could not confirm who owns this {{agent}} conversation. Refresh Session History and try again.",
-      "preparationRefused": "Adehone could not prepare this {{agent}} conversation. Start a new chat to continue.",
+      "ownershipUnknown": "Synapse Lab could not confirm who owns this {{agent}} conversation. Refresh Session History and try again.",
+      "preparationRefused": "Synapse Lab could not prepare this {{agent}} conversation. Start a new chat to continue.",
       "prepareFailed": "Could not prepare this legacy Codex session. Retry resume."
     },
     "floatingWorkspace": {
@@ -2825,9 +2931,6 @@
       "branch": "Branch",
       "staged": "Staged",
       "unstaged": "Unstaged",
-      "positionUncommitted": "{{position}} of {{count}} uncommitted",
-      "positionInCommit": "{{position}} of {{count}} in this commit",
-      "positionViewed": "{{position}} of {{count}} · {{viewedCount}} viewed",
       "commitFiles_one": "{{count}} file",
       "commitFiles_other": "{{count}} files",
       "uncommittedFiles_one": "{{count}} uncommitted",
@@ -2950,7 +3053,7 @@
     "useDiffReviewController": {
       "missingWorktree": "Missing worktree",
       "loadFailed": "Unable to load review",
-      "commitMissing": "Update the Adehone app to open commit files here."
+      "commitMissing": "Update the Synapse Lab app to open commit files here."
     },
     "useDiffReviewDiffLoading": {
       "loadFailed": "Unable to load diff"
@@ -2962,6 +3065,7 @@
       "openFailed": "Unable to open in session"
     },
     "useDiffReviewSendActions": {
+      "sending": "Sending…",
       "copyFailed": "Unable to copy the review notes",
       "notesCopied": "Review notes copied",
       "sendFailed": "Failed to send notes",
@@ -2998,7 +3102,8 @@
     },
     "useCloseActions": {
       "closeFailed": "Couldn't close the tab. Try again.",
-      "closeFailedDesktopNotReady": "Couldn't close the tab. Adehone on your computer is still loading. Try again in a moment."
+      "closeFailedDesktopNotReady": "Couldn't close the tab. Synapse Lab on your computer is still loading. Try again in a moment.",
+      "chatNameEmpty": "A chat name can't be empty"
     },
     "useContentCreateActions": {
       "noteCreateFailed": "Failed to create markdown note",
@@ -3020,7 +3125,6 @@
     "useMarkdownActions": {
       "copyFailed": "Couldn't copy",
       "pathCopied": "Path copied",
-      "copyPathFailed": "Couldn't copy path",
       "markdownTitle": "Markdown",
       "saved": "Saved",
       "saveFailed": "Save failed",
@@ -3038,7 +3142,7 @@
       "copyNotesHint": "Copy notes instead"
     },
     "useStartup": {
-      "wakeAgents": "Open Adehone on the host to wake sleeping agents."
+      "wakeAgents": "Open Synapse Lab on the host to wake sleeping agents."
     },
     "useTerminalInput": {
       "clearFailed": "Couldn't clear terminal",
@@ -3090,9 +3194,9 @@
       "backgroundTasksNotStopped": "The background tasks weren't stopped.",
       "answerUnconfirmed": "Your answer was recorded but the agent did not confirm it.",
       "pluginInputRequired": "{{agent}} stopped because the \"{{plugin}}\" plugin is waiting for input in a terminal pane. Disable the plugin for chat sessions, or run the task in a {{agent}} terminal.",
-      "hostFault": "Adehone ran into a problem, so this didn't go through.",
-      "hostFaultTryAgain": "Adehone ran into a problem, so this didn't go through. Try again.",
-      "hostStopped": "{{agent}} never finished starting, so Adehone stopped it.",
+      "hostFault": "Synapse Lab ran into a problem, so this didn't go through.",
+      "hostFaultTryAgain": "Synapse Lab ran into a problem, so this didn't go through. Try again.",
+      "hostStopped": "{{agent}} never finished starting, so Synapse Lab stopped it.",
       "providerRateLimited": "{{agent}} is rate-limited and retrying.",
       "providerRetrying": "{{agent}} hit a temporary problem and is retrying.",
       "providerRetryingQuoted": "{{agent}} is retrying: {{detail}}.",
@@ -3108,6 +3212,8 @@
       "usageLimitResetsAt": "It resets at {{when}}.",
       "usageLimitSendAfterReset": "Send a message once it resets to continue.",
       "previousExitUnverifiable": "Couldn't stop {{agent}} from before.",
+      "sessionBackendChanged": "Antigravity is signed in differently now, so this chat continues in a new conversation that includes its earlier messages.",
+      "sessionRestoredWithHistory": "{{agent}} couldn't reopen its earlier session, so this chat continues in a new conversation that includes its earlier messages.",
       "sessionNotRestored": "{{agent}} couldn't reopen its earlier session, so this chat continues in a new one. {{agent}} doesn't remember the earlier messages.",
       "providerExitedRow": "{{agent}} stopped while this response was in progress. You can continue in this conversation.",
       "providerExitedRejection": "{{agent}} stopped before this message was sent.",
@@ -3139,10 +3245,10 @@
       "emptyMessage": "This message is empty, so it was not sent.",
       "commandUnavailable": "This command isn't available in {{agent}} chats, so it was not sent.",
       "queueFull": "Too many messages were waiting for the agent, so this one was not sent.",
-      "writeFailed": "Adehone couldn't hand this message to the agent, so it was not sent.",
+      "writeFailed": "Synapse Lab couldn't hand this message to the agent, so it was not sent.",
       "cancelled": "This message was withdrawn before the agent started it.",
       "chatClosed": "The chat closed before this message was sent.",
-      "hostRestarted": "Adehone restarted before this message was sent.",
+      "hostRestarted": "Synapse Lab restarted before this message was sent.",
       "notDelivered": "This message was not delivered.",
       "notDeliveredSendAgain": "This message was not delivered. Send it again to continue.",
       "commandRefused": "This command didn't run.",
@@ -3150,6 +3256,7 @@
       "theAgent": "The agent",
       "providerStartFailed": "{{agent}} stopped before it finished starting.",
       "savedConversationMissing": "{{agent}} couldn't find this chat's saved conversation.",
+      "claudeBackgroundSessionOwned": "Claude is already running this conversation in a background session; to continue here, find it with `claude agents` and stop it, which interrupts its work.",
       "runCommandAgain": "Run /{{command}} again.",
       "sendToTryAgain": "Send your message to try again.",
       "sendAgainToTryOnceMore": "Send your message again to try once more.",
@@ -3190,13 +3297,15 @@
       "historyInOtherAccount": "This chat's history is in another Claude account. Switch back to that account to continue it.",
       "claudeAccountFolderMissing": "The selected Claude account's folder is missing. Sign in to it again or choose another account.",
       "claudeAccountSetupFailed": "The selected Claude account could not be set up. Try again or choose another account.",
-      "agentCommandNotRunnable": "{{agent}}'s Command in Settings → Agents must be a program path or name Adehone can find, with no arguments or variables. Change it or reset it.",
+      "codexSystemHomeMissing": "Codex’s System Default folder was missing when this chat tried to start. On the computer running this chat, use a terminal with the same HOME as this chat and run `cd \"$HOME\" && env -u CODEX_HOME -u CODEX_SQLITE_HOME codex app-server` with the same supported Codex installation. Once Codex has created ~/.codex, stop that command and retry the chat.",
+      "agentCommandNotRunnable": "{{agent}}'s Command in Settings → Agents must be a program path or name Synapse Lab can find, with no arguments or variables. Change it or reset it.",
       "agentCommandFailed": "{{agent}}'s Command in Settings → Agents didn't start {{agent}}: {{detail}}. Change it or reset it.",
-      "runtimeNotInstalled": "{{agent}} isn't installed on the computer running this chat. Install it from the chat in a current version of Adehone.",
+      "runtimeNotInstalled": "{{agent}} isn't installed on the computer running this chat. Install it from the chat in a current version of Synapse Lab.",
+      "autoPermissionUnavailable": "{{agent}} doesn't offer Approve for me on this computer or account. Choose another permission, then retry your message.",
       "fullAccessAsRoot": "{{agent}} won't use Full access while it runs as root. Choose another permission for {{agent}} in Settings → Agents for the computer running this chat, then start a new chat.",
       "botToolsNeedStatusHooks": "{{agent}} bots need Agent status hooks: they are how a bot's tools act as the bot. Turn them on for {{agent}} in Settings → Agents, then start a new chat.",
-      "botToolsGatewayOutdated": "{{agent}}'s gateway is still running an older copy of Adehone's plugin, so this bot's tools can't act as the bot. Run `hermes gateway stop`, then start a new chat.",
-      "launchPreparationFailed": "Adehone couldn't prepare {{agent}} to start on the computer running this chat.",
+      "botToolsGatewayOutdated": "{{agent}}'s gateway is still running an older copy of Synapse Lab's plugin, so this bot's tools can't act as the bot. Run `hermes gateway stop`, then start a new chat.",
+      "launchPreparationFailed": "Synapse Lab couldn't prepare {{agent}} to start on the computer running this chat.",
       "conversationOpenElsewhere": "Codex is still holding this conversation open. Try again in a moment, or close other Codex terminals.",
       "conversationOpenInTerminal": "{{agent}} is already running this conversation in another terminal. Quit {{agent}} there or close that terminal to continue here.",
       "chooseClaudeAccount": "Choose or add one in Claude Accounts settings.",
@@ -3218,27 +3327,27 @@
       "notDoneGoalChangeIncomplete": "Couldn't finish changing the goal. Check the chat.",
       "notDoneQueuedEdit": "Your edit wasn't saved.",
       "restartFailed": "The agent couldn't restart.",
-      "capacity": "Adehone on the computer running this chat has hit a request limit. Update Adehone there, then try again.",
-      "outcomeUnknown": "Adehone couldn't confirm what happened. Check the chat.",
-      "sendOutcomeLost": "Adehone couldn't confirm your message reached the agent. Check the chat, then send it again if needed.",
+      "capacity": "Synapse Lab on the computer running this chat has hit a request limit. Update Synapse Lab there, then try again.",
+      "outcomeUnknown": "Synapse Lab couldn't confirm what happened. Check the chat.",
+      "sendOutcomeLost": "Synapse Lab couldn't confirm your message reached the agent. Check the chat, then send it again if needed.",
       "continuationSuperseded": "This chat has moved on. Check the latest messages before continuing.",
       "questionChanged": "This question was already answered or has changed.",
       "cancelNotSaved": "Couldn't cancel this question or approval.",
-      "historyUnreadable": "Adehone couldn't read this chat's saved history.",
+      "historyUnreadable": "Synapse Lab couldn't read this chat's saved history.",
       "historyUnusable": "Unable to load this chat.",
-      "historyUnavailable": "Adehone couldn't open this chat's history right now.",
+      "historyUnavailable": "Synapse Lab couldn't open this chat's history right now.",
       "diskFull": "The disk on the computer running this chat is full.",
       "freeDiskSpace": "Free up space on that disk, then try again.",
       "savedInOtherFolder": "This conversation was saved in another folder.",
-      "savedByNewerOrca": "Chats were saved by a newer Adehone.",
-      "updateOrcaToKeepUsing": "Update Adehone to keep using them.",
-      "chatSavedByNewerOrca": "This chat was saved by a newer Adehone.",
-      "updateOrcaToOpenChat": "Update Adehone to open it.",
-      "unsupported": "This needs a newer Adehone on the computer running this chat. Update Adehone there, then try again.",
+      "savedByNewerOrca": "Chats were saved by a newer Synapse Lab.",
+      "updateOrcaToKeepUsing": "Update Synapse Lab to keep using them.",
+      "chatSavedByNewerOrca": "This chat was saved by a newer Synapse Lab.",
+      "updateOrcaToOpenChat": "Update Synapse Lab to open it.",
+      "unsupported": "This needs a newer Synapse Lab on the computer running this chat. Update Synapse Lab there, then try again.",
       "notAvailable": "This isn't available in this chat.",
-      "cannotRunHere": "Adehone can't run this agent in a chat here.",
-      "unreachable": "Adehone couldn't reach the agent.",
-      "recordFailed": "Adehone couldn't save this to the chat's history.",
+      "cannotRunHere": "Synapse Lab can't run this agent in a chat here.",
+      "unreachable": "Synapse Lab couldn't reach the agent.",
+      "recordFailed": "Synapse Lab couldn't save this to the chat's history.",
       "attachmentExpired": "This attachment expired.",
       "reattachFile": "Remove it and attach it again.",
       "reattachFiles": "Remove them and attach them again.",
@@ -3272,19 +3381,22 @@
       "messageTooLarge": "It is over the 256 KB limit for one message.",
       "shortenMessage": "Shorten or split it, then send it again.",
       "optionRejected": "The agent didn't accept this setting.",
+      "pickDropsApprovals": "That agent can't ask before it acts, and this chat asks for approval, so the chat stays on its agent.",
       "goalsUnsupported": "This agent doesn't support goals.",
+      "goalsDisabled": "Goals are turned off in this agent's config, so the goal wasn't changed.",
       "agentRefused": "The agent turned this down.",
       "ownerUnproven": "The previous agent in this chat may still be running.",
       "reopenChat": "Reopen the chat to check again.",
       "terminalAgentHoldsChat": "This chat is still open in a terminal agent.",
       "quitTerminalAgent": "Quit that agent to continue the chat here.",
-      "hostReconciling": "Adehone is still checking on this chat after restarting.",
+      "hostReconciling": "Synapse Lab is still checking on this chat after restarting.",
       "waitMoment": "Wait a moment.",
-      "recordUnreadable": "Adehone couldn't read this chat's saved state.",
-      "mailOwnerUnconfirmed": "Adehone couldn't confirm this message is still meant for this chat.",
-      "chatNotFound": "Adehone can't find this chat.",
+      "recordUnreadable": "Synapse Lab couldn't read this chat's saved state.",
+      "mailOwnerUnconfirmed": "Synapse Lab couldn't confirm this message is still meant for this chat.",
+      "chatNotFound": "Synapse Lab can't find this chat.",
       "startNewChat": "Start a new chat to continue.",
-      "tryAgain": "Try again."
+      "tryAgain": "Try again.",
+      "requestLimit": "Orca hit a request limit."
     },
     "workerAutoClose": {
       "keepOpen": "Keep open",
@@ -3335,15 +3447,15 @@
     "structuredOpen": {
       "goneGeneric": "Agent's chat is no longer on this host, so it cannot be reopened here.",
       "unknownGeneric": "Agent's chat could not be found on this host. Reconnect to its computer and try again.",
-      "unsupportedGeneric": "Agent's chat can't be reopened until Adehone is updated.",
+      "unsupportedGeneric": "Agent's chat can't be reopened until Synapse Lab is updated.",
       "unreachableGeneric": "Agent's chat is not available yet. Retry in a moment.",
       "gone": "{{agent}}'s chat is no longer on this host, so it cannot be reopened here.",
       "unknown": "{{agent}}'s chat could not be found on this host. Reconnect to its computer and try again.",
-      "unsupported": "{{agent}}'s chat can't be reopened until Adehone is updated.",
+      "unsupported": "{{agent}}'s chat can't be reopened until Synapse Lab is updated.",
       "unreachable": "{{agent}}'s chat is not available yet. Retry in a moment.",
       "paneUnavailable": "Agent's pane is no longer available.",
       "worktreeDeleted": "The worktree was deleted.",
-      "projectRemoved": "The project was removed from Adehone.",
+      "projectRemoved": "The project was removed from Synapse Lab.",
       "folderWorkspaceRemoved": "The folder workspace was removed."
     },
     "nativeChatView": {
@@ -3367,7 +3479,7 @@
       "outsideWorkspace": "This file is outside the workspace. Open it on desktop to view it."
     },
     "linkActionSheet": {
-      "openInOrca": "Open in Adehone browser",
+      "openInOrca": "Open in Synapse Lab browser",
       "openInBrowser": "Open in system browser",
       "copyLink": "Copy link"
     },
@@ -3414,11 +3526,6 @@
       "closeTab": "Close tab"
     },
     "tabRows": {
-      "browser": "Browser",
-      "markdown": "Markdown note",
-      "file": "File",
-      "chat": "Chat",
-      "terminal": "Terminal",
       "asks": "Asks",
       "allowTool": "Allow {{tool}}?"
     },
@@ -3429,14 +3536,6 @@
       "hint": "Shows all tabs",
       "needYou_one": "{{count}} needs you",
       "needYou_other": "{{count}} need you"
-    },
-    "textSizeSheet": {
-      "chatTitle": "Chat text",
-      "size": "Size",
-      "moreChat": "More text settings",
-      "terminalTitle": "Terminal text",
-      "pointsAndColumns": "{{points}} · {{count}} columns",
-      "moreTerminal": "More terminal settings"
     },
     "browserProfile": {
       "title": "Profile",
@@ -3461,14 +3560,60 @@
       "failed": "Couldn't continue in chat. {{detail}}",
       "failedAfterClose": "Couldn't continue in chat. {{detail}} The conversation is in Agent History.",
       "otherJob": "{{process}} is running in this terminal. Quit it, then continue in chat.",
-      "terminalChanged": "This terminal changed while Adehone checked it. Try again.",
+      "terminalChanged": "This terminal changed while Synapse Lab checked it. Try again.",
       "tryAgain": "Try again.",
       "unavailable": "{{agent}} chats aren't available on this computer.",
-      "uncheckable": "Adehone couldn't check what's running in this terminal. Try again.",
-      "unconfirmed": "Adehone couldn't confirm the chat opened. Check your tabs before trying again."
+      "uncheckable": "Synapse Lab couldn't check what's running in this terminal. Try again.",
+      "unconfirmed": "Synapse Lab couldn't confirm the chat opened. Check your tabs before trying again."
+    },
+    "textSizeSheet": {
+      "chatTitle": "Chat text",
+      "size": "Size",
+      "moreChat": "More text settings"
+    },
+    "terminalToolbar": {
+      "directionPad": "D-pad",
+      "moveDirectionPad": "Move D-pad",
+      "unlockDirectionPad": "Unlock D-pad position",
+      "lockDirectionPad": "Lock D-pad position",
+      "shortcuts": "Shortcuts",
+      "history": "History",
+      "modifierHint": "Double tap to lock. Long press for shortcuts.",
+      "showKeyboard": "Show keyboard",
+      "interrupt": "Interrupt",
+      "clearScreen": "Clear screen",
+      "searchHistory": "Search history",
+      "endInput": "End input",
+      "suspend": "Suspend",
+      "deleteWord": "Delete word"
+    },
+    "terminalHistory": {
+      "title": "History",
+      "subtitle": "Tap an entry to send it directly to the terminal.",
+      "clear": "Clear history",
+      "emptyTitle": "No history yet",
+      "emptyMessage": "Dictation and sent chat messages will appear here.",
+      "dictation": "Dictation",
+      "chat": "Chat",
+      "delete": "Delete",
+      "deleteEntry": "Delete entry",
+      "multilineConfirmTitle": "Send multiline entry?",
+      "multilineConfirmMessage": "This terminal may treat each line break as Enter and run lines as separate commands.",
+      "multilineTrailingBreak": "Ends with a line break, which may press Enter.",
+      "multilineConfirmAction": "Send anyway",
+      "unbracketedBlocked": "Not sent — review multiline entry before sending"
     }
   },
   "chat": {
+    "botContext": {
+      "memory": "Memory edited outside this chat",
+      "soul": "Updated soul applied"
+    },
+    "tidyUp": {
+      "tidiedMemory": "Tidied memory",
+      "changes_one": "{{count}} change",
+      "changes_other": "{{count}} changes"
+    },
     "composer": {
       "addToMessage": "Add to message",
       "attachImage": "Attach image",
@@ -3498,6 +3643,7 @@
       "uploadingImage": "Uploading image"
     },
     "useImageUpload": {
+      "imageCountLimit": "Up to {{max}} images per message. Remove other images or split the screenshot.",
       "disconnected": "Attach failed (disconnected)",
       "permissionDenied": "Photo permission denied",
       "imageTooLarge": "Image too large to attach",
@@ -3516,31 +3662,39 @@
       "previewPosition": "{{current}} of {{total}}",
       "chosen": "Chosen",
       "chooseThis": "Choose this",
-      "viewPreview": "View"
+      "viewPreview": "View",
+      "attach": "Attach files"
     },
     "permission": {
       "reason": "Reason: ",
       "needsAccessTo": "Needs access to: ",
       "planFile": "Plan file: {{filePath}}",
-      "newerVersionRequired": "This request needs a newer version of Adehone."
+      "newerVersionRequired": "This request needs a newer version of Synapse Lab.",
+      "denyAndSend": "Deny and send",
+      "sendAndKeepPlanning": "Send and keep planning",
+      "declineWords": "Or tell {{agent}} what to do instead…",
+      "declineWordsPlan": "Or tell {{agent}} what to change…",
+      "declineWordsHint": "Your note goes with {{option}}"
     },
     "promptCard": {
       "terminalExplanation": "Answer this OMP question in the terminal.",
-      "answerInTerminal": "Answer in terminal"
+      "answerInTerminal": "Answer in terminal",
+      "asks": "{{name}} asks",
+      "queue": "{{position}} of {{total}}",
+      "queueLabel": "{{position}} of {{total}} waiting",
+      "stop": "Stop"
     },
     "promptStrip": {
       "expand": "Expand"
     },
     "queuedMessages": {
       "deleteAll": "Delete all",
+      "sendAll": "Send all",
       "resumeSending": "Resume sending the queued messages",
       "resume": "Resume",
       "pausedState": "Paused",
       "queuedState": "Queued",
       "editMessage": "Edit message",
-      "showLess": "Show less",
-      "moreCount_one": "{{count}} more",
-      "moreCount_other": "{{count}} more",
       "deleteMessage": "Delete message",
       "queuedCount_one": "{{count}} queued message",
       "queuedCount_other": "{{count}} queued messages",
@@ -3551,7 +3705,7 @@
       "waitingFor": "Sends when {{host}} is back",
       "waiting": "Sends when the desktop is back",
       "behind": "Waiting — a message ahead needs attention",
-      "closed": "Not sent before Adehone closed"
+      "closed": "Not sent before Synapse Lab closed"
     },
     "sessionOptionPickers": {
       "workingAnnouncement": "Agent is working. Model settings unlock when this turn finishes.",
@@ -3620,6 +3774,7 @@
       "mediumShort": "Med",
       "xhighShort": "XHigh",
       "fast": "Fast",
+      "noEffortLevels": "No effort levels",
       "toggleOption": "Toggle {{value0}}",
       "chooseInAgentPicker": "Choose in agent picker…",
       "setWhenSessionStarts": "Set when the session starts.",
@@ -3643,6 +3798,7 @@
       "thinking": "Thinking",
       "working": "Working…",
       "stopping": "Stopping…",
+      "waitingFor": "Waiting for {{agent}}…",
       "queueAfterStop": "Queue a message to run after the stop",
       "sendAfterStop": "Send a message to run after the stop",
       "workingFor": "Working for {{value0}}",
@@ -3650,7 +3806,16 @@
       "interruptedAfter": "Interrupted after {{value0}}",
       "failedAfter": "Failed after {{value0}}",
       "toggleDetails": "Toggle turn details",
-      "responding": "Agent is responding"
+      "responding": "Agent is responding",
+      "compacting": "Compacting context…",
+      "rateLimitedRetryingInAttempts": "Rate limited · retrying in {{duration}} ({{attempt}}/{{maxAttempts}})",
+      "rateLimitedRetryingIn": "Rate limited · retrying in {{duration}}",
+      "rateLimitedRetryingAttempts": "Rate limited · retrying ({{attempt}}/{{maxAttempts}})",
+      "rateLimitedRetrying": "Rate limited · retrying",
+      "serverBusyRetryingInAttempts": "Server busy · retrying in {{duration}} ({{attempt}}/{{maxAttempts}})",
+      "serverBusyRetryingIn": "Server busy · retrying in {{duration}}",
+      "serverBusyRetryingAttempts": "Server busy · retrying ({{attempt}}/{{maxAttempts}})",
+      "serverBusyRetrying": "Server busy · retrying"
     },
     "message": {
       "copyMessage": "Copy message",
@@ -3658,6 +3823,7 @@
       "moreActions": "More actions"
     },
     "messageActionsSheet": {
+      "title": "Message",
       "copyMessage": "Copy message",
       "copyFailed": "Copy failed",
       "clipboardRejected": "The clipboard rejected the text.",
@@ -3667,6 +3833,7 @@
     "notice": {
       "stoppedManually": "Stopped manually",
       "compaction": "Context compacted",
+      "idleCompaction": "Context compacted while idle",
       "contextCleared": "Context cleared",
       "plan": "Plan",
       "botCreated": "Bot created",
@@ -3676,14 +3843,26 @@
       "autoReviewDenied": "{{agent}}'s automatic review denied: {{action}}",
       "truncatedResponse": "Provider response truncated (original size: {{bytes}} bytes).",
       "accountSwitch": "Finishing this turn on {{from}}. Your next message uses {{to}}.",
+      "antigravityNativeAccountChanged": "The native Antigravity account changed. Select the account again in Accounts before launching agy.",
       "accountNotMoved": "Couldn't move this chat to {{to}}: {{reason}}",
+      "permissionNextMessage": "{{mode}} applies from your next message. Stop this reply to apply it now.",
+      "permissionOwnNextMessage": "{{agent}} settings apply from your next message. Stop this reply to apply them now.",
       "modelFallback": "Claude switched models: {{from}} → {{to}}.",
       "forkedFrom": "Forked from",
       "signIn": "Sign in",
       "signInHint": "Opens a terminal on the computer running this chat",
       "notSignedIn": "{{agent}} isn't signed in.",
       "signInAccountHint": "Signs this account in again on the computer running this chat",
-      "signedInSendAgain": "Signed in. Send again."
+      "signedInSendAgain": "Signed in. Send again.",
+      "verifyGoogleAccount": "Verify Google account",
+      "googleVerificationHelp": "Google verification help",
+      "compactionTokens": "{{before}} → {{after}} tokens",
+      "compactionTokensBefore": "from {{before}} tokens",
+      "compactionTokensAfter": "now {{after}} tokens"
+    },
+    "lookAroundOff": {
+      "turnedOff_one": "Look around turned off: the last {{count}} look failed. Turn it back on in Settings.",
+      "turnedOff_other": "Look around turned off: the last {{count}} looks failed. Turn it back on in Settings."
     },
     "ciResultLine": {
       "failingLead": "CI failing on",
@@ -3692,8 +3871,9 @@
     },
     "nativeChatProse": {
       "attachedImage": "Attached image",
-      "image": "image",
-      "openImageHint": "Opens the image full size"
+      "openImageHint": "Opens the image full size",
+      "pastedImage": "Pasted image",
+      "imageCount": "{{count}} images"
     },
     "nativeChatToolLine": {
       "durationSeconds": "{{seconds}}s",
@@ -3724,7 +3904,10 @@
       "triedFetch": "Tried to fetch",
       "searchingWeb": "Searching the web",
       "searchedWeb": "Searched the web",
-      "triedSearchWeb": "Tried to search the web"
+      "triedSearchWeb": "Tried to search the web",
+      "task": "Task",
+      "scheduling": "Scheduling",
+      "scheduled": "Scheduled"
     },
     "nativeChatUserMessageFold": {
       "showLess": "Show less",
@@ -3735,19 +3918,24 @@
       "awaiting": "Awaiting user input:",
       "awaitingUnnamed": "Awaiting user input",
       "asked": "Asked:",
-      "questionCount": "{{value0}} questions"
+      "questionCount": "{{value0}} questions",
+      "waitingForYou": "Waiting for your answer"
     },
     "hostStatus": {
       "historyRepaired": "Part of this chat's history couldn't be loaded.",
       "historyItemTooLarge": "This part of the chat was too large to show.",
       "continuedOutside": "Continued outside this chat.",
-      "continuedOutsideRewound": "Continued outside this chat. Earlier replies above are no longer in this conversation's history."
+      "continuedOutsideRewound": "Continued outside this chat. Earlier replies above are no longer in this conversation's history.",
+      "antigravityOutdated": "Your Antigravity CLI is older than 1.5.15. A background subagent can be stopped when this chat goes idle, and a finished background command may not show until your next message. Run \"agy update\", then start a new chat.",
+      "antigravityUpdated": "Antigravity CLI updated. Start a new chat to use the new version."
     },
     "orcaStop": {
-      "update": "Adehone on {{machine}} restarted for an update while this response was in progress.",
-      "quit": "Adehone on {{machine}} was closed while this response was in progress.",
-      "crash": "Adehone on {{machine}} stopped unexpectedly while this response was in progress.",
-      "remote": "Adehone on {{machine}} stopped while this response was in progress.",
+      "update": "Synapse Lab on {{machine}} restarted for an update while this response was in progress.",
+      "quit": "Synapse Lab on {{machine}} was closed while this response was in progress.",
+      "crash": "Synapse Lab on {{machine}} stopped unexpectedly while this response was in progress.",
+      "reboot": "{{machine}} restarted while this response was in progress.",
+      "rebootUnnamed": "The remote server restarted while this response was in progress.",
+      "remote": "Synapse Lab on {{machine}} stopped while this response was in progress.",
       "canContinue": "You can continue in this conversation.",
       "unnamedServer": "the remote server"
     },
@@ -3756,10 +3944,10 @@
       "explanation": "Continue, and the agent first checks whether its last step finished."
     },
     "restartNote": {
-      "continued": "Adehone asked this agent to continue after a restart. Your own prompt was not re-sent.",
-      "refused": "Adehone couldn't continue this chat after the restart. Send a message to continue it.",
-      "unconfirmed": "Adehone asked this agent to continue after the restart but couldn't confirm it did. Check its latest reply before sending another message.",
-      "notConnected": "Adehone couldn't reconnect this chat after the restart, so it didn't ask the agent to continue."
+      "continued": "Synapse Lab asked this agent to continue after a restart. Your own prompt was not re-sent.",
+      "refused": "Synapse Lab couldn't continue this chat after the restart. Send a message to continue it.",
+      "unconfirmed": "Synapse Lab asked this agent to continue after the restart but couldn't confirm it did. Check its latest reply before sending another message.",
+      "notConnected": "Synapse Lab couldn't reconnect this chat after the restart, so it didn't ask the agent to continue."
     },
     "sendError": {
       "dismiss": "Dismiss"
@@ -3842,9 +4030,9 @@
       "autoContinueCancel": "Don't continue",
       "statusResetAt": "Reset at {{time}}",
       "statusResetsAt": "Resets at {{time}}",
-      "statusContinuesShortly": "Adehone continues shortly",
-      "statusContinuesThen": "Adehone continues then",
-      "statusWontContinue": "Adehone won't continue automatically"
+      "statusContinuesShortly": "Synapse Lab continues shortly",
+      "statusContinuesThen": "Synapse Lab continues then",
+      "statusWontContinue": "Synapse Lab won't continue automatically"
     },
     "composerPlaceholder": {
       "waitingForTerminal": "Waiting for terminal…"
@@ -3860,7 +4048,7 @@
       "copyFailed": "Couldn't copy image",
       "saveFailed": "Couldn't save image",
       "shareFailed": "Couldn't share image",
-      "photosAccessDenied": "Allow Adehone to add photos in Settings",
+      "photosAccessDenied": "Allow Synapse Lab to add photos in Settings",
       "imageTooLarge": "This image is too large",
       "previousImage": "Previous image",
       "nextImage": "Next image"
@@ -3869,6 +4057,10 @@
       "defaultTitle": "Visualization",
       "unavailable": "Visualization unavailable",
       "retryHint": "Tries to load it again",
+      "imageNotFound": "Image not found",
+      "imageNotAnImage": "Not an image file",
+      "imageTooLarge": "Image too large",
+      "imageUnavailable": "Image unavailable",
       "openFullscreen": "Open {{title}} full screen"
     },
     "diffCard": {
@@ -3890,7 +4082,8 @@
       "youAnswered": "You answered: <answer>{{answer}}</answer>",
       "answeredCount_one": "You answered <answer>{{count}} question</answer>",
       "answeredCount_other": "You answered <answer>{{count}} questions</answer>",
-      "answeredCount": "You answered <answer>{{count}} questions</answer>"
+      "answeredCount": "You answered <answer>{{count}} questions</answer>",
+      "attachedFiles": "Attached: {{names}}"
     },
     "approvalRecord": {
       "cancelled": "Request for <tool>{{tool}}</tool> cancelled",
@@ -3946,6 +4139,8 @@
     },
     "agentMessage": {
       "open": "Open {{name}}",
+      "foldedCount": "{{count}} messages",
+      "foldedSinglePreview": "{{subject}}, and {{more}} more",
       "row": {
         "started": "Started",
         "forItems": "for",
@@ -4020,12 +4215,28 @@
       "historyLimit": "This conversation is too long to go back in. Nothing was changed.",
       "providerRefused": "The agent couldn't go back to this message.",
       "proofMismatch": "The agent's history didn't match this chat. Check the conversation before continuing.",
-      "outcomeUnknown": "Adehone couldn't confirm whether the conversation went back to an earlier message. It checks before your next message is sent.",
-      "refused": "Adehone couldn't go back to this message. Check the conversation before continuing.",
+      "outcomeUnknown": "Synapse Lab couldn't confirm whether the conversation went back to an earlier message. It checks before your next message is sent.",
+      "refused": "Synapse Lab couldn't go back to this message. Check the conversation before continuing.",
       "unavailable": "Wait for the chat to finish connecting.",
-      "outcomeUnknownReturned": "Adehone couldn't confirm whether the conversation went back to this message. Your message is back in the composer, and Adehone checks the conversation before your next message is sent.",
+      "outcomeUnknownReturned": "Synapse Lab couldn't confirm whether the conversation went back to this message. Your message is back in the composer, and Synapse Lab checks the conversation before your next message is sent.",
       "timeout": "The chat didn't update after going back to this message. Reopen it to see the latest.",
-      "pending": "Wait for the conversation to go back to the earlier message."
+      "pending": "Wait for the conversation to go back to the earlier message.",
+      "checkpointUnavailable": "The file snapshot for this message is no longer available. Nothing was changed.",
+      "workspaceBusy": "Another chat is active in this workspace. Stop it first to rewind files, or keep file changes.",
+      "gitIndexLocked": "Git is busy in this workspace (.git/index.lock is held). Wait for the other Git operation to finish and try again.",
+      "fileRestoreFailed": "Orca could not restore the workspace files for this message. Nothing was changed.",
+      "unavailableNonGit": "This folder is not a Git repository.",
+      "unavailableWorkspaceBusy": "Another chat is active in this workspace. Stop it first to rewind files.",
+      "unavailableCaptureFailed": "The file snapshot for this message could not be saved.",
+      "unavailableNoCheckpoint": "No file snapshot was saved for this message.",
+      "unavailableExpired": "The file snapshot for this message is no longer available.",
+      "confirmationBase": "Discard this message and everything after it. The message returns to the composer so you can edit and resend it.",
+      "confirmWithFiles": "Rewind chat & files",
+      "restoreFilesLabel": "Also rewind workspace files",
+      "restoreFilesDescription": "Undoes both agent and manual file edits made since this turn.",
+      "checkingSnapshot": "Checking file snapshot...",
+      "filesRestoreFailedAfterRewind": "Chat was rewound, but workspace files could not be restored. File changes on disk were kept.",
+      "filesRestorePartialAfterRewind": "Chat was rewound, but workspace file restore and rollback did not finish cleanly. A backup of your previous files was kept on disk."
     },
     "urlRequest": {
       "title": "Sign-in requested",
@@ -4091,7 +4302,8 @@
       "pasteHint": "When the browser lands on a page that won't load, copy its address and paste it here.",
       "manage": "Manage MCP servers",
       "stillFailing": "Still failing after reconnecting.",
-      "needsNewerOrca": "Update Adehone on {{host}} to manage MCP servers here."
+      "needsNewerOrca": "Update Synapse Lab on {{host}} to manage MCP servers here.",
+      "pasteHintCopyLink": "The browser couldn't open automatically. Tap Copy link, open it in your browser, then paste the final address back here."
     },
     "selectionQuote": {
       "action": "Quote",
@@ -4143,7 +4355,17 @@
         "dismiss": "Dismiss",
         "notSent": "Couldn't send that to the bot. Try again.",
         "notNow": "Not now",
-        "heading": "New bot"
+        "heading": "New bot",
+        "runsOn": "Runs on {{agent}}",
+        "runsOnLike": "Runs on {{agent}}, like {{bot}}",
+        "asksFor": "Asks for {{agent}}",
+        "agentUnavailable": "Asks for {{agent}} · {{reason}}. Edit to pick an agent.",
+        "notOnComputer": "Not on {{computer}}",
+        "checkFailed": "Couldn’t check {{computer}}",
+        "agentOff": "Off in Agent settings on {{computer}}",
+        "cantRunOn": "Can’t run on {{computer}}",
+        "remoteDesktop": "Runs on {{host}}. Open this chat on desktop to respond.",
+        "remoteUpdate": "Runs on {{host}}. Update the proposing server and open this chat on desktop."
       },
       "toolAdded": {
         "added": "Added",
@@ -4194,7 +4416,7 @@
           "guideHere": "Guide me here",
           "guideBrowser": "Guide me in my browser",
           "doItNote": "{{bot}} clicks through it",
-          "guideHereNote": "You click, in Adehone",
+          "guideHereNote": "You click, in Synapse Lab",
           "guideBrowserNote": "You click, in your browser"
         },
         "notNow": "Not now",
@@ -4221,7 +4443,7 @@
         "connect": {
           "titleAccount": "Sign in to connect {{email}}",
           "title": "Sign in to connect",
-          "onComputer": "Sign in to Google in Adehone on your computer.",
+          "onComputer": "Sign in to Google in Synapse Lab on your computer.",
           "signIn": "Sign in to Google"
         },
         "movedDown": "Continued further down.",
@@ -4231,7 +4453,7 @@
         },
         "copied": "Copied. Send it to your Google admin.",
         "action": {
-          "onComputer": "For “{{action}}”, use Adehone on your computer.",
+          "onComputer": "For “{{action}}”, use Synapse Lab on your computer.",
           "makeNewKey": "Make a new key",
           "importKey": "Import a key file",
           "allow": "Allow {{services}}",
@@ -4281,7 +4503,7 @@
           },
           "branding": {
             "start": "Click <b>Get started</b>.",
-            "name": "App name <b>Adehone</b>, and your email as the support email.",
+            "name": "App name <b>Synapse Lab</b>, and your email as the support email.",
             "external": "Audience: <b>External</b>.",
             "internal": "Audience: <b>Internal</b>.",
             "either": "Audience: <b>External</b> for a Gmail account, <b>Internal</b> for a work account.",
@@ -4300,7 +4522,7 @@
           "client": {
             "type": "Application type: <b>Desktop app</b>, then <b>Create</b>.",
             "agent": "If you see <b>Use this client for an AI-powered agent</b>, tick it.",
-            "download": "Click <b>Download JSON</b>. Adehone saves the key."
+            "download": "Click <b>Download JSON</b>. Synapse Lab saves the key."
           }
         },
         "blocker": {
@@ -4308,7 +4530,7 @@
           "stopped": "Setup stopped.",
           "paused": "The setup paused at {{step}}. Everything so far is saved.",
           "yourTurn": "Your turn: {{step}}.",
-          "noKey": "Adehone needs the app’s key first.",
+          "noKey": "Synapse Lab needs the app’s key first.",
           "keyGone": "This app’s key no longer works: it was removed in Google Cloud.",
           "keyOtherProject": "The saved key is for project {{keyProject}}, not {{project}}.",
           "otherAccount": "You signed in as {{signedIn}}; this setup was for {{wanted}}.",
@@ -4316,7 +4538,7 @@
           "needsPermission": "Almost there: allow {{services}}. Google shows a box for each one; tick them all.",
           "apiOff": "{{services}} is turned off in Google Cloud.",
           "adminBlocked": "Your company’s Google admin blocked {{services}}.",
-          "checkFailed": "Adehone couldn’t check {{services}}."
+          "checkFailed": "Synapse Lab couldn’t check {{services}}."
         },
         "ownerStep": "Step {{step}} of 3",
         "adminRequest": "Please mark this Google app as Trusted in the Admin console (Security › API controls › Manage third-party app access): {{clientId}}"
@@ -4328,7 +4550,7 @@
         "stayed": "Stayed in {{app}}: {{things}}. Nothing in {{app}} was changed.",
         "unchanged": "Nothing in {{app}} was changed.",
         "paused": "Automations are paused so nothing runs twice. Turn them on once the old bot is switched off in {{app}}.",
-        "soulOnComputer": "Open the soul and memory in Adehone on your computer."
+        "soulOnComputer": "Open the soul and memory in Synapse Lab on your computer."
       },
       "importPlan": {
         "comes": "Comes over",
@@ -4356,8 +4578,8 @@
         "checkAgain": "Check again",
         "connectTitle": "Connect {{app}}",
         "connecting": "Waiting for you to finish signing in, in your browser",
-        "connectKeyNote": "Opens Composio to enter your {{app}} API key. Composio keeps it, not Adehone.",
-        "connectNote": "Opens {{app}}’s sign-in from Composio in your browser. Composio keeps this sign-in, not Adehone.",
+        "connectKeyNote": "Opens Composio to enter your {{app}} API key. Composio keeps it, not Synapse Lab.",
+        "connectNote": "Opens {{app}}’s sign-in from Composio in your browser. Composio keeps this sign-in, not Synapse Lab.",
         "signInOnComposio": "Sign in to {{app}} on Composio’s page.",
         "openAgain": "Open again",
         "cancel": "Cancel",
@@ -4367,10 +4589,10 @@
         "byHandPaste": "In Composio, open your project’s settings, then Webhooks, and paste it.",
         "byHandOpen": "Open Composio",
         "byHandDone": "Done",
-        "byHandDoneNote": "Adehone then turns on {{trigger}} and saves Composio’s signing secret.",
+        "byHandDoneNote": "Synapse Lab then turns on {{trigger}} and saves Composio’s signing secret.",
         "eventsTitle": "Have Composio call {{bot}} on {{trigger}}",
         "eventsReplaceNote": "Your Composio project already sends its events to another address. Setting this up sends them here instead, and that address stops getting them.",
-        "eventsOneAddressNote": "Adehone turns on {{trigger}} for your sign-in. Your Composio project’s events come to Adehone at one address, and each goes to the bot it’s for.",
+        "eventsOneAddressNote": "Synapse Lab turns on {{trigger}} for your sign-in. Your Composio project’s events come to Synapse Lab at one address, and each goes to the bot it’s for.",
         "eventsDone": "✓ Set up",
         "eventsChosenByHand": "Doing it in Composio",
         "eventsReplace": "Replace and set up",
@@ -4397,7 +4619,7 @@
         "goneDetail": "Set it up again from the bot’s Tools.",
         "readyAs": "As {{label}}. Your app sign-ins are held by Composio.",
         "custody": "Your app sign-ins are held by Composio.",
-        "browseOnComputer": "Browse more apps from the bot’s Tools in Adehone on your computer.",
+        "browseOnComputer": "Browse more apps from the bot’s Tools in Synapse Lab on your computer.",
         "browse": "Browse more apps"
       },
       "webhookSetup": {
@@ -4446,14 +4668,36 @@
       }
     },
     "messageTime": {
-      "yesterday": "Yesterday {{time}}"
+      "yesterday": "Yesterday {{time}}",
+      "today": "Today {{time}}"
     },
     "pairedServerAsk": {
       "title": "{{from}} wants to message {{to}} on this computer",
       "once": "Allow once",
       "always": "Always allow {{server}}",
       "deny": "Deny",
-      "thisServer": "this server"
+      "thisServer": "this server",
+      "onThisServer": "this server",
+      "serverAccess": "Let agents on {{server}} message bots here?",
+      "allow": "Allow",
+      "notNow": "Not now"
+    },
+    "sharedHeld": {
+      "waiting": "Waiting for {{owner}}’s computer",
+      "notSent": "Not sent",
+      "notHeld": "Couldn’t send it again",
+      "waitingShort": "Waiting",
+      "sendAgain": "Send again"
+    },
+    "tidyUpOff": {
+      "turnedOff_one": "Tidy-up turned off: the last {{count}} tidy-up failed. {{error}}",
+      "turnedOff_other": "Tidy-up turned off: the last {{count}} tidy-ups failed. {{error}}"
+    },
+    "attachmentPreview": {
+      "tooLarge": "This file is too large to preview.",
+      "openOnComputer": "This file type can't be previewed on the phone. Open {{name}} on your computer.",
+      "hostUpdateFeature": "Attachment previews need a newer version.",
+      "loading": "Loading attachment…"
     }
   },
   "sourceControl": {
@@ -4508,8 +4752,8 @@
       "notReady": "This branch is not ready for a {{reviewLabel}} yet.",
       "existingNumber": "{{titleLabel}} #{{number}} is already open.",
       "existing": "{{titleLabel}} is already open.",
-      "createdNotRefreshed": "{{titleLabel}} created, but Adehone could not refresh it yet.",
-      "lookupUnconfirmed": "Adehone could not confirm whether this branch already has a {{reviewLabel}}. Try again in a moment.",
+      "createdNotRefreshed": "{{titleLabel}} created, but Synapse Lab could not refresh it yet.",
+      "lookupUnconfirmed": "Synapse Lab could not confirm whether this branch already has a {{reviewLabel}}. Try again in a moment.",
       "dirty": "Commit changes before creating a {{reviewLabel}}.",
       "detachedHead": "Check out a branch before creating a {{reviewLabel}}.",
       "defaultBranch": "Switch to a feature branch before creating a {{reviewLabel}}.",
@@ -4728,7 +4972,7 @@
       "createFailed": "Could not create a worktree in {{repo}}.",
       "loadReposRetry": "Load repositories",
       "setupChoiceTitle": "Retry without setup?",
-      "setupChoiceMessage": "Adehone couldn't confirm the last create in {{repo}}. Retrying it needs a setup choice; it will be created without running the repository's setup.",
+      "setupChoiceMessage": "Synapse Lab couldn't confirm the last create in {{repo}}. Retrying it needs a setup choice; it will be created without running the repository's setup.",
       "setupChoiceSkip": "Retry without setup",
       "checking": "A worktree from {{repo}} may already have been created. Checking the folder…"
     },
@@ -4853,7 +5097,7 @@
       "antigravityInvalidEvents": "Antigravity returned invalid JSON events.",
       "antigravityInvalidResult": "Antigravity returned an invalid result.",
       "antigravityNoFinalResult": "Antigravity returned no final result.",
-      "kimiUnreadableOutput": "Kimi returned output Adehone couldn't read. Try again.",
+      "kimiUnreadableOutput": "Kimi returned output Synapse Lab couldn't read. Try again.",
       "kimiSessionOccupied": "Kimi couldn't use this session because it is active in another client. Stop the session there or exit that client, then try again.",
       "kimiInterrupted": "Kimi was interrupted before it finished generating text. Try again.",
       "kimiFailed": "Kimi couldn't finish generating text. Open Kimi on the execution host to check the failure before retrying.",
@@ -4888,7 +5132,7 @@
       "agentBinaryNotFound": "{{binary}} not found on PATH. Install {{label}} to use AI commit messages.",
       "timedOut": "Generation timed out after {{seconds}}s.",
       "outputTooLarge": "{{label}} CLI command produced too much output. Check the agent CLI configuration and try again.",
-      "windowsBatchUnsafeArguments": "{{label}} runs through a Windows batch script that cannot take the multi-line prompt as an argument. Point Settings at the agent's executable, or use a custom command without {prompt} so Adehone sends the prompt on stdin.",
+      "windowsBatchUnsafeArguments": "{{label}} runs through a Windows batch script that cannot take the multi-line prompt as an argument. Point Settings at the agent's executable, or use a custom command without {prompt} so Synapse Lab sends the prompt on stdin.",
       "cliTerminated": "{{label}} CLI command was terminated before exiting.",
       "cliTerminatedWithDetail": "{{label}} CLI command was terminated before exiting: {{detail}}",
       "cliFailed": "{{label}} CLI command failed with code {{exitCode}}.",
@@ -4933,7 +5177,7 @@
     },
     "conflictActions": {
       "resolveFile": "{{action}}: {{path}}",
-      "needsNewerHost": "Update Adehone on the computer running this workspace to resolve merge conflicts from your phone.",
+      "needsNewerHost": "Update Synapse Lab on the computer running this workspace to resolve merge conflicts from your phone.",
       "markResolved": "Mark as resolved",
       "keepFile": "Keep file",
       "keepDeletion": "Keep deletion",
@@ -5025,7 +5269,7 @@
       "downloadProgress": "Downloading… {{progress}}"
     },
     "createdSetupReview": {
-      "hostUnsupported": "Approved. Update Adehone on the workspace host to run setup for an existing workspace.",
+      "hostUnsupported": "Approved. Update Synapse Lab on the workspace host to run setup for an existing workspace.",
       "changedAgain": "Setup didn't run: this workspace's {{fileName}} changed again since you reviewed it.",
       "runFailed": "Could not start setup."
     },
@@ -5141,7 +5385,7 @@
       "noMoreProjects": "No more projects.",
       "chooseView": "Choose Project View",
       "view": "Project View",
-      "unsupportedLayout": "Adehone doesn't support this GitHub Project layout yet."
+      "unsupportedLayout": "Synapse Lab doesn't support this GitHub Project layout yet."
     },
     "githubViewControls": {
       "openView": "Open view in GitHub"
@@ -5284,8 +5528,8 @@
       "reply": "Reply"
     },
     "projectDetailDrawer": {
-      "repositoryNotInOrca": "Repository not in Adehone",
-      "addRepositoryFromDesktop": "{{repository}} is not added to Adehone. Add this repository from the desktop app, then refresh mobile Tasks.",
+      "repositoryNotInOrca": "Repository not in Synapse Lab",
+      "addRepositoryFromDesktop": "{{repository}} is not added to Synapse Lab. Add this repository from the desktop app, then refresh mobile Tasks.",
       "openInGitHub": "Open in GitHub",
       "copyRepository": "Copy repository",
       "projectSubtitle": "GitHub Project · {{repository}}{{itemNumber}}",
@@ -5306,8 +5550,8 @@
       "reopenItem": "Reopen item",
       "closeItem": "Close item",
       "mergePullRequest": "Merge pull request",
-      "mergeRepositoryRequirement": "Merge requires this repository in Adehone.",
-      "notInOrca": "Not in Adehone",
+      "mergeRepositoryRequirement": "Merge requires this repository in Synapse Lab.",
+      "notInOrca": "Not in Synapse Lab",
       "cloneTo": "Clone to {{host}}",
       "chooseItsFolder": "Choose its folder…"
     },
@@ -5478,7 +5722,7 @@
       "openShell": "Open a shell"
     },
     "workspaceAgentSelection": {
-      "blankTerminal": "Blank Terminal"
+      "blankTerminal": "Blank terminal"
     },
     "workspaceSshGate": {
       "connected": "Connected",
@@ -5491,7 +5735,8 @@
       "disconnected": "Disconnected"
     },
     "worktreeCreateRetry": {
-      "createFailed": "Failed to create workspace"
+      "createFailed": "Failed to create workspace",
+      "hostBusy": "This host is busy — try again shortly."
     },
     "hostedMerge": {
       "confirmGitHubMerge": "Merge PR #{{number}}?",
@@ -5577,11 +5822,15 @@
       "storageHint": "Your token is stored on this host, encrypted where its OS supports it.",
       "createToken": "Create an API token",
       "failed": "Connection failed",
-      "serverNeedsUpdate": "This server needs an Adehone update first. Connect Jira in Adehone desktop instead."
+      "serverNeedsUpdate": "This server needs an Synapse Lab update first. Connect Jira in Synapse Lab desktop instead."
     },
     "github": {
       "needsNewerOrca": "Editing GitHub items needs a newer version.",
       "repositoryServer": "the server running this repository"
+    },
+    "trackerAccount": {
+      "destinationChanged": "The computer saving this account changed. Reopen setup to confirm the new destination.",
+      "destinationUnconfirmed": "Couldn't confirm which computer saves this account. Reconnect, then try again."
     }
   },
   "terminal": {
@@ -5627,7 +5876,7 @@
   },
   "bots": {
     "link": {
-      "updateOrca": "Update Adehone",
+      "updateOrca": "Update Synapse Lab",
       "openRequestFailed": "Couldn’t open request",
       "botNotFound": "Bot not found",
       "openOn": "Open {{name}} On",
@@ -5635,16 +5884,26 @@
       "pairRequired": "To open this link, pair this phone with a computer, then open the link again.",
       "pairAction": "Pair a computer",
       "openFailed": "Couldn’t open this link",
-      "ambiguous": "This bot is on {{names}}. Open the chat in Adehone on the one you want.",
+      "ambiguous": "This bot is on {{names}}. Open the chat in Synapse Lab on the one you want.",
+      "ambiguousUnnamed": "This bot is on more than one computer. Open the chat in Synapse Lab on the one you want.",
       "computer": "your computer",
-      "updateNeeded": "Update Adehone on {{names}} to open this link.",
-      "unreachable": "Couldn’t reach {{names}}. Make sure Adehone is running on one, then try again.",
+      "updateNeeded": "Update Synapse Lab on {{names}} to open this link.",
+      "updateNeededUnnamed": "Update Synapse Lab on your computer to open this link.",
+      "unreachable": "Couldn’t reach {{names}}. Make sure Synapse Lab is running on one, then try again.",
+      "unreachableUnnamed": "Couldn’t reach your computer. Make sure Synapse Lab is running there, then try again.",
+      "unreachableUnnamedMany": "Couldn’t reach your computers. Make sure Synapse Lab is running on one, then try again.",
       "missing": "None of your paired computers has this bot.",
       "offline": "{{name}} is offline. Open the link again when it’s back online.",
+      "offlineUnnamed": "Your computer is offline. Open the link again when it’s back online.",
       "chatOpenFailed": "{{name}} couldn’t open this chat. Try the link again.",
-      "unreachableSingle": "Couldn’t reach {{name}}. Make sure Adehone is running there, then try again.",
-      "workspaceDeleted": "This chat’s workspace was deleted on {{name}}.",
-      "needsNewerOrca": "Opening this link needs a newer version."
+      "chatOpenFailedUnnamed": "Your computer couldn’t open this chat. Try the link again.",
+      "unreachableSingle": "Couldn’t reach {{name}}. Make sure Synapse Lab is running there, then try again.",
+      "workspaceUnavailable": "This chat’s workspace is no longer available on {{name}}.",
+      "workspaceUnavailableUnnamed": "This chat’s workspace is no longer available on your computer.",
+      "needsNewerOrca": "Opening this link needs a newer version.",
+      "itemNotOpened": "Can’t open this",
+      "itemNotOwner": "This work is tracked in its owner’s Orca. Only the agent’s owner can open it.",
+      "itemMissing": "That item isn’t on this computer."
     },
     "activity": {
       "loading": "Loading activity…",
@@ -5706,10 +5965,10 @@
       "whoCanAsk": "Who can ask",
       "deleteBot": "Delete bot…",
       "accountChecking": "Checking…",
-      "signedOut": "Signed out of Adehone",
+      "signedOut": "Signed out of Synapse Lab",
       "computerFoot": "Its connectors, tools and files live on {{host}}.",
       "computerDetail": "Runs this bot’s chats, tools and automations",
-      "orcaAccount": "Adehone account",
+      "orcaAccount": "Synapse Lab account",
       "folder": "Folder",
       "copyPath": "Copy path",
       "pathCopied": "Path copied",
@@ -5726,7 +5985,7 @@
       "backToAgent": "Back to Agent and model",
       "useChatDefaults": "Use chat defaults",
       "modelDefault": "Default",
-      "signInChanged": "Adehone sign-in changed",
+      "signInChanged": "Synapse Lab sign-in changed",
       "whoCanAskName": "Who can ask {{name}}",
       "you": "You",
       "owner": "Owner",
@@ -5796,18 +6055,15 @@
       "looked": "Looked {{time}}",
       "yesterdayAt": "yesterday {{time}}",
       "looking": "Looking around…",
-      "start": "Start",
       "dismiss": "Dismiss",
       "dismissTitle": "Dismiss {{title}}",
-      "showMore_one": "Show {{count}} more",
-      "showMore_other": "Show {{count}} more",
+      "openSource": "Open {{source}}",
       "empty": "No suggestions from the last look.",
       "notYet": "{{name}} hasn’t looked around yet. Look now in Settings, or it looks on its own a few times a day.",
       "startFailed": "That suggestion is no longer listed.",
       "lookNowRunning": "Already looking around.",
       "lookNowPaused": "Turn the bot on to look around.",
       "lookNowFailed": "Couldn’t start a look. Try again.",
-      "showMore": "Show {{count}} more",
       "newInUpNext": "{{count}} new in Suggestions"
     },
     "lookAround": {
@@ -5831,7 +6087,7 @@
     "new": {
       "failed": "Couldn’t create the bot",
       "title": "New bot",
-      "runsOnHost": "Runs on {{host}}.",
+      "runsOnHost": "Runs on {{host}}",
       "shuffle": "Another picture",
       "namePlaceholder": "Name your bot",
       "purposeLabel": "Identity",
@@ -5841,7 +6097,7 @@
       "takesOverList": "Takes over {{names}}. Their agents keep running.",
       "runsOn": "Runs on",
       "cantReach": "Can’t reach {{host}}. Pick another computer.",
-      "otherAccount": "{{host}} uses its own Adehone account ({{email}}). Its bots post and connect as that account.",
+      "otherAccount": "{{host}} uses its own Synapse Lab account ({{email}}). Its bots post and connect as that account.",
       "agent": "Agent",
       "computer": "Computer",
       "computerMessage": "Where the bot runs.",
@@ -5849,16 +6105,18 @@
       "noAgent": "None",
       "noChatAgents": "No chat agents available on {{host}}.",
       "botsOffOn": "Bots are off on {{host}}",
-      "updateDesktopFirst": "Update Adehone on {{host}} first",
+      "updateDesktopFirst": "Update Synapse Lab on {{host}} first",
       "checking": "Checking…",
-      "longerPurposeNeedsNewerOrca": "What it’s for is over 200 characters. Shorten it, or update for longer ones."
+      "longerPurposeNeedsNewerOrca": "What it’s for is over 200 characters. Shorten it, or update for longer ones.",
+      "agentAsked": "{{bot}} asked for {{agent}}.",
+      "agentAskedUnavailableOn": "{{bot}} asked for {{agent}}, which {{computer}} can’t run."
     },
     "connectorOffer": {
       "connected": "Connected",
-      "paused": "Paused until {{host}} signs in to Adehone.",
-      "onComputer": "Connect it in Adehone on your computer, from the card in this chat.",
-      "addGitHubAccess": "Add repositories or organizations in Adehone on your computer, from the card in this chat.",
-      "addWorkspace": "Add another workspace in Adehone on your computer, from the card in this chat.",
+      "paused": "Paused until {{host}} signs in to Synapse Lab.",
+      "onComputer": "Connect it in Synapse Lab on your computer, from the card in this chat.",
+      "addGitHubAccess": "Add repositories or organizations in Synapse Lab on your computer, from the card in this chat.",
+      "addWorkspace": "Add another workspace in Synapse Lab on your computer, from the card in this chat.",
       "slack": "Chat with the bot from Slack channels and direct messages.",
       "google": "Let the bot work in your Gmail, Calendar and Drive, and start automations on new mail.",
       "linear": "Hand the bot issues by @mentioning or assigning it, and start automations on Linear events.",
@@ -5940,7 +6198,7 @@
       "remoteMayAnswer": "May still answer on {{computer}}.",
       "remoteShortened": "Shortened. Full answer is on {{computer}}.",
       "needsLocalBot": "This group needs at least one bot on this computer.",
-      "remoteOnComputer": "Add or remove bots from other computers in Adehone on {{host}}.",
+      "remoteOnComputer": "Add or remove bots from other computers in Synapse Lab on {{host}}.",
       "stopCouldNotBeConfirmed": "Stop could not be confirmed.",
       "notStarted": "Not started",
       "workingCount_one": "{{count}} working",
@@ -5949,6 +6207,8 @@
       "memberCount_one": "{{count}} bot",
       "memberCount_other": "{{count}} bots",
       "memberCount": "{{count}} bots",
+      "memberAgents_one": "{{count}} agent",
+      "memberAgents_other": "{{count}} agents",
       "moreCount_one": "{{count}} more",
       "moreCount_other": "{{count}} more",
       "moreCount": "{{count}} more",
@@ -5965,7 +6225,7 @@
       "title": "Bot templates",
       "blank": "Blank bot",
       "blankLine": "Tell it what it’s for in its first chat.",
-      "byOrca": "{{category}} · by Adehone",
+      "byOrca": "{{category}} · by Synapse Lab",
       "useTemplate": "Use template…",
       "backToTemplates": "Back to templates",
       "firstChat": "What it does first",
@@ -5979,6 +6239,7 @@
       "search": "Search templates",
       "noMatch": "No templates match “{{query}}”",
       "category": {
+        "synapse-lab": "Synapse Lab",
         "coding": "Coding",
         "releases": "Releases & CI",
         "support": "Support & triage",
@@ -6038,8 +6299,8 @@
       "unreviewed-work": {
         "name": "Unreviewed agent work",
         "line": "A daily list of finished agent work nobody has looked at yet.",
-        "firstChat": "Lists workspaces whose agent finished with changes you haven’t reviewed or turned into a pull request. Adehone already tells you when an agent is waiting on you; this covers what’s done.",
-        "watches": "Your Adehone workspaces",
+        "firstChat": "Lists workspaces whose agent finished with changes you haven’t reviewed or turned into a pull request. Synapse Lab already tells you when an agent is waiting on you; this covers what’s done.",
+        "watches": "Your Synapse Lab workspaces",
         "does": "Lists workspaces whose agent finished with changes nobody reviewed or opened a pull request for.",
         "reports": "Here, weekdays at 9 AM",
         "example1": "mobile-pairing finished yesterday with a 340-line diff, no pull request.",
@@ -6055,7 +6316,7 @@
         "name": "Workspace cleanup",
         "line": "Finds finished or abandoned workspaces and offers to remove them.",
         "firstChat": "Lists workspaces whose pull request merged or that haven’t changed in two weeks, with any uncommitted changes. It removes only the ones you pick.",
-        "watches": "Your Adehone workspaces and their pull requests",
+        "watches": "Your Synapse Lab workspaces and their pull requests",
         "does": "Lists workspaces that are done or abandoned, with uncommitted changes; removes only the ones you pick.",
         "reports": "Here, Fridays at 4 PM",
         "example1": "6 workspaces are done: their pull requests merged this week.",
@@ -6460,11 +6721,11 @@
           }
         }
       },
-      "adehone-dev": {
+      "synapse-lab-dev": {
         "name": "Electron development",
-        "line": "Plans, builds, proves, and reviews Adehone features and fixes with Electron architecture and security guides.",
-        "firstChat": "Point it at an Adehone workspace or give it a task or a product planning work item. It reads the repository’s own rules first, reports feasibility problems and questions before editing, then builds, proves the change by running it, verifies, and reviews. Anything it did not check is reported as unverified.",
-        "watches": "Adehone workspaces, tasks, work items, and pull requests you hand it",
+        "line": "Plans, builds, proves, and reviews Synapse Lab features and fixes with Electron architecture and security guides.",
+        "firstChat": "Point it at an Synapse Lab workspace or give it a task or a product planning work item. It reads the repository’s own rules first, reports feasibility problems and questions before editing, then builds, proves the change by running it, verifies, and reviews. Anything it did not check is reported as unverified.",
+        "watches": "Synapse Lab workspaces, tasks, work items, and pull requests you hand it",
         "does": "Plans and implements Electron process, IPC, security, and React UI work, fixes build errors, and reviews changes across desktop platforms, remote hosts, mobile impact, and folder workspaces.",
         "reports": "Here, after verification and when its checks run",
         "example1": "Reported two feasibility questions on a work item before editing, then proved each done criterion with a hidden background run; Windows and SSH: unverified.",
@@ -6472,7 +6733,7 @@
         "schedules": {
           "daily-morning-check": {
             "when": "Weekdays at 9 AM",
-            "what": "Daily Adehone typecheck healthcheck"
+            "what": "Daily Synapse Lab typecheck healthcheck"
           }
         },
         "events": {
@@ -6499,11 +6760,15 @@
       "never": "Not yet",
       "tidying": "Tidying…",
       "now": "Tidy now",
-      "merged": "Merged {{count}} repeated lines",
+      "merged_one": "Merged {{count}} repeated line",
+      "merged_other": "Merged {{count}} repeated lines",
       "replaced": "Marked replaced: {{fact}}",
-      "filed": "Filed {{count}} lines into memory/{{topic}}.md",
-      "moved": "Moved {{count}} old lines to the archive",
-      "readChats": "read {{count}} chats",
+      "filed_one": "Filed {{count}} line into memory/{{topic}}.md",
+      "filed_other": "Filed {{count}} lines into memory/{{topic}}.md",
+      "moved_one": "Moved {{count}} old line to the archive",
+      "moved_other": "Moved {{count}} old lines to the archive",
+      "readChats_one": "read {{count}} chat",
+      "readChats_other": "read {{count}} chats",
       "took": "took {{value}} min",
       "learned": "Learned from chats",
       "tidied": "Tidied",
@@ -6521,13 +6786,16 @@
       "showPausedAction": "Show paused"
     },
     "list": {
-      "updateOrcaOn": "Update Adehone on {{host}}",
+      "updateOrcaOn": "Update Synapse Lab on {{host}}",
       "cantReach": "Can’t reach {{host}}. Its bots show when it’s back.",
       "noBotsYet": "No bots yet.",
       "offline": "Offline",
       "offEnd": "Bots are off on {{host}}.",
       "readFailed": "Couldn’t load the bots on {{host}}.",
-      "updateToSee": "Update Adehone on {{host}} to see its bots."
+      "updateToSee": "Update Synapse Lab on {{host}} to see its bots.",
+      "showMore": "Show {{count}} more",
+      "showMoreBots_one": "Show {{count}} more bot",
+      "showMoreBots_other": "Show {{count}} more bots"
     },
     "chats": {
       "replying": "Replying…",
@@ -6569,7 +6837,6 @@
       "kindAutomation": "Automation run",
       "kindSide": "Side chat",
       "replyingState": "Replying",
-      "showEightMoreWorkers": "Show 8 more workers",
       "showMoreWorkers_one": "Show {{count}} more worker",
       "showMoreWorkers_other": "Show {{count}} more workers",
       "moreMatches_one": "{{count}} more match. Search for more of a name to narrow it.",
@@ -6578,7 +6845,8 @@
       "runningCount": "{{count}} running",
       "needsYouCount": "{{count}} needs you",
       "open": "Open",
-      "delete": "Delete chat"
+      "delete": "Delete chat",
+      "noMessages": "No messages yet"
     },
     "row": {
       "replyingIn": "Replying in {{place}}",
@@ -6589,7 +6857,8 @@
       "waitingCount": "Waiting on {{count}} events",
       "waitingFor": "Waiting for {{label}}",
       "waitingForUntil": "Waiting for {{label}} · until {{time}}",
-      "idle": "Idle"
+      "idle": "Idle",
+      "permissionNeeded": "Permission needed"
     },
     "panel": {
       "needYou_one": "{{count}} needs you",
@@ -6641,7 +6910,11 @@
           "linked": "{{chat}} linked {{link}} to {{items}}"
         },
         "anotherChat": "Another chat",
-        "anotherAgent": "Another agent"
+        "anotherAgent": "Another agent",
+        "forBotLead": "For",
+        "forBot": "For {{name}}",
+        "itemUpdate": "Item update",
+        "itemUpdateForBot": "Item update, for {{name}}"
       },
       "status": {
         "planned": "Planned",
@@ -6680,7 +6953,16 @@
         "madeNeedsYou": "added this item as Needs you",
         "made": "added this item",
         "linked": "linked {{links}}",
+        "openChat": "Open chat",
+        "waitCancelled": "Wait {{name}} was cancelled",
+        "waitExpired": "Wait {{name}} expired without waking",
+        "waitWokeAtDeadline": "Wait {{name}} woke at its deadline",
+        "waitWoke": "Wait {{name}} woke",
+        "waitWokeOn": "Wait {{name}} woke when {{event}}",
+        "setWait": "set wait {{name}}",
+        "onPr": "on PR #{{number}}",
         "workerStarted": "Worker started:",
+        "startedAfterActor": "started:",
         "workerFailed": "Worker stopped:",
         "workerFinished": "Worker finished:",
         "noComments": "No comments yet.",
@@ -6703,7 +6985,6 @@
         "replyTo": "Reply to {{name}}…",
         "replyingTo": "Replying to:",
         "showLess": "Show less",
-        "fileOnComputer": "Open {{name}} on your computer.",
         "hideReplyingTo": "Hide"
       },
       "link": {
@@ -6724,7 +7005,7 @@
         "fileOutside": "{{path}} isn't in this bot's folder",
         "automation": "Automation",
         "automationOn": "Will wake the agent for this item",
-        "automationEnded": "Ended"
+        "watchingPr": "Watching PR #{{number}}"
       },
       "open": {
         "failed": "Couldn’t open this item.",
@@ -6744,7 +7025,8 @@
         "showMore": "Show more",
         "placeOf": "{{index}} of {{total}}",
         "previous": "Previous item",
-        "next": "Next item"
+        "next": "Next item",
+        "numberLabel": "Item {{number}}"
       },
       "readFailedShort": "Couldn’t load items.",
       "lastRead": "Showing the last items read.",
@@ -6831,9 +7113,9 @@
         "replaced": "The agent asked a new question. Read it, then reply.",
         "replacedByNewer": "Replaced by a newer question",
         "skipped": "Skipped",
-        "notNow": "Not now",
         "heldImagesLimit": "Your answers go as one comment, which takes up to {{max}} photos. Remove some and try again.",
-        "heldSkillsLimit": "Your answers go as one comment, which takes up to {{max}} skills. Remove some and try again."
+        "heldSkillsLimit": "Your answers go as one comment, which takes up to {{max}} skills. Remove some and try again.",
+        "heldTextLimit": "Your answers go as one comment, which takes up to {{max}} characters. Shorten an answer and try again."
       },
       "readFailedClosedPage": "Couldn’t read more closed items.",
       "skillLimit": "Message not sent. Keep at most {{limit}} selected skill files and try again."
@@ -6844,14 +7126,17 @@
       "whereItRuns": "{{need}} · open it where it runs",
       "actionFor": "{{action}}: {{title}}",
       "open": "Open",
-      "chat": "Your chat with {{name}}",
       "access": "{{person}} asked for access",
       "fixConnector": "Open {{name}}",
       "pairedAsk": "{{from}} wants to message {{name}}",
       "connectorFix": "Sign in or fix it",
       "questions": "{{count}} questions",
       "signInApps": "Sign in to {{count}} apps",
-      "listSeparator": ", "
+      "listSeparator": ", ",
+      "sent": "Sent “{{answer}}”",
+      "answer": "Answer…",
+      "changed": "It changed before your answer went. Check it again.",
+      "alreadySent": "It was already sent."
     },
     "chat": {
       "nothingToReport": "Nothing to report",
@@ -6945,8 +7230,8 @@
     },
     "accessDecide": {
       "expired": "This request was already answered or has expired.",
-      "grantedNotAdded": "Access was given, but {{person}} isn’t listed yet. Adehone will add them.",
-      "signedOut": "Sign in to Adehone on your computer to answer requests.",
+      "grantedNotAdded": "Access was given, but {{person}} isn’t listed yet. Synapse Lab will add them.",
+      "signedOut": "Sign in to Synapse Lab on your computer to answer requests.",
       "whatTheyCanDoMany": "What they can do"
     },
     "tabs": {
@@ -7082,7 +7367,7 @@
       "pause": "Pause",
       "back": "Back to Webhooks",
       "more": "More actions",
-      "orphanedNote": "{{bot}}’s Adehone no longer lists this automation, so calls aren’t run.",
+      "orphanedNote": "{{bot}}’s Synapse Lab no longer lists this automation, so calls aren’t run.",
       "url": "URL",
       "copy": "Copy",
       "copyUrl": "Copy URL",
@@ -7120,9 +7405,9 @@
         "changeTitle": "Change signing secret",
         "addTitle": "Add signing secret",
         "sender": "Sender",
-        "modeGenerate": "Adehone makes one",
+        "modeGenerate": "Synapse Lab makes one",
         "modePaste": "Paste the sender’s",
-        "generateNote": "Adehone makes this secret. You copy it into {{sender}} next.",
+        "generateNote": "Synapse Lab makes this secret. You copy it into {{sender}} next.",
         "paste": "{{sender}} secret",
         "save": "Save",
         "back": "Back to signing secret",
@@ -7241,9 +7526,9 @@
       "reading": "Getting to know your setup…",
       "read": "Getting to know your setup",
       "namesMore": "{{names}} and {{count}} more",
-      "projectsReading": "Projects: looking at what you have in Adehone…",
+      "projectsReading": "Projects: looking at what you have in Synapse Lab…",
       "projectsDone": "Looked at your projects",
-      "projectsNone": "No projects in Adehone yet",
+      "projectsNone": "No projects in Synapse Lab yet",
       "projectsOne": "Found 1 project: {{names}}",
       "projectsMany": "Found {{count}} projects: {{names}}",
       "githubReading": "GitHub: reading your open PRs…",
@@ -7272,7 +7557,7 @@
     "picture": {
       "invalid": "That picture could not be used. Pick a PNG or JPG image.",
       "permissionDenied": "Photo permission denied",
-      "unreadable": "Adehone can't read that image. Try PNG or JPEG.",
+      "unreadable": "Synapse Lab can't read that image. Try PNG or JPEG.",
       "colorSky": "Sky",
       "colorWhite": "White",
       "colorLavender": "Lavender",
@@ -7332,6 +7617,7 @@
       "back": "Back to Tools",
       "problem": "Problem",
       "wontStart": "Won’t start",
+      "keyMissing": "Saved key is missing",
       "unconfirmed": "Not confirmed",
       "checkAgain": "Check again",
       "uses": "Uses",
@@ -7346,7 +7632,7 @@
         "needsSignIn": "Needs sign-in",
         "finishInBrowser": "Finish in browser",
         "finishing": "Finishing sign-in…",
-        "updateHost": "Update Adehone on {{host}}",
+        "updateHost": "Update Synapse Lab on {{host}}",
         "cantReach": "Can’t reach",
         "unsupported": "This app isn’t supported yet"
       },
@@ -7358,7 +7644,7 @@
         "step2": "Copy the address",
         "step2Detail": "The last page won’t load. That’s expected. Copy its address.",
         "step3": "Paste it here",
-        "step3Detail": "Adehone finishes the sign-in on {{host}}.",
+        "step3Detail": "Synapse Lab finishes the sign-in on {{host}}.",
         "title": "Sign in to {{app}}",
         "pastePlaceholder": "Paste the address",
         "openAgain": "Open page again",
@@ -7409,7 +7695,7 @@
         "unsupported": "This app isn’t supported yet.",
         "unavailable": "Can’t reach this app. Check the address, then try again.",
         "noTool": "This bot no longer has that tool.",
-        "desktopOnly": "Sign in from Adehone on {{host}}.",
+        "desktopOnly": "Sign in from Synapse Lab on {{host}}.",
         "denied": "Access wasn’t allowed.",
         "expired": "The sign-in expired. Try again.",
         "couldNotSignIn": "Couldn’t sign in. Try again."
@@ -7448,7 +7734,7 @@
     },
     "import": {
       "oldBot": "Old bot",
-      "importedAs": "imported before as {{bot}}",
+      "importedAs": "Imported before as {{bot}}",
       "defaultProfile": "default profile",
       "profile": "profile",
       "agent": "agent",
@@ -7484,9 +7770,10 @@
     },
     "host": {
       "errors": {
-        "signedOut": "Sign {{host}} in to Adehone Cloud to connect {{service}}.",
-        "accountChanged": "{{host}}’s Adehone sign-in changed. Start again.",
-        "notRouted": "{{service}}’s page has to open in Adehone’s browser for {{host}}. Reconnect {{host}}, then start again."
+        "signedOut": "Sign {{host}} in to Orca Cloud to connect {{service}}.",
+        "accountChanged": "{{host}}’s Synapse Lab sign-in changed. Start again.",
+        "notRouted": "{{service}}’s page has to open in Synapse Lab’s browser for {{host}}. Reconnect {{host}}, then start again.",
+        "updateMobile": "Update Synapse Lab Mobile to connect {{service}} from this phone."
       }
     },
     "slack": {
@@ -7496,10 +7783,11 @@
         "rateLimited": "Too many tries. Wait a minute, then try again.",
         "slackUnavailable": "Slack did not answer. Try again.",
         "slackRefused": "Slack refused to set up the app.",
-        "unknownBot": "Adehone Cloud has not seen this bot yet. Try again in a minute.",
+        "slackRefusedReason": "Slack refused to set up the app: {{reason}}",
+        "unknownBot": "Synapse Lab Cloud has not seen this bot yet. Try again in a minute.",
         "wrongWorkspace": "This bot’s Slack app is in another workspace. Remove it from Slack first.",
         "notInstalled": "Add this bot to Slack first.",
-        "unreachable": "Adehone Cloud could not be reached. Check your connection and try again."
+        "unreachable": "Synapse Lab Cloud could not be reached. Check your connection and try again."
       },
       "setup": {
         "checking": "Checking Slack…",
@@ -7512,11 +7800,13 @@
         "createShort": "Create",
         "settingUp": "Setting up your Slack app…",
         "readyTitle": "Your Slack app is ready",
+        "prepare": "Continue to set up this bot’s Slack app, then approve it in Slack.",
+        "continue": "Continue setup",
         "readyDetail": "Approve it in Slack to finish. If your workspace needs an admin to approve new apps, {{name}} joins once they do.",
         "approve": "Approve in Slack",
         "waiting": "Waiting for Slack…",
         "newLink": "Get a new link",
-        "uncertain": "Slack may have created an app named {{name}} that Adehone cannot use. Delete it in Slack app settings if it is there, then set up again.",
+        "uncertain": "Slack may have created an app named {{name}} that Synapse Lab cannot use. Delete it in Slack app settings if it is there, then set up again.",
         "uncertainChecked": "I checked Slack: there is no such app, or I deleted it",
         "again": "Set up again",
         "tryIt": "Try it in any channel or DM",
@@ -7528,7 +7818,7 @@
         "another": "Connect another workspace"
       },
       "connection": {
-        "installedBy": "installed by {{installer}}",
+        "installedBy": "Installed by {{installer}}",
         "waiting": "Waiting for the install in Slack.",
         "none": "Not in Slack yet.",
         "unfinished": "Slack setup did not finish.",
@@ -7546,10 +7836,10 @@
       "postAs": {
         "title": "Post as",
         "changeOn": "Change it on {{host}}",
-        "orcaUser": "Adehone user",
-        "viaOrca": "{{name}} (via Adehone)",
+        "orcaUser": "Synapse Lab user",
+        "viaOrca": "{{name}} (via Synapse Lab)",
         "sample": "Ship it after that",
-        "linePlain": "When you reply to a Slack thread from Adehone, it posts as {{name}}.",
+        "linePlain": "When you reply to a Slack thread from Synapse Lab, it posts as {{name}}.",
         "approve": "Approve in Slack",
         "waitingOn": "Switching to {{name}} needs {{installer}} to approve in Slack.",
         "waiting": "Switching to {{name}} needs approval in Slack."
@@ -7562,7 +7852,7 @@
         "label": "Configuration refresh token",
         "paste": "Paste",
         "accessPasted": "That is the Access Token. Copy the Refresh Token, the one next to it.",
-        "kept": "Adehone Cloud keeps this token encrypted, so your next bots in this workspace need one click.",
+        "kept": "Synapse Lab Cloud keeps this token encrypted so your next bots in this workspace can reuse it.",
         "step2Title": "Pick the workspace",
         "step3Title": "Paste the Refresh Token"
       },
@@ -7576,7 +7866,7 @@
         "workspace": "Workspace"
       },
       "reconnect": {
-        "whyNeeded": "Adehone has no working Slack token for this workspace.",
+        "whyNeeded": "Synapse Lab has no working Slack token for this workspace.",
         "continue": "Continue",
         "stopped": "Slack stopped accepting the token {{host}} uses."
       }
@@ -7688,6 +7978,7 @@
     },
     "composio": {
       "viaComposio": "via Composio",
+      "viaComposioLine": "Via Composio",
       "group": "More apps with Composio",
       "showMore": "Show more",
       "loading": "Reading Composio’s apps…",
@@ -7755,6 +8046,7 @@
       "previewChanged": "The preview changed. Review it before publishing.",
       "movedHere": "This link was updated somewhere else.",
       "shareBot": "Share bot…",
+      "shareCopy": "Send a copy…",
       "countOf": "{{picked}} of {{all}}",
       "removeSecret": "Remove the secret to publish",
       "title": "Share bot",
@@ -7766,7 +8058,6 @@
       "updatedAt": "Updated {{date}}",
       "upToDate": "Up to date",
       "changedSince": "Bot changed since",
-      "copy": "Copy",
       "copyLink": "Copy link",
       "secretFoundTitle": "Secret found",
       "secretWhere": "{{flag}} in {{where}}, line {{line}}",
@@ -7785,9 +8076,9 @@
       "safetyCheck": "Safety check",
       "done": "Done",
       "waitingSignIn": "Waiting for sign-in in your browser",
-      "signInFor": "Signs {{host}} in to Adehone.",
+      "signInFor": "Signs {{host}} in to Synapse Lab.",
       "cancelSignIn": "Cancel sign-in",
-      "signIn": "Sign in to Adehone to share.",
+      "signIn": "Sign in to Synapse Lab to share.",
       "signInToPublish": "Sign in to publish",
       "reload": "Reload",
       "updateLink": "Update link",
@@ -7842,11 +8133,11 @@
         "prepareAgain": "This bot was shared from another window meanwhile. Open Share bot again.",
         "stopped": "This link was stopped. Publish to make a new link.",
         "moved": "This link was updated somewhere else. Open Share bot again to see it.",
-        "unavailable": "Adehone Cloud doesn’t accept bot shares yet.",
-        "avatarRefused": "Adehone Cloud refused the bot’s picture. Pick another picture, then try again.",
+        "unavailable": "Synapse Lab Cloud doesn’t accept bot shares yet.",
+        "avatarRefused": "Synapse Lab Cloud refused the bot’s picture. Pick another picture, then try again.",
         "tooLarge": "This bot is too large to share. Leave out some memory or skills, then try again."
       },
-      "reconnect": "Sign in to Adehone again to share.",
+      "reconnect": "Sign in to Synapse Lab again to share.",
       "flag": {
         "secret": "Secret",
         "pipeToShell": "Runs a downloaded script",
@@ -7873,7 +8164,21 @@
       "original": {
         "sharedBy": "Shared by {{who}}",
         "viewOriginal": "View original",
-        "originalGone": "No longer available"
+        "originalGone": "No longer available",
+        "copiedFrom": "Copied from {{who}}"
+      },
+      "sharedBy": "Shared by {{name}}",
+      "requestFailed": "Couldn’t answer the request. Try again.",
+      "accept": "Accept",
+      "decline": "Decline",
+      "invite": {
+        "invitedYou": "{{owner}} invited you",
+        "view": "View invite",
+        "sharedWithYou": "{{owner}} shared it with you",
+        "ownWorkspace": "You get your own chats, terminals and browser tabs on {{owner}}’s computer, using {{owner}}’s accounts.",
+        "everyoneSeesChats": "Everyone with access sees all of {{name}}’s chats.",
+        "pausesThere": "It pauses while that computer is off.",
+        "uses": "Uses"
       },
       "sameLinkShort": "Copies already made stay as they are."
     },
@@ -7910,6 +8215,7 @@
     "homeFile": {
       "offline": "{{file}} opens once {{host}} is back.",
       "retry": "Retry",
+      "readFailed": "Couldn’t read {{name}}",
       "reading": "Reading {{file}}…"
     },
     "soul": {
@@ -7937,7 +8243,7 @@
       "search": "Search projects",
       "noMatch": "No projects match your search.",
       "remoteShort": "On another host",
-      "missingShort": "No longer in Adehone",
+      "missingShort": "No longer in Synapse Lab",
       "remove": "Remove",
       "removeProject": "Remove {{project}}"
     },
@@ -7968,14 +8274,14 @@
       "errors": {
         "off": "Linear is coming soon.",
         "replaced": "Linear didn’t finish. A newer Linear or GitHub connect may have replaced it. Start again.",
-        "wrongAccount": "This sign-in was started from another Adehone account. Connect Linear again from this one.",
-        "alreadyLinked": "This Adehone account is linked to another Linear user in that workspace. Unlink it from ⋯ on the Linear page first.",
+        "wrongAccount": "This sign-in was started from another Synapse Lab account. Connect Linear again from this one.",
+        "alreadyLinked": "This Synapse Lab account is linked to another Linear user in that workspace. Unlink it from ⋯ on the Linear page first.",
         "notAMember": "Only full members of the Linear workspace can pick people from it.",
         "rateLimited": "Too many tries. Wait a minute, then try again.",
         "unavailable": "Linear did not answer. Try again."
       },
       "connection": {
-        "removeNote": "People in {{workspace}} can no longer hand it issues, and its Linear people are cleared. Adehone stays installed there.",
+        "removeNote": "People in {{workspace}} can no longer hand it issues, and its Linear people are cleared. Synapse Lab stays installed there.",
         "removeConfirm": "Remove",
         "finishSetup": "Finish setup"
       },
@@ -7984,7 +8290,7 @@
         "isOn": "{{name}} is on Linear",
         "checking": "Checking Linear…",
         "retry": "Try again",
-        "install": "Adehone is not installed in {{workspace}} yet. A Linear admin installs it once for everyone.",
+        "install": "Synapse Lab is not installed in {{workspace}} yet. A Linear admin installs it once for everyone.",
         "copyForAdmin": "Copy admin link",
         "installing": "Waiting for the install…",
         "copied": "Link copied.",
@@ -7995,7 +8301,7 @@
       },
       "connect": {
         "another": "Use another workspace",
-        "stuck": "Stuck on a Linear page that says “Could not find OAuth client”? Adehone’s Linear app isn’t open to this workspace yet. An admin of the workspace that owns the app must make it public.",
+        "stuck": "Stuck on a Linear page that says “Could not find OAuth client”? Synapse Lab’s Linear app isn’t open to this workspace yet. An admin of the workspace that owns the app must make it public.",
         "pick": "Choose a Linear workspace.",
         "handoffPick": "Pick the workspace and choose Authorize.",
         "signIn": "Sign in to Linear",
@@ -8019,8 +8325,8 @@
       "errors": {
         "off": "GitHub is coming soon.",
         "replaced": "GitHub didn’t finish. A newer Linear or GitHub connect may have replaced it. Start again.",
-        "wrongAccount": "This sign-in was started from another Adehone account. Sign in with GitHub again from this one.",
-        "alreadyLinked": "This Adehone account is linked to another GitHub user. Unlink it from ⋯ on the GitHub page first.",
+        "wrongAccount": "This sign-in was started from another Synapse Lab account. Sign in with GitHub again from this one.",
+        "alreadyLinked": "This Synapse Lab account is linked to another GitHub user. Unlink it from ⋯ on the GitHub page first.",
         "unavailable": "GitHub did not answer. Try again."
       },
       "setup": {
@@ -8029,7 +8335,7 @@
         "checking": "Checking GitHub…",
         "retry": "Try again",
         "installing": "Waiting for the install, or for an owner of the organization to approve…",
-        "install": "Install the Adehone app",
+        "install": "Install the Synapse Lab app",
         "finish": "Done",
         "connectTitle": "Connect GitHub",
         "close": "Close",
@@ -8040,7 +8346,7 @@
         "pushesOnHost": "{{name}} pushes code from {{host}} with its git login."
       },
       "connection": {
-        "removeNote": "People can no longer ask it on GitHub, and its GitHub people are cleared. The Adehone app stays installed.",
+        "removeNote": "People can no longer ask it on GitHub, and its GitHub people are cleared. The Synapse Lab app stays installed.",
         "removeConfirm": "Remove",
         "finishSetup": "Finish setup",
         "refresh": "Refresh",
@@ -8055,27 +8361,27 @@
       "addMore": "Add repositories or an organization",
       "checkingInstalls": "Checking GitHub for changes…",
       "connect": {
-        "readsOnly": "Adehone only reads your GitHub username and id.",
-        "requested": "An owner of the organization has been asked to approve the Adehone app.",
-        "notInstalled": "The Adehone app is not on any of your repositories yet.",
+        "readsOnly": "Synapse Lab only reads your GitHub username and id.",
+        "requested": "An owner of the organization has been asked to approve the Synapse Lab app.",
+        "notInstalled": "The Synapse Lab app is not on any of your repositories yet.",
         "handoffPick": "Sign in and choose the repositories.",
         "signIn": "Sign in to GitHub",
         "pickSubtitle": "Choose the repositories it can work in"
       },
-      "allRepositoriesShort": "all repositories",
+      "allRepositoriesShort": "All repositories",
       "ghSignedOut": {
         "line": "gh is signed out on {{host}}. Run gh auth login there.",
         "copy": "Copy {{text}}"
       }
     },
     "connect": {
-      "finishOnHost": "Finish connecting {{service}} in Adehone on {{host}}.",
+      "finishOnHost": "Finish connecting {{service}} in Synapse Lab on {{host}}.",
       "otherComputer": "A bot on another computer",
       "askEachTime": "Ask which bot",
       "account": "Account",
       "linkedAs": "Linked as",
       "defaultBot": "Default bot for my requests",
-      "opensOnHost": "Opens in Adehone’s browser on {{host}}.",
+      "opensOnHost": "Opens in Synapse Lab’s browser on {{host}}.",
       "signedInAs": "Signed in as {{who}}",
       "continueOn": "Continue on {{host}}",
       "openSignInPage": "Open sign-in page",
@@ -8103,7 +8409,7 @@
         "description": "Choose how {{bot}} signs in to your Gmail, Calendar and Drive.",
         "self": "Self hosted",
         "selfNote": "Your own Google app.",
-        "orca": "Adehone hosted",
+        "orca": "Synapse Lab hosted",
         "orcaNote": "Sign in with Google.",
         "soon": "Soon"
       },
@@ -8152,7 +8458,7 @@
       },
       "disconnect": {
         "title": "Disconnect {{email}}?",
-        "revokeNote": "Bots stop using this account here, and Google cancels Adehone’s access everywhere it was allowed.",
+        "revokeNote": "Bots stop using this account here, and Google cancels Synapse Lab’s access everywhere it was allowed.",
         "removeOneNote": "Bots stop using this account here.",
         "removeNote": "Bots stop using this account here. Bot settings stay, so Connect Google turns it back on.",
         "promotes": "{{email}} becomes the default.",
@@ -8168,15 +8474,16 @@
       "addAccount": "Add another account",
       "signIn": "Sign in to Google",
       "handoff": "Pick your account and choose Allow.",
-      "signInWarning": "Google will show a warning because this app is yours and brand new. Choose Advanced, then Go to Adehone, and tick every box on the next screen.",
+      "signInWarning": "Google will show a warning because this app is yours and brand new. Choose Advanced, then Go to Synapse Lab, and tick every box on the next screen.",
       "signInRun": {
         "failed": "The Google sign-in failed. Try again."
       }
     },
     "failures": {
+      "itemsReadOnly": "This Orca is older than the one that last changed your items. Update Orca to edit them.",
       "lookUnfinished": "The last look didn't finish.",
       "lookTimedOut": "The last look was stopped after {{minutes}} min.",
-      "lookInterrupted": "Adehone stopped during the last look.",
+      "lookInterrupted": "Synapse Lab stopped during the last look.",
       "lookCouldNotStart": "The last look couldn't start.",
       "lookAsleep": "The last look was missed because this computer was asleep.",
       "tidyUpUnfinished": "The last tidy-up didn't finish.",
@@ -8185,11 +8492,11 @@
       "tidyUpAsleep": "The last tidy-up was missed because this computer was asleep.",
       "tidyUpUnreadChats": "The last tidy-up couldn't read its chats, so it didn't run.",
       "tidyUpNoDraft": "The last tidy-up didn't reply with a new MEMORY.md.",
-      "tidyUpNoOps": "The last tidy-up's reply wasn't a list of changes Adehone could read.",
-      "tidyUpAllSkipped": "Adehone skipped every change the last tidy-up asked for, so nothing changed. ({{detail}})",
+      "tidyUpNoOps": "The last tidy-up's reply wasn't a list of changes Synapse Lab could read.",
+      "tidyUpAllSkipped": "Synapse Lab skipped every change the last tidy-up asked for, so nothing changed. ({{detail}})",
       "tidyUpNotListLines": "The last tidy-up didn't run: MEMORY.md has more than a few lines that aren't list lines, and ops Tidy-up reads only list lines.",
-      "tidyUpMovedOnly": "The last tidy-up moved status lines to memory/journal/, but Adehone could not use the rest of its reply. ({{detail}})",
-      "tidyUpBadTopic": "The last tidy-up named a topic file Adehone can't write, so nothing changed.",
+      "tidyUpMovedOnly": "The last tidy-up moved status lines to memory/journal/, but Synapse Lab could not use the rest of its reply. ({{detail}})",
+      "tidyUpBadTopic": "The last tidy-up named a topic file Synapse Lab can't write, so nothing changed.",
       "tidyUpTooLong": "The last tidy-up's MEMORY.md was over {{max}} lines and no shorter, so nothing changed.",
       "tidyUpTooManyRemoved": "The last tidy-up took out too many lines at once, so nothing changed.",
       "tidyUpTooManyAdded": "The last tidy-up added too many new lines at once, so nothing changed.",
@@ -8203,9 +8510,9 @@
       "toolSavedValueGone": "That saved value is no longer available. Re-enter it or remove its row.",
       "toolValueMissing": "Enter a value for each row, or remove the row.",
       "toolCredentialsUnreadable": "The bot’s saved tool credentials are unreadable. Re-enter the tool’s values.",
-      "toolSignInManaged": "Adehone signs in to this tool. Sign it in or out instead.",
-      "toolCredentialsRaced": "The bot’s tool credentials changed in another Adehone. Try again.",
-      "toolSourceManaged": "Adehone manages this tool. Change it where you set it up.",
+      "toolSignInManaged": "Synapse Lab signs in to this tool. Sign it in or out instead.",
+      "toolCredentialsRaced": "The bot’s tool credentials changed in another Synapse Lab. Try again.",
+      "toolSourceManaged": "Synapse Lab manages this tool. Change it where you set it up.",
       "toolValuesUnmoved": "A tool still holds its saved values. Reopen the bot’s tools to move them.",
       "googleAccountsChanged": "Its Google accounts changed since you opened them. Check them and save again.",
       "toolCodexCheckFailed": "Codex could not check or connect the tools. Check its setup and try again.",
@@ -8221,7 +8528,7 @@
       "toolSignInEnded": "The sign-in had already ended or timed out. Start it again with Connect.",
       "toolNotFound": "This bot has no tool named {{name}}.",
       "toolNeedsNoSignIn": "{{name}} uses its saved values and needs no sign-in.",
-      "toolSignInAgentUnsupported": "Adehone signs {{name}} in only for Claude Code and Codex. Add it with its sign-in values instead.",
+      "toolSignInAgentUnsupported": "Synapse Lab signs {{name}} in only for Claude Code and Codex. Add it with its sign-in values instead.",
       "toolCodexNoSignInPage": "Codex gave no sign-in page for {{name}}.",
       "toolClaudeSignInFailed": "Claude couldn't start signing in to {{name}}.",
       "toolClaudeNoSignInPage": "Claude didn't open a sign-in page for {{name}}.",
@@ -8240,7 +8547,7 @@
       "groupNeedsLocalBot": "This group needs at least one bot on this computer.",
       "groupNameTaken": "{{name}} is already in this group. Members need different names so mentions stay unambiguous.",
       "groupPostFromHost": "To post in a group with bots on other computers, use {{host}}.",
-      "groupPeerTooOld": "Update Adehone on {{host}} to add its bots to a group.",
+      "groupPeerTooOld": "Update Synapse Lab on {{host}} to add its bots to a group.",
       "attachmentUnreadable": "{{name}} can't be read.",
       "attachmentTooLarge": "{{name}} is over {{maxMb}} MB.",
       "attachmentUploading": "{{name}} is still uploading.",
@@ -8266,19 +8573,25 @@
       "groupRemoteUnreachableRetry": "Couldn't reach {{host}}. {{detail}} Post again to retry.",
       "composioKeyCantCreateSessions": "This Composio key can’t create sessions. It needs {{permission}}.",
       "composioKeyNeedsPermission": "This Composio key is missing a permission. It needs {{permission}}.",
-      "composioKeyMissingPermission": "This Composio key is missing a permission Adehone needs."
-    },
-    "pairedServers": {
-      "heading": "Paired servers",
-      "remove": "Remove",
-      "removeServer": "Remove {{server}}",
-      "unnamed": "Paired server",
-      "footer": "Their agents can ask without your approval."
+      "composioKeyMissingPermission": "This Composio key is missing a permission Synapse Lab needs."
     },
     "usageLimit": {
       "continuesAt": "Continues at {{time}}",
       "continues": "Continues {{time}}",
       "hitLimit": "Hit limit · resets {{time}}"
+    },
+    "shared": {
+      "chatOf": "{{name}} · Shared by {{owner}}",
+      "offline": "{{owner}}’s computer is offline. Messages wait and send when it’s back.",
+      "back": "Back to bots",
+      "removedTitle": "You no longer have access to {{name}}",
+      "removedTitleUnnamed": "You no longer have access to this bot",
+      "removedBody": "{{owner}} stopped sharing it with you.",
+      "backToBots": "Back to bots",
+      "newChat": "New chat",
+      "yourChats": "Your chats",
+      "backLabel": "Bots",
+      "reconnecting": "Reconnecting to {{owner}}’s computer…"
     },
     "upcoming": {
       "needsSignIn": "Needs sign-in"
@@ -8345,8 +8658,7 @@
       "trigger": "Trigger",
       "output": "Output",
       "noOutput": "No output content available.",
-      "capturedTruncated": "Captured {{date}} · Output truncated by host",
-      "capturedDate": "Captured {{date}}",
+      "outputTruncated": "Output truncated by host",
       "openAgent": "Open agent",
       "retryHistory": "Retry history",
       "fullOutputUnavailable": "Couldn't load the full output.",
@@ -8383,7 +8695,7 @@
       "invalidDestination": "That host is no longer available on this authority. Pick a host and try again.",
       "agentDiscoveryUnavailable": "Agent discovery is unavailable for this project host. Saved agent choices are preserved.",
       "agentVerificationUnavailable": "This host cannot verify agents for this project. Update the host and try again.",
-      "hostUnavailable": "Automations are unavailable on this host. Update Adehone on that host and reconnect.",
+      "hostUnavailable": "Automations are unavailable on this host. Update Synapse Lab on that host and reconnect.",
       "hostUnreachable": "Could not reach this host. Reconnect, then refresh to check its current state.",
       "actionFailed": "Could not complete this action on the host. Refresh and try again.",
       "pending": "Pending",
@@ -8462,19 +8774,19 @@
       "workspaceHostAmbiguous": "Its workspace spans more than one host, so it has no single owner."
     },
     "runFailures": {
-      "noDispatchHost": "No Adehone window was available to launch the automation.",
-      "unevaluableSchedule": "Adehone could not evaluate this automation and skipped the occurrence.",
+      "noDispatchHost": "No Synapse Lab window was available to launch the automation.",
+      "unevaluableSchedule": "Synapse Lab could not evaluate this automation and skipped the occurrence.",
       "noRunnableHost": "This automation has no host to run on.",
-      "wslMoveInProgress": "This automation's project is moving to its WSL host, so Adehone skipped this run. Runs resume when the move finishes.",
-      "wslMoveOwnedByHost": "This automation's project now runs on its WSL host, which runs this automation there. Adehone no longer runs this local copy.",
+      "wslMoveInProgress": "This automation's project is moving to its WSL host, so Synapse Lab skipped this run. Runs resume when the move finishes.",
+      "wslMoveOwnedByHost": "This automation's project now runs on its WSL host, which runs this automation there. Synapse Lab no longer runs this local copy.",
       "managedHostServer": "Needs migration to {{host}}",
-      "missedGraceWindow": "This run was past its missed-run grace window when Adehone next checked.",
+      "missedGraceWindow": "This run was past its missed-run grace window when Synapse Lab next checked.",
       "targetMissing": "The automation host is no longer registered, so this automation has nowhere to run.",
       "targetReplaced": "The automation host was removed and re-registered, so this automation must be re-adopted before it can run.",
-      "workspaceHostAmbiguous": "The automation workspace spans more than one host, so Adehone cannot tell which one to run it on.",
-      "legacyTwinHosts": "This automation was saved before Adehone tracked which host it runs on, and its project is on more than one host. Open the automation and pick the host it should run on.",
+      "workspaceHostAmbiguous": "The automation workspace spans more than one host, so Synapse Lab cannot tell which one to run it on.",
+      "legacyTwinHosts": "This automation was saved before Synapse Lab tracked which host it runs on, and its project is on more than one host. Open the automation and pick the host it should run on.",
       "targetUnavailable": "Automation run target is no longer available.",
-      "remoteSchedulingUnavailable": "Remote-server automation scheduling is not available from this Adehone client yet. Run this automation on the remote server or update Adehone when durable remote scheduling is available.",
+      "remoteSchedulingUnavailable": "Remote-server automation scheduling is not available from this Synapse Lab client yet. Run this automation on the remote server or update Synapse Lab when durable remote scheduling is available.",
       "projectSetupMissing": "Project is not set up on the selected automation host anymore.",
       "targetSetupMismatch": "Automation run target no longer matches the selected project host setup.",
       "repoUnavailable": "Repository for the selected automation host is no longer available.",
@@ -8486,7 +8798,7 @@
       "agentNeverStarted": "Automation agent never started after the prompt was submitted.",
       "agentNoCompletion": "Automation agent did not report completion.",
       "agentInterrupted": "The agent was interrupted before it finished this run.",
-      "watchTimedOut": "Adehone stopped watching this run after 6h without a completion signal.",
+      "watchTimedOut": "Synapse Lab stopped watching this run after 6h without a completion signal.",
       "projectSetupState": {
         "notSetUp": "The project is not set up on the selected automation host.",
         "settingUp": "The project is still being set up on the selected automation host.",
@@ -8494,11 +8806,17 @@
         "unsupported": "The selected automation host does not support this project."
       },
       "wslDistroStopped": "The WSL distro {{distro}} is stopped, so this scheduled run did not start it. Start the distro or use Run now; later runs go ahead while it runs.",
-      "botsOff": "Bots are turned off in Settings, so Adehone skipped this run.",
-      "botsOffByTeam": "Bots are turned off by your team, so Adehone skipped this run.",
+      "botsOff": "Bots are turned off in Settings, so Synapse Lab skipped this run.",
+      "botsOffByTeam": "Bots are turned off by your team, so Synapse Lab skipped this run.",
       "botMissing": "The bot this automation runs as no longer exists.",
       "botFolderMissing": "The bot's folder is no longer available.",
-      "botPaused": "{{bot}} is paused, so Adehone skipped this run."
+      "botPaused": "{{bot}} is paused, so Synapse Lab skipped this run.",
+      "earlierRunQueued": "An earlier scheduled run was still waiting to start, so Synapse Lab skipped this one.",
+      "precheckDidNotExit": "Precheck did not exit within {{seconds}} s.",
+      "newWorkspaceDidNotStart": "The new workspace and its agent did not start within {{seconds}} s.",
+      "chatDidNotTakeRun": "The agent's chat did not take this run within {{seconds}} s.",
+      "terminalDidNotStart": "The agent's terminal did not start within {{seconds}} s.",
+      "runCancelled": "Cancelled before Synapse Lab saw it finish."
     },
     "botTarget": {
       "fieldLabel": "Bot or project",
@@ -8552,9 +8870,9 @@
               "086a5a9fe2": "Invalid schedule",
               "ba20c92073": "Custom schedule",
               "a95afb7483": "Hourly at :{{minute}}",
-              "280ccd2701": "Daily at {{time}}",
-              "3f1422adc1": "Weekdays at {{time}}",
-              "cc71e252ba": "{{day}}s at {{time}}"
+              "280ccd2701": "Daily {{time}}",
+              "3f1422adc1": "Weekdays {{time}}",
+              "cc71e252ba": "{{day}}s {{time}}"
             }
           }
         }
@@ -8652,7 +8970,7 @@
             "cursor": {
               "expired": {
                 "label": "Sign-in expired",
-                "message": "Run cursor-agent login in a terminal on the computer running Adehone, then retry usage."
+                "message": "Run cursor-agent login in a terminal on the computer running Synapse Lab, then retry usage."
               }
             },
             "usage": {
@@ -8663,14 +8981,19 @@
             "7ad719c4bf": "Limited",
             "e740f92596": "Refresh failed",
             "2c35eca8d4": "Unable to fetch usage",
-            "d1b7f509ac": "Run grok in a terminal on the computer running Adehone and wait for it to start. If prompted, complete sign-in, then retry usage. You do not need to send a chat message.",
-            "a37e8c15d4": "Run kimi in a terminal on the computer running Adehone and wait for it to start, then retry usage.",
+            "d1b7f509ac": "Run grok in a terminal on the computer running Synapse Lab and wait for it to start. If prompted, complete sign-in, then retry usage. You do not need to send a chat message.",
+            "a37e8c15d4": "Run kimi in a terminal on the computer running Synapse Lab and wait for it to start, then retry usage.",
             "3d3c9c0c1f": "Claude usage will refresh after the live Claude terminal rotates its credentials.",
             "42fdd4da1d": "Claude sign-in is being refreshed. Agent sessions may still be signed in.",
             "c06c1d215d": "Claude usage could not be refreshed because the network request failed.",
             "cabdc2a9e0": "Claude sign-in credentials could not be read.",
             "a7517cccb6": "Claude usage is unavailable right now.",
-            "8418ec448d": "{{value0}} usage could not be refreshed. Agent sessions may still be signed in."
+            "8418ec448d": "{{value0}} usage could not be refreshed. Agent sessions may still be signed in.",
+            "deepseek": {
+              "expired": {
+                "apiKey": "DeepSeek API key was rejected. Replace it in Settings."
+              }
+            }
           },
           "StatusBar": {
             "c676918adc": "System default"
@@ -8700,17 +9023,23 @@
           "kimiCredentialsMissingToken": "Kimi credentials file is missing an access token",
           "kimiQuotaWindowsMissing": "Kimi usage response did not include quota windows",
           "wslKimiHomeUnavailable": "WSL Kimi home unavailable for {{distro}}",
-          "kimiSessionExpired": "Kimi session expired — run kimi {{where}}, then retry usage.",
+          "kimiSessionExpiredLocal": "Kimi session expired — run kimi on the computer running Orca, then retry usage.",
+          "kimiSessionExpiredWsl": "Kimi session expired — run kimi inside WSL ({{distro}}), then retry usage.",
+          "kimiSessionExpiredWslDefault": "Kimi session expired — run kimi in the default WSL distro, then retry usage.",
           "kimiUsageUnauthorizedHttp": "Kimi usage request unauthorized (HTTP {{status}})",
           "kimiUsageFailedHttp": "Kimi usage request failed (HTTP {{status}})",
           "grokNotSignedIn": "Not signed in to Grok — run grok login",
           "grokAuthInvalid": "Grok auth file is invalid",
           "grokAuthUnreadable": "Unable to read Grok auth file",
-          "grokSignInExpired": "Grok sign-in expired — run grok on the computer running Adehone; sign in if prompted. No chat message is needed.",
+          "grokSignInExpired": "Grok sign-in expired — run grok on the computer running Synapse Lab; sign in if prompted. No chat message is needed.",
           "grokBillingConfigMissing": "Grok billing response did not include config",
           "grokBillingUsageMissing": "Grok billing response did not include credit usage",
           "grokUsageUnauthorizedHttp": "Grok usage request unauthorized (HTTP {{status}})",
           "grokUsageFailedHttp": "Grok usage request failed (HTTP {{status}})",
+          "geminiOauthDisabled": "Gemini CLI OAuth is disabled in settings",
+          "geminiCredentialsNotFound": "Gemini CLI credentials not found",
+          "geminiProjectIdNotFound": "Gemini project ID not found",
+          "tokenRefreshFailed": "Token refresh failed",
           "codexNotSignedIn": "Codex not signed in",
           "codexHomeUnavailable": "Codex home unavailable",
           "wslCodexHomeUnavailable": "WSL Codex home unavailable for {{distro}}",
@@ -8729,6 +9058,9 @@
           "ptyUsageTimeout": "PTY timeout — /usage panel did not render",
           "cliExitedBeforeUsage": "CLI exited before /usage rendered",
           "cliExitedBeforeStatus": "CLI exited before status was available",
+          "quotaFetchFailed": "Quota fetch failed ({{status}})",
+          "geminiProjectIdLoadFailed": "Failed to load Gemini project ID (HTTP {{status}})",
+          "geminiProjectIdMissingInResponse": "Gemini project ID not found in API response",
           "minimaxUsageFetchFailed": "MiniMax usage fetch failed ({{status}})",
           "minimaxReturnedError": "MiniMax returned an error",
           "minimaxInvalidUsageResponse": "Invalid MiniMax usage response",
@@ -8736,6 +9068,7 @@
           "kimiCredentialsUnreadable": "Unable to read Kimi credentials",
           "kimiUsageRequestFailed": "Kimi usage request failed",
           "grokUsageRequestFailed": "Grok usage request failed",
+          "grokBuild2UsageUnsupported": "Grok usage is not available yet for Grok Build 2.0 sign-ins",
           "rpcTimeout": "RPC timeout",
           "rpcFailed": "RPC failed",
           "signInWithChatgpt": "Sign in with ChatGPT",
@@ -8765,7 +9098,7 @@
   },
   "hostMutation": {
     "renameOffline": "{{host}} is offline. Your text stays here until you can save.",
-    "renameUnconfirmed": "Not confirmed yet. Adehone checks the name when {{host}} is back.",
+    "renameUnconfirmed": "Not confirmed yet. Synapse Lab checks the name when {{host}} is back.",
     "saving": "Saving",
     "serverUnreachable": "Its server can't be reached."
   },
@@ -8785,7 +9118,8 @@
       "showWorkers": "Show {{workers}}",
       "pairComputer": "Pair a computer to see its agents here.",
       "noComputerTitle": "No computer connected",
-      "noComputerBody": "Agents show up here once a computer connects."
+      "noComputerBody": "Agents show up here once a computer connects.",
+      "loading": "Loading agents…"
     },
     "actions": {
       "offlineHint": "Its desktop is offline.",
@@ -8818,6 +9152,7 @@
     },
     "sections": {
       "needsYou": "Needs you",
+      "failed": "Failed",
       "working": "Working",
       "done": "Done",
       "offline": "Offline",
@@ -8833,7 +9168,7 @@
       "clear": "Clear"
     },
     "activity": {
-      "needsWindow": "Couldn’t update. Open Adehone on {{desktop}}.",
+      "needsWindow": "Couldn’t update. Open Synapse Lab on {{desktop}}.",
       "failed": "Couldn’t update the agent list."
     },
     "filterSheet": {
@@ -8904,12 +9239,11 @@
     "fromPlugins": "From plugins",
     "inYourAgents": "In your agents",
     "needsSignIn": "Needs sign-in",
-    "wontStart": "Won’t start",
     "signIn": "Sign in",
     "projectsOnly": "{{projects}} only",
     "moreFor": "More for {{name}}",
-    "moveToOrca": "Move to Adehone",
-    "copyToOrca": "Copy to Adehone",
+    "moveToOrca": "Move to Synapse Lab",
+    "copyToOrca": "Copy to Synapse Lab",
     "signInAgain": "Sign in again",
     "signOut": "Sign out",
     "workspaces": "Workspaces",
@@ -8939,23 +9273,51 @@
     "workspacesAllBut": "All but {{names}}",
     "workspacesNone": "None",
     "appliesToNew": "Applies to new sessions",
-    "restartSessions": "Restart {{count}} sessions",
+    "restartAction": "Restart",
     "restarted": "Restarted {{count}} sessions",
     "agentFileTitle": "Turn on {{server}} for {{agent}}?",
-    "agentFileMessage": "Adehone will keep your MCP servers in {{agent}}’s settings file ({{file}}). Your own entries stay as they are.",
-    "agentFilesMessage": "Adehone will keep your MCP servers in their settings files. Your own entries stay as they are.",
+    "agentFileMessage": "Synapse Lab will keep your MCP servers in {{agent}}’s settings file ({{file}}). Your own entries stay as they are.",
+    "agentFilesMessage": "Synapse Lab will keep your MCP servers in their settings files. Your own entries stay as they are.",
     "allow": "Allow",
     "removeTitle": "Remove {{name}}?",
     "removeMessageSavedData": "Sessions using it may lose access now. This can delete any saved headers, environment variables or sign-in for it. If so, you may need to re-enter them or sign in again to get that access back.",
     "remove": "Remove",
-    "moveTitle": "Move {{name}} to Adehone?",
-    "moveMessage": "Adehone uses a new or existing entry on this host’s MCP server list. It tries to remove eligible copies from the settings for {{agents}}. Before removing entries from a settings file, Adehone backs up that file.",
+    "moveTitle": "Move {{name}} to Synapse Lab?",
+    "moveMessage": "Synapse Lab uses a new or existing entry on this host’s MCP server list. It tries to remove eligible copies from the settings for {{agents}}. Before removing entries from a settings file, Synapse Lab backs up that file.",
     "move": "Move",
     "workspacesCount": "{{count}} workspaces",
     "workspacesAllButCount": "All but {{count}}",
     "headerMissing": "Fill in {{header}} to add this server.",
     "servers": "Servers",
-    "unreadable": "Saved sign-in or key can’t be opened. Sign in again."
+    "headerTokenPlaceholder": "Paste token ({{prefix}} added)",
+    "headerPrefixHint": "Paste your token ({{prefix}} is added automatically)",
+    "envVar": "Environment variable",
+    "envName": "Name",
+    "envValue": "Value",
+    "commandFailed": "Command not found",
+    "cantReach": "Can’t reach {{host}}",
+    "credentials": "Credentials",
+    "unreadableCommand": "Saved environment values can’t be opened. Re-enter them below.",
+    "reenterHeader": "Re-enter headers",
+    "reenterHeadersNote": "Saving replaces all saved headers for this server. Enter every header it requires before saving.",
+    "reenterEnv": "Re-enter environment value",
+    "turnAllOff": "Turn all off",
+    "connecting": "Connecting to {{host}}…",
+    "addedMany": "Added {{count}} servers",
+    "workspacesAddedLater": "Workspaces added later",
+    "appliesBusy_one": "Applies to new sessions · {{count}} busy session",
+    "appliesBusy_other": "Applies to new sessions · {{count}} busy sessions",
+    "appliesWithBusy": "Applies to new sessions · {{count}} busy",
+    "restartSkippedOnly_one": "Couldn’t restart {{count}} session (busy or closed)",
+    "restartSkippedOnly_other": "Couldn’t restart {{count}} sessions (busy or closed)",
+    "restartNoneLeft": "No sessions needed a restart",
+    "restartedWithSkipped_one": "Restarted {{count}} session · {{skipped}} skipped",
+    "restartedWithSkipped_other": "Restarted {{count}} sessions · {{skipped}} skipped",
+    "restarted_one": "Restarted {{count}} session",
+    "restarted_other": "Restarted {{count}} sessions",
+    "workspacesCount_one": "{{count}} workspace",
+    "workspacesCount_other": "{{count}} workspaces",
+    "unreadableHttp": "Saved sign-in or key can’t be opened. Sign in again, or re-enter its headers below."
   },
   "hostFolders": {
     "chooseFolderTitle": "Choose a folder",
@@ -8978,6 +9340,8 @@
     "cloningName": "Cloning {{name}}",
     "cloneRepository": "Clone repository",
     "clone": "Clone",
+    "cancelClone": "Cancel clone",
+    "cancelCloneUnconfirmed": "Could not confirm cancellation. The clone may still be running.",
     "cloningElapsed": "Cloning… {{elapsed}}",
     "repositoryUrl": "Repository URL",
     "name": "Name",
@@ -8992,5 +9356,27 @@
     "hostUnavailable": "That computer isn’t reachable",
     "cloneAccessFailed": "Couldn’t find this repository, or it’s private. Sign in to {{service}} on {{host}} and retry.",
     "cloneFailedLine": "Couldn’t clone {{name}}."
+  },
+  "nativeChat": {
+    "hiddenCharacters": {
+      "kind": {
+        "tag": "Unicode tags",
+        "zeroWidth": "zero-width characters",
+        "direction": "text direction controls",
+        "variationSelector": "stray variation selectors",
+        "control": "control characters",
+        "other": "other invisible characters"
+      },
+      "removedOne": "1 hidden character removed ({{kinds}}). Hidden characters can carry instructions you can't see.",
+      "removedMany": "{{count}} hidden characters removed ({{kinds}}). Hidden characters can carry instructions you can't see."
+    }
+  },
+  "markdown": {
+    "remoteImage": {
+      "load": "Load image",
+      "openInBrowser": "Open in browser",
+      "copied": "Copied URL",
+      "copyUrl": "Copy image URL"
+    }
   }
 }

@@ -104,7 +104,7 @@ describe('Set up a new Google app on a paired server', () => {
       expect(start).toHaveBeenCalledTimes(supported ? 1 : 0)
       expect(cancel).toHaveBeenCalledTimes(supported ? 1 : 0)
       expect(
-        Boolean(screen.queryByText(/^Update Adehone on .+ to set up a new Google app\.$/))
+        Boolean(screen.queryByText(/^Update Synapse Lab on .+ to set up a new Google app\.$/))
       ).toBe(!supported)
       cleanup()
     }

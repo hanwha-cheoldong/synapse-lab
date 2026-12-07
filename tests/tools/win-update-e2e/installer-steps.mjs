@@ -7,8 +7,8 @@ import { spawnSync } from 'node:child_process'
 import { assertWin32 } from './platform-guard.mjs'
 import { runCommandSync } from './powershell-runner.mjs'
 
-const PRODUCT_NAME = 'Adehone'
-const EXE_NAME = 'Adehone.exe'
+const PRODUCT_NAME = 'Synapse Lab'
+const EXE_NAME = 'Synapse Lab.exe'
 
 /** Programs root that per-user oneClick NSIS installs into. */
 function programsRoot() {

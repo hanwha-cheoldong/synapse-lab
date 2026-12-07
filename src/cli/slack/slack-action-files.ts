@@ -63,6 +63,12 @@ const UPLOAD_FAILED = (name: string) =>
     `Slack didn't take ${name}; nothing was posted. Try again in a moment.`
   )
 
+// Unlike an image's, a page's bytes don't say what they are, so the upload names its type.
+const UPLOAD_CONTENT_TYPES: Readonly<Record<string, string>> = {
+  '.html': 'text/html',
+  '.htm': 'text/html'
+}
+
 /** The file's bytes to the source's upload URL, read from disk as they go; the URL itself is the
  *  credential, so nothing else is sent. A file that changed size since staging is refused, as the
  *  slot was cut for the old size. */
@@ -71,7 +77,8 @@ export async function uploadFile(
   file: LocalFile,
   request: Fetch = (input, init) => fetch(input, init)
 ): Promise<void> {
-  const blob = await openAsBlob(file.path)
+  const type = UPLOAD_CONTENT_TYPES[extname(file.name).toLowerCase()]
+  const blob = await openAsBlob(file.path, type ? { type } : undefined)
   if (blob.size !== file.size) {
     throw new RuntimeClientError(
       'invalid_argument',
@@ -161,7 +168,7 @@ export async function saveDownload(
   if (file.data === undefined && !link) {
     throw new RuntimeClientError(
       'cloud_lacks_direct_files',
-      "Orca Cloud didn't send a link to the file; update Orca and try again."
+      "Orca Cloud didn't send a link to the file; update Synapse Lab and try again."
     )
   }
   const { path, handle } = await openDownload(cwd, out, file)

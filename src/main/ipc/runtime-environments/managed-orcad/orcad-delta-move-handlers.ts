@@ -1,5 +1,5 @@
-/** IPC for a host an older build changed after conversion: move its newer projects, or keep the server's. */
 import { ipcMain } from 'electron'
+/** IPC for a host an older build changed after conversion: move its newer projects, or keep the server's. */
 import type { IpcHandleRegistrar } from '../../lazy-ipc-handle-group'
 import type {
   OrcadDeltaMovePreview,
@@ -96,7 +96,7 @@ function requireChangedHost(args: { sshTargetId: string } | undefined) {
   const store = targetStore.getOrcadMigrationSource()
   const target = store.getSshTarget(sshTargetId)
   if (!target?.orcadFence?.sourceChangedAt) {
-    throw new Error('This SSH host has no changes from an older Orca to resolve.')
+    throw new Error('This SSH host has no changes from an older Synapse Lab to resolve.')
   }
   return { store, claims, target, environmentId: target.orcadFence.environmentId }
 }

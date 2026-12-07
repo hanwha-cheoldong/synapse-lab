@@ -93,12 +93,16 @@ async function continueUnreadMail(
         runtime,
         db,
         dispatchId,
-        'Orca restarted while its follow-up was starting'
+        'Synapse Lab restarted while its follow-up was starting'
       )
       return
     }
     // Interrupted before it placed an agent, so nothing runs and the start can be retried.
-    db.failWorkerStart(dispatchId, worker.stage, 'Orca restarted before this follow-up started.')
+    db.failWorkerStart(
+      dispatchId,
+      worker.stage,
+      'Synapse Lab restarted before this follow-up started.'
+    )
   }
   if (custodyOf(db, dispatchId) === 'reported' && !hasNewUnreadFollowUpMail(db, dispatchId)) {
     // Kept marked, so the coordinator's next send carries it; another short Task would only repeat this one.

@@ -70,10 +70,10 @@ function normalizeBranding(value) {
     .replaceAll('’', "'")
     .replaceAll('“', '"')
     .replaceAll('”', '"')
-    .replaceAll('HADEHONE', 'ORCA')
-    .replaceAll('ADEHONE', 'ORCA')
-    .replaceAll('Adehone', 'Orca')
-    .replaceAll('adehone', 'orca')
+    .replaceAll('SYNAPSE_LAB_', 'ORCA_')
+    .replaceAll('SYNAPSE LAB', 'ORCA')
+    .replaceAll('Synapse Lab', 'Orca')
+    .replaceAll('synapse lab', 'orca')
 }
 
 export function compareExtraction(extractedCatalog, englishCatalog) {

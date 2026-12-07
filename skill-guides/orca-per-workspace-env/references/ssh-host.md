@@ -108,7 +108,7 @@ node -e 'const [host,port,user,idf,jh,pc,root]=process.argv.slice(1);
 ```
 
 On a persistent host there is usually nothing to tear down, so set `destroy: none` and omit suspend
-and resume. Orca still disconnects and reconnects its own SSH relay on sleep, wake, and delete, which
+and resume. Synapse Lab still disconnects and reconnects its own SSH relay on sleep, wake, and delete, which
 is separate from these scripts.
 
 If the SSH host is instead an ephemeral, snapshot-capable VM — the user's hypervisor, or a cloud VM

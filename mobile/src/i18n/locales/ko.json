@@ -37,13 +37,18 @@
       "usageSignInLabel": "로그아웃됨"
     },
     "usage": {
-      "percentLeft": "{{value}}% 남음"
+      "percentLeft": "{{value}}% 남음",
+      "noBalanceReported": "No balance reported",
+      "insufficientBalance": "Insufficient balance for API calls",
+      "currencyBalance": "Balance ({{currency}})",
+      "balance": "Balance",
+      "balanceBreakdown": "Topped up {{toppedUp}} · Granted {{granted}}"
     },
     "hostSignIn": {
       "errors": {
         "ownerSilent": "이 로그인을 시작한 기기가 더 이상 응답하지 않습니다.",
         "superseded": "이 호스트에서 계정이 변경되어 로그인이 중단되었습니다. 다시 시작하세요.",
-        "noPrompt": "서버의 로그인 명령이 1분 안에 로그인 링크를 표시하지 않았습니다. 서버의 Adehone를 업데이트한 후 다시 시도하세요.",
+        "noPrompt": "서버의 로그인 명령이 1분 안에 로그인 링크를 표시하지 않았습니다. 서버의 Synapse Lab을 업데이트한 후 다시 시도하세요.",
         "failed": "로그인하지 못했습니다. 다시 시도하세요."
       },
       "starting": "{{host}}에서 로그인을 시작합니다…",
@@ -76,7 +81,7 @@
       "missingResumeId": "이 세션에는 재개 ID가 없습니다.",
       "noSearchResults": "검색 조건에 맞는 세션이 없습니다.",
       "noSessions": "에이전트 세션 없음",
-      "placeholder": "세션 검색, repo:, path:",
+      "placeholder": "검색",
       "project": "프로젝트",
       "refreshSessions": "에이전트 세션 새로고침",
       "resumeFailed": "세션을 재개하지 못했습니다.",
@@ -134,7 +139,8 @@
       "activeLabel": "필터 및 정렬, {{count}}개 적용 중",
       "reset": "재설정",
       "done": "완료",
-      "sortBy": "정렬 기준"
+      "sortBy": "정렬 기준",
+      "scope": "세션 출처"
     },
     "actions": {
       "resume": "재개"
@@ -157,7 +163,7 @@
       "stepProgress": "{{total}}단계 중 {{step}}단계"
     },
     "notifications": {
-      "description": "앱을 닫아도 에이전트 알림을 받을 수 있습니다. 알림은 Adehone의 푸시 서비스와 Apple 또는 Google을 통해 전달됩니다."
+      "description": "앱을 닫아도 에이전트 알림을 받을 수 있습니다. 알림은 Synapse Lab의 푸시 서비스와 Apple 또는 Google을 통해 전달됩니다."
     },
     "pair": {
       "backToHome": "홈으로 돌아가기",
@@ -170,27 +176,29 @@
       "pairNamedServer": "{{server}}과(와) 페어링할까요?",
       "connecting": "연결 중…",
       "pairButton": "페어링",
-      "pairingFailed": "페어링 실패: {{error}}"
+      "pairingFailed": "페어링 실패: {{error}}",
+      "addressLabel": "Address",
+      "keyFingerprintLabel": "Key fingerprint"
     },
     "pairScan": {
       "connecting": "연결 중…",
       "invalidPairingCode": "유효한 페어링 코드가 아닙니다. 컴퓨터에서 코드를 복사해 다시 붙여넣으세요.",
-      "invalidQrCode": "유효한 Adehone QR 코드가 아닙니다.",
+      "invalidQrCode": "유효한 Synapse Lab QR 코드가 아닙니다.",
       "openSettings": "설정 열기",
       "pairingFailed": "페어링 실패: {{error}}",
       "pasteCodeMessage": "컴퓨터의 QR 코드 아래에 표시된 코드를 복사하세요.",
       "pasteCodePlaceholder": "orca://pair?code=... 또는 코드 붙여넣기",
       "pasteCodeTitle": "페어링 코드 붙여넣기",
-      "runtimeAccessLink": "이 링크는 다른 Adehone 앱용입니다. 컴퓨터의 설정 → 모바일에서 코드를 스캔하거나, 서버에서 orca pair --mobile을 실행하세요.",
+      "runtimeAccessLink": "이 링크는 다른 Synapse Lab 앱용입니다. 컴퓨터의 설정 → 모바일에서 코드를 스캔하거나, 서버에서 orca pair --mobile을 실행하세요.",
       "couldNotPair": "페어링하지 못함",
       "pasteCode": "코드 붙여넣기",
       "retry": "다시 시도",
       "cameraOff": "카메라가 꺼져 있음",
       "allowCameraOrPaste": "카메라를 허용해 스캔하거나 코드를 붙여넣으세요.",
       "allowCamera": "카메라 허용",
-      "pointAtCode": "컴퓨터의 Adehone에 표시된 코드를 비추세요",
+      "pointAtCode": "컴퓨터의 Synapse Lab에 표시된 코드를 비추세요",
       "scanCode": "코드 스캔",
-      "downloadCodeScanned": "다운로드용 코드입니다. 컴퓨터의 Adehone에서 설정 → 모바일을 열고 페어링 코드를 스캔하세요."
+      "downloadCodeScanned": "다운로드용 코드입니다. 컴퓨터의 Synapse Lab에서 설정 → 모바일을 열고 페어링 코드를 스캔하세요."
     },
     "terminalSettings": {
       "leaveAppHeading": "앱을 벗어날 때",
@@ -214,7 +222,7 @@
       "weightMedium": "약간 굵게",
       "fontPickerTitle": "터미널 글꼴",
       "fontsOnDevice": "이 기기에 설치됨",
-      "fontsIncluded": "Adehone에 포함됨",
+      "fontsIncluded": "Synapse Lab에 포함됨",
       "systemMono": "시스템 고정폭",
       "defaultFont": "기본값",
       "resetFont": "글꼴 설정 초기화",
@@ -236,15 +244,15 @@
   },
   "appMove": {
     "play": {
-      "title": "Adehone가 이제 Google Play에 있습니다",
+      "title": "Synapse Lab이 이제 Google Play에 있습니다",
       "description": "이 앱은 계속 사용할 수 있지만, 앞으로 업데이트는 Google Play를 통해 제공됩니다. 전환은 몇 분이면 끝납니다.",
-      "installTitle": "Google Play에서 Adehone 설치",
+      "installTitle": "Google Play에서 Synapse Lab 설치",
       "installDescription": "지금 어디서든 설치할 수 있습니다.",
       "openGooglePlay": "Google Play 열기",
       "cantUseGooglePlay": "Google Play를 사용할 수 없어요"
     },
     "download": {
-      "title": "새 Adehone 앱 받기",
+      "title": "새 Synapse Lab 앱 받기",
       "description": "이 앱은 계속 사용할 수 있지만, 앞으로 업데이트와 보안 수정은 새 앱을 통해 제공됩니다. 전환은 몇 분이면 끝납니다.",
       "installTitle": "새 앱 다운로드",
       "installDescription": "휴대폰에서 요청하면 브라우저가 앱을 설치하도록 허용하세요.",
@@ -253,7 +261,7 @@
       "keepThisVersionNote": "보안 수정을 받을 수 없습니다. 일주일 후에 다시 알려 드릴게요."
     },
     "pairTitle": "컴퓨터와 페어링",
-    "pairDescription": "컴퓨터의 Adehone에서 설정 → 모바일로 이동해 코드를 스캔하세요.",
+    "pairDescription": "컴퓨터의 Synapse Lab에서 설정 → 모바일로 이동해 코드를 스캔하세요.",
     "deleteTitle": "이 앱 삭제",
     "deleteDescription": "새 앱에 에이전트가 표시되면 삭제하세요. 그때까지는 이 앱을 계속 사용하세요.",
     "dataKept": "에이전트, 채팅, 작업 공간은 컴퓨터에 저장되어 있으므로 새 앱에서도 모두 볼 수 있습니다.",
@@ -263,8 +271,8 @@
   },
   "browser": {
     "clientHost": {
-      "openOnNamed": "{{device}}에서 열려 있습니다",
-      "openOn": "다른 컴퓨터에서 열려 있습니다",
+      "openOnNamed": "{{device}}에서 표시 중",
+      "openOn": "다른 컴퓨터에서 표시 중",
       "offlineNamed": "{{device}}이(가) 오프라인입니다",
       "offline": "이 페이지를 표시하는 컴퓨터가 오프라인입니다"
     },
@@ -301,7 +309,7 @@
       "typingFailed": "입력한 내용이 페이지에 전달되지 않았습니다"
     },
     "stream": {
-      "updateApp": "여기에서 브라우저 탭을 스트리밍하려면 Adehone 앱을 업데이트하세요.",
+      "updateApp": "여기에서 브라우저 탭을 스트리밍하려면 Synapse Lab 앱을 업데이트하세요.",
       "hostCannotStream": "이 호스트는 브라우저 탭을 여기로 스트리밍할 수 없습니다.",
       "checking": "데스크톱 브라우저의 스트리밍 지원 여부를 확인하는 중입니다.",
       "pageUnavailable": "아직 브라우저 페이지를 사용할 수 없습니다.",
@@ -313,13 +321,13 @@
       "connectionNotSecure": "연결이 안전하지 않습니다",
       "certificateNameMismatch": "인증서가 {{value0}}과(와) 일치하지 않습니다.",
       "certificateDateInvalid": "{{value0}}의 인증서가 현재 날짜와 시간에는 유효하지 않습니다.",
-      "certificateAuthorityInvalid": "Adehone는 {{value0}}의 인증서를 발급한 인증 기관을 신뢰하지 않습니다.",
-      "certificateVerificationFailed": "Adehone가 {{value0}}의 인증서를 확인하지 못했습니다.",
+      "certificateAuthorityInvalid": "Synapse Lab은 {{value0}}의 인증서를 발급한 인증 기관을 신뢰하지 않습니다.",
+      "certificateVerificationFailed": "Synapse Lab이 {{value0}}의 인증서를 확인하지 못했습니다.",
       "proceedUnsafe": "계속(안전하지 않음)",
       "connecting": "연결 중…",
       "certificateChallengeExpired": "이 인증서 승인이 만료되었습니다. 페이지를 다시 시도해 새로 요청하세요.",
       "certificateChallengeChanged": "인증서 요청이 변경되었습니다. 페이지를 다시 시도하고 새 경고를 확인하세요.",
-      "certificateProceedFailed": "Adehone가 이 인증서 요청을 승인하지 못했습니다. 페이지를 다시 시도한 후 다시 요청하세요.",
+      "certificateProceedFailed": "Synapse Lab이 이 인증서 요청을 승인하지 못했습니다. 페이지를 다시 시도한 후 다시 요청하세요.",
       "certificateChallengeUnavailable": "이 인증서 요청은 더 이상 사용할 수 없습니다. 페이지를 다시 시도해 새로 요청하세요."
     },
     "pagePrompt": {
@@ -333,26 +341,26 @@
       "ask": {
         "camera": "카메라 사용",
         "microphone": "마이크 사용",
-        "location": "위치 정보 확인",
+        "location": "컴퓨터의 위치 정보 확인",
         "notifications": "알림 표시",
         "clipboard": "클립보드에 복사된 텍스트 및 이미지 보기",
-        "midi": "MIDI 기기 사용",
-        "windowManagement": "모든 디스플레이의 창 관리",
-        "idleDetection": "이 기기의 사용 여부 감지",
-        "localNetwork": "이 기기의 앱과 로컬 네트워크의 기기에 액세스"
+        "midi": "연결된 MIDI 장치 사용",
+        "windowManagement": "연결된 모든 디스플레이의 창 관리",
+        "idleDetection": "누군가 컴퓨터를 직접 사용 중인지 감지",
+        "localNetwork": "컴퓨터의 앱과 해당 로컬 네트워크의 장치에 액세스"
       },
-      "fileTitle": "이 파일에서 다음 권한을 요청합니다",
-      "permissionTitle": "{{site}}에서 다음 권한을 요청합니다",
+      "fileTitle": "호스트 컴퓨터에서 이 권한은 이 브라우저의 모든 로컬 파일에 적용됩니다",
+      "permissionTitle": "이 페이지를 실행하는 컴퓨터에서 {{site}} 사이트가 다음 권한을 요청합니다",
       "block": "차단",
       "allow": "허용",
       "signInTitle": "로그인",
       "signInDescription": "{{origin}}이(가) 사용자 이름과 비밀번호를 요청하고 있습니다.",
-      "signInInsecure": "이 사이트와의 연결은 안전하지 않습니다.",
+      "signInInsecure": "이 페이지를 실행하는 컴퓨터와 이 사이트 간의 연결은 암호화되지 않았습니다.",
       "signInRetry": "사용자 이름 또는 비밀번호가 올바르지 않습니다.",
       "signIn": "로그인",
-      "openLinkTitle": "이 {{scheme}} 링크를 여시겠습니까?",
-      "openLinkDescription": "{{origin}}이(가) 다른 애플리케이션을 열려고 합니다.",
-      "openLinkAnonymous": "브라우저의 페이지에서 다른 애플리케이션을 열려고 합니다.",
+      "openLinkTitle": "이 {{scheme}} 링크를 이 기기에서 열까요?",
+      "openLinkDescription": "{{origin}}이(가) 이 기기에서 다른 앱을 열려고 합니다.",
+      "openLinkAnonymous": "브라우저 페이지가 이 기기에서 다른 앱을 열려고 합니다.",
       "openLink": "링크 열기",
       "username": "사용자 이름",
       "password": "비밀번호"
@@ -405,7 +413,17 @@
         "dismiss": "닫기",
         "notSent": "봇에 보내지 못했습니다. 다시 시도하세요.",
         "notNow": "나중에",
-        "heading": "새 봇"
+        "heading": "새 봇",
+        "runsOn": "{{agent}}에서 실행",
+        "runsOnLike": "{{bot}}처럼 {{agent}}에서 실행",
+        "asksFor": "{{agent}} 요청",
+        "agentUnavailable": "{{agent}} 요청 · {{reason}}. 편집하여 에이전트를 선택하세요.",
+        "notOnComputer": "{{computer}}에 없음",
+        "checkFailed": "{{computer}} 확인 실패",
+        "agentOff": "{{computer}}의 에이전트 설정에서 꺼져 있음",
+        "cantRunOn": "{{computer}}에서 실행할 수 없음",
+        "remoteDesktop": "Runs on {{host}}. Open this chat on desktop to respond.",
+        "remoteUpdate": "Runs on {{host}}. Update the proposing server and open this chat on desktop."
       },
       "toolAdded": {
         "added": "추가됨",
@@ -456,7 +474,7 @@
           "guideHere": "여기서 안내받기",
           "guideBrowser": "브라우저에서 안내받기",
           "doItNote": "{{bot}}이(가) 대신 클릭합니다",
-          "guideHereNote": "Adehone에서 직접 클릭합니다",
+          "guideHereNote": "Synapse Lab에서 직접 클릭합니다",
           "guideBrowserNote": "브라우저에서 직접 클릭합니다"
         },
         "notNow": "나중에",
@@ -483,7 +501,7 @@
         "connect": {
           "titleAccount": "로그인하여 {{email}} 연결",
           "title": "로그인하여 연결",
-          "onComputer": "컴퓨터의 Adehone에서 Google에 로그인하세요.",
+          "onComputer": "컴퓨터의 Synapse Lab에서 Google에 로그인하세요.",
           "signIn": "Google에 로그인"
         },
         "movedDown": "아래에서 이어집니다.",
@@ -493,7 +511,7 @@
         },
         "copied": "복사했습니다. Google 관리자에게 보내세요.",
         "action": {
-          "onComputer": "“{{action}}”은(는) 컴퓨터의 Adehone에서 진행하세요.",
+          "onComputer": "“{{action}}”은(는) 컴퓨터의 Synapse Lab에서 진행하세요.",
           "makeNewKey": "새 키 만들기",
           "importKey": "키 파일 가져오기",
           "allow": "{{services}} 허용",
@@ -543,7 +561,7 @@
           },
           "branding": {
             "start": "<b>시작하기</b>를 클릭하세요.",
-            "name": "앱 이름에 <b>Adehone</b>를 입력하고 지원 이메일로 내 주소를 선택하세요.",
+            "name": "앱 이름에 <b>Synapse Lab</b>를 입력하고 지원 이메일로 내 주소를 선택하세요.",
             "external": "대상: <b>외부</b>.",
             "internal": "대상: <b>내부</b>.",
             "either": "대상: Gmail 계정은 <b>외부</b>, 직장 계정은 <b>내부</b>.",
@@ -562,7 +580,7 @@
           "client": {
             "type": "애플리케이션 유형으로 <b>데스크톱 앱</b>을 고른 뒤 <b>만들기</b>를 클릭하세요.",
             "agent": "<b>AI 기반 에이전트에 이 클라이언트 사용</b>이 보이면 선택하세요.",
-            "download": "<b>JSON 다운로드</b>를 클릭하세요. 키는 Adehone가 저장합니다."
+            "download": "<b>JSON 다운로드</b>를 클릭하세요. 키는 Synapse Lab이 저장합니다."
           }
         },
         "blocker": {
@@ -570,7 +588,7 @@
           "stopped": "설정이 중지되었습니다.",
           "paused": "‘{{step}}’ 단계에서 설정이 일시 중지되었습니다. 지금까지 진행한 내용은 저장되어 있습니다.",
           "yourTurn": "내 차례: {{step}}.",
-          "noKey": "Adehone에 먼저 앱 키가 있어야 합니다.",
+          "noKey": "Synapse Lab에 먼저 앱 키가 있어야 합니다.",
           "keyGone": "이 앱의 키가 더 이상 작동하지 않습니다. Google Cloud에서 삭제되었습니다.",
           "keyOtherProject": "저장된 키는 {{project}} 프로젝트가 아니라 {{keyProject}} 프로젝트용입니다.",
           "otherAccount": "{{signedIn}}(으)로 로그인했지만 이 설정은 {{wanted}}용입니다.",
@@ -578,7 +596,7 @@
           "needsPermission": "거의 다 됐습니다. {{services}}을(를) 허용하세요. Google이 서비스마다 체크박스를 표시하니 모두 선택하세요.",
           "apiOff": "Google Cloud에서 {{services}}이(가) 꺼져 있습니다.",
           "adminBlocked": "회사의 Google 관리자가 {{services}}을(를) 차단했습니다.",
-          "checkFailed": "Adehone가 {{services}}을(를) 확인하지 못했습니다."
+          "checkFailed": "Synapse Lab이 {{services}}을(를) 확인하지 못했습니다."
         },
         "ownerStep": "3단계 중 {{step}}단계",
         "adminRequest": "Google 관리 콘솔(보안 › API 제어 › 서드 파티 앱 액세스 관리)에서 이 Google 앱을 ‘신뢰할 수 있음’으로 설정해 주세요: {{clientId}}"
@@ -590,7 +608,7 @@
         "stayed": "{{app}}에 남은 항목: {{things}}. {{app}}에서는 아무것도 변경되지 않았습니다.",
         "unchanged": "{{app}}에서는 아무것도 변경되지 않았습니다.",
         "paused": "중복 실행을 막기 위해 자동화를 일시 중지했습니다. {{app}}에서 이전 봇을 끈 뒤에 켜세요.",
-        "soulOnComputer": "소울과 메모리는 컴퓨터의 Adehone에서 여세요."
+        "soulOnComputer": "소울과 메모리는 컴퓨터의 Synapse Lab에서 여세요."
       },
       "importPlan": {
         "comes": "가져옴",
@@ -618,8 +636,8 @@
         "checkAgain": "다시 확인",
         "connectTitle": "{{app}} 연결",
         "connecting": "브라우저에서 로그인을 마칠 때까지 기다리는 중",
-        "connectKeyNote": "Composio를 열어 {{app}} API 키를 입력합니다. 키는 Adehone가 아니라 Composio가 보관합니다.",
-        "connectNote": "브라우저에서 Composio를 통해 {{app}} 로그인 페이지를 엽니다. 이 로그인 정보는 Adehone가 아니라 Composio가 보관합니다.",
+        "connectKeyNote": "Composio를 열어 {{app}} API 키를 입력합니다. 키는 Synapse Lab이 아니라 Composio가 보관합니다.",
+        "connectNote": "브라우저에서 Composio를 통해 {{app}} 로그인 페이지를 엽니다. 이 로그인 정보는 Synapse Lab이 아니라 Composio가 보관합니다.",
         "signInOnComposio": "Composio 페이지에서 {{app}}에 로그인하세요.",
         "openAgain": "다시 열기",
         "cancel": "취소",
@@ -629,10 +647,10 @@
         "byHandPaste": "Composio에서 프로젝트 설정의 Webhooks를 열고 붙여넣으세요.",
         "byHandOpen": "Composio 열기",
         "byHandDone": "완료",
-        "byHandDoneNote": "그러면 Adehone가 {{trigger}}을(를) 켜고 Composio의 서명 시크릿을 저장합니다.",
+        "byHandDoneNote": "그러면 Synapse Lab이 {{trigger}}을(를) 켜고 Composio의 서명 시크릿을 저장합니다.",
         "eventsTitle": "{{trigger}} 발생 시 Composio가 {{bot}}을(를) 호출하도록 설정",
         "eventsReplaceNote": "Composio 프로젝트가 이미 다른 주소로 이벤트를 보내고 있습니다. 이렇게 설정하면 이벤트가 대신 여기로 오고, 기존 주소로는 더 이상 가지 않습니다.",
-        "eventsOneAddressNote": "Adehone가 내 연결 계정에 {{trigger}} 트리거를 켭니다. Composio 프로젝트의 이벤트는 하나의 주소로 Adehone에 도착하고, 각 이벤트는 해당하는 봇에게 전달됩니다.",
+        "eventsOneAddressNote": "Synapse Lab이 내 연결 계정에 {{trigger}} 트리거를 켭니다. Composio 프로젝트의 이벤트는 하나의 주소로 Synapse Lab에 도착하고, 각 이벤트는 해당하는 봇에게 전달됩니다.",
         "eventsDone": "✓ 설정됨",
         "eventsChosenByHand": "Composio에서 직접 설정",
         "eventsReplace": "교체하고 설정",
@@ -659,7 +677,7 @@
         "goneDetail": "봇의 도구에서 다시 설정하세요.",
         "readyAs": "{{label}}(으)로 연결되었습니다. 앱 로그인 정보는 Composio가 보관합니다.",
         "custody": "앱 로그인 정보는 Composio가 보관합니다.",
-        "browseOnComputer": "더 많은 앱은 컴퓨터의 Adehone에서 봇의 도구를 열어 찾아보세요.",
+        "browseOnComputer": "더 많은 앱은 컴퓨터의 Synapse Lab에서 봇의 도구를 열어 찾아보세요.",
         "browse": "더 많은 앱 찾아보기"
       },
       "webhookSetup": {
@@ -683,28 +701,34 @@
       "once": "한 번 허용",
       "always": "{{server}}에서 오는 메시지 항상 허용",
       "deny": "거부",
-      "thisServer": "이 서버"
+      "thisServer": "이 서버",
+      "onThisServer": "이 서버",
+      "serverAccess": "{{server}}의 에이전트가 여기 있는 봇에게 메시지를 보내도록 허용할까요?",
+      "allow": "허용",
+      "notNow": "나중에"
     },
     "ask": {
+      "answerPlaceholder": "답변을 입력하세요",
+      "next": "다음",
+      "other": "기타…",
+      "skip": "건너뛰기",
+      "step": "{{step}}단계",
       "send": "보내기",
       "notNow": "나중에",
-      "answerPlaceholder": "답변을 입력하세요",
       "optionPreview": "{{option}} 미리보기",
       "previewPosition": "{{current}} / {{total}}",
       "chosen": "선택됨",
       "chooseThis": "이 옵션 선택",
       "viewPreview": "보기",
-      "next": "다음",
-      "other": "기타…",
       "recommended": "추천",
-      "skip": "건너뛰기",
-      "step": "{{step}}단계"
+      "attach": "Attach files"
     },
     "askRow": {
       "asked": "질문:",
       "awaiting": "사용자 입력을 기다리는 중:",
       "awaitingUnnamed": "사용자 입력을 기다리는 중",
-      "questionCount": "질문 {{value0}}개"
+      "questionCount": "질문 {{value0}}개",
+      "waitingForYou": "답변을 기다리는 중"
     },
     "composer": {
       "addToMessage": "메시지에 추가",
@@ -730,9 +754,9 @@
       "file": "파일",
       "fileMeta": "{{type}} · {{size}}",
       "removeFile": "{{name}} 제거",
-      "uploadingImage": "이미지 업로드 중",
       "removeImage": "이미지 제거",
-      "uploadingFile": "{{name}} 업로드 중"
+      "uploadingFile": "{{name}} 업로드 중",
+      "uploadingImage": "이미지 업로드 중"
     },
     "composerPlaceholder": {
       "waitingForTerminal": "터미널 대기 중…"
@@ -745,6 +769,8 @@
     "hostStatus": {
       "continuedOutside": "이 채팅 밖에서 이어졌습니다.",
       "continuedOutsideRewound": "이 채팅 밖에서 이어졌습니다. 위의 이전 답변은 더 이상 이 대화 기록에 없습니다.",
+      "antigravityOutdated": "Antigravity CLI가 1.5.15보다 오래된 버전입니다. 이 채팅이 유휴 상태가 되면 백그라운드 하위 에이전트가 중지될 수 있고, 완료된 백그라운드 명령은 다음 메시지를 보낸 후에야 표시될 수 있습니다. \"agy update\"를 실행한 다음 새 채팅을 시작하세요.",
+      "antigravityUpdated": "Antigravity CLI가 업데이트되었습니다. 새 버전을 사용하려면 새 채팅을 시작하세요.",
       "historyItemTooLarge": "채팅의 이 부분은 너무 커서 표시할 수 없습니다.",
       "historyRepaired": "이 채팅 기록의 일부를 불러올 수 없습니다."
     },
@@ -758,7 +784,8 @@
       "copyFailed": "복사 실패",
       "copyMessage": "메시지 복사",
       "selectText": "텍스트 선택",
-      "rewind": "여기로 되감기"
+      "rewind": "여기로 되감기",
+      "title": "메시지"
     },
     "nativeChatImageViewer": {
       "closeImage": "이미지 닫기",
@@ -771,15 +798,16 @@
       "copyFailed": "이미지를 복사할 수 없습니다",
       "saveFailed": "이미지를 저장할 수 없습니다",
       "shareFailed": "이미지를 공유할 수 없습니다",
-      "photosAccessDenied": "설정에서 Adehone의 사진 추가를 허용하세요",
+      "photosAccessDenied": "설정에서 Synapse Lab의 사진 추가를 허용하세요",
       "imageTooLarge": "이미지가 너무 큽니다",
       "previousImage": "이전 이미지",
       "nextImage": "다음 이미지"
     },
     "nativeChatProse": {
       "attachedImage": "첨부 이미지",
-      "image": "이미지",
-      "openImageHint": "이미지를 원본 크기로 엽니다."
+      "openImageHint": "이미지를 원본 크기로 엽니다.",
+      "pastedImage": "Pasted image",
+      "imageCount": "{{count}} images"
     },
     "nativeChatToolLine": {
       "added": "추가",
@@ -810,7 +838,10 @@
       "triedList": "목록 표시 시도",
       "triedRead": "읽기 시도",
       "triedSearch": "검색 시도",
-      "triedSearchWeb": "웹 검색 시도"
+      "triedSearchWeb": "웹 검색 시도",
+      "task": "Task",
+      "scheduling": "Scheduling",
+      "scheduled": "Scheduled"
     },
     "nativeChatUserMessageFold": {
       "loadFailed": "전체 메시지 다시 불러오기",
@@ -821,6 +852,10 @@
       "defaultTitle": "시각화",
       "openFullscreen": "{{title}}을(를) 전체 화면으로 열기",
       "retryHint": "다시 불러오기를 시도합니다.",
+      "imageNotFound": "이미지를 찾을 수 없습니다",
+      "imageNotAnImage": "이미지 파일이 아닙니다",
+      "imageTooLarge": "이미지가 너무 큽니다",
+      "imageUnavailable": "이미지를 사용할 수 없습니다",
       "unavailable": "시각화를 사용할 수 없습니다"
     },
     "notice": {
@@ -835,6 +870,7 @@
       "autoReviewDenied": "{{agent}}의 자동 리뷰에서 거부됨: {{action}}",
       "truncatedResponse": "공급자 응답이 잘렸습니다(원래 크기: {{bytes}}바이트).",
       "accountSwitch": "이번 턴은 {{from}}(으)로 마칩니다. 다음 메시지는 {{to}}을(를) 사용합니다.",
+      "antigravityNativeAccountChanged": "Antigravity 자체 계정이 변경되었습니다. agy를 실행하기 전에 ‘계정’에서 계정을 다시 선택하세요.",
       "accountNotMoved": "이 채팅을 {{to}}(으)로 옮기지 못했습니다: {{reason}}",
       "modelFallback": "Claude가 모델을 변경했습니다: {{from}} → {{to}}.",
       "signIn": "로그인",
@@ -842,7 +878,15 @@
       "forkedFrom": "분기 원본",
       "notSignedIn": "{{agent}}에 로그인하지 않았습니다.",
       "signInAccountHint": "이 채팅을 실행하는 컴퓨터에서 이 계정에 다시 로그인합니다",
-      "signedInSendAgain": "로그인했습니다. 다시 보내세요."
+      "signedInSendAgain": "로그인했습니다. 다시 보내세요.",
+      "compactionTokens": "{{before}} → {{after}} 토큰",
+      "compactionTokensBefore": "{{before}} 토큰에서",
+      "compactionTokensAfter": "현재 {{after}} 토큰",
+      "idleCompaction": "유휴 중 컨텍스트 압축됨",
+      "permissionNextMessage": "{{mode}} applies from your next message. Stop this reply to apply it now.",
+      "permissionOwnNextMessage": "{{agent}} settings apply from your next message. Stop this reply to apply them now.",
+      "verifyGoogleAccount": "Verify Google account",
+      "googleVerificationHelp": "Google verification help"
     },
     "ciResultLine": {
       "failingLead": "CI 실패:",
@@ -851,33 +895,44 @@
     },
     "orcaStop": {
       "canContinue": "이 대화에서 계속할 수 있습니다.",
-      "crash": "이 응답이 진행되는 동안 {{machine}}의 Adehone가 예기치 않게 중지되었습니다.",
-      "quit": "이 응답이 진행되는 동안 {{machine}}의 Adehone가 종료되었습니다.",
-      "remote": "이 응답이 진행되는 동안 {{machine}}의 Adehone가 중지되었습니다.",
+      "crash": "이 응답이 진행되는 동안 {{machine}}의 Orca가 예기치 않게 중지되었습니다.",
+      "quit": "이 응답이 진행되는 동안 {{machine}}의 Orca가 종료되었습니다.",
+      "reboot": "이 응답이 진행되는 동안 {{machine}}이(가) 다시 시작되었습니다.",
+      "rebootUnnamed": "이 응답이 진행되는 동안 원격 서버가 다시 시작되었습니다.",
+      "remote": "이 응답이 진행되는 동안 {{machine}}의 Orca가 중지되었습니다.",
       "unnamedServer": "원격 서버",
-      "update": "이 응답이 진행되는 동안 {{machine}}의 Adehone가 업데이트를 위해 다시 시작되었습니다."
+      "update": "이 응답이 진행되는 동안 {{machine}}의 Synapse Lab이 업데이트를 위해 다시 시작되었습니다."
     },
     "interruptedContinue": {
       "failed": "이 채팅을 계속할 수 없습니다. 다시 시도하거나 메시지를 보내세요.",
       "explanation": "계속하면 에이전트가 먼저 마지막 단계가 완료되었는지 확인합니다."
     },
     "restartNote": {
-      "continued": "Adehone가 재시작 후 이 에이전트에게 계속하도록 요청했습니다. 직접 입력한 프롬프트는 다시 전송되지 않았습니다.",
-      "refused": "Adehone가 재시작 후 이 채팅을 계속하지 못했습니다. 메시지를 보내 계속하세요.",
-      "unconfirmed": "Adehone가 재시작 후 이 에이전트에게 계속하도록 요청했지만 실제로 계속했는지 확인할 수 없습니다. 다른 메시지를 보내기 전에 최신 응답을 확인하세요.",
-      "notConnected": "Adehone가 재시작 후 이 채팅에 다시 연결할 수 없어 에이전트에게 계속하도록 요청하지 않았습니다."
+      "continued": "Synapse Lab이 재시작 후 이 에이전트에게 계속하도록 요청했습니다. 직접 입력한 프롬프트는 다시 전송되지 않았습니다.",
+      "refused": "Synapse Lab이 재시작 후 이 채팅을 계속하지 못했습니다. 메시지를 보내 계속하세요.",
+      "unconfirmed": "Synapse Lab이 재시작 후 이 에이전트에게 계속하도록 요청했지만 실제로 계속했는지 확인할 수 없습니다. 다른 메시지를 보내기 전에 최신 응답을 확인하세요.",
+      "notConnected": "Synapse Lab이 재시작 후 이 채팅에 다시 연결할 수 없어 에이전트에게 계속하도록 요청하지 않았습니다."
     },
     "sendError": {
       "dismiss": "닫기"
     },
     "permission": {
       "needsAccessTo": "접근이 필요한 경로: ",
-      "newerVersionRequired": "이 요청에는 최신 버전의 Adehone가 필요합니다.",
+      "newerVersionRequired": "이 요청에는 최신 버전의 Synapse Lab이 필요합니다.",
       "planFile": "계획 파일: {{filePath}}",
-      "reason": "이유: "
+      "reason": "이유: ",
+      "denyAndSend": "Deny and send",
+      "sendAndKeepPlanning": "Send and keep planning",
+      "declineWords": "Or tell {{agent}} what to do instead…",
+      "declineWordsPlan": "Or tell {{agent}} what to change…",
+      "declineWordsHint": "Your note goes with {{option}}"
     },
     "promptCard": {
       "answerInTerminal": "터미널에서 응답",
+      "asks": "{{name}}의 질문",
+      "queue": "{{position}}/{{total}}",
+      "queueLabel": "대기 중인 {{total}}개 중 {{position}}번째",
+      "stop": "중지",
       "terminalExplanation": "터미널에서 이 OMP 질문에 대답하세요."
     },
     "promptStrip": {
@@ -886,9 +941,6 @@
     "queuedMessages": {
       "deleteAll": "모두 삭제",
       "editMessage": "메시지 편집",
-      "showLess": "간략히 보기",
-      "moreCount_one": "{{count}}개 더 보기",
-      "moreCount_other": "{{count}}개 더 보기",
       "deleteMessage": "메시지 삭제",
       "queuedCount_one": "대기 중인 메시지 {{count}}개",
       "queuedCount_other": "대기 중인 메시지 {{count}}개",
@@ -896,14 +948,15 @@
       "pausedState": "일시 중지됨",
       "queuedState": "대기 중",
       "resume": "재개",
-      "resumeSending": "대기 중인 메시지 전송 재개"
+      "resumeSending": "대기 중인 메시지 전송 재개",
+      "sendAll": "모두 보내기"
     },
     "offlineQueue": {
       "failed": "보내지 못했습니다 — 보내기를 탭해 다시 시도하세요",
       "waitingFor": "{{host}}에 다시 연결되면 보냅니다",
       "waiting": "데스크톱에 다시 연결되면 보냅니다",
       "behind": "대기 중 — 앞의 메시지를 확인해야 합니다",
-      "closed": "Adehone가 닫히기 전에 보내지 못했습니다"
+      "closed": "Synapse Lab이 닫히기 전에 보내지 못했습니다"
     },
     "receipt": {
       "cancelled": "취소",
@@ -919,7 +972,8 @@
       "youAnswered": "내 답변: <answer>{{answer}}</answer>",
       "answeredCount_one": "<answer>질문 {{count}}개</answer>에 답변했습니다",
       "answeredCount_other": "<answer>질문 {{count}}개</answer>에 답변했습니다",
-      "answeredCount": "<answer>질문 {{count}}개</answer>에 답변했습니다"
+      "answeredCount": "<answer>질문 {{count}}개</answer>에 답변했습니다",
+      "attachedFiles": "Attached: {{names}}"
     },
     "approvalRecord": {
       "cancelled": "<tool>{{tool}}</tool> 요청 취소됨",
@@ -934,7 +988,6 @@
     },
     "sessionOptionCopy": {
       "none": "없음",
-      "ultracode": "Ultracode",
       "availableAfterSessionStarts": "세션이 시작된 후 사용할 수 있습니다.",
       "chooseInAgentPicker": "에이전트 선택기에서 선택…",
       "effort": "추론 수준",
@@ -953,19 +1006,21 @@
       "on": "켜짐",
       "permissions": "권한",
       "sessionOptions": "세션 옵션",
-      "permissionAppliesNextMessage": "{{saved}}은(는) 다음 메시지부터 적용됩니다. 현재 {{active}} 사용 중",
-      "permissionAppliesNextMessageCompact": "{{saved}} · 다음 메시지부터",
-      "permissionAppliesNextMessageTiming": "다음 메시지부터 적용 · 현재 {{active}} 사용 중",
-      "modelsLoading": "모델 로드 중…",
-      "signInForModels": "사용할 수 있는 모델을 보려면 로그인하세요.",
       "setWhenSessionStarts": "세션 시작 시에만 설정할 수 있습니다.",
       "speed": "속도",
       "standard": "표준",
       "thinking": "사고",
+      "noEffortLevels": "사용 가능한 추론 수준 없음",
       "toggleOption": "{{value0}} 전환",
       "ultra": "울트라",
       "xhigh": "매우 높음",
-      "xhighShort": "매우 높음"
+      "xhighShort": "매우 높음",
+      "ultracode": "Ultracode",
+      "permissionAppliesNextMessage": "{{saved}}은(는) 다음 메시지부터 적용됩니다. 현재 {{active}} 사용 중",
+      "permissionAppliesNextMessageCompact": "{{saved}} · 다음 메시지부터",
+      "permissionAppliesNextMessageTiming": "다음 메시지부터 적용 · 현재 {{active}} 사용 중",
+      "modelsLoading": "모델 로드 중…",
+      "signInForModels": "사용할 수 있는 모델을 보려면 로그인하세요."
     },
     "sessionOptionPickers": {
       "dispatchUnconfirmed": "에이전트에 전송됨 — 확인되지 않음",
@@ -1105,6 +1160,7 @@
       "hoursMinutesSeconds": "{{hours}}시간 {{minutes}}분 {{seconds}}초",
       "interruptedAfter": "{{value0}} 후 중단됨",
       "minutesSeconds": "{{minutes}}분 {{seconds}}초",
+      "waitingFor": "{{agent}} 응답 대기 중…",
       "queueAfterStop": "중지 후에 실행할 메시지를 대기열에 추가",
       "responding": "에이전트가 응답 중입니다.",
       "seconds_one": "{{count}}초",
@@ -1115,7 +1171,16 @@
       "toggleDetails": "턴 세부정보 전환",
       "workedFor": "{{value0}} 작업 완료",
       "working": "작업 중…",
-      "workingFor": "{{value0}} 작업 중"
+      "workingFor": "{{value0}} 작업 중",
+      "compacting": "컨텍스트 압축 중…",
+      "rateLimitedRetryingInAttempts": "요청 한도 초과 · {{duration}} 후 재시도 ({{attempt}}/{{maxAttempts}})",
+      "rateLimitedRetryingIn": "요청 한도 초과 · {{duration}} 후 재시도",
+      "rateLimitedRetryingAttempts": "요청 한도 초과 · 재시도 중 ({{attempt}}/{{maxAttempts}})",
+      "rateLimitedRetrying": "요청 한도 초과 · 재시도 중",
+      "serverBusyRetryingInAttempts": "서버 혼잡 · {{duration}} 후 재시도 ({{attempt}}/{{maxAttempts}})",
+      "serverBusyRetryingIn": "서버 혼잡 · {{duration}} 후 재시도",
+      "serverBusyRetryingAttempts": "서버 혼잡 · 재시도 중 ({{attempt}}/{{maxAttempts}})",
+      "serverBusyRetrying": "서버 혼잡 · 재시도 중"
     },
     "usageLimit": {
       "reached": "{{agent}}이(가) 사용 한도에 도달했습니다.",
@@ -1132,12 +1197,13 @@
       "autoContinueCancel": "계속하지 않기",
       "statusResetAt": "{{time}}에 재설정됨",
       "statusResetsAt": "{{time}}에 재설정",
-      "statusContinuesShortly": "Adehone가 곧 계속합니다",
-      "statusContinuesThen": "그때 Adehone가 계속합니다",
-      "statusWontContinue": "Adehone가 자동으로 계속하지 않습니다"
+      "statusContinuesShortly": "Synapse Lab이 곧 계속합니다",
+      "statusContinuesThen": "그때 Synapse Lab이 계속합니다",
+      "statusWontContinue": "Synapse Lab이 자동으로 계속하지 않습니다"
     },
     "useImageUpload": {
       "attachFailed": "첨부 실패",
+      "imageCountLimit": "메시지당 이미지를 최대 {{max}}개 첨부할 수 있습니다. 다른 이미지를 제거하거나 스크린샷을 나누세요.",
       "disconnected": "첨부 실패(연결 끊김)",
       "imageTooLarge": "이미지가 너무 커서 첨부할 수 없습니다.",
       "permissionDenied": "사진 접근 권한 거부됨"
@@ -1157,10 +1223,13 @@
       "textAttachment": "텍스트 첨부 파일",
       "byteSize": "{{size}}바이트",
       "saveUpdate": "저장 기능은 휴대전화 업데이트에서 제공될 예정입니다.",
-      "fullCopySaveUpdate": "이 첨부 파일의 전체 복사와 저장 기능은 휴대전화 업데이트에서 제공될 예정입니다."
+      "fullCopySaveUpdate": "이 첨부 파일의 전체 복사와 저장 기능은 휴대전화 업데이트에서 제공될 예정입니다.",
+      "hostUpdateFeature": "텍스트 첨부 파일을 사용하려면 더 최신 버전이 필요합니다."
     },
     "agentMessage": {
       "open": "{{name}} 열기",
+      "foldedCount": "{{count}} messages",
+      "foldedSinglePreview": "{{subject}}, and {{more}} more",
       "row": {
         "started": "시작됨",
         "forItems": "대상",
@@ -1227,12 +1296,28 @@
       "historyLimit": "이 대화는 너무 길어 되돌아갈 수 없습니다. 변경된 내용은 없습니다.",
       "providerRefused": "에이전트가 이 메시지로 돌아갈 수 없었습니다.",
       "proofMismatch": "에이전트의 기록이 이 채팅과 일치하지 않았습니다. 계속하기 전에 대화를 확인하세요.",
-      "outcomeUnknown": "Adehone가 대화가 이전 메시지로 돌아갔는지 확인하지 못했습니다. 다음 메시지가 전송되기 전에 확인합니다.",
-      "refused": "Adehone가 이 메시지로 돌아갈 수 없었습니다. 계속하기 전에 대화를 확인하세요.",
+      "outcomeUnknown": "Synapse Lab이 대화가 이전 메시지로 돌아갔는지 확인하지 못했습니다. 다음 메시지가 전송되기 전에 확인합니다.",
+      "refused": "Synapse Lab이 이 메시지로 돌아갈 수 없었습니다. 계속하기 전에 대화를 확인하세요.",
       "unavailable": "채팅 연결이 완료될 때까지 기다리세요.",
-      "outcomeUnknownReturned": "Adehone가 대화가 이 메시지로 돌아갔는지 확인하지 못했습니다. 메시지가 입력창으로 돌아왔으며, Adehone는 다음 메시지가 전송되기 전에 대화를 확인합니다.",
+      "outcomeUnknownReturned": "Synapse Lab이 대화가 이 메시지로 돌아갔는지 확인하지 못했습니다. 메시지가 입력창으로 돌아왔으며, Synapse Lab은 다음 메시지가 전송되기 전에 대화를 확인합니다.",
       "timeout": "이 메시지로 돌아간 후 채팅이 업데이트되지 않았습니다. 최신 내용을 보려면 다시 열세요.",
-      "pending": "대화가 이전 메시지로 돌아갈 때까지 기다리세요."
+      "pending": "대화가 이전 메시지로 돌아갈 때까지 기다리세요.",
+      "checkpointUnavailable": "The file snapshot for this message is no longer available. Nothing was changed.",
+      "workspaceBusy": "Another chat is active in this workspace. Stop it first to rewind files, or keep file changes.",
+      "gitIndexLocked": "Git is busy in this workspace (.git/index.lock is held). Wait for the other Git operation to finish and try again.",
+      "fileRestoreFailed": "Orca could not restore the workspace files for this message. Nothing was changed.",
+      "unavailableNonGit": "이 폴더는 Git 저장소가 아닙니다.",
+      "unavailableWorkspaceBusy": "Another chat is active in this workspace. Stop it first to rewind files.",
+      "unavailableCaptureFailed": "The file snapshot for this message could not be saved.",
+      "unavailableNoCheckpoint": "No file snapshot was saved for this message.",
+      "unavailableExpired": "The file snapshot for this message is no longer available.",
+      "confirmationBase": "Discard this message and everything after it. The message returns to the composer so you can edit and resend it.",
+      "confirmWithFiles": "Rewind chat & files",
+      "restoreFilesLabel": "Also rewind workspace files",
+      "restoreFilesDescription": "이 턴 이후 에이전트와 사용자가 직접 수정한 파일 변경을 모두 되돌립니다.",
+      "checkingSnapshot": "Checking file snapshot...",
+      "filesRestoreFailedAfterRewind": "Chat was rewound, but workspace files could not be restored. File changes on disk were kept.",
+      "filesRestorePartialAfterRewind": "Chat was rewound, but workspace file restore and rollback did not finish cleanly. A backup of your previous files was kept on disk."
     },
     "urlRequest": {
       "title": "로그인 요청됨",
@@ -1285,6 +1370,7 @@
       }
     },
     "messageTime": {
+      "today": "오늘 {{time}}",
       "yesterday": "어제 {{time}}"
     },
     "mcp": {
@@ -1335,14 +1421,45 @@
       "summary": {
         "signingIn": "{{name}}에 로그인하는 중",
         "connected": "연결됨: {{count}}",
-        "needsAuth_one": "로그인 필요: {{count}}",
         "needsAuth_other": "로그인 필요: {{count}}",
-        "failed": "실패: {{count}}"
+        "failed": "실패: {{count}}",
+        "needsAuth_one": "로그인 필요: {{count}}"
       },
       "pasteHint": "브라우저가 불러올 수 없는 페이지로 이동하면 주소를 복사해 여기에 붙여넣으세요.",
       "manage": "MCP 서버 관리",
       "stillFailing": "다시 연결한 후에도 실패합니다.",
-      "needsNewerOrca": "여기에서 MCP 서버를 관리하려면 {{host}}의 Adehone를 업데이트하세요."
+      "needsNewerOrca": "여기에서 MCP 서버를 관리하려면 {{host}}의 Synapse Lab을 업데이트하세요.",
+      "pasteHintCopyLink": "브라우저를 자동으로 열 수 없습니다. “링크 복사”를 탭하고 브라우저에서 연 다음, 최종 주소를 여기에 다시 붙여넣으세요."
+    },
+    "botContext": {
+      "memory": "Memory edited outside this chat",
+      "soul": "Updated soul applied"
+    },
+    "tidyUp": {
+      "tidiedMemory": "Tidied memory",
+      "changes_one": "{{count}} change",
+      "changes_other": "{{count}} changes"
+    },
+    "lookAroundOff": {
+      "turnedOff_one": "Look around turned off: the last {{count}} look failed. Turn it back on in Settings.",
+      "turnedOff_other": "Look around turned off: the last {{count}} looks failed. Turn it back on in Settings."
+    },
+    "sharedHeld": {
+      "waiting": "Waiting for {{owner}}’s computer",
+      "notSent": "Not sent",
+      "notHeld": "Couldn’t send it again",
+      "waitingShort": "Waiting",
+      "sendAgain": "Send again"
+    },
+    "tidyUpOff": {
+      "turnedOff_one": "Tidy-up turned off: the last {{count}} tidy-up failed. {{error}}",
+      "turnedOff_other": "Tidy-up turned off: the last {{count}} tidy-ups failed. {{error}}"
+    },
+    "attachmentPreview": {
+      "tooLarge": "This file is too large to preview.",
+      "openOnComputer": "This file type can't be previewed on the phone. Open {{name}} on your computer.",
+      "hostUpdateFeature": "Attachment previews need a newer version.",
+      "loading": "Loading attachment…"
     }
   },
   "common": {
@@ -1355,7 +1472,7 @@
     "offline": {
       "waitingFor": "{{host}} 연결 대기 중",
       "waiting": "호스트 연결 대기 중",
-      "message": "호스트가 절전 모드가 아니며 Adehone가 실행 중인지 확인하세요.",
+      "message": "호스트가 절전 모드가 아니며 Synapse Lab이 실행 중인지 확인하세요.",
       "reconnect": "다시 연결"
     },
     "noMatch": {
@@ -1382,7 +1499,8 @@
     "settings": "설정",
     "unknown": "알 수 없음",
     "waitingForHost": "호스트 대기 중…",
-    "connectingToHost": "호스트에 연결 중…"
+    "connectingToHost": "호스트에 연결 중…",
+    "loading": "Loading…"
   },
   "components": {
     "accountsSnapshot": {
@@ -1455,6 +1573,7 @@
     "dictationSetupSheet": {
       "description": "여기서 모델을 다운로드하거나 선택하고 페어링된 컴퓨터의 받아쓰기를 활성화할 수 있습니다.",
       "download": "다운로드",
+      "hostUpdateFeature": "음성 받아쓰기를 사용하려면 더 최신 버전이 필요합니다.",
       "downloadFailed": "다운로드 실패",
       "downloadModel": "{{model}} 다운로드",
       "enabled": "받아쓰기 활성화",
@@ -1484,11 +1603,11 @@
       "noReviewableChanges": "리뷰할 변경 사항 없음",
       "reviewUnavailable": "리뷰 사용 불가",
       "selectFile": "리뷰할 파일을 선택하세요.",
+      "tooLargeMessage": "이 차이점은 너무 커서 모바일에서 미리 볼 수 없습니다.",
       "showUnchangedLines": "변경되지 않은 {{count}}줄 표시",
       "unchangedLines_one": "변경되지 않은 {{count}}줄",
       "unchangedLines_other": "변경되지 않은 {{count}}줄",
-      "allStaged": "모두 스테이징됨",
-      "tooLargeMessage": "이 차이점은 너무 커서 모바일에서 미리 볼 수 없습니다."
+      "allStaged": "모두 스테이징됨"
     },
     "diffReviewDrawers": {
       "clearSentNotes": "전송한 메모 지우기",
@@ -1534,7 +1653,6 @@
       "editFileNote": "파일 메모 편집",
       "stale": "오래됨",
       "untracked": "추적되지 않음",
-      "notStaged": "스테이징되지 않음",
       "viewed": "확인함",
       "renamedFrom": "이름 변경 전: {{oldPath}}",
       "threadsWhenInSync_one": "이 브랜치가 PR과 일치하면 이 파일의 GitHub 댓글이 여기에 표시됩니다.",
@@ -1552,8 +1670,8 @@
     },
     "diffReviewHeader": {
       "openReviewActions": "리뷰 작업 메뉴 열기",
-      "jumpToFile": "{{fileName}}, 다른 파일로 이동",
-      "title": "변경 사항"
+      "title": "변경 사항",
+      "jumpToFile": "{{fileName}}, 다른 파일로 이동"
     },
     "diffReviewLine": {
       "addedLine": "추가된 줄",
@@ -1563,7 +1681,8 @@
       "deletedLine": "삭제된 줄",
       "deletedLineNumber": "삭제된 {{number}}번 줄",
       "editNoteOnLine": "{{number}}번 줄의 메모 편집",
-      "selectLine": "{{number}}번 줄 선택"
+      "selectLine": "{{number}}번 줄 선택",
+      "fileLine": "{{number}}번째 줄, {{text}}"
     },
     "dragReorderRow": {
       "dragToReorder": "드래그하여 순서 변경",
@@ -1590,15 +1709,13 @@
       "dismissNotice": "알림 닫기"
     },
     "htmlPreview": {
-      "preview": "미리보기",
       "previewRenderedHtml": "렌더링된 HTML 미리보기",
-      "source": "소스",
       "title": "HTML 미리보기",
       "viewHtmlSource": "HTML 소스 보기"
     },
     "jiraConnectPrompt": {
       "checkAgain": "다시 확인",
-      "connectHint": "Adehone 데스크톱의 설정 → 연동에서 Jira 사이트를 추가한 뒤 다시 확인하세요.",
+      "connectHint": "Synapse Lab 데스크톱의 설정 → 연동에서 Jira 사이트를 추가한 뒤 다시 확인하세요.",
       "connectOnDesktop": "데스크톱에서 Jira 연결",
       "credentialUnreadable": "Jira 인증 정보가 저장되어 있지만 읽을 수 없습니다: {{credentialError}}",
       "connectTitle": "Jira 계정 연결",
@@ -1612,6 +1729,11 @@
       "wrapLines": "줄 바꿈",
       "disableLineWrap": "줄 바꿈 끄기",
       "codeLabel": "코드"
+    },
+    "markdownCarousel": {
+      "label": "이미지 캐러셀",
+      "previous": "이전 이미지",
+      "next": "다음 이미지"
     },
     "markdownCallout": {
       "note": "참고",
@@ -1678,21 +1800,22 @@
     },
     "protocolBlockScreen": {
       "backToHosts": "호스트로 돌아가기",
-      "getVersion": "Adehone {{version}} 받기",
-      "mobileTooOldAppStore": "이 호스트에는 더 최신 버전의 Adehone 모바일 앱이 필요합니다. App Store에서 Adehone 모바일을 업데이트한 후 이 호스트에 다시 연결하세요.",
-      "mobileTooOldGooglePlay": "이 호스트에는 더 최신 버전의 Adehone 모바일 앱이 필요합니다. Google Play에서 Adehone 모바일을 업데이트한 후 이 호스트에 다시 연결하세요.",
-      "mobileTooOldGitHubReleases": "이 호스트에는 더 최신 버전의 Adehone 모바일 앱이 필요합니다. GitHub Releases에서 Adehone 모바일을 업데이트한 후 이 호스트에 다시 연결하세요.",
+      "getVersion": "Synapse Lab {{version}} 받기",
+      "mobileTooOldAppStore": "이 호스트에는 더 최신 버전의 Synapse Lab 모바일 앱이 필요합니다. App Store에서 Synapse Lab 모바일을 업데이트한 후 이 호스트에 다시 연결하세요.",
+      "mobileTooOldGooglePlay": "이 호스트에는 더 최신 버전의 Synapse Lab 모바일 앱이 필요합니다. Google Play에서 Synapse Lab 모바일을 업데이트한 후 이 호스트에 다시 연결하세요.",
+      "mobileTooOldGitHubReleases": "이 호스트에는 더 최신 버전의 Synapse Lab 모바일 앱이 필요합니다. GitHub Releases에서 Synapse Lab 모바일을 업데이트한 후 이 호스트에 다시 연결하세요.",
       "openAppStore": "App Store 열기",
       "openGooglePlay": "Google Play 열기",
       "openGitHubReleases": "GitHub Releases 열기",
       "refreshRecoveryNote": "이 메시지가 계속 표시되면 이 호스트를 제거한 후 다시 페어링하세요.",
       "refreshWorkspaceBody": "이 호스트용으로 캐시된 워크스페이스가 호스트에서 요구하는 버전보다 오래되었습니다. 이 호스트에 다시 연결하여 최신 버전을 다운로드하세요.",
+      "desktopUpdateFeature": "이 휴대폰을 사용하려면 컴퓨터에 더 최신 버전의 Orca가 필요합니다. 컴퓨터에서 Orca를 열고 업데이트를 확인하세요.",
       "refreshWorkspaceTitle": "모바일 워크스페이스 새로고침",
-      "updateMobileTitle": "Adehone 모바일 업데이트",
+      "updateMobileTitle": "Synapse Lab 모바일 업데이트",
       "updateRecoveryNote": "이미 업데이트하셨습니까? 호스트 화면으로 돌아가 연결을 새로고침하세요. 이 메시지가 계속 표시되면 이 호스트를 제거한 후 다시 페어링하세요.",
-      "workspaceNeedsUpdateAppStore": "이 호스트의 모바일 워크스페이스에는 더 최신 버전의 Adehone 모바일 앱이 필요합니다. App Store에서 Adehone 모바일을 업데이트한 후 이 호스트에 다시 연결하세요.",
-      "workspaceNeedsUpdateGooglePlay": "이 호스트의 모바일 워크스페이스에는 더 최신 버전의 Adehone 모바일 앱이 필요합니다. Google Play에서 Adehone 모바일을 업데이트한 후 이 호스트에 다시 연결하세요.",
-      "workspaceNeedsUpdateGitHubReleases": "이 호스트의 모바일 워크스페이스에는 더 최신 버전의 Adehone 모바일 앱이 필요합니다. GitHub Releases에서 Adehone 모바일을 업데이트한 후 이 호스트에 다시 연결하세요."
+      "workspaceNeedsUpdateAppStore": "이 호스트의 모바일 워크스페이스에는 더 최신 버전의 Synapse Lab 모바일 앱이 필요합니다. App Store에서 Synapse Lab 모바일을 업데이트한 후 이 호스트에 다시 연결하세요.",
+      "workspaceNeedsUpdateGooglePlay": "이 호스트의 모바일 워크스페이스에는 더 최신 버전의 Synapse Lab 모바일 앱이 필요합니다. Google Play에서 Synapse Lab 모바일을 업데이트한 후 이 호스트에 다시 연결하세요.",
+      "workspaceNeedsUpdateGitHubReleases": "이 호스트의 모바일 워크스페이스에는 더 최신 버전의 Synapse Lab 모바일 앱이 필요합니다. GitHub Releases에서 Synapse Lab 모바일을 업데이트한 후 이 호스트에 다시 연결하세요."
     },
     "richMarkdownEditor": {
       "imageUrl": "이미지 URL",
@@ -1719,6 +1842,11 @@
     "setupHookTrustDrawer": {
       "description": "워크스페이스가 시작되기 전에 이 저장소의 {{fileName}}이 실행됩니다. 이 저장소를 신뢰하는 경우에만 실행하세요.",
       "dontRun": "실행 안 함",
+      "newScriptLabel": "새 설정 스크립트",
+      "runHooks": "후크 실행",
+      "runSetupTitle": "{{repoName}}의 설정 스크립트를 실행하시겠습니까?",
+      "scriptChangedTitle": "{{repoName}}의 설정 스크립트가 변경됨",
+      "scriptLabel": "설정 스크립트",
       "runArchiveTitle": "{{repoName}}의 아카이브 스크립트를 실행하시겠습니까?",
       "archiveScriptChangedTitle": "{{repoName}}의 아카이브 스크립트가 변경됨",
       "archiveDescription": "워크스페이스가 삭제되기 전에 이 저장소의 {{fileName}}이 실행됩니다. 이 저장소를 신뢰하는 경우에만 실행하세요.",
@@ -1726,15 +1854,12 @@
       "newArchiveScriptLabel": "새 아카이브 스크립트",
       "runOnce": "한 번만 실행",
       "alwaysTrust": "항상 신뢰",
-      "alwaysTrustScope": "항상 신뢰를 선택하면 앞으로 {{repoName}}의 공유 설정(adehone.yaml 또는 orca.yaml)이 바뀌어도 묻지 않고 실행합니다.",
+      "alwaysTrustScope": "항상 신뢰를 선택하면 앞으로 {{repoName}}의 공유 설정(synapse-lab.yaml 또는 orca.yaml)이 바뀌어도 묻지 않고 실행합니다.",
       "branchDiffersTitle": "이 워크스페이스의 브랜치에 다른 설정 명령이 있습니다",
       "branchDiffersDescription": "워크스페이스는 만들어졌지만 설정이 실행되지 않았습니다. 브랜치의 {{fileName}}이 승인한 내용과 다릅니다. 이 저장소를 신뢰하는 경우에만 이 워크스페이스에서 실행하세요.",
       "branchSetupLabel": "브랜치의 설정 스크립트",
-      "newScriptLabel": "새 설정 스크립트",
-      "runHooks": "후크 실행",
-      "runSetupTitle": "{{repoName}}의 설정 스크립트를 실행하시겠습니까?",
-      "scriptChangedTitle": "{{repoName}}의 설정 스크립트가 변경됨",
-      "scriptLabel": "설정 스크립트"
+      "archiveSharedFolderDescription": "이 프로젝트의 모든 워크스페이스는 폴더 {{folder}}를 공유합니다. 이 프로젝트의 {{fileName}} 아카이브 스크립트는 워크스페이스가 삭제되기 전에 그 폴더에서 실행됩니다. 이 프로젝트를 신뢰하는 경우에만 실행하세요.",
+      "archiveSharedFolderUnnamedDescription": "이 프로젝트의 모든 워크스페이스는 하나의 폴더를 공유합니다. 이 프로젝트의 {{fileName}} 아카이브 스크립트는 워크스페이스가 삭제되기 전에 그 폴더에서 실행됩니다. 이 프로젝트를 신뢰하는 경우에만 실행하세요."
     },
     "smartWorkspaceAdvancedFields": {
       "branchName": "브랜치 이름",
@@ -1748,10 +1873,10 @@
       "gitHubRemoteRequired": "이 SSH 저장소에서 이슈와 PR 목록을 보려면 GitHub 원격 저장소가 필요합니다.",
       "noResults": "검색 결과가 없습니다.",
       "searchPlaceholder": "이름 입력 또는 소스 검색",
-      "workspaceName": "워크스페이스 이름",
-      "startFrom": "시작 기준",
       "switchRepo": "{{repoName}}(으)로 전환",
-      "typeWorkspaceName": "아래 입력란에 워크스페이스 이름을 입력하세요."
+      "typeWorkspaceName": "아래 입력란에 워크스페이스 이름을 입력하세요.",
+      "workspaceName": "워크스페이스 이름",
+      "startFrom": "시작 기준"
     },
     "smartWorkspaceSourceField": {
       "openSelectedSource": "선택한 소스 열기",
@@ -1824,10 +1949,10 @@
       "child": "하위",
       "children_one": "하위 {{count}}개",
       "children_other": "하위 {{count}}개",
-      "unsavedName": "저장되지 않은 이름: {{name}}",
       "folder": "폴더",
       "project": "프로젝트 {{repo}}",
-      "remoteHost": "원격 호스트"
+      "remoteHost": "원격 호스트",
+      "unsavedName": "저장되지 않은 이름: {{name}}"
     },
     "nativeScreenRecovery": {
       "title": "문제가 발생했습니다",
@@ -1866,7 +1991,6 @@
       "title": "파일",
       "search": "파일로 이동",
       "noMatches": "일치하는 파일 없음",
-      "current": "현재",
       "viewedFile": "{{path}} 확인함"
     },
     "native-chat": {
@@ -1898,7 +2022,8 @@
         "permissionFullAccessCodexDescription": "묻지 않습니다. 모든 파일을 편집하고 네트워크를 사용할 수 있습니다",
         "permissionFullAccessDescription": "편집이나 명령 전에 묻지 않습니다",
         "permissionAgentSettings": "{{agent}} 설정",
-        "permissionFromAgentSettings": "{{mode}}, {{agent}} 설정에서"
+        "permissionFromAgentSettings": "{{mode}}, {{agent}} 설정에서",
+        "clearDescription": "Clear conversation context"
       },
       "slackMirror": {
         "retry": "다시 시도",
@@ -1962,6 +2087,14 @@
         "runningCount": "{{count}}개 실행 중",
         "workersRegion": "워커",
         "stopOnComputer": "워커는 실행 중인 컴퓨터에서 중지하거나 지우세요"
+      },
+      "slashCommandDescriptions": {
+        "newChat": "Start a new chat",
+        "compactContext": "Compact conversation context",
+        "mcpManage": "Manage MCP servers",
+        "model": "Choose the model",
+        "effort": "Choose reasoning effort",
+        "planSwitch": "Switch to Plan mode"
       }
     },
     "hostOfflineBanner": {
@@ -1983,6 +2116,23 @@
     },
     "diffReviewScreen": {
       "backToDiff": "차이점으로 돌아가기"
+    },
+    "desktopLinkPairing": {
+      "message": "이 휴대전화는 다른 Orca 앱용 링크로 페어링되어 채팅이 숨겨져 있습니다. 컴퓨터의 설정 → 모바일에 있는 코드로 다시 페어링하거나, 서버에서 orca pair --mobile을 실행하세요.",
+      "repair": "다시 페어링",
+      "title": "이 휴대전화에서는 채팅이 숨겨져 있습니다"
+    },
+    "terminalToolbarSettings": {
+      "toolbar": "Toolbar",
+      "footer": "Swipe an item left to remove it. Mic and keyboard stay at the end.",
+      "footerEditing": "Mic and keyboard stay at the end.",
+      "addToToolbar": "Add to toolbar",
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "dpad": "D-pad",
+      "shortcuts": "Shortcuts",
+      "paste": "Paste",
+      "history": "History"
     }
   },
   "connection": {
@@ -1996,15 +2146,16 @@
       "disconnected": "연결 끊김",
       "hostFallback": "호스트",
       "hostOffline": "{{host}} 오프라인",
-      "hostOfflineDetail": "컴퓨터가 절전 모드가 아닌지, Adehone가 실행 중인지, 로그인되어 있는지 확인하세요.",
+      "hostOfflineDetail": "컴퓨터가 절전 모드가 아닌지, Synapse Lab이 실행 중인지, 로그인되어 있는지 확인하세요.",
       "labelWithHint": "{{label}} — {{hint}}",
       "pairingInvalid": "페어링이 유효하지 않습니다. 데스크톱과 다시 페어링하세요.",
+      "relayAccessRefreshDetail": "{{host}}와(과) 같은 네트워크에서 한 번 연결해 Relay 액세스를 갱신하세요. 계속 거부되면 다시 페어링하세요",
       "rePairDetail": "데스크톱과 다시 페어링하세요.",
       "reconnecting": "다시 연결 중…",
       "relayAccessRefused": "Relay가 {{host}}에 대한 액세스를 거부했습니다",
       "relayConnectFailed": "Relay를 통해 연결할 수 없음",
       "relayUnreachable": "Relay에 연결할 수 없음",
-      "signInDetail": "다시 연결하려면 데스크톱에서 Adehone에 로그인하세요.",
+      "signInDetail": "다시 연결하려면 데스크톱에서 Synapse Lab에 로그인하세요.",
       "signInRequired": "{{host}}에서 로그인 필요",
       "tailscaleHint": "Tailscale 확인"
     },
@@ -2048,7 +2199,7 @@
         "reconnecting": "다시 연결 중",
         "authFailed": "다시 페어링 필요"
       },
-      "sendReport": "Adehone에 보고서 보내기",
+      "sendReport": "Synapse Lab에 보고서 보내기",
       "sendHint": "민감 정보가 제거되며, 터미널 내용과 자격 증명은 절대 포함되지 않습니다.",
       "connectionLog": "연결 로그",
       "pickComputer": "{{name}}의 연결 로그, 컴퓨터 선택",
@@ -2075,25 +2226,25 @@
       "title": "워크스페이스 업데이트"
     },
     "troubleshootCommonIssues": {
-      "allowNotifications": "시스템 설정에서 Adehone 알림이 허용되어 있고 집중 모드나 방해 금지 모드가 꺼져 있는지 확인하세요.",
+      "allowNotifications": "시스템 설정에서 Synapse Lab 알림이 허용되어 있고 집중 모드나 방해 금지 모드가 꺼져 있는지 확인하세요.",
       "checkTailnet": "데스크톱이 절전 모드가 아니며 tailnet에 연결된 상태로 표시되는지 확인하세요.",
       "disableVpn": "해당 VPN을 끄거나 분할 터널링 / \"LAN 허용\"을 켜세요.",
       "notificationsIssue": "알림이 오지 않음",
       "wifiIssue": "같은 Wi-Fi에 연결되어 있지 않음",
-      "desktopIssue": "컴퓨터에서 Adehone가 실행 중이 아님",
+      "desktopIssue": "컴퓨터에서 Synapse Lab이 실행 중이 아님",
       "timeoutIssue": "연결 시간이 초과됨",
       "tailscaleIssue": "Tailscale로 연결할 수 없음",
       "vpnIssue": "다른 VPN이 켜져 있음",
       "firewallIssue": "포트 {{port}}이(가) 차단됨",
       "linuxFirewall": "Linux: sudo ufw allow {{port}}",
       "keepTailscaleOn": "100.x.x.x나 *.ts.net 같은 호스트 주소는 Tailscale을 통해 연결되므로 Tailscale을 켜 두세요.",
-      "macosFirewall": "macOS: 시스템 설정 → 네트워크 → 방화벽에서 Adehone를 허용하세요.",
+      "macosFirewall": "macOS: 시스템 설정 → 네트워크 → 방화벽에서 Synapse Lab을 허용하세요.",
       "notificationNetwork": "모바일 데이터나 다른 Wi-Fi 네트워크를 사용해 보세요. 전환 후 알림이 도착한다면 기존 네트워크에서 알림 전달이 지연되고 있을 수 있습니다.",
-      "openDesktop": "연결을 받으려면 데스크톱에서 Adehone가 실행 중이어야 합니다.",
+      "openDesktop": "연결을 받으려면 데스크톱에서 Synapse Lab이 실행 중이어야 합니다.",
       "pairAfterUpdate": "업데이트 후에는 QR 코드로 다시 페어링해야 할 수 있습니다.",
       "reconnectWifi": "두 기기에서 WiFi를 다시 연결해 보세요.",
       "restartBothApps": "시간 초과가 계속되면 두 앱을 모두 다시 시작하세요.",
-      "restartDesktop": "Adehone를 다시 시작해 보세요. 앱 실행 시 모바일 연동 서버가 시작됩니다.",
+      "restartDesktop": "Synapse Lab을 다시 시작해 보세요. 앱 실행 시 모바일 연동 서버가 시작됩니다.",
       "restartTailscale": "iOS/Android에서 별도 알림 없이 터널이 멈출 수 있습니다. Tailscale 앱에서 Tailscale을 껐다가 다시 켜세요.",
       "restrictedNetwork": "회사나 학교 네트워크는 P2P를 차단할 수 있습니다. 개인용 핫스팟을 사용해 보세요.",
       "retryHost": "호스트 목록으로 돌아가 호스트를 탭하여 다시 시도하세요.",
@@ -2102,11 +2253,12 @@
       "updateTailscale": "Tailscale 앱을 업데이트하세요. 최근 버전에는 재연결 버그 수정 사항이 포함되어 있습니다.",
       "vpnRouting": "Tailscale 이외의 VPN은 로컬 트래픽을 원격 서버로 우회시킬 수 있습니다.",
       "wifiSignal": "휴대폰의 WiFi 신호 강도를 확인하세요.",
-      "windowsFirewall": "Windows: Defender 방화벽 → 앱 허용에서 개인 네트워크에 대해 Adehone를 허용하세요."
+      "windowsFirewall": "Windows: Defender 방화벽 → 앱 허용에서 개인 네트워크에 대해 Synapse Lab을 허용하세요."
     },
     "troubleshootView": {
       "commonIssues": "일반적인 문제",
       "allGood": "모두 정상",
+      "problems_one": "문제 {{count}}개",
       "problems_other": "문제 {{count}}개",
       "runCheck": "확인 실행",
       "checkAgain": "다시 확인",
@@ -2177,15 +2329,16 @@
   },
   "dictation": {
     "setup": {
-      "alreadyActive": "컴퓨터나 다른 휴대폰에서 이미 받아쓰기를 사용 중입니다. 여러 기기에서 동시에 받아쓰려면 컴퓨터의 Adehone를 업데이트하세요.",
+      "alreadyActive": "컴퓨터나 다른 휴대폰에서 이미 받아쓰기를 사용 중입니다. 여러 기기에서 동시에 받아쓰려면 컴퓨터의 Synapse Lab을 업데이트하세요.",
       "cloudModelNeedsKey": "OpenAI 키 필요",
+      "inUseNeedsUpdate": "다른 기기에서 이미 받아쓰기를 사용 중입니다. 두 기기에서 모두 받아쓰려면 {{update}}.",
       "deleteFailed": "모델을 삭제하지 못했습니다.",
-      "desktopUpdateRequired": "모바일 음성 설정을 사용하려면 페어링된 데스크톱의 Adehone 앱을 업데이트하세요.",
+      "desktopUpdateRequired": "모바일 음성 설정을 사용하려면 페어링된 데스크톱의 Synapse Lab 앱을 업데이트하세요.",
       "downloadFailed": "다운로드를 시작하지 못했습니다.",
       "loadFailed": "받아쓰기 모델을 로드하지 못했습니다.",
       "modelBusy": "다른 기기가 다른 음성 모델로 받아쓰기 중입니다. 끝나면 다시 시도하세요.",
       "repairRequired": "받아쓰기를 사용하려면 이 휴대폰을 컴퓨터와 다시 페어링하세요.",
-      "serverUpdateRequired": "음성 받아쓰기를 사용하려면 이 서버의 Adehone를 업데이트하세요.",
+      "serverUpdateRequired": "음성 받아쓰기를 사용하려면 이 서버의 Synapse Lab을 업데이트하세요.",
       "sessionLimit": "이 컴퓨터에서 받아쓰기 중인 기기가 너무 많습니다. 하나가 끝나면 다시 시도하세요.",
       "sessionLost": "받아쓰기 중 컴퓨터와의 연결이 끊어졌습니다. 다시 시도하세요.",
       "updateFailed": "받아쓰기 설정을 업데이트하지 못했습니다."
@@ -2297,7 +2450,7 @@
       "share": "공유",
       "shareFailed": "{{name}}을(를) 공유하지 못했습니다",
       "shareTooLarge": "256MB보다 큰 파일은 휴대폰에서 공유할 수 없습니다",
-      "shareHostOutdated": "파일을 공유하려면 이 워크스페이스가 실행되는 곳의 Adehone를 업데이트하세요",
+      "shareHostOutdated": "파일을 공유하려면 이 워크스페이스가 실행되는 곳의 Synapse Lab을 업데이트하세요",
       "uploadHere": "여기에 업로드",
       "uploadFiles": "파일 업로드",
       "noFreeCopyName": "{{name}} 사본에 쓸 수 있는 이름이 없습니다"
@@ -2331,18 +2484,18 @@
       "unconfirmed": "업로드를 확인할 수 없습니다. 폴더를 확인하세요."
     },
     "fileMarkdownPreview": {
-      "copyLoadedSource": "불러온 Markdown 소스 복사",
-      "copySource": "Markdown 소스 복사",
-      "previewMode": "미리보기",
-      "sourceMode": "소스",
       "viewPreview": "렌더링된 Markdown 미리보기 표시",
-      "viewSource": "Markdown 소스 보기"
+      "viewSource": "Markdown 소스 보기",
+      "previewMode": "미리보기",
+      "sourceMode": "소스"
     },
     "fileMediaPreview": {
       "downloading": "{{total}} 중 {{bytes}} 다운로드 중",
       "loadFailed": "미디어를 불러올 수 없습니다.",
       "loading": "미디어 로드 중…",
-      "needsNewerOrca": "미디어를 미리 보려면 더 최신 버전이 필요합니다."
+      "needsNewerOrca": "미디어를 미리 보려면 더 최신 버전이 필요합니다.",
+      "updateRequired": "Update Orca Mobile to play media in this workspace",
+      "unsupportedCodec": "Unable to play this media file. Its codec may not be supported on this device."
     },
     "fileMutationOwnership": {
       "sshOwnerChanged": "SSH 연결을 확인하지 못했습니다. 호스트에 다시 연결한 후 다시 시도하세요."
@@ -2369,7 +2522,6 @@
     },
     "filePreviewScreen": {
       "backToFiles": "파일 목록으로 돌아가기",
-      "chooseWorkspaceFile": "이 워크스페이스 안의 파일을 선택하세요.",
       "discard": "버리기",
       "discardMessage": "저장하지 않은 편집 내용은 사라집니다.",
       "discardMessageSaving": "진행 중인 저장이 완료되지 않을 수 있습니다. 저장하지 않은 편집 내용은 사라집니다.",
@@ -2393,11 +2545,13 @@
       "notUtf8": "이 파일은 UTF-8 텍스트가 아니어서 여기에서 저장할 수 없습니다",
       "cannotOverwrite": "디스크에 있는 파일을 더 이상 여기에서 편집할 수 없습니다",
       "tooLargeToSave": "너무 커서 휴대폰에서 저장할 수 없습니다",
-      "title": "미리보기"
+      "title": "미리보기",
+      "fileActions": "추가 파일 작업"
     },
     "filePreviewSourceText": {
-      "previewLabel": "파일 미리보기",
-      "truncatedNote": "미리보기가 일부만 표시됩니다. 파일 크기: {{size}}."
+      "truncatedNote": "미리보기가 일부만 표시됩니다. 파일 크기: {{size}}.",
+      "lineNotLoaded": "{{line}}번째 줄은 불러온 부분에 없습니다. 끝부분을 표시합니다.",
+      "linePastEnd": "{{line}}번째 줄은 파일 끝을 넘어갑니다. 끝부분을 표시합니다."
     },
     "markdownPreviewImage": {
       "expandFallback": "이미지 확대",
@@ -2409,8 +2563,19 @@
       "open": "PDF 열기",
       "openFailed": "이 PDF를 열 수 없습니다.",
       "opening": "PDF 여는 중…",
-      "updateRequired": "PDF를 열려면 Adehone 모바일을 업데이트하세요.",
-      "needsNewerOrca": "PDF를 열려면 더 최신 버전이 필요합니다."
+      "updateRequired": "PDF를 열려면 Synapse Lab 모바일을 업데이트하세요.",
+      "needsNewerOrca": "PDF를 열려면 더 최신 버전이 필요합니다.",
+      "noViewer": "이 휴대폰에 PDF를 열 수 있는 앱이 없습니다."
+    },
+    "documentPreview": {
+      "openFailed": "이 문서를 열 수 없습니다.",
+      "updateRequired": "Office 문서를 열려면 Synapse Lab 모바일을 업데이트하세요.",
+      "opening": "문서 여는 중…",
+      "open": "문서 열기",
+      "needsNewerOrca": "Office 문서를 열려면 더 최신 버전이 필요합니다.",
+      "noViewer": "이 휴대폰에 이 문서를 열 수 있는 앱이 없습니다.",
+      "tooLarge": "256MB보다 큰 파일은 휴대폰에서 열 수 없습니다",
+      "attachmentNeedsUpdate": "Update Orca Mobile to open chat attachments in another app."
     },
     "unsavedEditsOffer": {
       "changedSince": "{{time}} 편집 이후 데스크톱에서 변경됨",
@@ -2418,41 +2583,59 @@
       "discard": "버리기",
       "restore": "복원",
       "unsavedFrom": "{{time}}의 저장되지 않은 편집"
+    },
+    "filePreviewActions": {
+      "openInSession": "세션에서 열기",
+      "saveFirst": "먼저 변경 사항을 저장하세요"
+    },
+    "markdownFileLink": {
+      "openFailed": "Couldn't open {{path}}",
+      "timedOut": "Timed out opening {{path}}",
+      "timedOutHost": "Timed out waiting for the host",
+      "notFound": "File not found on host: {{path}}",
+      "directory": "Cannot open directory: {{path}}"
     }
   },
   "home": {
     "bots": {
       "noBotsTitle": "아직 봇이 없습니다",
       "seeAll": "모든 봇 보기",
-      "offOneBody": "봇을 켜려면 {{host}}에서 Adehone를 열고 설정 › Bots › 봇 활성화로 이동하세요.",
-      "offServerBody": "봇을 켜려면 {{desktop}}에서 Adehone를 열고 설정 › Bots › {{host}}에서 봇 활성화로 이동하세요.",
+      "offOneBody": "봇을 켜려면 {{host}}에서 Synapse Lab을 열고 설정 › Bots › 봇 활성화로 이동하세요.",
+      "offServerBody": "봇을 켜려면 {{desktop}}에서 Synapse Lab을 열고 설정 › Bots › {{host}}에서 봇 활성화로 이동하세요.",
       "offManyTitle": "컴퓨터에서 봇이 꺼져 있습니다",
-      "offManyBody": "봇을 켜려면 각 컴퓨터에서 Adehone를 열고 설정 › Bots › 봇 활성화로 이동하세요.",
+      "offManyBody": "봇을 켜려면 각 컴퓨터에서 Synapse Lab을 열고 설정 › Bots › 봇 활성화로 이동하세요.",
       "waits": {
-        "questions_one": "질문",
         "questions_other": "질문 {{count}}개",
-        "access_one": "접근 요청",
         "access_other": "접근 요청 {{count}}개",
-        "workers_one": "워커",
         "workers_other": "워커 {{count}}개",
-        "items_one": "항목",
-        "items_other": "항목 {{count}}개"
+        "items_other": "항목 {{count}}개",
+        "questions_one": "{{count}} question",
+        "access_one": "{{count}} access request",
+        "workers_one": "{{count}} worker",
+        "items_one": "{{count}} item"
       },
       "pairComputer": "컴퓨터를 페어링하면 여기에 해당 컴퓨터의 봇이 표시됩니다.",
-      "needsNewerOrca": "봇을 사용하려면 더 최신 버전이 필요합니다."
+      "needsNewerOrca": "봇을 사용하려면 더 최신 버전이 필요합니다.",
+      "search": "봇 검색",
+      "filterNeedsYou": "확인 필요 항목만",
+      "filterPaused": "일시 중지됨",
+      "filterPausedLabel": "일시 중지된 봇 표시",
+      "clearSearchAndFilters": "검색 및 필터 지우기",
+      "newGroupOn": "새 그룹을 만들 컴퓨터",
+      "new": "새 봇 또는 그룹"
     },
     "computers": {
       "pairComputer": "컴퓨터 페어링"
     },
     "appUpdateCard": {
-      "dismissAccessibilityLabel": "Adehone {{version}} 업데이트 알림 닫기",
-      "update": "업데이트",
-      "title": "Adehone {{version}} 업데이트 가능",
-      "updateAccessibilityLabel": "Adehone {{version}} 업데이트가 있습니다. 탭하여 업데이트하세요."
+      "dismissAccessibilityLabel": "Synapse Lab {{version}} 업데이트 알림 닫기",
+      "title": "Synapse Lab {{version}} 업데이트 가능",
+      "updateAccessibilityLabel": "Synapse Lab {{version}} 업데이트가 있습니다. 탭하여 업데이트하세요.",
+      "update": "업데이트"
     },
     "emptyState": {
       "connectComputer": "컴퓨터 연결",
-      "openSettingsMobile": "컴퓨터에서 Adehone를 열고 설정 → 모바일로 이동하세요."
+      "openSettingsMobile": "컴퓨터에서 Synapse Lab을 열고 설정 → 모바일로 이동하세요."
     },
     "automationsTab": {
       "connectDesktop": "자동화를 보고 실행하려면 {{desktop}}에 연결하세요.",
@@ -2462,7 +2645,8 @@
       "showFor": "자동화를 볼 데스크톱",
       "toggleFailed": "{{name}}을(를) 업데이트할 수 없습니다",
       "pairComputer": "자동화를 보고 실행하려면 데스크톱을 페어링하세요.",
-      "needsNewerOrca": "자동화를 사용하려면 더 최신 버전이 필요합니다."
+      "needsNewerOrca": "자동화를 사용하려면 더 최신 버전이 필요합니다.",
+      "loading": "자동화 불러오는 중…"
     },
     "listFooter": {
       "openTasksOn": "작업을 열 호스트"
@@ -2539,8 +2723,8 @@
       "connectionPreview": "{{endpoint}}에 연결",
       "updateStepsServiceManager": "패키지 관리자 또는 서비스 관리자로 업데이트하세요.",
       "updateStepsSourceCheckout": "소스 체크아웃에서 업데이트하세요.",
-      "updateStepsServer": "서버에서 Adehone를 업데이트한 뒤 다시 시작하세요.",
-      "orcaVersion": "Adehone 버전",
+      "updateStepsServer": "서버에서 Synapse Lab을 업데이트한 뒤 다시 시작하세요.",
+      "orcaVersion": "Synapse Lab 버전",
       "computerNotFound": "이 휴대폰에서 이 호스트를 찾을 수 없습니다.",
       "goBack": "돌아가기",
       "name": "이름",
@@ -2550,7 +2734,7 @@
       "couldNotSave": "호스트를 저장하지 못했습니다.",
       "save": "저장",
       "removeComputer": "호스트 제거",
-      "updateStepsDesktop": "컴퓨터에서 Adehone를 열고 업데이트를 확인하세요."
+      "updateStepsDesktop": "컴퓨터에서 Synapse Lab을 열고 업데이트를 확인하세요."
     },
     "updates": {
       "cliFailedTitle": "{{product}} 업데이트 실패",
@@ -2571,44 +2755,55 @@
       "title": "업데이트",
       "updateAll": "모두 업데이트",
       "doneNote": "업데이트된 항목은 다음에 이 화면을 열 때 목록에서 사라집니다.",
-      "orca": "Adehone",
+      "orca": "Synapse Lab",
       "updatingTo": "{{version}}(으)로 업데이트 중…",
       "hide": "숨기기",
       "version": "버전",
-      "updateOrca": "Adehone 업데이트",
-      "restarting": "{{host}}의 Adehone를 다시 시작하는 중…",
+      "updateOrca": "Synapse Lab 업데이트",
+      "restarting": "{{host}}의 Synapse Lab을 다시 시작하는 중…",
       "notBack": "{{host}}이(가) 아직 다시 연결되지 않음",
       "mayStillInstall": "아직 설치 중일 수 있습니다.",
       "checkAgain": "다시 확인",
       "couldntUpdate": "업데이트하지 못함",
-      "restartOrca": "Adehone 다시 시작",
+      "restartOrca": "Synapse Lab 다시 시작",
       "downloading": "다운로드 중",
       "percent": "{{percent}}%",
       "download": "다운로드",
       "failedGeneric": "업데이트가 완료되기 전에 중단되었습니다.",
       "failedManual": "이 컴퓨터는 직접 업데이트해야 합니다.",
+      "failedPolicy": "업데이트 정책에서 이 업데이트를 허용하지 않습니다.",
+      "failedVersionMismatch": "다운로드한 업데이트가 설치 전에 변경되었습니다. 재시도하기 전에 다시 확인하세요.",
       "failedGone": "컴퓨터에서 더 이상 이 업데이트를 제공하지 않습니다.",
       "failedDownload": "다운로드가 중단되었습니다.",
       "failedTimeout": "컴퓨터가 더 이상 업데이트 요청에 응답하지 않습니다.",
       "failedOffline": "컴퓨터와의 연결이 끊어졌습니다.",
-      "impactUnknown": "컴퓨터에서 실행 중인 항목을 확인하지 못했습니다. Adehone가 직접 실행하는 에이전트와 터미널은 중지됩니다.",
+      "impactUnknown": "컴퓨터에서 실행 중인 항목을 확인하지 못했습니다. Synapse Lab이 직접 실행하는 에이전트와 터미널은 중지됩니다.",
       "willRestart": "다시 시작될 항목",
       "moreRestart": "외 {{number}}개",
       "sshTerminal": "SSH 터미널",
       "chat": "채팅",
+      "terminals_one": "터미널 {{count}}개",
       "terminals_other": "터미널 {{count}}개",
-      "upToDate": "최신 상태"
+      "upToDate": "최신 상태",
+      "alreadyCurrent": "Orca가 최신 상태입니다",
+      "serverUpdateAnyway": "그래도 {{server}} 업데이트를 진행할까요?",
+      "updateAnyway": "그래도 업데이트",
+      "notNow": "나중에",
+      "updateAnywayUncounted": "Orca가 이 호스트의 터미널 수를 확인하지 못했습니다. 이 호스트에서 터미널 데몬이 실행 중이지 않을 때만 업데이트가 진행되며, Orca 서버가 직접 실행하는 터미널은 종료됩니다.",
+      "updateAnywayCounted": "이 호스트에서 터미널이 실행 중입니다. 터미널은 업데이트 중에도 계속 실행되고, Orca 서버가 다시 시작되면 해당 창이 다시 연결됩니다.",
+      "serverUpdatedTo": "{{server}}: {{version}}(으)로 업데이트됨",
+      "updateComputerFirst": "{{computer}}을(를) 먼저 업데이트하세요"
     },
     "updateNotice": {
-      "toast": "{{host}}에 더 최신 버전의 Adehone가 필요합니다",
+      "toast": "{{host}}에 더 최신 버전의 Synapse Lab이 필요합니다",
       "update": "업데이트",
       "howToUpdate": "업데이트 방법",
-      "title": "{{host}}의 Adehone 업데이트"
+      "title": "{{host}}의 Synapse Lab 업데이트"
     }
   },
   "hostMutation": {
     "renameOffline": "{{host}}이(가) 오프라인입니다. 저장할 수 있을 때까지 입력한 내용이 여기에 유지됩니다.",
-    "renameUnconfirmed": "아직 확인되지 않았습니다. {{host}}이(가) 다시 연결되면 Adehone가 이름을 확인합니다.",
+    "renameUnconfirmed": "아직 확인되지 않았습니다. {{host}}이(가) 다시 연결되면 Synapse Lab이 이름을 확인합니다.",
     "saving": "저장 중",
     "serverUnreachable": "서버에 연결할 수 없습니다."
   },
@@ -2648,12 +2843,12 @@
       "ignoredNamesCount": "{{names}} 외 {{value0}}개",
       "ignoredUnchecked": "무시된 파일을 모두 확인하지 못했습니다",
       "removeTitle": "워크스페이스 제거",
-      "removeFolderMessage": "Adehone에서 \"{{name}}\"을(를) 제거하시겠습니까? 디스크의 폴더는 그대로 유지됩니다."
+      "removeFolderMessage": "Synapse Lab에서 \"{{name}}\"을(를) 제거하시겠습니까? 디스크의 폴더는 그대로 유지됩니다."
     },
     "hostScreenOverlays": {
       "deleteConfirmMessage": "\"{{name}}\" ({{branch}})을(를) 삭제하시겠습니까?",
-      "deleteDestroysEnvironment": "Adehone가 이 작업 트리용으로 만든 환경 \"{{environment}}\"도 커밋되지 않은 작업과 실행 중인 터미널과 함께 삭제됩니다.",
-      "deleteKeepsEnvironment": "Adehone가 이 작업 트리용으로 만든 환경 \"{{environment}}\"은(는) 계속 실행됩니다. 레시피에 삭제 단계가 없습니다.",
+      "deleteDestroysEnvironment": "Synapse Lab이 이 작업 트리용으로 만든 환경 \"{{environment}}\"도 커밋되지 않은 작업과 실행 중인 터미널과 함께 삭제됩니다.",
+      "deleteKeepsEnvironment": "Synapse Lab이 이 작업 트리용으로 만든 환경 \"{{environment}}\"은(는) 계속 실행됩니다. 레시피에 삭제 단계가 없습니다.",
       "pin": "고정",
       "removeHost": "호스트 제거",
       "removeHostMessage": "\"{{name}}\"을(를) 제거하시겠습니까? 나중에 다시 페어링할 수 있습니다.",
@@ -2677,7 +2872,7 @@
       "closed": "닫힘",
       "createdByAutomation": "자동화가 생성함",
       "createdByNamedAutomation": "자동화 “{{name}}”이(가) 생성함",
-      "createdFromCli": "Adehone CLI에서 생성됨",
+      "createdFromCli": "Synapse Lab CLI에서 생성됨",
       "draft": "초안",
       "merged": "병합됨",
       "openLink": "{{label}} 열기",
@@ -2726,12 +2921,15 @@
     "workspaceOptionsSheet": {
       "backToOptions": "워크스페이스 옵션으로 돌아가기",
       "cardDisplay": "카드 표시",
+      "showSleeping": "절전 중",
+      "showDefaultBranch": "기본 브랜치",
+      "showAutomationWorkspaces": "자동화",
+      "showCliWorkspaces": "CLI",
+      "showOtherDevicesWorkspaces": "다른 기기",
+      "showNoBranch": "브랜치 없음",
       "cardLayout": "카드 레이아웃",
       "exceptDefaultBranch": "기본 브랜치는 제외",
-      "filters": "필터",
       "groupBy": "그룹화 기준",
-      "hideDefaultBranch": "기본 브랜치 숨기기",
-      "hideSleeping": "절전 중인 항목 숨기기",
       "localLinux": "로컬 Linux",
       "localMac": "로컬 Mac",
       "localWindows": "로컬 Windows",
@@ -2743,10 +2941,6 @@
       "done": "완료",
       "reset": "재설정",
       "computers": "컴퓨터",
-      "hideAutomationWorkspaces": "자동화 워크스페이스 숨기기",
-      "hideCliWorkspaces": "CLI 워크스페이스 숨기기",
-      "hideOtherDevicesWorkspaces": "다른 기기의 워크스페이스 숨기기",
-      "hideNoBranch": "브랜치 없는 워크스페이스 숨기기",
       "saving": "저장 중…",
       "stillSaving": "아직 저장 중…",
       "thisComputer": "이 컴퓨터",
@@ -2763,7 +2957,7 @@
       "hostNotFound": "호스트를 찾을 수 없습니다"
     },
     "serverOwnPairing": {
-      "updateDesktop": "{{server}}에 계속 연결하려면 {{desktop}}의 Adehone를 업데이트하세요.",
+      "updateDesktop": "{{server}}에 계속 연결하려면 {{desktop}}의 Synapse Lab을 업데이트하세요.",
       "failed": "{{server}}에 연결하지 못했습니다. {{desktop}}이(가) 절전 모드가 아닐 때 다시 시도하세요.",
       "thisServer": "이 서버",
       "keepReachable": "{{server}} 연결 유지",
@@ -2802,7 +2996,7 @@
       "loading": "로드 중"
     },
     "createdSetupReview": {
-      "hostUnsupported": "승인했습니다. 기존 워크스페이스의 설정을 실행하려면 워크스페이스 호스트의 Adehone를 업데이트하세요.",
+      "hostUnsupported": "승인했습니다. 기존 워크스페이스의 설정을 실행하려면 워크스페이스 호스트의 Synapse Lab을 업데이트하세요.",
       "changedAgain": "설정이 실행되지 않았습니다. 검토한 이후 이 워크스페이스의 {{fileName}}이 다시 변경되었습니다.",
       "runFailed": "설정을 시작할 수 없습니다."
     },
@@ -2814,7 +3008,7 @@
   "notifications": {
     "desktopChannel": {
       "name": "데스크톱 알림",
-      "silentName": "Adehone 무음 알림"
+      "silentName": "Synapse Lab 무음 알림"
     },
     "notificationDeliverySection": {
       "onlyWhenAgentNeedsInput": "에이전트가 내 응답을 기다릴 때만",
@@ -2843,7 +3037,7 @@
       "sessionViewTitle": "세션을 어떻게 열까요?",
       "skipNotifications": "지금은 알림 설정 건너뛰기",
       "sessionViewLine": "설정 → 채팅에서 언제든지 변경할 수 있습니다.",
-      "notificationsLine": "컴퓨터가 유휴 상태일 때 에이전트가 작업을 마치거나 확인이 필요하면 Adehone 푸시 서비스가 이 휴대폰에 알려 줍니다.",
+      "notificationsLine": "컴퓨터가 유휴 상태일 때 에이전트가 작업을 마치거나 확인이 필요하면 Synapse Lab 푸시 서비스가 이 휴대폰에 알려 줍니다.",
       "useChatUi": "채팅 UI 사용"
     }
   },
@@ -3030,7 +3224,8 @@
       "willMergeWhenReady": "준비되면 병합 예정",
       "mergeWhenReady": "준비되면 병합",
       "viewedOf": "{{total}}개 중 {{viewed}}개 확인함",
-      "commentsOnFiles": "파일 {{files}}개에 댓글 {{comments}}개",
+      "fileComments_one": "댓글 {{count}}개",
+      "fileComments_other": "댓글 {{count}}개",
       "filesChanged_one": "파일 {{count}}개 변경됨",
       "filesChanged_other": "파일 {{count}}개 변경됨",
       "editDescription": "설명 수정",
@@ -3094,13 +3289,19 @@
       "namesAndMore": "{{names}} 외 {{count}}개",
       "running": "{{count}}개 실행 중",
       "filterComments": "댓글 필터",
+      "unresolved": "미해결",
+      "all": "전체",
+      "resolved": "해결됨",
+      "commentsSubtitleUnresolved": "#{{number}} · 미해결 {{count}}개",
+      "commentsSubtitleAll": "#{{number}} · 총 {{count}}개",
+      "comment": "댓글",
+      "previewSuggestion": "제안된 변경",
+      "previewNoText": "코드 또는 이미지만",
+      "showAll": "모두 보기",
       "commentOnPr": "#{{number}}에 댓글 달기…",
-      "unresolvedCount": "미해결 {{count}}",
       "allCount": "전체 {{count}}",
       "noUnresolved": "미해결 스레드가 없습니다.",
-      "resolvedCount": "해결됨 {{count}}",
       "hideBots": "봇 숨기기",
-      "bot": "봇",
       "commentActions": "이 댓글 작업 더 보기",
       "replyAndMore": "{{body}} (외 {{count}}개)",
       "severityCritical": "치명적",
@@ -3184,6 +3385,9 @@
       "keysModeLabel": "키 모드: 입력 내용이 터미널로 바로 전송됩니다. 메시지 모드로 전환",
       "messageModeLabel": "메시지 모드: 작성한 뒤 전송합니다. 키 모드로 전환",
       "moreKeys": "더 많은 키와 작업",
+      "latchOnce": "다음 키 한 번",
+      "latchLocked": "고정됨",
+      "latchWithState": "{{key}}, {{state}}",
       "showKeyboard": "키보드 표시",
       "pasteFromClipboard": "클립보드에서 붙여넣기"
     },
@@ -3218,8 +3422,8 @@
     },
     "aiVaultResumePreparation": {
       "openInChat": "이 {{agent}} 대화는 채팅에서 열려 있습니다. 열려면 세션 기록을 새로고침하세요.",
-      "ownershipUnknown": "Adehone가 이 {{agent}} 대화의 소유자를 확인할 수 없습니다. 세션 기록을 새로고침한 후 다시 시도하세요.",
-      "preparationRefused": "Adehone가 이 {{agent}} 대화를 준비할 수 없습니다. 계속하려면 새 채팅을 시작하세요.",
+      "ownershipUnknown": "Synapse Lab이 이 {{agent}} 대화의 소유자를 확인할 수 없습니다. 세션 기록을 새로고침한 후 다시 시도하세요.",
+      "preparationRefused": "Synapse Lab이 이 {{agent}} 대화를 준비할 수 없습니다. 계속하려면 새 채팅을 시작하세요.",
       "prepareFailed": "이 레거시 Codex 세션을 준비하지 못했습니다. 재개를 다시 시도하세요."
     },
     "backgroundTask": {
@@ -3277,14 +3481,15 @@
       "workflow": "백그라운드 워크플로"
     },
     "browserTabActionSheet": {
-      "hardReload": "강제 새로고침",
-      "title": "브라우저"
+      "hardReload": "강제 새로고침"
     },
     "bulkCloseSheetActions": {
       "closeOtherTabs": "다른 탭 닫기"
     },
     "bulkTabClose": {
+      "titleOthers_one": "다른 탭 {{count}}개를 닫을까요?",
       "titleOthers_other": "다른 탭 {{count}}개를 닫을까요?",
+      "confirm_one": "탭 {{count}}개 닫기",
       "confirm_other": "탭 {{count}}개 닫기"
     },
     "commandDock": {
@@ -3294,7 +3499,8 @@
     },
     "contentRow": {
       "dismissCreationWarning": "워크스페이스 생성 경고 닫기",
-      "setupNeedsNewerOrca": "설정이 승인되었습니다. 여기서 실행하려면 더 최신 버전이 필요합니다."
+      "setupNeedsNewerOrca": "설정이 승인되었습니다. 여기서 실행하려면 더 최신 버전이 필요합니다.",
+      "dismissSetupUpdateNotice": "업데이트 알림 닫기"
     },
     "diffLineRow": {
       "addNoteLabel": "{{line}}행에 메모 추가",
@@ -3316,17 +3522,14 @@
     },
     "diffReviewQueue": {
       "committedOnBranch": "브랜치에 커밋됨",
-      "inCommit": "이 커밋에 포함됨",
       "staged": "스테이징됨",
-      "unstaged": "스테이징 안 됨"
+      "unstaged": "스테이징 안 됨",
+      "inCommit": "이 커밋에 포함됨"
     },
     "diffReviewScreenModel": {
       "branch": "브랜치",
       "staged": "스테이징됨",
       "unstaged": "스테이징 안 됨",
-      "positionUncommitted": "커밋되지 않은 {{count}}개 중 {{position}}번째",
-      "positionInCommit": "이 커밋의 {{count}}개 중 {{position}}번째",
-      "positionViewed": "{{count}}개 중 {{position}}번째 · {{viewedCount}}개 확인함",
       "commitFiles_one": "파일 {{count}}개",
       "commitFiles_other": "파일 {{count}}개",
       "uncommittedFiles_one": "커밋되지 않은 파일 {{count}}개",
@@ -3334,14 +3537,8 @@
       "viewedOfCount": "{{count}}개 중 {{viewedCount}}개 확인함"
     },
     "failure": {
-      "forkOriginalMissing": "{{agent}}이(가) 원래 채팅에서 이 응답을 찾을 수 없습니다. 원래 채팅을 열고 거기서 분기하세요.",
-      "forkOriginalUnavailable": "{{agent}}은(는) 원래 채팅의 이 응답에서 분기할 수 없습니다. 원래 채팅을 열고 거기서 분기하세요.",
-      "forkOriginalMissingNamed": "{{agent}}이(가) \"{{detail}}\"에서 이 응답을 찾을 수 없습니다. 해당 채팅을 열고 거기서 분기하세요.",
-      "forkOriginalUnavailableNamed": "{{agent}}은(는) \"{{detail}}\"의 이 응답에서 분기할 수 없습니다. 해당 채팅을 열고 거기서 분기하세요.",
-      "forkOriginalLatestOnly": "{{agent}}은(는) 원래 채팅의 최신 응답에서만 분기할 수 있습니다. 해당 채팅을 열고 최신 응답이 끝난 뒤 분기하세요.",
-      "forkOriginalLatestOnlyNamed": "{{agent}}은(는) \"{{detail}}\"의 최신 응답에서만 분기할 수 있습니다. 해당 채팅을 열고 최신 응답이 끝난 뒤 분기하세요.",
       "accountSwitchInProgress": "이 호스트에서 {{agent}} 설정을 변경하는 중입니다. 완료된 후 다시 시도하세요.",
-      "agentCommandNotRunnable": "{{agent}}의 설정 → 에이전트 → 명령은 Adehone가 찾을 수 있는 프로그램 경로나 이름이어야 하며, 인수나 변수를 포함할 수 없습니다. 변경하거나 재설정하세요.",
+      "agentCommandNotRunnable": "{{agent}}의 설정 → 에이전트 → 명령은 Synapse Lab이 찾을 수 있는 프로그램 경로나 이름이어야 하며, 인수나 변수를 포함할 수 없습니다. 변경하거나 재설정하세요.",
       "agentCommandFailed": "설정 → 에이전트에서 {{agent}}의 명령이 {{agent}}을(를) 시작하지 못했습니다: {{detail}}. 명령을 변경하거나 초기화하세요.",
       "agentCommandNotSignedIn": "이 채팅을 실행하는 컴퓨터에서 `{{loginCommand}}`으로 {{agent}}에 로그인하세요.",
       "agentNotSignedIn": "{{agent}}에 로그인하세요.",
@@ -3349,7 +3546,6 @@
       "agentStillWorking": "에이전트가 아직 작업 중입니다.",
       "answerUnconfirmed": "응답이 기록되었지만 에이전트가 확인하지 않았습니다.",
       "antigravityNotSignedIn": "Antigravity에 로그인되어 있지 않습니다. 설정 → 계정 → Antigravity에서 로그인한 후 메시지를 다시 보내세요.",
-      "antigravitySystemNotSignedIn": "Antigravity에 로그인되어 있지 않습니다. 이 채팅을 실행 중인 컴퓨터에서 `agy`를 실행해 로그인한 뒤 메시지를 다시 보내세요.",
       "argumentsMissingValue": "저장된 인수의 {{option}}에 값이 필요합니다.",
       "argumentsMultipleValues": "저장된 인수에 {{option}}의 값이 여러 개 지정되어 있습니다.",
       "argumentsPositionalPrompt": "저장된 인수에 프롬프트가 포함되어 있습니다.",
@@ -3376,7 +3572,6 @@
       "chooseClaudeAccount": "Claude 계정 설정에서 선택하거나 추가하세요.",
       "chooseClaudeAccountThenRunCommand": "Claude 계정 설정에서 선택하거나 추가한 다음 /{{command}}을(를) 다시 실행하세요.",
       "chooseClaudeAccountThenSend": "Claude 계정 설정에서 선택하거나 추가한 다음 메시지를 다시 보내세요.",
-      "unconfirmed": "전송되었는지 확인할 수 없습니다. 다시 보내지는 않았습니다.",
       "claudeAccountFolderMissing": "선택한 Claude 계정의 폴더가 없습니다. 다시 로그인하거나 다른 계정을 선택하세요.",
       "claudeAccountSetupFailed": "선택한 Claude 계정을 설정할 수 없습니다. 다시 시도하거나 다른 계정을 선택하세요.",
       "claudeEffortInvalid": "Claude의 추론 수준이 올바르지 않습니다. low, medium, high, xhigh, max 중에서 선택한 후 다시 보내세요.",
@@ -3404,16 +3599,16 @@
       "emptyMessage": "이 메시지가 비어 있어 전송되지 않았습니다.",
       "fullAccessAsRoot": "{{agent}}은(는) root로 실행되는 동안 전체 액세스를 사용하지 않습니다. 이 채팅을 실행하는 컴퓨터의 설정 → 에이전트에서 {{agent}}에 다른 권한을 선택한 다음 새 채팅을 시작하세요.",
       "botToolsNeedStatusHooks": "{{agent}} 봇에는 에이전트 상태 훅이 필요합니다. 봇의 도구는 이 훅을 통해 봇으로 동작합니다. 설정 → 에이전트에서 {{agent}}에 대해 켠 다음 새 채팅을 시작하세요.",
-      "botToolsGatewayOutdated": "{{agent}}의 게이트웨이가 아직 이전 버전의 Adehone 플러그인으로 실행 중이라 이 봇의 도구가 봇으로 동작할 수 없습니다. `hermes gateway stop`을 실행한 다음 새 채팅을 시작하세요.",
+      "botToolsGatewayOutdated": "{{agent}}의 게이트웨이가 아직 이전 버전의 Synapse Lab 플러그인으로 실행 중이라 이 봇의 도구가 봇으로 동작할 수 없습니다. `hermes gateway stop`을 실행한 다음 새 채팅을 시작하세요.",
       "historyInOtherAccount": "이 채팅의 기록은 다른 Claude 계정에 있습니다. 계속하려면 해당 계정으로 다시 전환하세요.",
       "historyTooLarge": "이 대화의 기록이 너무 커서 여기에서 복원할 수 없습니다.",
-      "hostFault": "Adehone에 문제가 발생하여 이 작업이 완료되지 않았습니다.",
-      "hostFaultTryAgain": "Adehone에 문제가 발생하여 이 작업이 완료되지 않았습니다. 다시 시도하세요.",
-      "hostRestarted": "이 메시지가 전송되기 전에 Adehone가 다시 시작되었습니다.",
-      "hostStopped": "{{agent}}이(가) 시작을 마치지 못해 Adehone가 중지했습니다.",
+      "hostFault": "Synapse Lab에 문제가 발생하여 이 작업이 완료되지 않았습니다.",
+      "hostFaultTryAgain": "Synapse Lab에 문제가 발생하여 이 작업이 완료되지 않았습니다. 다시 시도하세요.",
+      "hostRestarted": "이 메시지가 전송되기 전에 Synapse Lab이 다시 시작되었습니다.",
+      "hostStopped": "{{agent}}이(가) 시작을 마치지 못해 Synapse Lab이 중지했습니다.",
       "interactiveAgentNotSignedIn": "이 채팅을 실행하는 컴퓨터에서 `{{loginCommand}}` 명령을 실행하고 `{{slashCommand}}`을 사용해 {{agent}}에 로그인하세요.",
       "launchFolderMissing": "이 채팅이 실행되던 폴더가 더 이상 존재하지 않습니다. 이 채팅을 계속하려면 폴더를 복원하세요.",
-      "launchPreparationFailed": "Adehone가 이 채팅을 실행하는 컴퓨터에서 {{agent}} 시작을 준비하지 못했습니다.",
+      "launchPreparationFailed": "Synapse Lab이 이 채팅을 실행하는 컴퓨터에서 {{agent}} 시작을 준비하지 못했습니다.",
       "managedAccountEnvOverride": "이 Claude 실행은 자체 Anthropic 로그인 변수를 설정합니다. 관리되는 Claude 계정을 사용하려면 해당 변수를 제거하세요.",
       "managedAccountUnsupported": "WSL에 Claude 계정이 추가되어 있는 동안에는 Claude 채팅에 Windows Claude 계정이 필요합니다.",
       "modelUnavailable": "{{agent}}이(가) {{detail}}을(를) 사용하지 못했습니다. 다른 모델을 선택하고 다시 보내세요.",
@@ -3424,6 +3619,8 @@
       "notDeliveredSendAgain": "이 메시지는 전달되지 않았습니다. 계속하려면 다시 보내세요.",
       "notSignedIn": "{{agent}}에 로그인되어 있지 않습니다.",
       "previousExitUnverifiable": "이전에 실행된 {{agent}}을(를) 중지하지 못했습니다.",
+      "sessionBackendChanged": "Antigravity에 이전과 다르게 로그인되어 있어 이 채팅은 이전 메시지가 포함된 새 대화에서 이어집니다.",
+      "sessionRestoredWithHistory": "{{agent}}에서 이전 세션을 다시 열지 못해 이 채팅은 이전 메시지를 포함한 새 대화에서 계속됩니다.",
       "providerExitedAnswer": "{{agent}}이(가) 중지되어 답변이 전송되지 않았습니다. 계속하려면 메시지를 보내세요.",
       "providerExitedRejection": "이 메시지가 전송되기 전에 {{agent}}이(가) 중지되었습니다.",
       "providerExitedRow": "이 응답이 진행되는 동안 {{agent}}이(가) 중지되었습니다. 이 대화에서 계속할 수 있습니다.",
@@ -3442,11 +3639,13 @@
       "providerRetryingQuoted": "{{agent}}이(가) 다시 시도하고 있습니다: {{detail}}.",
       "providerStartFailed": "{{agent}}이(가) 시작을 마치기 전에 중지되었습니다.",
       "savedConversationMissing": "{{agent}}에서 이 채팅의 저장된 대화를 찾을 수 없습니다.",
+      "claudeBackgroundSessionOwned": "Claude가 이미 백그라운드 세션에서 이 대화를 진행하고 있습니다. 여기에서 계속하려면 `claude agents`로 해당 세션을 찾아 중지하세요. 중지하면 진행 중인 작업이 중단됩니다.",
       "queueFull": "에이전트를 기다리는 메시지가 너무 많아 이 메시지는 전송되지 않았습니다.",
       "quitTerminalAgent": "여기에서 채팅을 계속하려면 해당 에이전트를 종료하세요.",
       "runCommandAgain": "/{{command}}을(를) 다시 실행하세요.",
       "runCommandWhenDone": "작업이 끝나면 /{{command}}을(를) 실행하세요.",
-      "runtimeNotInstalled": "{{agent}}이(가) 이 채팅을 실행하는 컴퓨터에 설치되어 있지 않습니다. 최신 버전의 Adehone에서 채팅을 통해 설치하세요.",
+      "runtimeNotInstalled": "{{agent}}이(가) 이 채팅을 실행하는 컴퓨터에 설치되어 있지 않습니다. 최신 버전의 Synapse Lab에서 채팅을 통해 설치하세요.",
+      "autoPermissionUnavailable": "이 컴퓨터 또는 계정에서는 {{agent}}의 ‘대신 승인’을 사용할 수 없습니다. 다른 권한을 선택한 후 메시지를 다시 보내세요.",
       "sendAgainToTryOnceMore": "메시지를 다시 보내 한 번 더 시도하세요.",
       "sendToTryAgain": "다시 시도하려면 메시지를 보내세요.",
       "sessionNotRestored": "{{agent}}이(가) 이전 세션을 다시 열 수 없어 이 채팅은 새 세션에서 계속됩니다. {{agent}}은(는) 이전 메시지를 기억하지 않습니다.",
@@ -3471,27 +3670,36 @@
       "usageLimitWindowWeeklyModel": "모델별 주간",
       "waitForBackgroundTasks": "백그라운드 작업이 끝날 때까지 기다리세요.",
       "waitForStart": "에이전트가 시작을 마칠 때까지 기다리세요.",
-      "writeFailed": "Adehone가 이 메시지를 에이전트에 전달하지 못해 전송되지 않았습니다.",
-      "pluginInputRequired": "\"{{plugin}}\" 플러그인이 터미널 창에서 입력을 기다리고 있어 {{agent}}이(가) 중지되었습니다. 채팅 세션에서 플러그인을 비활성화하거나 {{agent}} 터미널에서 작업을 실행하세요."
+      "writeFailed": "Synapse Lab이 이 메시지를 에이전트에 전달하지 못해 전송되지 않았습니다.",
+      "pluginInputRequired": "\"{{plugin}}\" 플러그인이 터미널 창에서 입력을 기다리고 있어 {{agent}}이(가) 중지되었습니다. 채팅 세션에서 플러그인을 비활성화하거나 {{agent}} 터미널에서 작업을 실행하세요.",
+      "forkOriginalMissing": "{{agent}}이(가) 원래 채팅에서 이 응답을 찾을 수 없습니다. 원래 채팅을 열고 거기서 분기하세요.",
+      "forkOriginalUnavailable": "{{agent}}은(는) 원래 채팅의 이 응답에서 분기할 수 없습니다. 원래 채팅을 열고 거기서 분기하세요.",
+      "forkOriginalMissingNamed": "{{agent}}이(가) \"{{detail}}\"에서 이 응답을 찾을 수 없습니다. 해당 채팅을 열고 거기서 분기하세요.",
+      "forkOriginalUnavailableNamed": "{{agent}}은(는) \"{{detail}}\"의 이 응답에서 분기할 수 없습니다. 해당 채팅을 열고 거기서 분기하세요.",
+      "forkOriginalLatestOnly": "{{agent}}은(는) 원래 채팅의 최신 응답에서만 분기할 수 있습니다. 해당 채팅을 열고 최신 응답이 끝난 뒤 분기하세요.",
+      "forkOriginalLatestOnlyNamed": "{{agent}}은(는) \"{{detail}}\"의 최신 응답에서만 분기할 수 있습니다. 해당 채팅을 열고 최신 응답이 끝난 뒤 분기하세요.",
+      "antigravitySystemNotSignedIn": "Antigravity에 로그인되어 있지 않습니다. 이 채팅을 실행 중인 컴퓨터에서 `agy`를 실행해 로그인한 뒤 메시지를 다시 보내세요.",
+      "unconfirmed": "전송되었는지 확인할 수 없습니다. 다시 보내지는 않았습니다.",
+      "codexSystemHomeMissing": "이 채팅을 시작할 때 Codex의 시스템 기본 폴더가 없었습니다. 이 채팅을 실행하는 컴퓨터에서 이 채팅과 같은 HOME을 쓰는 터미널을 열고, 지원되는 같은 Codex 설치본으로 `cd \"$HOME\" && env -u CODEX_HOME -u CODEX_SQLITE_HOME codex app-server`를 실행하세요. Codex가 ~/.codex를 만들면 명령을 중지하고 채팅을 다시 시도하세요."
     },
     "fileReader": {
       "copyReviewNotes": "리뷰 메모 복사",
       "imageLabel": "{{title}} 이미지",
       "noReviewNotes": "리뷰 메모 없음",
       "previewLabel": "{{title}} 미리보기",
-      "loading": "파일 로드 중…",
       "reviewNotes_one": "리뷰 메모 {{count}}개",
       "reviewNotes_other": "리뷰 메모 {{count}}개",
       "send": "보내기",
-      "sendReviewNotes": "AI에 리뷰 메모 보내기"
+      "sendReviewNotes": "AI에 리뷰 메모 보내기",
+      "loading": "파일 로드 중…"
     },
     "floatingWorkspace": {
       "title": "플로팅 워크스페이스"
     },
     "githubPrMutations": {
       "reviewThreadUpdateFailed": "리뷰 스레드를 업데이트하지 못했습니다.",
-      "fileViewedFailed": "확인 상태를 업데이트하지 못했습니다.",
-      "titleUpdateFailed": "제목을 업데이트하지 못했습니다."
+      "titleUpdateFailed": "제목을 업데이트하지 못했습니다.",
+      "fileViewedFailed": "확인 상태를 업데이트하지 못했습니다."
     },
     "githubPrRpc": {
       "requestFailed": "요청 실패: {{method}}"
@@ -3506,8 +3714,7 @@
       "sourceControl": "소스 제어",
       "itemsNeedYou": "항목, {{count}}개 확인 필요",
       "quickCommands": "빠른 명령어",
-      "items": "항목",
-      "textSize": "텍스트 크기"
+      "items": "항목"
     },
     "headerMoreActionsSheet": {
       "agentHistory": "에이전트 기록",
@@ -3530,9 +3737,6 @@
       "photos": "사진",
       "skills": "스킬",
       "workspaceFile": "워크스페이스 파일"
-    },
-    "nativeChatCardHeaderAction": {
-      "collapse": "접기"
     },
     "nativeChatCliFork": {
       "continueInTerminal": "터미널에서 계속"
@@ -3589,11 +3793,11 @@
       "images_other": "이미지 {{count}}개",
       "moreActions": "추가 작업",
       "you": "나",
-      "send": "보내기",
       "sendAgainHint": "이 메시지 다시 보내기",
-      "sendHint": "이 메시지 보내기",
-      "steer": "지금 보내기",
-      "steerHint": "모델을 중단하지 않고 보냅니다"
+      "steerHint": "모델을 중단하지 않고 보냅니다",
+      "interrupt": "중단하고 보내기",
+      "interruptHint": "에이전트의 현재 턴을 중지하고 이 메시지를 지금 보냅니다",
+      "sendNow": "지금 보내기"
     },
     "queuedMessageComposer": {
       "commandsNotAllowed": "대기 중인 메시지에는 명령어를 저장할 수 없습니다.",
@@ -3679,8 +3883,6 @@
       "discard": "버리기",
       "discardChanges": "변경사항 취소",
       "discardMessage": "휴대폰의 초안을 데스크톱의 최신 파일로 바꾸시겠습니까?",
-      "file": "파일",
-      "markdown": "Markdown",
       "markdownNote": "Markdown 노트",
       "newTab": "새 탭",
       "notesCopied": "메모를 복사했습니다.",
@@ -3700,7 +3902,10 @@
       "terminalName": "터미널 이름",
       "allowAutoClose": "자동 닫기 허용",
       "agents": "에이전트",
-      "renameTerminalFailed": "터미널 이름을 변경하지 못했습니다. {{reason}}"
+      "renameTerminalFailed": "터미널 이름을 변경하지 못했습니다. {{reason}}",
+      "renameChat": "채팅 이름 바꾸기",
+      "chatName": "채팅 이름",
+      "renameChatFailed": "채팅 이름을 변경하지 못했습니다. {{reason}}"
     },
     "sourceControlLaunchAgent": {
       "noEnabledAgent": "이 워크스페이스 호스트에서는 활성화된 AI 에이전트가 감지되지 않았습니다.",
@@ -3754,7 +3959,8 @@
     },
     "useCloseActions": {
       "closeFailed": "탭을 닫지 못했습니다. 다시 시도하세요.",
-      "closeFailedDesktopNotReady": "탭을 닫지 못했습니다. 컴퓨터에서 Adehone를 아직 불러오는 중입니다. 잠시 후 다시 시도하세요."
+      "closeFailedDesktopNotReady": "탭을 닫지 못했습니다. 컴퓨터에서 Orca를 아직 불러오는 중입니다. 잠시 후 다시 시도하세요.",
+      "chatNameEmpty": "채팅 이름은 비워 둘 수 없습니다"
     },
     "useContentCreateActions": {
       "browserCommandFailed": "브라우저 명령 실행에 실패했습니다.",
@@ -3779,8 +3985,8 @@
     },
     "useDiffReviewController": {
       "loadFailed": "리뷰를 로드할 수 없습니다.",
-      "commitMissing": "여기서 커밋 파일을 열려면 Adehone 앱을 업데이트하세요.",
-      "missingWorktree": "워크트리가 없습니다."
+      "missingWorktree": "워크트리가 없습니다.",
+      "commitMissing": "여기서 커밋 파일을 열려면 Synapse Lab 앱을 업데이트하세요."
     },
     "useDiffReviewDiffLoading": {
       "loadFailed": "차이점을 로드할 수 없습니다."
@@ -3792,6 +3998,7 @@
       "openFailed": "세션에서 열 수 없습니다."
     },
     "useDiffReviewSendActions": {
+      "sending": "전송 중…",
       "copyFailed": "리뷰 메모를 복사할 수 없습니다.",
       "inputLocked": "터미널 입력이 잠겨 있습니다.",
       "loadSessionsFailed": "에이전트 세션을 로드할 수 없습니다.",
@@ -3810,7 +4017,6 @@
     },
     "useMarkdownActions": {
       "copyFailed": "복사하지 못함",
-      "copyPathFailed": "경로를 복사하지 못했습니다.",
       "markdownTitle": "Markdown",
       "pathCopied": "경로 복사됨",
       "saveFailed": "저장 실패",
@@ -3858,7 +4064,7 @@
       "liveInputInterrupted": "실시간 입력이 중단되었습니다. 입력란을 비웠습니다. 계속하기 전에 터미널을 확인하세요."
     },
     "useStartup": {
-      "wakeAgents": "슬립 중인 에이전트를 활성화하려면 호스트에서 Adehone를 실행하세요."
+      "wakeAgents": "슬립 중인 에이전트를 활성화하려면 호스트에서 Synapse Lab을 실행하세요."
     },
     "useTerminalCreateActions": {
       "createFailed": "터미널을 만들지 못했습니다.",
@@ -3893,10 +4099,10 @@
       "attachmentExpired": "이 첨부 파일이 만료되었습니다.",
       "backgroundTasksRunning": "백그라운드 작업이 아직 실행 중입니다.",
       "cancelNotSaved": "이 질문 또는 승인 요청을 취소하지 못했습니다.",
-      "cannotRunHere": "Adehone는 여기에서 이 에이전트를 채팅으로 실행할 수 없습니다.",
-      "capacity": "이 채팅을 실행하는 컴퓨터의 Adehone가 요청 한도에 도달했습니다. 해당 컴퓨터에서 Adehone를 업데이트한 다음 다시 시도하세요.",
-      "chatNotFound": "Adehone에서 이 채팅을 찾을 수 없습니다.",
-      "chatSavedByNewerOrca": "이 채팅은 최신 버전의 Adehone에서 저장되었습니다.",
+      "cannotRunHere": "Synapse Lab은 여기에서 이 에이전트를 채팅으로 실행할 수 없습니다.",
+      "capacity": "이 채팅을 실행하는 컴퓨터의 Synapse Lab이 요청 한도에 도달했습니다. 해당 컴퓨터에서 Synapse Lab을 업데이트한 다음 다시 시도하세요.",
+      "chatNotFound": "Synapse Lab에서 이 채팅을 찾을 수 없습니다.",
+      "chatSavedByNewerOrca": "이 채팅은 최신 버전의 Synapse Lab에서 저장되었습니다.",
       "clearAfterAnswer": "에이전트의 질문 또는 승인 요청에 응답한 다음 /clear를 실행하세요.",
       "clearAfterRetry": "이전 메시지 전송을 다시 시도한 다음 /clear를 실행하세요.",
       "clearAfterSending": "이전 메시지를 아직 보내는 중입니다. 전송이 끝나면 /clear를 실행하세요.",
@@ -3908,13 +4114,14 @@
       "continuationSuperseded": "이 채팅은 계속 진행되었습니다. 계속하기 전에 최신 메시지를 확인하세요.",
       "conversationCleared": "이 대화는 지워졌습니다.",
       "goalsUnsupported": "이 에이전트는 목표를 지원하지 않습니다.",
-      "historyUnavailable": "Adehone가 지금 이 채팅의 기록을 열지 못했습니다.",
+      "goalsDisabled": "이 에이전트의 구성에서 목표 기능이 꺼져 있어 목표를 변경하지 않았습니다.",
+      "historyUnavailable": "Synapse Lab이 지금 이 채팅의 기록을 열지 못했습니다.",
       "diskFull": "이 채팅을 실행 중인 컴퓨터의 디스크가 가득 찼습니다.",
       "freeDiskSpace": "해당 디스크의 공간을 확보한 후 다시 시도하세요.",
       "savedInOtherFolder": "이 대화는 다른 폴더에 저장되었습니다.",
-      "historyUnreadable": "Adehone가 이 채팅의 저장된 기록을 읽지 못했습니다.",
+      "historyUnreadable": "Synapse Lab이 이 채팅의 저장된 기록을 읽지 못했습니다.",
       "historyUnusable": "이 채팅을 불러올 수 없습니다.",
-      "hostReconciling": "Adehone가 다시 시작된 후 이 채팅을 아직 확인하고 있습니다.",
+      "hostReconciling": "Synapse Lab이 다시 시작된 후 이 채팅을 아직 확인하고 있습니다.",
       "messageNotSaved": "메시지를 저장할 수 없습니다.",
       "messageTooLarge": "메시지 하나의 한도인 256KB를 초과합니다.",
       "messagesUnsettled": "앞서 보낸 메시지가 아직 확인되지 않았습니다.",
@@ -3931,7 +4138,7 @@
       "notDoneStopTasks": "백그라운드 작업이 중지되지 않았습니다.",
       "openCurrentConversation": "계속하려면 현재 대화를 여세요.",
       "optionRejected": "에이전트가 이 설정을 받아들이지 않았습니다.",
-      "outcomeUnknown": "Adehone가 무슨 일이 있었는지 확인하지 못했습니다. 채팅을 확인하세요.",
+      "outcomeUnknown": "Synapse Lab이 무슨 일이 있었는지 확인하지 못했습니다. 채팅을 확인하세요.",
       "ownerUnproven": "이 채팅의 이전 에이전트가 아직 실행 중일 수 있습니다.",
       "pendingWork": "남은 작업과 메시지 처리가 끝날 때까지 기다린 후 이 명령을 사용하세요.",
       "promptPending": "에이전트가 질문 또는 승인 요청에 대한 응답을 기다리고 있습니다.",
@@ -3940,32 +4147,34 @@
       "quitTerminalAgent": "여기에서 채팅을 계속하려면 해당 에이전트를 종료하세요.",
       "reattachFile": "제거한 후 다시 첨부하세요.",
       "reattachFiles": "제거한 후 다시 첨부하세요.",
-      "recordFailed": "Adehone가 이 내용을 채팅 기록에 저장하지 못했습니다.",
-      "recordUnreadable": "Adehone가 이 채팅의 저장된 상태를 읽지 못했습니다.",
-      "mailOwnerUnconfirmed": "Adehone가 이 메시지가 여전히 이 채팅을 대상으로 하는지 확인할 수 없습니다.",
+      "recordFailed": "Synapse Lab이 이 내용을 채팅 기록에 저장하지 못했습니다.",
+      "recordUnreadable": "Synapse Lab이 이 채팅의 저장된 상태를 읽지 못했습니다.",
       "reopenChat": "다시 확인하려면 채팅을 다시 여세요.",
       "restartFailed": "에이전트를 다시 시작하지 못했습니다.",
       "runClearWhenDone": "작업이 끝나면 /clear를 실행하세요.",
       "runCompactWhenDone": "작업이 끝나면 /compact를 실행하세요.",
-      "savedByNewerOrca": "채팅이 최신 버전의 Adehone에서 저장되었습니다.",
-      "sendOutcomeLost": "Adehone가 메시지가 에이전트에 전달되었는지 확인하지 못했습니다. 채팅을 확인하고 필요하면 다시 보내세요.",
+      "savedByNewerOrca": "채팅이 최신 버전의 Synapse Lab에서 저장되었습니다.",
+      "sendOutcomeLost": "Synapse Lab이 메시지가 에이전트에 전달되었는지 확인하지 못했습니다. 채팅을 확인하고 필요하면 다시 보내세요.",
       "settleEarlierMessage": "앞서 보낸 메시지가 전달될 때까지 기다리거나 다시 시도하세요.",
       "shortenMessage": "줄이거나 나눈 다음 다시 보내세요.",
       "shrinkQueue": "대기 중인 메시지를 삭제하거나 전달될 때까지 기다린 후 다시 시도하세요.",
       "startNewChat": "계속하려면 새 채팅을 시작하세요.",
       "terminalAgentHoldsChat": "이 채팅은 아직 터미널 에이전트에서 열려 있습니다.",
       "tryAgain": "다시 시도하세요.",
+      "requestLimit": "Orca가 요청 한도에 도달했습니다.",
       "tryAgainComposerSend": "다시 보내세요.",
       "turnActive": "에이전트가 아직 응답 중입니다.",
-      "unreachable": "Adehone가 에이전트에 연결하지 못했습니다.",
-      "unsupported": "이 채팅을 실행 중인 컴퓨터에 최신 버전의 Adehone가 필요합니다. 해당 컴퓨터에서 Adehone를 업데이트한 후 다시 시도하세요.",
-      "updateOrcaToKeepUsing": "계속 사용하려면 Adehone를 업데이트하세요.",
-      "updateOrcaToOpenChat": "열려면 Adehone를 업데이트하세요.",
+      "unreachable": "Synapse Lab이 에이전트에 연결하지 못했습니다.",
+      "unsupported": "이 채팅을 실행 중인 컴퓨터에 최신 버전의 Synapse Lab이 필요합니다. 해당 컴퓨터에서 Synapse Lab을 업데이트한 후 다시 시도하세요.",
+      "updateOrcaToKeepUsing": "계속 사용하려면 Synapse Lab을 업데이트하세요.",
+      "updateOrcaToOpenChat": "열려면 Synapse Lab을 업데이트하세요.",
       "waitForBackgroundTasks": "백그라운드 작업이 끝날 때까지 기다리세요.",
       "waitForCommand": "/compact 또는 /clear가 끝날 때까지 기다리세요.",
       "waitForStart": "에이전트가 시작을 마칠 때까지 기다리세요.",
       "waitForTurn": "에이전트가 응답을 마칠 때까지 기다리거나 에이전트를 중지하세요.",
-      "waitMoment": "잠시 기다리세요."
+      "waitMoment": "잠시 기다리세요.",
+      "mailOwnerUnconfirmed": "Orca가 이 메시지가 여전히 이 채팅을 대상으로 하는지 확인할 수 없습니다.",
+      "pickDropsApprovals": "해당 에이전트는 실행 전에 승인을 요청할 수 없고 이 채팅은 승인을 요구하므로, 채팅은 기존 에이전트를 유지합니다."
     },
     "workerAutoClose": {
       "keepOpen": "열어 두기",
@@ -4014,22 +4223,22 @@
       "tapToFocusPane": "{{title}}, 탭하여 포커스"
     },
     "structuredOpen": {
+      "worktreeDeleted": "워크트리가 삭제되었습니다.",
+      "projectRemoved": "프로젝트가 Orca에서 제거되었습니다.",
+      "folderWorkspaceRemoved": "폴더 워크스페이스가 제거되었습니다.",
       "goneGeneric": "에이전트의 채팅이 더 이상 이 호스트에 없어 여기서 다시 열 수 없습니다.",
       "unknownGeneric": "이 호스트에서 에이전트의 채팅을 찾을 수 없습니다. 해당 컴퓨터에 다시 연결한 뒤 다시 시도하세요.",
-      "unsupportedGeneric": "Adehone를 업데이트하기 전에는 에이전트의 채팅을 다시 열 수 없습니다.",
+      "unsupportedGeneric": "Synapse Lab을 업데이트하기 전에는 에이전트의 채팅을 다시 열 수 없습니다.",
       "unreachableGeneric": "에이전트의 채팅을 아직 사용할 수 없습니다. 잠시 후 다시 시도하세요.",
       "gone": "{{agent}}의 채팅이 더 이상 이 호스트에 없어 여기서 다시 열 수 없습니다.",
       "unknown": "이 호스트에서 {{agent}}의 채팅을 찾을 수 없습니다. 해당 컴퓨터에 다시 연결한 뒤 다시 시도하세요.",
-      "unsupported": "Adehone를 업데이트하기 전에는 {{agent}}의 채팅을 다시 열 수 없습니다.",
+      "unsupported": "Synapse Lab을 업데이트하기 전에는 {{agent}}의 채팅을 다시 열 수 없습니다.",
       "unreachable": "{{agent}}의 채팅을 아직 사용할 수 없습니다. 잠시 후 다시 시도하세요.",
-      "paneUnavailable": "에이전트 창을 더 이상 사용할 수 없습니다.",
-      "worktreeDeleted": "워크트리가 삭제되었습니다.",
-      "projectRemoved": "프로젝트가 Adehone에서 제거되었습니다.",
-      "folderWorkspaceRemoved": "폴더 워크스페이스가 제거되었습니다."
+      "paneUnavailable": "에이전트 창을 더 이상 사용할 수 없습니다."
     },
     "nativeChatView": {
-      "loading": "대화 로드 중…",
-      "linkedMessageMissing": "해당 메시지를 찾을 수 없습니다."
+      "linkedMessageMissing": "해당 메시지를 찾을 수 없습니다.",
+      "loading": "대화 로드 중…"
     },
     "contentState": {
       "connectingTo": "{{host}}에 연결 중…",
@@ -4048,7 +4257,7 @@
       "outsideWorkspace": "이 파일은 워크스페이스 밖에 있습니다. 데스크톱에서 열어 확인하세요."
     },
     "linkActionSheet": {
-      "openInOrca": "Adehone 브라우저에서 열기",
+      "openInOrca": "Synapse Lab 브라우저에서 열기",
       "openInBrowser": "시스템 브라우저에서 열기",
       "copyLink": "링크 복사"
     },
@@ -4086,24 +4295,21 @@
       "stopWorking": "{{title}}이(가) 아직 작업 중입니다. 탭을 닫으면 중지됩니다.",
       "stopConfirm": "중지하고 닫기",
       "olderCount": "오래된 탭 {{count}}개",
+      "closeFinished_one": "완료된 탭 {{count}}개 닫기",
       "closeFinished_other": "완료된 탭 {{count}}개 닫기",
+      "closeFinishedTitle_one": "완료된 탭 {{count}}개를 닫을까요?",
       "closeFinishedTitle_other": "완료된 탭 {{count}}개를 닫을까요?"
     },
     "tabMenu": {
       "closeTab": "탭 닫기"
     },
     "tabRows": {
-      "browser": "브라우저",
-      "markdown": "Markdown 노트",
-      "file": "파일",
-      "chat": "채팅",
-      "terminal": "터미널",
       "asks": "질문",
       "allowTool": "{{tool}}을(를) 허용할까요?"
     },
     "browserProfile": {
-      "title": "프로필",
       "default": "기본",
+      "title": "프로필",
       "workspaceDefault": "워크스페이스 기본값"
     },
     "orcaCommands": {
@@ -4123,15 +4329,8 @@
       "tabCount": "탭 {{count}}개",
       "actionsHint": "이 탭의 작업을 표시합니다",
       "hint": "모든 탭 표시",
+      "needYou_one": "확인 필요 {{count}}개",
       "needYou_other": "확인 필요 {{count}}개"
-    },
-    "textSizeSheet": {
-      "chatTitle": "채팅 텍스트",
-      "size": "크기",
-      "moreChat": "텍스트 설정 더 보기",
-      "terminalTitle": "터미널 텍스트",
-      "pointsAndColumns": "{{points}} · {{count}}열",
-      "moreTerminal": "터미널 설정 더 보기"
     },
     "terminalChatContinuation": {
       "busy": "다른 채팅이나 터미널을 여는 중입니다. 잠시 후 다시 시도하세요.",
@@ -4139,21 +4338,58 @@
       "failed": "채팅에서 계속할 수 없습니다. {{detail}}",
       "failedAfterClose": "채팅에서 계속할 수 없습니다. {{detail}} 대화는 에이전트 기록에 있습니다.",
       "otherJob": "이 터미널에서 {{process}}이(가) 실행 중입니다. 종료한 뒤 채팅에서 계속하세요.",
-      "terminalChanged": "Adehone가 확인하는 동안 이 터미널이 바뀌었습니다. 다시 시도하세요.",
+      "terminalChanged": "Synapse Lab이 확인하는 동안 이 터미널이 바뀌었습니다. 다시 시도하세요.",
       "tryAgain": "다시 시도하세요.",
       "unavailable": "이 컴퓨터에서는 {{agent}} 채팅을 사용할 수 없습니다.",
-      "uncheckable": "Adehone가 이 터미널에서 실행 중인 항목을 확인하지 못했습니다. 다시 시도하세요.",
-      "unconfirmed": "Adehone가 채팅이 열렸는지 확인하지 못했습니다. 다시 시도하기 전에 탭을 확인하세요."
+      "uncheckable": "Synapse Lab이 이 터미널에서 실행 중인 항목을 확인하지 못했습니다. 다시 시도하세요.",
+      "unconfirmed": "Synapse Lab이 채팅이 열렸는지 확인하지 못했습니다. 다시 시도하기 전에 탭을 확인하세요."
+    },
+    "textSizeSheet": {
+      "chatTitle": "Chat text",
+      "size": "Size",
+      "moreChat": "More text settings"
+    },
+    "terminalToolbar": {
+      "directionPad": "D-pad",
+      "moveDirectionPad": "Move D-pad",
+      "unlockDirectionPad": "Unlock D-pad position",
+      "lockDirectionPad": "Lock D-pad position",
+      "shortcuts": "Shortcuts",
+      "history": "History",
+      "modifierHint": "Double tap to lock. Long press for shortcuts.",
+      "showKeyboard": "Show keyboard",
+      "interrupt": "Interrupt",
+      "clearScreen": "Clear screen",
+      "searchHistory": "Search history",
+      "endInput": "End input",
+      "suspend": "Suspend",
+      "deleteWord": "Delete word"
+    },
+    "terminalHistory": {
+      "title": "History",
+      "subtitle": "항목을 탭하면 터미널로 바로 보냅니다.",
+      "clear": "Clear history",
+      "emptyTitle": "No history yet",
+      "emptyMessage": "Dictation and sent chat messages will appear here.",
+      "dictation": "Dictation",
+      "chat": "Chat",
+      "delete": "Delete",
+      "deleteEntry": "Delete entry",
+      "multilineConfirmTitle": "Send multiline entry?",
+      "multilineConfirmMessage": "이 터미널은 줄바꿈을 Enter로 처리해 각 줄을 별도 명령으로 실행할 수 있습니다.",
+      "multilineTrailingBreak": "Ends with a line break, which may press Enter.",
+      "multilineConfirmAction": "Send anyway",
+      "unbracketedBlocked": "Not sent — review multiline entry before sending"
     }
   },
   "settings": {
     "aboutScreen": {
       "openLinkFailed": "링크를 열지 못했습니다. 다시 시도하세요.",
-      "socialProfile": "Adehone X 프로필",
-      "sourceCode": "Adehone 소스 코드",
+      "socialProfile": "Synapse Lab X 프로필",
+      "sourceCode": "Synapse Lab 소스 코드",
       "tagline": "100배의 성과를 내는 개발자를 위한 오픈 소스 에이전트 IDE",
       "title": "정보",
-      "website": "Adehone 웹사이트"
+      "website": "Synapse Lab 웹사이트"
     },
     "appUpdateSettingsRows": {
       "checkFailed": "확인 실패",
@@ -4169,7 +4405,7 @@
       "lastCheckedMinutes_other": "마지막 확인: {{count}}분 전",
       "neverChecked": "확인한 적 없음",
       "upToDate": "최신 상태",
-      "updateToVersion": "Adehone {{version}} 버전으로 업데이트"
+      "updateToVersion": "Synapse Lab {{version}} 버전으로 업데이트"
     },
     "appearance": {
       "language": {
@@ -4194,7 +4430,7 @@
     },
     "browserSettingsScreen": {
       "askEachTime": "매번 묻기",
-      "desktopBrowser": "데스크톱 Adehone 브라우저",
+      "desktopBrowser": "데스크톱 Synapse Lab 브라우저",
       "loadFailed": "브라우저 설정을 불러오지 못했습니다. 다시 시도하세요.",
       "openLinks": "링크 열기",
       "askHint": "브라우저를 선택하거나 링크 복사",
@@ -4252,15 +4488,15 @@
       "needsNewerOrca": "이 휴대폰에서 알림을 받으려면 더 최신 버전이 필요합니다."
     },
     "notificationDisplayTest": {
-      "accepted": "Adehone 푸시 서비스에서 요청을 접수했습니다. 알림이 도착했는지 확인하세요.",
+      "accepted": "Synapse Lab 푸시 서비스에서 요청을 접수했습니다. 알림이 도착했는지 확인하세요.",
       "connectDesktop": "데스크톱에 연결한 후 다시 시도하세요.",
       "description": "푸시 알림 전달을 테스트하거나, 푸시를 사용할 수 없으면 로컬 알림을 테스트합니다.",
       "desktopUnreachable": "데스크톱에 연결하지 못했습니다. 다시 시도하세요.",
       "loadFailed": "페어링된 데스크톱 목록을 불러오지 못했습니다.",
       "pairDesktop": "데스크톱을 페어링한 후 다시 시도하세요.",
-      "pushServiceFailed": "Adehone 푸시 서비스를 통해 전송하지 못했습니다. 다시 시도하세요.",
-      "hostClockSkew": "{{host}}의 시계가 {{seconds}}초 어긋나 있어 Adehone 푸시 서비스가 거부했습니다. 시계를 정확한 시간으로 맞춘 후 다시 시도하세요.",
-      "hostClockSkewDuration": "{{host}}의 시계가 {{duration}} 어긋나 있어 Adehone 푸시 서비스가 거부했습니다. 시계를 정확한 시간으로 맞춘 후 다시 시도하세요.",
+      "pushServiceFailed": "Synapse Lab 푸시 서비스를 통해 전송하지 못했습니다. 다시 시도하세요.",
+      "hostClockSkew": "{{host}}의 시계가 {{seconds}}초 어긋나 있어 Synapse Lab 푸시 서비스가 거부했습니다. 시계를 정확한 시간으로 맞춘 후 다시 시도하세요.",
+      "hostClockSkewDuration": "{{host}}의 시계가 {{duration}} 어긋나 있어 Synapse Lab 푸시 서비스가 거부했습니다. 시계를 정확한 시간으로 맞춘 후 다시 시도하세요.",
       "rateLimited": "알림이 너무 많습니다. 나중에 다시 시도하세요.",
       "sendButton": "테스트 알림 보내기",
       "sendFailed": "테스트 푸시 알림을 전송하지 못했습니다.",
@@ -4270,11 +4506,11 @@
       "localTitle": "테스트 알림",
       "localBody": "이 휴대전화의 로컬 알림 테스트입니다.",
       "localScheduled": "{{reason}} 로컬 테스트를 예약했습니다. 알림을 확인하세요. 이 테스트는 표시만 확인하며 에이전트 알림 전달은 확인하지 않습니다.",
-      "disabled": "Adehone에서 알림이 꺼져 있습니다. 알림을 켜고 다시 시도하세요.",
+      "disabled": "Synapse Lab에서 알림이 꺼져 있습니다. 알림을 켜고 다시 시도하세요.",
       "osDisabled": "시스템 설정에서 알림이 꺼져 있습니다. 알림을 허용하고 다시 시도하세요.",
       "noToken": "이 휴대전화에서 사용할 수 있는 푸시 토큰이 없습니다.",
       "registrationPending": "이 데스크톱의 푸시 등록이 아직 준비되지 않았습니다. 잠시 후 다시 시도하세요.",
-      "liveFallbackScheduled": "{{reason}} 로컬 테스트를 예약했습니다. 알림을 확인하세요. Adehone가 실행 중이고 연결되어 있는 동안 실시간 알림을 받을 수 있습니다.",
+      "liveFallbackScheduled": "{{reason}} 로컬 테스트를 예약했습니다. 알림을 확인하세요. Synapse Lab이 실행 중이고 연결되어 있는 동안 실시간 알림을 받을 수 있습니다.",
       "needsNewerOrca": "푸시 알림을 받으려면 더 최신 버전이 필요합니다."
     },
     "notificationSettingsScreen": {
@@ -4318,6 +4554,7 @@
       "runsOn": "{{name}}에서 실행",
       "dictationOffFooter": "채팅과 터미널에서 타이핑 대신 말로 입력하세요.",
       "swipeToDelete": "다운로드한 모델을 삭제하려면 왼쪽으로 미세요.",
+      "hostUpdateFeature": "음성 설정을 사용하려면 더 최신 버전이 필요합니다.",
       "title": "음성",
       "toggleMode": "토글",
       "updateFailed": "업데이트하지 못했습니다."
@@ -4356,12 +4593,12 @@
         "empty": "아직 변경 사항이 없습니다."
       },
       "githubStatus": {
-        "notInstalled": "Adehone가 설치되지 않음",
+        "notInstalled": "Synapse Lab이 설치되지 않음",
         "unlinked": "연결되지 않음"
       },
       "linearStatus": {
         "unlinked": "연결되지 않음",
-        "notInstalled": "Adehone가 설치되지 않음"
+        "notInstalled": "Synapse Lab이 설치되지 않음"
       }
     },
     "sharedLinks": {
@@ -4399,8 +4636,8 @@
       "switchBranch": "브랜치 전환",
       "syncCounts": "커밋 {{behind}}개를 풀하고 {{ahead}}개를 푸시하세요.",
       "upToDate": "커밋할 항목이 없습니다. 브랜치가 최신 상태입니다.",
-      "openCommits": "커밋 보기",
-      "waitForRemoteOperation": "원격 작업이 끝나면 다시 시도하세요."
+      "waitForRemoteOperation": "원격 작업이 끝나면 다시 시도하세요.",
+      "openCommits": "커밋 보기"
     },
     "branchBaseRef": {
       "resolveFailed": "브랜치의 기준점을 확인할 수 없습니다."
@@ -4431,18 +4668,18 @@
       "commitSync": "커밋 및 동기화",
       "commitThenPullPush": "커밋한 다음 풀 및 푸시",
       "enterMessage": "커밋하려면 커밋 메시지를 입력하세요.",
-      "statusConflicts": "충돌",
-      "statusNothingStaged": "스테이징된 항목 없음",
-      "statusNeedsMessage": "메시지 필요",
-      "statusNotPublished": "게시되지 않음",
-      "statusNoBranch": "브랜치 없음",
       "linkedReviewTargetUnavailable": "연결된 리뷰 브랜치 대상을 사용할 수 없습니다",
       "prAlreadyMerged": "PR이 이미 병합되었습니다",
       "publishBranchFirstToPush": "커밋을 푸시하려면 먼저 브랜치를 게시하세요",
       "publishBranchFirstToSync": "커밋을 동기화하려면 먼저 브랜치를 게시하세요",
       "resolveConflicts": "커밋하기 전에 충돌을 해결하세요.",
       "stageFile": "커밋할 파일을 하나 이상 스테이지하세요",
-      "useCommitAndForcePush": "커밋 및 강제 푸시를 사용하세요 — 원격에는 로컬 커밋의 이전 사본만 있습니다"
+      "useCommitAndForcePush": "커밋 및 강제 푸시를 사용하세요 — 원격에는 로컬 커밋의 이전 사본만 있습니다",
+      "statusConflicts": "충돌",
+      "statusNothingStaged": "스테이징된 항목 없음",
+      "statusNeedsMessage": "메시지 필요",
+      "statusNotPublished": "게시되지 않음",
+      "statusNoBranch": "브랜치 없음"
     },
     "commitFailurePanel": {
       "fix": "수정",
@@ -4516,12 +4753,12 @@
       "loadingCommitted": "커밋된 변경 사항 로드 중…",
       "openChangedFile": "변경된 파일 {{path}} 열기",
       "openCommittedChange": "{{path}}의 커밋된 변경 사항 열기",
-      "discard": "버리기",
       "renamedFrom": "이전 경로: {{path}}",
       "stageFile": "{{path}} 스테이지",
-      "discardFile": "{{path}} 버리기",
       "unresolvedConflict": "해결되지 않은 충돌",
-      "unstageFile": "{{path}} 언스테이지"
+      "unstageFile": "{{path}} 언스테이지",
+      "discard": "버리기",
+      "discardFile": "{{path}} 버리기"
     },
     "gitHistory": {
       "days_one": "{{count}}일",
@@ -4542,9 +4779,9 @@
       "loadFailed": "기록을 불러오지 못했습니다.",
       "loadFilesFailed": "커밋 파일을 불러올 수 없습니다.",
       "noCommits": "커밋이 없습니다.",
-      "loading": "커밋 로드 중…",
       "noFileChanges": "파일 변경 사항 없음",
-      "retryFiles": "커밋 파일 다시 불러오기"
+      "retryFiles": "커밋 파일 다시 불러오기",
+      "loading": "커밋 로드 중…"
     },
     "gitStatus": {
       "conflicts": "충돌",
@@ -4640,14 +4877,14 @@
       "createFailed": "{{repo}}에 워크트리를 만들 수 없습니다.",
       "loadReposRetry": "저장소 불러오기",
       "setupChoiceTitle": "설정 없이 다시 시도할까요?",
-      "setupChoiceMessage": "Adehone가 {{repo}}의 마지막 생성 작업을 확인하지 못했습니다. 다시 시도하려면 설정 실행 여부를 정해야 합니다. 다시 시도하면 저장소의 설정을 실행하지 않고 워크트리를 만듭니다.",
+      "setupChoiceMessage": "Synapse Lab이 {{repo}}의 마지막 생성 작업을 확인하지 못했습니다. 다시 시도하려면 설정 실행 여부를 정해야 합니다. 다시 시도하면 저장소의 설정을 실행하지 않고 워크트리를 만듭니다.",
       "setupChoiceSkip": "설정 없이 다시 시도",
       "checking": "{{repo}}의 워크트리가 이미 만들어졌을 수 있습니다. 폴더를 확인하는 중…"
     },
     "prCreate": {
       "authRequired": "{{reviewLabel}} 생성 전에 인증하세요.",
       "baseNotOnRemote": "{{reviewLabel}}을(를) 생성하기 전에 기준 브랜치를 푸시하세요.",
-      "createdNotRefreshed": "{{titleLabel}}을(를) 만들었지만 Adehone가 아직 새로고침하지 못했습니다.",
+      "createdNotRefreshed": "{{titleLabel}}을(를) 만들었지만 Synapse Lab이 아직 새로고침하지 못했습니다.",
       "defaultBranch": "{{reviewLabel}}을(를) 만들기 전에 기능 브랜치로 전환하세요.",
       "detachedHead": "{{reviewLabel}}을(를) 만들기 전에 브랜치를 체크아웃하세요.",
       "dirty": "{{reviewLabel}} 생성 전에 변경 사항을 커밋하세요.",
@@ -4655,7 +4892,7 @@
       "existingNumber": "{{titleLabel}} #{{number}}이(가) 이미 열려 있습니다.",
       "existingReview": "이 브랜치에 대한 {{reviewLabel}}이(가) 이미 있습니다.",
       "forkHeadUnsupported": "이 포크에서는 {{reviewLabel}} 생성을 지원하지 않습니다.",
-      "lookupUnconfirmed": "Adehone가 이 브랜치에 {{reviewLabel}}이(가) 이미 있는지 확인하지 못했습니다. 잠시 후 다시 시도하세요.",
+      "lookupUnconfirmed": "Synapse Lab이 이 브랜치에 {{reviewLabel}}이(가) 이미 있는지 확인하지 못했습니다. 잠시 후 다시 시도하세요.",
       "needsSync": "{{reviewLabel}} 생성 전에 이 브랜치를 동기화하세요.",
       "noUpstream": "{{reviewLabel}} 생성 전에 커밋을 게시하세요.",
       "notReady": "이 브랜치는 아직 {{reviewLabel}} 생성 준비가 되지 않았습니다.",
@@ -4671,16 +4908,16 @@
       "forcePush": "강제 푸시",
       "forcePushFromDesktop": "데스크톱에서 이 PR의 브랜치를 강제 푸시하세요.",
       "publishBranch": "브랜치 게시",
+      "pull": "풀",
+      "push": "푸시",
+      "sync": "동기화",
       "commitFiles_one": "파일 {{count}}개 커밋",
       "commitFiles_other": "파일 {{count}}개 커밋",
       "pushCommits_one": "커밋 {{count}}개 푸시",
       "pushCommits_other": "커밋 {{count}}개 푸시",
       "pullCommits_one": "커밋 {{count}}개 풀",
       "pullCommits_other": "커밋 {{count}}개 풀",
-      "stageAll": "모두 스테이징",
-      "pull": "풀",
-      "push": "푸시",
-      "sync": "동기화"
+      "stageAll": "모두 스테이징"
     },
     "remoteDropdown": {
       "branchAlreadyPublished": "브랜치가 이미 게시되었습니다",
@@ -4726,6 +4963,10 @@
       "rebaseFromBase": "기준 브랜치에서 리베이스",
       "rebaseFromNamedBase": "{{baseRef}}에서 리베이스",
       "rebaseWithLatestFrom": "현재 브랜치를 {{baseRef}}의 최신 커밋으로 리베이스",
+      "sync": "동기화",
+      "tryFastForwardPull": "fast-forward 풀을 시도합니다. git에서 로컬 커밋을 거부할 수 있습니다",
+      "tryRegularPush": "일반 푸시를 시도합니다. git에서 강제 푸시가 필요할 수 있습니다",
+      "useForcePushToSync": "강제 푸시를 사용하세요 — 원격에는 로컬 커밋의 이전 사본만 있습니다",
       "statusUpToDate": "최신 상태",
       "statusSetsUpstream": "업스트림 설정",
       "statusNotPublished": "게시되지 않음",
@@ -4733,11 +4974,7 @@
       "statusMayFail": "실패할 수 있음",
       "statusPublished": "게시됨",
       "statusStashFirst": "먼저 스태시",
-      "statusReplaces": "↓{{behind}} 대체",
-      "sync": "동기화",
-      "tryFastForwardPull": "fast-forward 풀을 시도합니다. git에서 로컬 커밋을 거부할 수 있습니다",
-      "tryRegularPush": "일반 푸시를 시도합니다. git에서 강제 푸시가 필요할 수 있습니다",
-      "useForcePushToSync": "강제 푸시를 사용하세요 — 원격에는 로컬 커밋의 이전 사본만 있습니다"
+      "statusReplaces": "↓{{behind}} 대체"
     },
     "runners": {
       "actionFailed": "소스 제어 작업에 실패했습니다."
@@ -4808,7 +5045,7 @@
       "kimiSessionNotFound": "Kimi가 요청한 세션을 찾지 못했습니다. 기존 세션을 사용하거나 새 세션을 시작하세요.",
       "kimiSessionOccupied": "다른 클라이언트에서 활성 상태인 세션이므로 Kimi가 이 세션을 사용할 수 없습니다. 해당 클라이언트에서 세션을 중지하거나 클라이언트를 종료한 후 다시 시도하세요.",
       "kimiSessionOtherDirectory": "이 Kimi 세션은 다른 디렉터리에 속합니다. 해당 디렉터리에서 재개하거나 이 워크스페이스용으로 만든 세션을 사용하세요.",
-      "kimiUnreadableOutput": "Kimi가 Adehone에서 읽을 수 없는 출력을 반환했습니다. 다시 시도하세요.",
+      "kimiUnreadableOutput": "Kimi가 Synapse Lab에서 읽을 수 없는 출력을 반환했습니다. 다시 시도하세요.",
       "noBranchChanges": "요약할 브랜치 변경 사항이 없습니다.",
       "noModelForAgent": "{{label}}에서 사용할 수 있는 모델이 없습니다.",
       "noStagedChanges": "요약할 스테이징된 변경 사항이 없습니다.",
@@ -4829,7 +5066,7 @@
       "sourceControlCustomCommandEmpty": "사용자 지정 명령이 비어 있습니다. 설정 -> Git -> 소스 제어 AI에서 추가하세요.",
       "stagedChangesReadFailed": "스테이징된 변경 사항을 읽을 수 없습니다.",
       "timedOut": "생성 제한 시간({{seconds}}초)을 초과했습니다.",
-      "windowsBatchUnsafeArguments": "{{label}}은(는) 여러 줄 프롬프트를 인수로 받을 수 없는 Windows 배치 스크립트를 통해 실행됩니다. 설정에서 에이전트 실행 파일을 지정하거나, Adehone가 프롬프트를 stdin으로 보내도록 {prompt}가 없는 사용자 지정 명령을 사용하세요."
+      "windowsBatchUnsafeArguments": "{{label}}은(는) 여러 줄 프롬프트를 인수로 받을 수 없는 Windows 배치 스크립트를 통해 실행됩니다. 설정에서 에이전트 실행 파일을 지정하거나, Synapse Lab이 프롬프트를 stdin으로 보내도록 {prompt}가 없는 사용자 지정 명령을 사용하세요."
     },
     "useMobileCommitFailureRecovery": {
       "launchFailed": "에이전트를 실행하지 못했습니다."
@@ -4846,12 +5083,12 @@
       "commitFailed": "커밋 실패"
     },
     "conflictActions": {
-      "resolveFile": "{{action}}: {{path}}",
-      "needsNewerHost": "휴대전화에서 병합 충돌을 해결하려면 이 워크스페이스를 실행 중인 컴퓨터의 Adehone를 업데이트하세요.",
+      "needsNewerHost": "휴대전화에서 병합 충돌을 해결하려면 이 워크스페이스를 실행 중인 컴퓨터의 Synapse Lab을 업데이트하세요.",
       "markResolved": "해결됨으로 표시",
       "keepFile": "파일 유지",
       "keepDeletion": "삭제 유지",
-      "completeMergeFailed": "병합을 완료하지 못했습니다"
+      "completeMergeFailed": "병합을 완료하지 못했습니다",
+      "resolveFile": "{{action}}: {{path}}"
     },
     "commitDetail": {
       "copySha": "SHA 복사",
@@ -5042,11 +5279,11 @@
       "items": "항목",
       "moreFields_one": "필드 +{{count}}개",
       "moreFields_other": "필드 +{{count}}개",
-      "loading": "프로젝트 로드 중…",
-      "noMatches": "일치하는 프로젝트 항목이 없습니다.",
       "noItems": "프로젝트 항목이 없습니다.",
       "pullRequestSubtitle": "PR · {{repository}}{{number}}",
-      "linkedPullRequestsOverflow": "+{{count}}개 더"
+      "linkedPullRequestsOverflow": "+{{count}}개 더",
+      "loading": "프로젝트 로드 중…",
+      "noMatches": "일치하는 프로젝트 항목이 없습니다."
     },
     "githubProjectPickers": {
       "add": "추가",
@@ -5070,7 +5307,7 @@
       "searchProjects": "프로젝트 검색",
       "subtitle": "작업 페이지에 표시할 프로젝트 보기를 선택하세요.",
       "title": "GitHub 프로젝트",
-      "unsupportedLayout": "Adehone는 아직 이 GitHub 프로젝트 레이아웃을 지원하지 않습니다.",
+      "unsupportedLayout": "Synapse Lab은 아직 이 GitHub 프로젝트 레이아웃을 지원하지 않습니다.",
       "view": "프로젝트 보기"
     },
     "githubViewControls": {
@@ -5255,7 +5492,7 @@
       "show": "표시"
     },
     "projectDetailDrawer": {
-      "addRepositoryFromDesktop": "{{repository}}이(가) Adehone에 추가되지 않았습니다. 데스크톱 앱에서 이 저장소를 추가한 후 모바일의 작업 화면을 새로고침하세요.",
+      "addRepositoryFromDesktop": "{{repository}}이(가) Synapse Lab에 추가되지 않았습니다. 데스크톱 앱에서 이 저장소를 추가한 후 모바일의 작업 화면을 새로고침하세요.",
       "clearType": "유형 해제",
       "closeItem": "항목 닫기",
       "copyGitHubLink": "GitHub 링크 복사",
@@ -5266,7 +5503,7 @@
       "issueType": "이슈 유형",
       "loadingIssueTypes": "이슈 유형 로드 중…",
       "mergePullRequest": "PR 병합",
-      "mergeRepositoryRequirement": "병합하려면 이 저장소가 Adehone에 추가되어 있어야 합니다.",
+      "mergeRepositoryRequirement": "병합하려면 이 저장소가 Synapse Lab에 추가되어 있어야 합니다.",
       "noIssueTypes": "이 저장소에 설정된 이슈 유형이 없습니다.",
       "noType": "유형 없음",
       "openInGitHub": "GitHub에서 열기",
@@ -5274,11 +5511,11 @@
       "projectSubtitle": "GitHub 프로젝트 · {{repository}}{{itemNumber}}",
       "pullRequest": "PR",
       "reopenItem": "항목 다시 열기",
-      "repositoryNotInOrca": "Adehone에 없는 저장소",
+      "repositoryNotInOrca": "Synapse Lab에 없는 저장소",
       "status": "상태",
       "type": "유형",
       "workspaceCreationRequirement": "워크스페이스는 GitHub 이슈와 PR에서만 생성할 수 있습니다.",
-      "notInOrca": "Adehone에 없음",
+      "notInOrca": "Synapse Lab에 없음",
       "cloneTo": "{{host}}에 복제",
       "chooseItsFolder": "폴더 선택…"
     },
@@ -5462,7 +5699,8 @@
       "trustFailed": "설정 스크립트 신뢰 설정에 실패했습니다."
     },
     "worktreeCreateRetry": {
-      "createFailed": "워크스페이스를 생성하지 못했습니다."
+      "createFailed": "워크스페이스를 생성하지 못했습니다.",
+      "hostBusy": "이 호스트가 혼잡합니다. 잠시 후 다시 시도하세요."
     },
     "jiraConnect": {
       "title": "Jira 연결",
@@ -5472,11 +5710,15 @@
       "storageHint": "토큰은 이 호스트에 저장되며 OS가 지원하면 암호화됩니다.",
       "createToken": "API 토큰 만들기",
       "failed": "연결 실패",
-      "serverNeedsUpdate": "이 서버는 먼저 Adehone 업데이트가 필요합니다. 대신 Adehone 데스크톱에서 Jira를 연결하세요."
+      "serverNeedsUpdate": "이 서버는 먼저 Synapse Lab 업데이트가 필요합니다. 대신 Synapse Lab 데스크톱에서 Jira를 연결하세요."
     },
     "github": {
       "needsNewerOrca": "GitHub 항목을 편집하려면 더 최신 버전이 필요합니다.",
       "repositoryServer": "이 저장소를 실행하는 서버"
+    },
+    "trackerAccount": {
+      "destinationChanged": "이 계정을 저장하는 컴퓨터가 변경되었습니다. 새 대상을 확인하려면 설정을 다시 여세요.",
+      "destinationUnconfirmed": "이 계정을 저장할 컴퓨터를 확인할 수 없습니다. 다시 연결한 다음 다시 시도하세요."
     }
   },
   "terminal": {
@@ -5521,9 +5763,6 @@
     }
   },
   "webShell": {
-    "downloadProgress": {
-      "megabytes": "{{total}}MB 중 {{received}}MB"
-    },
     "shellStateScreen": {
       "checkingHost": "호스트 확인 중",
       "connectToDownload": "최신 앱을 다운로드하려면 이 호스트에 연결하세요.",
@@ -5533,19 +5772,35 @@
       "downloadingLatestApp": "최신 앱 다운로드 중",
       "hostProfileUnreadable": "기기에서 이 호스트 정보를 읽지 못했습니다. 다시 시도하세요.",
       "isolationUnavailable": "이 기기의 WebView 버전이 너무 오래되어 워크스페이스를 안전하게 열 수 없습니다.",
-      "isolationUnavailableAndroid": "Adehone를 사용하려면 버전 101 이상의 Android System WebView 또는 Chrome이 필요합니다. Play 스토어에서 업데이트하거나 개발자 옵션 > WebView 구현에서 더 최신 버전을 선택하세요.",
+      "isolationUnavailableAndroid": "Orca를 사용하려면 버전 99 이상의 Android System WebView 또는 Chrome이 필요합니다. Play 스토어에서 업데이트하거나 개발자 옵션 > WebView 구현에서 더 최신 버전을 선택하세요.",
       "webViewInUse": "이 기기의 WebView는 {{name}} {{version}}입니다.",
       "openingWorkspace": "워크스페이스 여는 중",
       "renderProcessGone": "워크스페이스가 응답하지 않습니다.",
       "statusUnreadable": "이 호스트의 상태를 읽지 못했습니다. 뒤로 돌아가 다시 열어 보세요.",
-      "tryAgain": "다시 시도"
+      "tryAgain": "다시 시도",
+      "sameBuildFailed": "컴퓨터에서 여전히 같은 앱 빌드를 제공하고 있습니다. 컴퓨터에서 Orca를 업데이트하거나 진단을 확인하세요.",
+      "generationUnreadableDetail": "캐시된 앱 파일을 읽을 수 없습니다.",
+      "pageFaultDetail": "앱을 여는 중 오류가 발생했습니다.",
+      "documentLoadTimeoutDetail": "앱을 불러오는 데 시간이 너무 오래 걸렸습니다.",
+      "pageReadyTimeoutDetail": "앱을 불러왔지만 시작을 완료하지 못했습니다.",
+      "documentLoadFailedDetail": "페이지를 불러올 수 없습니다.",
+      "diagnostics": "진단"
+    },
+    "downloadProgress": {
+      "megabytes": "{{total}}MB 중 {{received}}MB"
     },
     "pageRouteUnavailable": {
-      "updateTitle": "Adehone 업데이트",
-      "updateMessage": "이 화면을 사용하려면 휴대폰 또는 {{host}}의 Adehone를 최신 버전으로 업데이트해야 합니다.",
-      "updateMessageNoHost": "이 화면을 사용하려면 Adehone를 최신 버전으로 업데이트해야 합니다.",
+      "updateTitle": "Synapse Lab 업데이트",
+      "updateMessage": "이 화면을 사용하려면 휴대폰 또는 {{host}}의 Synapse Lab을 최신 버전으로 업데이트해야 합니다.",
+      "updateMessageNoHost": "이 화면을 사용하려면 Synapse Lab을 최신 버전으로 업데이트해야 합니다.",
       "serverTitle": "이 서버에 연결할 수 없음",
-      "serverMessage": "휴대폰에서 {{host}}을(를) 통해 이 워크스페이스의 서버에 연결할 수 없습니다."
+      "serverMessage": "휴대폰에서 {{host}}을(를) 통해 이 워크스페이스의 서버에 연결할 수 없습니다.",
+      "updateFeature": "이 화면을 사용하려면 더 최신 버전이 필요합니다."
+    },
+    "iosTooOld": {
+      "update": "Orca를 사용하려면 iOS {{version}} 이상이 필요합니다. 설정 > 일반 > 소프트웨어 업데이트에서 업데이트하세요.",
+      "cannotUpdate": "Orca를 사용하려면 iOS {{version}} 이상이 필요하지만 이 기기에는 설치할 수 없습니다.",
+      "noUpdateOffered": "업데이트가 표시되지 않으면 이 기기에서는 Orca를 실행할 수 없습니다."
     }
   },
   "workspace": {
@@ -5553,7 +5808,6 @@
       "automaticName": "자동 이름",
       "existing": "기존 브랜치",
       "existingHint": "새 커밋이 이 브랜치에 추가됩니다.",
-      "hostUpdateRequired": "브랜치를 재사용하거나 별도의 브랜치를 명시적으로 생성하려면 워크스페이스 호스트의 Adehone를 업데이트하세요.",
       "newHint": "새 로컬 브랜치 만들기",
       "newName": "새 브랜치 이름",
       "title": "이 워크트리의 브랜치"
@@ -5568,7 +5822,6 @@
       "days_one": "{{count}}일",
       "days_other": "{{count}}일",
       "done": "완료",
-      "permission": "확인 필요",
       "failed": "실패",
       "hours_one": "{{count}}시간",
       "hours_other": "{{count}}시간",
@@ -5582,14 +5835,16 @@
       "unconfirmed": "확인하지 못함",
       "unverifiable": "최근 업데이트 없음",
       "waiting": "입력 대기 중",
-      "working": "작업 중"
+      "working": "작업 중",
+      "permission": "확인 필요"
     },
     "hostWorkspaceListStates": {
-      "checkHost": "컴퓨터가 절전 모드가 아니며 Adehone가 실행 중인지 확인하세요.",
+      "checkHost": "컴퓨터가 절전 모드가 아니며 Synapse Lab이 실행 중인지 확인하세요.",
       "empty": "워크스페이스가 없습니다.",
+      "tapPlusToStart": "+를 눌러 시작하세요",
       "loadFailed": "이 호스트에서 워크스페이스를 불러오지 못했습니다.",
       "pairingRefused": "페어링이 거부되었습니다",
-      "pairAgain": "컴퓨터의 Adehone에서 다시 페어링하세요.",
+      "pairAgain": "컴퓨터의 Synapse Lab에서 다시 페어링하세요.",
       "clearFilters": "필터 지우기",
       "noFilterMatches": "필터에 맞는 워크스페이스가 없습니다.",
       "reopen": "업데이트하려면 다시 여세요",
@@ -5648,6 +5903,7 @@
       "trigger": "트리거",
       "output": "출력",
       "noOutput": "볼 수 있는 출력이 없습니다.",
+      "outputTruncated": "Output truncated by host",
       "loadingRuns": "실행 로드 중…",
       "loading": "로드 중…",
       "hourly": "매시간",
@@ -5680,8 +5936,6 @@
       "theOriginalAgentPaneIsNoLongerAvailableToOpenSavedOutputRemainsHere": "원래 에이전트 창을 더 이상 열 수 없습니다. 저장된 출력은 여기에 유지됩니다.",
       "allRuns": "모든 실행",
       "scheduledFor": "예약 시간",
-      "capturedTruncated": "캡처: {{date}} · 호스트가 출력을 잘랐습니다",
-      "capturedDate": "캡처: {{date}}",
       "openAgent": "에이전트 열기",
       "retryHistory": "기록 다시 불러오기",
       "fullOutputUnavailable": "전체 출력을 불러오지 못했습니다.",
@@ -5709,7 +5963,7 @@
       "invalidDestination": "이 관리 주체에서 해당 호스트를 더 이상 사용할 수 없습니다. 호스트를 선택하고 다시 시도하세요.",
       "agentDiscoveryUnavailable": "이 프로젝트 호스트에서 에이전트 검색을 사용할 수 없습니다. 저장된 선택은 유지됩니다.",
       "agentVerificationUnavailable": "이 호스트는 이 프로젝트의 에이전트를 확인할 수 없습니다. 호스트를 업데이트하고 다시 시도하세요.",
-      "hostUnavailable": "이 호스트에서 자동화를 사용할 수 없습니다. 해당 호스트의 Adehone를 업데이트하고 다시 연결하세요.",
+      "hostUnavailable": "이 호스트에서 자동화를 사용할 수 없습니다. 해당 호스트의 Synapse Lab을 업데이트하고 다시 연결하세요.",
       "hostUnreachable": "이 호스트에 연결하지 못했습니다. 다시 연결한 후 새로 고쳐 현재 상태를 확인하세요.",
       "actionFailed": "호스트에서 이 작업을 완료하지 못했습니다. 새로 고친 후 다시 시도하세요.",
       "dispatched": "전송됨",
@@ -5738,7 +5992,9 @@
       "advanced": "고급",
       "none": "없음",
       "catchUpNever": "안 함",
+      "catchUpHours_one": "{{count}}시간 이내",
       "catchUpHours_other": "{{count}}시간 이내",
+      "catchUpMinutes_one": "{{count}}분 이내",
       "catchUpMinutes_other": "{{count}}분 이내",
       "timeoutMinutes": "{{count}}분",
       "timeoutSeconds": "{{count}}초",
@@ -5784,19 +6040,19 @@
       "workspaceHostAmbiguous": "작업 공간이 여러 호스트에 걸쳐 있어 소유자를 하나로 정할 수 없습니다."
     },
     "runFailures": {
-      "noDispatchHost": "자동화를 시작할 수 있는 Adehone 창이 없었습니다.",
-      "unevaluableSchedule": "Adehone가 이 자동화를 평가할 수 없어 이번 실행을 건너뛰었습니다.",
+      "noDispatchHost": "자동화를 시작할 수 있는 Synapse Lab 창이 없었습니다.",
+      "unevaluableSchedule": "Synapse Lab이 이 자동화를 평가할 수 없어 이번 실행을 건너뛰었습니다.",
       "noRunnableHost": "이 자동화에는 실행할 호스트가 없습니다.",
-      "wslMoveInProgress": "이 자동화의 프로젝트를 WSL 호스트로 옮기는 중이어서 Adehone가 이번 실행을 건너뛰었습니다. 이동이 끝나면 실행이 재개됩니다.",
-      "wslMoveOwnedByHost": "이 자동화의 프로젝트는 이제 WSL 호스트에서 실행되며, 해당 호스트가 그곳에서 이 자동화를 실행합니다. Adehone는 더 이상 이 로컬 사본을 실행하지 않습니다.",
+      "wslMoveInProgress": "이 자동화의 프로젝트를 WSL 호스트로 옮기는 중이어서 Synapse Lab이 이번 실행을 건너뛰었습니다. 이동이 끝나면 실행이 재개됩니다.",
+      "wslMoveOwnedByHost": "이 자동화의 프로젝트는 이제 WSL 호스트에서 실행되며, 해당 호스트가 그곳에서 이 자동화를 실행합니다. Synapse Lab은 더 이상 이 로컬 사본을 실행하지 않습니다.",
       "managedHostServer": "{{host}}(으)로 마이그레이션 필요",
-      "missedGraceWindow": "Adehone가 다시 확인했을 때 이 실행을 보충할 수 있는 유예 시간이 이미 지나 있었습니다.",
+      "missedGraceWindow": "Synapse Lab이 다시 확인했을 때 이 실행을 보충할 수 있는 유예 시간이 이미 지나 있었습니다.",
       "targetMissing": "자동화 호스트가 더 이상 등록되어 있지 않아 이 자동화를 실행할 곳이 없습니다.",
       "targetReplaced": "자동화 호스트가 제거된 후 다시 등록되었으므로, 이 자동화를 실행하려면 다시 연결해야 합니다.",
-      "workspaceHostAmbiguous": "자동화 워크스페이스가 여러 호스트에 걸쳐 있어 Adehone가 어느 호스트에서 실행해야 할지 판단할 수 없습니다.",
-      "legacyTwinHosts": "이 자동화는 Adehone가 실행 호스트를 기록하기 전에 저장되었으며, 프로젝트가 여러 호스트에 있습니다. 자동화를 열고 실행할 호스트를 선택하세요.",
+      "workspaceHostAmbiguous": "자동화 워크스페이스가 여러 호스트에 걸쳐 있어 Synapse Lab이 어느 호스트에서 실행해야 할지 판단할 수 없습니다.",
+      "legacyTwinHosts": "이 자동화는 Synapse Lab이 실행 호스트를 기록하기 전에 저장되었으며, 프로젝트가 여러 호스트에 있습니다. 자동화를 열고 실행할 호스트를 선택하세요.",
       "targetUnavailable": "자동화 실행 대상을 더 이상 사용할 수 없습니다.",
-      "remoteSchedulingUnavailable": "이 Adehone 클라이언트에서는 아직 원격 서버의 자동화 예약을 사용할 수 없습니다. 원격 서버에서 이 자동화를 실행하거나, 영속적인 원격 예약 기능이 제공되면 Adehone를 업데이트하세요.",
+      "remoteSchedulingUnavailable": "이 Synapse Lab 클라이언트에서는 아직 원격 서버의 자동화 예약을 사용할 수 없습니다. 원격 서버에서 이 자동화를 실행하거나, 영속적인 원격 예약 기능이 제공되면 Synapse Lab을 업데이트하세요.",
       "projectSetupMissing": "선택한 자동화 호스트에 프로젝트가 더 이상 설정되어 있지 않습니다.",
       "targetSetupMismatch": "자동화 실행 대상이 프로젝트에서 선택한 호스트 설정과 더 이상 일치하지 않습니다.",
       "repoUnavailable": "선택한 자동화 호스트의 저장소를 더 이상 사용할 수 없습니다.",
@@ -5808,7 +6064,7 @@
       "agentNeverStarted": "프롬프트를 제출한 후 자동화 에이전트가 시작되지 않았습니다.",
       "agentNoCompletion": "자동화 에이전트가 완료를 보고하지 않았습니다.",
       "agentInterrupted": "에이전트가 이번 실행을 마치기 전에 중단되었습니다.",
-      "watchTimedOut": "완료 신호 없이 6시간이 지나 Adehone가 이 실행의 모니터링을 중단했습니다.",
+      "watchTimedOut": "완료 신호 없이 6시간이 지나 Synapse Lab이 이 실행의 모니터링을 중단했습니다.",
       "projectSetupState": {
         "notSetUp": "선택한 자동화 호스트에 프로젝트가 설정되어 있지 않습니다.",
         "settingUp": "선택한 자동화 호스트에서 아직 프로젝트를 설정 중입니다.",
@@ -5816,11 +6072,17 @@
         "unsupported": "선택한 자동화 호스트가 이 프로젝트를 지원하지 않습니다."
       },
       "wslDistroStopped": "WSL 배포판 {{distro}}이(가) 중지되어 있어 이 예약 실행에서 시작하지 않았습니다. 배포판을 시작하거나 지금 실행을 사용하세요. 실행 중인 동안에는 이후 실행이 진행됩니다.",
-      "botsOff": "설정에서 봇이 꺼져 있어 Adehone가 이 실행을 건너뛰었습니다.",
-      "botsOffByTeam": "팀에서 봇을 꺼 두어 Adehone가 이 실행을 건너뛰었습니다.",
+      "botsOff": "설정에서 봇이 꺼져 있어 Synapse Lab이 이 실행을 건너뛰었습니다.",
+      "botsOffByTeam": "팀에서 봇을 꺼 두어 Synapse Lab이 이 실행을 건너뛰었습니다.",
       "botMissing": "이 자동화를 실행하는 봇이 더 이상 존재하지 않습니다.",
       "botFolderMissing": "봇의 폴더를 더 이상 사용할 수 없습니다.",
-      "botPaused": "{{bot}}이(가) 일시 중지되어 Adehone가 이 실행을 건너뛰었습니다."
+      "botPaused": "{{bot}}이(가) 일시 중지되어 Orca가 이 실행을 건너뛰었습니다.",
+      "earlierRunQueued": "이전 예약 실행이 아직 시작을 기다리고 있어 Orca가 이 실행을 건너뛰었습니다.",
+      "precheckDidNotExit": "사전 검사가 {{seconds}}초 안에 끝나지 않았습니다.",
+      "newWorkspaceDidNotStart": "새 워크스페이스와 에이전트가 {{seconds}}초 안에 시작되지 않았습니다.",
+      "chatDidNotTakeRun": "에이전트의 채팅이 {{seconds}}초 안에 이 실행을 받지 않았습니다.",
+      "terminalDidNotStart": "에이전트의 터미널이 {{seconds}}초 안에 시작되지 않았습니다.",
+      "runCancelled": "Orca가 완료를 확인하기 전에 취소되었습니다."
     },
     "botTarget": {
       "fieldLabel": "봇 또는 프로젝트",
@@ -5974,7 +6236,7 @@
             "cursor": {
               "expired": {
                 "label": "로그인 만료",
-                "message": "Adehone가 실행 중인 컴퓨터의 터미널에서 cursor-agent login을 실행한 뒤 사용량을 다시 시도하세요."
+                "message": "Synapse Lab이 실행 중인 컴퓨터의 터미널에서 cursor-agent login을 실행한 뒤 사용량을 다시 시도하세요."
               }
             },
             "usage": {
@@ -5985,14 +6247,19 @@
             "7ad719c4bf": "제한됨",
             "e740f92596": "새로 고침 실패",
             "2c35eca8d4": "사용량을 가져올 수 없습니다.",
-            "d1b7f509ac": "Adehone를 실행하는 컴퓨터의 터미널에서 grok을 실행하고 시작될 때까지 기다리세요. 메시지가 표시되면 로그인을 완료한 후 사용량 조회를 다시 시도하세요. 채팅 메시지를 보낼 필요는 없습니다.",
-            "a37e8c15d4": "Adehone를 실행하는 컴퓨터의 터미널에서 kimi를 실행하고 시작될 때까지 기다린 후 사용량 조회를 다시 시도하세요.",
+            "d1b7f509ac": "Synapse Lab을 실행하는 컴퓨터의 터미널에서 grok을 실행하고 시작될 때까지 기다리세요. 메시지가 표시되면 로그인을 완료한 후 사용량 조회를 다시 시도하세요. 채팅 메시지를 보낼 필요는 없습니다.",
+            "a37e8c15d4": "Synapse Lab을 실행하는 컴퓨터의 터미널에서 kimi를 실행하고 시작될 때까지 기다린 후 사용량 조회를 다시 시도하세요.",
             "3d3c9c0c1f": "실시간 Claude 터미널이 자격 증명을 교체한 후 Claude 사용량이 새로 고쳐집니다.",
             "42fdd4da1d": "Claude 로그인을 새로 고치는 중입니다. 에이전트 세션은 여전히 로그인되어 있을 수 있습니다.",
             "c06c1d215d": "네트워크 요청 실패로 Claude 사용량을 새로 고칠 수 없습니다.",
             "cabdc2a9e0": "Claude 로그인 자격 증명을 읽을 수 없습니다.",
             "a7517cccb6": "현재 Claude 사용량을 사용할 수 없습니다.",
-            "8418ec448d": "{{value0}} 사용량을 새로 고칠 수 없습니다. 에이전트 세션은 여전히 로그인되어 있을 수 있습니다."
+            "8418ec448d": "{{value0}} 사용량을 새로 고칠 수 없습니다. 에이전트 세션은 여전히 로그인되어 있을 수 있습니다.",
+            "deepseek": {
+              "expired": {
+                "apiKey": "DeepSeek API key was rejected. Replace it in Settings."
+              }
+            }
           },
           "StatusBar": {
             "c676918adc": "시스템 기본값"
@@ -6022,13 +6289,15 @@
           "kimiCredentialsMissingToken": "Kimi 자격 증명 파일에 액세스 토큰이 없습니다",
           "kimiQuotaWindowsMissing": "Kimi 사용량 응답에 할당량 구간이 없습니다",
           "wslKimiHomeUnavailable": "{{distro}}의 WSL Kimi 홈을 사용할 수 없습니다",
-          "kimiSessionExpired": "Kimi 세션이 만료되었습니다. kimi를 실행한 뒤 사용량을 다시 확인하세요. 실행 위치: {{where}}",
+          "kimiSessionExpiredLocal": "Kimi 세션이 만료되었습니다. Orca가 실행 중인 컴퓨터에서 kimi를 실행한 뒤 사용량을 다시 확인하세요.",
+          "kimiSessionExpiredWsl": "Kimi 세션이 만료되었습니다. WSL({{distro}})에서 kimi를 실행한 뒤 사용량을 다시 확인하세요.",
+          "kimiSessionExpiredWslDefault": "Kimi 세션이 만료되었습니다. 기본 WSL 배포판에서 kimi를 실행한 뒤 사용량을 다시 확인하세요.",
           "kimiUsageUnauthorizedHttp": "Kimi 사용량 요청이 승인되지 않았습니다 (HTTP {{status}})",
           "kimiUsageFailedHttp": "Kimi 사용량 요청에 실패했습니다 (HTTP {{status}})",
           "grokNotSignedIn": "Grok에 로그인하지 않았습니다. grok login을 실행하세요",
           "grokAuthInvalid": "Grok 인증 파일이 올바르지 않습니다",
           "grokAuthUnreadable": "Grok 인증 파일을 읽을 수 없습니다",
-          "grokSignInExpired": "Grok 로그인이 만료되었습니다. Adehone가 실행 중인 컴퓨터에서 grok을 실행하고, 요청하면 로그인하세요. 채팅 메시지는 보내지 않아도 됩니다.",
+          "grokSignInExpired": "Grok 로그인이 만료되었습니다. Synapse Lab이 실행 중인 컴퓨터에서 grok을 실행하고, 요청하면 로그인하세요. 채팅 메시지는 보내지 않아도 됩니다.",
           "grokBillingConfigMissing": "Grok 결제 응답에 설정이 없습니다",
           "grokBillingUsageMissing": "Grok 결제 응답에 크레딧 사용량이 없습니다",
           "grokUsageUnauthorizedHttp": "Grok 사용량 요청이 승인되지 않았습니다 (HTTP {{status}})",
@@ -6058,6 +6327,7 @@
           "kimiCredentialsUnreadable": "Kimi 자격 증명을 읽을 수 없습니다",
           "kimiUsageRequestFailed": "Kimi 사용량 요청에 실패했습니다",
           "grokUsageRequestFailed": "Grok 사용량 요청에 실패했습니다",
+          "grokBuild2UsageUnsupported": "Grok Build 2.0으로 로그인한 경우 아직 Grok 사용량을 확인할 수 없습니다",
           "rpcTimeout": "RPC 시간 초과",
           "rpcFailed": "RPC 실패",
           "signInWithChatgpt": "ChatGPT로 로그인",
@@ -6073,7 +6343,14 @@
           "codexResetIdempotencyRequired": "Codex 초기화에는 멱등성 키가 필요합니다",
           "noSubscriptionApiKeyBilling": "구독 플랜 없음 — API 키 과금",
           "claudeWaitingCredentialRotate": "실행 중인 Claude 터미널이 자격 증명을 교체할 때까지 Claude 사용량 새로 고침을 기다립니다.",
-          "unknown": "알 수 없는 오류"
+          "unknown": "알 수 없는 오류",
+          "geminiOauthDisabled": "Gemini CLI OAuth is disabled in settings",
+          "geminiCredentialsNotFound": "Gemini CLI credentials not found",
+          "geminiProjectIdNotFound": "Gemini project ID not found",
+          "tokenRefreshFailed": "Token refresh failed",
+          "quotaFetchFailed": "Quota fetch failed ({{status}})",
+          "geminiProjectIdLoadFailed": "Failed to load Gemini project ID (HTTP {{status}})",
+          "geminiProjectIdMissingInResponse": "Gemini project ID not found in API response"
         }
       },
       "codex": {
@@ -6101,7 +6378,8 @@
       "showWorkers": "{{workers}} 표시",
       "pairComputer": "여기에서 에이전트를 보려면 컴퓨터를 페어링하세요.",
       "noComputerTitle": "연결된 컴퓨터 없음",
-      "noComputerBody": "컴퓨터가 연결되면 에이전트가 여기에 표시됩니다."
+      "noComputerBody": "컴퓨터가 연결되면 에이전트가 여기에 표시됩니다.",
+      "loading": "에이전트 불러오는 중…"
     },
     "actions": {
       "offlineHint": "이 에이전트의 데스크톱이 오프라인입니다.",
@@ -6134,6 +6412,7 @@
     },
     "sections": {
       "needsYou": "확인 필요",
+      "failed": "실패",
       "working": "작업 중",
       "done": "완료",
       "offline": "오프라인",
@@ -6149,7 +6428,7 @@
       "clear": "지우기"
     },
     "activity": {
-      "needsWindow": "업데이트하지 못했습니다. {{desktop}}에서 Adehone를 여세요.",
+      "needsWindow": "업데이트하지 못했습니다. {{desktop}}에서 Synapse Lab을 여세요.",
       "failed": "에이전트 목록을 업데이트하지 못했습니다."
     },
     "filterSheet": {
@@ -6170,13 +6449,16 @@
       "showPausedAction": "일시 중지된 봇 보기"
     },
     "list": {
-      "updateOrcaOn": "{{host}}의 Adehone 업데이트",
+      "updateOrcaOn": "{{host}}의 Synapse Lab 업데이트",
       "cantReach": "{{host}}에 연결할 수 없습니다. 다시 연결되면 봇이 표시됩니다.",
       "noBotsYet": "아직 봇이 없습니다.",
       "offline": "오프라인",
       "offEnd": "{{host}}에서 봇이 꺼져 있습니다.",
       "readFailed": "{{host}}의 봇을 불러오지 못했습니다.",
-      "updateToSee": "봇을 보려면 {{host}}의 Adehone를 업데이트하세요."
+      "updateToSee": "봇을 보려면 {{host}}의 Orca를 업데이트하세요.",
+      "showMore": "{{count}}개 더 보기",
+      "showMoreBots_one": "봇 {{count}}개 더 보기",
+      "showMoreBots_other": "봇 {{count}}개 더 보기"
     },
     "chat": {
       "nothingToReport": "보고할 내용 없음",
@@ -6195,9 +6477,10 @@
     },
     "host": {
       "errors": {
-        "signedOut": "{{service}}을(를) 연결하려면 {{host}}에서 Adehone Cloud에 로그인하세요.",
-        "accountChanged": "{{host}}의 Adehone 로그인이 변경되었습니다. 다시 시작하세요.",
-        "notRouted": "{{host}}에서는 {{service}} 페이지를 Adehone 브라우저에서 열어야 합니다. {{host}}을(를) 다시 연결한 다음 다시 시작하세요."
+        "signedOut": "{{service}}을(를) 연결하려면 {{host}}에서 Synapse Lab Cloud에 로그인하세요.",
+        "accountChanged": "{{host}}의 Synapse Lab 로그인이 변경되었습니다. 다시 시작하세요.",
+        "notRouted": "{{host}}에서는 {{service}} 페이지를 Synapse Lab 브라우저에서 열어야 합니다. {{host}}을(를) 다시 연결한 다음 다시 시작하세요.",
+        "updateMobile": "Update Synapse Lab Mobile to connect {{service}} from this phone."
       }
     },
     "cloudSignIn": {
@@ -6233,6 +6516,7 @@
     "homeFile": {
       "offline": "{{host}}이(가) 다시 연결되면 {{file}}이(가) 열립니다.",
       "retry": "다시 시도",
+      "readFailed": "{{name}}을(를) 읽을 수 없습니다",
       "reading": "{{file}} 읽는 중…"
     },
     "soul": {
@@ -6260,7 +6544,7 @@
       "search": "프로젝트 검색",
       "noMatch": "검색과 일치하는 프로젝트가 없습니다.",
       "remoteShort": "다른 호스트에 있음",
-      "missingShort": "더 이상 Adehone에 없음",
+      "missingShort": "더 이상 Synapse Lab에 없음",
       "remove": "제거",
       "removeProject": "{{project}} 제거"
     },
@@ -6271,7 +6555,7 @@
       "tidyUp": "정리"
     },
     "link": {
-      "updateOrca": "Adehone 업데이트",
+      "updateOrca": "Synapse Lab 업데이트",
       "openRequestFailed": "요청을 열 수 없습니다",
       "botNotFound": "봇을 찾을 수 없습니다",
       "openOn": "{{name}}을(를) 열 컴퓨터",
@@ -6279,16 +6563,26 @@
       "pairRequired": "이 링크를 열려면 이 휴대폰을 컴퓨터와 페어링한 다음 링크를 다시 여세요.",
       "pairAction": "컴퓨터 페어링",
       "openFailed": "이 링크를 열 수 없습니다",
-      "ambiguous": "이 bot은 {{names}}에 있습니다. 원하는 컴퓨터의 Adehone에서 채팅을 여세요.",
+      "ambiguous": "이 bot은 {{names}}에 있습니다. 원하는 컴퓨터의 Orca에서 채팅을 여세요.",
+      "ambiguousUnnamed": "이 bot은 여러 컴퓨터에 있습니다. 원하는 컴퓨터의 Orca에서 채팅을 여세요.",
       "computer": "사용자의 컴퓨터",
-      "updateNeeded": "이 링크를 열려면 {{names}}에서 Adehone를 업데이트하세요.",
-      "unreachable": "{{names}}에 연결할 수 없습니다. 컴퓨터 중 하나에서 Adehone가 실행 중인지 확인한 다음 다시 시도하세요.",
+      "updateNeeded": "이 링크를 열려면 {{names}}에서 Orca를 업데이트하세요.",
+      "updateNeededUnnamed": "이 링크를 열려면 사용자의 컴퓨터에서 Orca를 업데이트하세요.",
+      "unreachable": "{{names}}에 연결할 수 없습니다. 컴퓨터 중 하나에서 Orca가 실행 중인지 확인한 다음 다시 시도하세요.",
+      "unreachableUnnamed": "사용자의 컴퓨터에 연결할 수 없습니다. 해당 컴퓨터에서 Orca가 실행 중인지 확인한 다음 다시 시도하세요.",
+      "unreachableUnnamedMany": "사용자의 컴퓨터에 연결할 수 없습니다. 컴퓨터 중 하나에서 Orca가 실행 중인지 확인한 다음 다시 시도하세요.",
       "missing": "페어링된 컴퓨터에 이 bot이 없습니다.",
       "offline": "{{name}}이(가) 오프라인입니다. 다시 연결되면 링크를 다시 여세요.",
+      "offlineUnnamed": "사용자의 컴퓨터가 오프라인입니다. 다시 연결되면 링크를 다시 여세요.",
       "chatOpenFailed": "{{name}}에서 이 채팅을 열 수 없습니다. 링크를 다시 시도하세요.",
-      "unreachableSingle": "{{name}}에 연결할 수 없습니다. 해당 컴퓨터에서 Adehone가 실행 중인지 확인한 다음 다시 시도하세요.",
-      "workspaceDeleted": "이 채팅의 작업 공간이 {{name}}에서 삭제되었습니다.",
-      "needsNewerOrca": "이 링크를 열려면 더 최신 버전이 필요합니다."
+      "chatOpenFailedUnnamed": "사용자의 컴퓨터에서 이 채팅을 열 수 없습니다. 링크를 다시 시도하세요.",
+      "unreachableSingle": "{{name}}에 연결할 수 없습니다. 해당 컴퓨터에서 Orca가 실행 중인지 확인한 다음 다시 시도하세요.",
+      "workspaceUnavailable": "이 채팅의 작업 공간을 {{name}}에서 더 이상 사용할 수 없습니다.",
+      "workspaceUnavailableUnnamed": "이 채팅의 작업 공간을 사용자의 컴퓨터에서 더 이상 사용할 수 없습니다.",
+      "needsNewerOrca": "이 링크를 열려면 더 최신 버전이 필요합니다.",
+      "itemNotOpened": "열 수 없습니다",
+      "itemNotOwner": "이 작업은 소유자의 Orca에서 추적됩니다. 에이전트의 소유자만 열 수 있습니다.",
+      "itemMissing": "해당 항목이 이 컴퓨터에 없습니다."
     },
     "activity": {
       "loading": "활동 불러오는 중…",
@@ -6303,10 +6597,11 @@
         "rateLimited": "시도 횟수가 너무 많습니다. 1분 뒤에 다시 시도하세요.",
         "slackUnavailable": "Slack이 응답하지 않았습니다. 다시 시도하세요.",
         "slackRefused": "Slack이 앱 설정을 거부했습니다.",
-        "unknownBot": "Adehone Cloud에 아직 이 봇이 등록되지 않았습니다. 1분 뒤에 다시 시도하세요.",
+        "slackRefusedReason": "Slack이 앱 설정을 거부했습니다: {{reason}}",
+        "unknownBot": "Synapse Lab Cloud에 아직 이 봇이 등록되지 않았습니다. 1분 뒤에 다시 시도하세요.",
         "wrongWorkspace": "이 봇의 Slack 앱은 다른 워크스페이스에 있습니다. 먼저 Slack에서 제거하세요.",
         "notInstalled": "먼저 이 봇을 Slack에 추가하세요.",
-        "unreachable": "Adehone Cloud에 연결할 수 없습니다. 인터넷 연결을 확인하고 다시 시도하세요."
+        "unreachable": "Synapse Lab Cloud에 연결할 수 없습니다. 인터넷 연결을 확인하고 다시 시도하세요."
       },
       "setup": {
         "checking": "Slack 확인 중…",
@@ -6319,11 +6614,13 @@
         "createShort": "생성",
         "settingUp": "Slack 앱을 설정하는 중…",
         "readyTitle": "Slack 앱이 준비되었습니다",
+        "prepare": "Continue to set up this bot’s Slack app, then approve it in Slack.",
+        "continue": "Continue setup",
         "readyDetail": "Slack에서 승인하면 완료됩니다. 워크스페이스에서 새 앱에 관리자 승인이 필요하면, 관리자가 승인한 뒤 {{name}}이(가) 참여합니다.",
         "approve": "Slack에서 승인",
         "waiting": "Slack을 기다리는 중…",
         "newLink": "새 링크 받기",
-        "uncertain": "Slack에 Adehone가 사용할 수 없는 {{name}} 앱이 만들어졌을 수 있습니다. Slack 앱 설정에 그 앱이 있으면 삭제한 다음 다시 설정하세요.",
+        "uncertain": "Slack에 Synapse Lab이 사용할 수 없는 {{name}} 앱이 만들어졌을 수 있습니다. Slack 앱 설정에 그 앱이 있으면 삭제한 다음 다시 설정하세요.",
         "uncertainChecked": "Slack을 확인했습니다. 그런 앱이 없거나 삭제했습니다",
         "again": "다시 설정",
         "tryIt": "아무 채널이나 DM에서 사용해 보세요",
@@ -6353,10 +6650,10 @@
       "postAs": {
         "title": "게시 이름",
         "changeOn": "{{host}}에서 변경하세요",
-        "orcaUser": "Adehone 사용자",
-        "viaOrca": "{{name}} (Adehone 경유)",
+        "orcaUser": "Synapse Lab 사용자",
+        "viaOrca": "{{name}} (Synapse Lab 경유)",
         "sample": "그다음에 배포해 주세요",
-        "linePlain": "Adehone에서 Slack 스레드에 답글을 달면 {{name}}(으)로 게시됩니다.",
+        "linePlain": "Synapse Lab에서 Slack 스레드에 답글을 달면 {{name}}(으)로 게시됩니다.",
         "approve": "Slack에서 승인",
         "waitingOn": "{{name}}(으)로 바꾸려면 {{installer}}이(가) Slack에서 승인해야 합니다.",
         "waiting": "{{name}}(으)로 바꾸려면 Slack에서 승인해야 합니다."
@@ -6369,7 +6666,7 @@
         "label": "구성 Refresh Token",
         "paste": "붙여넣기",
         "accessPasted": "Access Token을 붙여넣었습니다. 바로 옆에 있는 Refresh Token을 복사하세요.",
-        "kept": "Adehone Cloud가 이 토큰을 암호화해 보관하므로, 이 워크스페이스에 다음 봇을 추가할 때는 한 번만 누르면 됩니다.",
+        "kept": "Orca Cloud가 이 토큰을 암호화해 보관하므로, 이 워크스페이스에 앞으로 추가할 봇에서도 다시 사용할 수 있습니다.",
         "step2Title": "워크스페이스 선택",
         "step3Title": "Refresh Token 붙여넣기"
       },
@@ -6383,7 +6680,7 @@
         "workspace": "워크스페이스"
       },
       "reconnect": {
-        "whyNeeded": "Adehone에 이 워크스페이스에서 사용할 수 있는 Slack 토큰이 없습니다.",
+        "whyNeeded": "Synapse Lab에 이 워크스페이스에서 사용할 수 있는 Slack 토큰이 없습니다.",
         "continue": "계속",
         "stopped": "Slack이 {{host}}에서 사용하는 토큰을 더 이상 받지 않습니다."
       }
@@ -6405,6 +6702,7 @@
     },
     "composio": {
       "viaComposio": "Composio 경유",
+      "viaComposioLine": "Composio 경유",
       "group": "Composio의 더 많은 앱",
       "showMore": "더 보기",
       "loading": "Composio 앱을 읽는 중…",
@@ -6447,14 +6745,14 @@
       "errors": {
         "off": "Linear는 곧 지원됩니다.",
         "replaced": "Linear 연결이 완료되지 않았습니다. 더 최근에 시작한 Linear 또는 GitHub 연결이 대신했을 수 있습니다. 다시 시작하세요.",
-        "wrongAccount": "이 로그인은 다른 Adehone 계정에서 시작되었습니다. 이 계정에서 Linear를 다시 연결하세요.",
-        "alreadyLinked": "이 Adehone 계정은 해당 워크스페이스의 다른 Linear 사용자와 연결되어 있습니다. 먼저 Linear 페이지의 ⋯에서 연결을 해제하세요.",
+        "wrongAccount": "이 로그인은 다른 Synapse Lab 계정에서 시작되었습니다. 이 계정에서 Linear를 다시 연결하세요.",
+        "alreadyLinked": "이 Synapse Lab 계정은 해당 워크스페이스의 다른 Linear 사용자와 연결되어 있습니다. 먼저 Linear 페이지의 ⋯에서 연결을 해제하세요.",
         "notAMember": "Linear 워크스페이스의 정식 멤버만 그 워크스페이스에서 사람을 선택할 수 있습니다.",
         "rateLimited": "시도 횟수가 너무 많습니다. 1분 뒤에 다시 시도하세요.",
         "unavailable": "Linear가 응답하지 않았습니다. 다시 시도하세요."
       },
       "connection": {
-        "removeNote": "{{workspace}}의 사람들이 더 이상 이 봇에 이슈를 맡길 수 없고, 봇의 Linear 사람 목록이 지워집니다. Adehone는 그 워크스페이스에 계속 설치되어 있습니다.",
+        "removeNote": "{{workspace}}의 사람들이 더 이상 이 봇에 이슈를 맡길 수 없고, 봇의 Linear 사람 목록이 지워집니다. Synapse Lab은 그 워크스페이스에 계속 설치되어 있습니다.",
         "removeConfirm": "제거",
         "finishSetup": "설정 완료"
       },
@@ -6463,7 +6761,7 @@
         "isOn": "{{name}}이(가) Linear에 연결되었습니다",
         "checking": "Linear 확인 중…",
         "retry": "다시 시도",
-        "install": "{{workspace}}에 아직 Adehone가 설치되지 않았습니다. Linear 관리자가 모두를 위해 한 번 설치하면 됩니다.",
+        "install": "{{workspace}}에 아직 Synapse Lab이 설치되지 않았습니다. Linear 관리자가 모두를 위해 한 번 설치하면 됩니다.",
         "copyForAdmin": "관리자용 링크 복사",
         "installing": "설치를 기다리는 중…",
         "copied": "링크를 복사했습니다.",
@@ -6474,7 +6772,7 @@
       },
       "connect": {
         "another": "다른 워크스페이스 사용",
-        "stuck": "Linear 페이지에 “Could not find OAuth client”가 표시되고 넘어가지 않나요? Adehone의 Linear 앱이 아직 이 워크스페이스에 공개되지 않았습니다. 앱을 소유한 워크스페이스의 관리자가 앱을 공개로 설정해야 합니다.",
+        "stuck": "Linear 페이지에 “Could not find OAuth client”가 표시되고 넘어가지 않나요? Synapse Lab의 Linear 앱이 아직 이 워크스페이스에 공개되지 않았습니다. 앱을 소유한 워크스페이스의 관리자가 앱을 공개로 설정해야 합니다.",
         "pick": "Linear 워크스페이스를 선택하세요.",
         "handoffPick": "워크스페이스를 고른 뒤 Authorize를 선택하세요.",
         "signIn": "Linear에 로그인",
@@ -6498,8 +6796,8 @@
       "errors": {
         "off": "GitHub는 곧 지원됩니다.",
         "replaced": "GitHub 연결이 완료되지 않았습니다. 더 최근에 시작한 Linear 또는 GitHub 연결이 대신했을 수 있습니다. 다시 시작하세요.",
-        "wrongAccount": "이 로그인은 다른 Adehone 계정에서 시작되었습니다. 이 계정에서 GitHub로 다시 로그인하세요.",
-        "alreadyLinked": "이 Adehone 계정은 다른 GitHub 사용자와 연결되어 있습니다. 먼저 GitHub 페이지의 ⋯에서 연결을 해제하세요.",
+        "wrongAccount": "이 로그인은 다른 Synapse Lab 계정에서 시작되었습니다. 이 계정에서 GitHub로 다시 로그인하세요.",
+        "alreadyLinked": "이 Synapse Lab 계정은 다른 GitHub 사용자와 연결되어 있습니다. 먼저 GitHub 페이지의 ⋯에서 연결을 해제하세요.",
         "unavailable": "GitHub가 응답하지 않았습니다. 다시 시도하세요."
       },
       "setup": {
@@ -6508,7 +6806,7 @@
         "checking": "GitHub 확인 중…",
         "retry": "다시 시도",
         "installing": "설치 또는 조직 소유자의 승인을 기다리는 중…",
-        "install": "Adehone 앱 설치",
+        "install": "Synapse Lab 앱 설치",
         "finish": "완료",
         "connectTitle": "GitHub 연결",
         "close": "닫기",
@@ -6519,7 +6817,7 @@
         "pushesOnHost": "{{name}}의 코드는 {{host}}에 설정된 git 로그인으로 푸시됩니다."
       },
       "connection": {
-        "removeNote": "사람들이 더 이상 GitHub에서 이 봇에 요청할 수 없고, 봇의 GitHub 사람 목록이 지워집니다. Adehone 앱은 계속 설치되어 있습니다.",
+        "removeNote": "사람들이 더 이상 GitHub에서 이 봇에 요청할 수 없고, 봇의 GitHub 사람 목록이 지워집니다. Synapse Lab 앱은 계속 설치되어 있습니다.",
         "removeConfirm": "제거",
         "finishSetup": "설정 완료",
         "refresh": "새로고침",
@@ -6534,9 +6832,9 @@
       "addMore": "저장소 또는 조직 추가",
       "checkingInstalls": "GitHub에서 변경 사항을 확인하는 중…",
       "connect": {
-        "readsOnly": "Adehone는 GitHub 사용자 이름과 ID만 읽습니다.",
-        "requested": "조직 소유자에게 Adehone 앱 승인을 요청했습니다.",
-        "notInstalled": "아직 내 저장소 어디에도 Adehone 앱이 설치되지 않았습니다.",
+        "readsOnly": "Synapse Lab은 GitHub 사용자 이름과 ID만 읽습니다.",
+        "requested": "조직 소유자에게 Synapse Lab 앱 승인을 요청했습니다.",
+        "notInstalled": "아직 내 저장소 어디에도 Synapse Lab 앱이 설치되지 않았습니다.",
         "handoffPick": "로그인한 뒤 저장소를 선택하세요.",
         "signIn": "GitHub에 로그인",
         "pickSubtitle": "작업할 수 있는 저장소를 선택하세요"
@@ -6548,13 +6846,13 @@
       }
     },
     "connect": {
-      "finishOnHost": "{{host}}의 Adehone에서 {{service}} 연결을 마치세요.",
+      "finishOnHost": "{{host}}의 Synapse Lab에서 {{service}} 연결을 마치세요.",
       "otherComputer": "다른 컴퓨터의 봇",
       "askEachTime": "어느 봇인지 묻기",
       "account": "계정",
       "linkedAs": "연결된 계정",
       "defaultBot": "내 요청을 맡을 기본 봇",
-      "opensOnHost": "{{host}}의 Adehone 브라우저에서 열립니다.",
+      "opensOnHost": "{{host}}의 Synapse Lab 브라우저에서 열립니다.",
       "signedInAs": "{{who}}(으)로 로그인됨",
       "continueOn": "{{host}}에서 계속하세요",
       "openSignInPage": "로그인 페이지 열기",
@@ -6582,7 +6880,7 @@
         "description": "{{bot}}이(가) 내 Gmail, 캘린더, 드라이브에 로그인할 방식을 선택하세요.",
         "self": "직접 호스팅",
         "selfNote": "내 Google 앱을 사용합니다.",
-        "orca": "Adehone 호스팅",
+        "orca": "Synapse Lab 호스팅",
         "orcaNote": "Google로 로그인합니다.",
         "soon": "출시 예정"
       },
@@ -6631,7 +6929,7 @@
       },
       "disconnect": {
         "title": "{{email}} 연결을 해제할까요?",
-        "revokeNote": "여기에서 봇이 이 계정을 더 이상 사용하지 않으며, Google이 Adehone에 허용했던 접근 권한을 모든 곳에서 취소합니다.",
+        "revokeNote": "여기에서 봇이 이 계정을 더 이상 사용하지 않으며, Google이 Synapse Lab에 허용했던 접근 권한을 모든 곳에서 취소합니다.",
         "removeOneNote": "여기에서 봇이 이 계정을 더 이상 사용하지 않습니다.",
         "removeNote": "여기에서 봇이 이 계정을 더 이상 사용하지 않습니다. 봇 설정은 남아 있으므로 Google 연결로 다시 켤 수 있습니다.",
         "promotes": "{{email}}이(가) 기본값이 됩니다.",
@@ -6647,7 +6945,7 @@
       "addAccount": "다른 계정 추가",
       "signIn": "Google에 로그인",
       "handoff": "계정을 고른 뒤 허용을 선택하세요.",
-      "signInWarning": "이 앱은 내가 직접 만든 새 앱이라 Google에서 경고를 표시합니다. 고급을 선택한 다음 ‘Adehone(으)로 이동’을 선택하고, 다음 화면에서 모든 항목을 체크하세요.",
+      "signInWarning": "이 앱은 내가 직접 만든 새 앱이라 Google에서 경고를 표시합니다. 고급을 선택한 다음 ‘Synapse Lab(으)로 이동’을 선택하고, 다음 화면에서 모든 항목을 체크하세요.",
       "signInRun": {
         "failed": "Google 로그인에 실패했습니다. 다시 시도하세요."
       }
@@ -6684,8 +6982,8 @@
       "whoCanAsk": "요청할 수 있는 사람",
       "deleteBot": "봇 삭제…",
       "accountChecking": "확인 중…",
-      "signedOut": "Adehone에서 로그아웃했습니다",
-      "orcaAccount": "Adehone 계정",
+      "signedOut": "Synapse Lab에서 로그아웃했습니다",
+      "orcaAccount": "Synapse Lab 계정",
       "folder": "폴더",
       "copyPath": "경로 복사",
       "pathCopied": "경로 복사됨",
@@ -6698,7 +6996,7 @@
       "model": "모델",
       "effort": "추론 수준",
       "modelDefault": "기본값",
-      "signInChanged": "Adehone 로그인이 변경됨",
+      "signInChanged": "Synapse Lab 로그인이 변경됨",
       "whoCanAskName": "{{name}}에게 요청할 수 있는 사람",
       "you": "나",
       "owner": "소유자",
@@ -6738,17 +7036,15 @@
       "looked": "{{time}}에 둘러봄",
       "yesterdayAt": "어제 {{time}}",
       "looking": "둘러보는 중…",
-      "start": "시작",
       "dismiss": "닫기",
       "dismissTitle": "{{title}} 닫기",
-      "showMore_other": "{{count}}개 더 보기",
+      "openSource": "{{source}} 열기",
       "empty": "마지막 둘러보기에서 나온 제안이 없습니다.",
       "notYet": "{{name}}이(가) 아직 둘러보지 않았습니다. 설정의 지금 둘러보기로 바로 시작할 수 있으며, 하루에 몇 번 스스로 둘러보기도 합니다.",
       "startFailed": "이 제안은 더 이상 목록에 없습니다.",
       "lookNowRunning": "이미 둘러보는 중입니다.",
       "lookNowPaused": "둘러보려면 봇을 켜세요.",
       "lookNowFailed": "둘러보기를 시작하지 못했습니다. 다시 시도하세요.",
-      "showMore": "{{count}}개 더 보기",
       "newInUpNext": "새 제안 {{count}}개"
     },
     "lookAround": {
@@ -6771,10 +7067,10 @@
     },
     "connectorOffer": {
       "connected": "연결됨",
-      "paused": "{{host}}에서 Adehone에 로그인할 때까지 일시 중지됩니다.",
-      "onComputer": "컴퓨터에서 Adehone를 열고 이 채팅의 카드에서 연결하세요.",
-      "addGitHubAccess": "컴퓨터에서 Adehone를 열고 이 채팅의 카드에서 저장소 또는 조직을 추가하세요.",
-      "addWorkspace": "컴퓨터에서 Adehone를 열고 이 채팅의 카드에서 다른 워크스페이스를 추가하세요.",
+      "paused": "{{host}}에서 Synapse Lab에 로그인할 때까지 일시 중지됩니다.",
+      "onComputer": "컴퓨터에서 Synapse Lab을 열고 이 채팅의 카드에서 연결하세요.",
+      "addGitHubAccess": "컴퓨터에서 Synapse Lab을 열고 이 채팅의 카드에서 저장소 또는 조직을 추가하세요.",
+      "addWorkspace": "컴퓨터에서 Synapse Lab을 열고 이 채팅의 카드에서 다른 워크스페이스를 추가하세요.",
       "slack": "Slack 채널과 다이렉트 메시지에서 봇과 채팅하세요.",
       "google": "봇이 Gmail, 캘린더, Drive에서 작업하게 하고, 새 메일로 자동화를 시작하세요.",
       "linear": "봇을 @멘션하거나 할당해 이슈를 맡기고, Linear 이벤트로 자동화를 시작하세요.",
@@ -6840,7 +7136,7 @@
       "remoteMayAnswer": "아직 {{computer}}에서 답변이 올 수 있습니다.",
       "remoteShortened": "답변이 축약되었습니다. 전체 답변은 {{computer}}에 있습니다.",
       "needsLocalBot": "이 그룹에는 이 컴퓨터의 봇이 하나 이상 필요합니다.",
-      "remoteOnComputer": "다른 컴퓨터의 봇은 {{host}}의 Adehone에서 추가하거나 제거하세요.",
+      "remoteOnComputer": "다른 컴퓨터의 봇은 {{host}}의 Synapse Lab에서 추가하거나 제거하세요.",
       "handoffsPaused": "인계 {{count}}회 후 일시 중지되었습니다. 계속하려면 답장하세요.",
       "deleteTitle": "{{name}}을(를) 삭제할까요?",
       "deleteDescription": "그룹의 봇은 삭제되지 않습니다.",
@@ -6864,6 +7160,7 @@
       "memberCount_one": "봇 {{count}}개",
       "memberCount_other": "봇 {{count}}개",
       "memberCount": "봇 {{count}}개",
+      "memberAgents_other": "에이전트 {{count}}개",
       "moreCount_one": "다른 봇 {{count}}개",
       "moreCount_other": "다른 봇 {{count}}개",
       "moreCount": "다른 봇 {{count}}개",
@@ -6874,13 +7171,15 @@
       "starting": "시작 중…",
       "peerReadReplyFrom": "{{reader}}이(가) {{peer}}의 답장을 읽음",
       "stopValue": "{{value0}} 중지",
-      "peerNeedsNewerOrca": "해당 봇을 그룹에 추가하려면 더 최신 버전이 필요합니다."
+      "peerNeedsNewerOrca": "해당 봇을 그룹에 추가하려면 더 최신 버전이 필요합니다.",
+      "back": "Back",
+      "memberAgents_one": "에이전트 {{count}}개"
     },
     "templates": {
       "title": "봇 템플릿",
       "blank": "빈 봇",
       "blankLine": "첫 채팅에서 봇의 용도를 알려 주세요.",
-      "byOrca": "{{category}} · Adehone 제작",
+      "byOrca": "{{category}} · Synapse Lab 제작",
       "useTemplate": "템플릿 사용…",
       "firstChat": "처음 하는 일",
       "needsSetup": "설정 필요",
@@ -6895,6 +7194,7 @@
       "allCategories": "모두",
       "backToTemplates": "템플릿으로 돌아가기",
       "category": {
+        "synapse-lab": "Synapse Lab",
         "coding": "코딩",
         "releases": "릴리스 및 CI",
         "support": "지원 및 분류",
@@ -6953,8 +7253,8 @@
       "unreviewed-work": {
         "name": "검토 안 된 에이전트 작업",
         "line": "아직 아무도 보지 않은 에이전트 작업 결과를 매일 정리한 목록입니다.",
-        "firstChat": "에이전트가 변경을 마쳤지만 검토하지 않았거나 PR로 만들지 않은 워크스페이스를 정리합니다. 에이전트가 내 응답을 기다릴 때는 Adehone가 이미 알려 주므로, 이 봇은 이미 끝난 작업을 다룹니다.",
-        "watches": "내 Adehone 워크스페이스",
+        "firstChat": "에이전트가 변경을 마쳤지만 검토하지 않았거나 PR로 만들지 않은 워크스페이스를 정리합니다. 에이전트가 내 응답을 기다릴 때는 Synapse Lab이 이미 알려 주므로, 이 봇은 이미 끝난 작업을 다룹니다.",
+        "watches": "내 Synapse Lab 워크스페이스",
         "does": "에이전트가 변경을 마쳤지만 아무도 검토하지 않았거나 PR을 열지 않은 워크스페이스를 정리합니다.",
         "reports": "이 채팅에서, 평일 오전 9시",
         "example1": "mobile-pairing이 어제 340줄 변경으로 끝났고 PR이 없습니다.",
@@ -6970,7 +7270,7 @@
         "name": "워크스페이스 정리",
         "line": "완료되었거나 방치된 워크스페이스를 찾아 삭제를 제안합니다.",
         "firstChat": "PR이 병합되었거나 2주 동안 변경이 없는 워크스페이스를 커밋되지 않은 변경과 함께 정리합니다. 선택한 항목만 삭제합니다.",
-        "watches": "내 Adehone 워크스페이스와 PR",
+        "watches": "내 Synapse Lab 워크스페이스와 PR",
         "does": "완료되었거나 방치된 워크스페이스를 커밋되지 않은 변경과 함께 정리하고, 선택한 항목만 삭제합니다.",
         "reports": "이 채팅에서, 매주 금요일 오후 4시",
         "example1": "워크스페이스 6개가 완료되었습니다. 이번 주에 PR이 병합되었습니다.",
@@ -7315,11 +7615,11 @@
           }
         }
       },
-      "adehone-dev": {
+      "synapse-lab-dev": {
         "name": "일렉트론 개발",
-        "line": "Electron 구조·보안 가이드로 Adehone 기능과 버그 수정을 계획·구현·증명·리뷰합니다.",
-        "firstChat": "Adehone 워크스페이스를 지정하거나 작업 또는 제품 기획 일감을 전달하세요. 저장소의 규칙을 먼저 읽고, 코드를 고치기 전에 실현성 문제와 질문을 보고한 뒤 구현, 실행 증명, 검증, 리뷰를 진행합니다. 확인하지 않은 것은 미확인으로 보고합니다.",
-        "watches": "전달한 Adehone 워크스페이스, 작업, 일감, 풀 리퀘스트",
+        "line": "Electron 구조·보안 가이드로 Synapse Lab 기능과 버그 수정을 계획·구현·증명·리뷰합니다.",
+        "firstChat": "Synapse Lab 워크스페이스를 지정하거나 작업 또는 제품 기획 일감을 전달하세요. 저장소의 규칙을 먼저 읽고, 코드를 고치기 전에 실현성 문제와 질문을 보고한 뒤 구현, 실행 증명, 검증, 리뷰를 진행합니다. 확인하지 않은 것은 미확인으로 보고합니다.",
+        "watches": "전달한 Synapse Lab 워크스페이스, 작업, 일감, 풀 리퀘스트",
         "does": "Electron 프로세스·IPC·보안·React UI 작업을 계획·구현하고 빌드 오류를 해결하며, 데스크톱 플랫폼·원격 호스트·모바일 영향·폴더 워크스페이스를 고려해 변경을 리뷰합니다.",
         "reports": "여기, 검증 후와 예약 점검 실행 시",
         "example1": "일감의 실현성 질문 2건을 코드 수정 전에 보고한 뒤 각 완료 조건을 숨김 백그라운드 실행으로 증명했습니다. Windows와 SSH는 미확인입니다.",
@@ -7327,13 +7627,73 @@
         "schedules": {
           "daily-morning-check": {
             "when": "평일 오전 9시",
-            "what": "일일 Adehone 타입체크 헬스체크"
+            "what": "일일 Synapse Lab 타입체크 헬스체크"
           }
         },
         "events": {
           "pr-verify": {
             "trigger": "풀 리퀘스트가 열리거나 업데이트될 때",
             "action": "검증하고 리뷰"
+          }
+        }
+      },
+      "product-planning": {
+        "name": "Mobile product planning",
+        "line": "Plans across Android, iOS, and Mobile Web: validates the why, writes PRDs & shared contracts, and slices dev-ready items.",
+        "firstChat": "Share a product idea, doc, or initiative. It validates the problem, drafts a 3-platform PRD and shared capability contract (Android, iOS, Mobile Web), and slices work into self-contained briefs for dev bots to review and build.",
+        "watches": "Product ideas, docs, Linear issues, and Android/iOS/Mobile Web bot feedback",
+        "does": "Validates product direction, locks 3-platform PRDs and shared bridge/API contracts, and slices verifiable work for Android, iOS, and Mobile Web bots.",
+        "reports": "Here, when you ask and Mondays at 9:30 AM",
+        "example1": "Drafted 3-platform PRD + WebView bridge contract for PIN Lock; sliced [AND], [IOS], and [MWB] work items with DoD.",
+        "example2": "Synced 2 blocking bridge/UX decisions from Android, iOS, and Mobile Web feasibility reviews before coding started.",
+        "schedules": {
+          "weekly-planning-sync": {
+            "when": "Mondays at 9:30 AM",
+            "what": "Planning & open decisions sync"
+          }
+        }
+      },
+      "ios-dev": {
+        "name": "iOS development",
+        "line": "Plans, builds, tests, and reviews iOS features with Swift/SwiftUI, Objective-C interop, and mobile security guides.",
+        "firstChat": "Point it at an iOS workspace or give it a task. It follows structured iOS workflows (planner, Clean Architecture, SwiftUI/UIKit, Swift Concurrency/Actors, Objective-C interop, Swift Testing TDD, code review, verification loop) plus enterprise WKWebView/security guides.",
+        "watches": "iOS workspaces, tasks, and pull requests you hand it",
+        "does": "Plans and implements Clean Architecture, SwiftUI/UIKit, Swift Concurrency/Actors, Objective-C interop, TDD tests, Xcode build fixes, and hardened WKWebView/security code.",
+        "reports": "Here, weekdays at 9 AM and after verification-loop checks",
+        "example1": "Planned phased Clean Architecture feature, wrote Swift Testing mocks first, and passed 6-phase verification.",
+        "example2": "Flagged domain SwiftUI import, force-unwrap (!), and missing origin check on WKScriptMessageHandler.",
+        "schedules": {
+          "daily-morning-check": {
+            "when": "Weekdays at 9 AM",
+            "what": "Daily Xcode/Swift build, SwiftLint & static analysis healthcheck"
+          }
+        },
+        "events": {
+          "pr-verify": {
+            "trigger": "When a pull request is opened or updated",
+            "action": "Run 6-phase verification loop and Swift code review"
+          }
+        }
+      },
+      "mobile-web-dev": {
+        "name": "Mobile web development",
+        "line": "Plans, builds, tests, and reviews responsive mobile web, PWA, and hybrid WebView features with ECC web & bridge guides.",
+        "firstChat": "Point it at a mobile web workspace or hand it a [MWB] work item from Mobile product planning. It follows structured ECC workflows (planner, web patterns, design/a11y, TDD & Playwright mobile E2E, code review, 6-phase verification loop) plus Android/iOS WebView bridge guides.",
+        "watches": "Mobile web workspaces, [MWB] tasks, WebView bridge specs, and pull requests you hand it",
+        "does": "Plans and implements responsive 100dvh/safe-area UI, WCAG 2.2 AA a11y, Core Web Vitals/PWA, TDD/Playwright tests, and Android/iOS WebView JS bridge clients.",
+        "reports": "Here, weekdays at 9 AM and after verification-loop checks",
+        "example1": "Planned [MWB-04] with mobile-web-planner, aligned 11-API WebView bridge with Android/iOS bots, and passed 6-phase verification.",
+        "example2": "Flagged 100vh keyboard clipping, missing safe-area-inset-bottom, and postMessage(*) origin bypass.",
+        "schedules": {
+          "daily-morning-check": {
+            "when": "Weekdays at 9 AM",
+            "what": "Daily build, typecheck & lint healthcheck"
+          }
+        },
+        "events": {
+          "pr-verify": {
+            "trigger": "When a pull request is opened or updated",
+            "action": "Run 6-phase verification loop and mobile web code review"
           }
         }
       }
@@ -7354,11 +7714,11 @@
       "never": "아직 없음",
       "tidying": "정리 중…",
       "now": "지금 정리",
-      "merged": "반복된 {{count}}줄 병합",
+      "merged_other": "반복된 {{count}}줄 병합",
       "replaced": "대체됨으로 표시: {{fact}}",
-      "filed": "{{count}}줄을 memory/{{topic}}.md에 정리",
-      "moved": "오래된 {{count}}줄을 보관 파일로 이동",
-      "readChats": "채팅 {{count}}개 읽음",
+      "filed_other": "{{count}}줄을 memory/{{topic}}.md에 정리",
+      "moved_other": "오래된 {{count}}줄을 보관 파일로 이동",
+      "readChats_other": "채팅 {{count}}개 읽음",
       "took": "{{value}}분 소요",
       "learned": "채팅에서 배운 것",
       "tidied": "정리한 내용",
@@ -7368,7 +7728,11 @@
       "undoStale": "그 뒤로 더 새로운 정리가 실행되었습니다. 실행 취소하기 전에 검토하세요.",
       "backToTidyUp": "메모리 관리로 돌아가기",
       "footerShort": "메모리 파일만 변경합니다. 에이전트 요금제 사용량이 듭니다.",
-      "undoNoteShort": "MEMORY.md를 이 정리 전 상태로 되돌립니다."
+      "undoNoteShort": "MEMORY.md를 이 정리 전 상태로 되돌립니다.",
+      "merged_one": "Merged {{count}} repeated line",
+      "filed_one": "Filed {{count}} line into memory/{{topic}}.md",
+      "moved_one": "Moved {{count}} old line to the archive",
+      "readChats_one": "read {{count}} chat"
     },
     "items": {
       "chat": {
@@ -7411,7 +7775,11 @@
           "linked": "{{chat}} · {{link}} 연결함: {{items}}"
         },
         "anotherChat": "다른 채팅",
-        "anotherAgent": "다른 에이전트"
+        "anotherAgent": "다른 에이전트",
+        "forBotLead": "대상:",
+        "forBot": "{{name}} 대상",
+        "itemUpdate": "항목 업데이트",
+        "itemUpdateForBot": "항목 업데이트, {{name}} 대상"
       },
       "status": {
         "planned": "예정",
@@ -7421,6 +7789,7 @@
         "done": "완료",
         "canceled": "취소됨"
       },
+      "needYouCount_one": "확인 필요 항목 {{count}}개",
       "needYouCount_other": "확인 필요 항목 {{count}}개",
       "homeChat": "홈 채팅",
       "chatFallback": "채팅",
@@ -7449,6 +7818,14 @@
         "madeNeedsYou": "· 이 항목을 확인 필요로 추가함",
         "made": "· 이 항목을 추가함",
         "linked": "· {{links}} 연결함",
+        "openChat": "채팅 열기",
+        "waitCancelled": "대기 {{name}}이(가) 취소됨",
+        "waitExpired": "대기 {{name}}이(가) 깨어나지 않고 만료됨",
+        "waitWokeAtDeadline": "대기 {{name}}이(가) 마감 시각에 깨어남",
+        "waitWoke": "대기 {{name}}이(가) 깨어남",
+        "waitWokeOn": "대기 {{name}}이(가) 깨어남: {{event}}",
+        "setWait": "대기 {{name}}을(를) 설정함",
+        "onPr": "PR #{{number}}",
         "workerStarted": "워커 시작됨:",
         "workerFailed": "워커 중지됨:",
         "workerFinished": "워커 완료:",
@@ -7461,7 +7838,8 @@
         "retry": "다시 시도",
         "discard": "버리기",
         "mayHaveArrived": "전달되었을 수 있습니다.",
-        "replyingTo": "답장 대상: {{question}}. 질문으로 이동"
+        "replyingTo": "답장 대상: {{question}}. 질문으로 이동",
+        "startedAfterActor": "started:"
       },
       "comment": {
         "offline": "{{host}}이(가) 오프라인입니다. 작성한 댓글은 유지되며, 다시 연결되면 댓글을 남길 수 있습니다.",
@@ -7472,7 +7850,6 @@
         "replyTo": "{{name}}에게 답장…",
         "replyingTo": "답장 대상:",
         "showLess": "접기",
-        "fileOnComputer": "컴퓨터에서 {{name}}을(를) 여세요.",
         "hideReplyingTo": "숨기기"
       },
       "link": {
@@ -7493,7 +7870,7 @@
         "fileOutside": "{{path}}은(는) 이 봇의 폴더에 없습니다",
         "automation": "자동화",
         "automationOn": "이 항목을 위해 에이전트를 깨웁니다",
-        "automationEnded": "종료됨"
+        "watchingPr": "PR #{{number}} 지켜보는 중"
       },
       "open": {
         "failed": "이 항목을 열 수 없습니다.",
@@ -7513,7 +7890,8 @@
         "showMore": "더 보기",
         "placeOf": "{{total}}개 중 {{index}}번째",
         "previous": "이전 항목",
-        "next": "다음 항목"
+        "next": "다음 항목",
+        "numberLabel": "항목 {{number}}"
       },
       "readFailedShort": "항목을 불러오지 못했습니다.",
       "lastRead": "마지막으로 불러온 항목을 표시합니다.",
@@ -7524,6 +7902,7 @@
       "pill": {
         "moveTo": "이동",
         "clear": "선택 해제",
+        "moveCount_one": "항목 {{count}}개 이동",
         "moveCount_other": "항목 {{count}}개 이동"
       },
       "menu": {
@@ -7534,6 +7913,7 @@
         "cancelShort": "취소"
       },
       "stale": {
+        "confirm_one": "오래된 항목 {{count}}개를 취소할까요?",
         "confirm_other": "오래된 항목 {{count}}개를 취소할까요?",
         "confirmWhy": "삭제되는 것은 없습니다. 봇에 보내는 이유: “{{reason}}”",
         "reason": "{{count}}일 동안 활동이 없습니다.",
@@ -7568,6 +7948,7 @@
         "movedOne": "{{status}}(으)로 이동함: {{title}}",
         "movedMany": "항목 {{count}}개를 {{status}}(으)로 이동함",
         "doneFailed": "완료로 표시하지 못했습니다: {{why}}",
+        "moveFailed_one": "이동하지 못했습니다: {{why}}",
         "moveFailed_other": "항목 {{count}}개를 이동하지 못했습니다: {{why}}",
         "snoozeFailed": "다시 알림을 설정하지 못했습니다: {{why}}",
         "unsnoozedOne": "다시 알림 해제함: {{title}}",
@@ -7599,9 +7980,9 @@
         "replaced": "에이전트가 새 질문을 했습니다. 읽은 다음 답장하세요.",
         "replacedByNewer": "새 질문으로 대체됨",
         "skipped": "건너뜀",
-        "notNow": "나중에",
         "heldImagesLimit": "답변은 댓글 하나로 보내지며, 사진은 최대 {{max}}장까지 담을 수 있어요. 일부를 빼고 다시 시도해 주세요.",
-        "heldSkillsLimit": "답변은 댓글 하나로 보내지며, 스킬은 최대 {{max}}개까지 담을 수 있어요. 일부를 빼고 다시 시도해 주세요."
+        "heldSkillsLimit": "답변은 댓글 하나로 보내지며, 스킬은 최대 {{max}}개까지 담을 수 있어요. 일부를 빼고 다시 시도해 주세요.",
+        "heldTextLimit": "답변은 댓글 하나로 보내지며, 최대 {{max}}자까지 담을 수 있어요. 답변을 줄이고 다시 시도해 주세요."
       }
     },
     "needs": {
@@ -7610,14 +7991,17 @@
       "whereItRuns": "{{need}} · 실행 중인 곳에서 여세요",
       "actionFor": "{{action}}: {{title}}",
       "open": "열기",
-      "chat": "{{name}} 채팅",
       "access": "{{person}}님이 접근 권한을 요청함",
       "fixConnector": "{{name}} 열기",
       "pairedAsk": "{{from}}이(가) {{name}}에게 메시지를 보내려고 합니다",
       "connectorFix": "로그인하거나 문제를 해결하세요",
       "questions": "질문 {{count}}개",
       "signInApps": "앱 {{count}}개에 로그인",
-      "listSeparator": ", "
+      "listSeparator": ", ",
+      "sent": "“{{answer}}” 보냄",
+      "answer": "답하기…",
+      "changed": "답변이 전송되기 전에 바뀌었습니다. 다시 확인하세요.",
+      "alreadySent": "이미 보냈습니다."
     },
     "access": {
       "titleOne": "{{person}}님에게 {{name}}에 대한 접근 권한을 줄까요?",
@@ -7705,8 +8089,8 @@
     },
     "accessDecide": {
       "expired": "이 요청은 이미 응답되었거나 만료되었습니다.",
-      "grantedNotAdded": "접근 권한을 주었지만 {{person}}님이 아직 목록에 없습니다. Adehone가 추가할 예정입니다.",
-      "signedOut": "요청에 응답하려면 컴퓨터에서 Adehone에 로그인하세요.",
+      "grantedNotAdded": "접근 권한을 주었지만 {{person}}님이 아직 목록에 없습니다. Synapse Lab이 추가할 예정입니다.",
+      "signedOut": "요청에 응답하려면 컴퓨터에서 Synapse Lab에 로그인하세요.",
       "whatTheyCanDoMany": "이들이 할 수 있는 일"
     },
     "templateSkills": {
@@ -7773,7 +8157,11 @@
         "electron-testing-proof": "실행으로 증명하고, 테스트 커밋은 예외로 두며, UI는 숨김 백그라운드에서 확인합니다.",
         "electron-build-resolver": "최소 변경으로 빌드·타입체크를 고치고, 같은 오류가 3번 수정 후에도 남으면 중단합니다.",
         "electron-code-review": "정확성, TypeScript, React, Electron 경계, 저장소 규칙을 심각도 순으로 리뷰합니다.",
-        "electron-verification-loop": "저장소 게이트에 diff·실행 증명·보안·환경 점검을 더하며, 확인하지 않은 것은 미확인입니다."
+        "electron-verification-loop": "저장소 게이트에 diff·실행 증명·보안·환경 점검을 더하며, 확인하지 않은 것은 미확인입니다.",
+        "product-lens": "Validate the why before building: product diagnostic (PRODUCT-BRIEF.md), user journey audit, and ICE prioritization.",
+        "prd-authoring": "4-phase gated PRD workflow (FRAME -> GROUND -> DECIDE -> GENERATE) with a 3-platform parity matrix (Android, iOS, Mobile Web).",
+        "product-capability": "Translate PRD intent into a 3-platform Capability Contract locking shared WebView bridge, API, deep-link, and policy constraints.",
+        "work-breakdown": "Break foundational specs into [AND]/[IOS]/[MWB] work briefs with dependency ordering and cross-bot review synchronization."
       },
       "androidPlanner": "안드로이드 플래너",
       "androidCleanArchitecture": "클린 아키텍처",
@@ -7810,7 +8198,11 @@
       "electronTestingProof": "Electron 실행 증명",
       "electronBuildResolver": "Electron 빌드 오류 해결",
       "electronCodeReview": "Electron 코드 리뷰",
-      "electronVerificationLoop": "Electron 검증 루프"
+      "electronVerificationLoop": "Electron 검증 루프",
+      "productLens": "product-lens",
+      "prdAuthoring": "prd-authoring",
+      "productCapability": "product-capability",
+      "workBreakdown": "work-breakdown"
     },
     "waits": {
       "cancel": "취소",
@@ -7824,7 +8216,7 @@
       "resume": "재개",
       "pause": "일시 중지",
       "more": "추가 작업",
-      "orphanedNote": "{{bot}}의 Adehone에 이 자동화가 더 이상 없어서 호출이 실행되지 않습니다.",
+      "orphanedNote": "{{bot}}의 Synapse Lab에 이 자동화가 더 이상 없어서 호출이 실행되지 않습니다.",
       "url": "URL",
       "copy": "복사",
       "copyUrl": "URL 복사",
@@ -7861,9 +8253,9 @@
         "changeTitle": "서명 시크릿 변경",
         "addTitle": "서명 시크릿 추가",
         "sender": "발신자",
-        "modeGenerate": "Adehone가 생성",
+        "modeGenerate": "Synapse Lab이 생성",
         "modePaste": "발신자의 시크릿 붙여 넣기",
-        "generateNote": "Adehone가 이 시크릿을 만듭니다. 다음으로 {{sender}}에 복사해 넣으세요.",
+        "generateNote": "Synapse Lab이 이 시크릿을 만듭니다. 다음으로 {{sender}}에 복사해 넣으세요.",
         "paste": "{{sender}} 시크릿",
         "save": "저장",
         "saved": "서명 시크릿 저장됨",
@@ -7983,9 +8375,9 @@
       "reading": "설정을 파악하는 중…",
       "read": "설정을 파악하는 중",
       "namesMore": "{{names}} 외 {{count}}개",
-      "projectsReading": "프로젝트: Adehone에 무엇이 있는지 확인 중…",
+      "projectsReading": "프로젝트: Synapse Lab에 무엇이 있는지 확인 중…",
       "projectsDone": "프로젝트 확인함",
-      "projectsNone": "Adehone에 아직 프로젝트가 없음",
+      "projectsNone": "Synapse Lab에 아직 프로젝트가 없음",
       "projectsOne": "프로젝트 1개 찾음: {{names}}",
       "projectsMany": "프로젝트 {{count}}개 찾음: {{names}}",
       "githubReading": "GitHub: 열린 PR 읽는 중…",
@@ -8015,26 +8407,14 @@
     "picture": {
       "invalid": "그 사진을 사용할 수 없습니다. PNG 또는 JPG 이미지를 선택하세요.",
       "permissionDenied": "사진 접근 권한이 거부되었습니다.",
-      "unreadable": "Adehone가 이 이미지를 읽을 수 없습니다. PNG 또는 JPEG를 사용해 보세요.",
+      "unreadable": "Synapse Lab이 이 이미지를 읽을 수 없습니다. PNG 또는 JPEG를 사용해 보세요.",
       "colorSky": "하늘색",
       "colorWhite": "흰색",
       "colorPink": "분홍색",
       "nameLabel": "봇 이름",
       "mascotN": "마스코트 {{total}}개 중 {{n}}",
-      "outfit": "의상",
-      "outfitNone": "의상 없음",
-      "outfitTie": "넥타이",
-      "outfitDetective": "탐정",
-      "outfitHardHat": "안전모",
-      "outfitReviewer": "리뷰어",
-      "outfitNightShift": "야간 근무",
-      "outfitArtist": "아티스트",
-      "outfitScientist": "과학자",
-      "outfitParty": "파티",
-      "outfitSecurity": "보안 요원",
       "tooBig": "이미지가 10MB를 넘습니다.",
       "tooSmall": "너무 작습니다. 128px 이상인 이미지를 사용하세요.",
-      "color": "색상",
       "colorLavender": "라벤더",
       "colorPeach": "피치",
       "colorButter": "버터",
@@ -8046,7 +8426,19 @@
       "title": "이름과 사진",
       "mascot": "마스코트",
       "choosePhoto": "사진에서 선택",
-      "slackToo": "Slack의 봇 사진도 변경됩니다."
+      "slackToo": "Slack의 봇 사진도 변경됩니다.",
+      "outfit": "의상",
+      "outfitNone": "의상 없음",
+      "outfitTie": "넥타이",
+      "outfitDetective": "탐정",
+      "outfitHardHat": "안전모",
+      "outfitReviewer": "리뷰어",
+      "outfitNightShift": "야간 근무",
+      "outfitArtist": "아티스트",
+      "outfitScientist": "과학자",
+      "outfitParty": "파티",
+      "outfitSecurity": "보안 요원",
+      "color": "색상"
     },
     "agentSwitch": {
       "title": "{{name}}을(를) {{agent}}(으)로 전환할까요?",
@@ -8072,6 +8464,7 @@
       "signInMissing": "{{agent}}이(가) 로그인되지 않음",
       "signInHeld": "{{agent}}이(가) 관리",
       "wontStart": "시작되지 않음",
+      "keyMissing": "저장된 키가 없습니다",
       "unconfirmed": "확인되지 않음",
       "checkAgain": "다시 확인",
       "uses": "사용",
@@ -8086,7 +8479,7 @@
         "needsSignIn": "로그인 필요",
         "finishInBrowser": "브라우저에서 마무리",
         "finishing": "로그인을 마무리하는 중…",
-        "updateHost": "{{host}}의 Adehone 업데이트",
+        "updateHost": "{{host}}의 Synapse Lab 업데이트",
         "cantReach": "연결할 수 없음",
         "unsupported": "이 앱은 아직 지원되지 않습니다"
       },
@@ -8105,7 +8498,7 @@
         "step2": "주소 복사",
         "step2Detail": "마지막 페이지는 로드되지 않는 것이 정상입니다. 해당 주소를 복사하세요.",
         "step3": "여기에 붙여 넣기",
-        "step3Detail": "Adehone가 {{host}}에서 로그인을 마무리합니다.",
+        "step3Detail": "Synapse Lab이 {{host}}에서 로그인을 마무리합니다.",
         "title": "{{app}}에 로그인",
         "pastePlaceholder": "주소를 붙여 넣으세요",
         "open": "로그인 페이지 열기",
@@ -8152,7 +8545,7 @@
         "unsupported": "이 앱은 아직 지원되지 않습니다.",
         "unavailable": "이 앱에 연결할 수 없습니다. 주소를 확인한 뒤 다시 시도하세요.",
         "noTool": "이 봇에 더 이상 그 도구가 없습니다.",
-        "desktopOnly": "{{host}}의 Adehone에서 로그인하세요.",
+        "desktopOnly": "{{host}}의 Synapse Lab에서 로그인하세요.",
         "denied": "액세스가 허용되지 않았습니다.",
         "expired": "로그인이 만료되었습니다. 다시 시도하세요.",
         "couldNotSignIn": "로그인할 수 없습니다. 다시 시도하세요."
@@ -8311,16 +8704,19 @@
       "kindAutomation": "자동화 실행",
       "kindSide": "사이드 채팅",
       "replyingState": "답변 중",
-      "showEightMoreWorkers": "워커 8개 더 보기",
+      "showMoreWorkers_one": "워커 {{count}}개 더 보기",
       "showMoreWorkers_other": "워커 {{count}}개 더 보기",
+      "moreMatches_one": "{{count}}개 더 일치합니다. 범위를 좁히려면 이름을 더 입력해 검색하세요.",
       "moreMatches_other": "{{count}}개 더 일치합니다. 범위를 좁히려면 이름을 더 입력해 검색하세요.",
       "readFailedTitle": "채팅을 불러오지 못함",
       "runningCount": "{{count}}개 실행 중",
       "needsYouCount": "확인 필요 {{count}}개",
       "open": "열기",
-      "delete": "채팅 삭제"
+      "delete": "채팅 삭제",
+      "noMessages": "아직 메시지가 없습니다"
     },
     "panel": {
+      "needYou_one": "확인 필요 {{count}}개",
       "needYou_other": "확인 필요 {{count}}개",
       "working": "{{count}}개 작업 중",
       "itemsNeedYou": "항목, {{count}}개 확인 필요",
@@ -8329,9 +8725,10 @@
       "backTo": "{{name}}(으)로 돌아가기"
     },
     "failures": {
+      "itemsReadOnly": "이 Orca는 마지막으로 항목을 변경한 Orca보다 오래된 버전입니다. 항목을 편집하려면 Orca를 업데이트하세요.",
       "lookUnfinished": "마지막 둘러보기가 끝나지 않았습니다.",
       "lookTimedOut": "마지막 둘러보기가 {{minutes}}분 후 중지되었습니다.",
-      "lookInterrupted": "마지막 둘러보기 중에 Adehone가 중지되었습니다.",
+      "lookInterrupted": "마지막 둘러보기 중에 Synapse Lab이 중지되었습니다.",
       "lookCouldNotStart": "마지막 둘러보기를 시작하지 못했습니다.",
       "lookAsleep": "이 컴퓨터가 잠자기 상태여서 마지막 둘러보기를 놓쳤습니다.",
       "tidyUpUnfinished": "마지막 정리가 끝나지 않았습니다.",
@@ -8340,11 +8737,11 @@
       "tidyUpAsleep": "이 컴퓨터가 잠자기 상태여서 마지막 정리를 놓쳤습니다.",
       "tidyUpUnreadChats": "마지막 정리가 채팅을 읽지 못해 실행되지 않았습니다.",
       "tidyUpNoDraft": "마지막 정리가 새 MEMORY.md로 답하지 않았습니다.",
-      "tidyUpNoOps": "마지막 정리의 답이 Adehone가 읽을 수 있는 변경 목록이 아니었습니다.",
-      "tidyUpAllSkipped": "마지막 정리가 요청한 변경을 Adehone가 모두 건너뛰어 아무것도 바뀌지 않았습니다. ({{detail}})",
+      "tidyUpNoOps": "마지막 정리의 답이 Synapse Lab이 읽을 수 있는 변경 목록이 아니었습니다.",
+      "tidyUpAllSkipped": "마지막 정리가 요청한 변경을 Synapse Lab이 모두 건너뛰어 아무것도 바뀌지 않았습니다. ({{detail}})",
       "tidyUpNotListLines": "마지막 정리가 실행되지 않았습니다: MEMORY.md에 목록 형식이 아닌 줄이 꽤 있는데, 정리는 목록 줄만 읽습니다.",
-      "tidyUpMovedOnly": "마지막 정리가 상태 줄을 memory/journal/로 옮겼지만, Adehone가 나머지 답을 사용할 수 없었습니다. ({{detail}})",
-      "tidyUpBadTopic": "마지막 정리가 Adehone가 쓸 수 없는 주제 파일을 지정해 아무것도 바뀌지 않았습니다.",
+      "tidyUpMovedOnly": "마지막 정리가 상태 줄을 memory/journal/로 옮겼지만, Synapse Lab이 나머지 답을 사용할 수 없었습니다. ({{detail}})",
+      "tidyUpBadTopic": "마지막 정리가 Synapse Lab이 쓸 수 없는 주제 파일을 지정해 아무것도 바뀌지 않았습니다.",
       "tidyUpTooLong": "마지막 정리의 MEMORY.md가 {{max}}줄을 넘고 더 짧아지지 않아 아무것도 바뀌지 않았습니다.",
       "tidyUpTooManyRemoved": "마지막 정리가 한 번에 너무 많은 줄을 빼서 아무것도 바뀌지 않았습니다.",
       "tidyUpTooManyAdded": "마지막 정리가 한 번에 너무 많은 새 줄을 더해 아무것도 바뀌지 않았습니다.",
@@ -8358,11 +8755,10 @@
       "toolSavedValueGone": "그 저장된 값을 더 이상 사용할 수 없습니다. 다시 입력하거나 해당 행을 삭제하세요.",
       "toolValueMissing": "각 행에 값을 입력하거나 행을 삭제하세요.",
       "toolCredentialsUnreadable": "봇에 저장된 도구 자격 증명을 읽을 수 없습니다. 도구의 값을 다시 입력하세요.",
-      "toolSignInManaged": "이 도구는 Adehone가 로그인합니다. 대신 로그인하거나 로그아웃하세요.",
-      "toolCredentialsRaced": "다른 Adehone에서 봇의 도구 자격 증명이 바뀌었습니다. 다시 시도하세요.",
-      "toolSourceManaged": "이 도구는 Adehone가 관리합니다. 설정한 곳에서 변경하세요.",
+      "toolSignInManaged": "이 도구는 Synapse Lab이 로그인합니다. 대신 로그인하거나 로그아웃하세요.",
+      "toolCredentialsRaced": "다른 Synapse Lab에서 봇의 도구 자격 증명이 바뀌었습니다. 다시 시도하세요.",
+      "toolSourceManaged": "이 도구는 Synapse Lab이 관리합니다. 설정한 곳에서 변경하세요.",
       "toolValuesUnmoved": "저장된 값을 아직 가진 도구가 있습니다. 봇의 도구를 다시 열어 옮기세요.",
-      "googleAccountsChanged": "계정 목록을 연 뒤 봇의 Google 계정이 바뀌었습니다. 확인하고 다시 저장하세요.",
       "toolCodexCheckFailed": "Codex가 도구를 확인하거나 연결하지 못했습니다. 설정을 확인하고 다시 시도하세요.",
       "toolCodexNoThread": "Codex가 도구를 확인할 스레드를 시작하지 않았습니다.",
       "toolSignInFolderFailed": "로그인 폴더를 준비하지 못했습니다: {{detail}}",
@@ -8376,7 +8772,7 @@
       "toolSignInEnded": "로그인이 이미 끝났거나 시간이 초과되었습니다. 연결로 다시 시작하세요.",
       "toolNotFound": "이 봇에 {{name}}(이)라는 도구가 없습니다.",
       "toolNeedsNoSignIn": "{{name}}은(는) 저장된 값을 사용하므로 로그인이 필요 없습니다.",
-      "toolSignInAgentUnsupported": "Adehone는 Claude Code와 Codex에서만 {{name}}에 로그인합니다. 대신 로그인 값을 넣어 추가하세요.",
+      "toolSignInAgentUnsupported": "Synapse Lab은 Claude Code와 Codex에서만 {{name}}에 로그인합니다. 대신 로그인 값을 넣어 추가하세요.",
       "toolCodexNoSignInPage": "Codex가 {{name}}의 로그인 페이지를 주지 않았습니다.",
       "toolClaudeSignInFailed": "Claude가 {{name}} 로그인을 시작하지 못했습니다.",
       "toolClaudeNoSignInPage": "Claude가 {{name}}의 로그인 페이지를 열지 않았습니다.",
@@ -8395,7 +8791,7 @@
       "groupNeedsLocalBot": "이 그룹에는 이 컴퓨터의 봇이 하나 이상 필요합니다.",
       "groupNameTaken": "{{name}}은(는) 이미 이 그룹에 있습니다. 멘션이 헷갈리지 않도록 멤버 이름은 서로 달라야 합니다.",
       "groupPostFromHost": "다른 컴퓨터의 봇이 있는 그룹에 게시하려면 {{host}}을(를) 사용하세요.",
-      "groupPeerTooOld": "그룹에 봇을 추가하려면 {{host}}의 Adehone를 업데이트하세요.",
+      "groupPeerTooOld": "그룹에 봇을 추가하려면 {{host}}의 Synapse Lab을 업데이트하세요.",
       "attachmentUnreadable": "{{name}}을(를) 읽을 수 없습니다.",
       "attachmentTooLarge": "{{name}}이(가) {{maxMb}}MB를 넘습니다.",
       "attachmentUploading": "{{name}}을(를) 아직 업로드하는 중입니다.",
@@ -8419,16 +8815,10 @@
       "groupMailNeverStarted": "이 메일은 턴을 시작하지 못했습니다.",
       "groupRemoteUnreachable": "{{host}}에 연결할 수 없었습니다. {{detail}}",
       "groupRemoteUnreachableRetry": "{{host}}에 연결할 수 없었습니다. {{detail}} 다시 시도하려면 다시 게시하세요.",
+      "googleAccountsChanged": "계정 목록을 연 뒤 봇의 Google 계정이 바뀌었습니다. 확인하고 다시 저장하세요.",
       "composioKeyCantCreateSessions": "이 Composio 키로는 세션을 만들 수 없습니다. {{permission}} 권한이 필요합니다.",
       "composioKeyNeedsPermission": "이 Composio 키에 권한이 하나 빠져 있습니다. {{permission}} 권한이 필요합니다.",
-      "composioKeyMissingPermission": "이 Composio 키에 Adehone에 필요한 권한이 빠져 있습니다."
-    },
-    "pairedServers": {
-      "heading": "페어링된 서버",
-      "remove": "제거",
-      "removeServer": "{{server}} 제거",
-      "unnamed": "페어링된 서버",
-      "footer": "목록에 있는 서버의 에이전트는 내 승인 없이 요청할 수 있습니다."
+      "composioKeyMissingPermission": "이 Composio 키에 Synapse Lab에 필요한 권한이 빠져 있습니다."
     },
     "automations": {
       "couldNotFinish": "완료하지 못함",
@@ -8451,7 +8841,8 @@
       "waitingCount": "대기 중인 이벤트: {{count}}개",
       "waitingFor": "{{label}} 대기 중",
       "waitingForUntil": "{{label}} 대기 중 · {{time}}까지",
-      "idle": "유휴 상태"
+      "idle": "유휴 상태",
+      "permissionNeeded": "권한 필요"
     },
     "apps": {
       "line": {
@@ -8540,6 +8931,22 @@
       "addByUrl": "URL로 추가"
     },
     "share": {
+      "signInOtherSite": "컴퓨터가 다른 사이트의 로그인 링크를 보내서 열지 않았습니다.",
+      "invite": {
+        "invitedYou": "{{owner}}님이 초대했습니다",
+        "view": "초대 보기",
+        "sharedWithYou": "{{owner}}님이 공유했습니다",
+        "ownWorkspace": "{{owner}}님의 컴퓨터에서 내 채팅, 터미널, 브라우저 탭을 따로 갖고 {{owner}}님의 계정을 사용합니다.",
+        "everyoneSeesChats": "접근 권한이 있는 모든 사람이 {{name}}의 모든 채팅을 볼 수 있습니다.",
+        "pausesThere": "그 컴퓨터가 꺼져 있는 동안에는 일시 중지됩니다.",
+        "uses": "사용"
+      },
+      "original": {
+        "copiedFrom": "복사한 곳: {{who}}",
+        "viewOriginal": "원본 보기",
+        "originalGone": "더 이상 사용할 수 없음",
+        "sharedBy": "공유한 사람: {{who}}"
+      },
       "receive": {
         "fromLink": "링크에서",
         "pasteDescription": "다른 사람이 공유한 링크를 붙여넣으세요.",
@@ -8579,7 +8986,6 @@
       "updatedAt": "{{date}}에 업데이트됨",
       "upToDate": "최신 상태",
       "changedSince": "이후 봇이 변경됨",
-      "copy": "복사",
       "copyLink": "링크 복사",
       "secretFoundTitle": "시크릿 발견",
       "secretWhere": "{{where}} {{line}}번째 줄에 {{flag}}",
@@ -8598,9 +9004,9 @@
       "safetyCheck": "안전 점검",
       "done": "완료",
       "waitingSignIn": "브라우저 로그인 대기 중",
-      "signInFor": "{{host}}의 Adehone 로그인을 진행합니다.",
+      "signInFor": "{{host}}의 Synapse Lab 로그인을 진행합니다.",
       "cancelSignIn": "로그인 취소",
-      "signIn": "공유하려면 Adehone에 로그인하세요.",
+      "signIn": "공유하려면 Synapse Lab에 로그인하세요.",
       "signInToPublish": "게시하려면 로그인",
       "reload": "새로고침",
       "updateLink": "링크 업데이트",
@@ -8655,11 +9061,11 @@
         "prepareAgain": "그사이 다른 창에서 이 봇이 공유되었습니다. 봇 공유를 다시 여세요.",
         "stopped": "이 링크는 중지되었습니다. 새 링크를 만들려면 게시하세요.",
         "moved": "이 링크가 다른 곳에서 업데이트되었습니다. 확인하려면 봇 공유를 다시 여세요.",
-        "unavailable": "Adehone Cloud는 아직 봇 공유를 지원하지 않습니다.",
-        "avatarRefused": "Adehone Cloud가 봇 사진을 거부했습니다. 다른 사진을 선택한 다음 다시 시도하세요.",
+        "unavailable": "Synapse Lab Cloud는 아직 봇 공유를 지원하지 않습니다.",
+        "avatarRefused": "Synapse Lab Cloud가 봇 사진을 거부했습니다. 다른 사진을 선택한 다음 다시 시도하세요.",
         "tooLarge": "이 봇은 너무 커서 공유할 수 없습니다. 메모리나 스킬 일부를 제외한 다음 다시 시도하세요."
       },
-      "reconnect": "공유하려면 Adehone에 다시 로그인하세요.",
+      "reconnect": "공유하려면 Synapse Lab에 다시 로그인하세요.",
       "flag": {
         "secret": "시크릿",
         "pipeToShell": "다운로드한 스크립트 실행",
@@ -8682,21 +9088,20 @@
       "unreadableNotShared": "읽을 수 없음 · 공유되지 않음",
       "overLimitNotShared": "스킬 한도 초과 · 공유되지 않음",
       "linkNoLongerAvailable": "이 공유 링크는 더 이상 사용할 수 없습니다.",
-      "signInOtherSite": "컴퓨터가 다른 사이트의 로그인 링크를 보내서 열지 않았습니다.",
-      "original": {
-        "sharedBy": "공유한 사람: {{who}}",
-        "viewOriginal": "원본 보기",
-        "originalGone": "더 이상 사용할 수 없음"
-      },
-      "sameLinkShort": "이미 만들어진 사본은 그대로 유지됩니다."
+      "sameLinkShort": "이미 만들어진 사본은 그대로 유지됩니다.",
+      "shareCopy": "Send a copy…",
+      "sharedBy": "Shared by {{name}}",
+      "requestFailed": "Couldn’t answer the request. Try again.",
+      "accept": "Accept",
+      "decline": "Decline"
     },
     "settingsPage": {
       "off": "꺼짐",
       "lastLooked": "마지막 둘러보기 {{when}}",
-      "yesterdayAt": "어제 {{time}}",
       "today": "오늘",
       "yesterday": "어제",
-      "lastTidied": "마지막 정리 {{when}}"
+      "lastTidied": "마지막 정리 {{when}}",
+      "yesterdayAt": "어제 {{time}}"
     },
     "whoCanAsk": {
       "cap": "여기에는 최대 {{count}}명까지 추가할 수 있습니다.",
@@ -8725,7 +9130,7 @@
     "new": {
       "failed": "봇을 만들지 못했습니다",
       "title": "새 봇",
-      "runsOnHost": "{{host}}에서 실행됩니다.",
+      "runsOnHost": "{{host}}에서 실행됩니다",
       "shuffle": "다른 사진",
       "namePlaceholder": "봇 이름을 지정하세요",
       "purposeLabel": "정체성",
@@ -8735,7 +9140,7 @@
       "takesOverList": "{{names}}을(를) 맡습니다. 해당 에이전트는 계속 실행됩니다.",
       "runsOn": "실행 위치",
       "cantReach": "{{host}}에 연결할 수 없습니다. 다른 컴퓨터를 선택하세요.",
-      "otherAccount": "{{host}}은(는) 자체 Adehone 계정({{email}})을 사용합니다. 해당 컴퓨터의 봇은 그 계정으로 게시하고 연결합니다.",
+      "otherAccount": "{{host}}은(는) 자체 Synapse Lab 계정({{email}})을 사용합니다. 해당 컴퓨터의 봇은 그 계정으로 게시하고 연결합니다.",
       "agent": "에이전트",
       "computer": "컴퓨터",
       "computerMessage": "봇이 실행되는 위치입니다.",
@@ -8743,9 +9148,25 @@
       "noAgent": "없음",
       "noChatAgents": "{{host}}에서 사용할 수 있는 채팅 에이전트가 없습니다.",
       "botsOffOn": "{{host}}에서 봇이 꺼져 있음",
-      "updateDesktopFirst": "먼저 {{host}}의 Adehone를 업데이트하세요",
+      "updateDesktopFirst": "먼저 {{host}}의 Synapse Lab을 업데이트하세요",
       "checking": "확인 중…",
-      "longerPurposeNeedsNewerOrca": "용도가 200자를 넘습니다. 줄이거나 업데이트하면 더 길게 쓸 수 있습니다."
+      "longerPurposeNeedsNewerOrca": "용도가 200자를 넘습니다. 줄이거나 업데이트하면 더 길게 쓸 수 있습니다.",
+      "agentAsked": "{{bot}}에서 {{agent}} 사용을 요청했습니다.",
+      "agentAskedUnavailableOn": "{{bot}}에서 {{agent}} 사용을 요청했지만 {{computer}}에서는 실행할 수 없습니다."
+    },
+    "pairedServers": {},
+    "shared": {
+      "chatOf": "{{name}} · Shared by {{owner}}",
+      "offline": "{{owner}}’s computer is offline. Messages wait and send when it’s back.",
+      "back": "Back to bots",
+      "removedTitle": "You no longer have access to {{name}}",
+      "removedTitleUnnamed": "You no longer have access to this bot",
+      "removedBody": "{{owner}} stopped sharing it with you.",
+      "backToBots": "Back to bots",
+      "newChat": "New chat",
+      "yourChats": "Your chats",
+      "backLabel": "Bots",
+      "reconnecting": "Reconnecting to {{owner}}’s computer…"
     }
   },
   "sidebar": {
@@ -8787,6 +9208,20 @@
     "headerValue": "값",
     "removeHeader": "헤더 제거",
     "headers": "헤더",
+    "reenterHeader": "헤더 다시 입력",
+    "reenterHeadersNote": "저장하면 이 서버용으로 저장된 헤더가 모두 대체됩니다. 저장하기 전에 서버에 필요한 헤더를 모두 입력하세요.",
+    "reenterEnv": "환경 변수 값 다시 입력",
+    "turnAllOff": "모두 끄기",
+    "connecting": "{{host}}에 연결 중…",
+    "addedMany": "서버 {{count}}개를 추가했습니다",
+    "workspacesAddedLater": "나중에 추가하는 워크스페이스",
+    "appliesBusy_other": "새 세션에 적용됨 · 사용 중인 세션 {{count}}개",
+    "appliesWithBusy": "새 세션에 적용됨 · {{count}}개 사용 중",
+    "restartSkippedOnly_other": "세션 {{count}}개를 다시 시작하지 못했습니다(사용 중이거나 닫힘)",
+    "restartNoneLeft": "다시 시작할 세션이 없습니다",
+    "restartedWithSkipped_other": "세션 {{count}}개를 다시 시작했습니다 · {{skipped}}개 건너뜀",
+    "restarted_other": "세션 {{count}}개를 다시 시작했습니다",
+    "workspacesCount_other": "워크스페이스 {{count}}개",
     "headerEmpty": "비어 있음",
     "addHeader": "헤더 추가",
     "addButton": "추가",
@@ -8805,12 +9240,12 @@
     "fromPlugins": "플러그인 제공",
     "inYourAgents": "내 에이전트에 있는 서버",
     "needsSignIn": "로그인 필요",
-    "wontStart": "시작되지 않음",
+    "unreadableHttp": "저장된 로그인 정보나 키를 열 수 없습니다. 다시 로그인하거나 아래에 헤더를 다시 입력하세요.",
     "signIn": "로그인",
     "projectsOnly": "{{projects}}에서만",
     "moreFor": "{{name}} 작업 더 보기",
-    "moveToOrca": "Adehone로 이동",
-    "copyToOrca": "Adehone로 복사",
+    "moveToOrca": "Synapse Lab으로 이동",
+    "copyToOrca": "Synapse Lab으로 복사",
     "signInAgain": "다시 로그인",
     "signOut": "로그아웃",
     "workspaces": "워크스페이스",
@@ -8840,23 +9275,36 @@
     "workspacesAllBut": "{{names}} 제외 전체",
     "workspacesNone": "없음",
     "appliesToNew": "새 세션부터 적용됩니다",
-    "restartSessions": "세션 {{count}}개 다시 시작",
+    "restartAction": "다시 시작",
     "restarted": "세션 {{count}}개를 다시 시작했습니다",
     "agentFileTitle": "{{agent}}에서 {{server}}을(를) 켤까요?",
-    "agentFileMessage": "Adehone가 {{agent}}의 설정 파일({{file}})에서 MCP 서버를 관리합니다. 직접 추가한 항목은 그대로 유지됩니다.",
-    "agentFilesMessage": "Adehone가 각 에이전트의 설정 파일에서 MCP 서버를 관리합니다. 직접 추가한 항목은 그대로 유지됩니다.",
+    "agentFileMessage": "Synapse Lab이 {{agent}}의 설정 파일({{file}})에서 MCP 서버를 관리합니다. 직접 추가한 항목은 그대로 유지됩니다.",
+    "agentFilesMessage": "Synapse Lab이 각 에이전트의 설정 파일에서 MCP 서버를 관리합니다. 직접 추가한 항목은 그대로 유지됩니다.",
     "allow": "허용",
     "removeTitle": "{{name}}을(를) 제거할까요?",
     "removeMessageSavedData": "이 서버를 사용하는 세션은 즉시 접근 권한을 잃을 수 있습니다. 이 서버용으로 저장된 헤더, 환경 변수 또는 로그인 정보가 삭제될 수 있습니다. 그런 경우 접근 권한을 되찾으려면 정보를 다시 입력하거나 다시 로그인해야 할 수 있습니다.",
     "remove": "제거",
-    "moveTitle": "{{name}}을(를) Adehone로 이동할까요?",
-    "moveMessage": "Adehone가 {{agents}} 설정에서 이 서버를 제거하고 백업을 보관합니다.",
+    "moveTitle": "{{name}}을(를) Synapse Lab으로 이동할까요?",
+    "moveMessage": "Synapse Lab은 이 호스트의 MCP 서버 목록에서 새 항목 또는 기존 항목을 사용합니다. {{agents}}의 설정에서 조건에 맞는 사본을 제거하려고 합니다. 설정 파일에서 항목을 제거하기 전에 Synapse Lab이 해당 파일을 백업합니다.",
     "move": "이동",
     "workspacesCount": "워크스페이스 {{count}}개",
     "workspacesAllButCount": "{{count}}개 제외 전체",
     "headerMissing": "이 서버를 추가하려면 {{header}} 값을 입력하세요.",
     "servers": "서버",
-    "unreadable": "저장된 로그인 또는 키를 열 수 없습니다. 다시 로그인하세요."
+    "headerPrefixHint": "토큰을 붙여넣으세요({{prefix}} 자동 추가)",
+    "envVar": "환경 변수",
+    "envName": "이름",
+    "envValue": "값",
+    "commandFailed": "명령을 찾을 수 없음",
+    "cantReach": "{{host}}에 연결할 수 없음",
+    "credentials": "자격 증명",
+    "unreadableCommand": "저장된 환경 변수 값을 읽을 수 없습니다. 아래에 다시 입력하세요.",
+    "headerTokenPlaceholder": "Paste token ({{prefix}} added)",
+    "appliesBusy_one": "Applies to new sessions · {{count}} busy session",
+    "restartSkippedOnly_one": "Couldn’t restart {{count}} session (busy or closed)",
+    "restartedWithSkipped_one": "Restarted {{count}} session · {{skipped}} skipped",
+    "restarted_one": "Restarted {{count}} session",
+    "workspacesCount_one": "{{count}} workspace"
   },
   "hostFolders": {
     "chooseFolderTitle": "폴더 선택",
@@ -8879,6 +9327,8 @@
     "cloningName": "{{name}} 복제 중",
     "cloneRepository": "저장소 복제",
     "clone": "복제",
+    "cancelClone": "복제 취소",
+    "cancelCloneUnconfirmed": "취소를 확인하지 못했습니다. 복제가 계속 진행 중일 수 있습니다.",
     "cloningElapsed": "복제 중… {{elapsed}}",
     "repositoryUrl": "저장소 URL",
     "name": "이름",
@@ -8893,5 +9343,41 @@
     "hostUnavailable": "해당 컴퓨터에 연결할 수 없습니다",
     "cloneAccessFailed": "저장소를 찾을 수 없거나 비공개입니다. {{host}}에서 {{service}}에 로그인한 후 다시 시도하세요.",
     "cloneFailedLine": "{{name}}을(를) 복제할 수 없습니다."
+  },
+  "queueBatch": {
+    "changed": "대기열이 변경되었습니다. 최신 메시지를 확인한 뒤 다시 시도하세요.",
+    "command": "대기 중인 슬래시 명령은 따로 보내야 합니다.",
+    "editing": "대기 중인 메시지 편집을 마친 뒤 보내세요.",
+    "held": "대기열에 전송이 보류된 메시지가 있습니다. 해당 메시지는 따로 보내야 합니다.",
+    "incomplete": "모든 메시지를 보내려면 대기열 전체를 불러와야 합니다.",
+    "limits": "대기 중인 메시지가 메시지 한 건의 제한을 초과합니다.",
+    "prompt": "응답을 기다리는 요청에 먼저 답한 뒤 대기 중인 메시지를 보내세요.",
+    "separate": "대기열에 따로 전달해야 하는 메시지가 있습니다.",
+    "settings": "대기 중인 메시지의 설정이 서로 다릅니다.",
+    "stopping": "에이전트가 중지된 뒤 대기 중인 메시지를 보내세요.",
+    "unavailable": "대화가 준비된 뒤 대기 중인 메시지를 보내세요.",
+    "working": "에이전트가 작업을 마친 뒤 대기 중인 메시지를 보내세요."
+  },
+  "nativeChat": {
+    "hiddenCharacters": {
+      "kind": {
+        "tag": "Unicode tags",
+        "zeroWidth": "zero-width characters",
+        "direction": "text direction controls",
+        "variationSelector": "stray variation selectors",
+        "control": "control characters",
+        "other": "other invisible characters"
+      },
+      "removedOne": "1 hidden character removed ({{kinds}}). Hidden characters can carry instructions you can't see.",
+      "removedMany": "{{count}} hidden characters removed ({{kinds}}). Hidden characters can carry instructions you can't see."
+    }
+  },
+  "markdown": {
+    "remoteImage": {
+      "load": "Load image",
+      "openInBrowser": "Open in browser",
+      "copied": "Copied URL",
+      "copyUrl": "Copy image URL"
+    }
   }
 }

@@ -4,6 +4,7 @@ import path from 'node:path'
 import { BrowserError } from '../../browser/browser-error'
 import { assertUploadFilesExist } from '../../browser/cdp/input/browser-upload-files'
 import {
+  DESKTOP_BROWSER_BRIDGE_MOUSE_CLICK_EXPECT_URL_CAPABILITY,
   DESKTOP_BROWSER_BRIDGE_NOT_FORWARDED_CODE,
   DESKTOP_BROWSER_BRIDGE_TAB_CREATE_FOCUS_CAPABILITY,
   DESKTOP_BROWSER_BRIDGE_UNAVAILABLE_CODE,
@@ -28,7 +29,7 @@ export async function routeDesktopBrowserBridgeRpc(options: {
   caller: RpcCallerIdentity | undefined
   hostEnabled: boolean
   registry: DesktopBrowserBridgeRegistry
-  localBrowserAvailable: boolean
+  localBrowserAvailable: boolean | (() => boolean)
   resolveWorkspace(selector: string): Promise<{ id: string }>
   signal?: AbortSignal
 }): Promise<DesktopBrowserBridgeRoute> {
@@ -44,7 +45,14 @@ export async function routeDesktopBrowserBridgeRpc(options: {
   const forwardedMethod = method === 'browser.openUrl' ? 'browser.tabCreate' : method
   const forwarded = isDesktopBrowserBridgeMethod(forwardedMethod)
   if (!options.registry.hasAttachment()) {
-    if (options.localBrowserAvailable || !forwarded) {
+    if (!forwarded) {
+      return { handled: false }
+    }
+    const localBrowserAvailable =
+      typeof options.localBrowserAvailable === 'function'
+        ? options.localBrowserAvailable()
+        : options.localBrowserAvailable
+    if (localBrowserAvailable) {
       return { handled: false }
     }
     throw new BrowserError(
@@ -86,10 +94,17 @@ export async function routeDesktopBrowserBridgeRpc(options: {
   }
   const hostFiles = await hostFileTransfer(forwardedMethod, params)
   // After every await: forward picks the newest attachment, which may have changed by now.
-  if (params.expectUrl !== undefined && !options.registry.newestAttachmentEnforcesExpectUrl()) {
+  if (
+    params.expectUrl !== undefined &&
+    (!options.registry.newestAttachmentEnforcesExpectUrl() ||
+      (forwardedMethod === 'browser.mouseClick' &&
+        !options.registry.newestAttachmentDeclares(
+          DESKTOP_BROWSER_BRIDGE_MOUSE_CLICK_EXPECT_URL_CAPABILITY
+        )))
+  ) {
     throw new BrowserError(
       BROWSER_EXPECT_URL_UNSUPPORTED_CODE,
-      'The Orca desktop sharing its browser cannot check --expect-url. Update Orca on that desktop or drop the flag.'
+      'The Synapse Lab desktop sharing its browser cannot check --expect-url. Update Synapse Lab on that desktop or drop the flag.'
     )
   }
   // Refused, not dropped: an older desktop would open the tab behind the visible one.
@@ -100,13 +115,37 @@ export async function routeDesktopBrowserBridgeRpc(options: {
   ) {
     throw new BrowserError(
       DESKTOP_BROWSER_BRIDGE_NOT_FORWARDED_CODE,
-      'The Orca desktop sharing its browser is too old to bring a new tab to the front. Update Orca on that desktop or drop --focus.'
+      'The Synapse Lab desktop sharing its browser is too old to bring a new tab to the front. Update Synapse Lab on that desktop or drop --focus.'
+    )
+  }
+  // Older desktops lack neutral cancellation on revocation (and strip inline x/y on mouseDown/Up).
+  if (
+    forwardedMethod === 'browser.mouseClick' &&
+    !options.registry.newestAttachmentDeclares(
+      DESKTOP_BROWSER_BRIDGE_MOUSE_CLICK_EXPECT_URL_CAPABILITY
+    )
+  ) {
+    throw new BrowserError(
+      DESKTOP_BROWSER_BRIDGE_NOT_FORWARDED_CODE,
+      'The Orca desktop sharing its browser is too old for atomic `orca mouse click`. Update Orca on that desktop.'
+    )
+  }
+  if (
+    (forwardedMethod === 'browser.mouseDown' || forwardedMethod === 'browser.mouseUp') &&
+    (params.x !== undefined || params.y !== undefined) &&
+    !options.registry.newestAttachmentDeclares(
+      DESKTOP_BROWSER_BRIDGE_MOUSE_CLICK_EXPECT_URL_CAPABILITY
+    )
+  ) {
+    throw new BrowserError(
+      DESKTOP_BROWSER_BRIDGE_NOT_FORWARDED_CODE,
+      'The Orca desktop sharing its browser is too old for positioned mouse down/up. Update Orca on that desktop or run `orca mouse move` first.'
     )
   }
   if (!options.registry.newestAttachmentServes(forwardedMethod)) {
     throw new BrowserError(
       DESKTOP_BROWSER_BRIDGE_NOT_FORWARDED_CODE,
-      `The Orca desktop sharing its browser is too old to run ${method} for this host. Update Orca on that desktop.`
+      `The Synapse Lab desktop sharing its browser is too old to run ${method} for this host. Update Synapse Lab on that desktop.`
     )
   }
   const result = await options.registry.forward(

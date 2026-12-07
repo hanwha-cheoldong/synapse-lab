@@ -37,12 +37,12 @@ export async function connectWslHostForUser(
   await admitConnectToPendingHost(port.deps.userDataPath(), record, withdrawPendingRemoval)
   port.connector.forgetPairingFailures?.(environmentId)
   port.parked.delete(environmentId)
-  const { intent, pastUncountedTerminals } = options
+  const { intent, pastLiveTerminals } = options
   if (intent !== 'restart-as-wsl-host') {
     const connect = (signal?: AbortSignal) =>
       port.connector.connect(distro, {
         ...(intent ? { intent } : {}),
-        ...(pastUncountedTerminals ? { pastUncountedTerminals } : {}),
+        ...(pastLiveTerminals ? { pastLiveTerminals } : {}),
         ...(signal ? { signal } : {})
       })
     await connect().catch(async (error: unknown) => {
@@ -91,7 +91,7 @@ async function stopServerForRestart(
   if (stop.keptForOtherDesktops?.length) {
     throw new Error(
       `Another Orca uses this server (${stop.keptForOtherDesktops.join(', ')}), so it kept ` +
-        'running. Close Orca there, then restart it as a WSL host again.'
+        'running. Close Synapse Lab there, then restart it as a WSL host again.'
     )
   }
 }

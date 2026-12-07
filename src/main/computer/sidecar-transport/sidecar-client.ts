@@ -1,5 +1,6 @@
 import { fork, type ChildProcess } from 'node:child_process'
 import { existsSync } from 'node:fs'
+import { dirname } from 'node:path'
 import type {
   ComputerActionResult,
   ComputerLaunchAppResult,
@@ -12,6 +13,7 @@ import {
   normalizeComputerActionResult,
   rejectContradictedComputerAction
 } from '../action-contracts/computer-action-verification-normalization'
+import { nodeModeEnv } from '../../../shared/runtime/install-sibling-require'
 import { isComputerSidecarDiagnostic, logComputerDiagnostic } from './computer-sidecar-diagnostics'
 import { validateComputerSidecarPasteText } from '../action-contracts/computer-sidecar-paste-validation'
 import { RuntimeClientError } from '../runtime-client-error'
@@ -115,7 +117,7 @@ function getComputerSidecar(): ComputerSidecarProcess {
 }
 
 export function computerSidecarMissingMessage(entryPath: string): string {
-  return `Computer use isn't available on this host: its Orca install has no computer-use sidecar (${entryPath}). On an Orca server installed before computer use shipped with it, update or reprovision the server.`
+  return `Computer use isn't available on this host: its Synapse Lab install has no computer-use sidecar (${entryPath}). On an Synapse Lab server installed before computer use shipped with it, update or reprovision the server.`
 }
 
 class ComputerSidecarProcess {
@@ -218,14 +220,14 @@ class ComputerSidecarProcess {
     }
 
     const child = fork(this.entryPath, [], {
+      cwd: dirname(process.execPath),
       stdio: ['ignore', 'pipe', 'pipe', 'ipc'],
-      env: {
+      env: nodeModeEnv({
         ...process.env,
-        ELECTRON_RUN_AS_NODE: '1',
         ORCA_COMPUTER_SIDECAR: '1',
         [COMPUTER_SIDECAR_DEV_BUILD_ENV]:
           hasAppEnvironment() && !getAppEnvironment().isPackaged() ? '1' : '0'
-      },
+      }),
       ...(process.platform === 'win32' ? { windowsHide: true } : {})
     })
 

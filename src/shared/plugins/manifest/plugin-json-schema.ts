@@ -66,14 +66,14 @@ export function pluginSchemaGeneratedFiles(): Record<string, string> {
       file: 'orca-plugin.json',
       schemaFile: PLUGIN_MANIFEST_SCHEMA_FILE,
       sinceNote:
-        '`Since` is the first Orca release that reads the field; raise `engines.orca` when you use a newer one.',
+        '`Since` is the first Synapse Lab release that reads the field; raise `engines.orca` when you use a newer one.',
       appendix: PLUGIN_MANIFEST_POLICY_NOTES
     }),
     'docs/reference/plugin-catalog.md': renderPluginSchemaReference(catalog, {
       file: PLUGIN_CATALOG_FILENAME,
       schemaFile: PLUGIN_CATALOG_SCHEMA_FILE,
       sinceNote:
-        '`Since` is the first Orca release that reads the field. Older releases ignore fields they do not know.',
+        '`Since` is the first Synapse Lab release that reads the field. Older releases ignore fields they do not know.',
       appendix: PLUGIN_CATALOG_POLICY_NOTES
     }),
     'docs/reference/plugin-host-api.md': renderPluginHostApiReference(),

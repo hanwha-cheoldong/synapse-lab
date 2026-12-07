@@ -43,7 +43,7 @@
       "errors": {
         "ownerSilent": "Bu oturum açma işlemini başlatan cihaz yanıt vermeyi bıraktı.",
         "superseded": "Bu sunucudaki bir hesap değişikliği oturum açma işlemini durdurdu. Yeniden başlatın.",
-        "noPrompt": "Sunucudaki oturum açma komutu bir dakika içinde oturum açma bağlantısı göstermedi. Sunucudaki Adehone'yı güncelleyin, ardından tekrar deneyin.",
+        "noPrompt": "Sunucudaki oturum açma komutu bir dakika içinde oturum açma bağlantısı göstermedi. Sunucudaki Synapse Lab'yı güncelleyin, ardından tekrar deneyin.",
         "failed": "Oturum açılamadı. Yeniden deneyin."
       },
       "starting": "{{host}} üzerinde oturum açma başlatılıyor…",
@@ -71,7 +71,7 @@
       "missingResumeId": "Bu oturumun devam ettirme kimliği eksik.",
       "noSearchResults": "Aramanızla eşleşen oturum yok.",
       "noSessions": "Ajan oturumu yok",
-      "placeholder": "Oturumlarda ara, repo:, path:",
+      "placeholder": "Ara",
       "project": "Proje",
       "refreshSessions": "Ajan oturumlarını yenile",
       "resumeFailed": "Oturuma devam edilemedi.",
@@ -134,7 +134,8 @@
       "activeLabel": "Filtrele ve sırala, {{count}} etkin",
       "reset": "Sıfırla",
       "done": "Tamam",
-      "sortBy": "Sıralama ölçütü"
+      "sortBy": "Sıralama ölçütü",
+      "scope": "Oturum kaynağı"
     },
     "actions": {
       "resume": "Sürdür"
@@ -157,7 +158,7 @@
       "stepProgress": "{{total}} adımın {{step}}. adımı"
     },
     "notifications": {
-      "description": "Uygulama kapalıyken bile ajan uyarıları alın. Uyarılar Adehone'nın anlık bildirim hizmeti ve Apple veya Google üzerinden iletilir."
+      "description": "Uygulama kapalıyken bile ajan uyarıları alın. Uyarılar Synapse Lab'nın anlık bildirim hizmeti ve Apple veya Google üzerinden iletilir."
     },
     "pair": {
       "backToHome": "Ana ekrana dön",
@@ -175,20 +176,20 @@
     "pairScan": {
       "connecting": "Bağlanılıyor…",
       "invalidPairingCode": "Geçerli bir eşleştirme kodu değil — bilgisayarınızdan kopyalayıp yeniden yapıştırın",
-      "invalidQrCode": "Geçerli bir Adehone QR kodu değil",
+      "invalidQrCode": "Geçerli bir Synapse Lab QR kodu değil",
       "openSettings": "Ayarları Aç",
       "pairingFailed": "Eşleştirme yapılamadı: {{error}}",
       "pasteCodeMessage": "Bilgisayarınızda QR kodunun altında gösterilen kodu kopyalayın.",
       "pasteCodePlaceholder": "orca://pair?code=... veya kodu yapıştırın",
       "pasteCodeTitle": "Eşleştirme kodunu yapıştır",
-      "runtimeAccessLink": "Bu bağlantı başka bir Adehone uygulaması için. Bilgisayarınızda Ayarlar → Mobil bölümündeki kodu tarayın veya sunucunuzda orca pair --mobile komutunu çalıştırın.",
+      "runtimeAccessLink": "Bu bağlantı başka bir Synapse Lab uygulaması için. Bilgisayarınızda Ayarlar → Mobil bölümündeki kodu tarayın veya sunucunuzda orca pair --mobile komutunu çalıştırın.",
       "couldNotPair": "Eşleştirilemedi",
       "pasteCode": "Kodu yapıştır",
       "retry": "Yeniden deneyin",
       "cameraOff": "Kamera kapalı",
       "allowCameraOrPaste": "Tarama için kameraya izin verin veya kodu yapıştırın.",
       "allowCamera": "Kameraya izin ver",
-      "pointAtCode": "Kamerayı bilgisayarınızdaki Adehone'da gösterilen koda yöneltin",
+      "pointAtCode": "Kamerayı bilgisayarınızdaki Synapse Lab'da gösterilen koda yöneltin",
       "scanCode": "Kodu tara",
       "downloadCodeScanned": "Bu indirme kodu. Bilgisayarınızda Ayarlar → Mobil bölümündeki eşleştirme kodunu tarayın."
     },
@@ -215,7 +216,7 @@
       "weightMedium": "Orta",
       "fontPickerTitle": "Terminal yazı tipi",
       "fontsOnDevice": "Bu cihazda",
-      "fontsIncluded": "Adehone ile gelenler",
+      "fontsIncluded": "Synapse Lab ile gelenler",
       "systemMono": "Sistemin eş aralıklı yazı tipi",
       "defaultFont": "Varsayılan",
       "resetFont": "Yazı tipi ayarlarını sıfırla",
@@ -236,15 +237,15 @@
   },
   "appMove": {
     "play": {
-      "title": "Adehone artık Google Play'de",
+      "title": "Synapse Lab artık Google Play'de",
       "description": "Bu uygulama çalışmaya devam ediyor, ancak güncellemeler artık Google Play üzerinden geliyor. Geçiş birkaç dakika sürer.",
-      "installTitle": "Adehone'yı Google Play'den yükleyin",
+      "installTitle": "Synapse Lab'yı Google Play'den yükleyin",
       "installDescription": "Bunu şimdi, nerede olursanız olun yapabilirsiniz.",
       "openGooglePlay": "Google Play'i aç",
       "cantUseGooglePlay": "Google Play'i kullanamıyorum"
     },
     "download": {
-      "title": "Yeni Adehone uygulamasını edinin",
+      "title": "Yeni Synapse Lab uygulamasını edinin",
       "description": "Bu uygulama çalışmaya devam ediyor, ancak güncellemeler ve güvenlik düzeltmeleri artık yeni uygulama üzerinden geliyor. Geçiş birkaç dakika sürer.",
       "installTitle": "Yeni uygulamayı indirin",
       "installDescription": "Telefonunuz sorarsa tarayıcınızın uygulama yüklemesine izin verin.",
@@ -253,7 +254,7 @@
       "keepThisVersionNote": "Güvenlik düzeltmelerini kaçıracaksınız. Size bir hafta sonra hatırlatacağız."
     },
     "pairTitle": "Bilgisayarınızla eşleştirin",
-    "pairDescription": "Bilgisayarınızdaki Adehone'da Ayarlar → Mobil bölümüne gidin ve kodu tarayın.",
+    "pairDescription": "Bilgisayarınızdaki Synapse Lab'da Ayarlar → Mobil bölümüne gidin ve kodu tarayın.",
     "deleteTitle": "Bu uygulamayı silin",
     "deleteDescription": "Yeni uygulama ajanlarınızı gösterdiğinde. O zamana kadar bunu kullanmaya devam edin.",
     "dataKept": "Ajanlarınız, sohbetleriniz ve çalışma alanlarınız bilgisayarınızda kayıtlı, bu yüzden hepsini yeni uygulamada göreceksiniz.",
@@ -263,8 +264,8 @@
   },
   "browser": {
     "clientHost": {
-      "openOnNamed": "{{device}} üzerinde aç",
-      "openOn": "Başka bir bilgisayarda aç",
+      "openOnNamed": "{{device}} üzerinde görüntüleniyor",
+      "openOn": "Başka bir bilgisayarda görüntüleniyor",
       "offlineNamed": "{{device}} çevrimdışı",
       "offline": "Bu sayfayı gösteren bilgisayar çevrimdışı"
     },
@@ -305,13 +306,13 @@
       "connectionNotSecure": "Bağlantı güvenli değil",
       "certificateNameMismatch": "Sertifika {{value0}} ile eşleşmiyor.",
       "certificateDateInvalid": "{{value0}} için sertifika, geçerli tarih ve saatte geçerli değil.",
-      "certificateAuthorityInvalid": "Adehone, {{value0}} için sertifikayı veren yetkiliye güvenmiyor.",
-      "certificateVerificationFailed": "Adehone, {{value0}} için sertifikayı doğrulayamadı.",
+      "certificateAuthorityInvalid": "Synapse Lab, {{value0}} için sertifikayı veren yetkiliye güvenmiyor.",
+      "certificateVerificationFailed": "Synapse Lab, {{value0}} için sertifikayı doğrulayamadı.",
       "proceedUnsafe": "Yine de Devam Et (Güvenli Değil)",
       "connecting": "Bağlanıyor…",
       "certificateChallengeExpired": "Bu sertifika onayının süresi doldu. Yeni bir onay istemek için sayfayı yeniden deneyin.",
       "certificateChallengeChanged": "Sertifika isteği değişti. Sayfayı yeniden deneyin ve yeni uyarıyı inceleyin.",
-      "certificateProceedFailed": "Adehone bu sertifika isteğini onaylayamadı. Sayfayı yeniden deneyin ve tekrar deneyin.",
+      "certificateProceedFailed": "Synapse Lab bu sertifika isteğini onaylayamadı. Sayfayı yeniden deneyin ve tekrar deneyin.",
       "certificateChallengeUnavailable": "Bu sertifika isteği artık kullanılamıyor. Yeni bir istek için sayfayı yeniden deneyin."
     },
     "pagePrompt": {
@@ -323,34 +324,34 @@
       "openFailed": "Bu {{scheme}} bağlantısı için bir uygulama açılamadı.",
       "localFiles": "Yerel dosyalar",
       "ask": {
-        "camera": "Kameranızı kullanmak",
-        "microphone": "Mikrofonunuzu kullanmak",
-        "location": "Konumunuzu öğrenmek",
+        "camera": "Kamerayı kullanmak",
+        "microphone": "Mikrofonu kullanmak",
+        "location": "Bilgisayarın konumunu öğrenmek",
         "notifications": "Bildirim göstermek",
         "clipboard": "Panoya kopyalanan metin ve görselleri görmek",
-        "midi": "MIDI cihazlarınızı kullanmak",
-        "windowManagement": "Tüm ekranlarınızdaki pencereleri yönetmek",
-        "idleDetection": "Bu cihazı ne zaman etkin olarak kullandığınızı bilmek",
-        "localNetwork": "Bu cihazdaki uygulamalara ve yerel ağınızdaki cihazlara erişmek"
+        "midi": "Bağlı MIDI cihazlarını kullanmak",
+        "windowManagement": "Bağlı tüm ekranlardaki pencereleri yönetmek",
+        "idleDetection": "Bilgisayarın ne zaman aktif olarak kullanıldığını öğrenmek",
+        "localNetwork": "Bilgisayardaki uygulamalara ve yerel ağındaki cihazlara erişmek"
       },
-      "fileTitle": "Bu dosyanın istediği izin:",
-      "permissionTitle": "{{site}} şu izni istiyor:",
+      "fileTitle": "Ana bilgisayarda bu izinler, bu tarayıcıdaki tüm yerel dosyalar için geçerlidir",
+      "permissionTitle": "Bu sayfanın çalıştığı bilgisayarda {{site}} şunları yapmak istiyor:",
       "block": "Engelle",
       "allow": "İzin ver",
       "signInTitle": "Oturum aç",
       "signInDescription": "{{origin}} bir kullanıcı adı ve parola istiyor.",
-      "signInInsecure": "Bu siteyle bağlantınız gizli değil.",
+      "signInInsecure": "Bu sayfanın çalıştığı bilgisayarın bu siteyle bağlantısı şifrelenmemiş.",
       "signInRetry": "Bu kullanıcı adı veya parola işe yaramadı.",
       "signIn": "Oturum aç",
-      "openLinkTitle": "Bu {{scheme}} bağlantısı açılsın mı?",
-      "openLinkDescription": "{{origin}} başka bir uygulama açmak istiyor.",
-      "openLinkAnonymous": "Tarayıcıdaki bir sayfa başka bir uygulama açmak istiyor.",
+      "openLinkTitle": "Bu {{scheme}} bağlantısı bu cihazda açılsın mı?",
+      "openLinkDescription": "{{origin}} bu cihazda başka bir uygulama açmak istiyor.",
+      "openLinkAnonymous": "Tarayıcıdaki bir sayfa bu cihazda başka bir uygulama açmak istiyor.",
       "openLink": "Bağlantıyı aç",
       "username": "Kullanıcı adı",
       "password": "Parola"
     },
     "stream": {
-      "updateApp": "Tarayıcı sekmelerini burada görüntülemek için Adehone uygulamasını güncelleyin.",
+      "updateApp": "Tarayıcı sekmelerini burada görüntülemek için Synapse Lab uygulamasını güncelleyin.",
       "hostCannotStream": "Bu cihaz tarayıcı sekmelerini buraya aktaramıyor.",
       "checking": "Masaüstü tarayıcı aktarım desteği denetleniyor.",
       "pageUnavailable": "Tarayıcı sayfası henüz kullanılamıyor.",
@@ -378,7 +379,8 @@
       "asked": "Soruldu:",
       "awaiting": "Kullanıcı girdisi bekleniyor:",
       "awaitingUnnamed": "Kullanıcı girdisi bekleniyor",
-      "questionCount": "{{value0}} soru"
+      "questionCount": "{{value0}} soru",
+      "waitingForYou": "Yanıtınızı bekliyor"
     },
     "composer": {
       "addToMessage": "Mesaja ekle",
@@ -419,6 +421,8 @@
     "hostStatus": {
       "continuedOutside": "Bu sohbetin dışında devam edildi.",
       "continuedOutsideRewound": "Bu sohbetin dışında devam edildi. Yukarıdaki önceki yanıtlar artık bu sohbetin geçmişinde yer almıyor.",
+      "antigravityOutdated": "Antigravity CLI sürümünüz 1.5.15'ten eski. Bu sohbet boşta kaldığında arka plandaki bir alt aracı durdurulabilir ve biten bir arka plan komutu bir sonraki mesajınıza kadar görünmeyebilir. \"agy update\" komutunu çalıştırın, ardından yeni bir sohbet başlatın.",
+      "antigravityUpdated": "Antigravity CLI güncellendi. Yeni sürümü kullanmak için yeni bir sohbet başlatın.",
       "historyItemTooLarge": "Sohbetin bu bölümü gösterilemeyecek kadar büyüktü.",
       "historyRepaired": "Bu sohbetin geçmişinin bir bölümü yüklenemedi."
     },
@@ -432,7 +436,8 @@
       "copyFailed": "Kopyalanamadı",
       "copyMessage": "Mesajı kopyala",
       "selectText": "Metni seç",
-      "rewind": "Buraya geri dön"
+      "rewind": "Buraya geri dön",
+      "title": "Mesaj"
     },
     "nativeChatImageViewer": {
       "closeImage": "Görseli kapat",
@@ -445,14 +450,13 @@
       "copyFailed": "Görsel kopyalanamadı",
       "saveFailed": "Görsel kaydedilemedi",
       "shareFailed": "Görsel paylaşılamadı",
-      "photosAccessDenied": "Ayarlar'da Adehone'nın fotoğraf eklemesine izin verin",
+      "photosAccessDenied": "Ayarlar'da Synapse Lab'nın fotoğraf eklemesine izin verin",
       "imageTooLarge": "Bu görsel çok büyük",
       "previousImage": "Önceki görsel",
       "nextImage": "Sonraki görsel"
     },
     "nativeChatProse": {
       "attachedImage": "Ekli görsel",
-      "image": "görsel",
       "openImageHint": "Görseli tam boyutta açar"
     },
     "nativeChatToolLine": {
@@ -495,6 +499,10 @@
       "defaultTitle": "Görselleştirme",
       "openFullscreen": "{{title}} öğesini tam ekran aç",
       "retryHint": "Yeniden yüklemeyi dener",
+      "imageNotFound": "Görsel bulunamadı",
+      "imageNotAnImage": "Görsel dosyası değil",
+      "imageTooLarge": "Görsel çok büyük",
+      "imageUnavailable": "Görsel kullanılamıyor",
       "unavailable": "Görselleştirme kullanılamıyor"
     },
     "notice": {
@@ -507,6 +515,7 @@
       "safetyReview": "{{agent}} bir güvenlik incelemesi uyarısı bildirdi. Ayrıntıları görüntüleyin.",
       "truncatedResponse": "Sağlayıcı yanıtı kısaltıldı (özgün boyut: {{bytes}} bayt).",
       "accountSwitch": "Bu tur {{from}} hesabıyla tamamlanıyor. Sonraki mesajınızda {{to}} kullanılacak.",
+      "antigravityNativeAccountChanged": "Antigravity’nin kendi hesabı değişti. agy’yi başlatmadan önce hesabı “Hesaplar” bölümünden yeniden seçin.",
       "accountNotMoved": "Bu sohbet {{to}} hesabına taşınamadı: {{reason}}",
       "modelFallback": "Claude model değiştirdi: {{from}} → {{to}}.",
       "signIn": "Oturum aç",
@@ -516,7 +525,11 @@
       "autoReviewDenied": "{{agent}} ajanının otomatik incelemesi işlemi reddetti: {{action}}",
       "notSignedIn": "{{agent}} oturumu açık değil.",
       "signInAccountHint": "Bu sohbeti çalıştıran bilgisayarda bu hesapta yeniden oturum açar",
-      "signedInSendAgain": "Oturum açıldı. Yeniden gönderin."
+      "signedInSendAgain": "Oturum açıldı. Yeniden gönderin.",
+      "compactionTokens": "{{before}} → {{after}} token",
+      "compactionTokensBefore": "{{before}} tokendan",
+      "compactionTokensAfter": "şimdi {{after}} token",
+      "idleCompaction": "Bağlam boştayken sıkıştırıldı"
     },
     "ciResultLine": {
       "failingLead": "CI başarısız:",
@@ -525,11 +538,13 @@
     },
     "orcaStop": {
       "canContinue": "Bu konuşmada devam edebilirsiniz.",
-      "crash": "Bu yanıt hazırlanırken {{machine}} üzerindeki Adehone beklenmedik biçimde durdu.",
-      "quit": "Bu yanıt hazırlanırken {{machine}} üzerindeki Adehone kapatıldı.",
-      "remote": "Bu yanıt hazırlanırken {{machine}} üzerindeki Adehone durdu.",
+      "crash": "Bu yanıt hazırlanırken {{machine}} üzerindeki Synapse Lab beklenmedik biçimde durdu.",
+      "quit": "Bu yanıt hazırlanırken {{machine}} üzerindeki Synapse Lab kapatıldı.",
+      "reboot": "Bu yanıt sürerken {{machine}} yeniden başlatıldı.",
+      "rebootUnnamed": "Bu yanıt sürerken uzak sunucu yeniden başlatıldı.",
+      "remote": "Bu yanıt hazırlanırken {{machine}} üzerindeki Synapse Lab durdu.",
       "unnamedServer": "uzak sunucu",
-      "update": "Bu yanıt hazırlanırken {{machine}} üzerindeki Adehone bir güncelleme için yeniden başlatıldı."
+      "update": "Bu yanıt hazırlanırken {{machine}} üzerindeki Synapse Lab bir güncelleme için yeniden başlatıldı."
     },
     "interruptedContinue": {
       "failed": "Bu sohbete devam edilemedi. Yeniden deneyin veya bir mesaj gönderin.",
@@ -540,12 +555,16 @@
     },
     "permission": {
       "needsAccessTo": "Erişim gereken konum: ",
-      "newerVersionRequired": "Bu istek için Adehone'nın daha yeni bir sürümü gerekiyor.",
+      "newerVersionRequired": "Bu istek için Synapse Lab'nın daha yeni bir sürümü gerekiyor.",
       "planFile": "Plan dosyası: {{filePath}}",
       "reason": "Neden: "
     },
     "promptCard": {
+      "queueLabel": "Bekleyen {{total}} öğe arasında {{position}}. sırada",
       "answerInTerminal": "Terminalde yanıtla",
+      "asks": "{{name}} soruyor",
+      "queue": "{{position}}/{{total}}",
+      "stop": "Durdur",
       "terminalExplanation": "Bu OMP sorusunu terminalde yanıtlayın."
     },
     "promptStrip": {
@@ -554,9 +573,6 @@
     "queuedMessages": {
       "deleteAll": "Tümünü sil",
       "editMessage": "Mesajı düzenle",
-      "showLess": "Daha az göster",
-      "moreCount_one": "{{count}} tane daha",
-      "moreCount_other": "{{count}} tane daha",
       "deleteMessage": "Mesajı sil",
       "queuedCount_one": "Kuyrukta {{count}} mesaj",
       "queuedCount_other": "Kuyrukta {{count}} mesaj",
@@ -564,14 +580,15 @@
       "pausedState": "Duraklatıldı",
       "queuedState": "Sıraya alındı",
       "resume": "Devam ettir",
-      "resumeSending": "Kuyruktaki mesajları göndermeye devam et"
+      "resumeSending": "Kuyruktaki mesajları göndermeye devam et",
+      "sendAll": "Tümünü gönder"
     },
     "offlineQueue": {
       "failed": "Gönderilemedi — yeniden denemek için Gönder'e dokunun",
       "waitingFor": "{{host}} geri geldiğinde gönderilecek",
       "waiting": "Masaüstü geri geldiğinde gönderilecek",
       "behind": "Bekliyor — öndeki bir mesajın ilgilenilmesi gerekiyor",
-      "closed": "Adehone kapanmadan önce gönderilmedi"
+      "closed": "Synapse Lab kapanmadan önce gönderilmedi"
     },
     "receipt": {
       "cancelled": "İptal edildi",
@@ -624,6 +641,7 @@
       "speed": "Hız",
       "standard": "Standart",
       "thinking": "Düşünme",
+      "noEffortLevels": "Kullanılabilir çaba düzeyi yok",
       "toggleOption": "{{value0}} aç/kapat",
       "ultra": "Ultra",
       "xhigh": "Ekstra yüksek",
@@ -777,6 +795,7 @@
       "hoursMinutesSeconds": "{{hours}} sa {{minutes}} dk {{seconds}} sn",
       "interruptedAfter": "{{value0}} sonra kesildi",
       "minutesSeconds": "{{minutes}} dk {{seconds}} sn",
+      "waitingFor": "{{agent}} bekleniyor…",
       "queueAfterStop": "Durduktan sonra işlenecek bir mesajı sıraya alın",
       "responding": "Ajan yanıt veriyor",
       "seconds_one": "{{count}} sn",
@@ -787,7 +806,16 @@
       "toggleDetails": "Tur ayrıntılarını aç/kapat",
       "workedFor": "{{value0}} boyunca çalıştı",
       "working": "Çalışıyor…",
-      "workingFor": "{{value0}} süredir çalışıyor"
+      "workingFor": "{{value0}} süredir çalışıyor",
+      "compacting": "Bağlam sıkıştırılıyor…",
+      "rateLimitedRetryingInAttempts": "İstek sınırı aşıldı · {{duration}} sonra yeniden deneniyor ({{attempt}}/{{maxAttempts}})",
+      "rateLimitedRetryingIn": "İstek sınırı aşıldı · {{duration}} sonra yeniden deneniyor",
+      "rateLimitedRetryingAttempts": "İstek sınırı aşıldı · yeniden deneniyor ({{attempt}}/{{maxAttempts}})",
+      "rateLimitedRetrying": "İstek sınırı aşıldı · yeniden deneniyor",
+      "serverBusyRetryingInAttempts": "Sunucu meşgul · {{duration}} sonra yeniden deneniyor ({{attempt}}/{{maxAttempts}})",
+      "serverBusyRetryingIn": "Sunucu meşgul · {{duration}} sonra yeniden deneniyor",
+      "serverBusyRetryingAttempts": "Sunucu meşgul · yeniden deneniyor ({{attempt}}/{{maxAttempts}})",
+      "serverBusyRetrying": "Sunucu meşgul · yeniden deneniyor"
     },
     "usageLimit": {
       "reached": "{{agent}} kullanım sınırına ulaştı.",
@@ -804,12 +832,13 @@
       "autoContinueCancel": "Devam etme",
       "statusResetAt": "{{time}} saatinde sıfırlandı",
       "statusResetsAt": "{{time}} saatinde sıfırlanır",
-      "statusContinuesShortly": "Adehone birazdan devam edecek",
-      "statusContinuesThen": "Adehone o zaman devam edecek",
-      "statusWontContinue": "Adehone otomatik olarak devam etmeyecek"
+      "statusContinuesShortly": "Synapse Lab birazdan devam edecek",
+      "statusContinuesThen": "Synapse Lab o zaman devam edecek",
+      "statusWontContinue": "Synapse Lab otomatik olarak devam etmeyecek"
     },
     "useImageUpload": {
       "attachFailed": "Eklenemedi",
+      "imageCountLimit": "Mesaj başına en fazla {{max}} görsel eklenebilir. Diğer görselleri kaldırın veya ekran görüntüsünü bölün.",
       "disconnected": "Eklenemedi (bağlantı yok)",
       "imageTooLarge": "Görsel eklenemeyecek kadar büyük",
       "permissionDenied": "Fotoğraf erişim izni reddedildi"
@@ -869,10 +898,10 @@
       "historyLimit": "Bu sohbet geri dönülemeyecek kadar uzun. Hiçbir şey değiştirilmedi.",
       "providerRefused": "Ajan bu mesaja dönemedi.",
       "proofMismatch": "Ajanın geçmişi bu sohbetle eşleşmedi. Devam etmeden önce sohbeti kontrol edin.",
-      "outcomeUnknown": "Adehone, sohbette önceki bir mesaja dönülüp dönülmediğini doğrulayamadı. Bir sonraki mesajınız gönderilmeden önce kontrol edecek.",
-      "refused": "Adehone bu mesaja dönemedi. Devam etmeden önce sohbeti kontrol edin.",
+      "outcomeUnknown": "Synapse Lab, sohbette önceki bir mesaja dönülüp dönülmediğini doğrulayamadı. Bir sonraki mesajınız gönderilmeden önce kontrol edecek.",
+      "refused": "Synapse Lab bu mesaja dönemedi. Devam etmeden önce sohbeti kontrol edin.",
       "unavailable": "Sohbet bağlantısının tamamlanmasını bekleyin.",
-      "outcomeUnknownReturned": "Adehone, sohbette bu mesaja dönülüp dönülmediğini doğrulayamadı. Mesajınız yazma kutusuna geri getirildi. Adehone, bir sonraki mesajınız gönderilmeden önce sohbeti kontrol edecek.",
+      "outcomeUnknownReturned": "Synapse Lab, sohbette bu mesaja dönülüp dönülmediğini doğrulayamadı. Mesajınız yazma kutusuna geri getirildi. Synapse Lab, bir sonraki mesajınız gönderilmeden önce sohbeti kontrol edecek.",
       "timeout": "Bu mesaja dönüldükten sonra sohbet güncellenmedi. Son durumu görmek için sohbeti yeniden açın.",
       "pending": "Sohbetin önceki mesaja dönmesini bekleyin."
     },
@@ -889,6 +918,7 @@
       "hint": "Seçili metni mesaja alıntı olarak ekler"
     },
     "messageTime": {
+      "today": "Bugün {{time}}",
       "yesterday": "Dün {{time}}"
     },
     "mcp": {
@@ -946,16 +976,19 @@
       "pasteHint": "Tarayıcı yüklenmeyen bir sayfaya yönlendiğinde adresi kopyalayıp buraya yapıştırın.",
       "manage": "MCP sunucularını yönet",
       "stillFailing": "Yeniden bağlandıktan sonra hâlâ başarısız.",
-      "needsNewerOrca": "MCP sunucularını burada yönetmek için {{host}} üzerindeki Adehone'yı güncelleyin."
+      "needsNewerOrca": "MCP sunucularını burada yönetmek için {{host}} üzerindeki Synapse Lab'yı güncelleyin.",
+      "pasteHintCopyLink": "Tarayıcı otomatik olarak açılamadı. “Bağlantıyı kopyala” düğmesine dokunun, bağlantıyı tarayıcınızda açın, ardından son adresi buraya yapıştırın."
     },
     "restartNote": {
-      "continued": "Adehone, yeniden başlatmanın ardından bu ajandan devam etmesini istedi. İsteminiz yeniden gönderilmedi.",
-      "refused": "Adehone yeniden başlatmanın ardından bu sohbeti sürdüremedi. Devam etmek için bir mesaj gönderin.",
-      "unconfirmed": "Adehone yeniden başlatmanın ardından ajandan devam etmesini istedi ancak devam ettiğini doğrulayamadı. Yeni bir mesaj göndermeden önce son yanıtını kontrol edin.",
-      "notConnected": "Adehone yeniden başlatmanın ardından bu sohbete yeniden bağlanamadığı için ajandan devam etmesini istemedi."
+      "continued": "Synapse Lab, yeniden başlatmanın ardından bu ajandan devam etmesini istedi. İsteminiz yeniden gönderilmedi.",
+      "refused": "Synapse Lab yeniden başlatmanın ardından bu sohbeti sürdüremedi. Devam etmek için bir mesaj gönderin.",
+      "unconfirmed": "Synapse Lab yeniden başlatmanın ardından ajandan devam etmesini istedi ancak devam ettiğini doğrulayamadı. Yeni bir mesaj göndermeden önce son yanıtını kontrol edin.",
+      "notConnected": "Synapse Lab yeniden başlatmanın ardından bu sohbete yeniden bağlanamadığı için ajandan devam etmesini istemedi."
     },
     "agentMessage": {
       "open": "{{name}} öğesini aç",
+      "foldedCount": "{{count}} mesaj",
+      "foldedSinglePreview": "{{subject}} ve {{more}} tane daha",
       "row": {
         "started": "Başlatıldı",
         "forItems": "için",
@@ -1039,7 +1072,15 @@
         "dismiss": "Kapat",
         "notSent": "Bota gönderilemedi. Yeniden deneyin.",
         "notNow": "Şimdi değil",
-        "heading": "Yeni bot"
+        "heading": "Yeni bot",
+        "runsOn": "{{agent}} ile çalışır",
+        "runsOnLike": "{{bot}} gibi {{agent}} ile çalışır",
+        "asksFor": "İstenen: {{agent}}",
+        "agentUnavailable": "İstenen: {{agent}} · {{reason}}. Bir ajan seçmek için düzenleyin.",
+        "notOnComputer": "{{computer}} üzerinde yok",
+        "checkFailed": "{{computer}} kontrol edilemedi",
+        "agentOff": "{{computer}} üzerindeki Ajan ayarlarında kapalı",
+        "cantRunOn": "{{computer}} üzerinde çalıştırılamıyor"
       },
       "toolAdded": {
         "added": "Eklendi",
@@ -1090,7 +1131,7 @@
           "guideHere": "Burada bana yol göster",
           "guideBrowser": "Tarayıcımda bana yol göster",
           "doItNote": "{{bot}} adımları uygular",
-          "guideHereNote": "Adehone içinden siz tıklarsınız",
+          "guideHereNote": "Synapse Lab içinden siz tıklarsınız",
           "guideBrowserNote": "Tarayıcınızda siz tıklarsınız"
         },
         "notNow": "Şimdi değil",
@@ -1117,7 +1158,7 @@
         "connect": {
           "titleAccount": "{{email}} hesabını bağlamak için oturum açın",
           "title": "Bağlanmak için oturum açın",
-          "onComputer": "Bilgisayarınızdaki Adehone’da Google hesabınızla oturum açın.",
+          "onComputer": "Bilgisayarınızdaki Synapse Lab’da Google hesabınızla oturum açın.",
           "signIn": "Google’da oturum aç"
         },
         "movedDown": "Devamı aşağıda.",
@@ -1127,7 +1168,7 @@
         },
         "copied": "Kopyalandı. Google yöneticinize gönderin.",
         "action": {
-          "onComputer": "“{{action}}” işlemi için bilgisayarınızdaki Adehone’yı kullanın.",
+          "onComputer": "“{{action}}” işlemi için bilgisayarınızdaki Synapse Lab’yı kullanın.",
           "makeNewKey": "Yeni anahtar oluştur",
           "importKey": "Anahtar dosyasını içe aktar",
           "allow": "{{services}} için izin ver",
@@ -1177,7 +1218,7 @@
           },
           "branding": {
             "start": "<b>Get started</b> düğmesine tıklayın.",
-            "name": "Uygulama adı olarak <b>Adehone</b>, destek e-postası olarak kendi e-posta adresinizi girin.",
+            "name": "Uygulama adı olarak <b>Synapse Lab</b>, destek e-postası olarak kendi e-posta adresinizi girin.",
             "external": "Audience: <b>External</b>.",
             "internal": "Audience: <b>Internal</b>.",
             "either": "Audience olarak Gmail hesabı için <b>External</b>, iş hesabı için <b>Internal</b> seçin.",
@@ -1196,7 +1237,7 @@
           "client": {
             "type": "Application type olarak <b>Desktop app</b> seçin, ardından <b>Create</b> düğmesine tıklayın.",
             "agent": "<b>Use this client for an AI-powered agent</b> seçeneği görünüyorsa işaretleyin.",
-            "download": "<b>Download JSON</b> düğmesine tıklayın. Adehone anahtarı kaydeder."
+            "download": "<b>Download JSON</b> düğmesine tıklayın. Synapse Lab anahtarı kaydeder."
           }
         },
         "blocker": {
@@ -1204,7 +1245,7 @@
           "stopped": "Kurulum durduruldu.",
           "paused": "Kurulum {{step}} adımında duraklatıldı. Şu ana kadarki işlemler kaydedildi.",
           "yourTurn": "Sıra sizde: {{step}}.",
-          "noKey": "Adehone’nın önce uygulama anahtarına ihtiyacı var.",
+          "noKey": "Synapse Lab’nın önce uygulama anahtarına ihtiyacı var.",
           "keyGone": "Uygulama anahtarı artık çalışmıyor: Google Cloud’dan kaldırılmış.",
           "keyOtherProject": "Kayıtlı anahtar {{project}} projesine değil, {{keyProject}} projesine ait.",
           "otherAccount": "{{signedIn}} hesabıyla oturum açtınız; bu kurulum {{wanted}} hesabı içindi.",
@@ -1212,7 +1253,7 @@
           "needsPermission": "Son adım: {{services}} hizmetlerine izin verin. Google her hizmet için bir kutu gösterir; hepsini işaretleyin.",
           "apiOff": "{{services}} hizmetleri Google Cloud’da kapalı.",
           "adminBlocked": "Şirketinizin Google yöneticisi şu hizmetleri engelledi: {{services}}.",
-          "checkFailed": "Adehone şu hizmetleri kontrol edemedi: {{services}}."
+          "checkFailed": "Synapse Lab şu hizmetleri kontrol edemedi: {{services}}."
         },
         "ownerStep": "3 adımdan {{step}}. adım",
         "adminRequest": "Lütfen Admin console’da (Security › API controls › Manage third-party app access) bu Google uygulamasını Trusted olarak işaretleyin: {{clientId}}"
@@ -1224,7 +1265,7 @@
         "stayed": "{{app}} içinde kalanlar: {{things}}. {{app}} içinde hiçbir şey değiştirilmedi.",
         "unchanged": "{{app}} uygulamasında hiçbir şey değişmedi.",
         "paused": "İşlerin iki kez çalışmasını önlemek için otomasyonlar duraklatıldı. {{app}} içinde eski botu kapattıktan sonra otomasyonları açın.",
-        "soulOnComputer": "Botun kişilik ve bellek dosyalarını bilgisayarınızda Adehone ile açın."
+        "soulOnComputer": "Botun kişilik ve bellek dosyalarını bilgisayarınızda Synapse Lab ile açın."
       },
       "importPlan": {
         "comes": "Aktarılır",
@@ -1252,8 +1293,8 @@
         "checkAgain": "Yeniden kontrol et",
         "connectTitle": "{{app}} uygulamasına bağlan",
         "connecting": "Tarayıcınızda oturum açmanız bekleniyor",
-        "connectKeyNote": "{{app}} API anahtarınızı girmeniz için Composio açılır. Anahtarınızı yalnızca Composio saklar; Adehone saklamaz.",
-        "connectNote": "Composio üzerinden tarayıcınızda {{app}} oturum açma sayfası açılır. Oturum bilgilerinizi Composio saklar; Adehone saklamaz.",
+        "connectKeyNote": "{{app}} API anahtarınızı girmeniz için Composio açılır. Anahtarınızı yalnızca Composio saklar; Synapse Lab saklamaz.",
+        "connectNote": "Composio üzerinden tarayıcınızda {{app}} oturum açma sayfası açılır. Oturum bilgilerinizi Composio saklar; Synapse Lab saklamaz.",
         "signInOnComposio": "Composio sayfasından {{app}} hesabınızda oturum açın.",
         "openAgain": "Yeniden aç",
         "cancel": "İptal",
@@ -1263,10 +1304,10 @@
         "byHandPaste": "Composio’da proje ayarlarını açın. “Webhooks” bölümüne gidip adresi yapıştırın.",
         "byHandOpen": "Composio’yu aç",
         "byHandDone": "Tamam",
-        "byHandDoneNote": "Ardından Adehone, {{trigger}} tetikleyicisini etkinleştirir ve Composio’nun imzalama anahtarını kaydeder.",
+        "byHandDoneNote": "Ardından Synapse Lab, {{trigger}} tetikleyicisini etkinleştirir ve Composio’nun imzalama anahtarını kaydeder.",
         "eventsTitle": "{{trigger}} tetiklendiğinde Composio, {{bot}} botunu çağırsın",
         "eventsReplaceNote": "Composio projeniz şu anda olayları başka bir adrese gönderiyor. Kurulumu tamamlarsanız olaylar buraya gönderilir; önceki adrese artık ulaşmaz.",
-        "eventsOneAddressNote": "Adehone, oturumunuz için {{trigger}} tetikleyicisini etkinleştirir. Composio projenizdeki tüm olaylar tek bir adresten Adehone’ya ulaşır ve her biri ilgili bota iletilir.",
+        "eventsOneAddressNote": "Synapse Lab, oturumunuz için {{trigger}} tetikleyicisini etkinleştirir. Composio projenizdeki tüm olaylar tek bir adresten Synapse Lab’ya ulaşır ve her biri ilgili bota iletilir.",
         "eventsDone": "✓ Kuruldu",
         "eventsChosenByHand": "Bu adımı Composio’da yapıyorum",
         "eventsReplace": "Değiştir ve kur",
@@ -1293,7 +1334,7 @@
         "goneDetail": "Botun Araçlar bölümünden yeniden kurun.",
         "readyAs": "{{label}} olarak bağlısınız. Uygulamalarınızın oturum bilgilerini Composio saklar.",
         "custody": "Uygulamalarınızın oturum bilgilerini Composio saklar.",
-        "browseOnComputer": "Daha fazla uygulama görmek için bilgisayarınızda Adehone’yı açıp botun Araçlar bölümüne gidin.",
+        "browseOnComputer": "Daha fazla uygulama görmek için bilgisayarınızda Synapse Lab’yı açıp botun Araçlar bölümüne gidin.",
         "browse": "Daha fazla uygulamaya göz at"
       },
       "webhookSetup": {
@@ -1346,7 +1387,11 @@
       "once": "Bir kez izin ver",
       "always": "{{server}} için her zaman izin ver",
       "deny": "Reddet",
-      "thisServer": "bu sunucu"
+      "thisServer": "bu sunucu",
+      "onThisServer": "bu sunucu",
+      "serverAccess": "{{server}} üzerindeki ajanların buradaki botlara mesaj göndermesine izin verilsin mi?",
+      "allow": "İzin ver",
+      "notNow": "Şimdi değil"
     }
   },
   "common": {
@@ -1380,7 +1425,7 @@
     "offline": {
       "waitingFor": "{{host}} bekleniyor",
       "waiting": "Cihaz bekleniyor",
-      "message": "Cihazın uyanık ve Adehone’nın çalışıyor olduğunu kontrol edin.",
+      "message": "Cihazın uyanık ve Synapse Lab’nın çalışıyor olduğunu kontrol edin.",
       "reconnect": "Yeniden bağlan"
     },
     "noMatch": {
@@ -1407,6 +1452,11 @@
     },
     "authFailedBannerActions": {
       "repair": "Yeniden eşleştir"
+    },
+    "desktopLinkPairing": {
+      "message": "Bu telefon başka bir Orca uygulaması için olan bir bağlantıyla eşleştirildiğinden sohbetleri gizli. Bilgisayarınızda Ayarlar → Mobil bölümündeki kodla yeniden eşleştirin veya sunucunuzda orca pair --mobile komutunu çalıştırın.",
+      "repair": "Yeniden eşleştir",
+      "title": "Sohbetler bu telefonda gizli"
     },
     "codexResetCredit": {
       "alreadyAppliedTitle": "Sıfırlama zaten uygulandı",
@@ -1538,7 +1588,6 @@
       "editFileNote": "Dosya notunu düzenle",
       "stale": "Güncel Değil",
       "untracked": "İzlenmeyen",
-      "notStaged": "Stage edilmedi",
       "viewed": "Görüntülendi",
       "renamedFrom": "Önceki adı: {{oldPath}}",
       "threadsWhenInSync_one": "Bu branch pull request ile eşleştiğinde GitHub yorumu burada görünür.",
@@ -1567,7 +1616,8 @@
       "deletedLine": "Silinen satır",
       "deletedLineNumber": "Silinen satır: {{number}}",
       "editNoteOnLine": "{{number}}. satırdaki notu düzenle",
-      "selectLine": "{{number}}. satırı seç"
+      "selectLine": "{{number}}. satırı seç",
+      "fileLine": "Satır {{number}}, {{text}}"
     },
     "dragReorderRow": {
       "dragToReorder": "Yeniden sıralamak için sürükle",
@@ -1594,15 +1644,13 @@
       "dismissNotice": "Bildirimi kapat"
     },
     "htmlPreview": {
-      "preview": "Önizleme",
       "previewRenderedHtml": "İşlenmiş HTML'yi önizle",
-      "source": "Kaynak",
       "title": "HTML önizlemesi",
       "viewHtmlSource": "HTML kaynak kodunu görüntüle"
     },
     "jiraConnectPrompt": {
       "checkAgain": "Yeniden kontrol et",
-      "connectHint": "Adehone masaüstü uygulamasında Ayarlar → Entegrasyonlar bölümüne Jira sitenizi ekleyin, ardından yeniden kontrol edin.",
+      "connectHint": "Synapse Lab masaüstü uygulamasında Ayarlar → Entegrasyonlar bölümüne Jira sitenizi ekleyin, ardından yeniden kontrol edin.",
       "connectOnDesktop": "Bilgisayarınızda Jira'yı bağlayın",
       "credentialUnreadable": "Jira bağlantısı kayıtlı ancak okunamıyor: {{credentialError}}",
       "connectTitle": "Jira hesabını bağla",
@@ -1616,6 +1664,11 @@
       "wrapLines": "Satırları kaydır",
       "disableLineWrap": "Satır kaydırmayı kapat",
       "codeLabel": "Kod"
+    },
+    "markdownCarousel": {
+      "label": "Görsel döngüsü",
+      "previous": "Önceki görsel",
+      "next": "Sonraki görsel"
     },
     "markdownCallout": {
       "note": "Not",
@@ -1682,21 +1735,21 @@
     },
     "protocolBlockScreen": {
       "backToHosts": "Sunucular bölümüne dön",
-      "getVersion": "Adehone {{version}} Sürümünü İndir",
-      "mobileTooOldAppStore": "Bu sunucu, Adehone Mobile'ın daha yeni bir sürümünü gerektiriyor. Adehone Mobile'ı App Store üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin.",
-      "mobileTooOldGooglePlay": "Bu sunucu, Adehone Mobile'ın daha yeni bir sürümünü gerektiriyor. Adehone Mobile'ı Google Play üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin.",
-      "mobileTooOldGitHubReleases": "Bu sunucu, Adehone Mobile'ın daha yeni bir sürümünü gerektiriyor. Adehone Mobile'ı GitHub Releases üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin.",
+      "getVersion": "Synapse Lab {{version}} Sürümünü İndir",
+      "mobileTooOldAppStore": "Bu sunucu, Synapse Lab Mobile'ın daha yeni bir sürümünü gerektiriyor. Synapse Lab Mobile'ı App Store üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin.",
+      "mobileTooOldGooglePlay": "Bu sunucu, Synapse Lab Mobile'ın daha yeni bir sürümünü gerektiriyor. Synapse Lab Mobile'ı Google Play üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin.",
+      "mobileTooOldGitHubReleases": "Bu sunucu, Synapse Lab Mobile'ın daha yeni bir sürümünü gerektiriyor. Synapse Lab Mobile'ı GitHub Releases üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin.",
       "openAppStore": "App Store'u Aç",
       "openGooglePlay": "Google Play'i Aç",
       "openGitHubReleases": "GitHub Releases Sayfasını Aç",
       "refreshRecoveryNote": "Bu mesaj görünmeye devam ederse bu sunucuyu kaldırıp yeniden eşleştirin.",
       "refreshWorkspaceBody": "Bu sunucu için önbelleğe alınan çalışma alanı, sunucunun beklediğinden daha eski. Güncel sürümü indirmek için bu sunucuya yeniden bağlanın.",
       "refreshWorkspaceTitle": "Mobil çalışma alanını yenileyin",
-      "updateMobileTitle": "Adehone Mobile'ı güncelleyin",
+      "updateMobileTitle": "Synapse Lab Mobile'ı güncelleyin",
       "updateRecoveryNote": "Zaten güncellediniz mi? Sunucular bölümüne dönüp bağlantıyı yenileyin. Bu mesaj görünmeye devam ederse bu sunucuyu kaldırıp yeniden eşleştirin.",
-      "workspaceNeedsUpdateAppStore": "Bu sunucunun mobil çalışma alanı, Adehone Mobile'ın daha yeni bir sürümünü gerektiriyor. Adehone Mobile'ı App Store üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin.",
-      "workspaceNeedsUpdateGooglePlay": "Bu sunucunun mobil çalışma alanı, Adehone Mobile'ın daha yeni bir sürümünü gerektiriyor. Adehone Mobile'ı Google Play üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin.",
-      "workspaceNeedsUpdateGitHubReleases": "Bu sunucunun mobil çalışma alanı, Adehone Mobile'ın daha yeni bir sürümünü gerektiriyor. Adehone Mobile'ı GitHub Releases üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin."
+      "workspaceNeedsUpdateAppStore": "Bu sunucunun mobil çalışma alanı, Synapse Lab Mobile'ın daha yeni bir sürümünü gerektiriyor. Synapse Lab Mobile'ı App Store üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin.",
+      "workspaceNeedsUpdateGooglePlay": "Bu sunucunun mobil çalışma alanı, Synapse Lab Mobile'ın daha yeni bir sürümünü gerektiriyor. Synapse Lab Mobile'ı Google Play üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin.",
+      "workspaceNeedsUpdateGitHubReleases": "Bu sunucunun mobil çalışma alanı, Synapse Lab Mobile'ın daha yeni bir sürümünü gerektiriyor. Synapse Lab Mobile'ı GitHub Releases üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin."
     },
     "richMarkdownEditor": {
       "imageUrl": "Görsel URL'si",
@@ -1731,11 +1784,13 @@
       "runArchiveTitle": "{{repoName}} arşivleme betiği çalıştırılsın mı?",
       "archiveScriptChangedTitle": "{{repoName}} için arşivleme betiği değişti",
       "archiveDescription": "Bu repository'nin {{fileName}} betiği çalışma alanı silinmeden önce çalışır. Yalnızca bu repository'ye güveniyorsanız çalıştırın.",
+      "archiveSharedFolderDescription": "Bu projedeki tüm çalışma alanları {{folder}} klasörünü paylaşır. Bu projenin {{fileName}} arşiv betiği, çalışma alanı silinmeden önce orada çalışır. Yalnızca bu projeye güveniyorsanız çalıştırın.",
+      "archiveSharedFolderUnnamedDescription": "Bu projedeki tüm çalışma alanları tek bir klasörü paylaşır. Bu projenin {{fileName}} arşiv betiği, çalışma alanı silinmeden önce orada çalışır. Yalnızca bu projeye güveniyorsanız çalıştırın.",
       "archiveScriptLabel": "Arşivleme betiği",
       "newArchiveScriptLabel": "Yeni arşivleme betiği",
       "runOnce": "Bir kez çalıştır",
       "alwaysTrust": "Her zaman güven",
-      "alwaysTrustScope": "Her zaman güven seçeneği, {{repoName}} içindeki paylaşılan yapılandırmada (adehone.yaml veya orca.yaml) ileride yapılacak değişiklikleri sormadan çalıştırır.",
+      "alwaysTrustScope": "Her zaman güven seçeneği, {{repoName}} içindeki paylaşılan yapılandırmada (synapse-lab.yaml veya orca.yaml) ileride yapılacak değişiklikleri sormadan çalıştırır.",
       "branchDiffersTitle": "Bu çalışma alanının branch'inde farklı kurulum komutları var",
       "branchDiffersDescription": "Çalışma alanı oluşturuldu ancak branch'teki {{fileName}} dosyası onayladığınız dosyadan farklı olduğu için kurulum çalışmadı. Bu çalışma alanında yalnızca bu repository'ye güveniyorsanız çalıştırın.",
       "branchSetupLabel": "Branch'in kurulum betiği"
@@ -1965,7 +2020,6 @@
       "title": "Dosyalar",
       "search": "Dosyaya git",
       "noMatches": "Eşleşen dosya yok",
-      "current": "geçerli",
       "viewedFile": "{{path}} görüntülendi"
     },
     "hostOfflineBanner": {
@@ -2000,15 +2054,16 @@
       "disconnected": "Bağlantı kesildi",
       "hostFallback": "Sunucu",
       "hostOffline": "{{host}} çevrimdışı",
-      "hostOfflineDetail": "Bilgisayarınızın uyanık, Adehone'nın çalışır durumda ve oturumunuzun açık olduğunu kontrol edin",
+      "hostOfflineDetail": "Bilgisayarınızın uyanık, Synapse Lab'nın çalışır durumda ve oturumunuzun açık olduğunu kontrol edin",
       "labelWithHint": "{{label}} — {{hint}}",
       "pairingInvalid": "Eşleştirme geçersiz — bilgisayarınızla yeniden eşleştirin",
+      "relayAccessRefreshDetail": "Relay erişimini yenilemek için {{host}} ile aynı ağda bir kez bağlanın. Relay hâlâ reddederse yeniden eşleştirin",
       "rePairDetail": "Bilgisayarınızla yeniden eşleştirin",
       "reconnecting": "Yeniden bağlanılıyor…",
       "relayAccessRefused": "Relay, {{host}} için erişimi reddetti",
       "relayConnectFailed": "Relay üzerinden bağlanılamadı",
       "relayUnreachable": "Relay'e ulaşılamadı",
-      "signInDetail": "Yeniden bağlanmak için bilgisayarınızda Adehone'da oturum açın",
+      "signInDetail": "Yeniden bağlanmak için bilgisayarınızda Synapse Lab'da oturum açın",
       "signInRequired": "{{host}} üzerinde oturum açılması gerekiyor",
       "tailscaleHint": "Tailscale'i kontrol edin"
     },
@@ -2056,7 +2111,7 @@
         "reconnecting": "Yeniden bağlanılıyor",
         "authFailed": "Yeniden eşleştirme gerekiyor"
       },
-      "sendReport": "Raporu Adehone'ya gönder",
+      "sendReport": "Raporu Synapse Lab'ya gönder",
       "sendHint": "Gizlendi: Terminal içeriği veya kimlik bilgileri hiçbir zaman eklenmez.",
       "connectionLog": "Bağlantı günlüğü",
       "pickComputer": "{{name}} için bağlantı günlüğü; bilgisayar seçin",
@@ -2079,18 +2134,18 @@
       "title": "Çalışma alanı güncellemeleri"
     },
     "troubleshootCommonIssues": {
-      "allowNotifications": "Sistem ayarlarında Adehone bildirimlerine izin verildiğini ve Focus veya Do Not Disturb modunun kapalı olduğunu kontrol edin.",
+      "allowNotifications": "Sistem ayarlarında Synapse Lab bildirimlerine izin verildiğini ve Focus veya Do Not Disturb modunun kapalı olduğunu kontrol edin.",
       "checkTailnet": "Bilgisayarınızın uyku modunda olmadığını ve tailnet ağınızda bağlı göründüğünü kontrol edin.",
       "disableVpn": "Bu VPN'i devre dışı bırakın veya bölünmüş tünellemeyi / \"Allow LAN\" seçeneğini etkinleştirin.",
       "linuxFirewall": "Linux: sudo ufw allow {{port}}",
       "keepTailscaleOn": "100.x.x.x veya *.ts.net gibi sunucu adreslerine Tailscale üzerinden bağlanılır — Tailscale'i AÇIK tutun.",
-      "macosFirewall": "macOS: System Settings → Network → Firewall — Adehone'ya izin verin.",
+      "macosFirewall": "macOS: System Settings → Network → Firewall — Synapse Lab'ya izin verin.",
       "notificationNetwork": "Hücresel bağlantıyı veya başka bir Wi-Fi ağını deneyin. Ağ değiştirdikten sonra bildirimler geliyorsa ağınız iletimi geciktiriyor olabilir.",
-      "openDesktop": "Bağlantıları kabul edebilmesi için bilgisayarınızda Adehone açık olmalıdır.",
+      "openDesktop": "Bağlantıları kabul edebilmesi için bilgisayarınızda Synapse Lab açık olmalıdır.",
       "pairAfterUpdate": "Güncellemeden sonra QR koduyla yeniden eşleştirme yapmanız gerekebilir.",
       "reconnectWifi": "Her iki cihazda da WiFi ağına yeniden bağlanmayı deneyin.",
       "restartBothApps": "Zaman aşımı devam ederse her iki uygulamayı da yeniden başlatın.",
-      "restartDesktop": "Adehone'yı yeniden başlatmayı deneyin — mobil bağlantı sunucusu uygulama açıldığında başlar.",
+      "restartDesktop": "Synapse Lab'yı yeniden başlatmayı deneyin — mobil bağlantı sunucusu uygulama açıldığında başlar.",
       "restartTailscale": "iOS/Android'de tünel bağlantısı fark edilmeden takılabilir: Tailscale uygulamasında Tailscale'i kapatıp yeniden açın.",
       "restrictedNetwork": "Kurum/okul ağları P2P bağlantılarını engelleyebilir — kişisel erişim noktasını deneyin.",
       "retryHost": "Sunucu listesine dönün ve yeniden denemek için sunucunuza dokunun.",
@@ -2099,10 +2154,10 @@
       "updateTailscale": "Tailscale uygulamasını güncelleyin — son sürümler yeniden bağlanma hatalarını giderir.",
       "vpnRouting": "Tailscale dışındaki VPN'ler yerel trafiği uzak bir sunucu üzerinden yönlendirebilir.",
       "wifiSignal": "Telefonunuzdaki WiFi sinyal gücünü kontrol edin.",
-      "windowsFirewall": "Windows: Defender Firewall → Allow app — Adehone'yı Private ağlarda etkinleştirin.",
+      "windowsFirewall": "Windows: Defender Firewall → Allow app — Synapse Lab'yı Private ağlarda etkinleştirin.",
       "notificationsIssue": "Bildirimler gelmiyor",
       "wifiIssue": "Aynı Wi-Fi ağına bağlı değil",
-      "desktopIssue": "Adehone bilgisayarda çalışmıyor",
+      "desktopIssue": "Synapse Lab bilgisayarda çalışmıyor",
       "timeoutIssue": "Bağlantı zaman aşımına uğruyor",
       "tailscaleIssue": "Tailscale bilgisayara ulaşamıyor",
       "vpnIssue": "Başka bir VPN açık",
@@ -2182,15 +2237,15 @@
   },
   "dictation": {
     "setup": {
-      "alreadyActive": "Dikte şu anda bilgisayarda veya başka bir telefonda kullanılıyor. Aynı anda birden fazla cihazdan dikte etmek için bilgisayardaki Adehone'yı güncelleyin.",
+      "alreadyActive": "Dikte şu anda bilgisayarda veya başka bir telefonda kullanılıyor. Aynı anda birden fazla cihazdan dikte etmek için bilgisayardaki Synapse Lab'yı güncelleyin.",
       "cloudModelNeedsKey": "OpenAI anahtarı gerekli",
       "deleteFailed": "Model silinemedi",
-      "desktopUpdateRequired": "Mobil ses ayarlarını kullanmak için eşleştirilmiş bilgisayardaki Adehone uygulamasını güncelleyin.",
+      "desktopUpdateRequired": "Mobil ses ayarlarını kullanmak için eşleştirilmiş bilgisayardaki Synapse Lab uygulamasını güncelleyin.",
       "downloadFailed": "İndirme başlatılamadı",
       "loadFailed": "Dikte modelleri yüklenemedi",
       "modelBusy": "Başka bir cihaz farklı bir konuşma modeliyle dikte ediyor. O bitince tekrar deneyin.",
       "repairRequired": "Dikteyi kullanmak için bu telefonu bilgisayarla yeniden eşleştirin.",
-      "serverUpdateRequired": "Sesli dikteyi kullanmak için bu sunucudaki Adehone'yı güncelleyin.",
+      "serverUpdateRequired": "Sesli dikteyi kullanmak için bu sunucudaki Synapse Lab'yı güncelleyin.",
       "sessionLimit": "Bu bilgisayarda çok fazla cihaz dikte ediyor. Biri bitince tekrar deneyin.",
       "sessionLost": "Diktenin bilgisayarla bağlantısı kesildi. Yeniden deneyin.",
       "updateFailed": "Dikte ayarları güncellenemedi"
@@ -2302,7 +2357,7 @@
       "share": "Paylaş",
       "shareFailed": "{{name}} paylaşılamadı",
       "shareTooLarge": "256 MB’tan büyük dosyalar telefondan paylaşılamaz",
-      "shareHostOutdated": "Dosya paylaşmak için bu çalışma alanının çalıştığı yerde Adehone’yı güncelleyin",
+      "shareHostOutdated": "Dosya paylaşmak için bu çalışma alanının çalıştığı yerde Synapse Lab’yı güncelleyin",
       "uploadHere": "Buraya yükle",
       "uploadFiles": "Dosya yükle",
       "noFreeCopyName": "{{name}} kopyası için boş ad yok"
@@ -2336,8 +2391,6 @@
       "unconfirmed": "Yükleme doğrulanamadı. Klasörü kontrol edin."
     },
     "fileMarkdownPreview": {
-      "copyLoadedSource": "Yüklenen Markdown kaynağını kopyala",
-      "copySource": "Markdown kaynağını kopyala",
       "viewPreview": "İşlenmiş Markdown önizlemesini görüntüle",
       "viewSource": "Markdown kaynağını görüntüle",
       "previewMode": "Önizleme",
@@ -2374,7 +2427,6 @@
     },
     "filePreviewScreen": {
       "backToFiles": "Dosyalara dön",
-      "chooseWorkspaceFile": "Bu çalışma alanından bir dosya seçin.",
       "discard": "Vazgeç",
       "discardMessage": "Kaydedilmemiş düzenlemeler kaybolacak.",
       "discardMessageSaving": "Devam eden kaydetme işlemi tamamlanmayabilir. Kaydedilmemiş düzenlemeler kaybolacak.",
@@ -2398,11 +2450,13 @@
       "notUtf8": "Bu dosya UTF-8 metni olmadığı için buradan kaydedilemez",
       "cannotOverwrite": "Diskteki dosya artık burada düzenlenemiyor",
       "tooLargeToSave": "Telefonunuzdan kaydedilemeyecek kadar büyük",
-      "title": "Önizleme"
+      "title": "Önizleme",
+      "fileActions": "Diğer dosya işlemleri"
     },
     "filePreviewSourceText": {
-      "previewLabel": "Dosya önizlemesi",
-      "truncatedNote": "Önizleme kısaltıldı. Dosya boyutu: {{size}}."
+      "truncatedNote": "Önizleme kısaltıldı. Dosya boyutu: {{size}}.",
+      "lineNotLoaded": "{{line}}. satır yüklenen bölümde değil. Son kısım gösteriliyor.",
+      "linePastEnd": "{{line}}. satır dosyanın sonundan sonra. Son kısım gösteriliyor."
     },
     "markdownPreviewImage": {
       "expandFallback": "Görseli genişlet",
@@ -2414,8 +2468,18 @@
       "open": "PDF aç",
       "openFailed": "Bu PDF açılamadı",
       "opening": "PDF açılıyor…",
-      "updateRequired": "PDF'leri açmak için Adehone Mobile'ı güncelleyin",
-      "needsNewerOrca": "PDF açmak daha yeni bir sürüm gerektirir."
+      "updateRequired": "PDF'leri açmak için Synapse Lab Mobile'ı güncelleyin",
+      "needsNewerOrca": "PDF açmak daha yeni bir sürüm gerektirir.",
+      "noViewer": "Bu telefonda PDF açabilen bir uygulama yok"
+    },
+    "documentPreview": {
+      "openFailed": "Bu belge açılamadı",
+      "updateRequired": "Office belgelerini açmak için Synapse Lab Mobile'ı güncelleyin",
+      "opening": "Belge açılıyor…",
+      "open": "Belgeyi aç",
+      "needsNewerOrca": "Office belgelerini açmak daha yeni bir sürüm gerektirir.",
+      "noViewer": "Bu telefonda bu belgeyi açabilen bir uygulama yok",
+      "tooLarge": "256 MB’tan büyük dosyalar telefonda açılamaz"
     },
     "unsavedEditsOffer": {
       "changedSince": "Düzenlemelerinizden ({{time}}) sonra masaüstünde değişti",
@@ -2423,18 +2487,22 @@
       "discard": "Vazgeç",
       "restore": "Geri yükle",
       "unsavedFrom": "Kaydedilmemiş düzenlemeler ({{time}})"
+    },
+    "filePreviewActions": {
+      "openInSession": "Oturumda Aç",
+      "saveFirst": "Önce değişikliklerinizi kaydedin"
     }
   },
   "home": {
     "appUpdateCard": {
-      "dismissAccessibilityLabel": "Adehone {{version}} güncellemesini gizle",
-      "title": "Adehone {{version}} sürümü mevcut",
-      "updateAccessibilityLabel": "Adehone {{version}} sürümü mevcut, güncellemek için dokunun",
+      "dismissAccessibilityLabel": "Synapse Lab {{version}} güncellemesini gizle",
+      "title": "Synapse Lab {{version}} sürümü mevcut",
+      "updateAccessibilityLabel": "Synapse Lab {{version}} sürümü mevcut, güncellemek için dokunun",
       "update": "Güncelle"
     },
     "emptyState": {
       "connectComputer": "Bilgisayarınızı bağlayın",
-      "openSettingsMobile": "Bilgisayarınızda Adehone'yı açın, ardından Ayarlar → Mobil bölümüne gidin."
+      "openSettingsMobile": "Bilgisayarınızda Synapse Lab'yı açın, ardından Ayarlar → Mobil bölümüne gidin."
     },
     "automationsTab": {
       "connectDesktop": "Otomasyonları görüntülemek ve çalıştırmak için {{desktop}} ile bağlantı kurun.",
@@ -2444,7 +2512,8 @@
       "showFor": "Otomasyonları gösterilecek masaüstü",
       "toggleFailed": "{{name}} güncellenemedi",
       "pairComputer": "Otomasyonları görüntülemek ve çalıştırmak için bir masaüstü bilgisayarla eşleştirin.",
-      "needsNewerOrca": "Otomasyonlar için daha yeni bir sürüm gerekiyor."
+      "needsNewerOrca": "Otomasyonlar için daha yeni bir sürüm gerekiyor.",
+      "loading": "Otomasyonlar yükleniyor…"
     },
     "listFooter": {
       "openTasksOn": "Görevlerin Açılacağı Sunucu"
@@ -2502,22 +2571,29 @@
     "bots": {
       "noBotsTitle": "Henüz bot yok",
       "seeAll": "Tüm botları gör",
-      "offOneBody": "Botları açmak için {{host}} üzerinde Adehone’yı açın ve Ayarlar › Botlar › Botları etkinleştir yolunu izleyin.",
-      "offServerBody": "{{host}} üzerindeki botları açmak için {{desktop}} üzerinde Adehone’yı açın ve Ayarlar › Botlar › Botları etkinleştir yolunu izleyin.",
+      "offOneBody": "Botları açmak için {{host}} üzerinde Synapse Lab’yı açın ve Ayarlar › Botlar › Botları etkinleştir yolunu izleyin.",
+      "offServerBody": "{{host}} üzerindeki botları açmak için {{desktop}} üzerinde Synapse Lab’yı açın ve Ayarlar › Botlar › Botları etkinleştir yolunu izleyin.",
       "offManyTitle": "Bilgisayarlarınızda botlar kapalı",
-      "offManyBody": "Botları açmak için her bilgisayarda Adehone’yı açın ve Ayarlar › Botlar › Botları etkinleştir yolunu izleyin.",
+      "offManyBody": "Botları açmak için her bilgisayarda Synapse Lab’yı açın ve Ayarlar › Botlar › Botları etkinleştir yolunu izleyin.",
       "waits": {
-        "questions_one": "soru",
+        "questions_one": "{{count}} soru",
         "questions_other": "{{count}} soru",
-        "access_one": "erişim isteği",
+        "access_one": "{{count}} erişim isteği",
         "access_other": "{{count}} erişim isteği",
-        "workers_one": "alt ajan",
+        "workers_one": "{{count}} alt ajan",
         "workers_other": "{{count}} alt ajan",
-        "items_one": "öğe",
+        "items_one": "{{count}} öğe",
         "items_other": "{{count}} öğe"
       },
       "pairComputer": "Botları burada görmek için bir bilgisayarı eşleştirin.",
-      "needsNewerOrca": "Botlar için daha yeni bir sürüm gerekiyor."
+      "needsNewerOrca": "Botlar için daha yeni bir sürüm gerekiyor.",
+      "search": "Botlarda ara",
+      "filterNeedsYou": "Yalnızca sizi bekleyenler",
+      "filterPaused": "Duraklatılanlar",
+      "filterPausedLabel": "Duraklatılmış botları göster",
+      "clearSearchAndFilters": "Aramayı ve filtreleri temizle",
+      "newGroupOn": "Yeni grubun bilgisayarı",
+      "new": "Yeni bot veya grup"
     },
     "computers": {
       "pairComputer": "Bir bilgisayar eşleştir"
@@ -2546,12 +2622,12 @@
       "name": "Ad",
       "updateStepsServiceManager": "Paket yöneticisi veya hizmet yöneticisiyle güncelleyin.",
       "updateStepsSourceCheckout": "Kaynak kodun bulunduğu Git çalışma kopyasından güncelleyin.",
-      "updateStepsServer": "Sunucuda Adehone’yı güncelleyip yeniden başlatın.",
-      "orcaVersion": "Adehone sürümü",
+      "updateStepsServer": "Sunucuda Synapse Lab’yı güncelleyip yeniden başlatın.",
+      "orcaVersion": "Synapse Lab sürümü",
       "computerNotFound": "Bu bilgisayar bu telefonda bulunmuyor.",
       "editComputer": "Sunucuyu düzenle",
       "removeComputer": "Sunucuyu kaldır",
-      "updateStepsDesktop": "Bilgisayarda Adehone'yı açın ve güncellemeleri denetleyin.",
+      "updateStepsDesktop": "Bilgisayarda Synapse Lab'yı açın ve güncellemeleri denetleyin.",
       "computerRemoved": "Bu sunucu bu telefondan kaldırıldı.",
       "couldNotLoad": "Sunucu yüklenemedi.",
       "couldNotSave": "Sunucu kaydedilemedi.",
@@ -2576,40 +2652,44 @@
       "title": "Güncellemeler",
       "updateAll": "Tümünü güncelle",
       "doneNote": "Güncellenen satırlar, bu ekranı bir sonraki açışınızda listeden kalkar.",
-      "orca": "Adehone",
+      "orca": "Synapse Lab",
       "updatingTo": "{{version}} sürümüne güncelleniyor…",
       "hide": "Gizle",
       "version": "Sürüm",
-      "updateOrca": "Adehone'yı güncelle",
-      "restarting": "{{host}} üzerinde Adehone yeniden başlatılıyor…",
+      "updateOrca": "Synapse Lab'yı güncelle",
+      "restarting": "{{host}} üzerinde Synapse Lab yeniden başlatılıyor…",
       "notBack": "{{host}} henüz yeniden bağlanmadı",
       "mayStillInstall": "Kurulum hâlâ sürüyor olabilir.",
       "checkAgain": "Yeniden kontrol et",
       "couldntUpdate": "Güncellenemedi",
-      "restartOrca": "Adehone'yı yeniden başlat",
+      "restartOrca": "Synapse Lab'yı yeniden başlat",
       "downloading": "İndiriliyor",
       "percent": "%{{percent}}",
       "download": "İndir",
       "failedGeneric": "Güncelleme tamamlanmadan durdu.",
       "failedManual": "Bu bilgisayarın elle güncellenmesi gerekiyor.",
+      "failedPolicy": "Güncelleme politikanız bu güncellemeye izin vermiyor.",
+      "failedVersionMismatch": "İndirilen güncelleme, yüklenmeden önce değişti. Yeniden denemeden önce tekrar kontrol edin.",
       "failedGone": "Bilgisayar artık bu güncellemeyi sunmuyor.",
       "failedDownload": "İndirme kesintiye uğradı.",
       "failedTimeout": "Bilgisayar güncellemeyle ilgili yanıt vermeyi bıraktı.",
       "failedOffline": "Bilgisayarla bağlantı kesildi.",
-      "impactUnknown": "Orada nelerin çalıştığı kontrol edilemedi. Adehone'nın kendi çalıştırdığı ajanlar ve terminaller duracak.",
+      "impactUnknown": "Orada nelerin çalıştığı kontrol edilemedi. Synapse Lab'nın kendi çalıştırdığı ajanlar ve terminaller duracak.",
       "willRestart": "Yeniden başlatılacaklar",
       "moreRestart": "{{number}} tane daha",
       "sshTerminal": "SSH terminali",
       "chat": "Sohbet",
       "terminals_one": "{{count}} terminal",
       "terminals_other": "{{count}} terminal",
-      "upToDate": "Güncel"
+      "upToDate": "Güncel",
+      "alreadyCurrent": "Orca güncel",
+      "updateComputerFirst": "Önce {{computer}} bilgisayarını güncelleyin"
     },
     "updateNotice": {
-      "toast": "{{host}} üzerinde daha yeni bir Adehone sürümü gerekiyor",
+      "toast": "{{host}} üzerinde daha yeni bir Synapse Lab sürümü gerekiyor",
       "update": "Güncelle",
       "howToUpdate": "Nasıl güncellenir",
-      "title": "{{host}} üzerindeki Adehone'yı güncelle"
+      "title": "{{host}} üzerindeki Synapse Lab'yı güncelle"
     }
   },
   "hostScreen": {
@@ -2638,8 +2718,8 @@
     },
     "hostScreenOverlays": {
       "deleteConfirmMessage": "“{{name}}” ({{branch}}) silinsin mi?",
-      "deleteDestroysEnvironment": "Adehone'nın bunun için oluşturduğu \"{{environment}}\" ortamı da, içindeki commit edilmemiş değişiklikler ve çalışan terminallerle birlikte yok edilir.",
-      "deleteKeepsEnvironment": "Adehone'nın bunun için oluşturduğu \"{{environment}}\" ortamı çalışmaya devam eder: tarifinde yok etme adımı yok.",
+      "deleteDestroysEnvironment": "Synapse Lab'nın bunun için oluşturduğu \"{{environment}}\" ortamı da, içindeki commit edilmemiş değişiklikler ve çalışan terminallerle birlikte yok edilir.",
+      "deleteKeepsEnvironment": "Synapse Lab'nın bunun için oluşturduğu \"{{environment}}\" ortamı çalışmaya devam eder: tarifinde yok etme adımı yok.",
       "pin": "Sabitle",
       "removeHost": "Sunucuyu Kaldır",
       "removeHostMessage": "“{{name}}” kaldırılsın mı? Daha sonra yeniden eşleştirebilirsiniz.",
@@ -2663,7 +2743,7 @@
       "closed": "Kapalı",
       "createdByAutomation": "Otomasyon tarafından oluşturuldu",
       "createdByNamedAutomation": "“{{name}}” otomasyonu tarafından oluşturuldu",
-      "createdFromCli": "Adehone CLI ile oluşturuldu",
+      "createdFromCli": "Synapse Lab CLI ile oluşturuldu",
       "draft": "Taslak",
       "merged": "Merge edildi",
       "openLink": "{{label}} bağlantısını aç",
@@ -2712,12 +2792,15 @@
     "workspaceOptionsSheet": {
       "backToOptions": "Çalışma alanı seçenekleri bölümüne dön",
       "cardDisplay": "Kart görünümü",
+      "showSleeping": "Uyuyanlar",
+      "showDefaultBranch": "Varsayılan branch",
+      "showAutomationWorkspaces": "Otomasyonlar",
+      "showCliWorkspaces": "CLI",
+      "showOtherDevicesWorkspaces": "Diğer aygıtlar",
+      "showNoBranch": "Branch'i olmayanlar",
       "cardLayout": "Kart düzeni",
       "exceptDefaultBranch": "Varsayılan branch hariç",
-      "filters": "Filtreler",
       "groupBy": "Gruplama ölçütü",
-      "hideDefaultBranch": "Varsayılan branch'i gizle",
-      "hideSleeping": "Uyuyanları gizle",
       "localLinux": "Yerel Linux",
       "localMac": "Yerel Mac",
       "localWindows": "Yerel Windows",
@@ -2731,10 +2814,6 @@
       "done": "Tamam",
       "reset": "Sıfırla",
       "computers": "Masaüstleri",
-      "hideAutomationWorkspaces": "Otomasyon çalışma alanlarını gizle",
-      "hideCliWorkspaces": "CLI çalışma alanlarını gizle",
-      "hideOtherDevicesWorkspaces": "Diğer aygıtların çalışma alanlarını gizle",
-      "hideNoBranch": "Branch'i olmayan çalışma alanlarını gizle",
       "saving": "Kaydediliyor…",
       "stillSaving": "Hâlâ kaydediliyor…"
     },
@@ -2756,7 +2835,7 @@
       "ignoredNamesCount": "{{names}} +{{value0}}",
       "ignoredUnchecked": "Yok sayılan dosyalar tam olarak kontrol edilemedi",
       "removeTitle": "Çalışma alanını kaldır",
-      "removeFolderMessage": "“{{name}}” Adehone’dan kaldırılsın mı? Diskteki klasör korunur."
+      "removeFolderMessage": "“{{name}}” Synapse Lab’dan kaldırılsın mı? Diskteki klasör korunur."
     },
     "hostBottomBar": {
       "workspaceOptions": "Çalışma alanı seçenekleri",
@@ -2769,7 +2848,7 @@
       "hostNotFound": "Sunucu bulunamadı"
     },
     "serverOwnPairing": {
-      "updateDesktop": "{{server}} erişilebilir kalsın diye {{desktop}} üzerindeki Adehone'yı güncelleyin.",
+      "updateDesktop": "{{server}} erişilebilir kalsın diye {{desktop}} üzerindeki Synapse Lab'yı güncelleyin.",
       "failed": "{{server}} ile bağlantı kurulamadı. {{desktop}} uyanıkken yeniden deneyin.",
       "thisServer": "Bu sunucu",
       "keepReachable": "{{server}} erişilebilir kalsın",
@@ -2802,7 +2881,7 @@
       "loading": "Yükleniyor"
     },
     "createdSetupReview": {
-      "hostUnsupported": "Onaylandı. Mevcut çalışma alanında kurulumu çalıştırmak için alanın bulunduğu bilgisayarda Adehone’yı güncelleyin.",
+      "hostUnsupported": "Onaylandı. Mevcut çalışma alanında kurulumu çalıştırmak için alanın bulunduğu bilgisayarda Synapse Lab’yı güncelleyin.",
       "changedAgain": "Kurulum çalıştırılmadı: Bu çalışma alanının {{fileName}} dosyası, siz inceledikten sonra yeniden değişti.",
       "runFailed": "Kurulum başlatılamadı."
     },
@@ -2814,7 +2893,7 @@
   "notifications": {
     "desktopChannel": {
       "name": "Masaüstü Bildirimleri",
-      "silentName": "Adehone sessiz bildirimleri"
+      "silentName": "Synapse Lab sessiz bildirimleri"
     },
     "notificationDeliverySection": {
       "sound": "Bildirim sesi",
@@ -2843,8 +2922,8 @@
       "sessionViewTitle": "Oturumlar nasıl açılsın?",
       "skipNotifications": "Bildirimleri şimdilik atla",
       "useChatUi": "Sohbet Arayüzünü kullan",
-      "sessionViewLine": "Bunu istediğiniz zaman Ayarlar → Sohbet arayüzü bölümünden değiştirebilirsiniz.",
-      "notificationsLine": "Adehone'nın anlık bildirim hizmeti, bilgisayarınız boştayken bir ajan işi bitirdiğinde veya size ihtiyaç duyduğunda bu telefonu bilgilendirir."
+      "sessionViewLine": "Bunu istediğiniz zaman Ayarlar → Sohbet bölümünden değiştirebilirsiniz.",
+      "notificationsLine": "Synapse Lab'nın anlık bildirim hizmeti, bilgisayarınız boştayken bir ajan işi bitirdiğinde veya size ihtiyaç duyduğunda bu telefonu bilgilendirir."
     }
   },
   "pullRequest": {
@@ -3030,7 +3109,8 @@
       "willMergeWhenReady": "Hazır olduğunda merge edilecek",
       "mergeWhenReady": "Hazır olduğunda merge et",
       "viewedOf": "{{total}} dosyadan {{viewed}} tanesi görüntülendi",
-      "commentsOnFiles": "{{files}} dosyada {{comments}} yorum",
+      "fileComments_one": "{{count}} yorum",
+      "fileComments_other": "{{count}} yorum",
       "filesChanged_one": "{{count}} dosya değişti",
       "filesChanged_other": "{{count}} dosya değişti",
       "editDescription": "Açıklamayı düzenle",
@@ -3094,13 +3174,19 @@
       "namesAndMore": "{{names}} ve {{count}} tane daha",
       "running": "{{count}} çalışıyor",
       "filterComments": "Yorumları filtrele",
+      "unresolved": "Çözülmemiş",
+      "all": "Tümü",
+      "resolved": "Çözülmüş",
+      "commentsSubtitleUnresolved": "#{{number}} · {{count}} çözülmemiş",
+      "commentsSubtitleAll": "#{{number}} · toplam {{count}}",
+      "comment": "Yorum",
+      "previewSuggestion": "Önerilen değişiklik",
+      "previewNoText": "Yalnızca kod veya görseller",
+      "showAll": "Tümünü göster",
       "commentOnPr": "#{{number}} için yorum yaz…",
-      "unresolvedCount": "Çözülmemiş {{count}}",
       "allCount": "Tümü {{count}}",
       "noUnresolved": "Çözülmemiş konuşma dizisi yok.",
-      "resolvedCount": "Çözülmüş {{count}}",
       "hideBots": "Botları gizle",
-      "bot": "bot",
       "commentActions": "Bu yorum için diğer işlemler",
       "replyAndMore": "{{body}} ({{count}} tane daha)",
       "severityCritical": "Kritik",
@@ -3181,11 +3267,14 @@
       "keysModeLabel": "Tuş modu: yazılanlar doğrudan terminale gider. Mesaj moduna geç",
       "messageModeLabel": "Mesaj modu: yazın, ardından gönderin. Tuş moduna geç",
       "moreKeys": "Diğer tuşlar ve işlemler",
+      "latchWithState": "{{key}}, {{state}}",
       "showKeyboard": "Klavyeyi göster",
       "pasteFromClipboard": "Panodan yapıştır",
       "control": "Control",
       "alt": "Alt",
-      "shift": "Shift"
+      "shift": "Shift",
+      "latchOnce": "Yalnızca sonraki tuş için",
+      "latchLocked": "Kilitli"
     },
     "activeContent": {
       "creatingTab": "Oluşturuluyor…",
@@ -3218,8 +3307,8 @@
     },
     "aiVaultResumePreparation": {
       "openInChat": "Bu {{agent}} konuşması bir sohbette açık. Açmak için Oturum Geçmişi'ni yenileyin.",
-      "ownershipUnknown": "Adehone, bu {{agent}} konuşmasının kime ait olduğunu doğrulayamadı. Oturum Geçmişi'ni yenileyip tekrar deneyin.",
-      "preparationRefused": "Adehone'da bu {{agent}} konuşması hazırlanamadı. Devam etmek için yeni bir sohbet başlatın.",
+      "ownershipUnknown": "Synapse Lab, bu {{agent}} konuşmasının kime ait olduğunu doğrulayamadı. Oturum Geçmişi'ni yenileyip tekrar deneyin.",
+      "preparationRefused": "Synapse Lab'da bu {{agent}} konuşması hazırlanamadı. Devam etmek için yeni bir sohbet başlatın.",
       "prepareFailed": "Bu eski Codex oturumu hazırlanamadı. Oturumu sürdürmeyi yeniden deneyin."
     },
     "backgroundTask": {
@@ -3277,8 +3366,7 @@
       "workflow": "Arka plan iş akışı"
     },
     "browserTabActionSheet": {
-      "hardReload": "Önbelleği atlayarak yenile",
-      "title": "Tarayıcı"
+      "hardReload": "Önbelleği atlayarak yenile"
     },
     "bulkCloseSheetActions": {
       "closeOtherTabs": "Diğer Sekmeleri Kapat"
@@ -3290,7 +3378,8 @@
     },
     "contentRow": {
       "dismissCreationWarning": "Çalışma alanı oluşturma uyarısını kapat",
-      "setupNeedsNewerOrca": "Kurulum onaylandı. Burada çalıştırmak daha yeni bir sürüm gerektirir."
+      "setupNeedsNewerOrca": "Kurulum onaylandı. Burada çalıştırmak daha yeni bir sürüm gerektirir.",
+      "dismissSetupUpdateNotice": "Güncelleme bildirimini kapat"
     },
     "diffLineRow": {
       "addNoteLabel": "{{line}} numaralı satıra not ekle",
@@ -3320,9 +3409,6 @@
       "branch": "Branch",
       "staged": "Hazırlanmış",
       "unstaged": "Hazırlanmamış",
-      "positionUncommitted": "Commit edilmemiş {{count}} dosyadan {{position}}. dosya",
-      "positionInCommit": "Bu commit’teki {{count}} dosyadan {{position}}. dosya",
-      "positionViewed": "{{count}} dosyadan {{position}}. dosya · {{viewedCount}} görüntülendi",
       "commitFiles_one": "{{count}} dosya",
       "commitFiles_other": "{{count}} dosya",
       "uncommittedFiles_one": "{{count}} dosya commit edilmedi",
@@ -3331,7 +3417,7 @@
     },
     "failure": {
       "accountSwitchInProgress": "Bu ana makinede {{agent}} yapılandırması değiştiriliyor. İşlem tamamlandıktan sonra yeniden deneyin.",
-      "agentCommandNotRunnable": "Ayarlar → Ajanlar bölümündeki {{agent}} Komut ayarı, Adehone'nın bulabileceği bir program yolu veya adı olmalı; argüman ya da değişken içermemelidir. Değiştirin veya sıfırlayın.",
+      "agentCommandNotRunnable": "Ayarlar → Ajanlar bölümündeki {{agent}} Komut ayarı, Synapse Lab'nın bulabileceği bir program yolu veya adı olmalı; argüman ya da değişken içermemelidir. Değiştirin veya sıfırlayın.",
       "agentCommandFailed": "Ayarlar → Ajanlar bölümündeki {{agent}} Komut ayarı {{agent}} uygulamasını başlatmadı: {{detail}}. Değiştirin veya sıfırlayın.",
       "agentCommandNotSignedIn": "Bu sohbetin çalıştığı bilgisayarda `{{loginCommand}}` komutuyla {{agent}} oturumu açın.",
       "agentNotSignedIn": "{{agent}} oturumu açın.",
@@ -3392,16 +3478,16 @@
       "emptyMessage": "Bu mesaj boş olduğu için gönderilmedi.",
       "fullAccessAsRoot": "{{agent}}, root olarak çalışırken Tam erişim iznini kullanmaz. Bu sohbeti çalıştıran bilgisayarda Ayarlar → Ajanlar bölümünden {{agent}} için başka bir izin seçin, ardından yeni bir sohbet başlatın.",
       "botToolsNeedStatusHooks": "{{agent}} botları ajan durumu hook'larına ihtiyaç duyar: bir botun araçları bunlar sayesinde bot olarak çalışır. Ayarlar → Ajanlar bölümünden {{agent}} için açın, ardından yeni bir sohbet başlatın.",
-      "botToolsGatewayOutdated": "{{agent}} ağ geçidi hâlâ Adehone eklentisinin eski bir sürümüyle çalışıyor, bu yüzden bu botun araçları bot olarak çalışamıyor. `hermes gateway stop` komutunu çalıştırın, ardından yeni bir sohbet başlatın.",
+      "botToolsGatewayOutdated": "{{agent}} ağ geçidi hâlâ Synapse Lab eklentisinin eski bir sürümüyle çalışıyor, bu yüzden bu botun araçları bot olarak çalışamıyor. `hermes gateway stop` komutunu çalıştırın, ardından yeni bir sohbet başlatın.",
       "historyInOtherAccount": "Bu sohbetin geçmişi başka bir Claude hesabında. Devam etmek için o hesaba geri dönün.",
       "historyTooLarge": "Bu konuşmanın geçmişi burada geri yüklenemeyecek kadar büyük.",
-      "hostFault": "Adehone bir sorunla karşılaştığı için bu işlem gerçekleşmedi.",
-      "hostFaultTryAgain": "Adehone bir sorunla karşılaştığı için bu işlem gerçekleşmedi. Tekrar deneyin.",
-      "hostRestarted": "Bu mesaj gönderilmeden önce Adehone yeniden başlatıldı.",
-      "hostStopped": "{{agent}} başlatma aşamasında kaldığı için Adehone onu durdurdu.",
+      "hostFault": "Synapse Lab bir sorunla karşılaştığı için bu işlem gerçekleşmedi.",
+      "hostFaultTryAgain": "Synapse Lab bir sorunla karşılaştığı için bu işlem gerçekleşmedi. Tekrar deneyin.",
+      "hostRestarted": "Bu mesaj gönderilmeden önce Synapse Lab yeniden başlatıldı.",
+      "hostStopped": "{{agent}} başlatma aşamasında kaldığı için Synapse Lab onu durdurdu.",
       "interactiveAgentNotSignedIn": "Bu sohbetin çalıştığı bilgisayarda `{{loginCommand}}` komutunu çalıştırıp `{{slashCommand}}` komutunu kullanarak {{agent}} oturumu açın.",
       "launchFolderMissing": "Bu sohbetin çalıştığı klasör artık yok. Sohbete devam etmek için klasörü geri yükleyin.",
-      "launchPreparationFailed": "Adehone, bu sohbetin çalıştığı bilgisayarda {{agent}} için başlatma hazırlıklarını tamamlayamadı.",
+      "launchPreparationFailed": "Synapse Lab, bu sohbetin çalıştığı bilgisayarda {{agent}} için başlatma hazırlıklarını tamamlayamadı.",
       "managedAccountEnvOverride": "Bu Claude başlatma işlemi kendi Anthropic oturum değişkenlerini tanımlıyor. Yönetilen bir Claude hesabını kullanmak için bunları kaldırın.",
       "managedAccountUnsupported": "WSL'de bir Claude hesabı eklenmiş olsa da Claude sohbetleri Windows'ta bir Claude hesabı gerektirir.",
       "modelUnavailable": "{{agent}}, {{detail}} modelini kullanamadı. Başka bir model seçip yeniden gönderin.",
@@ -3412,6 +3498,8 @@
       "notDeliveredSendAgain": "Bu mesaj iletilmedi. Devam etmek için yeniden gönderin.",
       "notSignedIn": "{{agent}} oturumu açık değil.",
       "previousExitUnverifiable": "Önceki {{agent}} durdurulamadı.",
+      "sessionBackendChanged": "Antigravity'de artık farklı şekilde oturum açıldığı için bu sohbet, önceki mesajlarını içeren yeni bir konuşmada devam ediyor.",
+      "sessionRestoredWithHistory": "{{agent}} önceki oturumunu yeniden açamadı, bu nedenle bu sohbet önceki mesajlarını içeren yeni bir konuşmada devam ediyor.",
       "providerExitedAnswer": "{{agent}} durduğu için yanıtınız gönderilmedi. Devam etmek için bir mesaj gönderin.",
       "providerExitedRejection": "Bu mesaj gönderilmeden önce {{agent}} durdu.",
       "providerExitedRow": "Bu yanıt hazırlanırken {{agent}} durdu. Bu konuşmada devam edebilirsiniz.",
@@ -3430,11 +3518,13 @@
       "providerRetryingQuoted": "{{agent}} yeniden deniyor: {{detail}}.",
       "providerStartFailed": "{{agent}}, başlatılması tamamlanmadan durdu.",
       "savedConversationMissing": "{{agent}} bu sohbetin kayıtlı konuşmasını bulamadı.",
+      "claudeBackgroundSessionOwned": "Claude bu konuşmayı zaten bir arka plan oturumunda yürütüyor; burada devam etmek için `claude agents` ile bu oturumu bulup durdurun (bu, yürüttüğü işi yarıda keser).",
       "queueFull": "Ajana iletilmeyi bekleyen çok fazla mesaj olduğu için bu mesaj gönderilmedi.",
       "quitTerminalAgent": "Sohbete burada devam etmek için o ajandan çıkın.",
       "runCommandAgain": "/{{command}} komutunu yeniden çalıştırın.",
       "runCommandWhenDone": "Tamamlandığında /{{command}} komutunu çalıştırın.",
-      "runtimeNotInstalled": "Bu sohbetin çalıştığı bilgisayarda {{agent}} yüklü değil. Adehone'nın güncel bir sürümünde sohbet içinden yükleyin.",
+      "runtimeNotInstalled": "Bu sohbetin çalıştığı bilgisayarda {{agent}} yüklü değil. Synapse Lab'nın güncel bir sürümünde sohbet içinden yükleyin.",
+      "autoPermissionUnavailable": "{{agent}} bu bilgisayarda veya hesapta “Benim yerime onayla” seçeneğini sunmuyor. Başka bir izin seçin, ardından mesajınızı göndermeyi yeniden deneyin.",
       "sendAgainToTryOnceMore": "Tekrar denemek için mesajınızı yeniden gönderin.",
       "sendToTryAgain": "Tekrar denemek için mesajınızı gönderin.",
       "sessionNotRestored": "{{agent}} önceki oturumunu yeniden açamadığı için bu sohbet yeni bir oturumda devam ediyor. {{agent}} önceki mesajları hatırlamıyor.",
@@ -3459,7 +3549,7 @@
       "usageLimitWindowWeeklyModel": "haftalık model",
       "waitForBackgroundTasks": "Arka plan görevlerinin tamamlanmasını bekleyin.",
       "waitForStart": "Ajanın başlatılmasının tamamlanmasını bekleyin.",
-      "writeFailed": "Adehone bu mesajı ajana iletemediği için mesaj gönderilmedi.",
+      "writeFailed": "Synapse Lab bu mesajı ajana iletemediği için mesaj gönderilmedi.",
       "pluginInputRequired": "{{agent}} durdu çünkü \"{{plugin}}\" eklentisi bir terminal bölmesinde girdi bekliyor. Sohbet oturumları için eklentiyi devre dışı bırakın veya görevi bir {{agent}} terminalinde çalıştırın.",
       "forkOriginalMissing": "{{agent}} bu yanıtı asıl sohbette bulamadı. Asıl sohbeti açıp oradan dallandırın.",
       "forkOriginalUnavailable": "{{agent}} bu yanıtı asıl sohbette dallandıramıyor. Asıl sohbeti açıp oradan dallandırın.",
@@ -3502,8 +3592,7 @@
       "sourceControl": "Kaynak kontrolü",
       "quickCommands": "Hızlı komutlar",
       "items": "Öğeler",
-      "itemsNeedYou": "Öğeler, {{count}} tanesi sizi bekliyor",
-      "textSize": "Metin boyutu"
+      "itemsNeedYou": "Öğeler, {{count}} tanesi sizi bekliyor"
     },
     "headerMoreActionsSheet": {
       "agentHistory": "Ajan Geçmişi",
@@ -3526,9 +3615,6 @@
       "workspaceFile": "Çalışma alanı dosyası",
       "plan": "Önce planla",
       "goal": "Hedef belirle"
-    },
-    "nativeChatCardHeaderAction": {
-      "collapse": "Daralt"
     },
     "nativeChatCliFork": {
       "continueInTerminal": "Terminalde devam et"
@@ -3585,11 +3671,11 @@
       "images_other": "{{count}} görsel",
       "moreActions": "Diğer işlemler",
       "you": "Siz",
-      "send": "Gönder",
       "sendAgainHint": "Bu mesajı yeniden gönder",
-      "sendHint": "Bu mesajı gönder",
-      "steer": "Yönlendir",
-      "steerHint": "Modeli kesintiye uğratmadan gönder"
+      "steerHint": "Modeli kesintiye uğratmadan gönder",
+      "interrupt": "Kes ve gönder",
+      "interruptHint": "Ajanın mevcut turunu durdur ve bu mesajı şimdi gönder",
+      "sendNow": "Şimdi gönder"
     },
     "queuedMessageComposer": {
       "commandsNotAllowed": "Komutlar sıraya alınmış bir mesaja kaydedilemez.",
@@ -3667,8 +3753,6 @@
       "discard": "At",
       "discardChanges": "Değişiklikleri At",
       "discardMessage": "Telefondaki taslak, masaüstündeki dosyanın en güncel sürümüyle değiştirilsin mi?",
-      "file": "Dosya",
-      "markdown": "Markdown",
       "markdownNote": "Markdown Notu",
       "newTab": "Yeni Sekme",
       "notesCopied": "Notlar kopyalandı",
@@ -3690,6 +3774,9 @@
       "linkCopied": "Bağlantı kopyalandı",
       "copyLinkFailed": "Bağlantı kopyalanamadı",
       "renameTerminalFailed": "Terminal yeniden adlandırılamadı. {{reason}}",
+      "renameChat": "Sohbeti Yeniden Adlandır",
+      "chatName": "Sohbet adı",
+      "renameChatFailed": "Sohbet yeniden adlandırılamadı. {{reason}}",
       "cli": "CLI",
       "cliOnly": "Yalnızca CLI",
       "saveChangesTo": "{{name}} üzerindeki değişiklikler kaydedilsin mi?",
@@ -3756,7 +3843,8 @@
     },
     "useCloseActions": {
       "closeFailed": "Sekme kapatılamadı. Tekrar deneyin.",
-      "closeFailedDesktopNotReady": "Sekme kapatılamadı. Adehone bilgisayarınızda hâlâ yükleniyor. Birazdan tekrar deneyin."
+      "closeFailedDesktopNotReady": "Sekme kapatılamadı. Synapse Lab bilgisayarınızda hâlâ yükleniyor. Birazdan tekrar deneyin.",
+      "chatNameEmpty": "Sohbet adı boş olamaz"
     },
     "useContentCreateActions": {
       "browserCommandFailed": "Tarayıcı komutu çalıştırılamadı",
@@ -3782,7 +3870,7 @@
     "useDiffReviewController": {
       "loadFailed": "İnceleme yüklenemedi",
       "missingWorktree": "Worktree eksik",
-      "commitMissing": "Commit dosyalarını burada açmak için Adehone uygulamasını güncelleyin."
+      "commitMissing": "Commit dosyalarını burada açmak için Synapse Lab uygulamasını güncelleyin."
     },
     "useDiffReviewDiffLoading": {
       "loadFailed": "Diff yüklenemedi"
@@ -3794,6 +3882,7 @@
       "openFailed": "Oturumda açılamadı"
     },
     "useDiffReviewSendActions": {
+      "sending": "Gönderiliyor…",
       "copyFailed": "İnceleme notları kopyalanamadı",
       "inputLocked": "Terminal girişi kilitli",
       "loadSessionsFailed": "Ajan oturumları yüklenemedi",
@@ -3812,7 +3901,6 @@
     },
     "useMarkdownActions": {
       "copyFailed": "Kopyalanamadı",
-      "copyPathFailed": "Yol kopyalanamadı",
       "markdownTitle": "Markdown",
       "pathCopied": "Yol kopyalandı",
       "saveFailed": "Kaydedilemedi",
@@ -3860,7 +3948,7 @@
       "liveInputInterrupted": "Canlı giriş kesildi. Alan temizlendi; devam etmeden önce terminali kontrol edin."
     },
     "useStartup": {
-      "wakeAgents": "Uykudaki ajanları uyandırmak için sunucuda Adehone'yı açın."
+      "wakeAgents": "Uykudaki ajanları uyandırmak için sunucuda Synapse Lab'yı açın."
     },
     "useTerminalCreateActions": {
       "createFailed": "Terminal oluşturulamadı",
@@ -3895,10 +3983,10 @@
       "attachmentExpired": "Bu ekin süresi doldu.",
       "backgroundTasksRunning": "Arka plan görevleri hâlâ çalışıyor.",
       "cancelNotSaved": "Bu soru veya onay isteği iptal edilemedi.",
-      "cannotRunHere": "Adehone bu ajanı burada bir sohbette çalıştıramıyor.",
-      "capacity": "Bu sohbeti çalıştıran bilgisayardaki Adehone istek sınırına ulaştı. O bilgisayarda Adehone'yı güncelleyip yeniden deneyin.",
-      "chatNotFound": "Adehone'da bu sohbet bulunamadı.",
-      "chatSavedByNewerOrca": "Bu sohbet daha yeni bir Adehone sürümüyle kaydedilmiş.",
+      "cannotRunHere": "Synapse Lab bu ajanı burada bir sohbette çalıştıramıyor.",
+      "capacity": "Bu sohbeti çalıştıran bilgisayardaki Synapse Lab istek sınırına ulaştı. O bilgisayarda Synapse Lab'yı güncelleyip yeniden deneyin.",
+      "chatNotFound": "Synapse Lab'da bu sohbet bulunamadı.",
+      "chatSavedByNewerOrca": "Bu sohbet daha yeni bir Synapse Lab sürümüyle kaydedilmiş.",
       "clearAfterAnswer": "Ajanın sorusuna veya onay isteğine yanıt verin, ardından /clear komutunu çalıştırın.",
       "clearAfterRetry": "Önceki mesajınızı yeniden göndermeyi deneyin, ardından /clear komutunu çalıştırın.",
       "clearAfterSending": "Önceki mesajınız hâlâ gönderiliyor. Gönderildikten sonra /clear komutunu çalıştırın.",
@@ -3910,13 +3998,14 @@
       "continuationSuperseded": "Bu sohbet ilerledi. Devam etmeden önce son mesajları kontrol edin.",
       "conversationCleared": "Bu konuşma temizlendi.",
       "goalsUnsupported": "Bu ajan hedefleri desteklemiyor.",
-      "historyUnavailable": "Adehone şu anda bu sohbetin geçmişini açamadı.",
+      "goalsDisabled": "Hedefler bu ajanın yapılandırmasında kapalı olduğundan hedef değiştirilmedi.",
+      "historyUnavailable": "Synapse Lab şu anda bu sohbetin geçmişini açamadı.",
       "diskFull": "Bu sohbeti çalıştıran bilgisayarın diski dolu.",
       "freeDiskSpace": "Bu diskte yer açın, ardından tekrar deneyin.",
       "savedInOtherFolder": "Bu konuşma başka bir klasöre kaydedildi.",
-      "historyUnreadable": "Adehone bu sohbetin kayıtlı geçmişini okuyamadı.",
+      "historyUnreadable": "Synapse Lab bu sohbetin kayıtlı geçmişini okuyamadı.",
       "historyUnusable": "Bu sohbet yüklenemiyor.",
-      "hostReconciling": "Adehone yeniden başlatma sonrasında bu sohbeti hâlâ kontrol ediyor.",
+      "hostReconciling": "Synapse Lab yeniden başlatma sonrasında bu sohbeti hâlâ kontrol ediyor.",
       "messageNotSaved": "Mesajınız kaydedilemedi.",
       "messageTooLarge": "Tek mesaj için 256 KB sınırını aşıyor.",
       "messagesUnsettled": "Daha önce gönderdiğiniz bir mesajın iletildiği henüz doğrulanmadı.",
@@ -3933,7 +4022,7 @@
       "notDoneStopTasks": "Arka plan görevleri durdurulamadı.",
       "openCurrentConversation": "Devam etmek için mevcut konuşmayı açın.",
       "optionRejected": "Ajan bu ayarı kabul etmedi.",
-      "outcomeUnknown": "Adehone ne olduğunu doğrulayamadı. Sohbeti kontrol edin.",
+      "outcomeUnknown": "Synapse Lab ne olduğunu doğrulayamadı. Sohbeti kontrol edin.",
       "ownerUnproven": "Bu sohbetteki önceki ajan hâlâ çalışıyor olabilir.",
       "pendingWork": "Bu komutu kullanmadan önce bekleyen işlerin tamamlanmasını ve mesajların iletilmesini bekleyin.",
       "promptPending": "Ajan, bir soruya yanıt veya onay bekliyor.",
@@ -3942,32 +4031,33 @@
       "quitTerminalAgent": "Sohbete burada devam etmek için o ajandan çıkın.",
       "reattachFile": "Kaldırıp yeniden ekleyin.",
       "reattachFiles": "Kaldırıp yeniden ekleyin.",
-      "recordFailed": "Adehone bunu sohbet geçmişine kaydedemedi.",
-      "recordUnreadable": "Adehone'da bu sohbetin kayıtlı durumu okunamadı.",
+      "recordFailed": "Synapse Lab bunu sohbet geçmişine kaydedemedi.",
+      "recordUnreadable": "Synapse Lab'da bu sohbetin kayıtlı durumu okunamadı.",
       "reopenChat": "Yeniden kontrol etmek için sohbeti tekrar açın.",
       "restartFailed": "Ajan yeniden başlatılamadı.",
       "runClearWhenDone": "Tamamlandığında /clear komutunu çalıştırın.",
       "runCompactWhenDone": "Tamamlandığında /compact komutunu çalıştırın.",
-      "savedByNewerOrca": "Sohbetler daha yeni bir Adehone sürümüyle kaydedildi.",
-      "sendOutcomeLost": "Adehone mesajınızın ajana ulaştığını doğrulayamadı. Sohbeti kontrol edip gerekirse yeniden gönderin.",
+      "savedByNewerOrca": "Sohbetler daha yeni bir Synapse Lab sürümüyle kaydedildi.",
+      "sendOutcomeLost": "Synapse Lab mesajınızın ajana ulaştığını doğrulayamadı. Sohbeti kontrol edip gerekirse yeniden gönderin.",
       "settleEarlierMessage": "Önceki mesajınızın iletilmesini bekleyin veya yeniden deneyin.",
       "shortenMessage": "Kısaltın veya bölün, ardından yeniden gönderin.",
       "shrinkQueue": "Kuyruktaki bir mesajı silin veya birinin gönderilmesini bekleyin, ardından yeniden deneyin.",
       "startNewChat": "Devam etmek için yeni bir sohbet başlatın.",
       "terminalAgentHoldsChat": "Bu sohbet bir terminal ajanında hâlâ açık.",
       "tryAgain": "Tekrar deneyin.",
+      "requestLimit": "Orca bir istek sınırına ulaştı.",
       "tryAgainComposerSend": "Yeniden gönderin.",
       "turnActive": "Ajan hâlâ yanıt veriyor.",
-      "unreachable": "Adehone ajana ulaşamadı.",
-      "unsupported": "Bu işlem, sohbetin çalıştığı bilgisayarda daha yeni bir Adehone sürümü gerektiriyor. Oradaki Adehone'yı güncelleyip tekrar deneyin.",
-      "updateOrcaToKeepUsing": "Kullanmaya devam etmek için Adehone'yı güncelleyin.",
-      "updateOrcaToOpenChat": "Açmak için Adehone'yı güncelleyin.",
+      "unreachable": "Synapse Lab ajana ulaşamadı.",
+      "unsupported": "Bu işlem, sohbetin çalıştığı bilgisayarda daha yeni bir Synapse Lab sürümü gerektiriyor. Oradaki Synapse Lab'yı güncelleyip tekrar deneyin.",
+      "updateOrcaToKeepUsing": "Kullanmaya devam etmek için Synapse Lab'yı güncelleyin.",
+      "updateOrcaToOpenChat": "Açmak için Synapse Lab'yı güncelleyin.",
       "waitForBackgroundTasks": "Arka plan görevlerinin tamamlanmasını bekleyin.",
       "waitForCommand": "/compact veya /clear işleminin tamamlanmasını bekleyin.",
       "waitForStart": "Ajanın başlatılmasının tamamlanmasını bekleyin.",
       "waitForTurn": "Ajanın yanıtını tamamlamasını bekleyin veya durdurun.",
       "waitMoment": "Biraz bekleyin.",
-      "mailOwnerUnconfirmed": "Adehone bu mesajın hâlâ bu sohbet için olduğunu doğrulayamadı."
+      "mailOwnerUnconfirmed": "Synapse Lab bu mesajın hâlâ bu sohbet için olduğunu doğrulayamadı."
     },
     "workerAutoClose": {
       "keepOpen": "Açık tut",
@@ -4017,15 +4107,15 @@
     },
     "structuredOpen": {
       "worktreeDeleted": "Çalışma ağacı silindi.",
-      "projectRemoved": "Proje Adehone’dan kaldırıldı.",
+      "projectRemoved": "Proje Synapse Lab’dan kaldırıldı.",
       "folderWorkspaceRemoved": "Klasör çalışma alanı kaldırıldı.",
       "goneGeneric": "Ajanın sohbeti artık bu cihazda olmadığı için burada yeniden açılamıyor.",
       "unknownGeneric": "Ajanın sohbeti bu cihazda bulunamadı. Bilgisayara yeniden bağlanıp tekrar deneyin.",
-      "unsupportedGeneric": "Ajanın sohbetini yeniden açmak için Adehone’yı güncelleyin.",
+      "unsupportedGeneric": "Ajanın sohbetini yeniden açmak için Synapse Lab’yı güncelleyin.",
       "unreachableGeneric": "Ajanın sohbeti henüz kullanılamıyor. Birazdan tekrar deneyin.",
       "gone": "{{agent}} ajanının sohbeti artık bu cihazda olmadığı için burada yeniden açılamıyor.",
       "unknown": "{{agent}} ajanının sohbeti bu cihazda bulunamadı. Bilgisayarına yeniden bağlanıp tekrar deneyin.",
-      "unsupported": "{{agent}} ajanının sohbetini yeniden açmak için Adehone’yı güncelleyin.",
+      "unsupported": "{{agent}} ajanının sohbetini yeniden açmak için Synapse Lab’yı güncelleyin.",
       "unreachable": "{{agent}} ajanının sohbeti henüz kullanılamıyor. Birazdan tekrar deneyin.",
       "paneUnavailable": "Ajanın bölmesi artık kullanılamıyor."
     },
@@ -4054,21 +4144,8 @@
       "closeTab": "Sekmeyi Kapat"
     },
     "tabRows": {
-      "browser": "Tarayıcı",
-      "markdown": "Markdown notu",
-      "file": "Dosya",
-      "chat": "Sohbet",
-      "terminal": "Terminal",
       "asks": "Sorular",
       "allowTool": "{{tool}} aracına izin verilsin mi?"
-    },
-    "textSizeSheet": {
-      "chatTitle": "Sohbet metni",
-      "size": "Boyut",
-      "moreChat": "Diğer metin ayarları",
-      "terminalTitle": "Terminal metni",
-      "pointsAndColumns": "{{points}} · {{count}} sütun",
-      "moreTerminal": "Diğer terminal ayarları"
     },
     "orcaCommands": {
       "desktopOnly": "Masaüstü uygulamasında kullanılabilir"
@@ -4103,7 +4180,7 @@
       "outsideWorkspace": "Bu dosya çalışma alanının dışında. Görüntülemek için masaüstü uygulamasında açın."
     },
     "linkActionSheet": {
-      "openInOrca": "Adehone tarayıcısında aç",
+      "openInOrca": "Synapse Lab tarayıcısında aç",
       "openInBrowser": "Sistem tarayıcısında aç",
       "copyLink": "Bağlantıyı kopyala"
     },
@@ -4144,21 +4221,21 @@
       "failed": "Sohbette devam edilemedi. {{detail}}",
       "failedAfterClose": "Sohbette devam edilemedi. {{detail}} Konuşma Ajan Geçmişi'nde.",
       "otherJob": "Bu terminalde {{process}} çalışıyor. Kapatın, ardından sohbette devam edin.",
-      "terminalChanged": "Adehone kontrol ederken bu terminal değişti. Tekrar deneyin.",
+      "terminalChanged": "Synapse Lab kontrol ederken bu terminal değişti. Tekrar deneyin.",
       "tryAgain": "Tekrar deneyin.",
       "unavailable": "{{agent}} sohbetleri bu bilgisayarda kullanılamıyor.",
-      "uncheckable": "Adehone bu terminalde neyin çalıştığını kontrol edemedi. Tekrar deneyin.",
-      "unconfirmed": "Adehone sohbetin açıldığını doğrulayamadı. Tekrar denemeden önce sekmelerinizi kontrol edin."
+      "uncheckable": "Synapse Lab bu terminalde neyin çalıştığını kontrol edemedi. Tekrar deneyin.",
+      "unconfirmed": "Synapse Lab sohbetin açıldığını doğrulayamadı. Tekrar denemeden önce sekmelerinizi kontrol edin."
     }
   },
   "settings": {
     "aboutScreen": {
       "openLinkFailed": "Bağlantı açılamadı. Yeniden deneyin.",
-      "socialProfile": "X'te Adehone",
-      "sourceCode": "Adehone kaynak kodu",
+      "socialProfile": "X'te Synapse Lab",
+      "sourceCode": "Synapse Lab kaynak kodu",
       "tagline": "100 kat daha üretken geliştiriciler için açık kaynaklı ajan IDE'si",
       "title": "Hakkında",
-      "website": "Adehone web sitesi"
+      "website": "Synapse Lab web sitesi"
     },
     "appUpdateSettingsRows": {
       "checkFailed": "Kontrol edilemedi",
@@ -4174,7 +4251,7 @@
       "lastCheckedMinutes_other": "Son kontrol: {{count}} dk önce",
       "neverChecked": "Hiçbir zaman",
       "upToDate": "Güncel",
-      "updateToVersion": "Adehone {{version}} sürümüne güncelle"
+      "updateToVersion": "Synapse Lab {{version}} sürümüne güncelle"
     },
     "appearance": {
       "language": {
@@ -4199,7 +4276,7 @@
     },
     "browserSettingsScreen": {
       "askEachTime": "Her seferinde sor",
-      "desktopBrowser": "Masaüstündeki Adehone tarayıcısı",
+      "desktopBrowser": "Masaüstündeki Synapse Lab tarayıcısı",
       "loadFailed": "Tarayıcı tercihleri yüklenemedi. Yeniden deneyin.",
       "openLinks": "Bağlantıları aç",
       "phoneBrowser": "Telefon tarayıcısı",
@@ -4235,15 +4312,15 @@
       "needsNewerOrca": "Bu telefondaki bildirimler daha yeni bir sürüm gerektirir."
     },
     "notificationDisplayTest": {
-      "accepted": "Adehone'nın anlık bildirim hizmeti tarafından kabul edildi. Bildirimin gelip gelmediğini kontrol edin.",
+      "accepted": "Synapse Lab'nın anlık bildirim hizmeti tarafından kabul edildi. Bildirimin gelip gelmediğini kontrol edin.",
       "connectDesktop": "Bir masaüstü bilgisayara bağlanın ve yeniden deneyin.",
       "description": "Anlık bildirim iletimini veya kullanılamıyorsa yerel bir bildirimi test edin.",
       "desktopUnreachable": "Masaüstü bilgisayara ulaşılamadı. Yeniden deneyin.",
       "loadFailed": "Eşleştirilmiş masaüstü bilgisayarlar yüklenemedi.",
       "pairDesktop": "Bir masaüstü bilgisayarla eşleştirin ve yeniden deneyin.",
-      "pushServiceFailed": "Adehone'nın anlık bildirim hizmeti üzerinden gönderilemedi. Yeniden deneyin.",
-      "hostClockSkew": "{{host}} bilgisayarının saati {{seconds}} saniye kaymış, bu yüzden Adehone’nın anlık bildirim hizmeti onu reddetti. Saati doğru zamana ayarlayıp tekrar deneyin.",
-      "hostClockSkewDuration": "{{host}} bilgisayarının saati {{duration}} kaymış, bu yüzden Adehone’nın anlık bildirim hizmeti onu reddetti. Saati doğru zamana ayarlayıp tekrar deneyin.",
+      "pushServiceFailed": "Synapse Lab'nın anlık bildirim hizmeti üzerinden gönderilemedi. Yeniden deneyin.",
+      "hostClockSkew": "{{host}} bilgisayarının saati {{seconds}} saniye kaymış, bu yüzden Synapse Lab’nın anlık bildirim hizmeti onu reddetti. Saati doğru zamana ayarlayıp tekrar deneyin.",
+      "hostClockSkewDuration": "{{host}} bilgisayarının saati {{duration}} kaymış, bu yüzden Synapse Lab’nın anlık bildirim hizmeti onu reddetti. Saati doğru zamana ayarlayıp tekrar deneyin.",
       "rateLimited": "Çok fazla bildirim gönderildi. Daha sonra yeniden deneyin.",
       "sendButton": "Test bildirimi gönder",
       "sendFailed": "Anlık bildirim testi gönderilemedi.",
@@ -4253,11 +4330,11 @@
       "localTitle": "Test bildirimi",
       "localBody": "Bu telefondan yerel bildirim testi.",
       "localScheduled": "{{reason}} Yerel test planlandı. Bildirimi kontrol edin. Bu test yalnızca gösterimi denetler; ajan uyarılarının iletimini doğrulamaz.",
-      "disabled": "Adehone bildirimleri kapalı. Bildirimleri açıp tekrar deneyin.",
+      "disabled": "Synapse Lab bildirimleri kapalı. Bildirimleri açıp tekrar deneyin.",
       "osDisabled": "Sistem ayarlarında bildirimler kapalı. Bildirimlere izin verip tekrar deneyin.",
       "noToken": "Bu telefonda kullanılabilir anlık bildirim belirteci yok.",
       "registrationPending": "Bu masaüstünde anlık bildirim kaydı henüz hazır değil. Kısa süre sonra tekrar deneyin.",
-      "liveFallbackScheduled": "{{reason}} Yerel test planlandı. Bildirimi kontrol edin. Adehone çalışır ve bağlı durumdayken canlı uyarılar alınabilir.",
+      "liveFallbackScheduled": "{{reason}} Yerel test planlandı. Bildirimi kontrol edin. Synapse Lab çalışır ve bağlı durumdayken canlı uyarılar alınabilir.",
       "needsNewerOrca": "Anlık bildirimler daha yeni bir sürüm gerektirir."
     },
     "notificationSettingsScreen": {
@@ -4359,12 +4436,12 @@
         "empty": "Henüz değişiklik yok."
       },
       "githubStatus": {
-        "notInstalled": "Adehone kurulu değil",
+        "notInstalled": "Synapse Lab kurulu değil",
         "unlinked": "Bağlı değil"
       },
       "linearStatus": {
         "unlinked": "Bağlı değil",
-        "notInstalled": "Adehone kurulu değil"
+        "notInstalled": "Synapse Lab kurulu değil"
       },
       "memoryAlreadySaved": "Bu bilgi zaten bellekte.",
       "memoryNoFact": "Önce birkaç kelime yazın."
@@ -4636,7 +4713,7 @@
     "prCreate": {
       "authRequired": "Bir {{reviewLabel}} oluşturmadan önce kimliğinizi doğrulayın.",
       "baseNotOnRemote": "Bir {{reviewLabel}} oluşturmadan önce temel branch'i push edin.",
-      "createdNotRefreshed": "{{titleLabel}} oluşturuldu ancak Adehone tarafından henüz yenilenemedi.",
+      "createdNotRefreshed": "{{titleLabel}} oluşturuldu ancak Synapse Lab tarafından henüz yenilenemedi.",
       "defaultBranch": "Bir {{reviewLabel}} oluşturmadan önce bir özellik branch'ine geçin.",
       "detachedHead": "Bir {{reviewLabel}} oluşturmadan önce bir branch'i checkout edin.",
       "dirty": "Bir {{reviewLabel}} oluşturmadan önce değişiklikleri commit'leyin.",
@@ -4644,7 +4721,7 @@
       "existingNumber": "{{titleLabel}} #{{number}} zaten açık.",
       "existingReview": "Bu branch için zaten bir {{reviewLabel}} var.",
       "forkHeadUnsupported": "Bu fork'tan {{reviewLabel}} oluşturulması desteklenmiyor.",
-      "lookupUnconfirmed": "Bu branch için zaten bir {{reviewLabel}} olup olmadığı Adehone tarafından doğrulanamadı. Birazdan yeniden deneyin.",
+      "lookupUnconfirmed": "Bu branch için zaten bir {{reviewLabel}} olup olmadığı Synapse Lab tarafından doğrulanamadı. Birazdan yeniden deneyin.",
       "needsSync": "Bir {{reviewLabel}} oluşturmadan önce bu branch'i senkronize edin.",
       "noUpstream": "Bir {{reviewLabel}} oluşturmadan önce commit'leri yayımlayın.",
       "notReady": "Bu branch henüz bir {{reviewLabel}} için hazır değil.",
@@ -4797,7 +4874,7 @@
       "kimiSessionNotFound": "Kimi'de istenen oturum bulunamadı. Mevcut bir oturumu kullanın veya yeni bir oturum başlatın.",
       "kimiSessionOccupied": "Bu oturum başka bir istemcide etkin olduğundan Kimi'de kullanılamadı. Oturumu orada durdurun veya o istemciden çıkın, ardından yeniden deneyin.",
       "kimiSessionOtherDirectory": "Bu Kimi oturumu başka bir dizine ait. Orada devam ettirin veya bu çalışma alanı için oluşturulmuş bir oturum kullanın.",
-      "kimiUnreadableOutput": "Kimi, Adehone'nın okuyamadığı bir çıktı döndürdü. Yeniden deneyin.",
+      "kimiUnreadableOutput": "Kimi, Synapse Lab'nın okuyamadığı bir çıktı döndürdü. Yeniden deneyin.",
       "noBranchChanges": "Özetlenecek branch değişikliği yok.",
       "noModelForAgent": "{{label}} için kullanılabilir model yok.",
       "noStagedChanges": "Özetlenecek stage'e eklenmiş değişiklik yok.",
@@ -4818,7 +4895,7 @@
       "sourceControlCustomCommandEmpty": "Özel komut boş. Ayarlar -> Git -> Kaynak Kontrolü AI bölümünde bir komut ekleyin.",
       "stagedChangesReadFailed": "Stage'e eklenen değişiklikler okunamadı.",
       "timedOut": "Oluşturma işlemi {{seconds}} saniye sonra zaman aşımına uğradı.",
-      "windowsBatchUnsafeArguments": "{{label}}, çok satırlı istemi argüman olarak alamayan bir Windows toplu iş betiği üzerinden çalışır. Ayarlar bölümünde ajanın yürütülebilir dosyasını belirtin veya Adehone'nın istemi stdin üzerinden göndermesi için {prompt} içermeyen özel bir komut kullanın."
+      "windowsBatchUnsafeArguments": "{{label}}, çok satırlı istemi argüman olarak alamayan bir Windows toplu iş betiği üzerinden çalışır. Ayarlar bölümünde ajanın yürütülebilir dosyasını belirtin veya Synapse Lab'nın istemi stdin üzerinden göndermesi için {prompt} içermeyen özel bir komut kullanın."
     },
     "useMobileCommitFailureRecovery": {
       "launchFailed": "Ajan başlatılamadı"
@@ -4832,7 +4909,7 @@
       "commitFailed": "Commit'lenemedi"
     },
     "conflictActions": {
-      "needsNewerHost": "Birleştirme çakışmalarını telefonunuzdan çözmek için bu çalışma alanının çalıştığı bilgisayarda Adehone’yı güncelleyin.",
+      "needsNewerHost": "Birleştirme çakışmalarını telefonunuzdan çözmek için bu çalışma alanının çalıştığı bilgisayarda Synapse Lab’yı güncelleyin.",
       "markResolved": "Çözüldü olarak işaretle",
       "keepFile": "Dosyayı koru",
       "keepDeletion": "Silmeyi koru",
@@ -4851,7 +4928,7 @@
       "createFailed": "{{repo}} içinde worktree oluşturulamadı.",
       "loadReposRetry": "Repository'leri yükle",
       "setupChoiceTitle": "Kurulumu atlayarak yeniden denensin mi?",
-      "setupChoiceMessage": "Adehone, {{repo}} içindeki son worktree'nin oluşturulduğunu doğrulayamadı. Yeniden denemek için kurulum seçiminizi belirtmeniz gerekiyor. Bu denemede worktree, repository'nin kurulum adımları çalıştırılmadan oluşturulacak.",
+      "setupChoiceMessage": "Synapse Lab, {{repo}} içindeki son worktree'nin oluşturulduğunu doğrulayamadı. Yeniden denemek için kurulum seçiminizi belirtmeniz gerekiyor. Bu denemede worktree, repository'nin kurulum adımları çalıştırılmadan oluşturulacak.",
       "setupChoiceSkip": "Kurulum olmadan yeniden dene",
       "checking": "{{repo}} için bir worktree zaten oluşturulmuş olabilir. Klasör kontrol ediliyor…"
     },
@@ -5011,7 +5088,7 @@
       "searchProjects": "Proje ara",
       "subtitle": "Görevler sayfası için bir proje görünümü seçin.",
       "title": "GitHub Projects",
-      "unsupportedLayout": "Adehone bu GitHub Projects düzenini henüz desteklemiyor.",
+      "unsupportedLayout": "Synapse Lab bu GitHub Projects düzenini henüz desteklemiyor.",
       "view": "Proje Görünümü"
     },
     "githubViewControls": {
@@ -5196,7 +5273,7 @@
       "show": "Göster"
     },
     "projectDetailDrawer": {
-      "addRepositoryFromDesktop": "{{repository}} Adehone'ya eklenmemiş. Bu repository'yi masaüstü uygulamasından ekleyin, ardından mobilde Görevler bölümünü yenileyin.",
+      "addRepositoryFromDesktop": "{{repository}} Synapse Lab'ya eklenmemiş. Bu repository'yi masaüstü uygulamasından ekleyin, ardından mobilde Görevler bölümünü yenileyin.",
       "clearType": "Türü temizle",
       "closeItem": "Öğeyi kapat",
       "copyGitHubLink": "GitHub bağlantısını kopyala",
@@ -5207,7 +5284,7 @@
       "issueType": "Sorun türü",
       "loadingIssueTypes": "Sorun türleri yükleniyor…",
       "mergePullRequest": "Pull request'i merge et",
-      "mergeRepositoryRequirement": "Merge için bu repository'nin Adehone'da olması gerekir.",
+      "mergeRepositoryRequirement": "Merge için bu repository'nin Synapse Lab'da olması gerekir.",
       "noIssueTypes": "Bu repository için sorun türü yapılandırılmamış.",
       "noType": "Tür yok",
       "openInGitHub": "GitHub'da aç",
@@ -5215,11 +5292,11 @@
       "projectSubtitle": "GitHub Projesi · {{repository}}{{itemNumber}}",
       "pullRequest": "Pull request",
       "reopenItem": "Öğeyi yeniden aç",
-      "repositoryNotInOrca": "Repository Adehone'da değil",
+      "repositoryNotInOrca": "Repository Synapse Lab'da değil",
       "status": "Durum",
       "type": "Tür",
       "workspaceCreationRequirement": "Çalışma alanları yalnızca GitHub sorunlarından ve pull request'lerinden oluşturulabilir.",
-      "notInOrca": "Adehone'da değil",
+      "notInOrca": "Synapse Lab'da değil",
       "cloneTo": "{{host}} üzerine klonla",
       "chooseItsFolder": "Klasörünü seç…"
     },
@@ -5403,7 +5480,8 @@
       "trustFailed": "Kurulum betiği güvenilir olarak işaretlenemedi."
     },
     "worktreeCreateRetry": {
-      "createFailed": "Çalışma alanı oluşturulamadı"
+      "createFailed": "Çalışma alanı oluşturulamadı",
+      "hostBusy": "Bu sunucu meşgul. Biraz sonra tekrar deneyin."
     },
     "filterSheet": {
       "issueSource": "Sorun kaynağı",
@@ -5477,11 +5555,15 @@
       "storageHint": "Belirtecin bu ana bilgisayarda saklanır, işletim sistemi destekliyorsa şifrelenir.",
       "createToken": "API belirteci oluştur",
       "failed": "Bağlantı başarısız",
-      "serverNeedsUpdate": "Bu sunucunun önce Adehone güncellemesi alması gerekiyor. Bunun yerine Jira’yı Adehone masaüstünden bağla."
+      "serverNeedsUpdate": "Bu sunucunun önce Synapse Lab güncellemesi alması gerekiyor. Bunun yerine Jira’yı Synapse Lab masaüstünden bağla."
     },
     "github": {
       "needsNewerOrca": "GitHub öğelerini düzenlemek için daha yeni bir sürüm gerekiyor.",
       "repositoryServer": "bu depoyu çalıştıran sunucu"
+    },
+    "trackerAccount": {
+      "destinationChanged": "Bu hesabı kaydeden bilgisayar değişti. Yeni hedefi onaylamak için kurulumu yeniden açın.",
+      "destinationUnconfirmed": "Bu hesabı hangi bilgisayarın kaydedeceği doğrulanamadı. Yeniden bağlan, sonra tekrar dene."
     }
   },
   "terminal": {
@@ -5537,20 +5619,32 @@
       "renderProcessGone": "Çalışma alanı yanıt vermeyi durdurdu.",
       "statusUnreadable": "Bu sunucunun durumu okunamadı. Geri dönüp yeniden açın.",
       "tryAgain": "Tekrar dene",
-      "isolationUnavailableAndroid": "Adehone için Android System WebView veya Chrome 101 ya da daha yeni bir sürüm gerekir. Play Store’dan güncelleyin veya Geliştirici seçenekleri > WebView uygulaması bölümünden daha yeni bir sürüm seçin.",
+      "isolationUnavailableAndroid": "Synapse Lab için Android System WebView veya Chrome 99 ya da daha yeni bir sürüm gerekir. Play Store’dan güncelleyin veya Geliştirici seçenekleri > WebView uygulaması bölümünden daha yeni bir sürüm seçin.",
       "webViewInUse": "Bu cihazda {{name}} {{version}} var.",
       "downloadingLatestApp": "Uygulamanın son sürümü indiriliyor",
-      "downloadProgressFromHost": "{{host}} sunucusundan · {{progress}}"
+      "downloadProgressFromHost": "{{host}} sunucusundan · {{progress}}",
+      "sameBuildFailed": "Bilgisayarınız hâlâ aynı uygulama derlemesini sunuyor. Bilgisayarınızda Orca’yı güncelleyin veya tanılamayı kontrol edin.",
+      "generationUnreadableDetail": "Önbellekteki uygulama dosyaları okunamadı.",
+      "pageFaultDetail": "Uygulama açılırken bir hatayla karşılaştı.",
+      "documentLoadTimeoutDetail": "Uygulamanın yüklenmesi çok uzun sürdü.",
+      "pageReadyTimeoutDetail": "Uygulama yüklendi ancak başlatma tamamlanamadı.",
+      "documentLoadFailedDetail": "Sayfa yüklenemedi.",
+      "diagnostics": "Tanılama"
     },
     "pageRouteUnavailable": {
-      "updateTitle": "Adehone’yı güncelleyin",
-      "updateMessage": "Bu ekran için telefonunuzda veya {{host}} üzerinde daha yeni bir Adehone sürümü gerekiyor.",
-      "updateMessageNoHost": "Bu ekran için daha yeni bir Adehone sürümü gerekiyor.",
+      "updateTitle": "Synapse Lab’yı güncelleyin",
+      "updateMessage": "Bu ekran için telefonunuzda veya {{host}} üzerinde daha yeni bir Synapse Lab sürümü gerekiyor.",
+      "updateMessageNoHost": "Bu ekran için daha yeni bir Synapse Lab sürümü gerekiyor.",
       "serverTitle": "Bu sunucuya ulaşılamıyor",
       "serverMessage": "Telefonunuz bu çalışma alanının sunucusuna {{host}} üzerinden ulaşamıyor."
     },
     "downloadProgress": {
       "megabytes": "{{received}} / {{total}} MB"
+    },
+    "iosTooOld": {
+      "update": "Orca için iOS {{version}} veya daha yeni bir sürüm gerekir. Ayarlar > Genel > Yazılım Güncelleme bölümünden güncelleyin.",
+      "cannotUpdate": "Orca için iOS {{version}} veya daha yeni bir sürüm gerekir ancak bu cihaz bunu yükleyemez.",
+      "noUpdateOffered": "Güncelleme sunulmuyorsa Orca bu cihazda çalışamaz."
     }
   },
   "workspace": {
@@ -5558,7 +5652,6 @@
       "automaticName": "Otomatik ad",
       "existing": "Mevcut dal",
       "existingHint": "Yeni commitler bu dala eklenir.",
-      "hostUpdateRequired": "Bir branch'i yeniden kullanmak veya ayrı bir branch oluşturmayı seçmek için çalışma alanının bulunduğu bilgisayardaki Adehone'yı güncelleyin.",
       "newHint": "Yeni bir yerel dal oluştur",
       "newName": "Yeni dal adı",
       "title": "Bu çalışma ağacı için dal"
@@ -5590,11 +5683,12 @@
       "permission": "Dikkat gerekiyor"
     },
     "hostWorkspaceListStates": {
-      "checkHost": "Bilgisayarınızın uyanık ve Adehone'nın çalışır durumda olduğunu kontrol edin",
+      "checkHost": "Bilgisayarınızın uyanık ve Synapse Lab'nın çalışır durumda olduğunu kontrol edin",
       "empty": "Çalışma alanı yok",
+      "tapPlusToStart": "Başlatmak için + simgesine dokunun",
       "loadFailed": "Bu sunucudan çalışma alanları yüklenemedi",
       "pairingRefused": "Eşleştirme reddedildi",
-      "pairAgain": "Bilgisayarınızdaki Adehone'dan yeniden eşleştirin.",
+      "pairAgain": "Bilgisayarınızdaki Synapse Lab'dan yeniden eşleştirin.",
       "clearFilters": "Filtreleri temizle",
       "noFilterMatches": "Filtrelerle eşleşen çalışma alanı yok",
       "reopen": "Güncellemek için yeniden açın",
@@ -5653,6 +5747,7 @@
       "trigger": "Tetikleyici",
       "output": "Çıktı",
       "noOutput": "Gösterilecek çıktı yok.",
+      "outputTruncated": "Çıktı ana makine tarafından kısaltıldı",
       "loadingRuns": "Çalıştırmalar yükleniyor…",
       "loading": "Yükleniyor…",
       "hourly": "Saatlik",
@@ -5685,8 +5780,6 @@
       "theOriginalAgentPaneIsNoLongerAvailableToOpenSavedOutputRemainsHere": "Özgün aracı bölmesi artık açılamıyor. Kaydedilen çıktı burada kalır.",
       "allRuns": "Tüm çalıştırmalar",
       "scheduledFor": "Zamanlanan tarih",
-      "capturedTruncated": "Kaydedildi: {{date}} · Çıktı ana makine tarafından kısaltıldı",
-      "capturedDate": "Kaydedildi: {{date}}",
       "openAgent": "Aracıyı aç",
       "retryHistory": "Geçmişi yeniden yükle",
       "fullOutputUnavailable": "Çıktının tamamı yüklenemedi.",
@@ -5713,7 +5806,7 @@
       "invalidDestination": "Bu yetkili sunucuda o ana makine artık kullanılamıyor. Bir ana makine seçip tekrar deneyin.",
       "agentDiscoveryUnavailable": "Bu proje ana makinesinde aracı keşfi kullanılamıyor. Kaydedilen aracı seçimleri korunur.",
       "agentVerificationUnavailable": "Bu ana makine projenin aracılarını doğrulayamıyor. Ana makineyi güncelleyip tekrar deneyin.",
-      "hostUnavailable": "Bu ana makinede otomasyonlar kullanılamıyor. Ana makinedeki Adehone’yı güncelleyip yeniden bağlanın.",
+      "hostUnavailable": "Bu ana makinede otomasyonlar kullanılamıyor. Ana makinedeki Synapse Lab’yı güncelleyip yeniden bağlanın.",
       "hostUnreachable": "Bu ana makineye ulaşılamadı. Yeniden bağlanıp mevcut durumunu kontrol etmek için yenileyin.",
       "actionFailed": "Bu işlem ana makinede tamamlanamadı. Yenileyip tekrar deneyin.",
       "dispatched": "Gönderildi",
@@ -5791,19 +5884,19 @@
       "workspaceHostAmbiguous": "Çalışma alanı birden fazla ana bilgisayara yayıldığından tek bir sahibi yok."
     },
     "runFailures": {
-      "noDispatchHost": "Otomasyonu başlatmak için kullanılabilir bir Adehone penceresi yoktu.",
-      "unevaluableSchedule": "Adehone bu otomasyonu değerlendiremedi ve bu çalıştırmayı atladı.",
+      "noDispatchHost": "Otomasyonu başlatmak için kullanılabilir bir Synapse Lab penceresi yoktu.",
+      "unevaluableSchedule": "Synapse Lab bu otomasyonu değerlendiremedi ve bu çalıştırmayı atladı.",
       "noRunnableHost": "Bu otomasyonun çalışacağı bir sunucu yok.",
-      "wslMoveInProgress": "Bu otomasyonun projesi WSL ana makinesine taşınıyor. Bu nedenle Adehone bu çalıştırmayı atladı. Taşıma tamamlandığında çalıştırmalar devam edecek.",
-      "wslMoveOwnedByHost": "Bu otomasyonun projesi artık WSL ana makinesinde çalışıyor ve bu otomasyon da orada ana makine tarafından çalıştırılıyor. Adehone artık bu yerel kopyayı çalıştırmıyor.",
+      "wslMoveInProgress": "Bu otomasyonun projesi WSL ana makinesine taşınıyor. Bu nedenle Synapse Lab bu çalıştırmayı atladı. Taşıma tamamlandığında çalıştırmalar devam edecek.",
+      "wslMoveOwnedByHost": "Bu otomasyonun projesi artık WSL ana makinesinde çalışıyor ve bu otomasyon da orada ana makine tarafından çalıştırılıyor. Synapse Lab artık bu yerel kopyayı çalıştırmıyor.",
       "managedHostServer": "{{host}} üzerine taşınması gerekiyor",
-      "missedGraceWindow": "Adehone'nın bir sonraki kontrolünde bu çalıştırma, kaçırılan çalıştırmalar için tanınan tolerans süresini aşmıştı.",
+      "missedGraceWindow": "Synapse Lab'nın bir sonraki kontrolünde bu çalıştırma, kaçırılan çalıştırmalar için tanınan tolerans süresini aşmıştı.",
       "targetMissing": "Otomasyon sunucusu artık kayıtlı olmadığından bu otomasyonun çalışacağı bir yer yok.",
       "targetReplaced": "Otomasyon sunucusu kaldırılıp yeniden kaydedildiği için bu otomasyonun çalıştırılmadan önce yeniden ilişkilendirilmesi gerekiyor.",
-      "workspaceHostAmbiguous": "Otomasyonun çalışma alanı birden fazla sunucuya yayıldığı için Adehone hangi sunucuda çalıştırılacağını belirleyemiyor.",
-      "legacyTwinHosts": "Bu otomasyon, Adehone hangi sunucuda çalıştığını izlemeye başlamadan önce kaydedilmiş ve projesi birden fazla sunucuda bulunuyor. Otomasyonu açın ve çalışması gereken sunucuyu seçin.",
+      "workspaceHostAmbiguous": "Otomasyonun çalışma alanı birden fazla sunucuya yayıldığı için Synapse Lab hangi sunucuda çalıştırılacağını belirleyemiyor.",
+      "legacyTwinHosts": "Bu otomasyon, Synapse Lab hangi sunucuda çalıştığını izlemeye başlamadan önce kaydedilmiş ve projesi birden fazla sunucuda bulunuyor. Otomasyonu açın ve çalışması gereken sunucuyu seçin.",
       "targetUnavailable": "Otomasyonun çalıştırma hedefi artık kullanılamıyor.",
-      "remoteSchedulingUnavailable": "Bu Adehone istemcisinden uzak sunucu otomasyonlarını zamanlama henüz kullanılamıyor. Bu otomasyonu uzak sunucuda çalıştırın veya kalıcı uzak zamanlama kullanıma sunulduğunda Adehone'yı güncelleyin.",
+      "remoteSchedulingUnavailable": "Bu Synapse Lab istemcisinden uzak sunucu otomasyonlarını zamanlama henüz kullanılamıyor. Bu otomasyonu uzak sunucuda çalıştırın veya kalıcı uzak zamanlama kullanıma sunulduğunda Synapse Lab'yı güncelleyin.",
       "projectSetupMissing": "Proje artık seçili otomasyon sunucusunda kurulu değil.",
       "targetSetupMismatch": "Otomasyonun çalıştırma hedefi artık projenin seçili sunucu kurulumuyla eşleşmiyor.",
       "repoUnavailable": "Seçili otomasyon sunucusunun repository'si artık kullanılamıyor.",
@@ -5814,7 +5907,7 @@
       "hooksReviewBlocked": "Ajan, yeni veya değiştirilmiş hook'ların incelenmesini bekliyor (\"Hooks need review\"). Bu çalıştırmayı açıp hook'lara güvenin veya onları kaldırın. Zamanlanmış çalıştırmalar devam eder ve incelenecek bir şey kalmadığında başarıyla tamamlanır.",
       "agentNeverStarted": "İstem gönderildikten sonra otomasyon ajanı hiç başlatılmadı.",
       "agentNoCompletion": "Otomasyon ajanı tamamlanma bildirimi göndermedi.",
-      "watchTimedOut": "Adehone, 6 saat boyunca tamamlanma sinyali gelmeyince bu çalıştırmayı izlemeyi durdurdu.",
+      "watchTimedOut": "Synapse Lab, 6 saat boyunca tamamlanma sinyali gelmeyince bu çalıştırmayı izlemeyi durdurdu.",
       "projectSetupState": {
         "notSetUp": "Proje seçili otomasyon sunucusunda kurulu değil.",
         "settingUp": "Proje seçili otomasyon sunucusunda hâlâ kuruluyor.",
@@ -5822,11 +5915,17 @@
         "unsupported": "Seçili otomasyon sunucusu bu projeyi desteklemiyor."
       },
       "wslDistroStopped": "WSL dağıtımı {{distro}} durdurulmuş, bu yüzden bu zamanlanmış çalıştırma onu başlatmadı. Dağıtımı başlatın veya Şimdi çalıştır'ı kullanın; dağıtım çalıştığı sürece sonraki çalıştırmalar devam eder.",
-      "botsOff": "Botlar Ayarlar’da kapalı olduğu için Adehone bu çalıştırmayı atladı.",
-      "botsOffByTeam": "Botlar ekibiniz tarafından kapatıldığı için Adehone bu çalıştırmayı atladı.",
+      "botsOff": "Botlar Ayarlar’da kapalı olduğu için Synapse Lab bu çalıştırmayı atladı.",
+      "botsOffByTeam": "Botlar ekibiniz tarafından kapatıldığı için Synapse Lab bu çalıştırmayı atladı.",
       "botMissing": "Bu otomasyonun adına çalıştığı bot artık yok.",
       "botFolderMissing": "Botun klasörü artık kullanılamıyor.",
-      "botPaused": "{{bot}} duraklatıldığı için Adehone bu çalıştırmayı atladı.",
+      "runCancelled": "Synapse Lab bitişini görmeden önce iptal edildi.",
+      "botPaused": "{{bot}} duraklatıldığı için Synapse Lab bu çalıştırmayı atladı.",
+      "earlierRunQueued": "Önceki zamanlanmış bir çalıştırma hâlâ başlamayı beklediğinden Synapse Lab bunu atladı.",
+      "precheckDidNotExit": "Ön kontrol {{seconds}} sn içinde bitmedi.",
+      "newWorkspaceDidNotStart": "Yeni çalışma alanı ve ajanı {{seconds}} sn içinde başlamadı.",
+      "chatDidNotTakeRun": "Ajanın sohbeti bu çalıştırmayı {{seconds}} sn içinde almadı.",
+      "terminalDidNotStart": "Ajanın terminali {{seconds}} sn içinde başlamadı.",
       "agentInterrupted": "Ajan bu çalıştırmayı tamamlayamadan kesintiye uğradı."
     },
     "eventsWontFire": "Yalnızca zamanlamasına göre çalışır: {{connectors}} bağlayıcısı gerekiyor",
@@ -5981,7 +6080,7 @@
             "cursor": {
               "expired": {
                 "label": "Oturum açma süresi doldu",
-                "message": "Adehone'nın çalıştığı bilgisayarda bir terminalde cursor-agent login komutunu çalıştırın, ardından kullanım bilgilerini yeniden yüklemeyi deneyin."
+                "message": "Synapse Lab'nın çalıştığı bilgisayarda bir terminalde cursor-agent login komutunu çalıştırın, ardından kullanım bilgilerini yeniden yüklemeyi deneyin."
               }
             },
             "usage": {
@@ -5992,8 +6091,8 @@
             "7ad719c4bf": "Sınırlı",
             "e740f92596": "Yenileme başarısız oldu",
             "2c35eca8d4": "Kullanım alınamadı",
-            "d1b7f509ac": "Adehone'yı çalıştıran bilgisayarda bir terminalde grok komutunu çalıştırın ve başlamasını bekleyin. İstenirse oturum açmayı tamamlayın, ardından kullanım bilgilerini almayı yeniden deneyin. Sohbet mesajı göndermenize gerek yok.",
-            "a37e8c15d4": "Adehone'yı çalıştıran bilgisayarda bir terminalde kimi'yi çalıştırın, başlamasını bekleyin, ardından kullanımı tekrar deneyin.",
+            "d1b7f509ac": "Synapse Lab'yı çalıştıran bilgisayarda bir terminalde grok komutunu çalıştırın ve başlamasını bekleyin. İstenirse oturum açmayı tamamlayın, ardından kullanım bilgilerini almayı yeniden deneyin. Sohbet mesajı göndermenize gerek yok.",
+            "a37e8c15d4": "Synapse Lab'yı çalıştıran bilgisayarda bir terminalde kimi'yi çalıştırın, başlamasını bekleyin, ardından kullanımı tekrar deneyin.",
             "3d3c9c0c1f": "Claude kullanımı, canlı Claude terminali kimlik bilgilerini döndürdükten sonra yenilenecek.",
             "42fdd4da1d": "Claude oturumu yenileniyor. Ajan oturumları hâlâ açık olabilir.",
             "c06c1d215d": "Ağ isteği başarısız olduğu için Claude kullanımı yenilenemedi.",
@@ -6029,17 +6128,23 @@
           "kimiCredentialsMissingToken": "Kimi kimlik bilgileri dosyasında erişim belirteci yok",
           "kimiQuotaWindowsMissing": "Kimi kullanım yanıtında kota dönemleri belirtilmedi",
           "wslKimiHomeUnavailable": "{{distro}} dağıtımında Kimi ana dizinine erişilemiyor",
-          "kimiSessionExpired": "Kimi oturumunun süresi doldu. kimi komutunu {{where}} çalıştırın, ardından kullanım bilgilerini yeniden almayı deneyin.",
+          "kimiSessionExpiredLocal": "Kimi oturumunun süresi doldu. kimi komutunu Orca’nın çalıştığı bilgisayarda çalıştırın, ardından kullanım bilgilerini yeniden almayı deneyin.",
+          "kimiSessionExpiredWsl": "Kimi oturumunun süresi doldu. kimi komutunu WSL ({{distro}}) içinde çalıştırın, ardından kullanım bilgilerini yeniden almayı deneyin.",
+          "kimiSessionExpiredWslDefault": "Kimi oturumunun süresi doldu. kimi komutunu varsayılan WSL dağıtımında çalıştırın, ardından kullanım bilgilerini yeniden almayı deneyin.",
           "kimiUsageUnauthorizedHttp": "Kimi kullanım isteği için yetki yok (HTTP {{status}})",
           "kimiUsageFailedHttp": "Kimi kullanım isteği başarısız oldu (HTTP {{status}})",
           "grokNotSignedIn": "Grok’ta oturum açılmamış. grok login komutunu çalıştırın.",
           "grokAuthInvalid": "Grok kimlik doğrulama dosyası geçersiz",
           "grokAuthUnreadable": "Grok kimlik doğrulama dosyası okunamadı",
-          "grokSignInExpired": "Grok oturumunun süresi doldu. Adehone’nın çalıştığı bilgisayarda grok komutunu çalıştırın ve istenirse oturum açın. Sohbet mesajı göndermeniz gerekmez.",
+          "grokSignInExpired": "Grok oturumunun süresi doldu. Synapse Lab’nın çalıştığı bilgisayarda grok komutunu çalıştırın ve istenirse oturum açın. Sohbet mesajı göndermeniz gerekmez.",
           "grokBillingConfigMissing": "Grok faturalandırma yanıtında yapılandırma bilgisi yok",
           "grokBillingUsageMissing": "Grok faturalandırma yanıtında kredi kullanımı bilgisi yok",
           "grokUsageUnauthorizedHttp": "Grok kullanım isteği için yetki yok (HTTP {{status}})",
           "grokUsageFailedHttp": "Grok kullanım isteği başarısız oldu (HTTP {{status}})",
+          "geminiOauthDisabled": "Gemini CLI için OAuth ayarlarda kapalı",
+          "geminiCredentialsNotFound": "Gemini CLI kimlik bilgileri bulunamadı",
+          "geminiProjectIdNotFound": "Gemini proje kimliği bulunamadı",
+          "tokenRefreshFailed": "Erişim belirteci yenilenemedi",
           "codexNotSignedIn": "Codex’te oturum açılmamış",
           "codexHomeUnavailable": "Codex ana dizinine erişilemiyor",
           "wslCodexHomeUnavailable": "{{distro}} dağıtımında Codex ana dizinine erişilemiyor",
@@ -6058,6 +6163,9 @@
           "ptyUsageTimeout": "PTY zaman aşımına uğradı. /usage paneli açılmadı.",
           "cliExitedBeforeUsage": "CLI, /usage çıktısı görüntülenmeden kapandı",
           "cliExitedBeforeStatus": "CLI, durum bilgisi alınamadan kapandı",
+          "quotaFetchFailed": "Kota bilgisi alınamadı ({{status}})",
+          "geminiProjectIdLoadFailed": "Gemini proje kimliği yüklenemedi (HTTP {{status}})",
+          "geminiProjectIdMissingInResponse": "API yanıtında Gemini proje kimliği bulunamadı",
           "minimaxUsageFetchFailed": "MiniMax kullanım bilgisi alınamadı ({{status}})",
           "minimaxReturnedError": "MiniMax bir hata döndürdü",
           "minimaxInvalidUsageResponse": "MiniMax geçersiz bir kullanım yanıtı döndürdü",
@@ -6065,6 +6173,7 @@
           "kimiCredentialsUnreadable": "Kimi kimlik bilgileri okunamadı",
           "kimiUsageRequestFailed": "Kimi kullanım isteği başarısız oldu",
           "grokUsageRequestFailed": "Grok kullanım isteği başarısız oldu",
+          "grokBuild2UsageUnsupported": "Grok Build 2.0 ile açılan oturumlarda Grok kullanım bilgisi henüz gösterilemiyor",
           "rpcTimeout": "RPC zaman aşımına uğradı",
           "rpcFailed": "RPC işlemi başarısız oldu",
           "signInWithChatgpt": "ChatGPT ile oturum aç",
@@ -6101,13 +6210,16 @@
       "reorder": "Yeniden sırala…"
     },
     "list": {
-      "updateOrcaOn": "{{host}} üzerindeki Adehone'yı güncelle",
+      "updateOrcaOn": "{{host}} üzerindeki Synapse Lab'yı güncelle",
       "cantReach": "{{host}} yanıt vermiyor. Yeniden bağlandığında botları görünür.",
       "noBotsYet": "Henüz bot yok.",
       "offline": "Çevrimdışı",
       "offEnd": "{{host}} üzerinde botlar kapalı.",
       "readFailed": "{{host}} üzerindeki botlar yüklenemedi.",
-      "updateToSee": "Botlarını görmek için {{host}} üzerinde Adehone’yı güncelleyin."
+      "updateToSee": "Botlarını görmek için {{host}} üzerinde Synapse Lab’yı güncelleyin.",
+      "showMore": "{{count}} tane daha göster",
+      "showMoreBots_one": "{{count}} bot daha göster",
+      "showMoreBots_other": "{{count}} bot daha göster"
     },
     "chat": {
       "nothingToReport": "Bildirilecek bir şey yok",
@@ -6201,8 +6313,8 @@
     },
     "accessDecide": {
       "expired": "Bu istek zaten yanıtlanmış veya süresi dolmuş.",
-      "grantedNotAdded": "Erişim verildi ancak {{person}} henüz listede görünmüyor. Adehone bu kişiyi ekleyecek.",
-      "signedOut": "İstekleri yanıtlamak için bilgisayarınızda Adehone oturumu açın.",
+      "grantedNotAdded": "Erişim verildi ancak {{person}} henüz listede görünmüyor. Synapse Lab bu kişiyi ekleyecek.",
+      "signedOut": "İstekleri yanıtlamak için bilgisayarınızda Synapse Lab oturumu açın.",
       "whatTheyCanDoMany": "Yapabilecekleri işlemler"
     },
     "tabs": {
@@ -6247,9 +6359,9 @@
     },
     "host": {
       "errors": {
-        "signedOut": "{{service}} bağlantısını kurmak için {{host}} üzerinde Adehone Cloud oturumu açın.",
-        "accountChanged": "{{host}} üzerindeki Adehone oturumu değişti. Baştan başlayın.",
-        "notRouted": "{{service}} sayfasının {{host}} üzerindeki Adehone tarayıcısında açılması gerekiyor. {{host}} bağlantısını yeniden kurup baştan başlayın."
+        "signedOut": "{{service}} bağlantısını kurmak için {{host}} üzerinde Synapse Lab Cloud oturumu açın.",
+        "accountChanged": "{{host}} üzerindeki Synapse Lab oturumu değişti. Baştan başlayın.",
+        "notRouted": "{{service}} sayfasının {{host}} üzerindeki Synapse Lab tarayıcısında açılması gerekiyor. {{host}} bağlantısını yeniden kurup baştan başlayın."
       }
     },
     "slack": {
@@ -6259,10 +6371,11 @@
         "rateLimited": "Çok fazla deneme yapıldı. Bir dakika bekleyip yeniden deneyin.",
         "slackUnavailable": "Slack yanıt vermedi. Yeniden deneyin.",
         "slackRefused": "Slack uygulamanın kurulmasına izin vermedi.",
-        "unknownBot": "Bu bot henüz Adehone Cloud’da görünmüyor. Bir dakika sonra yeniden deneyin.",
+        "slackRefusedReason": "Slack uygulamanın kurulmasına izin vermedi: {{reason}}",
+        "unknownBot": "Bu bot henüz Synapse Lab Cloud’da görünmüyor. Bir dakika sonra yeniden deneyin.",
         "wrongWorkspace": "Bu botun Slack uygulaması başka bir çalışma alanında. Önce uygulamayı Slack’ten kaldırın.",
         "notInstalled": "Önce bu botu Slack’e ekleyin.",
-        "unreachable": "Adehone Cloud’a ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin."
+        "unreachable": "Synapse Lab Cloud’a ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin."
       },
       "setup": {
         "checking": "Slack denetleniyor…",
@@ -6275,11 +6388,13 @@
         "createShort": "Oluştur",
         "settingUp": "Slack uygulamanız kuruluyor…",
         "readyTitle": "Slack uygulamanız hazır",
+        "prepare": "Bu botun Slack uygulamasını kurmak için devam edin, ardından Slack’te onaylayın.",
+        "continue": "Kuruluma devam et",
         "readyDetail": "Tamamlamak için Slack’te onay verin. Çalışma alanınızda yeni uygulamalar için yönetici onayı gerekiyorsa {{name}} ancak bu onaydan sonra katılır.",
         "approve": "Slack’te onayla",
         "waiting": "Slack bekleniyor…",
         "newLink": "Yeni bağlantı al",
-        "uncertain": "Slack, {{name}} adlı bir uygulama oluşturmuş olabilir ancak Adehone bu uygulamayı kullanamıyor. Uygulama Slack’in uygulama ayarlarında görünüyorsa silip kurulumu yeniden başlatın.",
+        "uncertain": "Slack, {{name}} adlı bir uygulama oluşturmuş olabilir ancak Synapse Lab bu uygulamayı kullanamıyor. Uygulama Slack’in uygulama ayarlarında görünüyorsa silip kurulumu yeniden başlatın.",
         "uncertainChecked": "Slack’i kontrol ettim: Böyle bir uygulama yok veya uygulamayı sildim",
         "again": "Yeniden kur",
         "tryIt": "Herhangi bir kanalda veya doğrudan mesajda deneyin",
@@ -6309,10 +6424,10 @@
       "postAs": {
         "title": "Şu adla yayımla",
         "changeOn": "{{host}} üzerinde değiştir",
-        "orcaUser": "Adehone kullanıcısı",
-        "viaOrca": "{{name}} (Adehone aracılığıyla)",
+        "orcaUser": "Synapse Lab kullanıcısı",
+        "viaOrca": "{{name}} (Synapse Lab aracılığıyla)",
         "sample": "Ardından yayına alın",
-        "linePlain": "Adehone’dan bir Slack ileti dizisini yanıtladığınızda {{name}} olarak paylaşılır.",
+        "linePlain": "Synapse Lab’dan bir Slack ileti dizisini yanıtladığınızda {{name}} olarak paylaşılır.",
         "approve": "Slack’te onayla",
         "waitingOn": "{{name}} kimliğine geçmek için {{installer}} kişisinin Slack’te onay vermesi gerekiyor.",
         "waiting": "{{name}} kimliğine geçmek için Slack’te onay gerekiyor."
@@ -6325,7 +6440,7 @@
         "label": "Yapılandırma yenileme belirteci",
         "paste": "Yapıştır",
         "accessPasted": "Bu, erişim belirteci (Access Token). Yanındaki yenileme belirtecini (Refresh Token) kopyalayın.",
-        "kept": "Adehone Cloud bu belirteci şifreli olarak saklar. Böylece bu çalışma alanına ekleyeceğiniz diğer botları tek tıklamayla bağlayabilirsiniz.",
+        "kept": "Orca Cloud bu belirteci şifreli olarak saklar; böylece bu çalışma alanındaki sonraki botlarınız onu yeniden kullanabilir.",
         "step2Title": "Çalışma alanını seçin",
         "step3Title": "Refresh Token’ı yapıştırın"
       },
@@ -6339,7 +6454,7 @@
         "workspace": "Çalışma alanı"
       },
       "reconnect": {
-        "whyNeeded": "Adehone’nın bu çalışma alanı için çalışan bir Slack belirteci yok.",
+        "whyNeeded": "Synapse Lab’nın bu çalışma alanı için çalışan bir Slack belirteci yok.",
         "continue": "Devam et",
         "stopped": "Slack, {{host}} sunucusunun kullandığı belirteci artık kabul etmiyor."
       }
@@ -6365,6 +6480,7 @@
     },
     "composio": {
       "viaComposio": "Composio üzerinden",
+      "viaComposioLine": "Composio üzerinden",
       "group": "Composio ile daha fazla uygulama",
       "showMore": "Daha fazla göster",
       "loading": "Composio uygulamaları okunuyor…",
@@ -6428,6 +6544,7 @@
     "homeFile": {
       "offline": "{{host}} yeniden bağlandığında {{file}} açılır.",
       "retry": "Yeniden dene",
+      "readFailed": "{{name}} okunamadı",
       "reading": "{{file}} okunuyor…"
     },
     "soul": {
@@ -6455,7 +6572,7 @@
       "search": "Projelerde ara",
       "noMatch": "Aramanızla eşleşen proje yok.",
       "remoteShort": "Başka bir sunucuda",
-      "missingShort": "Artık Adehone’da yok",
+      "missingShort": "Artık Synapse Lab’da yok",
       "remove": "Kaldır",
       "removeProject": "{{project}} projesini kaldır"
     },
@@ -6486,14 +6603,14 @@
       "errors": {
         "off": "Linear desteği yakında geliyor.",
         "replaced": "Linear bağlantısı tamamlanmadı. Sonradan başlatılan bir Linear veya GitHub bağlantısı bu işlemin yerini almış olabilir. Baştan başlayın.",
-        "wrongAccount": "Oturum açma işlemi başka bir Adehone hesabından başlatılmış. Linear’ı bu hesaptan yeniden bağlayın.",
-        "alreadyLinked": "Bu Adehone hesabı, o çalışma alanında başka bir Linear kullanıcısına bağlı. Önce Linear sayfasındaki ⋯ menüsünden bağlantıyı kaldırın.",
+        "wrongAccount": "Oturum açma işlemi başka bir Synapse Lab hesabından başlatılmış. Linear’ı bu hesaptan yeniden bağlayın.",
+        "alreadyLinked": "Bu Synapse Lab hesabı, o çalışma alanında başka bir Linear kullanıcısına bağlı. Önce Linear sayfasındaki ⋯ menüsünden bağlantıyı kaldırın.",
         "notAMember": "Linear çalışma alanından kişi seçebilmek için o alanın tam üyesi olmanız gerekir.",
         "rateLimited": "Çok fazla deneme yapıldı. Bir dakika bekleyip yeniden deneyin.",
         "unavailable": "Linear yanıt vermedi. Yeniden deneyin."
       },
       "connection": {
-        "removeNote": "{{workspace}} çalışma alanındaki kişiler artık bota sorun atayamaz. Botun Linear kullanıcı listesi temizlenir. Adehone bu çalışma alanında kurulu kalır.",
+        "removeNote": "{{workspace}} çalışma alanındaki kişiler artık bota sorun atayamaz. Botun Linear kullanıcı listesi temizlenir. Synapse Lab bu çalışma alanında kurulu kalır.",
         "removeConfirm": "Kaldır",
         "finishSetup": "Kurulumu tamamla"
       },
@@ -6502,7 +6619,7 @@
         "isOn": "{{name}} Linear’a bağlı",
         "checking": "Linear denetleniyor…",
         "retry": "Yeniden deneyin",
-        "install": "Adehone henüz {{workspace}} çalışma alanında kurulu değil. Bir Linear yöneticisinin Adehone’yı herkes için bir kez kurması yeterlidir.",
+        "install": "Synapse Lab henüz {{workspace}} çalışma alanında kurulu değil. Bir Linear yöneticisinin Synapse Lab’yı herkes için bir kez kurması yeterlidir.",
         "copyForAdmin": "Yönetici bağlantısını kopyala",
         "installing": "Kurulum bekleniyor…",
         "copied": "Bağlantı kopyalandı.",
@@ -6513,7 +6630,7 @@
       },
       "connect": {
         "another": "Başka bir çalışma alanı kullan",
-        "stuck": "Linear’da “Could not find OAuth client” hatasını mı görüyorsunuz? Adehone’nın Linear uygulaması henüz bu çalışma alanına açık değil. Uygulamanın sahibi olan çalışma alanının bir yöneticisi, uygulamayı herkese açık hâle getirmeli.",
+        "stuck": "Linear’da “Could not find OAuth client” hatasını mı görüyorsunuz? Synapse Lab’nın Linear uygulaması henüz bu çalışma alanına açık değil. Uygulamanın sahibi olan çalışma alanının bir yöneticisi, uygulamayı herkese açık hâle getirmeli.",
         "pick": "Bir Linear çalışma alanı seçin.",
         "handoffPick": "Çalışma alanını seçip Authorize’a tıklayın.",
         "signIn": "Linear’da oturum aç",
@@ -6537,8 +6654,8 @@
       "errors": {
         "off": "GitHub desteği yakında geliyor.",
         "replaced": "GitHub bağlantısı tamamlanmadı. Sonradan başlatılan bir Linear veya GitHub bağlantısı bu işlemin yerini almış olabilir. Baştan başlayın.",
-        "wrongAccount": "Oturum açma işlemi başka bir Adehone hesabından başlatılmış. Bu Adehone hesabından GitHub ile yeniden oturum açın.",
-        "alreadyLinked": "Bu Adehone hesabı başka bir GitHub kullanıcısına bağlı. Önce GitHub sayfasındaki ⋯ menüsünden bağlantıyı kaldırın.",
+        "wrongAccount": "Oturum açma işlemi başka bir Synapse Lab hesabından başlatılmış. Bu Synapse Lab hesabından GitHub ile yeniden oturum açın.",
+        "alreadyLinked": "Bu Synapse Lab hesabı başka bir GitHub kullanıcısına bağlı. Önce GitHub sayfasındaki ⋯ menüsünden bağlantıyı kaldırın.",
         "unavailable": "GitHub yanıt vermedi. Yeniden deneyin."
       },
       "setup": {
@@ -6547,7 +6664,7 @@
         "checking": "GitHub denetleniyor…",
         "retry": "Yeniden deneyin",
         "installing": "Kurulumun tamamlanması veya kuruluş sahiplerinden birinin onay vermesi bekleniyor…",
-        "install": "Adehone uygulamasını kur",
+        "install": "Synapse Lab uygulamasını kur",
         "finish": "Tamam",
         "connectTitle": "GitHub’a bağlan",
         "close": "Kapat",
@@ -6558,7 +6675,7 @@
         "pushesOnHost": "{{name}}, {{host}} üzerinden kendi Git kimlik bilgilerini kullanarak kod gönderir."
       },
       "connection": {
-        "removeNote": "Kullanıcılar artık GitHub üzerinden bota istekte bulunamaz. Botun GitHub kullanıcı listesi temizlenir. Adehone uygulaması kurulu kalır.",
+        "removeNote": "Kullanıcılar artık GitHub üzerinden bota istekte bulunamaz. Botun GitHub kullanıcı listesi temizlenir. Synapse Lab uygulaması kurulu kalır.",
         "removeConfirm": "Kaldır",
         "finishSetup": "Kurulumu tamamla",
         "refresh": "Yenile",
@@ -6573,9 +6690,9 @@
       "addMore": "Repository veya kuruluş ekle",
       "checkingInstalls": "GitHub’daki değişiklikler kontrol ediliyor…",
       "connect": {
-        "readsOnly": "Adehone yalnızca GitHub kullanıcı adınızı ve kullanıcı kimliğinizi okur.",
-        "requested": "Kuruluş sahiplerinden birine Adehone uygulaması için onay isteği gönderildi.",
-        "notInstalled": "Adehone uygulaması henüz hiçbir repository'nizde kurulu değil.",
+        "readsOnly": "Synapse Lab yalnızca GitHub kullanıcı adınızı ve kullanıcı kimliğinizi okur.",
+        "requested": "Kuruluş sahiplerinden birine Synapse Lab uygulaması için onay isteği gönderildi.",
+        "notInstalled": "Synapse Lab uygulaması henüz hiçbir repository'nizde kurulu değil.",
         "handoffPick": "Oturum açıp repository'leri seçin.",
         "signIn": "GitHub’da oturum aç",
         "pickSubtitle": "Çalışabileceği repository'leri seçin"
@@ -6587,13 +6704,13 @@
       }
     },
     "connect": {
-      "finishOnHost": "{{host}} üzerinde Adehone’yı açıp {{service}} bağlantısını tamamlayın.",
+      "finishOnHost": "{{host}} üzerinde Synapse Lab’yı açıp {{service}} bağlantısını tamamlayın.",
       "otherComputer": "Başka bir bilgisayardaki bot",
       "askEachTime": "Hangi bot olduğunu sor",
       "account": "Hesap",
       "linkedAs": "Bağlı hesap",
       "defaultBot": "İsteklerim için varsayılan bot",
-      "opensOnHost": "{{host}} üzerindeki Adehone tarayıcısında açılır.",
+      "opensOnHost": "{{host}} üzerindeki Synapse Lab tarayıcısında açılır.",
       "signedInAs": "{{who}} olarak oturum açıldı",
       "continueOn": "{{host}} üzerinde devam et",
       "openSignInPage": "Oturum açma sayfasını aç",
@@ -6621,7 +6738,7 @@
         "description": "{{bot}} botunun Gmail, Takvim ve Drive hesaplarınıza nasıl giriş yapacağını seçin.",
         "self": "Kendi sunucunuzda",
         "selfNote": "Kendi Google uygulamanız.",
-        "orca": "Adehone’da barındırılıyor",
+        "orca": "Synapse Lab’da barındırılıyor",
         "orcaNote": "Google ile oturum açın.",
         "soon": "Yakında"
       },
@@ -6670,7 +6787,7 @@
       },
       "disconnect": {
         "title": "{{email}} bağlantısı kesilsin mi?",
-        "revokeNote": "Botlar bu hesabı burada kullanmayı bırakır ve Google, Adehone’nın izin verildiği her yerdeki erişimini iptal eder.",
+        "revokeNote": "Botlar bu hesabı burada kullanmayı bırakır ve Google, Synapse Lab’nın izin verildiği her yerdeki erişimini iptal eder.",
         "removeOneNote": "Botlar bu hesabı burada kullanmayı bırakır.",
         "removeNote": "Botlar bu hesabı burada kullanmayı bırakır. Bot ayarları korunur; “Google’a bağlan” ile hesabı yeniden açabilirsiniz.",
         "promotes": "{{email}} varsayılan hesap olur.",
@@ -6686,7 +6803,7 @@
       "addAccount": "Başka bir hesap ekle",
       "signIn": "Google’da oturum aç",
       "handoff": "Hesabınızı seçip Allow’a tıklayın.",
-      "signInWarning": "Bu uygulama size ait ve yepyeni olduğu için Google bir uyarı gösterecek. Advanced’e, ardından Go to Adehone’ya tıklayın ve sonraki ekrandaki tüm kutuları işaretleyin.",
+      "signInWarning": "Bu uygulama size ait ve yepyeni olduğu için Google bir uyarı gösterecek. Advanced’e, ardından Go to Synapse Lab’ya tıklayın ve sonraki ekrandaki tüm kutuları işaretleyin.",
       "signInRun": {
         "failed": "Google oturum açma işlemi başarısız oldu. Yeniden deneyin."
       }
@@ -6696,20 +6813,30 @@
       "pairRequired": "Bu bağlantıyı açmak için bu telefonu bir bilgisayarla eşleyin, ardından bağlantıyı yeniden açın.",
       "pairAction": "Bilgisayar eşleyin",
       "openFailed": "Bu bağlantı açılamadı",
-      "ambiguous": "Bu bot {{names}} üzerinde. İstediğiniz bilgisayarda Adehone’yı açıp sohbete gidin.",
+      "ambiguous": "Bu bot {{names}} üzerinde. İstediğiniz bilgisayarda Synapse Lab’yı açıp sohbete gidin.",
+      "ambiguousUnnamed": "Bu bot birden fazla bilgisayarda. İstediğiniz bilgisayarda Synapse Lab’yı açıp sohbete gidin.",
       "computer": "bilgisayarınız",
-      "updateNeeded": "Bu bağlantıyı açmak için {{names}} üzerinde Adehone’yı güncelleyin.",
-      "unreachable": "{{names}} ile bağlantı kurulamadı. Birinde Adehone’nın çalıştığından emin olun ve yeniden deneyin.",
+      "updateNeeded": "Bu bağlantıyı açmak için {{names}} üzerinde Synapse Lab’yı güncelleyin.",
+      "updateNeededUnnamed": "Bu bağlantıyı açmak için bilgisayarınızda Synapse Lab’yı güncelleyin.",
+      "unreachable": "{{names}} ile bağlantı kurulamadı. Birinde Synapse Lab’nın çalıştığından emin olun ve yeniden deneyin.",
+      "unreachableUnnamed": "Bilgisayarınızla bağlantı kurulamadı. Orada Synapse Lab’nın çalıştığından emin olun ve yeniden deneyin.",
+      "unreachableUnnamedMany": "Bilgisayarlarınızla bağlantı kurulamadı. Birinde Synapse Lab’nın çalıştığından emin olun ve yeniden deneyin.",
       "missing": "Eşlenmiş bilgisayarlarınızda bu bot yok.",
       "offline": "{{name}} çevrimdışı. Yeniden bağlandığında bağlantıyı tekrar açın.",
+      "offlineUnnamed": "Bilgisayarınız çevrimdışı. Yeniden bağlandığında bağlantıyı tekrar açın.",
       "chatOpenFailed": "{{name}} bu sohbeti açamadı. Bağlantıyı yeniden deneyin.",
-      "unreachableSingle": "{{name}} ile bağlantı kurulamadı. Orada Adehone’nın çalıştığından emin olun ve yeniden deneyin.",
-      "workspaceDeleted": "Bu sohbetin çalışma alanı {{name}} üzerinde silindi.",
-      "updateOrca": "Adehone’yı güncelle",
+      "chatOpenFailedUnnamed": "Bilgisayarınız bu sohbeti açamadı. Bağlantıyı yeniden deneyin.",
+      "unreachableSingle": "{{name}} ile bağlantı kurulamadı. Orada Synapse Lab’nın çalıştığından emin olun ve yeniden deneyin.",
+      "workspaceUnavailable": "Bu sohbetin çalışma alanı artık {{name}} üzerinde kullanılamıyor.",
+      "workspaceUnavailableUnnamed": "Bu sohbetin çalışma alanı artık bilgisayarınızda kullanılamıyor.",
+      "updateOrca": "Synapse Lab’yı güncelle",
       "openRequestFailed": "İstek açılamadı",
       "botNotFound": "Bot bulunamadı",
       "openOn": "{{name}} öğesini şurada aç",
-      "needsNewerOrca": "Bu bağlantıyı açmak daha yeni bir sürüm gerektirir."
+      "needsNewerOrca": "Bu bağlantıyı açmak daha yeni bir sürüm gerektirir.",
+      "itemNotOpened": "Bu açılamıyor",
+      "itemNotOwner": "Bu iş, sahibinin Orca’sında izleniyor. Yalnızca ajanın sahibi açabilir.",
+      "itemMissing": "O öğe bu bilgisayarda yok."
     },
     "settings": {
       "remove": "Kaldır",
@@ -6735,8 +6862,8 @@
       "whoCanAsk": "Kimler sorabilir",
       "deleteBot": "Botu sil…",
       "accountChecking": "Kontrol ediliyor…",
-      "signedOut": "Adehone oturumu kapatıldı",
-      "orcaAccount": "Adehone hesabı",
+      "signedOut": "Synapse Lab oturumu kapatıldı",
+      "orcaAccount": "Synapse Lab hesabı",
       "folder": "Klasör",
       "copyPath": "Yolu kopyala",
       "pathCopied": "Yol kopyalandı",
@@ -6749,7 +6876,7 @@
       "model": "Model",
       "effort": "Çaba",
       "modelDefault": "Varsayılan",
-      "signInChanged": "Adehone oturumu değişti",
+      "signInChanged": "Synapse Lab oturumu değişti",
       "sameAsChatsDetail": "Sohbet izin ayarınızı kullanır.",
       "needsPermissionDetail": "Bot veya bir çalışan onayınıza ihtiyaç duyduğunda.",
       "taskCompleteDetail": "Bir ileti dizisi, otomasyon veya çalışan tamamlandığında.",
@@ -6817,10 +6944,10 @@
       "github": "Botu @ ile anarak ona iş verin ve GitHub olaylarında otomasyon başlatın.",
       "heading": "Bir hizmet bağla",
       "connected": "Bağlandı",
-      "paused": "{{host}} üzerinde Adehone oturumu açılana kadar duraklatıldı.",
-      "onComputer": "Bağlantıyı kurmak için bilgisayarınızda Adehone’yı açıp bu sohbetteki kartı kullanın.",
-      "addGitHubAccess": "Repository veya kuruluş eklemek için bilgisayarınızda Adehone’yı açıp bu sohbetteki kartı kullanın.",
-      "addWorkspace": "Başka bir çalışma alanı eklemek için bilgisayarınızda Adehone’yı açıp bu sohbetteki kartı kullanın.",
+      "paused": "{{host}} üzerinde Synapse Lab oturumu açılana kadar duraklatıldı.",
+      "onComputer": "Bağlantıyı kurmak için bilgisayarınızda Synapse Lab’yı açıp bu sohbetteki kartı kullanın.",
+      "addGitHubAccess": "Repository veya kuruluş eklemek için bilgisayarınızda Synapse Lab’yı açıp bu sohbetteki kartı kullanın.",
+      "addWorkspace": "Başka bir çalışma alanı eklemek için bilgisayarınızda Synapse Lab’yı açıp bu sohbetteki kartı kullanın.",
       "connect": "{{service}} hizmetine bağlan"
     },
     "groups": {
@@ -6848,6 +6975,8 @@
       "memberCount_one": "{{count}} bot",
       "memberCount_other": "{{count}} bot",
       "memberCount": "{{count}} bot",
+      "memberAgents_one": "{{count}} ajan",
+      "memberAgents_other": "{{count}} ajan",
       "moreCount_one": "{{count}} daha",
       "moreCount_other": "{{count}} daha",
       "moreCount": "{{count}} daha",
@@ -6904,7 +7033,7 @@
       "remoteMayAnswer": "{{computer}} üzerinde hâlâ yanıt verebilir.",
       "remoteShortened": "Kısaltıldı. Yanıtın tamamı {{computer}} üzerinde.",
       "needsLocalBot": "Bu grubun bu bilgisayarda en az bir botu olmalı.",
-      "remoteOnComputer": "Başka bilgisayarlardaki botları eklemek veya kaldırmak için {{host}} üzerinde Adehone’yı açın.",
+      "remoteOnComputer": "Başka bilgisayarlardaki botları eklemek veya kaldırmak için {{host}} üzerinde Synapse Lab’yı açın.",
       "peerNeedsNewerOrca": "Botlarını bir gruba eklemek için daha yeni bir sürüm gerekiyor."
     },
     "templates": {
@@ -6930,7 +7059,7 @@
       },
       "blank": "Boş bot",
       "blankLine": "İlk sohbette bota görevini anlatın.",
-      "byOrca": "{{category}} · Adehone tarafından hazırlandı",
+      "byOrca": "{{category}} · Synapse Lab tarafından hazırlandı",
       "originTemplateNamed": "{{template}} şablonundan",
       "noMatch": "“{{query}}” ile eşleşen şablon yok",
       "pr-review": {
@@ -6984,8 +7113,8 @@
       "unreviewed-work": {
         "name": "İncelenmemiş ajan çalışmaları",
         "line": "Ajanların tamamladığı ve henüz kimsenin incelemediği işlerin günlük listesi.",
-        "firstChat": "Ajanın çalışmasını tamamladığı, ancak değişiklikleri henüz incelemediğiniz veya pull request'e dönüştürmediğiniz çalışma alanlarını listeler. Adehone, bir ajan sizi beklediğinde zaten haber verir; burada tamamlanan işleri görürsünüz.",
-        "watches": "Adehone çalışma alanlarınız",
+        "firstChat": "Ajanın çalışmasını tamamladığı, ancak değişiklikleri henüz incelemediğiniz veya pull request'e dönüştürmediğiniz çalışma alanlarını listeler. Synapse Lab, bir ajan sizi beklediğinde zaten haber verir; burada tamamlanan işleri görürsünüz.",
+        "watches": "Synapse Lab çalışma alanlarınız",
         "does": "Ajanın değişiklikleri tamamladığı ancak henüz kimsenin incelemediği veya pull request açmadığı çalışma alanlarını listeler.",
         "reports": "Hafta içi saat 09.00'da, burada",
         "example1": "mobile-pairing dün tamamlandı. 340 satırlık bir diff var; pull request açılmadı.",
@@ -7001,7 +7130,7 @@
         "name": "Çalışma alanı temizliği",
         "line": "Tamamlanmış veya terk edilmiş çalışma alanlarını bulur ve kaldırmayı önerir.",
         "firstChat": "Pull request'i merge edilmiş veya iki haftadır değişmemiş çalışma alanlarını, henüz commit edilmemiş değişiklikleriyle birlikte listeler. Yalnızca seçtiklerinizi kaldırır.",
-        "watches": "Adehone çalışma alanlarınız ve bunların pull request'leri",
+        "watches": "Synapse Lab çalışma alanlarınız ve bunların pull request'leri",
         "does": "Tamamlanmış ya da terk edilmiş çalışma alanlarıyla commit edilmemiş değişiklikleri listeler. Yalnızca seçtiğiniz alanları kaldırır.",
         "reports": "Cuma günleri saat 16.00'da, burada",
         "example1": "6 çalışma alanında iş tamamlandı: İlgili pull request'ler bu hafta merge edildi.",
@@ -7344,11 +7473,15 @@
       "lastTidied": "Son temizlik",
       "tidying": "Hafıza düzenleniyor…",
       "now": "Şimdi temizle",
-      "merged": "Tekrarlanan {{count}} satır birleştirildi",
+      "merged_one": "Tekrarlanan {{count}} satır birleştirildi",
+      "merged_other": "Tekrarlanan {{count}} satır birleştirildi",
       "replaced": "Değiştirildi olarak işaretlendi: {{fact}}",
-      "filed": "{{count}} satır memory/{{topic}}.md dosyasına kaydedildi",
-      "moved": "{{count}} eski satır arşive taşındı",
-      "readChats": "{{count}} sohbet okundu",
+      "filed_one": "{{count}} satır memory/{{topic}}.md dosyasına kaydedildi",
+      "filed_other": "{{count}} satır memory/{{topic}}.md dosyasına kaydedildi",
+      "moved_one": "{{count}} eski satır arşive taşındı",
+      "moved_other": "{{count}} eski satır arşive taşındı",
+      "readChats_one": "{{count}} sohbet okundu",
+      "readChats_other": "{{count}} sohbet okundu",
       "took": "{{value}} dk sürdü",
       "learned": "Sohbetlerden öğrenilenler",
       "tidied": "Düzenlendi",
@@ -7383,6 +7516,14 @@
         "madeNeedsYou": "bu öğeyi sizden işlem bekleyenlere ekledi",
         "made": "bu öğeyi ekledi",
         "linked": "{{links}} bağlantılarını bağladı",
+        "openChat": "Sohbeti aç",
+        "waitCancelled": "{{name}} beklemesi iptal edildi",
+        "waitExpired": "{{name}} beklemesi uyanmadan sona erdi",
+        "waitWokeAtDeadline": "{{name}} beklemesi süresi dolunca uyandı",
+        "waitWoke": "{{name}} beklemesi uyandı",
+        "waitWokeOn": "{{name}} beklemesi uyandı: {{event}}",
+        "setWait": "{{name}} beklemesini ayarladı",
+        "onPr": "PR #{{number}}",
         "workerStarted": "Alt ajan başladı:",
         "workerFailed": "Alt ajan durdu:",
         "workerFinished": "Alt ajan bitirdi:",
@@ -7402,7 +7543,6 @@
         "reply": "Kendi sözlerinizle yanıtlayın",
         "replyTo": "{{name}} kişisine yanıt ver…",
         "showLess": "Daha az göster",
-        "fileOnComputer": "Bilgisayarınızda {{name}} öğesini açın.",
         "hideReplyingTo": "Gizle"
       },
       "view": {
@@ -7410,6 +7550,7 @@
         "placeOf": "{{index}} / {{total}}",
         "previous": "Önceki öğe",
         "next": "Sonraki öğe",
+        "numberLabel": "Öğe {{number}}",
         "canceledNote": "İptal edildi:",
         "doneNote": "Tamamlandı:",
         "links": "Bağlantılar",
@@ -7465,7 +7606,11 @@
           "linked": "{{chat}}, {{items}} için şu bağlantıyı ekledi: {{link}}"
         },
         "anotherChat": "Başka bir sohbet",
-        "anotherAgent": "Başka bir ajan"
+        "anotherAgent": "Başka bir ajan",
+        "forBotLead": "İlgili:",
+        "forBot": "{{name}} için",
+        "itemUpdate": "Öğe güncellemesi",
+        "itemUpdateForBot": "Öğe güncellemesi, {{name}} için"
       },
       "status": {
         "planned": "Planlandı",
@@ -7506,7 +7651,7 @@
         "fileOutside": "{{path}} bu botun klasöründe değil",
         "automation": "Otomasyon",
         "automationOn": "Bu öğe için ajanı uyandıracak",
-        "automationEnded": "Sona erdi"
+        "watchingPr": "PR #{{number}} izleniyor"
       },
       "open": {
         "failed": "Bu öğe açılamadı.",
@@ -7593,15 +7738,14 @@
       "readFailedTitle": "Öğeler yüklenemedi",
       "ask": {
         "replaced": "Ajan yeni bir soru sordu. Soruyu okuyup yanıtlayın.",
-        "notNow": "Şimdi değil",
         "replacedByNewer": "Daha yeni bir soruyla değiştirildi",
         "skipped": "Atlandı",
         "heldImagesLimit": "Yanıtların tek bir yorum olarak gider ve bir yorum en fazla {{max}} fotoğraf alır. Birkaçını kaldırıp yeniden dene.",
-        "heldSkillsLimit": "Yanıtların tek bir yorum olarak gider ve bir yorum en fazla {{max}} beceri alır. Birkaçını kaldırıp yeniden dene."
+        "heldSkillsLimit": "Yanıtların tek bir yorum olarak gider ve bir yorum en fazla {{max}} beceri alır. Birkaçını kaldırıp yeniden dene.",
+        "heldTextLimit": "Yanıtların tek bir yorum olarak gider ve bir yorum en fazla {{max}} karakter alır. Bir yanıtı kısaltıp yeniden dene."
       }
     },
     "needs": {
-      "chat": "{{name}} ile sohbetiniz",
       "access": "{{person}} erişim istedi",
       "permission": "İzin gerekiyor",
       "waiting": "Sizi bekliyor",
@@ -7613,7 +7757,11 @@
       "connectorFix": "Oturum açın veya sorunu düzeltin",
       "questions": "{{count}} soru",
       "signInApps": "{{count}} uygulamada oturum açın",
-      "listSeparator": ", "
+      "listSeparator": ", ",
+      "sent": "“{{answer}}” gönderildi",
+      "answer": "Yanıtla…",
+      "changed": "Yanıtınız gönderilmeden önce değişti. Yeniden kontrol edin.",
+      "alreadySent": "Zaten gönderildi."
     },
     "waits": {
       "cancel": "İptal",
@@ -7627,7 +7775,7 @@
       "resume": "Devam ettir",
       "pause": "Duraklat",
       "more": "Diğer işlemler",
-      "orphanedNote": "{{bot}} botunun Adehone'sı bu otomasyonu artık listelemiyor, bu yüzden çağrılar çalıştırılmıyor.",
+      "orphanedNote": "{{bot}} botunun Synapse Lab'sı bu otomasyonu artık listelemiyor, bu yüzden çağrılar çalıştırılmıyor.",
       "url": "URL",
       "copy": "Kopyala",
       "copyUrl": "URL'yi kopyala",
@@ -7664,9 +7812,9 @@
         "changeTitle": "İmzalama sırrını değiştir",
         "addTitle": "İmzalama sırrı ekle",
         "sender": "Gönderici",
-        "modeGenerate": "Adehone bir tane oluşturur",
+        "modeGenerate": "Synapse Lab bir tane oluşturur",
         "modePaste": "Göndericininkini yapıştır",
-        "generateNote": "Bu sırrı Adehone oluşturur. Ardından onu {{sender}} içine kopyalarsınız.",
+        "generateNote": "Bu sırrı Synapse Lab oluşturur. Ardından onu {{sender}} içine kopyalarsınız.",
         "paste": "{{sender}} sırrı",
         "save": "Kaydet",
         "saved": "İmzalama sırrı kaydedildi",
@@ -7786,9 +7934,9 @@
       "reading": "Kurulumunuz tanınıyor…",
       "read": "Kurulumunuz tanınıyor",
       "namesMore": "{{names}} ve {{count}} tane daha",
-      "projectsReading": "Projeler: Adehone'da neleriniz olduğuna bakılıyor…",
+      "projectsReading": "Projeler: Synapse Lab'da neleriniz olduğuna bakılıyor…",
       "projectsDone": "Projelerinize bakıldı",
-      "projectsNone": "Adehone'da henüz proje yok",
+      "projectsNone": "Synapse Lab'da henüz proje yok",
       "projectsOne": "1 proje bulundu: {{names}}",
       "projectsMany": "{{count}} proje bulundu: {{names}}",
       "githubReading": "GitHub: açık PR'larınız okunuyor…",
@@ -7818,7 +7966,7 @@
     "picture": {
       "invalid": "Bu görsel kullanılamadı. PNG veya JPG bir görsel seçin.",
       "permissionDenied": "Fotoğraflara erişim izni reddedildi",
-      "unreadable": "Adehone bu görseli okuyamıyor. PNG veya JPEG deneyin.",
+      "unreadable": "Synapse Lab bu görseli okuyamıyor. PNG veya JPEG deneyin.",
       "colorSky": "Gök Mavisi",
       "colorWhite": "Beyaz",
       "colorPink": "Pembe",
@@ -7875,6 +8023,7 @@
       "signInMissing": "{{agent}} oturum açmamış",
       "signInHeld": "{{agent}} tarafından tutulur",
       "wontStart": "Başlamaz",
+      "keyMissing": "Kayıtlı anahtar eksik",
       "unconfirmed": "Onaylanmadı",
       "checkAgain": "Yeniden kontrol et",
       "uses": "Kullanır",
@@ -7889,7 +8038,7 @@
         "needsSignIn": "Giriş gerekli",
         "finishInBrowser": "Tarayıcıda tamamla",
         "finishing": "Oturum açma tamamlanıyor…",
-        "updateHost": "{{host}} üzerindeki Adehone'yı güncelle",
+        "updateHost": "{{host}} üzerindeki Synapse Lab'yı güncelle",
         "cantReach": "Ulaşılamıyor",
         "unsupported": "Bu uygulama henüz desteklenmiyor"
       },
@@ -7908,7 +8057,7 @@
         "step2": "Adresi kopyalayın",
         "step2Detail": "Son sayfa yüklenmeyecek. Bu normaldir. Adresini kopyalayın.",
         "step3": "Buraya yapıştırın",
-        "step3Detail": "Adehone, oturum açma işlemini {{host}} üzerinde tamamlar.",
+        "step3Detail": "Synapse Lab, oturum açma işlemini {{host}} üzerinde tamamlar.",
         "title": "{{app}} oturumu aç",
         "pastePlaceholder": "Adresi yapıştırın",
         "open": "Oturum açma sayfasını aç",
@@ -7933,7 +8082,7 @@
         "unsupported": "Bu uygulama henüz desteklenmiyor.",
         "unavailable": "Bu uygulamaya ulaşılamıyor. Adresi kontrol edip yeniden deneyin.",
         "noTool": "Bu botta artık o araç yok.",
-        "desktopOnly": "{{host}} üzerindeki Adehone’dan oturum açın.",
+        "desktopOnly": "{{host}} üzerindeki Synapse Lab’dan oturum açın.",
         "denied": "Erişime izin verilmedi.",
         "expired": "Oturum açmanın süresi doldu. Yeniden deneyin.",
         "couldNotSignIn": "Oturum açılamadı. Yeniden deneyin."
@@ -8070,7 +8219,6 @@
       "kindAutomation": "Otomasyon çalıştırması",
       "kindSide": "Yan sohbet",
       "replyingState": "Yanıtlıyor",
-      "showEightMoreWorkers": "8 alt ajan daha göster",
       "showMoreWorkers_one": "{{count}} çalışan daha göster",
       "showMoreWorkers_other": "{{count}} çalışan daha göster",
       "moreMatches_one": "{{count}} eşleşme daha var. Sonuçları daraltmak için adın daha fazla harfini yazın.",
@@ -8078,7 +8226,8 @@
       "runningCount": "{{count}} çalışıyor",
       "needsYouCount": "{{count}} sizi bekliyor",
       "open": "Aç",
-      "delete": "Sohbeti sil"
+      "delete": "Sohbeti sil",
+      "noMessages": "Henüz mesaj yok"
     },
     "panel": {
       "backTo": "{{name}} ekranına dön",
@@ -8090,9 +8239,10 @@
       "files": "Dosyalar"
     },
     "failures": {
+      "itemsReadOnly": "Bu Orca, öğelerinizi en son değiştiren Orca’dan daha eski. Öğeleri düzenlemek için Orca’yı güncelleyin.",
       "lookUnfinished": "Son göz atma tamamlanmadı.",
       "lookTimedOut": "Son göz atma {{minutes}} dk sonra durduruldu.",
-      "lookInterrupted": "Son göz atma sırasında Adehone durdu.",
+      "lookInterrupted": "Son göz atma sırasında Synapse Lab durdu.",
       "lookCouldNotStart": "Son göz atma başlatılamadı.",
       "lookAsleep": "Bu bilgisayar uykudayken son göz atma kaçırıldı.",
       "tidyUpUnfinished": "Son toparlama tamamlanmadı.",
@@ -8101,11 +8251,11 @@
       "tidyUpAsleep": "Bu bilgisayar uykudayken son toparlama kaçırıldı.",
       "tidyUpUnreadChats": "Son toparlama sohbetlerini okuyamadığı için çalışmadı.",
       "tidyUpNoDraft": "Son toparlama yeni bir MEMORY.md ile yanıt vermedi.",
-      "tidyUpNoOps": "Son toparlamanın yanıtı, Adehone'nın okuyabileceği bir değişiklik listesi değildi.",
-      "tidyUpAllSkipped": "Adehone son toparlamanın istediği her değişikliği atladı, bu yüzden hiçbir şey değişmedi. ({{detail}})",
+      "tidyUpNoOps": "Son toparlamanın yanıtı, Synapse Lab'nın okuyabileceği bir değişiklik listesi değildi.",
+      "tidyUpAllSkipped": "Synapse Lab son toparlamanın istediği her değişikliği atladı, bu yüzden hiçbir şey değişmedi. ({{detail}})",
       "tidyUpNotListLines": "Son toparlama çalışmadı: MEMORY.md'de liste satırı olmayan birkaç satırdan fazlası var ve toparlama yalnızca liste satırlarını okur.",
-      "tidyUpMovedOnly": "Son toparlama durum satırlarını memory/journal/ klasörüne taşıdı, ancak Adehone yanıtın geri kalanını kullanamadı. ({{detail}})",
-      "tidyUpBadTopic": "Son toparlama, Adehone'nın yazamadığı bir konu dosyası belirtti, bu yüzden hiçbir şey değişmedi.",
+      "tidyUpMovedOnly": "Son toparlama durum satırlarını memory/journal/ klasörüne taşıdı, ancak Synapse Lab yanıtın geri kalanını kullanamadı. ({{detail}})",
+      "tidyUpBadTopic": "Son toparlama, Synapse Lab'nın yazamadığı bir konu dosyası belirtti, bu yüzden hiçbir şey değişmedi.",
       "tidyUpTooLong": "Son toparlamanın MEMORY.md dosyası {{max}} satırı aştı ve kısalmadı, bu yüzden hiçbir şey değişmedi.",
       "tidyUpTooManyRemoved": "Son toparlama aynı anda çok fazla satır çıkardı, bu yüzden hiçbir şey değişmedi.",
       "tidyUpTooManyAdded": "Son toparlama aynı anda çok fazla yeni satır ekledi, bu yüzden hiçbir şey değişmedi.",
@@ -8119,9 +8269,9 @@
       "toolSavedValueGone": "Bu kayıtlı değer artık kullanılamıyor. Yeniden girin veya satırını kaldırın.",
       "toolValueMissing": "Her satıra bir değer girin veya satırı kaldırın.",
       "toolCredentialsUnreadable": "Botun kayıtlı araç kimlik bilgileri okunamıyor. Aracın değerlerini yeniden girin.",
-      "toolSignInManaged": "Bu araçta oturumu Adehone açar. Bunun yerine oturumunu açın veya kapatın.",
-      "toolCredentialsRaced": "Botun araç kimlik bilgileri başka bir Adehone'da değişti. Tekrar deneyin.",
-      "toolSourceManaged": "Bu aracı Adehone yönetiyor. Kurduğunuz yerden değiştirin.",
+      "toolSignInManaged": "Bu araçta oturumu Synapse Lab açar. Bunun yerine oturumunu açın veya kapatın.",
+      "toolCredentialsRaced": "Botun araç kimlik bilgileri başka bir Synapse Lab'da değişti. Tekrar deneyin.",
+      "toolSourceManaged": "Bu aracı Synapse Lab yönetiyor. Kurduğunuz yerden değiştirin.",
       "toolValuesUnmoved": "Bir araç hâlâ kayıtlı değerlerini tutuyor. Taşımak için botun araçlarını yeniden açın.",
       "googleAccountsChanged": "Google hesapları siz açtıktan sonra değişti. Hesapları kontrol edip yeniden kaydedin.",
       "toolCodexCheckFailed": "Codex araçları denetleyemedi veya bağlayamadı. Kurulumunu kontrol edip tekrar deneyin.",
@@ -8137,7 +8287,7 @@
       "toolSignInEnded": "Oturum açma zaten sona ermiş veya zaman aşımına uğramıştı. Bağlan ile yeniden başlatın.",
       "toolNotFound": "Bu botta {{name}} adlı bir araç yok.",
       "toolNeedsNoSignIn": "{{name}} kayıtlı değerlerini kullanır ve oturum açması gerekmez.",
-      "toolSignInAgentUnsupported": "Adehone, {{name}} için yalnızca Claude Code ve Codex'te oturum açar. Bunun yerine oturum açma değerleriyle ekleyin.",
+      "toolSignInAgentUnsupported": "Synapse Lab, {{name}} için yalnızca Claude Code ve Codex'te oturum açar. Bunun yerine oturum açma değerleriyle ekleyin.",
       "toolCodexNoSignInPage": "Codex, {{name}} için bir oturum açma sayfası vermedi.",
       "toolClaudeSignInFailed": "Claude, {{name}} için oturum açmayı başlatamadı.",
       "toolClaudeNoSignInPage": "Claude, {{name}} için bir oturum açma sayfası açmadı.",
@@ -8156,7 +8306,7 @@
       "groupNeedsLocalBot": "Bu grubun bu bilgisayarda en az bir bota ihtiyacı var.",
       "groupNameTaken": "{{name}} zaten bu grupta. Bahsetmelerin karışmaması için üyelerin farklı adları olmalı.",
       "groupPostFromHost": "Başka bilgisayarlarda botları olan bir gruba göndermek için {{host}} kullanın.",
-      "groupPeerTooOld": "Botlarını bir gruba eklemek için {{host}} üzerindeki Adehone'yı güncelleyin.",
+      "groupPeerTooOld": "Botlarını bir gruba eklemek için {{host}} üzerindeki Synapse Lab'yı güncelleyin.",
       "attachmentUnreadable": "{{name}} okunamıyor.",
       "attachmentTooLarge": "{{name}}, {{maxMb}} MB'tan büyük.",
       "attachmentUploading": "{{name}} hâlâ yükleniyor.",
@@ -8182,14 +8332,7 @@
       "groupRemoteUnreachableRetry": "{{host}} cihazına ulaşılamadı. {{detail}} Yeniden denemek için tekrar gönderin.",
       "composioKeyCantCreateSessions": "Bu Composio anahtarı oturum oluşturamıyor. {{permission}} izni gerekir.",
       "composioKeyNeedsPermission": "Bu Composio anahtarında bir izin eksik. {{permission}} izni gerekir.",
-      "composioKeyMissingPermission": "Bu Composio anahtarında Adehone'nın ihtiyaç duyduğu bir izin eksik."
-    },
-    "pairedServers": {
-      "heading": "Eşleştirilmiş sunucular",
-      "remove": "Kaldır",
-      "removeServer": "{{server}} sunucusunu kaldır",
-      "unnamed": "Eşleştirilmiş sunucu",
-      "footer": "Bu sunucuların ajanları onayınız olmadan sorabilir."
+      "composioKeyMissingPermission": "Bu Composio anahtarında Synapse Lab'nın ihtiyaç duyduğu bir izin eksik."
     },
     "automations": {
       "paused": "Duraklatıldı",
@@ -8212,7 +8355,8 @@
       "replying": "Yanıtlıyor",
       "waitingCount": "Beklenen olay sayısı: {{count}}",
       "waitingFor": "{{label}} bekleniyor",
-      "waitingForUntil": "{{label}} bekleniyor · {{time}} saatine kadar"
+      "waitingForUntil": "{{label}} bekleniyor · {{time}} saatine kadar",
+      "permissionNeeded": "İzin gerekiyor"
     },
     "apps": {
       "line": {
@@ -8302,10 +8446,20 @@
     },
     "share": {
       "signInOtherSite": "Bilgisayar başka bir site için oturum açma bağlantısı gönderdi, bu yüzden açılmadı.",
+      "invite": {
+        "invitedYou": "{{owner}} sizi davet etti",
+        "view": "Daveti gör",
+        "sharedWithYou": "{{owner}} sizinle paylaştı",
+        "ownWorkspace": "{{owner}} adlı kişinin bilgisayarında kendi sohbetleriniz, terminalleriniz ve tarayıcı sekmeleriniz olur; {{owner}} adlı kişinin hesaplarını kullanırsınız.",
+        "everyoneSeesChats": "Erişimi olan herkes {{name}} ajanının tüm sohbetlerini görür.",
+        "pausesThere": "O bilgisayar kapalıyken duraklar.",
+        "uses": "Kullanır"
+      },
       "original": {
-        "sharedBy": "Paylaşan: {{who}}",
         "viewOriginal": "Orijinali görüntüle",
-        "originalGone": "Artık kullanılamıyor"
+        "originalGone": "Artık kullanılamıyor",
+        "copiedFrom": "Kopyalandığı kişi: {{who}}",
+        "sharedBy": "Paylaşan: {{who}}"
       },
       "sameLinkShort": "Daha önce oluşturulan kopyalar olduğu gibi kalır.",
       "receive": {
@@ -8347,7 +8501,6 @@
       "updatedAt": "Güncelleme: {{date}}",
       "upToDate": "Güncel",
       "changedSince": "Bot o zamandan beri değişti",
-      "copy": "Kopyala",
       "copyLink": "Bağlantıyı kopyala",
       "secretFoundTitle": "Gizli bilgi bulundu",
       "secretWhere": "{{where}}, satır {{line}}: {{flag}}",
@@ -8366,9 +8519,9 @@
       "safetyCheck": "Güvenlik denetimi",
       "done": "Tamam",
       "waitingSignIn": "Tarayıcınızda oturum açmanız bekleniyor",
-      "signInFor": "{{host}} üzerinde Adehone oturumu açar.",
+      "signInFor": "{{host}} üzerinde Synapse Lab oturumu açar.",
       "cancelSignIn": "Oturum açmayı iptal et",
-      "signIn": "Paylaşmak için Adehone’da oturum açın.",
+      "signIn": "Paylaşmak için Synapse Lab’da oturum açın.",
       "signInToPublish": "Yayımlamak için oturum aç",
       "reload": "Yeniden yükle",
       "updateLink": "Bağlantıyı güncelle",
@@ -8423,11 +8576,11 @@
         "prepareAgain": "Bu arada bot başka bir pencereden paylaşıldı. “Botu paylaş”ı yeniden açın.",
         "stopped": "Bu bağlantı devre dışı bırakıldı. Yeni bağlantı oluşturmak için yeniden yayımlayın.",
         "moved": "Bu bağlantı başka bir yerde güncellendi. Güncel hâlini görmek için “Botu paylaş”ı yeniden açın.",
-        "unavailable": "Adehone Cloud henüz bot paylaşımını desteklemiyor.",
-        "avatarRefused": "Adehone Cloud botun görselini kabul etmedi. Başka bir görsel seçip yeniden deneyin.",
+        "unavailable": "Synapse Lab Cloud henüz bot paylaşımını desteklemiyor.",
+        "avatarRefused": "Synapse Lab Cloud botun görselini kabul etmedi. Başka bir görsel seçip yeniden deneyin.",
         "tooLarge": "Bu bot paylaşılamayacak kadar büyük. Bazı bellek dosyalarını veya becerileri paylaşım dışında bırakıp yeniden deneyin."
       },
-      "reconnect": "Paylaşmak için Adehone’da yeniden oturum açın.",
+      "reconnect": "Paylaşmak için Synapse Lab’da yeniden oturum açın.",
       "flag": {
         "secret": "Gizli bilgi",
         "pipeToShell": "İndirilen bir betiği çalıştırır",
@@ -8515,24 +8668,21 @@
       "looked": "Son inceleme: {{time}}",
       "yesterdayAt": "dün, {{time}}",
       "looking": "İnceleniyor…",
-      "start": "Başlat",
       "dismiss": "Kapat",
       "dismissTitle": "{{title}} öğesini kapat",
-      "showMore_one": "{{count}} tane daha göster",
-      "showMore_other": "{{count}} tane daha göster",
+      "openSource": "{{source}} bağlantısını aç",
       "empty": "Son taramada öneri bulunmadı.",
       "notYet": "{{name}} henüz tarama yapmadı. Taramayı şimdi Ayarlar’dan başlatabilirsiniz. Bot ayrıca günde birkaç kez kendiliğinden tarama yapar.",
       "startFailed": "Bu öneri artık listede yok.",
       "lookNowRunning": "Tarama zaten sürüyor.",
       "lookNowPaused": "Taramayı başlatmak için botu etkinleştirin.",
       "lookNowFailed": "Tarama başlatılamadı. Yeniden deneyin.",
-      "showMore": "{{count}} tane daha göster",
       "newInUpNext": "Öneriler bölümünde {{count}} yeni öneri"
     },
     "new": {
       "failed": "Bot oluşturulamadı",
       "title": "Yeni bot",
-      "runsOnHost": "{{host}} üzerinde çalışır.",
+      "runsOnHost": "{{host}} üzerinde çalışır",
       "shuffle": "Başka bir görsel",
       "namePlaceholder": "Botunuza ad verin",
       "purposeLabel": "Kimlik",
@@ -8542,7 +8692,7 @@
       "takesOverList": "{{names}} için yönetimi devralır. Ajanları çalışmaya devam eder.",
       "runsOn": "Çalıştığı cihaz",
       "cantReach": "{{host}} yanıt vermiyor. Başka bir bilgisayar seçin.",
-      "otherAccount": "{{host}} kendi Adehone hesabını ({{email}}) kullanır. Bu bilgisayardaki botlar, bu hesap adına paylaşım yapar ve bağlantı kurar.",
+      "otherAccount": "{{host}} kendi Synapse Lab hesabını ({{email}}) kullanır. Bu bilgisayardaki botlar, bu hesap adına paylaşım yapar ve bağlantı kurar.",
       "agent": "Ajan",
       "computer": "Bilgisayar",
       "computerMessage": "Botun çalıştığı yer.",
@@ -8550,9 +8700,11 @@
       "noAgent": "Yok",
       "noChatAgents": "{{host}} üzerinde kullanılabilir sohbet ajanı yok.",
       "botsOffOn": "{{host}} üzerinde botlar kapalı",
-      "updateDesktopFirst": "Önce {{host}} üzerinde Adehone’yı güncelleyin",
+      "updateDesktopFirst": "Önce {{host}} üzerinde Synapse Lab’yı güncelleyin",
       "checking": "Kontrol ediliyor…",
-      "longerPurposeNeedsNewerOrca": "Ne için olduğu 200 karakteri aşıyor. Kısaltın ya da daha uzunları için güncelleyin."
+      "longerPurposeNeedsNewerOrca": "Ne için olduğu 200 karakteri aşıyor. Kısaltın ya da daha uzunları için güncelleyin.",
+      "agentAsked": "{{bot}}, {{agent}} ajanını istedi.",
+      "agentAskedUnavailableOn": "{{bot}}, {{agent}} ajanını istedi ancak {{computer}} bu ajanı çalıştıramıyor."
     },
     "workspaces": {
       "show": "{{name}} için çalışma alanlarını göster",
@@ -8588,7 +8740,7 @@
   },
   "hostMutation": {
     "renameOffline": "{{host}} çevrimdışı. Metniniz, kaydedebilene kadar burada kalır.",
-    "renameUnconfirmed": "Henüz doğrulanmadı. {{host}} yeniden bağlandığında Adehone adı kontrol edecek.",
+    "renameUnconfirmed": "Henüz doğrulanmadı. {{host}} yeniden bağlandığında Synapse Lab adı kontrol edecek.",
     "saving": "Kaydediliyor",
     "serverUnreachable": "Sunucusuna ulaşılamıyor."
   },
@@ -8608,7 +8760,8 @@
       "showWorkers": "Göster: {{workers}}",
       "pairComputer": "Ajanlarını burada görmek için bir bilgisayar eşleştirin.",
       "noComputerTitle": "Bağlı bilgisayar yok",
-      "noComputerBody": "Bir bilgisayar bağlandığında ajanları burada görünür."
+      "noComputerBody": "Bir bilgisayar bağlandığında ajanları burada görünür.",
+      "loading": "Ajanlar yükleniyor…"
     },
     "actions": {
       "offlineHint": "Ajanın çalıştığı bilgisayar çevrimdışı.",
@@ -8641,6 +8794,7 @@
     },
     "sections": {
       "needsYou": "Sizi bekliyor",
+      "failed": "Başarısız",
       "working": "Çalışıyor",
       "done": "Tamamlananlar",
       "offline": "Çevrimdışı",
@@ -8656,7 +8810,7 @@
       "clear": "Temizle"
     },
     "activity": {
-      "needsWindow": "Güncellenemedi. {{desktop}} üzerinde Adehone’yı açın.",
+      "needsWindow": "Güncellenemedi. {{desktop}} üzerinde Synapse Lab’yı açın.",
       "failed": "Ajan listesi güncellenemedi."
     },
     "filterSheet": {
@@ -8693,6 +8847,25 @@
     "headerValue": "Değer",
     "removeHeader": "Üstbilgiyi kaldır",
     "headers": "Üstbilgiler",
+    "reenterHeader": "Üstbilgileri yeniden gir",
+    "reenterHeadersNote": "Kaydettiğinizde bu sunucunun kayıtlı tüm üstbilgileri girdiklerinizle değiştirilir. Kaydetmeden önce sunucunun gerektirdiği tüm üstbilgileri girin.",
+    "reenterEnv": "Ortam değerini yeniden gir",
+    "turnAllOff": "Tümünü kapat",
+    "connecting": "{{host}} cihazına bağlanılıyor…",
+    "addedMany": "{{count}} sunucu eklendi",
+    "workspacesAddedLater": "Sonradan eklenen çalışma alanları",
+    "appliesBusy_one": "Yeni oturumlarda geçerli olur · {{count}} meşgul oturum",
+    "appliesBusy_other": "Yeni oturumlarda geçerli olur · {{count}} meşgul oturum",
+    "appliesWithBusy": "Yeni oturumlarda geçerli olur · {{count}} meşgul",
+    "restartSkippedOnly_one": "{{count}} oturum yeniden başlatılamadı (meşgul veya kapalı)",
+    "restartSkippedOnly_other": "{{count}} oturum yeniden başlatılamadı (meşgul veya kapalı)",
+    "restartNoneLeft": "Yeniden başlatılması gereken oturum yoktu",
+    "restartedWithSkipped_one": "{{count}} oturum yeniden başlatıldı · {{skipped}} atlandı",
+    "restartedWithSkipped_other": "{{count}} oturum yeniden başlatıldı · {{skipped}} atlandı",
+    "restarted_one": "{{count}} oturum yeniden başlatıldı",
+    "restarted_other": "{{count}} oturum yeniden başlatıldı",
+    "workspacesCount_one": "{{count}} çalışma alanı",
+    "workspacesCount_other": "{{count}} çalışma alanı",
     "headerEmpty": "Boş",
     "addHeader": "Üstbilgi ekle",
     "addButton": "Ekle",
@@ -8711,12 +8884,12 @@
     "fromPlugins": "Eklentilerden",
     "inYourAgents": "Ajanlarınızda",
     "needsSignIn": "Oturum açılmalı",
-    "wontStart": "Başlatılamıyor",
+    "unreadableHttp": "Kayıtlı oturum bilgileri veya anahtar açılamıyor. Yeniden oturum açın veya üstbilgileri aşağıda yeniden girin.",
     "signIn": "Oturum aç",
     "projectsOnly": "Yalnızca {{projects}}",
     "moreFor": "{{name}} için diğer işlemler",
-    "moveToOrca": "Adehone'ya taşı",
-    "copyToOrca": "Adehone'ya kopyala",
+    "moveToOrca": "Synapse Lab'ya taşı",
+    "copyToOrca": "Synapse Lab'ya kopyala",
     "signInAgain": "Yeniden oturum aç",
     "signOut": "Oturumu kapat",
     "workspaces": "Çalışma alanları",
@@ -8746,23 +8919,30 @@
     "workspacesAllBut": "{{names}} hariç tümü",
     "workspacesNone": "Yok",
     "appliesToNew": "Yeni oturumlarda geçerli olur",
-    "restartSessions": "{{count}} oturumu yeniden başlat",
+    "restartAction": "Yeniden başlat",
     "restarted": "{{count}} oturum yeniden başlatıldı",
     "agentFileTitle": "{{server}}, {{agent}} için açılsın mı?",
-    "agentFileMessage": "Adehone, MCP sunucularınızı {{agent}} ajanının ayar dosyasında ({{file}}) tutacak. Kendi girdileriniz olduğu gibi kalır.",
-    "agentFilesMessage": "Adehone, MCP sunucularınızı bu ajanların ayar dosyalarında tutacak. Kendi girdileriniz olduğu gibi kalır.",
+    "agentFileMessage": "Synapse Lab, MCP sunucularınızı {{agent}} ajanının ayar dosyasında ({{file}}) tutacak. Kendi girdileriniz olduğu gibi kalır.",
+    "agentFilesMessage": "Synapse Lab, MCP sunucularınızı bu ajanların ayar dosyalarında tutacak. Kendi girdileriniz olduğu gibi kalır.",
     "allow": "İzin ver",
     "removeTitle": "{{name}} kaldırılsın mı?",
     "removeMessageSavedData": "Bu sunucuyu kullanan oturumlar erişimi hemen kaybedebilir. Bu işlem, bu sunucu için kaydedilmiş üstbilgileri, ortam değişkenlerini veya oturum açma bilgilerini silebilir. Bu durumda erişimi geri almak için bunları yeniden girmeniz veya yeniden oturum açmanız gerekebilir.",
     "remove": "Kaldır",
-    "moveTitle": "{{name}}, Adehone'ya taşınsın mı?",
-    "moveMessage": "Adehone bunu {{agents}} ayarlarından kaldırır ve bir yedeğini saklar.",
+    "moveTitle": "{{name}}, Synapse Lab'ya taşınsın mı?",
+    "moveMessage": "Synapse Lab, bu ana makinenin MCP sunucu listesinde yeni veya mevcut bir girdi kullanır. Uygun kopyaları {{agents}} ayarlarından kaldırmaya çalışır. Synapse Lab, bir ayar dosyasından girdi kaldırmadan önce o dosyayı yedekler.",
     "move": "Taşı",
     "workspacesCount": "{{count}} çalışma alanı",
     "workspacesAllButCount": "{{count}} hariç tümü",
     "headerMissing": "Bu sunucuyu eklemek için {{header}} alanını doldurun.",
     "servers": "Sunucular",
-    "unreadable": "Kayıtlı oturum açma bilgisi veya anahtar açılamıyor. Yeniden oturum açın."
+    "headerTokenPlaceholder": "Belirteci yapıştırın ({{prefix}} eklenir)",
+    "headerPrefixHint": "Belirtecinizi yapıştırın ({{prefix}} otomatik olarak eklenir)",
+    "envVar": "Ortam değişkeni",
+    "envName": "Ad",
+    "envValue": "Değer",
+    "commandFailed": "Komut bulunamadı",
+    "cantReach": "{{host}} adresine ulaşılamıyor",
+    "credentials": "Kimlik bilgileri"
   },
   "hostFolders": {
     "chooseFolderTitle": "Klasör seçin",
@@ -8785,6 +8965,8 @@
     "cloningName": "{{name}} klonlanıyor",
     "cloneRepository": "Depoyu klonla",
     "clone": "Klonla",
+    "cancelClone": "Klonlamayı iptal et",
+    "cancelCloneUnconfirmed": "İptal doğrulanamadı. Klonlama hâlâ devam ediyor olabilir.",
     "cloningElapsed": "Klonlanıyor… {{elapsed}}",
     "repositoryUrl": "Depo URL'si",
     "name": "Ad",
@@ -8799,5 +8981,19 @@
     "hostUnavailable": "Bu bilgisayara ulaşılamıyor",
     "cloneAccessFailed": "Bu depo bulunamadı ya da özel. {{host}} üzerinde {{service}} hesabına giriş yapıp yeniden deneyin.",
     "cloneFailedLine": "{{name}} klonlanamadı."
+  },
+  "queueBatch": {
+    "changed": "Kuyruk değişti. Son mesajları kontrol edip tekrar deneyin.",
+    "command": "Kuyruktaki eğik çizgi komutlarını ayrı göndermeniz gerekir.",
+    "editing": "Kuyruktaki mesajları göndermeden önce düzenlediğiniz mesajı tamamlayın.",
+    "held": "Kuyrukta gönderimi durdurulmuş bir mesaj var. Bu mesajı ayrı göndermeniz gerekir.",
+    "incomplete": "Tüm mesajları göndermek için kuyruğun tamamı yüklenmelidir.",
+    "limits": "Kuyruktaki mesajlar tek bir mesaj için geçerli sınırları aşıyor.",
+    "prompt": "Kuyruktaki mesajları göndermeden önce bekleyen isteği yanıtlayın.",
+    "separate": "Kuyruktaki bir mesajın ayrı iletilmesi gerekiyor.",
+    "settings": "Kuyruktaki mesajların ayarları farklı.",
+    "stopping": "Kuyruktaki mesajları göndermeden önce ajanın durmasını bekleyin.",
+    "unavailable": "Kuyruktaki mesajları göndermeden önce sohbetin hazır olmasını bekleyin.",
+    "working": "Kuyruktaki mesajları göndermeden önce ajanın işini bitirmesini bekleyin."
   }
 }

@@ -187,7 +187,7 @@ export function SetupScriptPromptBody({
         i18n={i18n}
         defaults={t(
           'auto.components.sidebar.SetupScriptPromptCardViews.ignoresSharedSetup',
-          'This repo ignores shared setup scripts from <yaml>adehone.yaml</yaml> or <yaml>orca.yaml</yaml>. Add a local command, or change the source in Settings.'
+          'This repo ignores shared setup scripts from <yaml>synapse-lab.yaml</yaml> or <yaml>orca.yaml</yaml>. Add a local command, or change the source in Settings.'
         )}
         components={{ yaml: <code /> }}
       />

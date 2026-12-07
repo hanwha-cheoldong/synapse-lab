@@ -107,7 +107,7 @@ async function readTerminalTranscript(
   if (isReverseLookupUnavailable(source)) {
     throw new AgentConversationRefusal(
       CODES.unavailable,
-      `Orca can't look up agent ${orcaSessionId}'s saved transcript with this identity file in the current version. Open it with the newer Orca version that wrote the file, or read an agent that's open now from \`orca agent list\`.`
+      `Synapse Lab can't look up agent ${orcaSessionId}'s saved transcript with this identity file in the current version. Open it with the newer Synapse Lab version that wrote the file, or read an agent that's open now from \`orca agent list\`.`
     )
   }
   if (source === null || !canReadWorkerTranscript(source.key.agent)) {

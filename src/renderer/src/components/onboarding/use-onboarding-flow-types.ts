@@ -48,6 +48,7 @@ export function stepIndexAfterCompletedStep(lastCompletedStep: number): number {
 }
 
 export type OnboardingFlowActionsArgs = {
+  canNavigate: () => boolean
   isFinalStep: boolean
   busyLabel: string | null
   setBusyLabel: Dispatch<SetStateAction<string | null>>

@@ -25,12 +25,12 @@ export const REMOTE_SERVER_PAIRING_FAILURE_COPY = {
   alreadyPairedSshAccessLinked:
     'This server is already paired as "{{name}}". Unlink this server\'s SSH access under Settings > Remote Orca Servers > SSH access for paired servers before replacing its pairing or removing it.',
   alreadyPairedAddAgain:
-    'This server is already paired as "{{name}}". To update its connection, add it again under Settings > Remote Orca Servers.',
+    'This server is already paired as "{{name}}". To update its connection, add it again under Settings > Remote Synapse Lab Servers.',
   alreadyPairedUnreadable:
     'This server is already paired as "{{name}}", whose saved settings this version of Orca cannot read.',
   nameTaken: 'A server named "{{name}}" already exists.',
   idNeedsNewerOrca:
-    'A server with this id already exists in a format that needs a newer version of Orca.',
+    'A server with this id already exists in a format that needs a newer version of Synapse Lab.',
   hostSaveFailed:
     'Orca verified the host but could not save it. Check local settings storage and try again.',
   repairSaveFailed:

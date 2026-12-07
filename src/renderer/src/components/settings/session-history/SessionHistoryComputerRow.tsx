@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { Switch } from '@/components/ui/switch'
+import { formatTargetDisplayVersion } from '../../../../../shared/app-display-version'
 
 const NO_DETAILS: readonly string[] = []
 
@@ -46,7 +47,13 @@ export function SessionHistoryComputerRow({
           <span className="truncate text-sm font-medium">{name}</span>
           {version ? (
             <span className="shrink-0 text-[11px] text-muted-foreground">
-              {t('sessionHistory.settings.serverVersion', 'Orca v{{version}}', { version })}
+              {(() => {
+                const target = formatTargetDisplayVersion(version)
+                return t('sessionHistory.settings.serverVersion', '{{brand}} {{version}}', {
+                  brand: target.brand,
+                  version: target.version
+                })
+              })()}
             </span>
           ) : null}
         </div>

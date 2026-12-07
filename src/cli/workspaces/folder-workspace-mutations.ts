@@ -25,6 +25,7 @@ import { RuntimeClientError } from '../runtime/connection/types'
 import type { RuntimeClient } from '../runtime/client'
 import type { RuntimeRpcSuccess } from '../../shared/remote-runtime/rpc/runtime-rpc-envelope'
 import { getWorktreeReadFlags } from './worktree-unread-flag'
+import { refuseRemovalFromOwnTerminal } from './worktree-removal-caller-terminal-refusal'
 
 type Flags = Map<string, string | boolean>
 
@@ -56,7 +57,7 @@ async function assertUniqueIdMutationSupported(client: RuntimeClient): Promise<R
   ) {
     throw new RuntimeClientError(
       'incompatible_runtime',
-      'This Orca cannot change folder workspaces from the CLI safely. Update Orca on the computer that owns the folder workspace. Nothing was changed.'
+      'This Synapse Lab cannot change folder workspaces from the CLI safely. Update Synapse Lab on the computer that owns the folder workspace. Nothing was changed.'
     )
   }
   return status.result
@@ -101,7 +102,14 @@ async function setFolderWorkspace(
       `does not apply to a folder workspace. Link it with orca reference add <url> --worktree ${key}.`
     ])
   ])
-  const displayName = getOptionalStringFlag(flags, 'display-name')
+  const displayName = getOptionalStringFlagAllowingEmpty(flags, 'display-name')
+  // A folder workspace has no automatic name, so a blank name would be a silent no-op.
+  if (displayName !== undefined && displayName.trim() === '') {
+    throw new RuntimeClientError(
+      'invalid_argument',
+      '--display-name cannot be blank for a folder workspace: it has no automatic name to return to. Pass the name to show.'
+    )
+  }
   const comment = getOptionalStringFlagAllowingEmpty(flags, 'comment')
   const workspaceStatus = getOptionalStringFlag(flags, 'workspace-status')
   const { isUnread } = getWorktreeReadFlags(flags)
@@ -165,10 +173,11 @@ async function removeFolderWorkspace(
     if (!status.capabilities?.includes(PROJECT_GROUP_FOLDER_ARCHIVE_RUNTIME_CAPABILITY)) {
       throw new RuntimeClientError(
         'incompatible_runtime',
-        'Update Orca on the computer that owns this folder workspace to run its Archive script. Nothing was changed.'
+        'Update Synapse Lab on the computer that owns this folder workspace to run its Archive script. Nothing was changed.'
       )
     }
   }
+  await refuseRemovalFromOwnTerminal(client, { id: folderWorkspaceKey(folderId) })
   const removal = await client.call<{
     deleted: boolean
     archiveHookOverride?: ArchiveHookOverride
@@ -198,6 +207,6 @@ async function removeFolderWorkspace(
 export function refuseFolderWorkspaceActivation(folderId: string): never {
   throw new RuntimeClientError(
     'invalid_argument',
-    `Activating a folder workspace from the CLI is not supported yet. Open it from the Orca sidebar, or inspect it with orca worktree show --worktree ${folderWorkspaceKey(folderId)} --json.`
+    `Activating a folder workspace from the CLI is not supported yet. Open it from the Synapse Lab sidebar, or inspect it with orca worktree show --worktree ${folderWorkspaceKey(folderId)} --json.`
   )
 }

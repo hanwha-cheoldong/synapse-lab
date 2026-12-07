@@ -5,9 +5,9 @@ import { useTranslate } from '@/i18n/use-translate'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 import type { GitHubViewer } from '../../../../../shared/github/pull-requests/pull-request-types'
 import {
-  ADEHONE_GITHUB_OWNER,
-  ADEHONE_GITHUB_REPO
-} from '../../../../../shared/feedback/adehone-feedback-issue'
+  SYNAPSE_LAB_GITHUB_OWNER,
+  SYNAPSE_LAB_GITHUB_REPO
+} from '../../../../../shared/feedback/synapse-lab-feedback-issue'
 
 const GH_CLI_INSTALL_URL = 'https://cli.github.com'
 const GH_AUTH_LOGIN_DOCS_URL = 'https://cli.github.com/manual/gh_auth_login'
@@ -48,9 +48,9 @@ export function SidebarFeedbackGitHubStatus({
           </span>
           <span>
             {t(
-              'auto.components.sidebar.SidebarFeedbackDialog.submitsToAdehoneRepo',
+              'auto.components.sidebar.SidebarFeedbackDialog.submitsToSynapseLabRepo',
               'Creates an issue in {{repo}}',
-              { repo: `${ADEHONE_GITHUB_OWNER}/${ADEHONE_GITHUB_REPO}` }
+              { repo: `${SYNAPSE_LAB_GITHUB_OWNER}/${SYNAPSE_LAB_GITHUB_REPO}` }
             )}
           </span>
         </div>
@@ -83,7 +83,7 @@ export function SidebarFeedbackGitHubStatus({
         <p className="text-muted-foreground">
           {t(
             'auto.components.sidebar.SidebarFeedbackDialog.ghNotInstalledDescription',
-            'Install GitHub CLI and sign in to submit feedback with screenshots directly to Adehone. Without it, sending opens the GitHub issue form in your browser.'
+            'Install GitHub CLI and sign in to submit feedback with screenshots directly to Synapse Lab. Without it, sending opens the GitHub issue form in your browser.'
           )}
         </p>
         <div className="flex flex-wrap items-center gap-2">
@@ -122,7 +122,7 @@ export function SidebarFeedbackGitHubStatus({
         <p className="text-muted-foreground">
           {t(
             'auto.components.sidebar.SidebarFeedbackDialog.ghNotAuthenticatedDescription',
-            'Run this command in a terminal to submit directly from Adehone, or continue in your browser:'
+            'Run this command in a terminal to submit directly from Synapse Lab, or continue in your browser:'
           )}
         </p>
         <div className="flex items-center gap-2 rounded border border-border/70 bg-background px-2.5 py-1.5 font-mono text-xs text-foreground">

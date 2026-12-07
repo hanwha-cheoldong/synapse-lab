@@ -153,7 +153,7 @@ export function branchSwitchFailure(error: unknown, branch: string): Error {
 
 export function branchSwitchTrackingFailure(text: string, branch: string): string | null {
   if (/cannot set up tracking information/.test(text)) {
-    return `Orca couldn't set up tracking for ${branch} because this remote branch isn't included in the remote's fetch settings. Update that remote's fetch settings, fetch the branch, then try again.`
+    return `Synapse Lab couldn't set up tracking for ${branch} because this remote branch isn't included in the remote's fetch settings. Update that remote's fetch settings, fetch the branch, then try again.`
   }
   if (/could not lock config|config.*lock|config.lock/.test(text)) {
     return "Orca couldn't set up tracking because another Git action is updating this repository. Wait for it to finish, then try again."

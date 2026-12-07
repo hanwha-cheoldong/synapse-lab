@@ -8,6 +8,7 @@ import {
 import { ORCAD_SERVER_TARGET_FILENAME } from '../../../shared/remote-runtime/orcad-distribution/orcad-artifacts'
 import type { RemoteInstallTransport } from './remote-install-transport'
 import { probeLinuxLibc, type GlibcVersion } from '../../node-runtime/linux-libc-probe'
+import { OrcadHostUnsupportedError } from '../../orcad/diagnostics/orcad-host-unavailable'
 import { execCommand } from '../../ssh/remote-exec/remote-exec-command'
 import type { RemoteHostPlatform } from '../../ssh/remote-host/ssh-remote-platform'
 
@@ -24,6 +25,12 @@ export async function resolveOrcadDeploymentTargetFacts(options: {
   exec?: (command: string) => Promise<string>
 }): Promise<OrcadDeploymentTargetFacts> {
   const { host } = options
+  if (host.os === 'darwin') {
+    if (host.arch === 'x64') {
+      throw new OrcadHostUnsupportedError('Orca’s server doesn’t support this SSH host’s platform.')
+    }
+    return { target: `${host.os}-${host.arch}`, glibc: null }
+  }
   if (host.os !== 'linux') {
     return { target: `${host.os}-${host.arch}`, glibc: null }
   }

@@ -1,6 +1,10 @@
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
-import type { WorkspaceSetupLabels } from './workspace-setup-section-model'
+import {
+  selectWorkspaceSetupCopy,
+  type WorkspaceSetupLabels
+} from './workspace-setup-section-model'
+import { reportedRepoConfigFileName } from '../../../../../shared/workspace-setup/repo-config-file'
 
 export function getComposerWorkspaceSetupLabels(
   fileName: string,
@@ -13,10 +17,7 @@ export function getComposerWorkspaceSetupLabels(
           'auto.components.NewWorkspaceComposerCard.setupConfigSetupScript',
           'Setup script'
         ),
-        runLabel: t(
-          'auto.components.NewWorkspaceComposerCard.runSetupCommand',
-          'Run setup command'
-        ),
+        runLabel: t('auto.components.NewWorkspaceComposerCard.runSetupCommand', 'Run setup'),
         askLabel: t('auto.components.NewWorkspaceComposerCard.askRunSetup', 'Run setup now?'),
         runButtonLabel: t('auto.components.NewWorkspaceComposerCard.runSetupNow', 'Run setup now'),
         skipButtonLabel: t('auto.components.NewWorkspaceComposerCard.skipForNow', 'Skip for now')
@@ -79,8 +80,17 @@ export function getComposerWorkspaceSetupLabels(
 }
 
 export function getComposerSetupStartupLabel(t: Translate = translate): string {
-  return t(
-    'auto.components.NewWorkspaceComposerCard.waitForSetupBeforeAgent',
-    'Wait for setup to complete before starting agent'
+  return t('auto.components.NewWorkspaceComposerCard.waitForSetupBeforeAgent', 'Wait before agent')
+}
+
+/** The composer's setup copy, naming the repo config file this setup was read from. */
+export function getComposerWorkspaceSetupCopy(
+  setupConfig: Parameters<typeof selectWorkspaceSetupCopy>[0] & { configFileName?: unknown },
+  t: Translate = translate
+): ReturnType<typeof selectWorkspaceSetupCopy> {
+  const labels = getComposerWorkspaceSetupLabels(
+    reportedRepoConfigFileName(setupConfig?.configFileName),
+    t
   )
+  return selectWorkspaceSetupCopy(setupConfig, labels)
 }

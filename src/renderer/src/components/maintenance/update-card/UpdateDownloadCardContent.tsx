@@ -1,6 +1,8 @@
 import { Minus } from 'lucide-react'
+import { formatTargetDisplayVersion } from '../../../../../shared/app-display-version'
 import type { ChangelogData } from '../../../../../shared/updater/update-status-types'
 import { getReleaseNotesUrlForVersion } from '../../../../../shared/updater/release-channel'
+import { UPDATER_FAILURE_COPY } from '../../../../../shared/updater/updater-failure-copy'
 import { Button } from '../../ui/button'
 import { Progress } from '../../ui/progress'
 import { useTranslate } from '@/i18n/use-translate'
@@ -81,9 +83,17 @@ export function UpdateDownloadingContent({
       <p className="text-sm text-muted-foreground">
         {release
           ? release.description
-          : t('auto.components.UpdateCard.93794ea932', 'Orca v{{value0}} is downloading.', {
-              value0: version
-            })}
+          : (() => {
+              const target = formatTargetDisplayVersion(version)
+              return t(
+                'auto.components.UpdateCard.93794ea932',
+                '{{brand}} {{value0}} is downloading.',
+                {
+                  brand: target.brand,
+                  value0: target.version
+                }
+              )
+            })()}
       </p>
       {showReleaseNotes && releaseNotesUrl && (
         <button
@@ -112,12 +122,14 @@ export function UpdateReadyToInstallContent({
   version,
   requiredByTeam,
   requiredByOrca,
+  automaticInstallHeld,
   onRestart,
   onClose
 }: {
   version: string
   requiredByTeam?: boolean
   requiredByOrca?: boolean
+  automaticInstallHeld?: boolean
   onRestart: () => void
   onClose: () => void
 }): React.JSX.Element {
@@ -141,24 +153,37 @@ export function UpdateReadyToInstallContent({
         )}
       </div>
       <p className="text-sm text-muted-foreground">
-        {requiredByOrca
-          ? t(
+        {(() => {
+          const target = formatTargetDisplayVersion(version)
+          if (requiredByOrca) {
+            return t(
               'updates.emergencyRequired.summary',
-              'Orca {{version}} is required. Restart to update.',
-              { version }
+              '{{brand}} {{version}} is required. Restart to update.',
+              { brand: target.brand, version: target.version }
             )
-          : requiredByTeam
-            ? t(
-                'updates.teamRequired.summary',
-                'Your team requires Orca {{version}}. Restart to update.',
-                { version }
-              )
-            : t(
-                'auto.components.UpdateCard.6714206e5a',
-                "Orca v{{value0}} is downloaded. Restart when you're ready.",
-                { value0: version }
-              )}
+          }
+          if (requiredByTeam) {
+            return t(
+              'updates.teamRequired.summary',
+              'Your team requires {{brand}} {{version}}. Restart to update.',
+              { brand: target.brand, version: target.version }
+            )
+          }
+          return t(
+            'auto.components.UpdateCard.6714206e5a',
+            "{{brand}} {{value0}} is downloaded. Restart when you're ready.",
+            { brand: target.brand, value0: target.version }
+          )
+        })()}
       </p>
+      {automaticInstallHeld && (
+        <p className="text-xs text-muted-foreground">
+          {t(
+            'updates.failure.automaticInstallTerminalBusy',
+            UPDATER_FAILURE_COPY.automaticInstallTerminalBusy
+          )}
+        </p>
+      )}
       <Button variant="default" size="sm" onClick={onRestart} className="w-full">
         {t('auto.components.UpdateCard.68b235d264', 'Restart to Update')}
       </Button>

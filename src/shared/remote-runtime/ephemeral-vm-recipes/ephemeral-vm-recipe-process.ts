@@ -271,6 +271,7 @@ function buildRecipeEnv(
     ORCA_RECIPE_ID: context.recipeId,
     ORCA_PROJECT_ID: context.projectId ?? '',
     ORCA_WORKSPACE_ID: context.workspaceId ?? '',
+    SYNAPSE_LAB_WORKSPACE_NAME: context.workspaceName ?? '',
     ORCA_WORKSPACE_NAME: context.workspaceName ?? '',
     ORCA_REPO_PATH: context.repoPath,
     ORCA_REPO_URL: context.repoUrl ?? '',

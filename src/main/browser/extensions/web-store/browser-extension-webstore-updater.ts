@@ -233,7 +233,7 @@ export async function reviewHeldBrowserExtensionUpdate(
   renderer: Electron.WebContents
 ): Promise<void> {
   const held = getHeldBrowserExtensionUpdate(extensionId)
-  const extension = getBrowserExtensionInstallStore().get(extensionId)
+  const extension = getBrowserExtensionInstallStore().getForWrite(extensionId)
   if (!held || extension?.source !== 'webstore') {
     forgetHeldBrowserExtensionUpdate(extensionId)
     throw new Error('No update is waiting for this extension')
@@ -260,7 +260,7 @@ export async function reviewHeldBrowserExtensionUpdate(
     }
     if (!samePermissionSummary(staged.access, held.access)) {
       await discardStagedWebStoreExtension(staged)
-      throw new Error('The update changed since Orca checked it; it will be offered again')
+      throw new Error('The update changed since Synapse Lab checked it; it will be offered again')
     }
     await commitStagedWebStoreExtension(staged, null)
   })

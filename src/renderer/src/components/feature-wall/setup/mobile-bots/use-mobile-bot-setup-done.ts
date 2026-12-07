@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { readHostBots, subscribeToLoadedBots, useBotsEnabled } from '@/lib/bot-catalog'
+import { readHostBots, subscribeToBotCatalog, useBotsEnabled } from '@/lib/bot-catalog'
 import { useAppStore } from '@/store'
 import { isMobileBotSetupDone } from '../../../../../../shared/bots/mobile-bot-setup'
 import {
@@ -37,7 +37,7 @@ export function useMobileBotSetupDone(enabled: boolean): boolean {
 }
 
 function subscribe(listener: () => void): () => void {
-  const stopBots = subscribeToLoadedBots(listener)
+  const stopBots = subscribeToBotCatalog(listener)
   const stopInstall = subscribeToMobileBotInstall(listener)
   return () => {
     stopBots()

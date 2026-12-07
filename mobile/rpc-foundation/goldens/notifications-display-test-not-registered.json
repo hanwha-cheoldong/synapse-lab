@@ -133,7 +133,7 @@
           "title": "Test notification"
         },
         "trigger": {
-          "channelId": "adehone-desktop"
+          "channelId": "synapse-lab-desktop"
         }
       }
     },

@@ -41,7 +41,7 @@ export const BUNDLED_SKILL_LEAVE_REASON_TEXT: Readonly<Record<BundledSkillLeaveR
   edited: "This copy differs from Orca's",
   'other-build': 'Installed by another Orca version',
   other: 'A different skill uses this name',
-  unwritable: "Orca can't write to this folder",
+  unwritable: "Synapse Lab can't write to this folder",
   unreadable: "Orca can't read every file",
   busy: 'Another install is still running',
   'shared-not-current': "The shared copy isn't Orca's"

@@ -14,6 +14,6 @@ export const LEAVE_THREAD_REFUSALS = {
 
 /** The leave may or may not have taken: a wait ran out, or its save's outcome is unknown. */
 export const LEAVE_THREAD_UNCONFIRMED =
-  "Orca couldn't confirm whether you left, so don't say you left or that you're still here: Orca posts a confirmation in the thread if you did."
+  "Synapse Lab couldn't confirm whether you left, so don't say you left or that you're still here: Synapse Lab posts a confirmation in the thread if you did."
 
 export type LeaveThreadRefusalCode = keyof typeof LEAVE_THREAD_REFUSALS

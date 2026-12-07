@@ -39,7 +39,7 @@ Exit codes: `0` ok, `1` error, `2` `plugin_invalid`, `3` `approval_required` or 
 
 ## Make and load a plugin
 
-1. `plugin create` into a new folder. Leave out `--publisher`: Orca names the publisher after the
+1. `plugin create` into a new folder. Leave out `--publisher`: Synapse Lab names the publisher after the
    repository owner (`local` for a folder); an `orca-` id prefix is reserved. `components` is a TSX
    panel with no build step; `.ts`/`.tsx` files load as written, importing only `orca` and
    relative files. `plugin types <dir>` (also run by `plugin dev load`) writes the typings to
@@ -52,7 +52,7 @@ Exit codes: `0` ok, `1` error, `2` `plugin_invalid`, `3` `approval_required` or 
    (see `docs/reference/plugin-declarative-ui.md`, "Testing"). Both run the plugin's code
    unsandboxed on this machine: use them only on code you trust.
 4. `plugin dev load <dir>` adds the folder to Settings → Plugins → Development folders on the
-   Orca host and loads it. Orca reloads it, and restarts its worker, when its files change; run
+   Synapse Lab host and loads it. Synapse Lab reloads it, and restarts its worker, when its files change; run
    `plugin dev reload <dir>` if a change was missed. `plugin restart <plugin-key>` stops a
    worker so its next command or event reruns its startup code. `plugin logs` shows what a worker printed and a panel's or editor's
    console errors, warnings and uncaught exceptions as `[frame] <file>:<line> <message>`.
@@ -110,7 +110,7 @@ earlier start.
 - `owner/repo` or `owner/repo@v1.2.0` on GitHub,
 - any `https://` or `ssh://` Git URL or `git@host:owner/repo.git`, with `#ref` for a version,
 - a GitHub or GitLab release, tag or tree page URL (`.../releases/tag/v1.2.0`, `.../-/tree/main`),
-- a plugin folder (a path on the Orca host).
+- a plugin folder (a path on the Synapse Lab host).
 
 With no version, Orca installs the newest version tag (`vX.Y.Z`), else the default branch, and
 always pins the exact commit. The result names the version, commit, publisher and repository.
@@ -133,7 +133,7 @@ changes; the running version keeps working until it is approved. `--all` updates
 plugin's own code in `error.data.failed`; updates that installed stay installed.
 
 `plugin uninstall` and `plugin catalog rm` never need approval. `plugin catalog add` always
-does: a catalog decides which repositories Orca installs and auto-updates from, so the first run
+does: a catalog decides which repositories Synapse Lab installs and auto-updates from, so the first run
 returns `approval_required` with a `cat1-…` fingerprint for that exact URL and branch.
 
 ## Private repositories

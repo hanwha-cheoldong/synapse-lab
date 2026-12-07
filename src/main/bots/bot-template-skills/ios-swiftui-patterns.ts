@@ -1,3 +1,5 @@
+import { ECC_LICENSE_FILES } from './ecc-license'
+
 export const SKILL = `---
 name: ios-swiftui-patterns
 description: Modern SwiftUI architecture patterns — @Observable state management, @Environment DI, NavigationStack, UIViewRepresentable/WKWebView lifecycle, render performance, and VoiceOver/Dynamic Type accessibility.
@@ -56,3 +58,5 @@ Choose the simplest wrapper that fits:
 - Maintain at least \`44x44 pt\` tap targets (\`.contentShape(Rectangle())\`).
 - Security exception: on secure PIN/password keypads, disable spoken digit feedback per security policy so sensitive digits are not leaked via VoiceOver.
 `
+
+export const SKILL_FILES = ECC_LICENSE_FILES

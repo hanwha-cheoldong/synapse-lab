@@ -30,7 +30,7 @@ async function assertBrowserIdentitySupported({ client }: HandlerContext): Promi
   }
   throw new RuntimeClientError(
     'incompatible_runtime',
-    'The running Orca runtime does not support browser identity management. Update or restart Orca and try again.'
+    'The running Synapse Lab runtime does not support browser identity management. Update or restart Synapse Lab and try again.'
   )
 }
 
@@ -71,7 +71,9 @@ export const BROWSER_IDENTITY_HANDLERS: Record<string, CommandHandler> = {
       throw new RuntimeClientError(result.result.error.code, result.result.error.message)
     }
     // A remote host's mode applies when that host's Orca restarts, not this machine's.
-    const restart = context.client.isRemote ? 'restart Orca on that host' : 'restart Orca'
+    const restart = context.client.isRemote
+      ? 'restart Synapse Lab on that host'
+      : 'restart Synapse Lab'
     printResult(result, context.json, (value) =>
       withClientHostedPagesNote(
         value.identity.restartRequired

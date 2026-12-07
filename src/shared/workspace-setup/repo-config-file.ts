@@ -1,6 +1,6 @@
 // No imports: the renderer and phone bundle this without the YAML parser.
-export const PREFERRED_REPO_CONFIG_FILE_NAME = 'adehone.yaml'
-/** Also what hosts that name no file read: they predate adehone.yaml. */
+export const PREFERRED_REPO_CONFIG_FILE_NAME = 'synapse-lab.yaml'
+/** Also what hosts that name no file read: they predate synapse-lab.yaml. */
 export const LEGACY_REPO_CONFIG_FILE_NAME = 'orca.yaml'
 
 /** Read order. The first present file wins whole: no merging, and a broken one is never skipped. */

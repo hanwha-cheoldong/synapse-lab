@@ -1,7 +1,7 @@
-// Root home files seeded for the adehone-dev template:
+// Root home files seeded for the synapse-lab-dev template:
 // MEMORY.md index (list lines only so tidy-up can parse it) and AUTOMATIONS.md.
 
-export const ADEHONE_DEV_MEMORY_SEED = `# Memory
+export const SYNAPSE_LAB_DEV_MEMORY_SEED = `# Memory
 
 ## Project Fixed Specs
 - Repository rules to read first: \`AGENTS.md\`, \`docs/agents-md-refs/\`, \`docs/STYLEGUIDE.md\`, \`.github/CONTRIBUTING.md\`, \`.github/pull_request_template.md\`
@@ -22,7 +22,7 @@ export const ADEHONE_DEV_MEMORY_SEED = `# Memory
 - Reported but unfixed differences (security, repository rules): (none)
 `
 
-export const ADEHONE_DEV_AUTOMATIONS_DOC = `# Automations
+export const SYNAPSE_LAB_DEV_AUTOMATIONS_DOC = `# Automations
 
 ## 1. 일일 타입체크 헬스체크 (Daily Morning Check)
 - **실행 시각**: 평일 오전 9:00 (\`0 9 * * 1-5\`, 생성 시 비활성화 상태로 등록됨)

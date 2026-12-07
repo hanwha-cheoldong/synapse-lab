@@ -10,11 +10,7 @@ import { searchKeywords, translateSearchKeyword } from '../search/settings-searc
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
 import { getGeneralProjectRuntimeSearchEntries } from './project-runtime/general-project-runtime-search'
 import { getGeneralSupportSearchEntries } from './general-support-search'
-import {
-  getUpdateDelayDescription,
-  getUpdateDelaySearchKeywords,
-  getUpdateDelayTitle
-} from '../updates/update-delay-copy'
+import { getUpdateDelayDescription, getUpdateDelayTitle } from '../updates/update-delay-copy'
 
 export const getGeneralWorkspaceSearchDescriptors = createLocalizedCatalog(() => [
   generalSetting(GENERAL_SETTING_ANCHORS.folder, {
@@ -209,7 +205,11 @@ export const getGeneralUpdateSearchEntries = createLocalizedCatalog(() => [
   {
     title: getUpdateDelayTitle(),
     description: getUpdateDelayDescription(),
-    keywords: getUpdateDelaySearchKeywords()
+    keywords: [
+      ...translateSearchKeyword('settings.updateDelay.keywordDelay', 'delay'),
+      ...translateSearchKeyword('settings.updateDelay.keywordCooldown', 'cooldown'),
+      ...translateSearchKeyword('settings.updateDelay.keywordSecurity', 'security')
+    ]
   }
 ])
 
@@ -241,12 +241,26 @@ export const getGeneralDestinationSearchEntries = createLocalizedCatalog(() => [
   ...(['folder', 'worktrees', 'open-in', 'editor'] as const).map((page) => ({
     title: getGeneralSubPageTitle(page, translate)
   })),
+  ...getGeneralUpdatesHeadingSearchEntries()
+])
+
+export const getGeneralUpdatesHeadingSearchEntries = createLocalizedCatalog(() => [
   {
-    title: translate('settings.general.about.title', 'About'),
+    title: translate('settings.general.about.title', 'Orca Updates'),
     keywords: [
+      ...translateSearchKeyword('settings.general.search.keywords.about', 'about'),
+      ...translateSearchKeyword('settings.general.search.keywords.aboutTitle', 'About'),
       ...translateSearchKeyword('settings.general.search.keywords.update', 'update'),
       ...translateSearchKeyword('settings.general.search.keywords.version', 'version'),
       ...translateSearchKeyword('settings.general.search.keywords.star', 'star')
     ]
   }
 ])
+
+export function getGeneralUpdatesCardSearchEntries(): SettingsSearchEntry[] {
+  return [
+    ...getGeneralUpdatesHeadingSearchEntries(),
+    ...getGeneralUpdateSearchEntries(),
+    ...getGeneralSupportSearchEntries()
+  ]
+}

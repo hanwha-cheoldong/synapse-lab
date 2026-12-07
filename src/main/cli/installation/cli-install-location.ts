@@ -18,7 +18,7 @@ import {
   LINUX_CLI_COMMAND_NAME
 } from '../packaged-assets/bundled-cli-launcher-path'
 import { DEFAULT_MAC_COMMAND_PATH, DEV_COMMAND_NAME } from './cli-install-constants'
-import { ensureDevLauncher } from '../launchers/cli-dev-launcher'
+import { ensureDevLauncher, isDevProfileCommand } from '../launchers/cli-dev-launcher'
 import type { CliInstallerOptions, InstallSpec } from './cli-installer-contracts'
 import {
   isExecutableFile,
@@ -186,6 +186,10 @@ export abstract class CliInstallLocation {
       }
       // Orca terminals put the launcher's own dir first on PATH.
       if (await isSameDirectoryEntry(commandPath, launcherPath)) {
+        continue
+      }
+      // The installed app must never report, replace or remove a dev profile's command.
+      if (this.isPackaged && (await isDevProfileCommand(commandPath))) {
         continue
       }
 

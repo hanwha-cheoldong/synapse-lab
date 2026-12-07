@@ -1,0 +1,258 @@
+name: Weekly merge to develop
+
+on:
+  schedule:
+    # Every Friday at 16:00 KST (07:00 UTC).
+    - cron: '0 7 * * 5'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-merge-to-develop
+  cancel-in-progress: false
+
+jobs:
+  weekly-merge:
+    if: github.repository == 'hanwha-cheoldong/synapse-lab'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Mint repository App token
+        id: app_token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.HOURLY_RELEASE_APP_ID }}
+          private-key: ${{ secrets.HOURLY_RELEASE_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Check whether merge has changes ahead of develop
+        id: compare
+        shell: bash
+        env:
+          GH_TOKEN: ${{ steps.app_token.outputs.token }}
+        run: |
+          set -euo pipefail
+          ahead_by="$(gh api "repos/$GITHUB_REPOSITORY/compare/develop...merge" --jq .ahead_by)"
+          echo "ahead_by=$ahead_by" >>"$GITHUB_OUTPUT"
+          if [[ "$ahead_by" -eq 0 ]]; then
+            {
+              echo "### Weekly merge skipped"
+              echo ""
+              echo "\`merge\` has no commits ahead of \`develop\` (\`ahead_by=0\`). No PR or version change was created."
+            } >>"$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Find or create merge -> develop PR
+        id: pr
+        if: steps.compare.outputs.ahead_by != '0'
+        uses: actions/github-script@v8
+        with:
+          github-token: ${{ steps.app_token.outputs.token }}
+          script: |
+            const { owner, repo } = context.repo
+            const { data: openPrs } = await github.rest.pulls.list({
+              owner,
+              repo,
+              state: 'open',
+              head: `${owner}:merge`,
+              base: 'develop',
+              per_page: 10
+            })
+            if (openPrs.length > 0) {
+              const existing = openPrs[0]
+              core.info(`Reusing existing PR #${existing.number}: ${existing.html_url}`)
+              core.setOutput('number', String(existing.number))
+              core.setOutput('url', existing.html_url)
+              core.setOutput('created', 'false')
+              return
+            }
+
+            const body = [
+              '## ELI5',
+              '',
+              'Automated weekly merge from `merge` into `develop`.',
+              '',
+              '## What Changed',
+              '',
+              'Merges pending commits from `merge` into `develop` so scheduled daily builds include the latest changes.',
+              '',
+              '## Performance',
+              '',
+              'None, because this PR only merges existing changes from `merge` into `develop`.'
+            ].join('\n')
+
+            const { data: created } = await github.rest.pulls.create({
+              owner,
+              repo,
+              title: 'chore: weekly merge from merge to develop',
+              head: 'merge',
+              base: 'develop',
+              body
+            })
+            core.info(`Created PR #${created.number}: ${created.html_url}`)
+            core.setOutput('number', String(created.number))
+            core.setOutput('url', created.html_url)
+            core.setOutput('created', 'true')
+
+      - name: Wait for checks and merge PR
+        if: steps.compare.outputs.ahead_by != '0'
+        uses: actions/github-script@v8
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          PR_CREATED: ${{ steps.pr.outputs.created }}
+        with:
+          github-token: ${{ steps.app_token.outputs.token }}
+          script: |
+            const { owner, repo } = context.repo
+            const pullNumber = Number(process.env.PR_NUMBER)
+            const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`
+            const requiredCheckNames = ['PR checks passed', 'Performance section']
+            const advisoryCheckNames = ['e2e', 'real WSL terminal']
+            const isAdvisoryCheck = name =>
+              advisoryCheckNames.some(advisory => name === advisory || name.startsWith(`${advisory} / `))
+            const allowedConclusions = new Set(['success', 'skipped', 'neutral'])
+            const deadline = Date.now() + 75 * 60_000
+
+            if (process.env.PR_CREATED === 'true') {
+              await new Promise(resolve => setTimeout(resolve, 15_000))
+            }
+
+            async function failWithoutMerging(reason) {
+              const message = [
+                `Weekly auto-merge did not merge PR #${pullNumber}.`,
+                '',
+                `- **Reason**: ${reason}`,
+                `- **Workflow run**: ${runUrl}`
+              ].join('\n')
+
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: pullNumber,
+                body: message
+              })
+              await core.summary
+                .addHeading('Weekly merge blocked')
+                .addRaw(message)
+                .write()
+              core.setFailed(reason)
+            }
+
+            while (Date.now() < deadline) {
+              const { data: pr } = await github.rest.pulls.get({
+                owner,
+                repo,
+                pull_number: pullNumber
+              })
+
+              if (pr.merged) {
+                core.info(`PR #${pullNumber} is already merged.`)
+                return
+              }
+              if (pr.state !== 'open') {
+                await failWithoutMerging(`PR #${pullNumber} is no longer open (state=${pr.state}).`)
+                return
+              }
+              if (pr.draft) {
+                await failWithoutMerging('PR is marked as draft.')
+                return
+              }
+              if (pr.mergeable === false || pr.mergeable_state === 'dirty') {
+                await failWithoutMerg(`Merge conflict detected (mergeable_state=${pr.mergeable_state}).`)
+                return
+              }
+
+              const reviewQuery = `
+                query($owner: String!, $repo: String!, $number: Int!) {
+                  repository(owner: $owner, name: $repo) {
+                    pullRequest(number: $number) {
+                      reviewDecision
+                      latestOpinionatedReviews(first: 100) {
+                        nodes {
+                          state
+                          author {
+                            login
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              `
+              const reviewData = await github.graphql(reviewQuery, { owner, repo, number: pullNumber })
+              const pullRequestReviews = reviewData?.repository?.pullRequest
+              const reviewDecision = pullRequestReviews?.reviewDecision
+              if (reviewDecision === 'CHANGES_REQUESTED') {
+                await failWithoutMerg('PR has unresolved requested changes (reviewDecision=CHANGES_REQUESTED).')
+                return
+              }
+              const changeRequesters = (pullRequestReviews?.latestOpinionatedReviews?.nodes ?? [])
+                .filter(review => review?.state === 'CHANGES_REQUESTED')
+                .map(review => review?.author?.login ?? 'unknown')
+              if (changeRequesters.length > 0) {
+                await failWithoutMerg(
+                  `PR has unresolved requested changes from: ${changeRequesters.join(', ')}.`
+                )
+                return
+              }
+
+              const headSha = pr.head.sha
+              const checkRuns = await github.paginate(github.rest.checks.listForRef, {
+                owner,
+                repo,
+                ref: headSha,
+                per_page: 100
+              })
+              const gatingRuns = checkRuns.filter(run => !isAdvisoryCheck(run.name))
+
+              const failedRuns = gatingRuns.filter(
+                run => run.status === 'completed' && !allowedConclusions.has(run.conclusion)
+              )
+              if (failedRuns.length > 0) {
+                const summary = failedRuns.map(run => `${run.name} (${run.conclusion})`).join(', ')
+                await failWithoutMerg(`Required or triggered check(s) failed: ${summary}`)
+                return
+              }
+
+              const { data: combinedStatus } = await github.rest.repos.getCombinedStatusForRef({
+                owner,
+                repo,
+                ref: headSha
+              })
+              if (combinedStatus.state === 'failure' || combinedStatus.state === 'error') {
+                await failWithoutMerg(`Commit status check failed (state=${combinedStatus.state}).`)
+                return
+              }
+
+              const hasAllRequired = requiredCheckNames.every(name =>
+                gatingRuns.some(
+                  run => run.name === name && run.status === 'completed' && run.conclusion === 'success'
+                )
+              )
+              const pendingRuns = gatingRuns.filter(run => run.status !== 'completed')
+              const statusReady = combinedStatus.total_count === 0 || combinedStatus.state === 'success'
+
+              if (hasAllRequired && pendingRuns.length === 0 && statusReady && pr.mergeable === true) {
+                await github.rest.pulls.merge({
+                  owner,
+                  repo,
+                  pull_number: pullNumber,
+                  merge_method: 'merge',
+                  sha: headSha
+                })
+                await core.summary
+                  .addHeading('Weekly merge succeeded')
+                  .addRaw(`Merged PR #${pullNumber} (${headSha}) into \`develop\` using \`--merge\`.`)
+                  .write()
+                return
+              }
+
+              await new Promise(resolve => setTimeout(resolve, 30_000))
+            }
+
+            await failWithoutMerg('Timed out waiting for PR checks or mergeability status to settle.')

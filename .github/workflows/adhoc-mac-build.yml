@@ -1,13 +1,13 @@
 name: Adhoc macOS + Windows Dev Build
 
-# Build trusted repo refs on demand: signed/notarized macOS and unsigned Windows, with qualified orcad slots; PR/release pipelines own other gates. Publish to adehone-adhoc so branch experiments cannot enter main’s hourly channel or crowd stable/RC release feeds. Dispatch main’s workflow with -f ref=my-branch to avoid stale YAML. Writes use the hourly GitHub App installed on adehone-adhoc (setup-hourly-release-token.sh); GITHUB_TOKEN cannot publish cross-repo. Ref vetting rejects PR refs and unreachable SHAs before source runs beside signing secrets.
+# Build trusted repo refs on demand: signed/notarized macOS and unsigned Windows, with qualified orcad slots; PR/release pipelines own other gates. Publish to synapse-lab-adhoc so branch experiments cannot enter main’s hourly channel or crowd stable/RC release feeds. Dispatch main’s workflow with -f ref=my-branch to avoid stale YAML. Writes use the hourly GitHub App installed on synapse-lab-adhoc (setup-hourly-release-token.sh); GITHUB_TOKEN cannot publish cross-repo. Ref vetting rejects PR refs and unreachable SHAs before source runs beside signing secrets.
 
 on:
   workflow_dispatch:
     inputs:
       ref:
         # Default empty ref to the dispatch picker; prefer main’s workflow plus explicit branch input to build old branches with current YAML.
-        description: 'Branch, tag, or SHA to build — must live in hanwha-cheoldong/adehone; PR refs are refused (default: the branch selected above)'
+        description: 'Branch, tag, or SHA to build — must live in hanwha-cheoldong/synapse-lab; PR refs are refused (default: the branch selected above)'
         required: false
         default: ''
         type: string
@@ -27,14 +27,14 @@ concurrency:
 
 env:
   ORCA_BACKGROUND_LAUNCH: '1'
-  ADHOC_REPO: hanwha-cheoldong/adehone-adhoc
+  ADHOC_REPO: hanwha-cheoldong/synapse-lab-adhoc
   # Retain by month rather than count so bursts cannot evict recent experiments or sparse periods keep them forever.
   ADHOC_RETAIN_DAYS: 30
 
 jobs:
   # Resolve once before source execution so concurrent pushes cannot mix slot/template/desktop commits.
   resolve-ref:
-    if: false # disabled: only the daily dev-build channel is active for hanwha-cheoldong/adehone
+    if: false # disabled: only the daily dev-build channel is active for hanwha-cheoldong/synapse-lab
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -52,7 +52,7 @@ jobs:
           set -euo pipefail
           case "$REQUESTED_REF" in
             refs/pull/*|pull/*)
-              echo "::error::Refusing to build PR ref '$REQUESTED_REF': this workflow signs with release credentials, so it only builds branches, tags, or commits of hanwha-cheoldong/adehone. Push the code to a branch of this repo instead."
+              echo "::error::Refusing to build PR ref '$REQUESTED_REF': this workflow signs with release credentials, so it only builds branches, tags, or commits of hanwha-cheoldong/synapse-lab. Push the code to a branch of this repo instead."
               exit 1
               ;;
           esac
@@ -80,12 +80,12 @@ jobs:
             sha=""
           done
           if [[ -z "$sha" ]]; then
-            echo "::error::'$REQUESTED_REF' does not resolve to a branch, tag, or commit of hanwha-cheoldong/adehone."
+            echo "::error::'$REQUESTED_REF' does not resolve to a branch, tag, or commit of hanwha-cheoldong/synapse-lab."
             exit 1
           fi
           # Lazy-fetchable SHAs can be PR-only; require reachability from a trusted branch/tag, not local object presence.
           if [[ -z "$(git -C "$scratch" for-each-ref --count=1 --format='%(refname)' --contains "$sha" refs/heads refs/tags)" ]]; then
-            echo "::error::Commit $REQUESTED_REF is not reachable from any branch or tag of hanwha-cheoldong/adehone; refusing to build it with release credentials."
+            echo "::error::Commit $REQUESTED_REF is not reachable from any branch or tag of hanwha-cheoldong/synapse-lab; refusing to build it with release credentials."
             exit 1
           fi
           echo "Vetted $REQUESTED_REF -> $sha"
@@ -181,6 +181,7 @@ jobs:
     with:
       ref: ${{ needs.resolve-ref.outputs.sha }}
       reuse_windows_prebuild_cache: true
+      standalone_bun: ${{ vars.ORCA_ORCAD_STANDALONE_BUN == 'true' }}
 
   release-javascript:
     needs: [resolve-ref, orcad-template-support]
@@ -210,7 +211,7 @@ jobs:
           app-id: ${{ secrets.HOURLY_RELEASE_APP_ID }}
           private-key: ${{ secrets.HOURLY_RELEASE_APP_PRIVATE_KEY }}
           owner: hanwha-cheoldong
-          repositories: adehone-adhoc
+          repositories: synapse-lab-adhoc
 
       - name: Create adhoc release
         id: release
@@ -234,7 +235,7 @@ jobs:
             --draft \
             --notes "Adhoc macOS and Windows dev build of \`$REF\` at commit \`$short_sha\`.
 
-          Built from [\`hanwha-cheoldong/adehone@$short_sha\`](https://github.com/hanwha-cheoldong/adehone/commit/$SHA), cut by @$ACTOR.
+          Built from [\`hanwha-cheoldong/synapse-lab@$short_sha\`](https://github.com/hanwha-cheoldong/synapse-lab/commit/$SHA), cut by @$ACTOR.
 
           **Unlanded and unvetted.** This is somebody's branch, not main. No tests
           ran. The macOS build is signed and notarized like a release, so it installs
@@ -243,7 +244,7 @@ jobs:
 
           **Windows builds are unsigned.** They install and update normally once you
           are on one, but a signed Stable or RC build cannot install one through the
-          in-app updater — download \`adehone-windows-setup.exe\` below and run it once
+          in-app updater — download \`synapse-lab-windows-setup.exe\` below and run it once
           (SmartScreen will warn about an unknown publisher). Every later switch,
           including back to Stable, works in-app from there."
           echo "tag=$TAG" >>"$GITHUB_OUTPUT"
@@ -298,7 +299,7 @@ jobs:
           ref: ${{ steps.vetted.outputs.sha }}
           # Version helpers only read HEAD; published versions come from the release API.
           fetch-depth: 1
-          # Read this repo without persisted checkout credentials; all writes use an env-passed App token for adehone-adhoc (zizmor: artipacked).
+          # Read this repo without persisted checkout credentials; all writes use an env-passed App token for synapse-lab-adhoc (zizmor: artipacked).
           persist-credentials: false
 
       - name: Setup pnpm
@@ -390,6 +391,11 @@ jobs:
             native/socket-owner-macos/.build/release
           key: macos-native-helpers-v3-${{ hashFiles('native/*-macos/**', 'config/scripts/native-build/macos/**', 'config/scripts/native-build/posix/build-provider-exec.mjs', 'resources/build/entitlements.computer-use.mac.plist', 'resources/build/icon.icns') }}
 
+      # The arm64 runner's Rust has only its own target; x64 packaging needs the Rust terminal host (#54923).
+      - name: Add the x64 Rust target
+        if: matrix.arch == 'x64'
+        run: rustup target add x86_64-apple-darwin
+
       - name: Build app
         run: |
           if [[ "$ORCA_RELEASE_JAVASCRIPT_SOURCE_SHA" != '' ]]; then
@@ -457,8 +463,8 @@ jobs:
         run: |
           set -euo pipefail
           app_dir="dist/mac-$MAC_ARCH"
-          codesign --verify --deep --strict "$app_dir/Adehone.app"
-          xcrun stapler validate "$app_dir/Adehone.app"
+          codesign --verify --deep --strict "$app_dir/Synapse Lab.app"
+          xcrun stapler validate "$app_dir/Synapse Lab.app"
 
       - name: Verify this architecture's updater files
         env:
@@ -477,7 +483,7 @@ jobs:
           app-id: ${{ secrets.HOURLY_RELEASE_APP_ID }}
           private-key: ${{ secrets.HOURLY_RELEASE_APP_PRIVATE_KEY }}
           owner: hanwha-cheoldong
-          repositories: adehone-adhoc
+          repositories: synapse-lab-adhoc
 
       - name: Upload verified architecture assets to the draft
         shell: bash
@@ -522,7 +528,7 @@ jobs:
           app-id: ${{ secrets.HOURLY_RELEASE_APP_ID }}
           private-key: ${{ secrets.HOURLY_RELEASE_APP_PRIVATE_KEY }}
           owner: hanwha-cheoldong
-          repositories: adehone-adhoc
+          repositories: synapse-lab-adhoc
 
       - name: Require the architecture job
         env:

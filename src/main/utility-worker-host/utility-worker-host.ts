@@ -9,13 +9,16 @@ import {
 import { HostedWorker } from './hosted-worker'
 import {
   asError,
-  recordHostExitedBreadcrumb,
-  recordWorkerOutOfMemoryBreadcrumb,
-  retireHost,
+  flushHostAcks,
+  queueHostAck,
   stopChild,
   type Host
 } from './utility-worker-host-process'
-import { recordUtilityWorkerHeapPressure } from './utility-worker-heap-report'
+import {
+  recordUtilityWorkerHeapPressure,
+  utilityWorkerHostExitData,
+  utilityWorkerOutOfMemoryData
+} from './utility-worker-heap-report'
 import {
   UtilityWorkerHostPausedError,
   type HostedWorkerThread,
@@ -67,6 +70,9 @@ export class UtilityWorkerHost {
     this.crashLoop = crashCap && new UtilityWorkerHostCrashLoop(serviceName, crashCap)
     app.once('will-quit', () => {
       quitting = true
+      if (this.host && !this.host.retired) {
+        flushHostAcks(this.host)
+      }
     })
   }
 
@@ -100,12 +106,13 @@ export class UtilityWorkerHost {
       outOfMemory: () => this.workerOutOfMemory(host, worker),
       // A lost host keeps its workers listed for the exit breadcrumb; retiring it clears them.
       exited: (exited) => {
+        flushHostAcks(host)
         if (!host.lossCounted && host.workers.get(id) === exited) {
           host.workers.delete(id)
           this.scheduleIdleExit(host)
         }
       },
-      ack: (seq) => this.ack(host, seq)
+      ack: (seq) => queueHostAck(host, seq)
     })
     host.workers.set(id, worker)
     clearTimeout(host.idleTimer)
@@ -154,6 +161,7 @@ export class UtilityWorkerHost {
       ready: false,
       queued: [],
       workers: new Map(),
+      pendingAcks: [],
       retired: false,
       lossCounted: false,
       readyTimer: setTimeout(() => this.giveUp(host, 'ready-timeout'), HOST_READY_TIMEOUT_MS)
@@ -193,18 +201,6 @@ export class UtilityWorkerHost {
         port.close()
         host.workers.get(request.id)?.fail(asError(error), 1)
       }
-    }
-  }
-
-  /** On the process channel, since the worker's port closes once main reads its exit. */
-  private ack(host: Host, seq: number): void {
-    if (host.retired) {
-      return
-    }
-    try {
-      host.child.postMessage({ type: 'ack', seq } satisfies UtilityWorkerHostRequest)
-    } catch {
-      // The host is exiting; its budget goes with it.
     }
   }
 
@@ -262,7 +258,11 @@ export class UtilityWorkerHost {
   private workerOutOfMemory(host: Host, worker: HostedWorker, code?: string): void {
     // A lost host's exit breadcrumb already names its workers' reads.
     if (!quitting && !host.lossCounted) {
-      recordWorkerOutOfMemoryBreadcrumb(this.serviceName, host, worker, code, this.exitContext)
+      recordDurableCrashBreadcrumb('worker_thread_failed', {
+        ...utilityWorkerOutOfMemoryData(this.serviceName, worker, host.heap, code),
+        // Before the worker fails, which ends what its owner was waiting on.
+        ...this.exitContext?.([worker])
+      })
     }
     // A worker's own failure, heard while its host drains, is part of the host loss already counted.
     if (!host.lossCounted) {
@@ -319,7 +319,11 @@ export class UtilityWorkerHost {
     const workers = [...host.workers.values()]
     this.retire(host)
     if (!quitting) {
-      recordHostExitedBreadcrumb(this.serviceName, host, code, workers, this.exitContext)
+      recordDurableCrashBreadcrumb('utility_worker_host_exited', {
+        ...utilityWorkerHostExitData(this.serviceName, code, workers, host.heap),
+        // Before the workers fail, which ends what their owners were waiting on.
+        ...(host.exitContext ?? this.exitContext?.(workers))
+      })
     }
     // Counted before consumers hear, so none of them can start a host past the cap.
     this.countLoss(host)
@@ -330,7 +334,14 @@ export class UtilityWorkerHost {
   }
 
   private retire(host: Host): void {
-    retireHost(host)
+    flushHostAcks(host)
+    host.retired = true
+    clearTimeout(host.readyTimer)
+    clearTimeout(host.idleTimer)
+    host.workers.clear()
+    for (const { port } of host.queued.splice(0)) {
+      port.close()
+    }
     if (this.host === host) {
       this.host = undefined
     }

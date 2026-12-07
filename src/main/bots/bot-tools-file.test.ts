@@ -159,7 +159,7 @@ const signedInNotion = async () => {
     folder,
     signInFolder: folder,
     otherBotFolders: [],
-    agent: 'droid'
+    agent: 'gemini'
   }
   const id = newBotToolCredentialId()
   await addBotTool(
@@ -220,7 +220,7 @@ describe('an edited tool', () => {
         transport: 'http',
         headers: [{ key: 'x-extra', value: 'one' }]
       })
-    ).rejects.toThrow('Adehone signs in to this tool')
+    ).rejects.toThrow('Synapse Lab signs in to this tool')
 
     const [after] = await readBotToolServers(folder)
     expect(after && 'credential' in after ? after.credential : null).toBe(id)
@@ -234,7 +234,7 @@ describe('an edited tool', () => {
       folder,
       signInFolder: folder,
       otherBotFolders: [],
-      agent: 'droid'
+      agent: 'gemini'
     }
     await writeBotToolServers(folder, [{ ...notion, headers: { authorization: SECRET } }])
     const [before] = await readBotToolServers(folder)

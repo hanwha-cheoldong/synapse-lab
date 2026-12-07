@@ -23,7 +23,7 @@ import { daemonSocketDirIsTrusted } from '../../../main/daemon/endpoint/publicat
 
 // Agents read these; a blip must not send them to `orca open`, which raises the window.
 const TRANSIENT_DISCONNECT_NEXT_STEPS = [
-  'Orca is usually busy or restarting: wait a few seconds, then retry. If the command changes something, first check whether it already took effect, and retry with the request ID this error names, if any.',
+  'Synapse Lab is usually busy or restarting: wait a few seconds, then retry. If the command changes something, first check whether it already took effect, and retry with the request ID this error names, if any.',
   "Do not run 'orca open' to recover. Run it only if the user asks, or if 'orca status --json' reports Orca is not running or still cannot connect after about 30 seconds of retries."
 ]
 
@@ -131,7 +131,7 @@ export async function sendRequest<TResult>(
         ok: false,
         error: new RuntimeClientError(
           'runtime_unavailable',
-          'Orca closed the connection before responding.',
+          'Synapse Lab closed the connection before responding.',
           { nextSteps: TRANSIENT_DISCONNECT_NEXT_STEPS }
         )
       })

@@ -46,7 +46,7 @@ export function getStatusPluginEndpointSource(): string[] {
     '}',
     '',
     'function resolveHookCoords() {',
-    '  // Prefer endpoint files: inherited environment coordinates become stale after Orca restarts.',
+    '  // Prefer endpoint files: inherited environment coordinates become stale after Synapse Lab restarts.',
     '  const fileEnv = readEndpointFile() || {};',
     '  return {',
     '    port: fileEnv.ORCA_AGENT_HOOK_PORT || process.env.ORCA_AGENT_HOOK_PORT,',

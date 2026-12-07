@@ -1,4 +1,5 @@
 import { Loader2 } from 'lucide-react'
+import { formatTargetDisplayVersion } from '../../../../../shared/app-display-version'
 import type {
   ChangelogData,
   LinuxPackageInstallRecovery,
@@ -68,11 +69,18 @@ export function UpdateCardStateContent({
         icon="check"
         text={
           unsupported
-            ? t(
-                'macosUpdateRequirement.settingsStatus',
-                'Orca {{version}} requires macOS {{macos}} or later. This is the latest version for this Mac.',
-                { version: unsupported.version, macos: unsupported.minimumMacosVersion }
-              )
+            ? (() => {
+                const target = formatTargetDisplayVersion(unsupported.version)
+                return t(
+                  'macosUpdateRequirement.settingsStatus',
+                  '{{brand}} {{version}} requires macOS {{macos}} or later. This is the latest version for this Mac.',
+                  {
+                    brand: target.brand,
+                    version: target.version,
+                    macos: unsupported.minimumMacosVersion
+                  }
+                )
+              })()
             : t('auto.components.UpdateCard.ea2a41adbe', "You're on the latest version.")
         }
       />
@@ -134,6 +142,7 @@ export function UpdateCardStateContent({
         version={status.version}
         requiredByTeam={status.requiredByTeam}
         requiredByOrca={status.requiredByOrca}
+        automaticInstallHeld={status.automaticInstallHeld}
         onRestart={onInstallRetry}
         onClose={onCollapse}
       />

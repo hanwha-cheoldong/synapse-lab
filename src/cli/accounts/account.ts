@@ -47,12 +47,8 @@ import {
   formatDataAccounts
 } from './account-list-format'
 import { resolveOpenCodeLoginCommand } from './opencode-account-login-command'
-import {
-  listAgentAccounts,
-  readAntigravityAccountsForList,
-  removeAgentAccount,
-  selectAgentAccount
-} from './account-selection'
+import { listAgentAccounts, removeAgentAccount, selectAgentAccount } from './account-selection'
+import { readAntigravityAccountsForList } from './antigravity-account-commands'
 import type { AntigravityAccountState } from '../../shared/agent-accounts/antigravity/antigravity-account-types'
 
 type AccountsListSnapshot = {
@@ -238,7 +234,7 @@ async function assertAccountImportSupported(
   if (!status.result.capabilities?.includes(capability)) {
     throw new RuntimeClientError(
       'incompatible_runtime',
-      'The running Orca runtime is too old to add accounts from the CLI. Update or restart Orca and try again.'
+      'The running Synapse Lab runtime is too old to add accounts from the CLI. Update or restart Synapse Lab and try again.'
     )
   }
 }

@@ -96,7 +96,7 @@ function formatVisualPaneNode(node: RuntimeTerminalVisualPaneNode, depth: number
   }
   const marker = node.active ? '* ' : '  '
   return [
-    `${indent}${marker}${node.handle}  ${node.title ?? '(untitled)'}  tab=${node.tabId} leaf=${node.leafId}`
+    `${indent}${marker}${node.handle}  ${node.paneTitle ?? node.title ?? '(untitled)'}  tab=${node.tabId} leaf=${node.leafId}`
   ]
 }
 
@@ -186,7 +186,7 @@ export function formatTerminalSend(result: { send: RuntimeTerminalSend }): strin
   }
   const prompt = result.send.prompt
   if (!prompt) {
-    return `Sent ${result.send.bytesWritten} bytes to ${result.send.handle}.`
+    return `Sent ${result.send.bytesWritten} ${result.send.bytesWritten === 1 ? 'byte' : 'bytes'} to ${result.send.handle}.`
   }
   return [
     `Prompt ${prompt.requestId} on ${result.send.handle}: ${prompt.stages.join(' -> ')}.`,
@@ -219,7 +219,7 @@ function promptObservationWarning(
   }
   if (prompt.observation === 'unsupported') {
     return prompt.provider === 'old-host'
-      ? 'this host predates durable prompt receipts. Update Orca on the execution host, and inspect the terminal before retrying an ambiguous send.'
+      ? 'this host predates durable prompt receipts. Update Synapse Lab on the execution host, and inspect the terminal before retrying an ambiguous send.'
       : 'input was accepted, but this provider cannot report delivery. Inspect the terminal before retrying.'
   }
   return null

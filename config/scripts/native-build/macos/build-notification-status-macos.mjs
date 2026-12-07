@@ -21,7 +21,7 @@ if (process.platform !== 'darwin') {
 }
 
 const args = process.argv.slice(2)
-const bundleId = readArg('--bundle-id') ?? 'com.hanwha.adehone'
+const bundleId = readArg('--bundle-id') ?? 'com.hanwha.synapselab'
 const outputPath = readArg('--output') ?? defaultOutputPath
 // Distributed apps are arm64 only; --single-arch keeps from-source dev runs on the host.
 const singleArch = args.includes('--single-arch')

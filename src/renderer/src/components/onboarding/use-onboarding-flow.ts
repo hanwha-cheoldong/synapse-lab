@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { toast } from 'sonner'
 import { getAgentCatalog } from '@/lib/agent-catalog/agent-catalog'
 import { useAppStore } from '@/store/index'
 import { useBotsEnabled } from '@/lib/bot-catalog'
@@ -12,9 +11,11 @@ import type { OnboardingState } from '../../../../shared/onboarding/onboarding-s
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 import { STEPS, stepIndexAfterCompletedStep } from './use-onboarding-flow-types'
 import { useOnboardingAgentSurface } from './use-onboarding-agent-surface'
-import { persistStep, useCloseWith, usePersistCurrentStep } from './use-onboarding-flow-persistence'
-import { resolveOnboardingSettingsHydration } from './onboarding-settings-hydration'
-import { translate } from '@/i18n/i18n'
+import { useCloseWith, usePersistCurrentStep } from './use-onboarding-flow-persistence'
+import {
+  resolveOnboardingSettingsHydration,
+  useOnboardingSettingsGate
+} from './onboarding-settings-hydration'
 import { useOnboardingYoloPermissions } from './use-onboarding-yolo-permissions'
 import { isWindowsUserAgent } from '@/app-shell/platform/user-agent-platform'
 import {
@@ -24,6 +25,7 @@ import {
   shouldSkipIntegrationsStep,
   shouldSkipWindowsTerminalStep
 } from './onboarding-flow-state'
+import { useOnboardingIntegrationsAutoAdvance } from './use-onboarding-integrations-auto-advance'
 import { useOnboardingFlowActions } from './use-onboarding-flow-actions'
 import { useOnboardingFlowTelemetry } from './use-onboarding-flow-telemetry'
 import { useOnboardingStarterBots } from './use-onboarding-starter-bots'
@@ -33,6 +35,7 @@ export function useOnboardingFlow(
   onOnboardingChange: (state: OnboardingState) => void
 ) {
   const settings = useAppStore((s) => s.settings)
+  const { isTreatment, waitingForSettings, canNavigate } = useOnboardingSettingsGate(settings)
   const updateSettingsOrThrow = useAppStore((s) => s.updateSettingsOrThrow)
   const detectedAgentIds = useAppStore((s) => s.detectedAgentIds)
   const isDetectingAgents = useAppStore((s) => s.isDetectingAgents || s.isRefreshingAgents)
@@ -169,40 +172,21 @@ export function useOnboardingFlow(
     [skipOptions]
   )
 
-  useEffect(() => {
-    if (currentStep.id !== 'integrations' || !preflightStatusChecked || !skipIntegrations) {
-      return
-    }
-    const nextIndex = getNextStepIndex(stepIndex)
-    setStepIndex(nextIndex)
-    // Why: persistence must resume at the next visible step, not bounce back through skipped optional pages.
-    const skippedThroughStepNumber = Math.max(
-      currentStep.stepNumber,
-      STEPS[nextIndex].stepNumber - 1
-    )
-    void persistStep(skippedThroughStepNumber).then(onOnboardingChange, (err) => {
-      toast.error(
-        translate(
-          'auto.components.onboarding.use.onboarding.flow.52acfbef51',
-          'Could not save progress'
-        ),
-        {
-          description: err instanceof Error ? err.message : String(err)
-        }
-      )
-    })
-  }, [
-    currentStep.id,
-    currentStep.stepNumber,
+  useOnboardingIntegrationsAutoAdvance({
+    canNavigate,
+    waitingForSettings,
+    currentStep,
     getNextStepIndex,
     onOnboardingChange,
     preflightStatusChecked,
     skipIntegrations,
-    stepIndex
-  ])
+    stepIndex,
+    setStepIndex
+  })
 
   const { consumeStepDurationMs, setLifecycleRootRef, trackTaskSourcesSnapshot } =
     useOnboardingFlowTelemetry({
+      settings,
       remappedLastCompletedStep,
       currentStep,
       paintedThemeRef,
@@ -262,6 +246,7 @@ export function useOnboardingFlow(
 
   const isFinalStep = getNextStepIndex(stepIndex) === stepIndex
   const { next, setUpLater, dismissOnboarding, back, jumpToStep } = useOnboardingFlowActions({
+    canNavigate,
     isFinalStep,
     busyLabel,
     setBusyLabel,
@@ -292,6 +277,9 @@ export function useOnboardingFlow(
 
   return {
     settings,
+    isTreatment,
+    waitingForSettings,
+    canNavigate,
     updateSettings: useAppStore((s) => s.updateSettings),
     stepIndex,
     progressSteps,

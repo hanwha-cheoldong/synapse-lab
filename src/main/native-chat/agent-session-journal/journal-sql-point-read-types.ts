@@ -37,6 +37,13 @@ import type {
 import type { JournalLatestStop } from './context-epochs/journal-stop-turn-end'
 import type { JournalSqlQueueRead, JournalSqlQueueReadResult } from './journal-sql-queued-messages'
 import type { JournalSqlItemRead, JournalSqlItemReadResult } from './journal-sql-item-reads'
+import type { JournalItemRevision } from './journal-reads'
+import type {
+  JournalFindRowsRead,
+  JournalFindRowsResult,
+  JournalFindTextsRead,
+  JournalFindTextsResult
+} from './journal-find-reads'
 import type {
   JournalAcpHistory,
   JournalAcpHistoryItems,
@@ -49,6 +56,8 @@ import type {
 export type JournalSqlPointRead = {
   sessionId: string
   operation:
+    | JournalFindRowsRead
+    | JournalFindTextsRead
     | { kind: 'mail-observation'; attempt: JournalMailAttempt }
     | {
         kind: 'fork-boundary'
@@ -63,6 +72,7 @@ export type JournalSqlPointRead = {
     | { kind: 'history-source-items'; clientMessageIds: readonly string[] }
     | { kind: 'provider-turn-in-namespace'; namespace: string; sinceFence?: number }
     | { kind: 'saved-item-ids'; itemIds: readonly string[] }
+    | { kind: 'item-revisions'; itemIds: readonly string[] }
     | JournalAcpHistoryRead
     | JournalAcpHistoryItemsRead
     | JournalAcpHistoryRowsRead
@@ -72,6 +82,7 @@ export type JournalSqlPointRead = {
     | { kind: 'status-indicators'; input: JournalStatusIndicatorRead }
     | { kind: 'status-state'; currentFence?: number | null }
     | { kind: 'usage-limit-cut' }
+    | { kind: 'usage-limit-cut-bounded'; maxRows: number }
     | { kind: 'orca-stop-cut' }
     | { kind: 'input-read'; operation: JournalInputRead }
     | { kind: 'metadata' }
@@ -97,6 +108,8 @@ export type JournalSqlPointRead = {
 }
 
 export type JournalSqlPointReadResult =
+  | JournalFindRowsResult
+  | JournalFindTextsResult
   | { kind: 'mail-observation'; observation: JournalMailObservation }
   | { kind: 'rewind-cut'; cut: JournalRewindCut | null }
   | { kind: 'fork-boundary'; boundary: JournalForkBoundary }
@@ -111,6 +124,7 @@ export type JournalSqlPointReadResult =
   | { kind: 'history-source-items'; items: AgentJournalRenderItem[] }
   | { kind: 'provider-turn-in-namespace'; present: boolean }
   | { kind: 'saved-item-ids'; itemIds: string[] }
+  | { kind: 'item-revisions'; items: JournalItemRevision[] }
   | { kind: 'acp-history'; history: JournalAcpHistory }
   | ({ kind: 'acp-history-items' } & JournalAcpHistoryItems)
   | { kind: 'acp-history-rows'; rows: JournalAcpHistoryRow[] }
@@ -120,6 +134,7 @@ export type JournalSqlPointReadResult =
   | { kind: 'status-indicators'; indicators: JournalStatusIndicators }
   | { kind: 'status-state'; status: JournalStatusState }
   | { kind: 'usage-limit-cut'; cut: HostUsageLimitCut | null }
+  | { kind: 'usage-limit-cut-bounded'; bounded: boolean; cut: HostUsageLimitCut | null }
   | { kind: 'orca-stop-cut'; cut: NativeChatOrcaStopCut | null }
   | { kind: 'input-read'; result: JournalInputReadResult }
   | {
@@ -129,6 +144,7 @@ export type JournalSqlPointReadResult =
       oldestSequence: number
       highestFence: number
       queueRevision: string
+      queueWaitingCount: number
       lastActivityAt: number
       historyOrigin: JournalReducerState['historyOrigin']
     }

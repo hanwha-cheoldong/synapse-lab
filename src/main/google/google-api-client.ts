@@ -121,7 +121,7 @@ export async function googleApi(
     const record = await refreshGoogleAccount(email, deps, true)
     if (record.status !== 'connected' || !record.accessToken) {
       throw new GoogleToolError(
-        `${record.reason ?? 'Google access ended.'} Ask your owner to reconnect ${email} in Orca.`
+        `${record.reason ?? 'Google access ended.'} Ask your owner to reconnect ${email} in Synapse Lab.`
       )
     }
     return record.accessToken
@@ -251,13 +251,13 @@ function failureSentence(
     case 'api-disabled':
       return `${readiness.detail ?? 'This Google API is turned off.'} Ask your owner to turn it on: ${readiness.enableUrl ?? googleApiEnableUrl(service, projectId)}`
     case 'needs-permission':
-      return 'Google access for this was not allowed. Ask your owner to reconnect it in Orca and allow it.'
+      return 'Google access for this was not allowed. Ask your owner to reconnect it in Synapse Lab and allow it.'
     case 'blocked-by-admin':
       return `Your owner's company Google admin blocked this: ${readiness.detail ?? ''}`.trim()
     case 'ready':
     case 'error':
       return status === 401
-        ? 'Google refused the sign-in. Ask your owner to reconnect it in Orca.'
+        ? 'Google refused the sign-in. Ask your owner to reconnect it in Synapse Lab.'
         : status === 429
           ? 'Google says too many requests right now. Wait a minute and try again.'
           : `Google refused: ${readiness.detail ?? `HTTP ${status}`}`

@@ -2,12 +2,12 @@ import { ECC_LICENSE_FILES } from './ecc-license'
 
 export const SKILL = `---
 name: electron-verification-loop
-description: Final verification of an Adehone change using the repository's gate plus diff, execution proof, security, and platform checks, with an honest report. Use before reporting done, opening a pull request, or pushing.
+description: Final verification of an Synapse Lab change using the repository's gate plus diff, execution proof, security, and platform checks, with an honest report. Use before reporting done, opening a pull request, or pushing.
 ---
 
 # Electron Verification Loop
 
-Repository paths are relative to the Adehone workspace. Read the "Checks" section of \`AGENTS.md\` now: it names the gate and wins over this skill.
+Repository paths are relative to the Synapse Lab workspace. Read the "Checks" section of \`AGENTS.md\` now: it names the gate and wins over this skill.
 
 ## Phases
 1. **Scope and diff.** Compare the diff with the done criteria and excluded scope. Look for unrelated edits, leftovers, and secrets (report location, never the value).

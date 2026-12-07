@@ -13,7 +13,7 @@ export function parseDesktopStableTag(tag) {
 
   return {
     tag,
-    adehonePrefix: match[1] ?? null,
+    synapseLabPrefix: match[1] ?? null,
     major: Number(match[2]),
     minor: Number(match[3]),
     patch: Number(match[4])

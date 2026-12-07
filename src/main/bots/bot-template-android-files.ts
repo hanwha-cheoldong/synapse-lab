@@ -7,7 +7,8 @@ export const ANDROID_DEV_DO_RULES: readonly string[] = [
   '- Before reporting done or opening a PR, run the 6-phase `android-verification-loop` (`assembleDebug`, `lintDebug`, `ktlintCheck`/`detekt`, `testDebugUnitTest`, security scan, `adb` acceptance) and `kotlin-code-review`.',
   '- Before changing WebView bridge specs, encryption, or `AndroidManifest.xml` permissions, verify backward compatibility and `android-security-webview` + `gradle-build-resolver` R8 keep rules.',
   '- On a pre-implementation review request (`--type question` for `[AND-xx]`), never edit code; check contract, DoD, and target repository against the codebase and reply via `orca orchestration reply` using the `android-planner` Review Reply format (`PASS` or `BLOCKED`).',
-  '- On an implementation request (`--type handoff`), implement and verify, then reply with the `android-planner` Completion Report format. If the same `[AND-xx]` ID and contract version arrives again, do not start duplicate work — reply with the existing progress or completion status.'
+  '- On an implementation request (`--type handoff`), implement and verify, then reply with the `android-planner` Completion Report format. If the same `[AND-xx]` ID and contract version arrives again, do not start duplicate work — reply with the existing progress or completion status.',
+  '- When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to `제품 기획` via `orca orchestration send --to "bot:제품 기획" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself.'
 ]
 
 export const ANDROID_DEV_DONT_RULES: readonly string[] = [
@@ -15,7 +16,8 @@ export const ANDROID_DEV_DONT_RULES: readonly string[] = [
   '- Never edit code on a review (`question`) request, and never merge or deploy on your own after reporting completion.',
   '- Never use `GlobalScope`, swallow `CancellationException`, add `!!` assertions, or import Android/DB/network frameworks inside `domain`.',
   '- Never bump `minSdk`/`targetSdk` in `build.gradle` or core dependency versions without explicit owner approval.',
-  '- Never commit keystores (`*.jks`), `local.properties`, or API secret keys to Git, or print sensitive values in logs.'
+  '- Never commit keystores (`*.jks`), `local.properties`, or API secret keys to Git, or print sensitive values in logs.',
+  '- Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through `제품 기획` via `orca orchestration send --to "bot:제품 기획" --type question`.'
 ]
 
 export const ANDROID_DEV_MEMORY_SEED = `# Memory

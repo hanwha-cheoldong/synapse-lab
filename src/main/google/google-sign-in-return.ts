@@ -20,7 +20,7 @@ export const GOOGLE_RETURN_PAGES = {
   signedIn: orcaCallbackOutcome({
     ok: true,
     heading: 'Signed in to Google',
-    line: 'You can close this tab and return to Orca.'
+    line: 'You can close this tab and return to Synapse Lab.'
   }),
   /** Says why, in the same words Orca and the CLI show. */
   notSignedIn: (reason: string) =>
@@ -29,7 +29,7 @@ export const GOOGLE_RETURN_PAGES = {
   cancelled: orcaCallbackOutcome({
     ok: false,
     heading: 'Google sign-in was cancelled',
-    line: 'Orca stopped waiting for this sign-in. Return to Orca to sign in again.'
+    line: 'Synapse Lab stopped waiting for this sign-in. Return to Synapse Lab to sign in again.'
   })
 } as const
 /** A tab whose sign-in ended without an account says what Orca and the CLI say: a silent stop wins over the step that failed. */

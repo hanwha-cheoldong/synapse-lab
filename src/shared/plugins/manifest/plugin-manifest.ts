@@ -25,6 +25,7 @@ import {
   pluginPanelIconEngineFloorError,
   withDrawablePluginPanelIcons
 } from './plugin-panel-icon-fallback'
+import { pluginPanelWhenHiddenWarnings } from './plugin-panel-when-hidden'
 import { formatPluginSchemaIssues } from './plugin-schema-issues'
 import { pluginApiMajorSchema } from '../workers/plugin-host-api-major'
 import {
@@ -71,7 +72,7 @@ const authorDoc = pluginFieldDoc('Who maintains the plugin.', V1)
 const enginesFields = {
   orca: orcaEngineRangeSchema.meta(
     pluginFieldDoc(
-      `Oldest Orca release this plugin runs on, as \`>=x.y.z\`. Raise it to the newest "Since" of any field you use; a format 2 manifest needs at least \`>=${NEXT}\`, because older Orca cannot read format 2.`,
+      `Oldest Synapse Lab release this plugin runs on, as \`>=x.y.z\`. Raise it to the newest "Since" of any field you use; a format 2 manifest needs at least \`>=${NEXT}\`, because older Synapse Lab cannot read format 2.`,
       V1,
       [`>=${NEXT}`]
     )
@@ -181,7 +182,7 @@ export const pluginManifestV2Object = z
     publisher: pluginIdSchema.optional().meta({
       deprecated: true,
       ...pluginFieldDoc(
-        `Deprecated: leave it out. Orca derives the publisher from where the plugin comes from, the way a Go module is named by its repository path: the repository owner for the official and community catalogs and for Git URL installs (\`acme\` for \`github.com/acme/gleam-syntax\`), and \`local\` for a folder. A value here is ignored for catalog and Git installs. Leaving it out needs \`engines.orca\` of at least \`>=${PLUGIN_DERIVED_PUBLISHER_SINCE}\`, because older Orca requires it; if you keep it for older Orca, it must equal the repository owner. Reserved owners (\`stablyai\`, \`official\`, \`anthropic\`, \`openai\`, \`github\` and any starting \`orca\`) and ids starting \`orca-\` install only from Orca's official catalog.`,
+        `Deprecated: leave it out. Synapse Lab derives the publisher from where the plugin comes from, the way a Go module is named by its repository path: the repository owner for the official and community catalogs and for Git URL installs (\`acme\` for \`github.com/acme/gleam-syntax\`), and \`local\` for a folder. A value here is ignored for catalog and Git installs. Leaving it out needs \`engines.orca\` of at least \`>=${PLUGIN_DERIVED_PUBLISHER_SINCE}\`, because older Synapse Lab requires it; if you keep it for older Synapse Lab, it must equal the repository owner. Reserved owners (\`stablyai\`, \`official\`, \`anthropic\`, \`openai\`, \`github\` and any starting \`orca\`) and ids starting \`orca-\` install only from Synapse Lab's official catalog.`,
         V1,
         ['acme']
       )
@@ -252,7 +253,24 @@ export {
   pluginCommandIdSchema
 } from './plugin-manifest-fields'
 
+export const PREFERRED_PLUGIN_MANIFEST_FILENAME = 'synapse-lab-plugin.json'
 export const PLUGIN_MANIFEST_FILENAME = 'orca-plugin.json'
+export const PLUGIN_MANIFEST_FILENAMES = [
+  PREFERRED_PLUGIN_MANIFEST_FILENAME,
+  PLUGIN_MANIFEST_FILENAME
+] as const
+
+export type PluginManifestFilename = (typeof PLUGIN_MANIFEST_FILENAMES)[number]
+
+export function isPluginManifestFilename(fileName: string): fileName is PluginManifestFilename {
+  return PLUGIN_MANIFEST_FILENAMES.some((candidate) => candidate === fileName)
+}
+
+export function selectPluginManifestFilename(
+  isPresent: (fileName: PluginManifestFilename) => boolean
+): PluginManifestFilename | null {
+  return PLUGIN_MANIFEST_FILENAMES.find(isPresent) ?? null
+}
 
 /** Canonical install identity: `<publisher>.<id>` (also the install dir name). The publisher
  *  must be the derived one, never the file's own. */
@@ -269,7 +287,12 @@ function parseWith(schema: typeof pluginManifestSchema, raw: unknown): PluginMan
   const parsed = schema.safeParse(drawable.raw)
   if (parsed.success) {
     // Why unique: panels sharing a title and an icon problem would repeat the same line.
-    const warnings = [...new Set(drawable.warnings)]
+    const warnings = [
+      ...new Set([
+        ...drawable.warnings,
+        ...pluginPanelWhenHiddenWarnings(parsed.data.contributes.panels)
+      ])
+    ]
     return { ok: true, manifest: parsed.data, ...(warnings.length > 0 ? { warnings } : {}) }
   }
   return { ok: false, error: formatPluginSchemaIssues(parsed.error.issues, raw) }

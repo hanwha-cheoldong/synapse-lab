@@ -33,13 +33,13 @@ public struct PermissionWindowCopy: Equatable, Sendable {
     }
 
     private static let english = PermissionWindowCopy(
-        windowTitle: "Enable Adehone Computer Use",
+        windowTitle: "Enable Synapse Lab Computer Use",
         checkingTitle: "Checking Computer Use",
         readyTitle: "Computer Use is Ready",
-        enableTitle: "Enable Adehone Computer Use",
+        enableTitle: "Enable Synapse Lab Computer Use",
         checkingSubtitle: "Checking Accessibility and Screenshots.",
-        readySubtitle: "Adehone can use local apps when you ask.",
-        permissionSubtitle: "Grant permissions so Adehone can use apps when you ask.",
+        readySubtitle: "Synapse Lab can use local apps when you ask.",
+        permissionSubtitle: "Grant permissions so Synapse Lab can use apps when you ask.",
         accessibilityTitle: "Accessibility",
         accessibilityDetail: "Read and control app interfaces",
         screenshotsTitle: "Screenshots",
@@ -47,20 +47,20 @@ public struct PermissionWindowCopy: Equatable, Sendable {
         screenRecordingDescription: "Screen Recording",
         allowButton: "Allow",
         doneButton: "Done",
-        dragWindowTitle: "Drag Adehone Computer Use",
-        dragAccessibilityInstruction: "Drag Adehone Computer Use into the list above to allow Accessibility.",
-        dragScreenshotsInstruction: "Drag Adehone Computer Use into the list above to allow Screenshots.",
+        dragWindowTitle: "Drag Synapse Lab Computer Use",
+        dragAccessibilityInstruction: "Drag Synapse Lab Computer Use into the list above to allow Accessibility.",
+        dragScreenshotsInstruction: "Drag Synapse Lab Computer Use into the list above to allow Screenshots.",
         closeButtonDescription: "Close"
     )
 
     private static let chinese = PermissionWindowCopy(
-        windowTitle: "启用 Adehone 计算机使用功能",
+        windowTitle: "启用 Synapse Lab 计算机使用功能",
         checkingTitle: "正在检查计算机使用权限",
         readyTitle: "计算机使用功能已就绪",
-        enableTitle: "启用 Adehone 计算机使用功能",
+        enableTitle: "启用 Synapse Lab 计算机使用功能",
         checkingSubtitle: "正在检查辅助功能和屏幕截图权限",
-        readySubtitle: "当你提出要求时，Adehone 可以使用本地应用",
-        permissionSubtitle: "授予权限，以便 Adehone 在你提出要求时使用应用",
+        readySubtitle: "当你提出要求时，Synapse Lab 可以使用本地应用",
+        permissionSubtitle: "授予权限，以便 Synapse Lab 在你提出要求时使用应用",
         accessibilityTitle: "辅助功能",
         accessibilityDetail: "读取并控制应用界面",
         screenshotsTitle: "屏幕截图",
@@ -68,9 +68,9 @@ public struct PermissionWindowCopy: Equatable, Sendable {
         screenRecordingDescription: "屏幕录制",
         allowButton: "允许",
         doneButton: "完成",
-        dragWindowTitle: "拖入 Adehone Computer Use",
-        dragAccessibilityInstruction: "将 Adehone Computer Use 拖入上方列表以允许辅助功能",
-        dragScreenshotsInstruction: "将 Adehone Computer Use 拖入上方列表以允许屏幕截图",
+        dragWindowTitle: "拖入 Synapse Lab Computer Use",
+        dragAccessibilityInstruction: "将 Synapse Lab Computer Use 拖入上方列表以允许辅助功能",
+        dragScreenshotsInstruction: "将 Synapse Lab Computer Use 拖入上方列表以允许屏幕截图",
         closeButtonDescription: "关闭"
     )
 

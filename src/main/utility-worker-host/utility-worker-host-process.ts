@@ -1,10 +1,7 @@
 import type { MessagePortMain, UtilityProcess } from 'electron'
 import type { CrashReportBreadcrumbData } from '../../shared/crash-reporting/crash-reporting'
-import { recordDurableCrashBreadcrumb } from '../crash-reporting/breadcrumbs/durable-crash-breadcrumb'
 import type { HostedWorker } from './hosted-worker'
-import { utilityWorkerHeapData } from './utility-worker-heap-report'
 import type {
-  HostedWorkerThread,
   UtilityWorkerHeapReport,
   UtilityWorkerHostRequest
 } from './utility-worker-host-protocol'
@@ -17,6 +14,8 @@ export type Host = {
   workers: Map<number, HostedWorker>
   readyTimer: ReturnType<typeof setTimeout>
   idleTimer?: ReturnType<typeof setTimeout>
+  pendingAcks: number[]
+  ackImmediate?: ReturnType<typeof setImmediate>
   retired: boolean
   /** Its loss is counted once, by whichever of port close or process exit main hears first. */
   lossCounted: boolean
@@ -36,54 +35,29 @@ export function stopChild(host: Host): void {
   }
 }
 
-export function retireHost(host: Host): void {
-  host.retired = true
-  clearTimeout(host.readyTimer)
-  clearTimeout(host.idleTimer)
-  host.workers.clear()
-  for (const { port } of host.queued.splice(0)) {
-    port.close()
+/** Coalesce reply acks per event-loop turn on the process channel. */
+export function queueHostAck(host: Host, seq: number): void {
+  if (host.retired) {
+    return
+  }
+  host.pendingAcks.push(seq)
+  if (!host.ackImmediate) {
+    host.ackImmediate = setImmediate(() => flushHostAcks(host))
   }
 }
 
-export function recordHostExitedBreadcrumb(
-  serviceName: string,
-  host: Host,
-  code: number,
-  workers: readonly HostedWorker[],
-  fallbackExitContext?: (workers: readonly HostedWorkerThread[]) => CrashReportBreadcrumbData
-): void {
-  const data: CrashReportBreadcrumbData = {
-    serviceName,
-    code,
-    workers: workers.length,
-    ...utilityWorkerHeapData(host.heap, workers)
+export function flushHostAcks(host: Host): void {
+  if (host.ackImmediate) {
+    clearImmediate(host.ackImmediate)
+    host.ackImmediate = undefined
   }
-  workers.forEach((worker, index) => {
-    data[`w${index}_role`] = worker.spawn.name
-    data[`w${index}_lastReply`] = worker.lastReplyType
-    data[`w${index}_receivedMB`] = Math.round(worker.receivedBytes / 2 ** 20)
-  })
-  // Before the workers fail, which ends what their owners were waiting on.
-  Object.assign(data, host.exitContext ?? fallbackExitContext?.(workers))
-  recordDurableCrashBreadcrumb('utility_worker_host_exited', data)
-}
-
-export function recordWorkerOutOfMemoryBreadcrumb(
-  serviceName: string,
-  host: Host,
-  worker: HostedWorker,
-  code?: string,
-  exitContext?: (workers: readonly HostedWorkerThread[]) => CrashReportBreadcrumbData
-): void {
-  recordDurableCrashBreadcrumb('worker_thread_failed', {
-    serviceName,
-    role: worker.spawn.name,
-    code: code ?? 'ERR_WORKER_OUT_OF_MEMORY',
-    lastReply: worker.lastReplyType,
-    receivedMB: Math.round(worker.receivedBytes / 2 ** 20),
-    ...utilityWorkerHeapData(host.heap, [worker]),
-    // Before the worker fails, which ends what its owner was waiting on.
-    ...exitContext?.([worker])
-  })
+  if (host.pendingAcks.length === 0) {
+    return
+  }
+  const seqs = host.pendingAcks.splice(0)
+  try {
+    host.child.postMessage({ type: 'ack', seqs } satisfies UtilityWorkerHostRequest)
+  } catch {
+    // The host is exiting; its budget goes with it.
+  }
 }

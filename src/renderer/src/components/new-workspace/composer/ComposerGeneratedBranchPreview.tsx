@@ -61,7 +61,7 @@ export function ComposerTypedBranchNameError({
   )
 }
 
-/** The type picker and the expected name of a branch Adehone generates on the workspace host. */
+/** The type picker and the expected name of a branch Synapse Lab generates on the workspace host. */
 export function ComposerGeneratedBranchPreview({
   repoId,
   executionHostId,
@@ -156,4 +156,39 @@ export function ComposerGeneratedBranchPreview({
       ) : null}
     </div>
   )
+}
+
+/** What the composer says about the branch it will create: a typed name's problem, the typed name
+ *  when its row is hidden, or the generated name's preview. */
+export function ComposerBranchNameNotes({
+  showBranchRow,
+  branchNameOverride,
+  repoId,
+  executionHostId,
+  generatedBranch
+}: {
+  showBranchRow: boolean
+  branchNameOverride: string | null | undefined
+  repoId: string | null | undefined
+  executionHostId: ExecutionHostId | null | undefined
+  generatedBranch: ComposerGeneratedBranch | undefined
+}): React.JSX.Element | null {
+  const t = useTranslate()
+  if (branchNameOverride) {
+    return showBranchRow ? (
+      <ComposerTypedBranchNameError branchName={branchNameOverride} />
+    ) : (
+      <p className="text-xs text-muted-foreground">
+        {t('auto.components.NewWorkspaceComposerCard.branchName', 'Branch name')}:{' '}
+        <span className="font-mono break-all text-foreground">{branchNameOverride}</span>
+      </p>
+    )
+  }
+  return generatedBranch && repoId ? (
+    <ComposerGeneratedBranchPreview
+      repoId={repoId}
+      executionHostId={executionHostId}
+      generatedBranch={generatedBranch}
+    />
+  ) : null
 }

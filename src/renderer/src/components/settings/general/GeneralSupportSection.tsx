@@ -10,3 +10,7 @@ export function GeneralSupportSection(
 ): React.JSX.Element | null {
   return null
 }
+
+export function GeneralSupportStarAction(): React.JSX.Element | null {
+  return null
+}

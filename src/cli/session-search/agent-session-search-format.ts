@@ -42,7 +42,13 @@ function formatTruncation(truncated: SessionSearchResults['truncated']): string[
     ...(truncated.freshness
       ? ['freshness wait timed out; these results come from the index as it stood']
       : []),
-    ...(truncated.snippets > 0 ? [`${truncated.snippets} snippets were shortened`] : [])
+    ...(truncated.snippets > 0
+      ? [
+          truncated.snippets === 1
+            ? '1 snippet was shortened'
+            : `${truncated.snippets} snippets were shortened`
+        ]
+      : [])
   ]
 }
 
@@ -68,7 +74,7 @@ function formatUnavailable(
     return 'Session search is off on this host.'
   }
   if (reason === 'unsupported-agent') {
-    return 'This host does not support history search for the selected agent. Update Orca on that host or select another agent.'
+    return 'This host does not support history search for the selected agent. Update Synapse Lab on that host or select another agent.'
   }
   // Only hand-built requests can select an unknown identity; the CLI scopes by path.
   if (reason === 'scope-unknown') {
@@ -79,7 +85,7 @@ function formatUnavailable(
   }
   return [
     'This host runs no session search service.',
-    'An Orca host older than session search answers the same way; update it and try again.'
+    'An Synapse Lab host older than session search answers the same way; update it and try again.'
   ].join('\n')
 }
 

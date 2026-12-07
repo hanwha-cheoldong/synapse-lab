@@ -43,7 +43,7 @@
       "errors": {
         "ownerSilent": "Устройство, на котором был начат этот вход, перестало отвечать.",
         "superseded": "Вход прерван из-за смены учётной записи на этом сервере. Начните заново.",
-        "noPrompt": "Команда входа на сервере не показала ссылку для входа в течение минуты. Обновите Adehone на сервере и повторите попытку.",
+        "noPrompt": "Команда входа на сервере не показала ссылку для входа в течение минуты. Обновите Synapse Lab на сервере и повторите попытку.",
         "failed": "Не удалось войти. Повторите попытку."
       },
       "starting": "Начало входа на {{host}}…",
@@ -71,7 +71,7 @@
       "missingResumeId": "У этой сессии нет идентификатора для продолжения.",
       "noSearchResults": "По вашему запросу сессий не найдено.",
       "noSessions": "Нет сессий агентов",
-      "placeholder": "Поиск сессий, repo:, path:",
+      "placeholder": "Поиск",
       "project": "Проект",
       "refreshSessions": "Обновить список сессий агентов",
       "resumeFailed": "Не удалось продолжить сессию.",
@@ -142,7 +142,8 @@
       "activeLabel": "Фильтр и сортировка, активно: {{count}}",
       "reset": "Сбросить",
       "done": "Готово",
-      "sortBy": "Сортировать по"
+      "sortBy": "Сортировать по",
+      "scope": "Источник сессий"
     },
     "actions": {
       "resume": "Продолжить"
@@ -165,7 +166,7 @@
       "stepProgress": "Шаг {{step}} из {{total}}"
     },
     "notifications": {
-      "description": "Получайте уведомления от агентов, даже когда приложение закрыто. Они доставляются через сервис push-уведомлений Adehone и службы Apple или Google."
+      "description": "Получайте уведомления от агентов, даже когда приложение закрыто. Они доставляются через сервис push-уведомлений Synapse Lab и службы Apple или Google."
     },
     "pair": {
       "backToHome": "На главный экран",
@@ -183,20 +184,20 @@
     "pairScan": {
       "connecting": "Подключение…",
       "invalidPairingCode": "Неверный код сопряжения — скопируйте его с компьютера и вставьте ещё раз",
-      "invalidQrCode": "Неверный QR-код Adehone",
+      "invalidQrCode": "Неверный QR-код Synapse Lab",
       "openSettings": "Открыть настройки",
       "pairingFailed": "Не удалось выполнить сопряжение: {{error}}",
       "pasteCodeMessage": "Скопируйте код, показанный под QR-кодом на компьютере.",
       "pasteCodePlaceholder": "orca://pair?code=... или вставьте код",
       "pasteCodeTitle": "Вставить код сопряжения",
-      "runtimeAccessLink": "Эта ссылка предназначена для другого приложения Adehone. Отсканируйте код в «Настройки → Мобильный доступ» на компьютере или выполните orca pair --mobile на сервере.",
+      "runtimeAccessLink": "Эта ссылка предназначена для другого приложения Synapse Lab. Отсканируйте код в «Настройки → Мобильный доступ» на компьютере или выполните orca pair --mobile на сервере.",
       "couldNotPair": "Не удалось выполнить сопряжение",
       "pasteCode": "Вставить код",
       "retry": "Повторить попытку",
       "cameraOff": "Камера выключена",
       "allowCameraOrPaste": "Разрешите доступ к камере для сканирования или вставьте код.",
       "allowCamera": "Разрешить доступ к камере",
-      "pointAtCode": "Наведите камеру на код в Adehone на компьютере",
+      "pointAtCode": "Наведите камеру на код в Synapse Lab на компьютере",
       "scanCode": "Сканировать код",
       "downloadCodeScanned": "Это код для скачивания. Отсканируйте код сопряжения в разделе «Настройки → Мобильный доступ» на компьютере."
     },
@@ -229,7 +230,7 @@
       "weightMedium": "Средний",
       "fontPickerTitle": "Шрифт терминала",
       "fontsOnDevice": "На этом устройстве",
-      "fontsIncluded": "Входят в Adehone",
+      "fontsIncluded": "Входят в Synapse Lab",
       "systemMono": "Системный моноширинный",
       "defaultFont": "По умолчанию",
       "resetFont": "Сбросить настройки шрифта",
@@ -250,15 +251,15 @@
   },
   "appMove": {
     "play": {
-      "title": "Adehone теперь в Google Play",
+      "title": "Synapse Lab теперь в Google Play",
       "description": "Это приложение продолжит работать, но обновления теперь выходят в Google Play. Переход займёт несколько минут.",
-      "installTitle": "Установите Adehone из Google Play",
+      "installTitle": "Установите Synapse Lab из Google Play",
       "installDescription": "Это можно сделать прямо сейчас, где бы вы ни были.",
       "openGooglePlay": "Открыть Google Play",
       "cantUseGooglePlay": "Я не могу пользоваться Google Play"
     },
     "download": {
-      "title": "Новое приложение Adehone",
+      "title": "Новое приложение Synapse Lab",
       "description": "Это приложение продолжит работать, но обновления и исправления безопасности теперь выходят в новом приложении. Переход займёт несколько минут.",
       "installTitle": "Скачайте новое приложение",
       "installDescription": "Если телефон спросит, разрешите браузеру устанавливать приложения.",
@@ -267,7 +268,7 @@
       "keepThisVersionNote": "Вы не будете получать исправления безопасности. Мы напомним через неделю."
     },
     "pairTitle": "Подключите его к компьютеру",
-    "pairDescription": "В Adehone на компьютере откройте «Настройки» → «Мобильный доступ» и отсканируйте код.",
+    "pairDescription": "В Synapse Lab на компьютере откройте «Настройки» → «Мобильный доступ» и отсканируйте код.",
     "deleteTitle": "Удалите это приложение",
     "deleteDescription": "Когда в новом приложении появятся ваши агенты. А до тех пор пользуйтесь этим.",
     "dataKept": "Ваши агенты, чаты и рабочие пространства хранятся на компьютере, поэтому вы увидите их все в новом приложении.",
@@ -313,17 +314,17 @@
       "connectionNotSecure": "Соединение не защищено",
       "certificateNameMismatch": "Сертификат не соответствует имени {{value0}}.",
       "certificateDateInvalid": "Сертификат для {{value0}} недействителен на текущую дату и время.",
-      "certificateAuthorityInvalid": "Adehone не доверяет центру, выдавшему сертификат для {{value0}}.",
-      "certificateVerificationFailed": "Adehone не смогла проверить сертификат для {{value0}}.",
+      "certificateAuthorityInvalid": "Synapse Lab не доверяет центру, выдавшему сертификат для {{value0}}.",
+      "certificateVerificationFailed": "Synapse Lab не смогла проверить сертификат для {{value0}}.",
       "proceedUnsafe": "Всё равно продолжить (небезопасно)",
       "connecting": "Подключение…",
       "certificateChallengeExpired": "Срок действия этого подтверждения сертификата истёк. Повторите загрузку страницы, чтобы запросить новое.",
       "certificateChallengeChanged": "Запрос сертификата изменился. Повторите загрузку страницы и просмотрите новое предупреждение.",
-      "certificateProceedFailed": "Adehone не смогла подтвердить сертификат. Загрузите страницу снова и повторите попытку.",
+      "certificateProceedFailed": "Synapse Lab не смогла подтвердить сертификат. Загрузите страницу снова и повторите попытку.",
       "certificateChallengeUnavailable": "Этот запрос сертификата больше недоступен. Загрузите страницу снова, чтобы создать новый."
     },
     "stream": {
-      "updateApp": "Обновите приложение Adehone, чтобы транслировать сюда вкладки браузера.",
+      "updateApp": "Обновите приложение Synapse Lab, чтобы транслировать сюда вкладки браузера.",
       "hostCannotStream": "Этот сервер не может транслировать сюда вкладки браузера.",
       "checking": "Проверяем, поддерживает ли браузер на компьютере трансляцию.",
       "pageUnavailable": "Страница браузера пока недоступна.",
@@ -338,26 +339,26 @@
       "ask": {
         "camera": "Использовать камеру",
         "microphone": "Использовать микрофон",
-        "location": "Определять ваше местоположение",
+        "location": "Определять местоположение компьютера",
         "notifications": "Показывать уведомления",
         "clipboard": "Читать текст и изображения из буфера обмена",
-        "midi": "Использовать ваши устройства MIDI",
-        "windowManagement": "Управлять окнами на всех дисплеях",
-        "idleDetection": "Определять, когда вы активно используете устройство",
-        "localNetwork": "Получать доступ к приложениям на этом устройстве и устройствам в локальной сети"
+        "midi": "Использовать подключённые MIDI-устройства",
+        "windowManagement": "Управлять окнами на всех подключённых экранах",
+        "idleDetection": "Определять, когда кто-то активно пользуется компьютером",
+        "localNetwork": "Обращаться к приложениям компьютера и устройствам в его локальной сети"
       },
-      "fileTitle": "Этот файл запрашивает разрешение:",
-      "permissionTitle": "{{site}} запрашивает разрешение:",
+      "fileTitle": "На компьютере-хосте эти разрешения действуют для всех локальных файлов в этом браузере",
+      "permissionTitle": "На компьютере, где запущена эта страница, сайт {{site}} хочет:",
       "block": "Блокировать",
       "allow": "Разрешить",
       "signInTitle": "Войти",
       "signInDescription": "{{origin}} запрашивает имя пользователя и пароль.",
-      "signInInsecure": "Подключение к этому сайту не защищено.",
+      "signInInsecure": "Соединение между компьютером, где запущена эта страница, и этим сайтом не зашифровано.",
       "signInRetry": "Неверное имя пользователя или пароль.",
       "signIn": "Войти",
-      "openLinkTitle": "Открыть эту ссылку {{scheme}}?",
-      "openLinkDescription": "{{origin}} хочет открыть другое приложение.",
-      "openLinkAnonymous": "Страница браузера хочет открыть другое приложение.",
+      "openLinkTitle": "Открыть ссылку {{scheme}} на этом устройстве?",
+      "openLinkDescription": "{{origin}} хочет открыть другое приложение на этом устройстве.",
+      "openLinkAnonymous": "Страница в браузере хочет открыть другое приложение на этом устройстве.",
       "openLink": "Открыть ссылку",
       "username": "Имя пользователя",
       "password": "Пароль",
@@ -366,8 +367,8 @@
       "openFailed": "Не удалось открыть приложение для этой ссылки {{scheme}}."
     },
     "clientHost": {
-      "openOnNamed": "Открыть на {{device}}",
-      "openOn": "Открыть на другом компьютере",
+      "openOnNamed": "Отображается на {{device}}",
+      "openOn": "Отображается на другом компьютере",
       "offlineNamed": "{{device}} не в сети",
       "offline": "Компьютер, на котором открыта эта страница, не в сети"
     }
@@ -392,7 +393,8 @@
       "asked": "Вопрос:",
       "awaiting": "Ждёт вашего ответа:",
       "awaitingUnnamed": "Ждёт вашего ответа",
-      "questionCount": "Вопросов: {{value0}}"
+      "questionCount": "Вопросов: {{value0}}",
+      "waitingForYou": "Ожидает вашего ответа"
     },
     "composer": {
       "addToMessage": "Добавить к сообщению",
@@ -433,6 +435,8 @@
     "hostStatus": {
       "continuedOutside": "Разговор продолжен вне этого чата.",
       "continuedOutsideRewound": "Разговор продолжен вне этого чата. Предыдущие ответы выше больше не входят в его историю.",
+      "antigravityOutdated": "Версия Antigravity CLI ниже 1.5.15. Фоновый субагент может быть остановлен, когда этот чат простаивает, а завершённая фоновая команда может не отображаться до вашего следующего сообщения. Выполните \"agy update\" и начните новый чат.",
+      "antigravityUpdated": "Antigravity CLI обновлён. Начните новый чат, чтобы использовать новую версию.",
       "historyItemTooLarge": "Эта часть чата слишком велика для отображения.",
       "historyRepaired": "Часть истории этого чата не удалось загрузить."
     },
@@ -446,7 +450,8 @@
       "copyFailed": "Не удалось скопировать",
       "copyMessage": "Копировать сообщение",
       "selectText": "Выделить текст",
-      "rewind": "Вернуться к этому сообщению"
+      "rewind": "Вернуться к этому сообщению",
+      "title": "Сообщение"
     },
     "nativeChatImageViewer": {
       "closeImage": "Закрыть изображение",
@@ -459,14 +464,13 @@
       "copyFailed": "Не удалось скопировать изображение",
       "saveFailed": "Не удалось сохранить изображение",
       "shareFailed": "Не удалось поделиться изображением",
-      "photosAccessDenied": "Разрешите Adehone добавлять фото в Настройках",
+      "photosAccessDenied": "Разрешите Synapse Lab добавлять фото в Настройках",
       "imageTooLarge": "Изображение слишком большое",
       "previousImage": "Предыдущее изображение",
       "nextImage": "Следующее изображение"
     },
     "nativeChatProse": {
       "attachedImage": "Прикреплённое изображение",
-      "image": "изображение",
       "openImageHint": "Открывает изображение в полном размере"
     },
     "nativeChatToolLine": {
@@ -509,6 +513,10 @@
       "defaultTitle": "Визуализация",
       "openFullscreen": "Открыть «{{title}}» на весь экран",
       "retryHint": "Повторяет попытку загрузки",
+      "imageNotFound": "Изображение не найдено",
+      "imageNotAnImage": "Это не файл изображения",
+      "imageTooLarge": "Изображение слишком большое",
+      "imageUnavailable": "Изображение недоступно",
       "unavailable": "Визуализация недоступна"
     },
     "notice": {
@@ -521,6 +529,7 @@
       "safetyReview": "{{agent}} сообщил о предупреждении проверки безопасности. Подробнее.",
       "truncatedResponse": "Ответ поставщика обрезан (исходный размер: {{bytes}} байт).",
       "accountSwitch": "Текущий ответ завершится под учётной записью {{from}}. Для следующего сообщения будет использоваться {{to}}.",
+      "antigravityNativeAccountChanged": "Локальная учётная запись Antigravity изменилась. Перед запуском agy снова выберите учётную запись в разделе «Учётные записи».",
       "accountNotMoved": "Не удалось перенести этот чат в учётную запись {{to}}: {{reason}}",
       "modelFallback": "Claude переключил модель: {{from}} → {{to}}.",
       "signIn": "Войти",
@@ -530,7 +539,11 @@
       "autoReviewDenied": "Автоматическая проверка {{agent}} отклонила: {{action}}",
       "notSignedIn": "Вход в {{agent}} не выполнен.",
       "signInAccountHint": "Повторно входит в этот аккаунт на компьютере, где работает этот чат",
-      "signedInSendAgain": "Вход выполнен. Отправьте снова."
+      "signedInSendAgain": "Вход выполнен. Отправьте снова.",
+      "compactionTokens": "{{before}} → {{after}} токенов",
+      "compactionTokensBefore": "было {{before}} токенов",
+      "compactionTokensAfter": "сейчас {{after}} токенов",
+      "idleCompaction": "Контекст сжат в простое"
     },
     "ciResultLine": {
       "failingLead": "CI с ошибками в",
@@ -539,11 +552,13 @@
     },
     "orcaStop": {
       "canContinue": "Вы можете продолжить этот разговор.",
-      "crash": "Во время ответа Adehone на {{machine}} неожиданно завершилась.",
-      "quit": "Во время ответа Adehone на {{machine}} была закрыта.",
-      "remote": "Во время ответа Adehone на {{machine}} остановилась.",
+      "crash": "Во время ответа Synapse Lab на {{machine}} неожиданно завершилась.",
+      "quit": "Во время ответа Synapse Lab на {{machine}} была закрыта.",
+      "reboot": "{{machine}} перезагрузился во время этого ответа.",
+      "rebootUnnamed": "Удалённый сервер перезагрузился во время этого ответа.",
+      "remote": "Во время ответа Synapse Lab на {{machine}} остановилась.",
       "unnamedServer": "удалённом сервере",
-      "update": "Во время ответа Adehone на {{machine}} перезапустилась для обновления."
+      "update": "Во время ответа Synapse Lab на {{machine}} перезапустилась для обновления."
     },
     "interruptedContinue": {
       "failed": "Не удалось продолжить чат. Повторите попытку или отправьте сообщение.",
@@ -554,12 +569,16 @@
     },
     "permission": {
       "needsAccessTo": "Требуется доступ: ",
-      "newerVersionRequired": "Для этого запроса нужна более новая версия Adehone.",
+      "newerVersionRequired": "Для этого запроса нужна более новая версия Synapse Lab.",
       "planFile": "Файл плана: {{filePath}}",
       "reason": "Причина: "
     },
     "promptCard": {
       "answerInTerminal": "Ответить в терминале",
+      "asks": "{{name}} спрашивает",
+      "queue": "{{position}} из {{total}}",
+      "queueLabel": "В очереди: {{position}} из {{total}}",
+      "stop": "Остановить",
       "terminalExplanation": "Ответьте на этот вопрос OMP в терминале."
     },
     "promptStrip": {
@@ -568,11 +587,6 @@
     "queuedMessages": {
       "deleteAll": "Удалить все",
       "editMessage": "Изменить сообщение",
-      "showLess": "Показать меньше",
-      "moreCount_one": "Ещё {{count}}",
-      "moreCount_other": "Ещё {{count}}",
-      "moreCount_few": "Ещё {{count}}",
-      "moreCount_many": "Ещё {{count}}",
       "deleteMessage": "Удалить сообщение",
       "queuedCount_one": "{{count}} сообщение в очереди",
       "queuedCount_other": "{{count}} сообщения в очереди",
@@ -582,14 +596,15 @@
       "pausedState": "Приостановлено",
       "queuedState": "В очереди",
       "resume": "Продолжить",
-      "resumeSending": "Возобновить отправку сообщений из очереди"
+      "resumeSending": "Возобновить отправку сообщений из очереди",
+      "sendAll": "Отправить всё"
     },
     "offlineQueue": {
       "failed": "Не отправлено — нажмите «Отправить», чтобы повторить",
       "waitingFor": "Отправится, когда {{host}} снова будет на связи",
       "waiting": "Отправится, когда компьютер снова будет на связи",
       "behind": "Ожидает — предыдущее сообщение требует внимания",
-      "closed": "Не отправлено до закрытия Adehone"
+      "closed": "Не отправлено до закрытия Synapse Lab"
     },
     "receipt": {
       "cancelled": "Отменено",
@@ -633,6 +648,7 @@
       "speed": "Скорость",
       "standard": "Стандартный",
       "thinking": "Обдумывание",
+      "noEffortLevels": "Нет доступных уровней усилия",
       "toggleOption": "Переключить {{value0}}",
       "ultra": "Предельный",
       "xhigh": "Очень высокий",
@@ -846,6 +862,7 @@
       "hoursMinutesSeconds": "{{hours}} ч {{minutes}} мин {{seconds}} с",
       "interruptedAfter": "Прервано через {{value0}}",
       "minutesSeconds": "{{minutes}} мин {{seconds}} с",
+      "waitingFor": "Ожидание ответа от {{agent}}…",
       "queueAfterStop": "Добавить сообщение в очередь для обработки после остановки",
       "responding": "Агент отвечает",
       "seconds_few": "{{count}} с",
@@ -858,7 +875,16 @@
       "toggleDetails": "Показать или скрыть подробности ответа",
       "workedFor": "Работал {{value0}}",
       "working": "Работает…",
-      "workingFor": "Работает {{value0}}"
+      "workingFor": "Работает {{value0}}",
+      "compacting": "Сжатие контекста…",
+      "rateLimitedRetryingInAttempts": "Превышен лимит запросов · повтор через {{duration}} ({{attempt}}/{{maxAttempts}})",
+      "rateLimitedRetryingIn": "Превышен лимит запросов · повтор через {{duration}}",
+      "rateLimitedRetryingAttempts": "Превышен лимит запросов · повтор ({{attempt}}/{{maxAttempts}})",
+      "rateLimitedRetrying": "Превышен лимит запросов · повтор",
+      "serverBusyRetryingInAttempts": "Сервер занят · повтор через {{duration}} ({{attempt}}/{{maxAttempts}})",
+      "serverBusyRetryingIn": "Сервер занят · повтор через {{duration}}",
+      "serverBusyRetryingAttempts": "Сервер занят · повтор ({{attempt}}/{{maxAttempts}})",
+      "serverBusyRetrying": "Сервер занят · повтор"
     },
     "usageLimit": {
       "reached": "{{agent}} достиг лимита использования.",
@@ -875,12 +901,13 @@
       "autoContinueCancel": "Не продолжать",
       "statusResetAt": "Сброшено в {{time}}",
       "statusResetsAt": "Сброс в {{time}}",
-      "statusContinuesShortly": "Adehone скоро продолжит",
-      "statusContinuesThen": "Adehone продолжит тогда",
-      "statusWontContinue": "Adehone не продолжит автоматически"
+      "statusContinuesShortly": "Synapse Lab скоро продолжит",
+      "statusContinuesThen": "Synapse Lab продолжит тогда",
+      "statusWontContinue": "Synapse Lab не продолжит автоматически"
     },
     "useImageUpload": {
       "attachFailed": "Не удалось прикрепить",
+      "imageCountLimit": "В одном сообщении можно прикрепить до {{max}} изображений. Удалите другие изображения или разделите снимок экрана.",
       "disconnected": "Не удалось прикрепить (нет соединения)",
       "imageTooLarge": "Изображение слишком большое для прикрепления",
       "permissionDenied": "Нет доступа к фото"
@@ -942,10 +969,10 @@
       "historyLimit": "Разговор слишком длинный для возврата. Ничего не изменилось.",
       "providerRefused": "Агент не смог вернуться к этому сообщению.",
       "proofMismatch": "История агента не совпала с этим чатом. Проверьте разговор перед продолжением.",
-      "outcomeUnknown": "Не удалось подтвердить возврат к предыдущему сообщению. Adehone проверит состояние перед отправкой следующего сообщения.",
+      "outcomeUnknown": "Не удалось подтвердить возврат к предыдущему сообщению. Synapse Lab проверит состояние перед отправкой следующего сообщения.",
       "refused": "Не удалось вернуться к этому сообщению. Проверьте разговор перед продолжением.",
       "unavailable": "Дождитесь подключения чата.",
-      "outcomeUnknownReturned": "Не удалось подтвердить возврат к этому сообщению. Ваш текст снова в поле ввода. Adehone проверит разговор перед отправкой следующего сообщения.",
+      "outcomeUnknownReturned": "Не удалось подтвердить возврат к этому сообщению. Ваш текст снова в поле ввода. Synapse Lab проверит разговор перед отправкой следующего сообщения.",
       "timeout": "После возврата к сообщению чат не обновился. Откройте его заново, чтобы увидеть актуальную историю.",
       "pending": "Дождитесь возврата к предыдущему сообщению."
     },
@@ -962,6 +989,7 @@
       "hint": "Добавляет выделенный текст в сообщение как цитату"
     },
     "messageTime": {
+      "today": "Сегодня {{time}}",
       "yesterday": "Вчера {{time}}"
     },
     "mcp": {
@@ -1023,16 +1051,19 @@
       "pasteHint": "Когда браузер откроет страницу, которая не загрузится, скопируйте её адрес и вставьте здесь.",
       "manage": "Управлять серверами MCP",
       "stillFailing": "После переподключения ошибка не исчезла.",
-      "needsNewerOrca": "Обновите Adehone на {{host}}, чтобы управлять здесь серверами MCP."
+      "needsNewerOrca": "Обновите Synapse Lab на {{host}}, чтобы управлять здесь серверами MCP.",
+      "pasteHintCopyLink": "Не удалось автоматически открыть браузер. Нажмите «Копировать ссылку», откройте её в браузере, затем вставьте сюда итоговый адрес."
     },
     "restartNote": {
-      "continued": "Adehone попросила этого агента продолжить после перезапуска. Ваш собственный запрос повторно не отправлялся.",
-      "refused": "Adehone не смогла продолжить этот чат после перезапуска. Отправьте сообщение, чтобы продолжить его.",
-      "unconfirmed": "Adehone попросила этого агента продолжить после перезапуска, но не смогла подтвердить, что он продолжил. Проверьте его последний ответ, прежде чем отправлять ещё одно сообщение.",
-      "notConnected": "Adehone не смогла заново подключить этот чат после перезапуска, поэтому не просила агента продолжить."
+      "continued": "Synapse Lab попросила этого агента продолжить после перезапуска. Ваш собственный запрос повторно не отправлялся.",
+      "refused": "Synapse Lab не смогла продолжить этот чат после перезапуска. Отправьте сообщение, чтобы продолжить его.",
+      "unconfirmed": "Synapse Lab попросила этого агента продолжить после перезапуска, но не смогла подтвердить, что он продолжил. Проверьте его последний ответ, прежде чем отправлять ещё одно сообщение.",
+      "notConnected": "Synapse Lab не смогла заново подключить этот чат после перезапуска, поэтому не просила агента продолжить."
     },
     "agentMessage": {
       "open": "Открыть {{name}}",
+      "foldedCount": "Сообщений: {{count}}",
+      "foldedSinglePreview": "{{subject}} и ещё {{more}}",
       "row": {
         "started": "Запущен",
         "reopened": "Открыт заново",
@@ -1116,6 +1147,14 @@
         "notSent": "Не удалось отправить это боту. Повторите попытку.",
         "notNow": "Не сейчас",
         "heading": "Новый бот",
+        "runsOn": "Работает на {{agent}}",
+        "runsOnLike": "Работает на {{agent}}, как и {{bot}}",
+        "asksFor": "Запрашивает {{agent}}",
+        "agentUnavailable": "Запрашивает {{agent}} · {{reason}}. Измените, чтобы выбрать агента.",
+        "notOnComputer": "{{computer}}: отсутствует",
+        "checkFailed": "{{computer}}: не удалось проверить",
+        "agentOff": "{{computer}}: отключён в настройках агентов",
+        "cantRunOn": "{{computer}}: нельзя запустить",
         "openBot": "Открыть {{name}}"
       },
       "toolAdded": {
@@ -1167,7 +1206,7 @@
           "guideHere": "Подскажите шаги здесь",
           "guideBrowser": "Подскажите шаги в браузере",
           "doItNote": "{{bot}} делает все шаги сам",
-          "guideHereNote": "Вы нажимаете сами, в Adehone",
+          "guideHereNote": "Вы нажимаете сами, в Synapse Lab",
           "guideBrowserNote": "Вы нажимаете сами, в браузере"
         },
         "notNow": "Не сейчас",
@@ -1194,7 +1233,7 @@
         "connect": {
           "titleAccount": "Войдите, чтобы подключить {{email}}",
           "title": "Войдите, чтобы подключить",
-          "onComputer": "Войдите в Google в Adehone на компьютере.",
+          "onComputer": "Войдите в Google в Synapse Lab на компьютере.",
           "signIn": "Войти в Google"
         },
         "movedDown": "Продолжение ниже.",
@@ -1204,7 +1243,7 @@
         },
         "copied": "Скопировано. Отправьте это администратору Google.",
         "action": {
-          "onComputer": "Для действия «{{action}}» используйте Adehone на компьютере.",
+          "onComputer": "Для действия «{{action}}» используйте Synapse Lab на компьютере.",
           "makeNewKey": "Создать новый ключ",
           "importKey": "Импортировать файл ключа",
           "allow": "Разрешить: {{services}}",
@@ -1254,7 +1293,7 @@
           },
           "branding": {
             "start": "Нажмите <b>Начать</b>.",
-            "name": "Название приложения <b>Adehone</b>, а ваш адрес электронной почты укажите как адрес поддержки.",
+            "name": "Название приложения <b>Synapse Lab</b>, а ваш адрес электронной почты укажите как адрес поддержки.",
             "external": "Аудитория: <b>Внешняя</b>.",
             "internal": "Аудитория: <b>Внутренняя</b>.",
             "either": "Аудитория: <b>Внешняя</b> для учётной записи Gmail, <b>Внутренняя</b> для рабочей учётной записи.",
@@ -1273,7 +1312,7 @@
           "client": {
             "type": "Тип приложения: <b>Классическое приложение</b>, затем <b>Создать</b>.",
             "agent": "Если вы видите <b>Использовать этот клиент для ИИ-агента</b>, отметьте это.",
-            "download": "Нажмите <b>Скачать JSON</b>. Adehone сохранит ключ."
+            "download": "Нажмите <b>Скачать JSON</b>. Synapse Lab сохранит ключ."
           }
         },
         "blocker": {
@@ -1281,7 +1320,7 @@
           "stopped": "Настройка остановлена.",
           "paused": "Настройка приостановлена на шаге «{{step}}». Всё, что сделано, сохранено.",
           "yourTurn": "Ваш ход: {{step}}.",
-          "noKey": "Сначала Adehone нужен ключ приложения.",
+          "noKey": "Сначала Synapse Lab нужен ключ приложения.",
           "keyGone": "Ключ этого приложения больше не работает: он удалён в Google Cloud.",
           "keyOtherProject": "Сохранённый ключ относится к проекту {{keyProject}}, а не к {{project}}.",
           "otherAccount": "Вы вошли как {{signedIn}}, а эта настройка была для {{wanted}}.",
@@ -1289,7 +1328,7 @@
           "needsPermission": "Почти готово: разрешите {{services}}. Google показывает флажок для каждого; отметьте все.",
           "apiOff": "В Google Cloud отключено: {{services}}.",
           "adminBlocked": "Администратор Google в вашей компании заблокировал {{services}}.",
-          "checkFailed": "Adehone не смогла проверить {{services}}."
+          "checkFailed": "Synapse Lab не смогла проверить {{services}}."
         },
         "ownerStep": "Шаг {{step}} из 3",
         "adminRequest": "Пожалуйста, отметьте это приложение Google как доверенное в консоли администратора (Безопасность › Управление доступом к API › Управление доступом сторонних приложений): {{clientId}}"
@@ -1301,7 +1340,7 @@
         "stayed": "Осталось в {{app}}: {{things}}. В {{app}} ничего не изменено.",
         "unchanged": "В {{app}} ничего не изменено.",
         "paused": "Автоматизации приостановлены, чтобы ничего не запускалось дважды. Включите их, когда старый бот будет выключен в {{app}}.",
-        "soulOnComputer": "Откройте душу и память в Adehone на компьютере."
+        "soulOnComputer": "Откройте душу и память в Synapse Lab на компьютере."
       },
       "importPlan": {
         "comes": "Переносится",
@@ -1329,8 +1368,8 @@
         "checkAgain": "Проверить снова",
         "connectTitle": "Подключить {{app}}",
         "connecting": "Ждём, пока вы завершите вход в браузере",
-        "connectKeyNote": "Открывает Composio для ввода вашего ключа API {{app}}. Ключ хранит Composio, а не Adehone.",
-        "connectNote": "Открывает в браузере вход в {{app}} через Composio. Этот вход хранит Composio, а не Adehone.",
+        "connectKeyNote": "Открывает Composio для ввода вашего ключа API {{app}}. Ключ хранит Composio, а не Synapse Lab.",
+        "connectNote": "Открывает в браузере вход в {{app}} через Composio. Этот вход хранит Composio, а не Synapse Lab.",
         "signInOnComposio": "Войдите в {{app}} на странице Composio.",
         "openAgain": "Открыть снова",
         "cancel": "Отмена",
@@ -1340,10 +1379,10 @@
         "byHandPaste": "В Composio откройте настройки проекта, затем Webhooks и вставьте его.",
         "byHandOpen": "Открыть Composio",
         "byHandDone": "Готово",
-        "byHandDoneNote": "После этого Adehone включит {{trigger}} и сохранит секрет подписи Composio.",
+        "byHandDoneNote": "После этого Synapse Lab включит {{trigger}} и сохранит секрет подписи Composio.",
         "eventsTitle": "Пусть Composio вызывает {{bot}} при событии {{trigger}}",
         "eventsReplaceNote": "Ваш проект Composio уже отправляет свои события на другой адрес. Эта настройка перенаправит их сюда, и тот адрес перестанет их получать.",
-        "eventsOneAddressNote": "Adehone включает {{trigger}} для вашего входа. События вашего проекта Composio приходят в Adehone на один адрес, и каждое попадает к нужному боту.",
+        "eventsOneAddressNote": "Synapse Lab включает {{trigger}} для вашего входа. События вашего проекта Composio приходят в Synapse Lab на один адрес, и каждое попадает к нужному боту.",
         "eventsDone": "✓ Настроено",
         "eventsChosenByHand": "Настраивается в Composio",
         "eventsReplace": "Заменить и настроить",
@@ -1370,7 +1409,7 @@
         "goneDetail": "Настройте заново в разделе «Инструменты» бота.",
         "readyAs": "Как {{label}}. Данные для входа в ваши приложения хранит Composio.",
         "custody": "Данные для входа в ваши приложения хранит Composio.",
-        "browseOnComputer": "Другие приложения можно найти в разделе «Инструменты» бота в Adehone на компьютере.",
+        "browseOnComputer": "Другие приложения можно найти в разделе «Инструменты» бота в Synapse Lab на компьютере.",
         "browse": "Другие приложения"
       },
       "webhookSetup": {
@@ -1421,9 +1460,13 @@
     "pairedServerAsk": {
       "deny": "Отклонить",
       "thisServer": "этому серверу",
+      "onThisServer": "этом сервере",
       "title": "{{from}} хочет написать {{to}} на этом компьютере",
       "once": "Разрешить один раз",
-      "always": "Всегда разрешать {{server}}"
+      "always": "Всегда разрешать {{server}}",
+      "serverAccess": "Разрешить агентам на {{server}} отправлять сообщения ботам здесь?",
+      "allow": "Разрешить",
+      "notNow": "Не сейчас"
     },
     "approvalRecord": {
       "cancelled": "Запрос на <tool>{{tool}}</tool> отменён",
@@ -1468,7 +1511,7 @@
     "offline": {
       "waitingFor": "Ожидание {{host}}",
       "waiting": "Ожидание сервера",
-      "message": "Убедитесь, что сервер не спит и Adehone запущена.",
+      "message": "Убедитесь, что сервер не спит и Synapse Lab запущена.",
       "reconnect": "Подключиться заново"
     },
     "noMatch": {
@@ -1495,6 +1538,11 @@
     },
     "authFailedBannerActions": {
       "repair": "Повторить сопряжение"
+    },
+    "desktopLinkPairing": {
+      "message": "Этот телефон сопряжён по ссылке для другого приложения Orca, поэтому чаты скрыты. Повторите сопряжение с кодом в «Настройки → Мобильный доступ» на компьютере или выполните orca pair --mobile на сервере.",
+      "repair": "Повторить сопряжение",
+      "title": "Чаты скрыты на этом телефоне"
     },
     "codexResetCredit": {
       "alreadyAppliedTitle": "Сброс уже выполнен",
@@ -1636,7 +1684,6 @@
       "editFileNote": "Изменить заметку к файлу",
       "stale": "Устарела",
       "untracked": "Не отслеживается",
-      "notStaged": "Не в индексе",
       "viewed": "Просмотрено",
       "renamedFrom": "Переименован из {{oldPath}}",
       "threadsWhenInSync_one": "Здесь появится {{count}} комментарий GitHub, когда эта ветка совпадёт с пул-реквестом.",
@@ -1667,7 +1714,8 @@
       "deletedLine": "Удалённая строка",
       "deletedLineNumber": "Удалённая строка {{number}}",
       "editNoteOnLine": "Изменить заметку к строке {{number}}",
-      "selectLine": "Выделить строку {{number}}"
+      "selectLine": "Выделить строку {{number}}",
+      "fileLine": "Строка {{number}}, {{text}}"
     },
     "dragReorderRow": {
       "dragToReorder": "Перетащите, чтобы изменить порядок",
@@ -1696,15 +1744,13 @@
       "dismissNotice": "Закрыть сообщение"
     },
     "htmlPreview": {
-      "preview": "Предпросмотр",
       "previewRenderedHtml": "Предпросмотр HTML-страницы",
-      "source": "Исходный код",
       "title": "Предпросмотр HTML",
       "viewHtmlSource": "Показать исходный код HTML"
     },
     "jiraConnectPrompt": {
       "checkAgain": "Проверить снова",
-      "connectHint": "Добавьте сайт Jira в Adehone на компьютере в разделе «Настройки → Интеграции», затем проверьте снова.",
+      "connectHint": "Добавьте сайт Jira в Synapse Lab на компьютере в разделе «Настройки → Интеграции», затем проверьте снова.",
       "connectOnDesktop": "Подключите Jira на компьютере",
       "credentialUnreadable": "Не удалось прочитать сохранённые данные Jira: {{credentialError}}",
       "connectTitle": "Подключите аккаунт Jira",
@@ -1718,6 +1764,11 @@
       "wrapLines": "Переносить строки",
       "disableLineWrap": "Выключить перенос строк",
       "codeLabel": "Код"
+    },
+    "markdownCarousel": {
+      "label": "Карусель изображений",
+      "previous": "Предыдущее изображение",
+      "next": "Следующее изображение"
     },
     "markdownCallout": {
       "note": "Заметка",
@@ -1740,7 +1791,7 @@
       "connect": "Подключиться",
       "connecting": "Подключение…",
       "label": "Подключение по SSH",
-      "serverRecovery": "Восстановите сервер в Adehone на компьютере: Настройки → SSH-серверы → Восстановить сервер."
+      "serverRecovery": "Восстановите сервер в Synapse Lab на компьютере: Настройки → SSH-серверы → Восстановить сервер."
     },
     "newWorktreeAgentSelection": {
       "blankTerminal": "Пустой терминал"
@@ -1784,21 +1835,21 @@
     },
     "protocolBlockScreen": {
       "backToHosts": "Вернуться к серверам",
-      "getVersion": "Скачать Adehone {{version}}",
-      "mobileTooOldAppStore": "Для работы с Adehone на этом сервере нужна более новая версия Adehone Mobile. Обновите Adehone Mobile через App Store, затем снова подключитесь к этому серверу.",
-      "mobileTooOldGooglePlay": "Для работы с Adehone на этом сервере нужна более новая версия Adehone Mobile. Обновите Adehone Mobile через Google Play, затем снова подключитесь к этому серверу.",
-      "mobileTooOldGitHubReleases": "Для работы с Adehone на этом сервере нужна более новая версия Adehone Mobile. Обновите Adehone Mobile через GitHub Releases, затем снова подключитесь к этому серверу.",
+      "getVersion": "Скачать Synapse Lab {{version}}",
+      "mobileTooOldAppStore": "Для работы с Synapse Lab на этом сервере нужна более новая версия Synapse Lab Mobile. Обновите Synapse Lab Mobile через App Store, затем снова подключитесь к этому серверу.",
+      "mobileTooOldGooglePlay": "Для работы с Synapse Lab на этом сервере нужна более новая версия Synapse Lab Mobile. Обновите Synapse Lab Mobile через Google Play, затем снова подключитесь к этому серверу.",
+      "mobileTooOldGitHubReleases": "Для работы с Synapse Lab на этом сервере нужна более новая версия Synapse Lab Mobile. Обновите Synapse Lab Mobile через GitHub Releases, затем снова подключитесь к этому серверу.",
       "openAppStore": "Открыть App Store",
       "openGooglePlay": "Открыть Google Play",
       "openGitHubReleases": "Открыть GitHub Releases",
       "refreshRecoveryNote": "Если сообщение не исчезнет, удалите этот сервер и выполните сопряжение заново.",
       "refreshWorkspaceBody": "Версия рабочего пространства этого сервера в кэше старее той, которую ожидает сервер. Подключитесь к этому серверу заново, чтобы загрузить актуальную версию.",
       "refreshWorkspaceTitle": "Обновите мобильное рабочее пространство",
-      "updateMobileTitle": "Обновите Adehone Mobile",
+      "updateMobileTitle": "Обновите Synapse Lab Mobile",
       "updateRecoveryNote": "Уже обновили? Вернитесь в раздел «Серверы» и обновите подключение. Если сообщение не исчезнет, удалите этот сервер и выполните сопряжение заново.",
-      "workspaceNeedsUpdateAppStore": "Для мобильного рабочего пространства этого сервера нужна более новая версия Adehone Mobile. Обновите Adehone Mobile через App Store, затем снова подключитесь к этому серверу.",
-      "workspaceNeedsUpdateGooglePlay": "Для мобильного рабочего пространства этого сервера нужна более новая версия Adehone Mobile. Обновите Adehone Mobile через Google Play, затем снова подключитесь к этому серверу.",
-      "workspaceNeedsUpdateGitHubReleases": "Для мобильного рабочего пространства этого сервера нужна более новая версия Adehone Mobile. Обновите Adehone Mobile через GitHub Releases, затем снова подключитесь к этому серверу."
+      "workspaceNeedsUpdateAppStore": "Для мобильного рабочего пространства этого сервера нужна более новая версия Synapse Lab Mobile. Обновите Synapse Lab Mobile через App Store, затем снова подключитесь к этому серверу.",
+      "workspaceNeedsUpdateGooglePlay": "Для мобильного рабочего пространства этого сервера нужна более новая версия Synapse Lab Mobile. Обновите Synapse Lab Mobile через Google Play, затем снова подключитесь к этому серверу.",
+      "workspaceNeedsUpdateGitHubReleases": "Для мобильного рабочего пространства этого сервера нужна более новая версия Synapse Lab Mobile. Обновите Synapse Lab Mobile через GitHub Releases, затем снова подключитесь к этому серверу."
     },
     "richMarkdownEditor": {
       "imageUrl": "URL изображения",
@@ -1833,11 +1884,13 @@
       "runArchiveTitle": "Запустить скрипт архивации из {{repoName}}?",
       "archiveScriptChangedTitle": "Скрипт архивации в {{repoName}} изменился",
       "archiveDescription": "{{fileName}} этого репозитория запускается перед удалением рабочего пространства. Запускайте его, только если доверяете этому репозиторию.",
+      "archiveSharedFolderDescription": "Все рабочие пространства этого проекта используют общую папку {{folder}}. Скрипт архивации из {{fileName}} этого проекта запускается в ней перед удалением рабочего пространства. Запускайте его, только если доверяете этому проекту.",
+      "archiveSharedFolderUnnamedDescription": "Все рабочие пространства этого проекта используют одну общую папку. Скрипт архивации из {{fileName}} этого проекта запускается в ней перед удалением рабочего пространства. Запускайте его, только если доверяете этому проекту.",
       "archiveScriptLabel": "Скрипт архивации",
       "newArchiveScriptLabel": "Новый скрипт архивации",
       "runOnce": "Запустить один раз",
       "alwaysTrust": "Всегда доверять",
-      "alwaysTrustScope": "«Всегда доверять» запускает будущие изменения общей конфигурации (adehone.yaml или orca.yaml) в {{repoName}} без запроса.",
+      "alwaysTrustScope": "«Всегда доверять» запускает будущие изменения общей конфигурации (synapse-lab.yaml или orca.yaml) в {{repoName}} без запроса.",
       "branchDiffersTitle": "У ветки этого рабочего пространства другие команды настройки",
       "branchDiffersDescription": "Рабочее пространство создано, но его настройка не выполнилась: {{fileName}} в его ветке отличается от одобренного вами. Запускайте её в этом рабочем пространстве, только если доверяете этому репозиторию.",
       "branchSetupLabel": "Скрипт настройки ветки"
@@ -2081,7 +2134,6 @@
       "title": "Файлы",
       "search": "Перейти к файлу",
       "noMatches": "Нет подходящих файлов",
-      "current": "текущий",
       "viewedFile": "{{path}} просмотрен"
     },
     "hostOfflineBanner": {
@@ -2116,15 +2168,16 @@
       "disconnected": "Нет подключения",
       "hostFallback": "Сервер",
       "hostOffline": "{{host}} не в сети",
-      "hostOfflineDetail": "Убедитесь, что компьютер не спит, Adehone запущена и вы вошли в учётную запись",
+      "hostOfflineDetail": "Убедитесь, что компьютер не спит, Synapse Lab запущена и вы вошли в учётную запись",
       "labelWithHint": "{{label}} — {{hint}}",
       "pairingInvalid": "Сопряжение недействительно — повторите сопряжение с компьютером",
+      "relayAccessRefreshDetail": "Подключитесь один раз в той же сети, что и {{host}}, чтобы обновить доступ к Relay. Если Relay по-прежнему отказывает, повторите сопряжение",
       "rePairDetail": "Повторно выполните сопряжение с компьютером",
       "reconnecting": "Повторное подключение…",
       "relayAccessRefused": "Relay отказал в доступе для {{host}}",
       "relayConnectFailed": "Не удаётся подключиться через Relay",
       "relayUnreachable": "Не удаётся связаться с Relay",
-      "signInDetail": "Войдите в Adehone на компьютере, чтобы подключиться снова",
+      "signInDetail": "Войдите в Synapse Lab на компьютере, чтобы подключиться снова",
       "signInRequired": "Требуется вход на {{host}}",
       "tailscaleHint": "проверьте Tailscale"
     },
@@ -2168,7 +2221,7 @@
         "reconnecting": "Повторное подключение",
         "authFailed": "Нужно повторное сопряжение"
       },
-      "sendReport": "Отправить отчёт в Adehone",
+      "sendReport": "Отправить отчёт в Synapse Lab",
       "sendHint": "Секретные данные скрыты: без содержимого терминалов и учётных данных.",
       "connectionLog": "Журнал соединения",
       "pickComputer": "Журнал соединения: {{name}}, выбрать компьютер",
@@ -2195,25 +2248,25 @@
       "title": "Обновления рабочих пространств"
     },
     "troubleshootCommonIssues": {
-      "allowNotifications": "Проверьте, что уведомления Adehone разрешены в системных настройках, а режимы «Фокусирование» и «Не беспокоить» выключены.",
+      "allowNotifications": "Проверьте, что уведомления Synapse Lab разрешены в системных настройках, а режимы «Фокусирование» и «Не беспокоить» выключены.",
       "checkTailnet": "Убедитесь, что компьютер не спит и отображается как подключённый в вашей сети tailnet.",
       "disableVpn": "Отключите этот VPN или включите раздельное туннелирование / «Разрешить LAN».",
       "notificationsIssue": "Уведомления не приходят",
       "wifiIssue": "Устройства в разных сетях Wi-Fi",
-      "desktopIssue": "Adehone не запущена на компьютере",
+      "desktopIssue": "Synapse Lab не запущена на компьютере",
       "timeoutIssue": "Истекает время ожидания подключения",
       "tailscaleIssue": "Компьютер недоступен через Tailscale",
       "vpnIssue": "Включён другой VPN",
       "firewallIssue": "Порт {{port}} заблокирован",
       "linuxFirewall": "Linux: sudo ufw allow {{port}}",
       "keepTailscaleOn": "Адреса серверов вида 100.x.x.x или *.ts.net доступны через Tailscale — оставьте его ВКЛЮЧЁННЫМ.",
-      "macosFirewall": "macOS: Системные настройки → Сеть → Брандмауэр — разрешите подключения для Adehone.",
+      "macosFirewall": "macOS: Системные настройки → Сеть → Брандмауэр — разрешите подключения для Synapse Lab.",
       "notificationNetwork": "Переключитесь на мобильную сеть или другую сеть Wi-Fi. Если уведомления начнут приходить, возможно, ваша сеть задерживает их доставку.",
-      "openDesktop": "Чтобы принимать подключения, Adehone должна быть запущена на компьютере.",
+      "openDesktop": "Чтобы принимать подключения, Synapse Lab должна быть запущена на компьютере.",
       "pairAfterUpdate": "После обновления может потребоваться повторное сопряжение по QR-коду.",
       "reconnectWifi": "Попробуйте заново подключить оба устройства к WiFi.",
       "restartBothApps": "Если время ожидания истекает снова, перезапустите оба приложения.",
-      "restartDesktop": "Попробуйте перезапустить Adehone — сервер для мобильного приложения запускается вместе с ней.",
+      "restartDesktop": "Попробуйте перезапустить Synapse Lab — сервер для мобильного приложения запускается вместе с ней.",
       "restartTailscale": "В iOS/Android туннель может незаметно зависнуть: откройте приложение Tailscale, выключите подключение и снова включите его.",
       "restrictedNetwork": "В корпоративных и учебных сетях могут блокироваться P2P-подключения — попробуйте подключиться через свою точку доступа.",
       "retryHost": "Вернитесь к списку серверов и нажмите на свой сервер, чтобы повторить попытку.",
@@ -2222,7 +2275,7 @@
       "updateTailscale": "Обновите приложение Tailscale — в последних версиях исправлены ошибки повторного подключения.",
       "vpnRouting": "VPN, кроме Tailscale, могут направлять локальный трафик через удалённый сервер.",
       "wifiSignal": "Проверьте уровень сигнала WiFi на телефоне.",
-      "windowsFirewall": "Windows: Брандмауэр Защитника Windows → Разрешение взаимодействия с приложением — разрешите Adehone для частных сетей."
+      "windowsFirewall": "Windows: Брандмауэр Защитника Windows → Разрешение взаимодействия с приложением — разрешите Synapse Lab для частных сетей."
     },
     "troubleshootView": {
       "commonIssues": "Частые неполадки",
@@ -2300,15 +2353,15 @@
   },
   "dictation": {
     "setup": {
-      "alreadyActive": "Диктовка уже используется на компьютере или другом телефоне. Обновите Adehone на компьютере, чтобы диктовать с нескольких устройств одновременно.",
+      "alreadyActive": "Диктовка уже используется на компьютере или другом телефоне. Обновите Synapse Lab на компьютере, чтобы диктовать с нескольких устройств одновременно.",
       "cloudModelNeedsKey": "Нужен ключ OpenAI",
       "deleteFailed": "Не удалось удалить модель",
-      "desktopUpdateRequired": "Чтобы использовать настройки диктовки на телефоне, обновите Adehone на сопряжённом компьютере.",
+      "desktopUpdateRequired": "Чтобы использовать настройки диктовки на телефоне, обновите Synapse Lab на сопряжённом компьютере.",
       "downloadFailed": "Не удалось начать загрузку",
       "loadFailed": "Не удалось загрузить модели для диктовки",
       "modelBusy": "Другое устройство диктует с другой речевой моделью. Повторите попытку, когда оно закончит.",
       "repairRequired": "Повторите сопряжение этого телефона с компьютером, чтобы использовать диктовку.",
-      "serverUpdateRequired": "Обновите Adehone на этом сервере, чтобы использовать диктовку.",
+      "serverUpdateRequired": "Обновите Synapse Lab на этом сервере, чтобы использовать диктовку.",
       "sessionLimit": "На этом компьютере диктует слишком много устройств. Повторите попытку, когда одно из них закончит.",
       "sessionLost": "Во время диктовки потеряно соединение с компьютером. Попробуйте ещё раз.",
       "updateFailed": "Не удалось обновить настройки диктовки"
@@ -2424,7 +2477,7 @@
       "share": "Поделиться",
       "shareFailed": "Не удалось поделиться {{name}}",
       "shareTooLarge": "Файлы больше 256 МБ нельзя отправить с телефона",
-      "shareHostOutdated": "Обновите Adehone там, где работает это рабочее пространство, чтобы делиться файлами",
+      "shareHostOutdated": "Обновите Synapse Lab там, где работает это рабочее пространство, чтобы делиться файлами",
       "uploadHere": "Загрузить сюда",
       "uploadFiles": "Загрузить файлы",
       "noFreeCopyName": "Нет свободного имени для копии {{name}}"
@@ -2464,8 +2517,6 @@
       "unconfirmed": "Не удалось подтвердить загрузку. Проверьте папку."
     },
     "fileMarkdownPreview": {
-      "copyLoadedSource": "Скопировать загруженный исходный код Markdown",
-      "copySource": "Скопировать исходный код Markdown",
       "viewPreview": "Показать предпросмотр Markdown",
       "viewSource": "Показать исходный код Markdown",
       "previewMode": "Просмотр",
@@ -2502,7 +2553,6 @@
     },
     "filePreviewScreen": {
       "backToFiles": "Вернуться к файлам",
-      "chooseWorkspaceFile": "Выберите файл в этом рабочем пространстве.",
       "discard": "Отменить изменения",
       "discardMessage": "Несохранённые изменения будут потеряны.",
       "discardMessageSaving": "Текущее сохранение может не завершиться. Несохранённые изменения будут потеряны.",
@@ -2526,11 +2576,13 @@
       "notUtf8": "Файл не является текстом в кодировке UTF-8, поэтому его нельзя сохранить здесь",
       "cannotOverwrite": "Файл на диске больше нельзя редактировать здесь",
       "tooLargeToSave": "Файл слишком большой, чтобы сохранить его с телефона",
-      "title": "Предпросмотр"
+      "title": "Предпросмотр",
+      "fileActions": "Другие действия с файлом"
     },
     "filePreviewSourceText": {
-      "previewLabel": "Предпросмотр файла",
-      "truncatedNote": "Показана часть файла. Размер файла: {{size}}."
+      "truncatedNote": "Показана часть файла. Размер файла: {{size}}.",
+      "lineNotLoaded": "Строки {{line}} нет в загруженной части. Показан конец.",
+      "linePastEnd": "Строка {{line}} за концом файла. Показан конец."
     },
     "markdownPreviewImage": {
       "expandFallback": "Развернуть изображение",
@@ -2542,8 +2594,18 @@
       "open": "Открыть PDF",
       "openFailed": "Не удалось открыть этот PDF",
       "opening": "Открытие PDF…",
-      "updateRequired": "Обновите Adehone Mobile, чтобы открывать PDF",
-      "needsNewerOrca": "Для открытия PDF нужна более новая версия."
+      "updateRequired": "Обновите Synapse Lab Mobile, чтобы открывать PDF",
+      "needsNewerOrca": "Для открытия PDF нужна более новая версия.",
+      "noViewer": "На этом телефоне нет приложения для открытия PDF"
+    },
+    "documentPreview": {
+      "openFailed": "Не удалось открыть этот документ",
+      "updateRequired": "Обновите Synapse Lab Mobile, чтобы открывать документы Office",
+      "opening": "Открытие документа…",
+      "open": "Открыть документ",
+      "needsNewerOrca": "Для открытия документов Office нужна более новая версия.",
+      "noViewer": "На этом телефоне нет приложения для открытия этого документа",
+      "tooLarge": "Файлы больше 256 МБ нельзя открыть на телефоне"
     },
     "unsavedEditsOffer": {
       "changedSince": "Изменён на компьютере после ваших правок от {{time}}",
@@ -2551,18 +2613,22 @@
       "discard": "Отменить изменения",
       "restore": "Восстановить",
       "unsavedFrom": "Несохранённые правки от {{time}}"
+    },
+    "filePreviewActions": {
+      "openInSession": "Открыть в сессии",
+      "saveFirst": "Сначала сохраните изменения"
     }
   },
   "home": {
     "appUpdateCard": {
-      "dismissAccessibilityLabel": "Скрыть уведомление об обновлении Adehone {{version}}",
-      "title": "Доступна Adehone {{version}}",
-      "updateAccessibilityLabel": "Доступна Adehone {{version}}. Нажмите, чтобы обновить",
+      "dismissAccessibilityLabel": "Скрыть уведомление об обновлении Synapse Lab {{version}}",
+      "title": "Доступна Synapse Lab {{version}}",
+      "updateAccessibilityLabel": "Доступна Synapse Lab {{version}}. Нажмите, чтобы обновить",
       "update": "Обновить"
     },
     "emptyState": {
       "connectComputer": "Подключите компьютер",
-      "openSettingsMobile": "Откройте Adehone на компьютере, затем «Настройки → Мобильный доступ»."
+      "openSettingsMobile": "Откройте Synapse Lab на компьютере, затем «Настройки → Мобильный доступ»."
     },
     "automationsTab": {
       "connectDesktop": "Подключите {{desktop}}, чтобы просматривать и запускать автоматизации.",
@@ -2572,7 +2638,8 @@
       "showFor": "Показать автоматизации для",
       "toggleFailed": "Не удалось обновить {{name}}",
       "pairComputer": "Выполните сопряжение с компьютером, чтобы просматривать и запускать автоматизации.",
-      "needsNewerOrca": "Для автоматизаций нужна более новая версия."
+      "needsNewerOrca": "Для автоматизаций нужна более новая версия.",
+      "loading": "Загрузка автоматизаций…"
     },
     "listFooter": {
       "openTasksOn": "Открыть задачи на сервере"
@@ -2630,10 +2697,10 @@
     "bots": {
       "noBotsTitle": "Ботов пока нет",
       "seeAll": "Показать всех ботов",
-      "offOneBody": "Чтобы включить их, откройте Adehone на {{host}} и перейдите в «Настройки › Боты › Включить ботов».",
-      "offServerBody": "Чтобы включить их, откройте Adehone на {{desktop}} и перейдите в «Настройки › Боты › Включить ботов на {{host}}».",
+      "offOneBody": "Чтобы включить их, откройте Synapse Lab на {{host}} и перейдите в «Настройки › Боты › Включить ботов».",
+      "offServerBody": "Чтобы включить их, откройте Synapse Lab на {{desktop}} и перейдите в «Настройки › Боты › Включить ботов на {{host}}».",
       "offManyTitle": "Боты выключены на ваших компьютерах",
-      "offManyBody": "Чтобы включить их, откройте Adehone на каждом компьютере и перейдите в «Настройки › Боты › Включить ботов».",
+      "offManyBody": "Чтобы включить их, откройте Synapse Lab на каждом компьютере и перейдите в «Настройки › Боты › Включить ботов».",
       "waits": {
         "questions_one": "{{count}} вопрос",
         "questions_few": "{{count}} вопроса",
@@ -2653,7 +2720,14 @@
         "items_other": "{{count}} элемента"
       },
       "pairComputer": "Сопрягите компьютер, чтобы увидеть здесь его ботов.",
-      "needsNewerOrca": "Для ботов нужна более новая версия."
+      "needsNewerOrca": "Для ботов нужна более новая версия.",
+      "search": "Поиск ботов",
+      "filterNeedsYou": "Только требующие вашего внимания",
+      "filterPaused": "Приостановленные",
+      "filterPausedLabel": "Показать приостановленных ботов",
+      "clearSearchAndFilters": "Сбросить поиск и фильтры",
+      "newGroupOn": "Компьютер для новой группы",
+      "new": "Новый бот или группа"
     },
     "computers": {
       "pairComputer": "Сопрячь компьютер"
@@ -2682,12 +2756,12 @@
       "name": "Название",
       "updateStepsServiceManager": "Обновите его через менеджер пакетов или менеджер служб.",
       "updateStepsSourceCheckout": "Обновите его из исходного репозитория.",
-      "updateStepsServer": "Обновите Adehone на сервере и перезапустите её.",
-      "orcaVersion": "Версия Adehone",
+      "updateStepsServer": "Обновите Synapse Lab на сервере и перезапустите её.",
+      "orcaVersion": "Версия Synapse Lab",
       "computerNotFound": "Этого сервера нет на этом телефоне.",
       "editComputer": "Изменить сервер",
       "removeComputer": "Удалить сервер",
-      "updateStepsDesktop": "На компьютере откройте Adehone и проверьте наличие обновлений.",
+      "updateStepsDesktop": "На компьютере откройте Synapse Lab и проверьте наличие обновлений.",
       "computerRemoved": "Этот сервер удалён из списка на этом телефоне.",
       "couldNotLoad": "Не удалось загрузить данные сервера.",
       "couldNotSave": "Не удалось сохранить данные сервера.",
@@ -2712,27 +2786,29 @@
       "title": "Обновления",
       "updateAll": "Обновить все",
       "doneNote": "Установленные обновления исчезнут из списка при следующем открытии этого экрана.",
-      "orca": "Adehone",
+      "orca": "Synapse Lab",
       "updatingTo": "Обновление до {{version}}…",
       "hide": "Скрыть",
       "version": "Версия",
-      "updateOrca": "Обновить Adehone",
-      "restarting": "Перезапуск Adehone на {{host}}…",
+      "updateOrca": "Обновить Synapse Lab",
+      "restarting": "Перезапуск Synapse Lab на {{host}}…",
       "notBack": "{{host}} всё ещё не в сети",
       "mayStillInstall": "Возможно, установка ещё идёт.",
       "checkAgain": "Проверить снова",
       "couldntUpdate": "Не удалось обновить",
-      "restartOrca": "Перезапустить Adehone",
+      "restartOrca": "Перезапустить Synapse Lab",
       "downloading": "Скачивание",
       "percent": "{{percent}}%",
       "download": "Скачать",
       "failedGeneric": "Обновление остановилось, не завершившись.",
       "failedManual": "Этот компьютер нужно обновить вручную.",
+      "failedPolicy": "Это обновление запрещено вашей политикой обновлений.",
+      "failedVersionMismatch": "Загруженное обновление изменилось до установки. Проверьте ещё раз, прежде чем повторить попытку.",
       "failedGone": "Компьютер больше не предлагает это обновление.",
       "failedDownload": "Скачивание прервано.",
       "failedTimeout": "Компьютер перестал отвечать на запросы об обновлении.",
       "failedOffline": "Соединение с компьютером потеряно.",
-      "impactUnknown": "Не удалось проверить, что там запущено. Агенты и терминалы, запущенные самой Adehone, остановятся.",
+      "impactUnknown": "Не удалось проверить, что там запущено. Агенты и терминалы, запущенные самой Synapse Lab, остановятся.",
       "willRestart": "Будут перезапущены",
       "moreRestart": "Ещё {{number}}",
       "sshTerminal": "SSH-терминал",
@@ -2741,13 +2817,16 @@
       "terminals_many": "{{count}} терминалов",
       "terminals_one": "{{count}} терминал",
       "terminals_other": "{{count}} терминала",
-      "upToDate": "Обновлений нет"
+      "upToDate": "Обновлений нет",
+      "alreadyCurrent": "Установлена актуальная версия Orca",
+      "updateAnywayUncounted": "Orca не удалось подсчитать терминалы на этом хосте. Обновление будет выполнено, только если там не запущен демон терминалов. Все терминалы, которые запускает сам сервер Orca, будут завершены.",
+      "updateComputerFirst": "Сначала обновите {{computer}}"
     },
     "updateNotice": {
-      "toast": "Нужна более новая версия Adehone на {{host}}",
+      "toast": "Нужна более новая версия Synapse Lab на {{host}}",
       "update": "Обновить",
       "howToUpdate": "Как обновить",
-      "title": "Обновите Adehone на {{host}}"
+      "title": "Обновите Synapse Lab на {{host}}"
     }
   },
   "hostScreen": {
@@ -2776,8 +2855,8 @@
     },
     "hostScreenOverlays": {
       "deleteConfirmMessage": "Удалить «{{name}}» ({{branch}})?",
-      "deleteDestroysEnvironment": "Также будет уничтожено окружение «{{environment}}», созданное для него Adehone, вместе с незакоммиченными изменениями и запущенными терминалами.",
-      "deleteKeepsEnvironment": "Окружение «{{environment}}», созданное для него Adehone, продолжит работать: в его рецепте нет шага уничтожения.",
+      "deleteDestroysEnvironment": "Также будет уничтожено окружение «{{environment}}», созданное для него Synapse Lab, вместе с незакоммиченными изменениями и запущенными терминалами.",
+      "deleteKeepsEnvironment": "Окружение «{{environment}}», созданное для него Synapse Lab, продолжит работать: в его рецепте нет шага уничтожения.",
       "pin": "Закрепить",
       "removeHost": "Удалить сервер",
       "removeHostMessage": "Удалить «{{name}}»? Позже его можно подключить снова.",
@@ -2801,7 +2880,7 @@
       "closed": "Закрыт",
       "createdByAutomation": "Создано автоматизацией",
       "createdByNamedAutomation": "Создано автоматизацией «{{name}}»",
-      "createdFromCli": "Создано через Adehone CLI",
+      "createdFromCli": "Создано через Synapse Lab CLI",
       "draft": "Черновик",
       "merged": "Слит",
       "openLink": "Открыть {{label}}",
@@ -2850,12 +2929,15 @@
     "workspaceOptionsSheet": {
       "backToOptions": "Вернуться к параметрам рабочих пространств",
       "cardDisplay": "Отображение карточек",
+      "showSleeping": "Спящие",
+      "showDefaultBranch": "Ветка по умолчанию",
+      "showAutomationWorkspaces": "Автоматизации",
+      "showCliWorkspaces": "CLI",
+      "showOtherDevicesWorkspaces": "Другие устройства",
+      "showNoBranch": "Без ветки",
       "cardLayout": "Вид карточек",
       "exceptDefaultBranch": "Кроме ветки по умолчанию",
-      "filters": "Фильтры",
       "groupBy": "Группировать по",
-      "hideDefaultBranch": "Скрыть ветку по умолчанию",
-      "hideSleeping": "Скрыть спящие рабочие пространства",
       "localLinux": "Локальный ПК с Linux",
       "localMac": "Локальный Mac",
       "localWindows": "Локальный ПК с Windows",
@@ -2869,10 +2951,6 @@
       "done": "Готово",
       "reset": "Сбросить",
       "computers": "Компьютеры",
-      "hideAutomationWorkspaces": "Скрыть созданные автоматизацией",
-      "hideCliWorkspaces": "Скрыть созданные через CLI",
-      "hideOtherDevicesWorkspaces": "Скрыть созданные с других устройств",
-      "hideNoBranch": "Скрыть без ветки",
       "saving": "Сохранение…",
       "stillSaving": "Всё ещё сохраняется…"
     },
@@ -2896,7 +2974,7 @@
       "ignoredNamesCount": "{{names}} +{{value0}}",
       "ignoredUnchecked": "Не удалось полностью проверить игнорируемые файлы",
       "removeTitle": "Убрать рабочее пространство",
-      "removeFolderMessage": "Убрать «{{name}}» из Adehone? Папка на диске сохранится."
+      "removeFolderMessage": "Убрать «{{name}}» из Synapse Lab? Папка на диске сохранится."
     },
     "hostBottomBar": {
       "workspaceOptions": "Параметры рабочих пространств",
@@ -2911,7 +2989,7 @@
       "hostNotFound": "Сервер не найден"
     },
     "serverOwnPairing": {
-      "updateDesktop": "Обновите Adehone на {{desktop}}, чтобы сохранить доступ: {{server}}.",
+      "updateDesktop": "Обновите Synapse Lab на {{desktop}}, чтобы сохранить доступ: {{server}}.",
       "failed": "Не отвечает {{server}}. Повторите попытку, когда {{desktop}} не спит.",
       "thisServer": "этот сервер",
       "keepReachable": "Сохранить доступ: {{server}}",
@@ -2944,7 +3022,7 @@
       "loading": "Загрузка"
     },
     "createdSetupReview": {
-      "hostUnsupported": "Одобрено. Обновите Adehone на сервере рабочего пространства, чтобы запустить настройку для существующего рабочего пространства.",
+      "hostUnsupported": "Одобрено. Обновите Synapse Lab на сервере рабочего пространства, чтобы запустить настройку для существующего рабочего пространства.",
       "changedAgain": "Настройка не запущена: {{fileName}} этого рабочего пространства изменился с момента вашей проверки.",
       "runFailed": "Не удалось запустить настройку."
     },
@@ -2958,7 +3036,7 @@
   "notifications": {
     "desktopChannel": {
       "name": "Уведомления с компьютера",
-      "silentName": "Беззвучные уведомления Adehone"
+      "silentName": "Беззвучные уведомления Synapse Lab"
     },
     "notificationDeliverySection": {
       "sound": "Звук уведомлений",
@@ -2987,7 +3065,7 @@
       "sessionViewTitle": "Как открывать сессии?",
       "skipNotifications": "Пока не включать уведомления",
       "sessionViewLine": "Это можно изменить в любой момент в разделе «Настройки → Чат».",
-      "notificationsLine": "Пока компьютер бездействует, служба push-уведомлений Adehone сообщит вам на этот телефон, когда агент завершит работу или ему понадобится ваша помощь.",
+      "notificationsLine": "Пока компьютер бездействует, служба push-уведомлений Synapse Lab сообщит вам на этот телефон, когда агент завершит работу или ему понадобится ваша помощь.",
       "useChatUi": "Использовать чат"
     }
   },
@@ -3196,7 +3274,10 @@
       "willMergeWhenReady": "Будет слит, когда будет готов",
       "mergeWhenReady": "Слить, когда будет готов",
       "viewedOf": "Просмотрено {{viewed}} из {{total}}",
-      "commentsOnFiles": "Комментариев: {{comments}}, файлов: {{files}}",
+      "fileComments_one": "{{count}} комментарий",
+      "fileComments_few": "{{count}} комментария",
+      "fileComments_many": "{{count}} комментариев",
+      "fileComments_other": "{{count}} комментария",
       "filesChanged_one": "{{count}} файл изменён",
       "filesChanged_other": "{{count}} файла изменено",
       "filesChanged_few": "{{count}} файла изменено",
@@ -3262,13 +3343,19 @@
       "namesAndMore": "{{names}} и ещё {{count}}",
       "running": "Выполняется: {{count}}",
       "filterComments": "Фильтр комментариев",
+      "unresolved": "Нерешённые",
+      "all": "Все",
+      "resolved": "Решённые",
+      "commentsSubtitleUnresolved": "#{{number}} · нерешённых: {{count}}",
+      "commentsSubtitleAll": "#{{number}} · всего: {{count}}",
+      "comment": "Комментарий",
+      "previewSuggestion": "Предложенное изменение",
+      "previewNoText": "Только код или изображения",
+      "showAll": "Показать все",
       "commentOnPr": "Прокомментировать #{{number}}…",
-      "unresolvedCount": "Нерешённые: {{count}}",
       "allCount": "Все: {{count}}",
       "noUnresolved": "Нерешённых обсуждений нет.",
-      "resolvedCount": "Решённые: {{count}}",
       "hideBots": "Скрыть ботов",
-      "bot": "бот",
       "commentActions": "Другие действия с комментарием",
       "replyAndMore": "{{body}} (ещё {{count}})",
       "severityCritical": "Критическая",
@@ -3369,11 +3456,14 @@
       "keysModeLabel": "Режим клавиш: ввод сразу отправляется в терминал. Переключиться в режим сообщений",
       "messageModeLabel": "Режим сообщений: напишите, затем отправьте. Переключиться в режим клавиш",
       "moreKeys": "Другие клавиши и действия",
+      "latchWithState": "{{key}}, {{state}}",
       "showKeyboard": "Показать клавиатуру",
       "pasteFromClipboard": "Вставить из буфера обмена",
       "control": "Control",
       "alt": "Alt",
-      "shift": "Shift"
+      "shift": "Shift",
+      "latchOnce": "Только для следующей клавиши",
+      "latchLocked": "Зафиксировано"
     },
     "activeContent": {
       "creatingTab": "Создание…",
@@ -3412,8 +3502,8 @@
     },
     "aiVaultResumePreparation": {
       "openInChat": "Этот разговор {{agent}} открыт в чате. Обновите историю сессий, чтобы открыть его.",
-      "ownershipUnknown": "Adehone не удалось подтвердить владельца этого разговора {{agent}}. Обновите историю сессий и повторите попытку.",
-      "preparationRefused": "Adehone не удалось подготовить этот разговор {{agent}}. Чтобы продолжить, начните новый чат.",
+      "ownershipUnknown": "Synapse Lab не удалось подтвердить владельца этого разговора {{agent}}. Обновите историю сессий и повторите попытку.",
+      "preparationRefused": "Synapse Lab не удалось подготовить этот разговор {{agent}}. Чтобы продолжить, начните новый чат.",
       "prepareFailed": "Не удалось подготовить эту сессию Codex старого формата. Попробуйте возобновить её ещё раз."
     },
     "backgroundTask": {
@@ -3497,7 +3587,6 @@
       "workflow": "Фоновый процесс"
     },
     "browserTabActionSheet": {
-      "title": "Браузер",
       "hardReload": "Полная перезагрузка"
     },
     "bulkCloseSheetActions": {
@@ -3520,7 +3609,8 @@
     },
     "contentRow": {
       "dismissCreationWarning": "Закрыть предупреждение о создании рабочего пространства",
-      "setupNeedsNewerOrca": "Настройка одобрена. Чтобы запустить её здесь, нужна более новая версия."
+      "setupNeedsNewerOrca": "Настройка одобрена. Чтобы запустить её здесь, нужна более новая версия.",
+      "dismissSetupUpdateNotice": "Скрыть уведомление об обновлении"
     },
     "diffLineRow": {
       "addNoteLabel": "Добавить заметку к строке {{line}}",
@@ -3550,9 +3640,6 @@
       "branch": "Ветка",
       "staged": "В индексе",
       "unstaged": "Не в индексе",
-      "positionUncommitted": "{{position}} из {{count}} без коммита",
-      "positionInCommit": "{{position}} из {{count}} в этом коммите",
-      "positionViewed": "{{position}} из {{count}} · просмотрено: {{viewedCount}}",
       "commitFiles_one": "{{count}} файл",
       "commitFiles_other": "{{count}} файла",
       "commitFiles_few": "{{count}} файла",
@@ -3565,7 +3652,7 @@
     },
     "failure": {
       "accountSwitchInProgress": "Настройка {{agent}} на этом сервере меняется. Дождитесь завершения и повторите попытку.",
-      "agentCommandNotRunnable": "В поле «Команда» для {{agent}} в разделе «Настройки → Агенты» нужно указать путь к программе или её имя, по которому Adehone сможет её найти, без аргументов и переменных. Измените или сбросьте значение этого поля.",
+      "agentCommandNotRunnable": "В поле «Команда» для {{agent}} в разделе «Настройки → Агенты» нужно указать путь к программе или её имя, по которому Synapse Lab сможет её найти, без аргументов и переменных. Измените или сбросьте значение этого поля.",
       "agentCommandFailed": "Поле «Команда» для {{agent}} в разделе «Настройки → Агенты» не запустило {{agent}}: {{detail}}. Измените или сбросьте значение этого поля.",
       "agentCommandNotSignedIn": "Войдите в {{agent}} командой `{{loginCommand}}` на компьютере с этим чатом.",
       "agentNotSignedIn": "Войдите в {{agent}}.",
@@ -3626,16 +3713,16 @@
       "emptyMessage": "Сообщение пустое, поэтому оно не отправлено.",
       "fullAccessAsRoot": "{{agent}} не может работать в режиме «Полный доступ» от root. Выберите для {{agent}} другой режим доступа в разделе «Настройки → Агенты» на компьютере с этим чатом, затем начните новый чат.",
       "botToolsNeedStatusHooks": "Ботам {{agent}} нужны «Хуки статуса агентов»: через них инструменты бота действуют от имени бота. Включите их для {{agent}} в разделе «Агенты» настроек, затем начните новый чат.",
-      "botToolsGatewayOutdated": "Шлюз {{agent}} всё ещё работает со старой версией плагина Adehone, поэтому инструменты этого бота не могут действовать от его имени. Выполните `hermes gateway stop`, затем начните новый чат.",
+      "botToolsGatewayOutdated": "Шлюз {{agent}} всё ещё работает со старой версией плагина Synapse Lab, поэтому инструменты этого бота не могут действовать от его имени. Выполните `hermes gateway stop`, затем начните новый чат.",
       "historyInOtherAccount": "История этого чата находится в другой учётной записи Claude. Вернитесь в неё, чтобы продолжить.",
       "historyTooLarge": "История разговора слишком велика для восстановления здесь.",
-      "hostFault": "В Adehone произошла ошибка, поэтому действие не выполнено.",
-      "hostFaultTryAgain": "В Adehone произошла ошибка, поэтому действие не выполнено. Повторите попытку.",
-      "hostRestarted": "Adehone перезапустилась до отправки сообщения.",
-      "hostStopped": "{{agent}} не завершил запуск, поэтому Adehone остановила его.",
+      "hostFault": "В Synapse Lab произошла ошибка, поэтому действие не выполнено.",
+      "hostFaultTryAgain": "В Synapse Lab произошла ошибка, поэтому действие не выполнено. Повторите попытку.",
+      "hostRestarted": "Synapse Lab перезапустилась до отправки сообщения.",
+      "hostStopped": "{{agent}} не завершил запуск, поэтому Synapse Lab остановила его.",
       "interactiveAgentNotSignedIn": "Войдите в {{agent}}: запустите `{{loginCommand}}` и выполните `{{slashCommand}}` на компьютере с этим чатом.",
       "launchFolderMissing": "Папка, в которой работал этот чат, больше не существует. Восстановите её, чтобы продолжить чат.",
-      "launchPreparationFailed": "Adehone не удалось подготовить запуск {{agent}} на компьютере, на котором работает этот чат.",
+      "launchPreparationFailed": "Synapse Lab не удалось подготовить запуск {{agent}} на компьютере, на котором работает этот чат.",
       "managedAccountEnvOverride": "При этом запуске Claude используются собственные переменные окружения для входа в Anthropic. Удалите их, чтобы использовать управляемую учётную запись Claude.",
       "managedAccountUnsupported": "Хотя учётная запись Claude добавлена в WSL, для чатов Claude нужна учётная запись Claude в Windows.",
       "modelUnavailable": "{{agent}} не смог использовать {{detail}}. Выберите другую модель и отправьте сообщение снова.",
@@ -3646,6 +3733,8 @@
       "notDeliveredSendAgain": "Это сообщение не доставлено. Отправьте его снова, чтобы продолжить.",
       "notSignedIn": "{{agent}}: вход не выполнен.",
       "previousExitUnverifiable": "{{agent}}: не удалось остановить предыдущий процесс.",
+      "sessionBackendChanged": "Вход в Antigravity теперь выполнен иначе, поэтому этот чат продолжается в новой беседе, которая включает его прежние сообщения.",
+      "sessionRestoredWithHistory": "Не удалось повторно открыть прежнюю сессию {{agent}}, поэтому этот чат продолжается в новой беседе, которая включает его прежние сообщения.",
       "providerExitedAnswer": "{{agent}} остановился, поэтому ваш ответ не отправлен. Отправьте сообщение, чтобы продолжить.",
       "providerExitedRejection": "{{agent}} остановился до отправки этого сообщения.",
       "providerExitedRow": "{{agent}} остановился во время ответа. Вы можете продолжить этот разговор.",
@@ -3664,11 +3753,13 @@
       "providerRetryingQuoted": "{{agent}} повторяет попытку: {{detail}}.",
       "providerStartFailed": "{{agent}} остановился до завершения запуска.",
       "savedConversationMissing": "{{agent}} не удалось найти сохранённую беседу этого чата.",
+      "claudeBackgroundSessionOwned": "Claude уже ведёт эту беседу в фоновой сессии; чтобы продолжить здесь, найдите её с помощью `claude agents` и остановите — это прервёт её работу.",
       "queueFull": "Слишком много сообщений ожидает агента, поэтому это сообщение не отправлено.",
       "quitTerminalAgent": "Завершите работу этого агента, чтобы продолжить чат здесь.",
       "runCommandAgain": "Выполните /{{command}} снова.",
       "runCommandWhenDone": "После завершения выполните /{{command}}.",
-      "runtimeNotInstalled": "{{agent}} не установлен на компьютере с этим чатом. Установите его из чата в актуальной версии Adehone.",
+      "runtimeNotInstalled": "{{agent}} не установлен на компьютере с этим чатом. Установите его из чата в актуальной версии Synapse Lab.",
+      "autoPermissionUnavailable": "{{agent}} не предлагает режим «Одобрять за меня» на этом компьютере или в этой учётной записи. Выберите другое разрешение и повторите отправку сообщения.",
       "sendAgainToTryOnceMore": "Отправьте сообщение снова, чтобы повторить попытку.",
       "sendToTryAgain": "Отправьте сообщение, чтобы повторить попытку.",
       "sessionNotRestored": "{{agent}} не смог открыть прежнюю сессию, поэтому чат продолжится в новой. {{agent}} не помнит предыдущие сообщения.",
@@ -3693,7 +3784,7 @@
       "usageLimitWindowWeeklyModel": "на неделю для модели",
       "waitForBackgroundTasks": "Дождитесь завершения фоновых задач.",
       "waitForStart": "Дождитесь запуска агента.",
-      "writeFailed": "Adehone не смогла передать сообщение агенту, поэтому оно не отправлено.",
+      "writeFailed": "Synapse Lab не смогла передать сообщение агенту, поэтому оно не отправлено.",
       "pluginInputRequired": "{{agent}} остановился, потому что плагин «{{plugin}}» ожидает ввода на панели терминала. Отключите плагин для сеансов чата или запустите задачу в терминале {{agent}}.",
       "forkOriginalMissing": "{{agent}} не нашёл этот ответ в исходном чате. Откройте его и создайте ответвление оттуда.",
       "forkOriginalUnavailable": "{{agent}} не может создать ответвление этого ответа в исходном чате. Откройте его и создайте ответвление оттуда.",
@@ -3738,8 +3829,7 @@
       "sourceControl": "Управление исходным кодом",
       "quickCommands": "Быстрые команды",
       "items": "Элементы",
-      "itemsNeedYou": "Элементы, вас ждут: {{count}}",
-      "textSize": "Размер текста"
+      "itemsNeedYou": "Элементы, вас ждут: {{count}}"
     },
     "headerMoreActionsSheet": {
       "agentHistory": "История агентов",
@@ -3762,9 +3852,6 @@
       "photos": "Фото",
       "skills": "Навыки",
       "workspaceFile": "Файл рабочего пространства"
-    },
-    "nativeChatCardHeaderAction": {
-      "collapse": "Свернуть"
     },
     "nativeChatCliFork": {
       "continueInTerminal": "Продолжить в терминале"
@@ -3823,11 +3910,11 @@
       "images_other": "{{count}} изображения",
       "moreActions": "Другие действия",
       "you": "Вы",
-      "send": "Отправить",
       "sendAgainHint": "Отправить это сообщение ещё раз",
-      "sendHint": "Отправить это сообщение",
-      "steer": "Сейчас",
-      "steerHint": "Отправить сообщение, не прерывая работу модели"
+      "steerHint": "Отправить сообщение, не прерывая работу модели",
+      "interrupt": "Прервать и отправить",
+      "interruptHint": "Остановить текущий ход агента и отправить это сообщение сейчас",
+      "sendNow": "Отправить сейчас"
     },
     "queuedMessageComposer": {
       "commandsNotAllowed": "Команды нельзя сохранять в сообщении в очереди.",
@@ -3905,8 +3992,6 @@
       "discard": "Отменить изменения",
       "discardChanges": "Отменить изменения",
       "discardMessage": "Заменить черновик на телефоне последней версией файла с компьютера?",
-      "file": "Файл",
-      "markdown": "Markdown",
       "markdownNote": "Заметка Markdown",
       "newTab": "Новая вкладка",
       "notesCopied": "Заметки скопированы",
@@ -3925,6 +4010,9 @@
       "allowAutoClose": "Разрешить автоматическое закрытие",
       "agents": "Агенты",
       "renameTerminalFailed": "Не удалось переименовать терминал. {{reason}}",
+      "renameChat": "Переименовать чат",
+      "chatName": "Название чата",
+      "renameChatFailed": "Не удалось переименовать чат. {{reason}}",
       "cli": "CLI",
       "cliOnly": "Только CLI",
       "saveChangesTo": "Сохранить изменения в заметке «{{name}}»?",
@@ -3949,7 +4037,7 @@
       "messageNotSent": "Сообщение не отправлено"
     },
     "tabStrip": {
-      "checkingCapabilities": "Проверяем возможности Adehone на компьютере — повторите попытку чуть позже"
+      "checkingCapabilities": "Проверяем возможности Synapse Lab на компьютере — повторите попытку чуть позже"
     },
     "terminalActionSheetActions": {
       "clearTerminal": "Очистить терминал",
@@ -3988,7 +4076,8 @@
     },
     "useCloseActions": {
       "closeFailed": "Не удалось закрыть вкладку. Попробуйте ещё раз.",
-      "closeFailedDesktopNotReady": "Не удалось закрыть вкладку. Adehone на компьютере ещё загружается. Попробуйте ещё раз через минуту."
+      "closeFailedDesktopNotReady": "Не удалось закрыть вкладку. Synapse Lab на компьютере ещё загружается. Попробуйте ещё раз через минуту.",
+      "chatNameEmpty": "Название чата не может быть пустым"
     },
     "useContentCreateActions": {
       "browserCommandFailed": "Не удалось выполнить команду браузера",
@@ -4014,7 +4103,7 @@
     "useDiffReviewController": {
       "loadFailed": "Не удалось загрузить проверку",
       "missingWorktree": "Не указано рабочее дерево",
-      "commitMissing": "Обновите приложение Adehone, чтобы открывать здесь файлы коммитов."
+      "commitMissing": "Обновите приложение Synapse Lab, чтобы открывать здесь файлы коммитов."
     },
     "useDiffReviewDiffLoading": {
       "loadFailed": "Не удалось загрузить изменения"
@@ -4026,6 +4115,7 @@
       "openFailed": "Не удалось открыть в сессии"
     },
     "useDiffReviewSendActions": {
+      "sending": "Отправка…",
       "copyFailed": "Не удалось скопировать заметки к проверке",
       "inputLocked": "Ввод в терминале заблокирован",
       "loadSessionsFailed": "Не удалось загрузить сессии агентов",
@@ -4044,7 +4134,6 @@
     },
     "useMarkdownActions": {
       "copyFailed": "Не удалось скопировать",
-      "copyPathFailed": "Не удалось скопировать путь",
       "markdownTitle": "Markdown",
       "pathCopied": "Путь скопирован",
       "saveFailed": "Не удалось сохранить",
@@ -4092,7 +4181,7 @@
       "liveInputInterrupted": "Ввод в реальном времени прерван. Поле очищено; проверьте терминал, прежде чем продолжить."
     },
     "useStartup": {
-      "wakeAgents": "Откройте Adehone на сервере, чтобы разбудить спящих агентов."
+      "wakeAgents": "Откройте Synapse Lab на сервере, чтобы разбудить спящих агентов."
     },
     "useTerminalCreateActions": {
       "createFailed": "Не удалось создать терминал",
@@ -4127,10 +4216,10 @@
       "attachmentExpired": "Срок хранения вложения истёк.",
       "backgroundTasksRunning": "Фоновые задачи ещё выполняются.",
       "cancelNotSaved": "Не удалось отменить вопрос или запрос разрешения.",
-      "cannotRunHere": "Здесь Adehone не может запустить этого агента в чате.",
-      "capacity": "Adehone на компьютере с этим чатом достигла лимита запросов. Обновите Adehone на нём и повторите попытку.",
-      "chatNotFound": "Adehone не может найти этот чат.",
-      "chatSavedByNewerOrca": "Этот чат сохранён более новой версией Adehone.",
+      "cannotRunHere": "Здесь Synapse Lab не может запустить этого агента в чате.",
+      "capacity": "Synapse Lab на компьютере с этим чатом достигла лимита запросов. Обновите Synapse Lab на нём и повторите попытку.",
+      "chatNotFound": "Synapse Lab не может найти этот чат.",
+      "chatSavedByNewerOrca": "Этот чат сохранён более новой версией Synapse Lab.",
       "clearAfterAnswer": "Ответьте на вопрос или запрос разрешения агента, затем выполните /clear.",
       "clearAfterRetry": "Повторно отправьте предыдущее сообщение, затем выполните /clear.",
       "clearAfterSending": "Предыдущее сообщение ещё отправляется. После его отправки выполните /clear.",
@@ -4142,13 +4231,14 @@
       "continuationSuperseded": "В чате уже есть новые сообщения. Прежде чем продолжить, проверьте последние сообщения.",
       "conversationCleared": "Этот разговор очищен.",
       "goalsUnsupported": "Этот агент не поддерживает цели.",
-      "historyUnavailable": "Сейчас Adehone не удалось открыть историю чата.",
+      "goalsDisabled": "Цели отключены в конфигурации этого агента, поэтому цель не изменена.",
+      "historyUnavailable": "Сейчас Synapse Lab не удалось открыть историю чата.",
       "diskFull": "Диск на компьютере, где работает этот чат, заполнен.",
       "freeDiskSpace": "Освободите место на этом диске и повторите попытку.",
       "savedInOtherFolder": "Этот разговор сохранён в другой папке.",
-      "historyUnreadable": "Adehone не удалось прочитать сохранённую историю чата.",
+      "historyUnreadable": "Synapse Lab не удалось прочитать сохранённую историю чата.",
       "historyUnusable": "Не удалось загрузить этот чат.",
-      "hostReconciling": "После перезапуска Adehone ещё проверяет состояние этого чата.",
+      "hostReconciling": "После перезапуска Synapse Lab ещё проверяет состояние этого чата.",
       "messageNotSaved": "Не удалось сохранить сообщение.",
       "messageTooLarge": "Превышен лимит 256 КБ на одно сообщение.",
       "messagesUnsettled": "Ранее отправленное сообщение ещё не подтверждено.",
@@ -4165,7 +4255,7 @@
       "notDoneStopTasks": "Фоновые задачи не остановлены.",
       "openCurrentConversation": "Откройте текущий разговор, чтобы продолжить.",
       "optionRejected": "Агент не принял эту настройку.",
-      "outcomeUnknown": "Adehone не удалось подтвердить результат. Проверьте чат.",
+      "outcomeUnknown": "Synapse Lab не удалось подтвердить результат. Проверьте чат.",
       "ownerUnproven": "Предыдущий агент этого чата может всё ещё работать.",
       "pendingWork": "Дождитесь завершения текущей работы и отправки сообщений перед выполнением этой команды.",
       "promptPending": "Агент ждёт ответа на вопрос или запрос разрешения.",
@@ -4174,32 +4264,33 @@
       "quitTerminalAgent": "Завершите работу этого агента, чтобы продолжить чат здесь.",
       "reattachFile": "Удалите его и прикрепите снова.",
       "reattachFiles": "Удалите их и прикрепите снова.",
-      "recordFailed": "Adehone не удалось сохранить это в истории чата.",
-      "recordUnreadable": "Adehone не удалось прочитать сохранённое состояние этого чата.",
+      "recordFailed": "Synapse Lab не удалось сохранить это в истории чата.",
+      "recordUnreadable": "Synapse Lab не удалось прочитать сохранённое состояние этого чата.",
       "reopenChat": "Откройте чат заново для повторной проверки.",
       "restartFailed": "Не удалось перезапустить агента.",
       "runClearWhenDone": "После завершения выполните /clear.",
       "runCompactWhenDone": "После завершения выполните /compact.",
-      "savedByNewerOrca": "Чаты сохранены более новой версией Adehone.",
-      "sendOutcomeLost": "Adehone не удалось подтвердить доставку сообщения агенту. Проверьте чат и при необходимости отправьте его снова.",
+      "savedByNewerOrca": "Чаты сохранены более новой версией Synapse Lab.",
+      "sendOutcomeLost": "Synapse Lab не удалось подтвердить доставку сообщения агенту. Проверьте чат и при необходимости отправьте его снова.",
       "settleEarlierMessage": "Дождитесь доставки предыдущего сообщения или повторите его отправку.",
       "shortenMessage": "Сократите или разделите сообщение и отправьте снова.",
       "shrinkQueue": "Удалите сообщение из очереди или дождитесь его отправки и повторите попытку.",
       "startNewChat": "Создайте новый чат, чтобы продолжить.",
       "terminalAgentHoldsChat": "Этот чат всё ещё открыт агентом в терминале.",
       "tryAgain": "Повторите попытку.",
+      "requestLimit": "Orca достигла лимита запросов.",
       "tryAgainComposerSend": "Отправьте его снова.",
       "turnActive": "Агент ещё отвечает.",
-      "unreachable": "Adehone не удалось связаться с агентом.",
-      "unsupported": "На компьютере с этим чатом нужна более новая версия Adehone. Обновите Adehone на нём и повторите попытку.",
-      "updateOrcaToKeepUsing": "Обновите Adehone, чтобы продолжить работу с ними.",
-      "updateOrcaToOpenChat": "Обновите Adehone, чтобы открыть его.",
+      "unreachable": "Synapse Lab не удалось связаться с агентом.",
+      "unsupported": "На компьютере с этим чатом нужна более новая версия Synapse Lab. Обновите Synapse Lab на нём и повторите попытку.",
+      "updateOrcaToKeepUsing": "Обновите Synapse Lab, чтобы продолжить работу с ними.",
+      "updateOrcaToOpenChat": "Обновите Synapse Lab, чтобы открыть его.",
       "waitForBackgroundTasks": "Дождитесь завершения фоновых задач.",
       "waitForCommand": "Дождитесь завершения /compact или /clear.",
       "waitForStart": "Дождитесь запуска агента.",
       "waitForTurn": "Дождитесь ответа агента или остановите его.",
       "waitMoment": "Подождите немного.",
-      "mailOwnerUnconfirmed": "Adehone не смогла подтвердить, что это сообщение по-прежнему предназначено для этого чата."
+      "mailOwnerUnconfirmed": "Synapse Lab не смогла подтвердить, что это сообщение по-прежнему предназначено для этого чата."
     },
     "workerAutoClose": {
       "keepOpen": "Оставить открытым",
@@ -4249,15 +4340,15 @@
     },
     "structuredOpen": {
       "worktreeDeleted": "Рабочее дерево удалено.",
-      "projectRemoved": "Проект удалён из Adehone.",
+      "projectRemoved": "Проект удалён из Synapse Lab.",
       "folderWorkspaceRemoved": "Рабочее пространство папки удалено.",
       "goneGeneric": "Чата агента больше нет на этом сервере, поэтому открыть его здесь заново нельзя.",
       "unknownGeneric": "Чат агента не найден на этом сервере. Подключитесь к его компьютеру и повторите попытку.",
-      "unsupportedGeneric": "Чат агента нельзя открыть заново, пока Adehone не будет обновлена.",
+      "unsupportedGeneric": "Чат агента нельзя открыть заново, пока Synapse Lab не будет обновлена.",
       "unreachableGeneric": "Чат агента пока недоступен. Повторите через минуту.",
       "gone": "Чата агента {{agent}} больше нет на этом сервере, поэтому открыть его здесь заново нельзя.",
       "unknown": "Чат агента {{agent}} не найден на этом сервере. Подключитесь к его компьютеру и повторите попытку.",
-      "unsupported": "Чат агента {{agent}} нельзя открыть заново, пока Adehone не будет обновлена.",
+      "unsupported": "Чат агента {{agent}} нельзя открыть заново, пока Synapse Lab не будет обновлена.",
       "unreachable": "Чат агента {{agent}} пока недоступен. Повторите через минуту.",
       "paneUnavailable": "Панели агента больше нет."
     },
@@ -4289,11 +4380,6 @@
       "closeFinishedTitle_other": "Закрыть {{count}} завершённой вкладки?"
     },
     "tabRows": {
-      "browser": "Браузер",
-      "markdown": "Заметка Markdown",
-      "file": "Файл",
-      "chat": "Чат",
-      "terminal": "Терминал",
       "asks": "Спрашивает",
       "allowTool": "Разрешить {{tool}}?"
     },
@@ -4329,7 +4415,7 @@
       "outsideWorkspace": "Этот файл находится за пределами рабочего пространства. Откройте его на компьютере, чтобы просмотреть."
     },
     "linkActionSheet": {
-      "openInOrca": "Открыть в браузере Adehone",
+      "openInOrca": "Открыть в браузере Synapse Lab",
       "openInBrowser": "Открыть в системном браузере",
       "copyLink": "Скопировать ссылку"
     },
@@ -4355,14 +4441,6 @@
       "stop": "Стоп",
       "yes": "Да"
     },
-    "textSizeSheet": {
-      "chatTitle": "Текст чата",
-      "size": "Размер",
-      "moreChat": "Другие настройки текста",
-      "terminalTitle": "Текст терминала",
-      "pointsAndColumns": "{{points}} · столбцов: {{count}}",
-      "moreTerminal": "Другие настройки терминала"
-    },
     "orcaCommands": {
       "desktopOnly": "Доступно в приложении на компьютере"
     },
@@ -4384,21 +4462,21 @@
       "failed": "Не удалось продолжить в чате. {{detail}}",
       "failedAfterClose": "Не удалось продолжить в чате. {{detail}} Разговор находится в истории агентов.",
       "otherJob": "В этом терминале работает {{process}}. Завершите его, затем продолжите в чате.",
-      "terminalChanged": "Терминал изменился, пока Adehone его проверяла. Повторите попытку.",
+      "terminalChanged": "Терминал изменился, пока Synapse Lab его проверяла. Повторите попытку.",
       "tryAgain": "Повторите попытку.",
       "unavailable": "Чаты {{agent}} недоступны на этом компьютере.",
-      "uncheckable": "Adehone не удалось проверить, что запущено в этом терминале. Повторите попытку.",
-      "unconfirmed": "Adehone не удалось подтвердить, что чат открылся. Проверьте вкладки, прежде чем пробовать снова."
+      "uncheckable": "Synapse Lab не удалось проверить, что запущено в этом терминале. Повторите попытку.",
+      "unconfirmed": "Synapse Lab не удалось подтвердить, что чат открылся. Проверьте вкладки, прежде чем пробовать снова."
     }
   },
   "settings": {
     "aboutScreen": {
       "openLinkFailed": "Не удалось открыть ссылку. Повторите попытку.",
-      "socialProfile": "Adehone в X",
-      "sourceCode": "Исходный код Adehone",
+      "socialProfile": "Synapse Lab в X",
+      "sourceCode": "Исходный код Synapse Lab",
       "tagline": "IDE с открытым кодом и агентами: разработка в 100 раз быстрее",
       "title": "О приложении",
-      "website": "Сайт Adehone"
+      "website": "Сайт Synapse Lab"
     },
     "appUpdateSettingsRows": {
       "checkFailed": "Не удалось проверить",
@@ -4420,7 +4498,7 @@
       "lastCheckedMinutes_other": "Проверено {{count}} мин назад",
       "neverChecked": "Никогда",
       "upToDate": "Обновлений нет",
-      "updateToVersion": "Обновить Adehone до {{version}}"
+      "updateToVersion": "Обновить Synapse Lab до {{version}}"
     },
     "appearance": {
       "language": {
@@ -4445,7 +4523,7 @@
     },
     "browserSettingsScreen": {
       "askEachTime": "Спрашивать каждый раз",
-      "desktopBrowser": "Браузер Adehone на компьютере",
+      "desktopBrowser": "Браузер Synapse Lab на компьютере",
       "loadFailed": "Не удалось загрузить настройки браузера. Повторите попытку.",
       "openLinks": "Открывать ссылки",
       "askHint": "Выберите браузер или скопируйте ссылку",
@@ -4477,19 +4555,19 @@
     "nativeNotificationDeliverySettings": {
       "loadFailed": "Не удалось загрузить настройки доставки уведомлений. Откройте этот экран заново, чтобы повторить попытку.",
       "saveFailed": "Не удалось сохранить настройки доставки уведомлений. Повторите попытку.",
-      "updateDesktopHint": "Чтобы получать уведомления на этом телефоне, выполните сопряжение с сервером, на котором установлена обновлённая версия Adehone.",
+      "updateDesktopHint": "Чтобы получать уведомления на этом телефоне, выполните сопряжение с сервером, на котором установлена обновлённая версия Synapse Lab.",
       "needsNewerOrca": "Для уведомлений на этом телефоне нужна более новая версия."
     },
     "notificationDisplayTest": {
-      "accepted": "Служба push-уведомлений Adehone приняла запрос. Проверьте, пришло ли уведомление.",
+      "accepted": "Служба push-уведомлений Synapse Lab приняла запрос. Проверьте, пришло ли уведомление.",
       "connectDesktop": "Подключитесь к компьютеру и повторите попытку.",
       "description": "Проверьте доставку push-уведомления или локального уведомления, если push недоступен.",
       "desktopUnreachable": "Не удалось связаться с компьютером. Повторите попытку.",
       "loadFailed": "Не удалось загрузить список сопряжённых компьютеров.",
       "pairDesktop": "Выполните сопряжение с компьютером и повторите попытку.",
-      "pushServiceFailed": "Не удалось отправить через службу push-уведомлений Adehone. Повторите попытку.",
-      "hostClockSkew": "Часы на {{host}} расходятся на {{seconds}} с, поэтому push-сервис Adehone отклонил этот компьютер. Установите правильное время и повторите попытку.",
-      "hostClockSkewDuration": "Часы на {{host}} расходятся на {{duration}}, поэтому push-сервис Adehone отклонил этот компьютер. Установите правильное время и повторите попытку.",
+      "pushServiceFailed": "Не удалось отправить через службу push-уведомлений Synapse Lab. Повторите попытку.",
+      "hostClockSkew": "Часы на {{host}} расходятся на {{seconds}} с, поэтому push-сервис Synapse Lab отклонил этот компьютер. Установите правильное время и повторите попытку.",
+      "hostClockSkewDuration": "Часы на {{host}} расходятся на {{duration}}, поэтому push-сервис Synapse Lab отклонил этот компьютер. Установите правильное время и повторите попытку.",
       "rateLimited": "Слишком много уведомлений. Повторите попытку позже.",
       "sendButton": "Отправить тестовое уведомление",
       "sendFailed": "Не удалось отправить тестовое push-уведомление.",
@@ -4499,11 +4577,11 @@
       "localTitle": "Тестовое уведомление",
       "localBody": "Тест локального уведомления с этого телефона.",
       "localScheduled": "{{reason}} Локальный тест запланирован. Проверьте уведомление. Это проверяет только отображение, а не доставку оповещений агентов.",
-      "disabled": "Уведомления в Adehone отключены. Включите их и повторите попытку.",
+      "disabled": "Уведомления в Synapse Lab отключены. Включите их и повторите попытку.",
       "osDisabled": "Уведомления отключены в настройках системы. Разрешите их и повторите попытку.",
       "noToken": "На этом телефоне нет доступного push-токена.",
       "registrationPending": "Регистрация push на этом компьютере ещё не готова. Повторите попытку чуть позже.",
-      "liveFallbackScheduled": "{{reason}} Локальный тест запланирован. Проверьте уведомление. Оповещения в реальном времени доступны, пока Adehone работает и подключена.",
+      "liveFallbackScheduled": "{{reason}} Локальный тест запланирован. Проверьте уведомление. Оповещения в реальном времени доступны, пока Synapse Lab работает и подключена.",
       "needsNewerOrca": "Для push-уведомлений нужна более новая версия."
     },
     "notificationSettingsScreen": {
@@ -4607,12 +4685,12 @@
       },
       "addConnector": "Добавить коннектор",
       "githubStatus": {
-        "notInstalled": "Adehone не установлена",
+        "notInstalled": "Synapse Lab не установлена",
         "unlinked": "Не привязано"
       },
       "linearStatus": {
         "unlinked": "Не привязано",
-        "notInstalled": "Adehone не установлена"
+        "notInstalled": "Synapse Lab не установлена"
       },
       "memoryAlreadySaved": "Это уже есть в памяти.",
       "memoryNoFact": "Сначала введите несколько слов."
@@ -4894,7 +4972,7 @@
     },
     "loaders": {
       "loadFailed": "Не удалось загрузить данные управления версиями",
-      "needsNewerOrca": "Для управления версиями нужна более новая версия Adehone."
+      "needsNewerOrca": "Для управления версиями нужна более новая версия Synapse Lab."
     },
     "modals": {
       "discardButton": "Отменить изменения",
@@ -4912,7 +4990,7 @@
     "prCreate": {
       "authRequired": "Прежде чем создать {{reviewLabel}}, пройдите аутентификацию.",
       "baseNotOnRemote": "Прежде чем создать {{reviewLabel}}, отправьте базовую ветку.",
-      "createdNotRefreshed": "{{titleLabel}} создан, но Adehone пока не удалось обновить его данные.",
+      "createdNotRefreshed": "{{titleLabel}} создан, но Synapse Lab пока не удалось обновить его данные.",
       "defaultBranch": "Прежде чем создать {{reviewLabel}}, переключитесь на ветку разработки.",
       "detachedHead": "Прежде чем создать {{reviewLabel}}, переключитесь на ветку.",
       "dirty": "Прежде чем создать {{reviewLabel}}, создайте коммит с изменениями.",
@@ -4920,7 +4998,7 @@
       "existingNumber": "{{titleLabel}} #{{number}} уже открыт.",
       "existingReview": "Для этой ветки уже существует {{reviewLabel}}.",
       "forkHeadUnsupported": "Создать {{reviewLabel}} из этого форка нельзя.",
-      "lookupUnconfirmed": "Adehone не удалось проверить, есть ли уже {{reviewLabel}} для этой ветки. Повторите попытку чуть позже.",
+      "lookupUnconfirmed": "Synapse Lab не удалось проверить, есть ли уже {{reviewLabel}} для этой ветки. Повторите попытку чуть позже.",
       "needsSync": "Прежде чем создать {{reviewLabel}}, синхронизируйте эту ветку.",
       "noUpstream": "Прежде чем создать {{reviewLabel}}, опубликуйте коммиты.",
       "notReady": "Для этой ветки пока нельзя создать {{reviewLabel}}.",
@@ -5079,7 +5157,7 @@
       "kimiSessionNotFound": "Kimi не удалось найти запрошенную сессию. Используйте существующую сессию или начните новую.",
       "kimiSessionOccupied": "Kimi не удалось использовать эту сессию, поскольку она активна в другом клиенте. Остановите сессию там или закройте тот клиент, затем повторите попытку.",
       "kimiSessionOtherDirectory": "Эта сессия Kimi относится к другому каталогу. Возобновите её там или используйте сессию, созданную для этого рабочего пространства.",
-      "kimiUnreadableOutput": "Kimi вернул вывод, который Adehone не удалось прочитать. Повторите попытку.",
+      "kimiUnreadableOutput": "Kimi вернул вывод, который Synapse Lab не удалось прочитать. Повторите попытку.",
       "noBranchChanges": "Нет изменений в ветке для составления сводки.",
       "noModelForAgent": "Для {{label}} нет доступных моделей.",
       "noStagedChanges": "Нет изменений в индексе для составления сводки.",
@@ -5100,7 +5178,7 @@
       "sourceControlCustomCommandEmpty": "Своя команда не задана. Добавьте её в разделе «Настройки -> Git -> ИИ для управления версиями».",
       "stagedChangesReadFailed": "Не удалось прочитать изменения в индексе.",
       "timedOut": "Время ожидания генерации истекло через {{seconds}} с.",
-      "windowsBatchUnsafeArguments": "{{label}} запускается через пакетный скрипт Windows, который не может принять многострочный запрос как аргумент. В разделе «Настройки» укажите исполняемый файл агента или используйте свою команду без {prompt}, чтобы Adehone передавала запрос через stdin."
+      "windowsBatchUnsafeArguments": "{{label}} запускается через пакетный скрипт Windows, который не может принять многострочный запрос как аргумент. В разделе «Настройки» укажите исполняемый файл агента или используйте свою команду без {prompt}, чтобы Synapse Lab передавала запрос через stdin."
     },
     "useMobileCommitFailureRecovery": {
       "launchFailed": "Не удалось запустить агента"
@@ -5114,7 +5192,7 @@
       "commitFailed": "Не удалось создать коммит"
     },
     "conflictActions": {
-      "needsNewerHost": "Обновите Adehone на компьютере, где запущено это рабочее пространство, чтобы разрешать конфликты слияния с телефона.",
+      "needsNewerHost": "Обновите Synapse Lab на компьютере, где запущено это рабочее пространство, чтобы разрешать конфликты слияния с телефона.",
       "markResolved": "Отметить как решённый",
       "keepFile": "Сохранить файл",
       "keepDeletion": "Сохранить удаление",
@@ -5133,7 +5211,7 @@
       "createFailed": "Не удалось создать рабочее дерево в {{repo}}.",
       "loadReposRetry": "Загрузить репозитории",
       "setupChoiceTitle": "Повторить без настройки?",
-      "setupChoiceMessage": "Adehone не смогла подтвердить последнее создание в {{repo}}. Для повтора нужен выбор настройки; рабочее дерево будет создано без запуска настройки репозитория.",
+      "setupChoiceMessage": "Synapse Lab не смогла подтвердить последнее создание в {{repo}}. Для повтора нужен выбор настройки; рабочее дерево будет создано без запуска настройки репозитория.",
       "setupChoiceSkip": "Повторить без настройки",
       "checking": "Рабочее дерево из {{repo}} могло уже быть создано. Проверяем папку…"
     },
@@ -5309,7 +5387,7 @@
       "searchProjects": "Поиск проектов",
       "subtitle": "Выберите представление проекта для страницы «Задачи».",
       "title": "Проекты GitHub",
-      "unsupportedLayout": "Adehone пока не поддерживает этот макет проекта GitHub.",
+      "unsupportedLayout": "Synapse Lab пока не поддерживает этот макет проекта GitHub.",
       "view": "Представление проекта"
     },
     "githubViewControls": {
@@ -5500,7 +5578,7 @@
       "show": "Показать"
     },
     "projectDetailDrawer": {
-      "addRepositoryFromDesktop": "Репозиторий {{repository}} не добавлен в Adehone. Добавьте его в настольном приложении, затем обновите раздел «Задачи» в мобильном приложении.",
+      "addRepositoryFromDesktop": "Репозиторий {{repository}} не добавлен в Synapse Lab. Добавьте его в настольном приложении, затем обновите раздел «Задачи» в мобильном приложении.",
       "clearType": "Сбросить тип",
       "closeItem": "Закрыть элемент",
       "copyGitHubLink": "Скопировать ссылку на GitHub",
@@ -5511,7 +5589,7 @@
       "issueType": "Тип задачи",
       "loadingIssueTypes": "Загрузка типов задач…",
       "mergePullRequest": "Слить пул-реквест",
-      "mergeRepositoryRequirement": "Для слияния добавьте этот репозиторий в Adehone.",
+      "mergeRepositoryRequirement": "Для слияния добавьте этот репозиторий в Synapse Lab.",
       "noIssueTypes": "Для этого репозитория не настроены типы задач.",
       "noType": "Без типа",
       "openInGitHub": "Открыть на GitHub",
@@ -5519,11 +5597,11 @@
       "projectSubtitle": "Проект GitHub · {{repository}}{{itemNumber}}",
       "pullRequest": "Пул-реквест",
       "reopenItem": "Открыть элемент заново",
-      "repositoryNotInOrca": "Репозиторий не добавлен в Adehone",
+      "repositoryNotInOrca": "Репозиторий не добавлен в Synapse Lab",
       "status": "Статус",
       "type": "Тип",
       "workspaceCreationRequirement": "Рабочие пространства можно создавать только на основе задач и пул-реквестов GitHub.",
-      "notInOrca": "Нет в Adehone",
+      "notInOrca": "Нет в Synapse Lab",
       "cloneTo": "Клонировать на {{host}}",
       "chooseItsFolder": "Выбрать папку…"
     },
@@ -5711,7 +5789,8 @@
       "trustFailed": "Не удалось добавить скрипт настройки в доверенные."
     },
     "worktreeCreateRetry": {
-      "createFailed": "Не удалось создать рабочее пространство"
+      "createFailed": "Не удалось создать рабочее пространство",
+      "hostBusy": "Сервер занят — повторите попытку чуть позже."
     },
     "filterSheet": {
       "issueSource": "Источник задач",
@@ -5785,11 +5864,15 @@
       "storageHint": "Токен хранится на этом хосте и шифруется, если ОС это поддерживает.",
       "createToken": "Создать API-токен",
       "failed": "Не удалось подключиться",
-      "serverNeedsUpdate": "Сначала обновите Adehone на этом сервере. Или подключите Jira в Adehone на компьютере."
+      "serverNeedsUpdate": "Сначала обновите Synapse Lab на этом сервере. Или подключите Jira в Synapse Lab на компьютере."
     },
     "github": {
       "needsNewerOrca": "Для изменения элементов GitHub нужна более новая версия.",
       "repositoryServer": "сервере, где работает этот репозиторий"
+    },
+    "trackerAccount": {
+      "destinationChanged": "Компьютер для сохранения этого аккаунта изменился. Откройте настройку заново, чтобы подтвердить новое назначение.",
+      "destinationUnconfirmed": "Не удалось подтвердить, какой компьютер сохранит этот аккаунт. Переподключитесь и попробуйте снова."
     }
   },
   "terminal": {
@@ -5845,20 +5928,32 @@
       "renderProcessGone": "Рабочее пространство перестало отвечать.",
       "statusUnreadable": "Не удалось прочитать статус этого сервера. Вернитесь назад и откройте его снова.",
       "tryAgain": "Повторить попытку",
-      "isolationUnavailableAndroid": "Для Adehone нужен Android System WebView или Chrome версии 101 или новее. Обновите его в Play Маркете или выберите более новый в «Параметры разработчика > Реализация WebView».",
+      "isolationUnavailableAndroid": "Для Synapse Lab нужен Android System WebView или Chrome версии 99 или новее. Обновите его в Play Маркете или выберите более новый в «Параметры разработчика > Реализация WebView».",
       "webViewInUse": "На этом устройстве установлен {{name}} {{version}}.",
       "downloadingLatestApp": "Скачивание последней версии",
-      "downloadProgressFromHost": "с {{host}} · {{progress}}"
+      "downloadProgressFromHost": "с {{host}} · {{progress}}",
+      "sameBuildFailed": "Ваш компьютер по-прежнему отдаёт ту же сборку приложения. Обновите Orca на компьютере или откройте диагностику.",
+      "generationUnreadableDetail": "Не удалось прочитать кэшированные файлы приложения.",
+      "pageFaultDetail": "При открытии приложения произошла ошибка.",
+      "documentLoadTimeoutDetail": "Загрузка приложения заняла слишком много времени.",
+      "pageReadyTimeoutDetail": "Приложение загрузилось, но не завершило запуск.",
+      "documentLoadFailedDetail": "Не удалось загрузить страницу.",
+      "diagnostics": "Диагностика"
     },
     "pageRouteUnavailable": {
-      "updateTitle": "Обновите Adehone",
-      "updateMessage": "Для этого экрана нужна более новая версия Adehone на телефоне или на {{host}}.",
-      "updateMessageNoHost": "Для этого экрана нужна более новая версия Adehone.",
+      "updateTitle": "Обновите Synapse Lab",
+      "updateMessage": "Для этого экрана нужна более новая версия Synapse Lab на телефоне или на {{host}}.",
+      "updateMessageNoHost": "Для этого экрана нужна более новая версия Synapse Lab.",
       "serverTitle": "Не удаётся подключиться к этому серверу",
       "serverMessage": "Телефон не может подключиться к серверу этого рабочего пространства через {{host}}."
     },
     "downloadProgress": {
       "megabytes": "{{received}} из {{total}} МБ"
+    },
+    "iosTooOld": {
+      "update": "Для Orca нужна iOS {{version}} или новее. Обновите её в «Настройки > Основные > Обновление ПО».",
+      "cannotUpdate": "Для Orca нужна iOS {{version}} или новее, но на это устройство её установить нельзя.",
+      "noUpdateOffered": "Если обновление не предлагается, Orca не сможет работать на этом устройстве."
     }
   },
   "workspace": {
@@ -5866,7 +5961,6 @@
       "automaticName": "Автоматическое имя",
       "existing": "Существующая ветка",
       "existingHint": "Новые коммиты добавляются в эту ветку.",
-      "hostUpdateRequired": "Обновите Adehone на сервере рабочего пространства, чтобы повторно использовать ветку или явно выбрать создание отдельной ветки.",
       "newHint": "Создать новую локальную ветку",
       "newName": "Имя новой ветки",
       "title": "Ветка для этого рабочего дерева"
@@ -5904,11 +5998,12 @@
       "permission": "Требует внимания"
     },
     "hostWorkspaceListStates": {
-      "checkHost": "Убедитесь, что компьютер не спит и Adehone запущена",
+      "checkHost": "Убедитесь, что компьютер не спит и Synapse Lab запущена",
       "empty": "Нет рабочих пространств",
+      "tapPlusToStart": "Нажмите +, чтобы создать",
       "loadFailed": "Не удалось загрузить рабочие пространства с этого сервера",
       "pairingRefused": "Сопряжение отклонено",
-      "pairAgain": "Повторите сопряжение из Adehone на компьютере.",
+      "pairAgain": "Повторите сопряжение из Synapse Lab на компьютере.",
       "clearFilters": "Сбросить фильтры",
       "noFilterMatches": "Нет рабочих пространств, соответствующих фильтрам",
       "reopen": "Откройте заново для обновления",
@@ -5967,6 +6062,7 @@
       "trigger": "Триггер",
       "output": "Вывод",
       "noOutput": "Нет доступного вывода.",
+      "outputTruncated": "Вывод обрезан хостом",
       "loadingRuns": "Загрузка запусков…",
       "loading": "Загрузка…",
       "hourly": "Каждый час",
@@ -5999,8 +6095,6 @@
       "theOriginalAgentPaneIsNoLongerAvailableToOpenSavedOutputRemainsHere": "Исходную панель агента больше нельзя открыть. Сохранённый вывод остаётся здесь.",
       "allRuns": "Все запуски",
       "scheduledFor": "Запланировано на",
-      "capturedTruncated": "Сохранено: {{date}} · Вывод усечён хостом",
-      "capturedDate": "Сохранено: {{date}}",
       "openAgent": "Открыть агента",
       "retryHistory": "Повторить загрузку истории",
       "fullOutputUnavailable": "Не удалось загрузить полный вывод.",
@@ -6027,7 +6121,7 @@
       "invalidDestination": "Хост больше недоступен на этом узле управления. Выберите хост и повторите попытку.",
       "agentDiscoveryUnavailable": "Обнаружение агентов недоступно на хосте проекта. Сохранённые варианты выбора сохранены.",
       "agentVerificationUnavailable": "Хост не может проверить агентов проекта. Обновите хост и повторите попытку.",
-      "hostUnavailable": "Автоматизации недоступны на этом хосте. Обновите Adehone на хосте и подключитесь заново.",
+      "hostUnavailable": "Автоматизации недоступны на этом хосте. Обновите Synapse Lab на хосте и подключитесь заново.",
       "hostUnreachable": "Не удалось связаться с хостом. Подключитесь заново и обновите, чтобы проверить его состояние.",
       "actionFailed": "Не удалось выполнить действие на хосте. Обновите и повторите попытку.",
       "dispatched": "Отправлен",
@@ -6109,19 +6203,19 @@
       "workspaceHostAmbiguous": "Её рабочее пространство охватывает несколько хостов, поэтому у него нет единственного владельца."
     },
     "runFailures": {
-      "noDispatchHost": "Для запуска автоматизации не было доступного окна Adehone.",
-      "unevaluableSchedule": "Adehone не удалось оценить эту автоматизацию, поэтому этот запуск был пропущен.",
+      "noDispatchHost": "Для запуска автоматизации не было доступного окна Synapse Lab.",
+      "unevaluableSchedule": "Synapse Lab не удалось оценить эту автоматизацию, поэтому этот запуск был пропущен.",
       "noRunnableHost": "У этой автоматизации нет сервера выполнения.",
-      "wslMoveInProgress": "Проект этой автоматизации переносится на свой сервер WSL, поэтому Adehone пришлось пропустить этот запуск. Запуски возобновятся после завершения переноса.",
-      "wslMoveOwnedByHost": "Проект этой автоматизации теперь работает на своём сервере WSL, который выполняет эту автоматизацию там. Adehone больше не запускает эту локальную копию.",
+      "wslMoveInProgress": "Проект этой автоматизации переносится на свой сервер WSL, поэтому Synapse Lab пришлось пропустить этот запуск. Запуски возобновятся после завершения переноса.",
+      "wslMoveOwnedByHost": "Проект этой автоматизации теперь работает на своём сервере WSL, который выполняет эту автоматизацию там. Synapse Lab больше не запускает эту локальную копию.",
       "managedHostServer": "Требуется перенос на {{host}}",
-      "missedGraceWindow": "При следующей проверке Adehone допустимая задержка для этого пропущенного запуска уже была превышена.",
+      "missedGraceWindow": "При следующей проверке Synapse Lab допустимая задержка для этого пропущенного запуска уже была превышена.",
       "targetMissing": "Сервер автоматизации больше не зарегистрирован, поэтому эту автоматизацию негде запускать.",
       "targetReplaced": "Сервер автоматизации был удалён и зарегистрирован заново, поэтому перед запуском эту автоматизацию нужно повторно привязать.",
-      "workspaceHostAmbiguous": "Рабочее пространство автоматизации охватывает несколько серверов, поэтому Adehone не может определить, на каком из них её запускать.",
-      "legacyTwinHosts": "Эта автоматизация была сохранена до того, как Adehone начала отслеживать сервер её выполнения, а её проект находится на нескольких серверах. Откройте автоматизацию и выберите сервер, на котором она должна запускаться.",
+      "workspaceHostAmbiguous": "Рабочее пространство автоматизации охватывает несколько серверов, поэтому Synapse Lab не может определить, на каком из них её запускать.",
+      "legacyTwinHosts": "Эта автоматизация была сохранена до того, как Synapse Lab начала отслеживать сервер её выполнения, а её проект находится на нескольких серверах. Откройте автоматизацию и выберите сервер, на котором она должна запускаться.",
       "targetUnavailable": "Место запуска автоматизации больше недоступно.",
-      "remoteSchedulingUnavailable": "Планирование автоматизаций на удалённом сервере пока недоступно из этого клиента Adehone. Запустите эту автоматизацию на удалённом сервере или обновите Adehone, когда станет доступно удалённое планирование с сохранением состояния.",
+      "remoteSchedulingUnavailable": "Планирование автоматизаций на удалённом сервере пока недоступно из этого клиента Synapse Lab. Запустите эту автоматизацию на удалённом сервере или обновите Synapse Lab, когда станет доступно удалённое планирование с сохранением состояния.",
       "projectSetupMissing": "Проект больше не настроен на выбранном сервере автоматизации.",
       "targetSetupMismatch": "Место запуска автоматизации больше не соответствует конфигурации сервера, выбранного для проекта.",
       "repoUnavailable": "Репозиторий выбранного сервера автоматизации больше недоступен.",
@@ -6132,7 +6226,7 @@
       "hooksReviewBlocked": "Агент ждёт, пока кто-нибудь проверит новые или изменённые хуки («Hooks need review»). Откройте этот запуск и разрешите выполнение этих хуков или удалите их. Запланированные запуски продолжаются и будут успешными, когда больше ничего не будет требовать проверки.",
       "agentNeverStarted": "Агент автоматизации так и не запустился после отправки запроса.",
       "agentNoCompletion": "Агент автоматизации не сообщил о завершении.",
-      "watchTimedOut": "После 6 часов без сигнала о завершении Adehone больше не отслеживает этот запуск.",
+      "watchTimedOut": "После 6 часов без сигнала о завершении Synapse Lab больше не отслеживает этот запуск.",
       "projectSetupState": {
         "notSetUp": "Проект не настроен на выбранном сервере автоматизации.",
         "settingUp": "На выбранном сервере автоматизации ещё идёт настройка проекта.",
@@ -6140,12 +6234,18 @@
         "unsupported": "Выбранный сервер автоматизации не поддерживает этот проект."
       },
       "wslDistroStopped": "Дистрибутив WSL {{distro}} остановлен, поэтому этот запуск по расписанию его не запустил. Запустите дистрибутив или используйте «Запустить сейчас»; следующие запуски пройдут, пока он работает.",
-      "botsOff": "Боты выключены в настройках, поэтому Adehone пропустил этот запуск.",
+      "botsOff": "Боты выключены в настройках, поэтому Synapse Lab пропустил этот запуск.",
       "botMissing": "Бот, от имени которого работает эта автоматизация, больше не существует.",
       "botFolderMissing": "Папка бота больше недоступна.",
-      "botPaused": "{{bot}} приостановлен, поэтому Adehone пропустил этот запуск.",
+      "runCancelled": "Отменено до того, как Synapse Lab увидела завершение.",
+      "botPaused": "{{bot}} приостановлен, поэтому Synapse Lab пропустил этот запуск.",
+      "earlierRunQueued": "Предыдущий запланированный запуск ещё ждал старта, поэтому Synapse Lab пропустила этот.",
+      "precheckDidNotExit": "Предварительная проверка не завершилась за {{seconds}} с.",
+      "newWorkspaceDidNotStart": "Новое рабочее пространство и его агент не запустились за {{seconds}} с.",
+      "chatDidNotTakeRun": "Чат агента не принял этот запуск за {{seconds}} с.",
+      "terminalDidNotStart": "Терминал агента не запустился за {{seconds}} с.",
       "agentInterrupted": "Агент был прерван до завершения этого запуска.",
-      "botsOffByTeam": "Ваша команда выключила ботов, поэтому Adehone пропустила этот запуск."
+      "botsOffByTeam": "Ваша команда выключила ботов, поэтому Synapse Lab пропустила этот запуск."
     },
     "eventsWontFire": "Запускается только по расписанию: нужен коннектор {{connectors}}",
     "wontFire": "Не запустится: нужен коннектор {{connectors}}",
@@ -6299,7 +6399,7 @@
             "cursor": {
               "expired": {
                 "label": "Срок авторизации истёк",
-                "message": "Выполните cursor-agent login в терминале на компьютере с Adehone, затем повторите запрос данных использования."
+                "message": "Выполните cursor-agent login в терминале на компьютере с Synapse Lab, затем повторите запрос данных использования."
               }
             },
             "usage": {
@@ -6310,8 +6410,8 @@
             "7ad719c4bf": "Ограничено",
             "e740f92596": "Не удалось обновить",
             "2c35eca8d4": "Не удалось получить данные об использовании",
-            "d1b7f509ac": "Выполните grok в терминале на компьютере с Adehone и дождитесь запуска. При необходимости войдите в учётную запись, затем повторите запрос данных использования. Отправлять сообщение в чат не нужно.",
-            "a37e8c15d4": "Выполните kimi в терминале на компьютере с Adehone и дождитесь запуска, затем повторите запрос данных использования.",
+            "d1b7f509ac": "Выполните grok в терминале на компьютере с Synapse Lab и дождитесь запуска. При необходимости войдите в учётную запись, затем повторите запрос данных использования. Отправлять сообщение в чат не нужно.",
+            "a37e8c15d4": "Выполните kimi в терминале на компьютере с Synapse Lab и дождитесь запуска, затем повторите запрос данных использования.",
             "3d3c9c0c1f": "Данные об использовании Claude обновятся, когда работающий терминал Claude обновит учётные данные.",
             "42fdd4da1d": "Авторизация Claude обновляется. Сессии агента могут оставаться авторизованными.",
             "c06c1d215d": "Не удалось обновить данные об использовании Claude из-за ошибки сетевого запроса.",
@@ -6347,17 +6447,23 @@
           "kimiCredentialsMissingToken": "В файле учётных данных Kimi нет токена доступа",
           "kimiQuotaWindowsMissing": "В ответе об использовании Kimi нет окон квот",
           "wslKimiHomeUnavailable": "Домашняя папка Kimi в WSL недоступна для {{distro}}",
-          "kimiSessionExpired": "Сессия Kimi истекла — выполните kimi {{where}}, затем повторите запрос использования.",
+          "kimiSessionExpiredLocal": "Сессия Kimi истекла — выполните kimi на компьютере, где работает Orca, затем повторите запрос данных об использовании.",
+          "kimiSessionExpiredWsl": "Сессия Kimi истекла — выполните kimi в WSL ({{distro}}), затем повторите запрос данных об использовании.",
+          "kimiSessionExpiredWslDefault": "Сессия Kimi истекла — выполните kimi в дистрибутиве WSL по умолчанию, затем повторите запрос данных об использовании.",
           "kimiUsageUnauthorizedHttp": "Запрос использования Kimi не авторизован (HTTP {{status}})",
           "kimiUsageFailedHttp": "Запрос использования Kimi не выполнен (HTTP {{status}})",
           "grokNotSignedIn": "Вход в Grok не выполнен — выполните grok login",
           "grokAuthInvalid": "Файл авторизации Grok повреждён",
           "grokAuthUnreadable": "Не удалось прочитать файл авторизации Grok",
-          "grokSignInExpired": "Сеанс входа в Grok истёк — выполните grok на компьютере, где запущена Adehone, и при запросе войдите. Сообщение в чате не требуется.",
+          "grokSignInExpired": "Сеанс входа в Grok истёк — выполните grok на компьютере, где запущена Synapse Lab, и при запросе войдите. Сообщение в чате не требуется.",
           "grokBillingConfigMissing": "В ответе о расчётах Grok нет конфигурации",
           "grokBillingUsageMissing": "В ответе о расчётах Grok нет данных об использовании кредитов",
           "grokUsageUnauthorizedHttp": "Запрос использования Grok не авторизован (HTTP {{status}})",
           "grokUsageFailedHttp": "Запрос использования Grok не выполнен (HTTP {{status}})",
+          "geminiOauthDisabled": "OAuth Gemini CLI отключён в настройках",
+          "geminiCredentialsNotFound": "Учётные данные Gemini CLI не найдены",
+          "geminiProjectIdNotFound": "ID проекта Gemini не найден",
+          "tokenRefreshFailed": "Не удалось обновить токен",
           "codexNotSignedIn": "Вход в Codex не выполнен",
           "codexHomeUnavailable": "Домашняя папка Codex недоступна",
           "wslCodexHomeUnavailable": "Домашняя папка Codex в WSL недоступна для {{distro}}",
@@ -6376,6 +6482,9 @@
           "ptyUsageTimeout": "Тайм-аут PTY — панель /usage не отобразилась",
           "cliExitedBeforeUsage": "CLI завершился до отображения /usage",
           "cliExitedBeforeStatus": "CLI завершился до того, как стал доступен статус",
+          "quotaFetchFailed": "Не удалось получить квоту ({{status}})",
+          "geminiProjectIdLoadFailed": "Не удалось загрузить ID проекта Gemini (HTTP {{status}})",
+          "geminiProjectIdMissingInResponse": "ID проекта Gemini не найден в ответе API",
           "minimaxUsageFetchFailed": "Не удалось получить данные об использовании MiniMax ({{status}})",
           "minimaxReturnedError": "MiniMax вернул ошибку",
           "minimaxInvalidUsageResponse": "Некорректный ответ об использовании MiniMax",
@@ -6383,6 +6492,7 @@
           "kimiCredentialsUnreadable": "Не удалось прочитать учётные данные Kimi",
           "kimiUsageRequestFailed": "Запрос использования Kimi не выполнен",
           "grokUsageRequestFailed": "Запрос использования Grok не выполнен",
+          "grokBuild2UsageUnsupported": "Данные об использовании Grok пока недоступны при входе через Grok Build 2.0",
           "rpcTimeout": "Тайм-аут RPC",
           "rpcFailed": "Сбой RPC",
           "signInWithChatgpt": "Войти через ChatGPT",
@@ -6423,20 +6533,30 @@
       "pairRequired": "Чтобы открыть эту ссылку, подключите этот телефон к компьютеру, а затем снова откройте ссылку.",
       "pairAction": "Подключить компьютер",
       "openFailed": "Не удалось открыть ссылку",
-      "ambiguous": "Этот bot есть на {{names}}. Откройте чат в Adehone на нужном компьютере.",
+      "ambiguous": "Этот bot есть на {{names}}. Откройте чат в Synapse Lab на нужном компьютере.",
+      "ambiguousUnnamed": "Этот bot есть на нескольких компьютерах. Откройте чат в Synapse Lab на нужном компьютере.",
       "computer": "вашем компьютере",
-      "updateNeeded": "Обновите Adehone на {{names}}, чтобы открыть эту ссылку.",
-      "unreachable": "Не удалось подключиться к {{names}}. Убедитесь, что Adehone запущена на одном из них, и повторите попытку.",
+      "updateNeeded": "Обновите Synapse Lab на {{names}}, чтобы открыть эту ссылку.",
+      "updateNeededUnnamed": "Обновите Synapse Lab на вашем компьютере, чтобы открыть эту ссылку.",
+      "unreachable": "Не удалось подключиться к {{names}}. Убедитесь, что Synapse Lab запущена на одном из них, и повторите попытку.",
+      "unreachableUnnamed": "Не удалось подключиться к вашему компьютеру. Убедитесь, что Synapse Lab запущена на нём, и повторите попытку.",
+      "unreachableUnnamedMany": "Не удалось подключиться к вашим компьютерам. Убедитесь, что Synapse Lab запущена на одном из них, и повторите попытку.",
       "missing": "Ни на одном из сопряжённых компьютеров нет этого bot.",
       "offline": "{{name}} не в сети. Откройте ссылку снова, когда компьютер подключится.",
+      "offlineUnnamed": "Ваш компьютер не в сети. Откройте ссылку снова, когда он подключится.",
       "chatOpenFailed": "{{name}} не смог открыть этот чат. Попробуйте открыть ссылку снова.",
-      "unreachableSingle": "Не удалось подключиться к {{name}}. Убедитесь, что Adehone запущена на этом компьютере, и повторите попытку.",
-      "workspaceDeleted": "Рабочая область этого чата удалена на {{name}}.",
-      "updateOrca": "Обновить Adehone",
+      "chatOpenFailedUnnamed": "Ваш компьютер не смог открыть этот чат. Попробуйте открыть ссылку снова.",
+      "unreachableSingle": "Не удалось подключиться к {{name}}. Убедитесь, что Synapse Lab запущена на этом компьютере, и повторите попытку.",
+      "workspaceUnavailable": "Рабочая область этого чата больше недоступна на {{name}}.",
+      "workspaceUnavailableUnnamed": "Рабочая область этого чата больше недоступна на вашем компьютере.",
+      "updateOrca": "Обновить Synapse Lab",
       "openRequestFailed": "Не удалось открыть запрос",
       "botNotFound": "Бот не найден",
       "openOn": "Открыть {{name}} на",
-      "needsNewerOrca": "Чтобы открыть эту ссылку, нужна более новая версия."
+      "needsNewerOrca": "Чтобы открыть эту ссылку, нужна более новая версия.",
+      "itemNotOpened": "Не удаётся открыть",
+      "itemNotOwner": "Эта работа отслеживается в Orca её владельца. Открыть её может только владелец агента.",
+      "itemMissing": "Этого элемента нет на этом компьютере."
     },
     "settings": {
       "remove": "Удалить",
@@ -6462,8 +6582,8 @@
       "whoCanAsk": "Кто может обращаться",
       "deleteBot": "Удалить бота…",
       "accountChecking": "Проверка…",
-      "signedOut": "Выполнен выход из учётной записи Adehone",
-      "orcaAccount": "Учётная запись Adehone",
+      "signedOut": "Выполнен выход из учётной записи Synapse Lab",
+      "orcaAccount": "Учётная запись Synapse Lab",
       "folder": "Папка",
       "copyPath": "Копировать путь",
       "pathCopied": "Путь скопирован",
@@ -6476,7 +6596,7 @@
       "model": "Модель",
       "effort": "Усилие",
       "modelDefault": "По умолчанию",
-      "signInChanged": "Вход в Adehone изменился",
+      "signInChanged": "Вход в Synapse Lab изменился",
       "sameAsChatsDetail": "Использует вашу настройку разрешений для чатов.",
       "needsPermissionDetail": "Когда боту или исполнителю нужно ваше одобрение.",
       "taskCompleteDetail": "Ветка, автоматизация или исполнитель завершает работу.",
@@ -6548,10 +6668,10 @@
       "github": "Поручайте боту работу, упоминая его через @, и запускайте автоматизации по событиям GitHub.",
       "heading": "Подключить сервис",
       "connected": "Подключено",
-      "paused": "Приостановлено, пока {{host}} не войдёт в Adehone.",
-      "onComputer": "Подключите это в Adehone на компьютере, используя карточку в этом чате.",
-      "addGitHubAccess": "Добавьте репозитории или организации в Adehone на компьютере, используя карточку в этом чате.",
-      "addWorkspace": "Добавьте ещё одно рабочее пространство в Adehone на компьютере, используя карточку в этом чате.",
+      "paused": "Приостановлено, пока {{host}} не войдёт в Synapse Lab.",
+      "onComputer": "Подключите это в Synapse Lab на компьютере, используя карточку в этом чате.",
+      "addGitHubAccess": "Добавьте репозитории или организации в Synapse Lab на компьютере, используя карточку в этом чате.",
+      "addWorkspace": "Добавьте ещё одно рабочее пространство в Synapse Lab на компьютере, используя карточку в этом чате.",
       "connect": "Подключить {{service}}"
     },
     "groups": {
@@ -6627,8 +6747,12 @@
       "moreCount": "Ещё {{count}}",
       "starting": "Запуск…",
       "peerReadItems": "{{bot}} прочитал обновление своих элементов",
-      "remoteOnComputer": "Добавляйте или удаляйте ботов с других компьютеров в Adehone на {{host}}.",
+      "remoteOnComputer": "Добавляйте или удаляйте ботов с других компьютеров в Synapse Lab на {{host}}.",
       "memberCount": "Ботов: {{count}}",
+      "memberAgents_one": "{{count}} агент",
+      "memberAgents_other": "{{count}} агента",
+      "memberAgents_few": "{{count}} агента",
+      "memberAgents_many": "{{count}} агентов",
       "andNames": "{{names}} и {{last}}",
       "membersHere": "{{names}} здесь.",
       "peerReadReplyFrom": "{{reader}} прочитал ответ от {{peer}}",
@@ -6673,7 +6797,7 @@
       },
       "blank": "Пустой бот",
       "blankLine": "Расскажите ему в первом чате, для чего он нужен.",
-      "byOrca": "{{category}} · от Adehone",
+      "byOrca": "{{category}} · от Synapse Lab",
       "originTemplateNamed": "Из шаблона «{{template}}»",
       "noMatch": "Нет шаблонов по запросу «{{query}}»",
       "security-check": {
@@ -6791,8 +6915,8 @@
       "unreviewed-work": {
         "name": "Непроверенная работа агентов",
         "line": "Ежедневный список завершённой работы агентов, которую ещё никто не смотрел.",
-        "firstChat": "Перечисляет рабочие пространства, где агент закончил работу с изменениями, которые вы не проверили и не оформили в пул-реквест. Adehone и так сообщает, когда агент ждёт вас; здесь — то, что уже готово.",
-        "watches": "Ваши рабочие пространства Adehone",
+        "firstChat": "Перечисляет рабочие пространства, где агент закончил работу с изменениями, которые вы не проверили и не оформили в пул-реквест. Synapse Lab и так сообщает, когда агент ждёт вас; здесь — то, что уже готово.",
+        "watches": "Ваши рабочие пространства Synapse Lab",
         "does": "Перечисляет рабочие пространства, где агент закончил работу с изменениями, которые никто не проверил и для которых не открыт пул-реквест.",
         "reports": "Здесь, по будням в 9:00",
         "example1": "mobile-pairing завершено вчера, изменения на 340 строк, пул-реквеста нет.",
@@ -6808,7 +6932,7 @@
         "name": "Уборка рабочих пространств",
         "line": "Находит завершённые или заброшенные рабочие пространства и предлагает их удалить.",
         "firstChat": "Перечисляет рабочие пространства, чей пул-реквест слит или которые не менялись две недели, вместе с незакоммиченными изменениями. Удаляет только те, что вы выберете.",
-        "watches": "Ваши рабочие пространства Adehone и их пул-реквесты",
+        "watches": "Ваши рабочие пространства Synapse Lab и их пул-реквесты",
         "does": "Перечисляет завершённые или заброшенные рабочие пространства с незакоммиченными изменениями; удаляет только те, что вы выберете.",
         "reports": "Здесь, по пятницам в 16:00",
         "example1": "6 рабочих пространств готовы: их пул-реквесты слиты на этой неделе.",
@@ -7085,11 +7209,23 @@
       "lastTidied": "Последняя уборка",
       "tidying": "Наводим порядок…",
       "now": "Навести порядок сейчас",
-      "merged": "Объединено повторяющихся строк: {{count}}",
+      "merged_one": "Объединена {{count}} повторяющаяся строка",
+      "merged_few": "Объединены {{count}} повторяющиеся строки",
+      "merged_many": "Объединено {{count}} повторяющихся строк",
+      "merged_other": "Объединено {{count}} повторяющейся строки",
       "replaced": "Помечено как заменённое: {{fact}}",
-      "filed": "Строк внесено в memory/{{topic}}.md: {{count}}",
-      "moved": "Старых строк перенесено в архив: {{count}}",
-      "readChats": "прочитано чатов: {{count}}",
+      "filed_one": "{{count}} строка внесена в memory/{{topic}}.md",
+      "filed_few": "{{count}} строки внесены в memory/{{topic}}.md",
+      "filed_many": "{{count}} строк внесено в memory/{{topic}}.md",
+      "filed_other": "{{count}} строки внесено в memory/{{topic}}.md",
+      "moved_one": "{{count}} старая строка перенесена в архив",
+      "moved_few": "{{count}} старые строки перенесены в архив",
+      "moved_many": "{{count}} старых строк перенесено в архив",
+      "moved_other": "{{count}} старой строки перенесено в архив",
+      "readChats_one": "прочитан {{count}} чат",
+      "readChats_few": "прочитано {{count}} чата",
+      "readChats_many": "прочитано {{count}} чатов",
+      "readChats_other": "прочитано {{count}} чата",
       "took": "заняло {{value}} мин",
       "learned": "Узнано из чатов",
       "tidied": "Порядок наведён",
@@ -7121,6 +7257,14 @@
         "madeNeedsYou": "добавил(а) этот элемент как «Ждёт вас»",
         "made": "добавил(а) этот элемент",
         "linked": "привязал(а) {{links}}",
+        "openChat": "Открыть чат",
+        "waitCancelled": "Ожидание {{name}} отменено",
+        "waitExpired": "Ожидание {{name}} истекло, не сработав",
+        "waitWokeAtDeadline": "Ожидание {{name}} сработало по сроку",
+        "waitWoke": "Ожидание {{name}} сработало",
+        "waitWokeOn": "Ожидание {{name}} сработало: {{event}}",
+        "setWait": "установил ожидание {{name}}",
+        "onPr": "PR #{{number}}",
         "workerStarted": "Исполнитель запущен:",
         "workerFailed": "Исполнитель остановлен:",
         "workerFinished": "Исполнитель завершил работу:",
@@ -7140,7 +7284,6 @@
         "reply": "Ответить своими словами",
         "replyTo": "Ответить {{name}}…",
         "showLess": "Свернуть",
-        "fileOnComputer": "Откройте {{name}} на компьютере.",
         "hideReplyingTo": "Скрыть"
       },
       "view": {
@@ -7148,6 +7291,7 @@
         "placeOf": "{{index}} из {{total}}",
         "previous": "Предыдущий элемент",
         "next": "Следующий элемент",
+        "numberLabel": "Элемент {{number}}",
         "canceledNote": "Отменено:",
         "doneNote": "Готово:",
         "links": "Ссылки",
@@ -7167,9 +7311,9 @@
         "replaced": "Агент задал новый вопрос. Прочитайте его, затем ответьте.",
         "replacedByNewer": "Заменён более новым вопросом",
         "skipped": "Пропущены",
-        "notNow": "Не сейчас",
         "heldImagesLimit": "Ответы уходят одним комментарием, а в нём не больше {{max}} фото. Уберите часть и попробуйте снова.",
-        "heldSkillsLimit": "Ответы уходят одним комментарием, а в нём не больше {{max}} навыков. Уберите часть и попробуйте снова."
+        "heldSkillsLimit": "Ответы уходят одним комментарием, а в нём не больше {{max}} навыков. Уберите часть и попробуйте снова.",
+        "heldTextLimit": "Ответы уходят одним комментарием, а в нём не больше {{max}} символов. Сократите один из ответов и попробуйте снова."
       },
       "chat": {
         "opensInItems": "Открывается в «Элементах»",
@@ -7211,7 +7355,11 @@
           "linked": "{{chat}} привязал {{link}} к {{items}}"
         },
         "anotherChat": "Другой чат",
-        "anotherAgent": "Другой агент"
+        "anotherAgent": "Другой агент",
+        "forBotLead": "Для",
+        "forBot": "Для {{name}}",
+        "itemUpdate": "Обновление элемента",
+        "itemUpdateForBot": "Обновление элемента, для {{name}}"
       },
       "status": {
         "planned": "Запланировано",
@@ -7253,8 +7401,8 @@
         "copyPath": "Скопировать путь",
         "fileOutside": "{{path}} не в папке этого бота",
         "automation": "Автоматизация",
-        "automationEnded": "Больше не действует",
-        "automationOn": "Разбудит агента для этого элемента"
+        "automationOn": "Разбудит агента для этого элемента",
+        "watchingPr": "Следит за PR #{{number}}"
       },
       "open": {
         "failed": "Не удалось открыть этот элемент.",
@@ -7347,7 +7495,6 @@
       }
     },
     "needs": {
-      "chat": "Ваш чат с {{name}}",
       "access": "{{person}} просит доступ",
       "permission": "Нужно разрешение",
       "waiting": "Ждёт вас",
@@ -7359,7 +7506,11 @@
       "pairedAsk": "{{from}} хочет написать {{name}}",
       "connectorFix": "Войти или исправить",
       "signInApps": "Войдите в приложения: {{count}}",
-      "listSeparator": ", "
+      "listSeparator": ", ",
+      "sent": "Отправлено «{{answer}}»",
+      "answer": "Ответить…",
+      "changed": "Запрос изменился до отправки ответа. Проверьте ещё раз.",
+      "alreadySent": "Уже отправлено."
     },
     "waits": {
       "cancel": "Отмена",
@@ -7373,7 +7524,7 @@
       "resume": "Продолжить",
       "pause": "Приостановить",
       "more": "Другие действия",
-      "orphanedNote": "Adehone бота {{bot}} больше не содержит эту автоматизацию, поэтому вызовы не выполняются.",
+      "orphanedNote": "Synapse Lab бота {{bot}} больше не содержит эту автоматизацию, поэтому вызовы не выполняются.",
       "url": "URL",
       "copy": "Копировать",
       "copyUrl": "Скопировать URL",
@@ -7412,9 +7563,9 @@
         "changeTitle": "Изменить секрет подписи",
         "addTitle": "Добавить секрет подписи",
         "sender": "Отправитель",
-        "modeGenerate": "Adehone создаст",
+        "modeGenerate": "Synapse Lab создаст",
         "modePaste": "Вставить секрет отправителя",
-        "generateNote": "Adehone создаёт этот секрет. Затем вы копируете его в {{sender}}.",
+        "generateNote": "Synapse Lab создаёт этот секрет. Затем вы копируете его в {{sender}}.",
         "paste": "Секрет {{sender}}",
         "save": "Сохранить",
         "saved": "Секрет подписи сохранён",
@@ -7536,9 +7687,9 @@
       "reading": "Знакомлюсь с вашей средой…",
       "read": "Знакомлюсь с вашей средой",
       "namesMore": "{{names}} и ещё {{count}}",
-      "projectsReading": "Проекты: смотрю, что у вас есть в Adehone…",
+      "projectsReading": "Проекты: смотрю, что у вас есть в Synapse Lab…",
       "projectsDone": "Ваши проекты просмотрены",
-      "projectsNone": "В Adehone пока нет проектов",
+      "projectsNone": "В Synapse Lab пока нет проектов",
       "projectsOne": "Найден 1 проект: {{names}}",
       "projectsMany": "Найдено проектов: {{count}} — {{names}}",
       "githubReading": "GitHub: читаю ваши открытые PR…",
@@ -7568,7 +7719,7 @@
     "picture": {
       "invalid": "Не удалось использовать это изображение. Выберите PNG или JPG.",
       "permissionDenied": "Нет доступа к фото",
-      "unreadable": "Adehone не может прочитать это изображение. Попробуйте PNG или JPEG.",
+      "unreadable": "Synapse Lab не может прочитать это изображение. Попробуйте PNG или JPEG.",
       "colorSky": "Небесный",
       "colorWhite": "Белый",
       "colorPink": "Розовый",
@@ -7625,6 +7776,7 @@
       "signInMissing": "{{agent}} не выполнил вход",
       "signInHeld": "Хранится у {{agent}}",
       "wontStart": "Не запускается",
+      "keyMissing": "Сохранённый ключ отсутствует",
       "unconfirmed": "Не подтверждено",
       "checkAgain": "Проверить снова",
       "uses": "Использует",
@@ -7639,7 +7791,7 @@
         "needsSignIn": "Требуется вход",
         "finishInBrowser": "Завершить в браузере",
         "finishing": "Завершение входа…",
-        "updateHost": "Обновить Adehone на {{host}}",
+        "updateHost": "Обновить Synapse Lab на {{host}}",
         "cantReach": "Нет связи",
         "unsupported": "Это приложение пока не поддерживается"
       },
@@ -7658,7 +7810,7 @@
         "step2": "Скопируйте адрес",
         "step2Detail": "Последняя страница не загрузится. Так и должно быть. Скопируйте её адрес.",
         "step3": "Вставьте его сюда",
-        "step3Detail": "Adehone завершит вход на {{host}}.",
+        "step3Detail": "Synapse Lab завершит вход на {{host}}.",
         "title": "Войти в {{app}}",
         "pastePlaceholder": "Вставьте адрес",
         "open": "Открыть страницу входа",
@@ -7683,7 +7835,7 @@
         "unsupported": "Это приложение пока не поддерживается.",
         "unavailable": "Не удаётся связаться с приложением. Проверьте адрес и попробуйте снова.",
         "noTool": "У этого бота больше нет этого инструмента.",
-        "desktopOnly": "Войдите через Adehone на {{host}}.",
+        "desktopOnly": "Войдите через Synapse Lab на {{host}}.",
         "denied": "Доступ не разрешён.",
         "expired": "Срок входа истёк. Попробуйте ещё раз.",
         "couldNotSignIn": "Не удалось войти. Попробуйте ещё раз."
@@ -7822,7 +7974,6 @@
       "kindAutomation": "Запуск автоматизации",
       "kindSide": "Побочный чат",
       "replyingState": "Отвечает",
-      "showEightMoreWorkers": "Показать ещё 8 исполнителей",
       "showMoreWorkers_one": "Показать ещё {{count}} исполнителя",
       "showMoreWorkers_other": "Показать ещё {{count}} исполнителя",
       "showMoreWorkers_few": "Показать ещё {{count}} исполнителя",
@@ -7834,7 +7985,8 @@
       "runningCount": "Выполняются: {{count}}",
       "needsYouCount": "Требуют внимания: {{count}}",
       "open": "Открыть",
-      "delete": "Удалить чат"
+      "delete": "Удалить чат",
+      "noMessages": "Сообщений пока нет"
     },
     "panel": {
       "backTo": "Назад к {{name}}",
@@ -7848,9 +8000,10 @@
       "files": "Файлы"
     },
     "failures": {
+      "itemsReadOnly": "Эта версия Orca старее той, что последней изменяла ваши элементы. Обновите Orca, чтобы редактировать их.",
       "lookUnfinished": "Последний осмотр не завершился.",
       "lookTimedOut": "Последний осмотр остановлен через {{minutes}} мин.",
-      "lookInterrupted": "Adehone остановилась во время последнего осмотра.",
+      "lookInterrupted": "Synapse Lab остановилась во время последнего осмотра.",
       "lookCouldNotStart": "Последний осмотр не удалось запустить.",
       "lookAsleep": "Последний осмотр пропущен, потому что этот компьютер был в спящем режиме.",
       "tidyUpUnfinished": "Последняя уборка не завершилась.",
@@ -7859,11 +8012,11 @@
       "tidyUpAsleep": "Последняя уборка пропущена, потому что этот компьютер был в спящем режиме.",
       "tidyUpUnreadChats": "Последняя уборка не смогла прочитать свои чаты и не запустилась.",
       "tidyUpNoDraft": "Последняя уборка не ответила новым MEMORY.md.",
-      "tidyUpNoOps": "Ответ последней уборки не был списком изменений, который Adehone может прочитать.",
-      "tidyUpAllSkipped": "Adehone пропустила все изменения, которые запросила последняя уборка, поэтому ничего не изменилось. ({{detail}})",
+      "tidyUpNoOps": "Ответ последней уборки не был списком изменений, который Synapse Lab может прочитать.",
+      "tidyUpAllSkipped": "Synapse Lab пропустила все изменения, которые запросила последняя уборка, поэтому ничего не изменилось. ({{detail}})",
       "tidyUpNotListLines": "Последняя уборка не запустилась: в MEMORY.md больше нескольких строк, которые не являются строками списка, а уборка читает только строки списка.",
-      "tidyUpMovedOnly": "Последняя уборка перенесла строки статуса в memory/journal/, но Adehone не смогла использовать остальной ответ. ({{detail}})",
-      "tidyUpBadTopic": "Последняя уборка указала файл темы, который Adehone не может записать, поэтому ничего не изменилось.",
+      "tidyUpMovedOnly": "Последняя уборка перенесла строки статуса в memory/journal/, но Synapse Lab не смогла использовать остальной ответ. ({{detail}})",
+      "tidyUpBadTopic": "Последняя уборка указала файл темы, который Synapse Lab не может записать, поэтому ничего не изменилось.",
       "tidyUpTooLong": "MEMORY.md последней уборки был длиннее {{max}} строк и не стал короче, поэтому ничего не изменилось.",
       "tidyUpTooManyRemoved": "Последняя уборка удалила слишком много строк сразу, поэтому ничего не изменилось.",
       "tidyUpTooManyAdded": "Последняя уборка добавила слишком много новых строк сразу, поэтому ничего не изменилось.",
@@ -7877,9 +8030,9 @@
       "toolSavedValueGone": "Это сохранённое значение больше недоступно. Введите его заново или удалите его строку.",
       "toolValueMissing": "Введите значение в каждой строке или удалите строку.",
       "toolCredentialsUnreadable": "Сохранённые учётные данные инструментов бота не читаются. Введите значения инструмента заново.",
-      "toolSignInManaged": "Adehone сама входит в этот инструмент. Вместо этого войдите в него или выйдите.",
-      "toolCredentialsRaced": "Учётные данные инструментов бота изменились в другой Adehone. Попробуйте ещё раз.",
-      "toolSourceManaged": "Этим инструментом управляет Adehone. Измените его там, где настраивали.",
+      "toolSignInManaged": "Synapse Lab сама входит в этот инструмент. Вместо этого войдите в него или выйдите.",
+      "toolCredentialsRaced": "Учётные данные инструментов бота изменились в другой Synapse Lab. Попробуйте ещё раз.",
+      "toolSourceManaged": "Этим инструментом управляет Synapse Lab. Измените его там, где настраивали.",
       "toolValuesUnmoved": "В инструменте ещё хранятся его сохранённые значения. Откройте инструменты бота заново, чтобы перенести их.",
       "toolCodexCheckFailed": "Codex не смог проверить или подключить инструменты. Проверьте его настройку и попробуйте ещё раз.",
       "toolCodexNoThread": "Codex не запустил тред для проверки инструментов.",
@@ -7894,7 +8047,7 @@
       "toolSignInEnded": "Вход уже завершился или истёк. Начните заново кнопкой «Подключить».",
       "toolNotFound": "У этого бота нет инструмента с именем {{name}}.",
       "toolNeedsNoSignIn": "{{name}} использует сохранённые значения, вход не нужен.",
-      "toolSignInAgentUnsupported": "Adehone входит в {{name}} только для Claude Code и Codex. Вместо этого добавьте его со значениями для входа.",
+      "toolSignInAgentUnsupported": "Synapse Lab входит в {{name}} только для Claude Code и Codex. Вместо этого добавьте его со значениями для входа.",
       "toolCodexNoSignInPage": "Codex не дал страницу входа для {{name}}.",
       "toolClaudeSignInFailed": "Claude не смог начать вход в {{name}}.",
       "toolClaudeNoSignInPage": "Claude не открыл страницу входа для {{name}}.",
@@ -7913,7 +8066,7 @@
       "groupNeedsLocalBot": "В этой группе должен быть хотя бы один бот на этом компьютере.",
       "groupNameTaken": "{{name}} уже в этой группе. У участников должны быть разные имена, чтобы упоминания были однозначными.",
       "groupPostFromHost": "Чтобы писать в группу с ботами на других компьютерах, используйте {{host}}.",
-      "groupPeerTooOld": "Обновите Adehone на {{host}}, чтобы добавить его ботов в группу.",
+      "groupPeerTooOld": "Обновите Synapse Lab на {{host}}, чтобы добавить его ботов в группу.",
       "attachmentUnreadable": "Не удаётся прочитать {{name}}.",
       "attachmentTooLarge": "{{name}} больше {{maxMb}} МБ.",
       "attachmentUploading": "{{name}} ещё загружается.",
@@ -7939,7 +8092,7 @@
       "groupRemoteUnreachableRetry": "Не удалось связаться с {{host}}. {{detail}} Опубликуйте ещё раз, чтобы повторить попытку.",
       "composioKeyCantCreateSessions": "Этот ключ Composio не может создавать сессии. Требуется разрешение {{permission}}.",
       "composioKeyNeedsPermission": "У этого ключа Composio нет нужного разрешения. Требуется {{permission}}.",
-      "composioKeyMissingPermission": "У этого ключа Composio нет разрешения, которое нужно Adehone.",
+      "composioKeyMissingPermission": "У этого ключа Composio нет разрешения, которое нужно Synapse Lab.",
       "googleAccountsChanged": "Его учётные записи Google изменились с тех пор, как вы их открыли. Проверьте их и сохраните снова."
     },
     "automations": {
@@ -7963,7 +8116,8 @@
       "replying": "Отвечает",
       "waitingCount": "Ожидает событий: {{count}}",
       "waitingFor": "Ожидает: {{label}}",
-      "waitingForUntil": "Ожидает: {{label}} · до {{time}}"
+      "waitingForUntil": "Ожидает: {{label}} · до {{time}}",
+      "permissionNeeded": "Нужно разрешение"
     },
     "apps": {
       "line": {
@@ -8053,6 +8207,15 @@
     },
     "share": {
       "signInOtherSite": "Компьютер прислал ссылку для входа на другой сайт, поэтому она не открыта.",
+      "invite": {
+        "invitedYou": "{{owner}} пригласил вас",
+        "view": "Открыть приглашение",
+        "sharedWithYou": "{{owner}} поделился им с вами",
+        "ownWorkspace": "У вас будут свои чаты, терминалы и вкладки браузера на компьютере {{owner}}, с аккаунтами {{owner}}.",
+        "everyoneSeesChats": "Все, у кого есть доступ, видят все чаты {{name}}.",
+        "pausesThere": "Он приостанавливается, пока этот компьютер выключен.",
+        "uses": "Использует"
+      },
       "receive": {
         "ask": "Запрашивать разрешение",
         "full": "Полный доступ",
@@ -8079,7 +8242,6 @@
       "linkStatusUnavailable": "Не удалось проверить общую ссылку",
       "updatedJustNow": "Обновлено только что",
       "upToDate": "Актуально",
-      "copy": "Копировать",
       "copyLink": "Копировать ссылку",
       "view": "Просмотреть",
       "none": "Нет",
@@ -8143,8 +8305,8 @@
       "notIncluded": "Не включено",
       "setupNote": "Заметка по настройке",
       "safetyCheck": "Проверка безопасности",
-      "signInFor": "Выполняет вход в Adehone на {{host}}.",
-      "signIn": "Войдите в Adehone, чтобы поделиться.",
+      "signInFor": "Выполняет вход в Synapse Lab на {{host}}.",
+      "signIn": "Войдите в Synapse Lab, чтобы поделиться.",
       "updateLink": "Обновить ссылку",
       "publishLink": "Опубликовать ссылку",
       "previewFile": "Просмотр {{name}}",
@@ -8169,11 +8331,11 @@
         "prepareAgain": "Тем временем этим ботом поделились из другого окна. Снова откройте «Поделиться ботом».",
         "stopped": "Эта ссылка отключена. Опубликуйте, чтобы создать новую.",
         "moved": "Эту ссылку обновили в другом месте. Снова откройте «Поделиться ботом», чтобы её увидеть.",
-        "unavailable": "Adehone Cloud пока не поддерживает публикацию ботов.",
-        "avatarRefused": "Adehone Cloud отклонил изображение бота. Выберите другое и повторите попытку.",
+        "unavailable": "Synapse Lab Cloud пока не поддерживает публикацию ботов.",
+        "avatarRefused": "Synapse Lab Cloud отклонил изображение бота. Выберите другое и повторите попытку.",
         "tooLarge": "Этот бот слишком большой, чтобы им поделиться. Исключите часть памяти или навыков и повторите попытку."
       },
-      "reconnect": "Войдите в Adehone снова, чтобы поделиться.",
+      "reconnect": "Войдите в Synapse Lab снова, чтобы поделиться.",
       "flag": {
         "secret": "Секрет",
         "pipeToShell": "Запускает загруженный скрипт",
@@ -8196,9 +8358,10 @@
       "unreadableNotShared": "Не удаётся прочитать · не передаётся",
       "overLimitNotShared": "Превышен лимит навыков · не передаётся",
       "original": {
-        "sharedBy": "Автор ссылки: {{who}}",
         "viewOriginal": "Открыть оригинал",
-        "originalGone": "Больше недоступен"
+        "originalGone": "Больше недоступен",
+        "copiedFrom": "Источник копии: {{who}}",
+        "sharedBy": "Автор ссылки: {{who}}"
       },
       "sameLinkShort": "Уже сделанные копии не изменятся."
     },
@@ -8271,26 +8434,21 @@
       "looked": "Осмотр {{time}}",
       "yesterdayAt": "вчера {{time}}",
       "looking": "Осматривается…",
-      "start": "Начать",
       "dismiss": "Скрыть",
       "dismissTitle": "Скрыть: {{title}}",
-      "showMore_one": "Показать ещё {{count}}",
-      "showMore_other": "Показать ещё {{count}}",
-      "showMore_few": "Показать ещё {{count}}",
-      "showMore_many": "Показать ещё {{count}}",
+      "openSource": "Открыть {{source}}",
       "empty": "Предложений после последнего осмотра нет.",
       "notYet": "{{name}} ещё не осматривался. Запустите осмотр в настройках, иначе он сам осматривается несколько раз в день.",
       "startFailed": "Этого предложения больше нет в списке.",
       "lookNowRunning": "Уже осматривается.",
       "lookNowPaused": "Включите бота, чтобы он осмотрелся.",
       "lookNowFailed": "Не удалось начать осмотр. Повторите попытку.",
-      "showMore": "Показать ещё {{count}}",
       "newInUpNext": "Новых в предложениях: {{count}}"
     },
     "new": {
       "failed": "Не удалось создать бота",
       "title": "Новый бот",
-      "runsOnHost": "Работает на {{host}}.",
+      "runsOnHost": "Работает на {{host}}",
       "shuffle": "Другая картинка",
       "namePlaceholder": "Назовите бота",
       "create": "Создать",
@@ -8298,32 +8456,39 @@
       "takesOverList": "Берёт на себя: {{names}}. Их агенты продолжают работать.",
       "runsOn": "Работает на",
       "cantReach": "Не удаётся связаться с {{host}}. Выберите другой компьютер.",
-      "otherAccount": "{{host}} использует собственную учётную запись Adehone ({{email}}). Его боты публикуют сообщения и подключаются от имени этой учётной записи.",
+      "otherAccount": "{{host}} использует собственную учётную запись Synapse Lab ({{email}}). Его боты публикуют сообщения и подключаются от имени этой учётной записи.",
       "agent": "Агент",
       "computer": "Компьютер",
       "computerMessage": "Где работает бот.",
       "agentOn": "На {{host}}.",
       "botsOffOn": "Боты выключены на {{host}}",
-      "updateDesktopFirst": "Сначала обновите Adehone на {{host}}",
+      "updateDesktopFirst": "Сначала обновите Synapse Lab на {{host}}",
       "checking": "Проверка…",
       "purposeLabel": "Описание бота",
       "noAgent": "Нет",
       "purposePlaceholder": "Кто он и что делает",
       "noChatAgents": "На {{host}} нет доступных агентов для чата.",
-      "longerPurposeNeedsNewerOrca": "Назначение длиннее 200 символов. Сократите его или обновите Adehone для более длинных."
+      "longerPurposeNeedsNewerOrca": "Назначение длиннее 200 символов. Сократите его или обновите Synapse Lab для более длинных.",
+      "agentAsked": "Бот {{bot}} запросил агента {{agent}}.",
+      "agentAskedUnavailableOn": "Бот {{bot}} запросил агента {{agent}}, но {{computer}} не может его запустить."
     },
     "workspaces": {
       "show": "Показать рабочие пространства {{name}}",
       "hide": "Скрыть рабочие пространства {{name}}"
     },
     "list": {
-      "updateOrcaOn": "Обновите Adehone на {{host}}",
+      "updateOrcaOn": "Обновите Synapse Lab на {{host}}",
       "cantReach": "Не удаётся связаться с {{host}}. Его боты появятся, когда он вернётся.",
       "noBotsYet": "Ботов пока нет.",
       "offline": "Не в сети",
       "offEnd": "Боты выключены на {{host}}.",
       "readFailed": "Не удалось загрузить ботов на {{host}}.",
-      "updateToSee": "Обновите Adehone на {{host}}, чтобы увидеть его ботов."
+      "updateToSee": "Обновите Synapse Lab на {{host}}, чтобы увидеть его ботов.",
+      "showMore": "Показать ещё {{count}}",
+      "showMoreBots_one": "Показать ещё {{count}} бота",
+      "showMoreBots_few": "Показать ещё {{count}} бота",
+      "showMoreBots_many": "Показать ещё {{count}} ботов",
+      "showMoreBots_other": "Показать ещё {{count}} бота"
     },
     "chat": {
       "nothingToReport": "Сообщать нечего",
@@ -8430,11 +8595,13 @@
         "connect": "Подключить Slack",
         "settingUp": "Настройка вашего приложения Slack…",
         "readyTitle": "Ваше приложение Slack готово",
+        "prepare": "Продолжите, чтобы настроить приложение Slack для этого бота, затем одобрите его в Slack.",
+        "continue": "Продолжить настройку",
         "readyDetail": "Чтобы закончить, одобрите его в Slack. Если в вашем рабочем пространстве новые приложения одобряет администратор, {{name}} появится после его одобрения.",
         "approve": "Одобрить в Slack",
         "waiting": "Ожидание Slack…",
         "newLink": "Получить новую ссылку",
-        "uncertain": "Возможно, Slack создал приложение {{name}}, которое Adehone не может использовать. Если оно есть, удалите его в настройках приложений Slack и настройте заново.",
+        "uncertain": "Возможно, Slack создал приложение {{name}}, которое Synapse Lab не может использовать. Если оно есть, удалите его в настройках приложений Slack и настройте заново.",
         "uncertainChecked": "Slack проверен: такого приложения нет или оно удалено",
         "again": "Настроить заново",
         "tryIt": "Попробуйте в любом канале или личных сообщениях",
@@ -8467,7 +8634,7 @@
         "step3": "Скопируйте Refresh Token и вставьте его ниже.",
         "label": "Токен обновления конфигурации",
         "accessPasted": "Это Access Token. Скопируйте Refresh Token — тот, что рядом с ним.",
-        "kept": "Adehone Cloud хранит этот токен в зашифрованном виде, поэтому следующие боты в этом рабочем пространстве подключаются одним нажатием.",
+        "kept": "Orca Cloud хранит этот токен в зашифрованном виде, чтобы ваши новые боты в этом рабочем пространстве могли использовать его повторно.",
         "step2Title": "Выберите рабочее пространство",
         "step3Title": "Вставьте Refresh Token"
       },
@@ -8482,7 +8649,7 @@
       },
       "reconnect": {
         "continue": "Продолжить",
-        "whyNeeded": "У Adehone нет рабочего токена Slack для этого рабочего пространства.",
+        "whyNeeded": "У Synapse Lab нет рабочего токена Slack для этого рабочего пространства.",
         "stopped": "Slack перестал принимать токен, который использует {{host}}."
       },
       "errors": {
@@ -8491,20 +8658,21 @@
         "rateLimited": "Слишком много попыток. Подождите минуту и повторите.",
         "slackUnavailable": "Slack не ответил. Повторите попытку.",
         "slackRefused": "Slack отказался настраивать приложение.",
-        "unknownBot": "Adehone Cloud ещё не знает этого бота. Повторите через минуту.",
+        "slackRefusedReason": "Slack отказался настраивать приложение: {{reason}}",
+        "unknownBot": "Synapse Lab Cloud ещё не знает этого бота. Повторите через минуту.",
         "wrongWorkspace": "Приложение Slack этого бота находится в другом рабочем пространстве. Сначала удалите его из Slack.",
         "notInstalled": "Сначала добавьте этого бота в Slack.",
-        "unreachable": "Не удалось связаться с Adehone Cloud. Проверьте подключение и повторите попытку."
+        "unreachable": "Не удалось связаться с Synapse Lab Cloud. Проверьте подключение и повторите попытку."
       },
       "mentionLinePlain": "Упомяните @{{name}} в канале или личных сообщениях.",
       "replies": "Ответы",
       "postAs": {
         "title": "Публиковать от имени",
         "changeOn": "Изменить на {{host}}",
-        "orcaUser": "Пользователь Adehone",
-        "viaOrca": "{{name}} (через Adehone)",
+        "orcaUser": "Пользователь Synapse Lab",
+        "viaOrca": "{{name}} (через Synapse Lab)",
         "sample": "После этого выкатывайте",
-        "linePlain": "Когда вы отвечаете в обсуждении Slack из Adehone, ответ публикуется от имени {{name}}.",
+        "linePlain": "Когда вы отвечаете в обсуждении Slack из Synapse Lab, ответ публикуется от имени {{name}}.",
         "approve": "Одобрить в Slack",
         "waitingOn": "Чтобы переключиться на {{name}}, {{installer}} должен одобрить это в Slack.",
         "waiting": "Чтобы переключиться на {{name}}, нужно одобрение в Slack."
@@ -8542,6 +8710,7 @@
       "added": "{{bot}} теперь может использовать {{app}}",
       "checkAgain": "Проверить снова",
       "viaComposio": "через Composio",
+      "viaComposioLine": "Через Composio",
       "group": "Другие приложения через Composio",
       "loading": "Чтение приложений Composio…",
       "signInEnded": "Вход отклонён, не удался или занял слишком много времени.",
@@ -8586,6 +8755,7 @@
     },
     "homeFile": {
       "retry": "Повторить",
+      "readFailed": "Не удалось прочитать {{name}}",
       "offline": "{{file}} откроется, когда {{host}} вернётся.",
       "reading": "Чтение {{file}}…"
     },
@@ -8606,7 +8776,7 @@
       "noneShort": "Нет навыков",
       "back": "Назад к навыкам",
       "remoteShort": "На другом сервере",
-      "missingShort": "Больше нет в Adehone",
+      "missingShort": "Больше нет в Synapse Lab",
       "removeProject": "Убрать {{project}}",
       "count_one": "{{count}} навык",
       "count_few": "{{count}} навыка",
@@ -8635,7 +8805,7 @@
     "linear": {
       "connection": {
         "removeConfirm": "Удалить",
-        "removeNote": "Люди в {{workspace}} больше не смогут передавать ему задачи, а его список людей Linear очистится. Adehone останется там установленной.",
+        "removeNote": "Люди в {{workspace}} больше не смогут передавать ему задачи, а его список людей Linear очистится. Synapse Lab останется там установленной.",
         "finishSetup": "Завершить настройку"
       },
       "setup": {
@@ -8644,7 +8814,7 @@
         "close": "Закрыть",
         "isOn": "{{name}} в Linear",
         "checking": "Проверка Linear…",
-        "install": "Adehone ещё не установлена в {{workspace}}. Администратор Linear устанавливает её один раз для всех.",
+        "install": "Synapse Lab ещё не установлена в {{workspace}}. Администратор Linear устанавливает её один раз для всех.",
         "copyForAdmin": "Скопировать ссылку для администратора",
         "installing": "Ожидание установки…",
         "copied": "Ссылка скопирована.",
@@ -8662,8 +8832,8 @@
       "errors": {
         "off": "Linear скоро появится.",
         "replaced": "Подключение Linear не завершено. Возможно, его заменило более новое подключение Linear или GitHub. Начните заново.",
-        "wrongAccount": "Этот вход был начат из другой учётной записи Adehone. Подключите Linear снова из этой.",
-        "alreadyLinked": "Эта учётная запись Adehone привязана к другому пользователю Linear в этом рабочем пространстве. Сначала отвяжите её через ⋯ на странице Linear.",
+        "wrongAccount": "Этот вход был начат из другой учётной записи Synapse Lab. Подключите Linear снова из этой.",
+        "alreadyLinked": "Эта учётная запись Synapse Lab привязана к другому пользователю Linear в этом рабочем пространстве. Сначала отвяжите её через ⋯ на странице Linear.",
         "notAMember": "Выбирать людей из рабочего пространства Linear могут только его полноправные участники.",
         "rateLimited": "Слишком много попыток. Подождите минуту и повторите.",
         "unavailable": "Linear не ответил. Повторите попытку."
@@ -8671,7 +8841,7 @@
       "howToAskPlain": "Упомяните @Orca {{handle}} в задаче или добавьте метку bot:{{handle}}.",
       "connect": {
         "another": "Использовать другое рабочее пространство",
-        "stuck": "Застряли на странице Linear с текстом «Could not find OAuth client»? Приложение Linear от Adehone ещё не открыто для этого рабочего пространства. Администратор рабочего пространства, которому принадлежит приложение, должен сделать его публичным.",
+        "stuck": "Застряли на странице Linear с текстом «Could not find OAuth client»? Приложение Linear от Synapse Lab ещё не открыто для этого рабочего пространства. Администратор рабочего пространства, которому принадлежит приложение, должен сделать его публичным.",
         "pick": "Выберите рабочее пространство Linear.",
         "handoffPick": "Выберите рабочее пространство и нажмите Authorize.",
         "signIn": "Войти в Linear",
@@ -8688,7 +8858,7 @@
         "isOn": "{{name}} в GitHub",
         "checking": "Проверка GitHub…",
         "installing": "Ожидание установки или одобрения владельцем организации…",
-        "install": "Установить приложение Adehone",
+        "install": "Установить приложение Synapse Lab",
         "connectTitle": "Подключить GitHub",
         "tryIt": "Попробуйте в любой задаче или PR",
         "preview": {
@@ -8699,7 +8869,7 @@
       "connection": {
         "removeConfirm": "Удалить",
         "refresh": "Обновить",
-        "removeNote": "К нему больше нельзя будет обращаться в GitHub, а его список людей GitHub очистится. Приложение Adehone останется установленным.",
+        "removeNote": "К нему больше нельзя будет обращаться в GitHub, а его список людей GitHub очистится. Приложение Synapse Lab останется установленным.",
         "finishSetup": "Завершить настройку",
         "addAnotherAccount": "Добавить другую учётную запись"
       },
@@ -8718,8 +8888,8 @@
       "errors": {
         "off": "GitHub скоро появится.",
         "replaced": "Подключение GitHub не завершено. Возможно, его заменило более новое подключение Linear или GitHub. Начните заново.",
-        "wrongAccount": "Этот вход был начат из другой учётной записи Adehone. Войдите через GitHub снова из этой.",
-        "alreadyLinked": "Эта учётная запись Adehone привязана к другому пользователю GitHub. Сначала отвяжите её через ⋯ на странице GitHub.",
+        "wrongAccount": "Этот вход был начат из другой учётной записи Synapse Lab. Войдите через GitHub снова из этой.",
+        "alreadyLinked": "Эта учётная запись Synapse Lab привязана к другому пользователю GitHub. Сначала отвяжите её через ⋯ на странице GitHub.",
         "unavailable": "GitHub не ответил. Повторите попытку."
       },
       "allRepositories": "Все репозитории {{account}}",
@@ -8727,9 +8897,9 @@
       "addMore": "Добавить репозитории или организацию",
       "checkingInstalls": "Проверка изменений в GitHub…",
       "connect": {
-        "readsOnly": "Adehone читает только ваше имя пользователя и ID в GitHub.",
-        "requested": "Владельца организации попросили одобрить приложение Adehone.",
-        "notInstalled": "Приложение Adehone пока не установлено ни в одном из ваших репозиториев.",
+        "readsOnly": "Synapse Lab читает только ваше имя пользователя и ID в GitHub.",
+        "requested": "Владельца организации попросили одобрить приложение Synapse Lab.",
+        "notInstalled": "Приложение Synapse Lab пока не установлено ни в одном из ваших репозиториев.",
         "handoffPick": "Войдите и выберите репозитории.",
         "signIn": "Войти в GitHub",
         "pickSubtitle": "Выберите репозитории, в которых он может работать"
@@ -8746,12 +8916,12 @@
       "cancel": "Отмена",
       "signInTo": "Войти в {{app}}",
       "turnOnShort": "Включить",
-      "finishOnHost": "Завершите подключение {{service}} в Adehone на {{host}}.",
+      "finishOnHost": "Завершите подключение {{service}} в Synapse Lab на {{host}}.",
       "otherComputer": "Бот на другом компьютере",
       "askEachTime": "Спрашивать, какой бот",
       "linkedAs": "Привязано как",
       "defaultBot": "Бот по умолчанию для моих запросов",
-      "opensOnHost": "Откроется в браузере Adehone на {{host}}.",
+      "opensOnHost": "Откроется в браузере Synapse Lab на {{host}}.",
       "signedInAs": "Вход выполнен как {{who}}",
       "continueOn": "Продолжить на {{host}}",
       "updatesWhenDone": "Обновится, когда вы закончите."
@@ -8769,7 +8939,7 @@
         "description": "Выберите, как {{bot}} входит в ваш Gmail, Календарь и Диск.",
         "self": "Собственное приложение",
         "selfNote": "Ваше собственное приложение Google.",
-        "orca": "Приложение Adehone",
+        "orca": "Приложение Synapse Lab",
         "orcaNote": "Вход через Google.",
         "soon": "Скоро"
       },
@@ -8803,7 +8973,7 @@
       "disconnect": {
         "confirm": "Отключить",
         "title": "Отключить {{email}}?",
-        "revokeNote": "Боты здесь перестанут использовать эту учётную запись, а Google отзовёт доступ Adehone везде, где он был разрешён.",
+        "revokeNote": "Боты здесь перестанут использовать эту учётную запись, а Google отзовёт доступ Synapse Lab везде, где он был разрешён.",
         "removeOneNote": "Боты здесь перестанут использовать эту учётную запись.",
         "removeNote": "Боты здесь перестанут использовать эту учётную запись. Настройки ботов сохранятся, так что «Подключить Google» снова всё включит.",
         "promotes": "{{email}} станет учётной записью по умолчанию.",
@@ -8843,14 +9013,7 @@
       },
       "addAccount": "Добавить другую учётную запись",
       "handoff": "Выберите учётную запись и нажмите «Разрешить».",
-      "signInWarning": "Google покажет предупреждение, потому что это приложение ваше и совсем новое. Выберите «Дополнительные настройки», затем «Перейти на страницу Adehone» и отметьте все пункты на следующем экране."
-    },
-    "pairedServers": {
-      "remove": "Удалить",
-      "heading": "Сопряжённые серверы",
-      "removeServer": "Убрать {{server}}",
-      "unnamed": "Сопряжённый сервер",
-      "footer": "Их агенты могут обращаться без вашего одобрения."
+      "signInWarning": "Google покажет предупреждение, потому что это приложение ваше и совсем новое. Выберите «Дополнительные настройки», затем «Перейти на страницу Synapse Lab» и отметьте все пункты на следующем экране."
     },
     "upcoming": {
       "needsSignIn": "Требуется вход"
@@ -8864,8 +9027,8 @@
     },
     "accessDecide": {
       "expired": "На этот запрос уже ответили, или срок его действия истёк.",
-      "grantedNotAdded": "Доступ выдан, но {{person}} ещё нет в списке. Adehone добавит этого человека.",
-      "signedOut": "Войдите в Adehone на компьютере, чтобы отвечать на запросы.",
+      "grantedNotAdded": "Доступ выдан, но {{person}} ещё нет в списке. Synapse Lab добавит этого человека.",
+      "signedOut": "Войдите в Synapse Lab на компьютере, чтобы отвечать на запросы.",
       "whatTheyCanDoMany": "Что они смогут делать"
     },
     "lookAroundEvery": {
@@ -8893,9 +9056,9 @@
     },
     "host": {
       "errors": {
-        "signedOut": "Войдите в Adehone Cloud на {{host}}, чтобы подключить {{service}}.",
-        "accountChanged": "Вход в Adehone на {{host}} изменился. Начните заново.",
-        "notRouted": "Страница {{service}} должна открыться в браузере Adehone для {{host}}. Переподключите {{host}} и начните заново."
+        "signedOut": "Войдите в Synapse Lab Cloud на {{host}}, чтобы подключить {{service}}.",
+        "accountChanged": "Вход в Synapse Lab на {{host}} изменился. Начните заново.",
+        "notRouted": "Страница {{service}} должна открыться в браузере Synapse Lab для {{host}}. Переподключите {{host}} и начните заново."
       }
     },
     "connector": {
@@ -8925,7 +9088,7 @@
   },
   "hostMutation": {
     "renameOffline": "{{host}} не в сети. Ваш текст останется здесь, пока вы не сможете сохранить.",
-    "renameUnconfirmed": "Пока не подтверждено. Adehone проверит имя, когда {{host}} вернётся.",
+    "renameUnconfirmed": "Пока не подтверждено. Synapse Lab проверит имя, когда {{host}} вернётся.",
     "saving": "Сохранение",
     "serverUnreachable": "Его сервер недоступен."
   },
@@ -8947,7 +9110,8 @@
       "showWorkers": "Показать: {{workers}}",
       "pairComputer": "Сопрягите компьютер, чтобы увидеть здесь его агентов.",
       "noComputerTitle": "Нет подключённого компьютера",
-      "noComputerBody": "Агенты появятся здесь, когда подключится компьютер."
+      "noComputerBody": "Агенты появятся здесь, когда подключится компьютер.",
+      "loading": "Загрузка агентов…"
     },
     "actions": {
       "offlineHint": "Его компьютер не в сети.",
@@ -8980,6 +9144,7 @@
     },
     "sections": {
       "needsYou": "Ждёт вас",
+      "failed": "Ошибка",
       "working": "Работает",
       "done": "Готово",
       "offline": "Не в сети",
@@ -8995,7 +9160,7 @@
       "clear": "Убрать"
     },
     "activity": {
-      "needsWindow": "Не удалось обновить. Откройте Adehone на {{desktop}}.",
+      "needsWindow": "Не удалось обновить. Откройте Synapse Lab на {{desktop}}.",
       "failed": "Не удалось обновить список агентов."
     },
     "filterSheet": {
@@ -9043,6 +9208,35 @@
     "headerValue": "Значение",
     "removeHeader": "Удалить заголовок",
     "headers": "Заголовки",
+    "reenterHeader": "Ввести заголовки заново",
+    "reenterHeadersNote": "При сохранении все сохранённые заголовки этого сервера будут заменены. Перед сохранением введите все заголовки, которые ему нужны.",
+    "reenterEnv": "Повторно ввести значение переменной окружения",
+    "turnAllOff": "Выключить все",
+    "connecting": "Подключение к {{host}}…",
+    "addedMany": "Добавлено серверов: {{count}}",
+    "workspacesAddedLater": "Рабочие пространства, которые будут добавлены позже",
+    "appliesBusy_one": "Применится к новым сессиям · {{count}} занятая сессия",
+    "appliesBusy_other": "Применится к новым сессиям · {{count}} занятой сессии",
+    "appliesBusy_few": "Применится к новым сессиям · {{count}} занятые сессии",
+    "appliesBusy_many": "Применится к новым сессиям · {{count}} занятых сессий",
+    "appliesWithBusy": "Применится к новым сессиям · занято: {{count}}",
+    "restartSkippedOnly_one": "Не удалось перезапустить {{count}} сессию (занята или закрыта)",
+    "restartSkippedOnly_other": "Не удалось перезапустить {{count}} сессии (заняты или закрыты)",
+    "restartSkippedOnly_few": "Не удалось перезапустить {{count}} сессии (заняты или закрыты)",
+    "restartSkippedOnly_many": "Не удалось перезапустить {{count}} сессий (заняты или закрыты)",
+    "restartNoneLeft": "Нет сессий, которым нужен перезапуск",
+    "restartedWithSkipped_one": "Перезапущено сессий: {{count}} · пропущено: {{skipped}}",
+    "restartedWithSkipped_other": "Перезапущено сессий: {{count}} · пропущено: {{skipped}}",
+    "restartedWithSkipped_few": "Перезапущено сессий: {{count}} · пропущено: {{skipped}}",
+    "restartedWithSkipped_many": "Перезапущено сессий: {{count}} · пропущено: {{skipped}}",
+    "restarted_one": "Перезапущено сессий: {{count}}",
+    "restarted_other": "Перезапущено сессий: {{count}}",
+    "restarted_few": "Перезапущено сессий: {{count}}",
+    "restarted_many": "Перезапущено сессий: {{count}}",
+    "workspacesCount_one": "{{count}} рабочее пространство",
+    "workspacesCount_other": "{{count}} рабочего пространства",
+    "workspacesCount_few": "{{count}} рабочих пространства",
+    "workspacesCount_many": "{{count}} рабочих пространств",
     "headerEmpty": "Пусто",
     "addHeader": "Добавить заголовок",
     "addButton": "Добавить",
@@ -9061,12 +9255,12 @@
     "fromPlugins": "Из плагинов",
     "inYourAgents": "В настройках агентов",
     "needsSignIn": "Требуется вход",
-    "wontStart": "Не запускается",
+    "unreadableHttp": "Не удалось прочитать сохранённые данные для входа или ключ. Войдите снова или заново введите заголовки ниже.",
     "signIn": "Войти",
     "projectsOnly": "Только {{projects}}",
     "moreFor": "Другие действия: {{name}}",
-    "moveToOrca": "Перенести в Adehone",
-    "copyToOrca": "Скопировать в Adehone",
+    "moveToOrca": "Перенести в Synapse Lab",
+    "copyToOrca": "Скопировать в Synapse Lab",
     "signInAgain": "Войти снова",
     "signOut": "Выйти",
     "workspaces": "Рабочие пространства",
@@ -9096,23 +9290,31 @@
     "workspacesAllBut": "Все, кроме {{names}}",
     "workspacesNone": "Нет",
     "appliesToNew": "Для новых сессий",
-    "restartSessions": "Перезапустить сессии ({{count}})",
+    "restartAction": "Перезапустить",
     "restarted": "Перезапущено сессий: {{count}}",
     "agentFileTitle": "Включить {{server}} для {{agent}}?",
-    "agentFileMessage": "Adehone будет хранить ваши серверы MCP в файле настроек {{agent}} ({{file}}). Ваши собственные записи останутся без изменений.",
-    "agentFilesMessage": "Adehone будет хранить ваши серверы MCP в файлах настроек агентов. Ваши собственные записи останутся без изменений.",
+    "agentFileMessage": "Synapse Lab будет хранить ваши серверы MCP в файле настроек {{agent}} ({{file}}). Ваши собственные записи останутся без изменений.",
+    "agentFilesMessage": "Synapse Lab будет хранить ваши серверы MCP в файлах настроек агентов. Ваши собственные записи останутся без изменений.",
     "allow": "Разрешить",
     "removeTitle": "Удалить {{name}}?",
     "removeMessageSavedData": "Сессии, использующие его, могут сразу потерять доступ. При этом могут быть удалены сохранённые для него заголовки, переменные окружения или данные входа. В таком случае, чтобы вернуть доступ, может потребоваться ввести их заново или войти снова.",
     "remove": "Удалить",
-    "moveTitle": "Перенести {{name}} в Adehone?",
-    "moveMessage": "Adehone удалит его из настроек {{agents}} и сохранит резервную копию.",
+    "moveTitle": "Перенести {{name}} в Synapse Lab?",
+    "moveMessage": "Synapse Lab использует новую или существующую запись в списке серверов MCP на этом хосте. Затем Synapse Lab пытается удалить подходящие копии из настроек {{agents}}. Перед удалением записей из файла настроек Synapse Lab создаёт резервную копию этого файла.",
     "move": "Перенести",
     "workspacesCount": "Рабочих пространств: {{count}}",
     "workspacesAllButCount": "Все, кроме {{count}}",
     "headerMissing": "Заполните заголовок {{header}}, чтобы добавить этот сервер.",
     "servers": "Серверы",
-    "unreadable": "Сохранённый вход или ключ нельзя открыть. Войдите снова."
+    "headerTokenPlaceholder": "Вставьте токен ({{prefix}} добавится сам)",
+    "headerPrefixHint": "Вставьте токен ({{prefix}} добавляется автоматически)",
+    "envVar": "Переменная окружения",
+    "envName": "Имя",
+    "envValue": "Значение",
+    "commandFailed": "Команда не найдена",
+    "cantReach": "Не удаётся подключиться к {{host}}",
+    "credentials": "Учётные данные",
+    "unreadableCommand": "Не удаётся прочитать сохранённые значения переменных окружения. Введите их повторно ниже."
   },
   "hostFolders": {
     "chooseFolderTitle": "Выбрать папку",
@@ -9135,6 +9337,8 @@
     "cloningName": "Клонирование {{name}}",
     "cloneRepository": "Клонировать репозиторий",
     "clone": "Клонировать",
+    "cancelClone": "Отменить клонирование",
+    "cancelCloneUnconfirmed": "Не удалось подтвердить отмену. Возможно, клонирование продолжается.",
     "cloningElapsed": "Клонирование… {{elapsed}}",
     "repositoryUrl": "URL репозитория",
     "name": "Имя",
@@ -9149,5 +9353,19 @@
     "hostUnavailable": "Этот компьютер недоступен",
     "cloneAccessFailed": "Репозиторий не найден или он закрытый. Войдите в {{service}} на {{host}} и повторите попытку.",
     "cloneFailedLine": "Не удалось клонировать {{name}}."
+  },
+  "queueBatch": {
+    "changed": "Очередь изменилась. Проверьте последние сообщения и повторите попытку.",
+    "command": "Слеш-команды из очереди нужно отправлять отдельно.",
+    "editing": "Завершите редактирование сообщения, прежде чем отправлять сообщения из очереди.",
+    "held": "В очереди есть отложенное сообщение. Его нужно отправить отдельно.",
+    "incomplete": "Чтобы отправить все сообщения, нужно загрузить всю очередь.",
+    "limits": "Сообщения в очереди превышают ограничения для одного сообщения.",
+    "prompt": "Ответьте на ожидающий запрос, прежде чем отправлять сообщения из очереди.",
+    "separate": "Одно из сообщений в очереди нужно доставить отдельно.",
+    "settings": "Для сообщений в очереди заданы разные настройки.",
+    "stopping": "Дождитесь остановки агента, прежде чем отправлять сообщения из очереди.",
+    "unavailable": "Дождитесь, пока чат будет готов, прежде чем отправлять сообщения из очереди.",
+    "working": "Дождитесь, пока агент закончит работу, прежде чем отправлять сообщения из очереди."
   }
 }

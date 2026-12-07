@@ -18,9 +18,14 @@ async function tempRoot(prefix: string): Promise<string> {
   return root
 }
 
-async function writePlugin(root: string, publisher: string, id: string): Promise<void> {
+async function writePlugin(
+  root: string,
+  publisher: string,
+  id: string,
+  fileName: 'orca-plugin.json' | 'synapse-lab-plugin.json' = 'orca-plugin.json'
+): Promise<void> {
   await writeFile(
-    join(root, 'orca-plugin.json'),
+    join(root, fileName),
     JSON.stringify({
       manifestVersion: 1,
       id,
@@ -75,6 +80,16 @@ describe('plugin install trust', () => {
       false
     ],
     ['github.tools', { kind: 'git', url: 'https://github.com/acme/t.git', ref: '' }, false],
+    [
+      'stablyai.synapse-lab-secrets',
+      marketplace(official, 'git@github.com:stablyai/synapse-lab-secrets.git'),
+      true
+    ],
+    [
+      'acme.synapse-lab-tools',
+      { kind: 'git', url: 'https://github.com/acme/t.git', ref: '' },
+      false
+    ],
     ['acme.tools', { kind: 'git', url: 'https://github.com/acme/t.git', ref: '' }, true]
   ])('accepts reserved %s only from the official catalog', (key, source, accepted) => {
     expect(pluginInstallTrustError(key, source)).toBe(accepted ? null : refused(key))
@@ -92,6 +107,20 @@ describe('plugin install trust', () => {
       error: refused('stablyai.orca-skills')
     })
     await expect(readPluginLockfile(pluginsDir)).resolves.toEqual({ version: 1, plugins: {} })
+  })
+
+  it('installs a local plugin declared with synapse-lab-plugin.json', async () => {
+    const sourcePath = await tempRoot('synapse-lab-plugin-')
+    const pluginsDir = await tempRoot('synapse-lab-plugin-installs-')
+    await writePlugin(sourcePath, 'community', 'hello-synapse', 'synapse-lab-plugin.json')
+
+    const result = await installPluginFromLocalPath({
+      pluginsDir,
+      sourcePath,
+      hostVersion: '1.4.0'
+    })
+
+    expect(result).toMatchObject({ ok: true, pluginKey: 'community.hello-synapse' })
   })
 
   it('allows the app-bundled path only for the complete official identity', async () => {

@@ -16,7 +16,7 @@ export function exactNameBranchConflict(
 ): 'local' | 'remote' | null {
   if (kind === 'unknown') {
     throw new WorktreeCreateExactNameTakenError(
-      `Orca couldn't confirm branch "${branchName}" is free. Nothing was created.`
+      `Synapse Lab couldn't confirm branch "${branchName}" is free. Nothing was created.`
     )
   }
   return kind

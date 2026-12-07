@@ -3,13 +3,13 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { formatReleaseTitleTimestamp } from './release-title-timestamp.mjs'
 import {
-  readAdehoneVersion,
+  readSynapseLabVersion,
   readPublishedVersionsFromEnv,
   resolveDevChannelBaseVersion
 } from './dev-channel-base-version.mjs'
 
 // UTC minute tags sort chronologically by semver.
-export function createDailyBuildVersion(baseVersion, date, adehoneVersion) {
+export function createDailyBuildVersion(baseVersion, date, synapseLabVersion) {
   const match = /^(\d+\.\d+\.\d+)(?:-[0-9A-Za-z.-]+)?$/.exec(baseVersion)
   if (!match) {
     throw new Error(`Package version is not valid semver: ${baseVersion}`)
@@ -26,7 +26,7 @@ export function createDailyBuildVersion(baseVersion, date, adehoneVersion) {
     pad(date.getUTCMinutes())
   ].join('')
   // Strip RC tail: rc.N-daily would outrank RC and offer untested builds automatically; base-daily sorts below RC/stable for explicit selection only.
-  const prefix = adehoneVersion ? `${adehoneVersion}-` : ''
+  const prefix = synapseLabVersion ? `${synapseLabVersion}-` : ''
   return `${prefix}${match[1]}-daily.${stamp}`
 }
 
@@ -65,13 +65,13 @@ export function formatDailyReleaseName(version, buildNumber, commit, date) {
 // Compute counter only after resolving published tags, when the actual base version is known.
 export function getDailyBuildIdentity(now = new Date(), { publishedVersions, releaseNames } = {}) {
   const packageJson = JSON.parse(readFileSync(resolve('package.json'), 'utf8'))
-  const adehoneVersion = readAdehoneVersion(packageJson)
+  const synapseLabVersion = readSynapseLabVersion(packageJson)
   const commit = execFileSync('git', ['rev-parse', '--short=12', 'HEAD'], {
     encoding: 'utf8'
   }).trim()
   const base = resolveDevChannelBaseVersion(packageJson.version, publishedVersions ?? [])
-  const version = createDailyBuildVersion(base, now, adehoneVersion)
-  const fullBase = adehoneVersion ? `${adehoneVersion}-${base}` : base
+  const version = createDailyBuildVersion(base, now, synapseLabVersion)
+  const fullBase = synapseLabVersion ? `${synapseLabVersion}-${base}` : base
   const buildNumber = nextDailyBuildNumber(fullBase, releaseNames ?? [])
   return {
     commit,

@@ -10,7 +10,7 @@ export const EPHEMERAL_VM_FAILURE_COPY = {
   runtimeRepoMissing: 'Ephemeral VM runtime has no repo id: {{runtimeId}}',
   provisionCancelled: 'Provisioning cancelled.',
   provisionInterrupted:
-    'Orca stopped while this VM was being created. Destroy it to release any provider resources.',
+    'Synapse Lab stopped while this VM was being created. Destroy it to release any provider resources.',
   startRefUnresolved: 'Could not resolve provisioned-root start ref: {{ref}}',
   defaultStartRefUnresolved: 'Could not resolve a default provisioned-root start ref.',
   recipeExited: 'Recipe exited with code {{exitCode}}.',
@@ -28,7 +28,7 @@ export const EPHEMERAL_VM_FAILURE_COPY = {
   resumeExited: 'Resume exited with code {{exitCode}}.',
   resumeExitedWithoutCode: 'Resume exited with code unknown.',
   recipeTimedOut:
-    'The recipe {{mode}} step did not finish within {{timeout}}, so Orca stopped it. Check the recipe output, or raise timeoutSeconds in adehone.yaml (orca.yaml if there is no adehone.yaml) if it needs longer.',
+    'The recipe {{mode}} step did not finish within {{timeout}}, so Synapse Lab stopped it. Check the recipe output, or raise timeoutSeconds in synapse-lab.yaml (or orca.yaml) if it needs longer.',
   destroyExited: 'Destroy exited with code {{exitCode}}.',
   destroyExitedWithoutCode: 'Destroy exited with code unknown.',
   destroyFailed: 'Destroy failed.',

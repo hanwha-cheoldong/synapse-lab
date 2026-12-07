@@ -69,7 +69,7 @@ concurrency:
 
 jobs:
   build-win:
-    if: github.repository == 'hanwha-cheoldong/adehone'
+    if: github.repository == 'hanwha-cheoldong/synapse-lab' && inputs.channel == 'daily'
     # Use mac workflows’ same environment for cross-repo App secrets.
     environment: adhoc-mac-build
     runs-on: windows-2022
@@ -97,12 +97,14 @@ jobs:
           set -euo pipefail
           # workflow_call inputs are free text; validate the channel set here.
           case "$CHANNEL" in
-            hourly|daily|adhoc) ;;
+            daily) repo_name="synapse-lab-daily" ;;
+            hourly|adhoc) repo_name="synapse-lab-$CHANNEL" ;;
             *)
               echo "::error::Unknown dev channel '$CHANNEL'; expected hourly, daily, or adhoc."
               exit 1
               ;;
           esac
+          echo "repo_name=$repo_name" >>"$GITHUB_OUTPUT"
           if [[ ! "$REQUESTED_SHA" =~ ^[0-9a-f]{40}$ ]]; then
             echo "::error::ref must be a full 40-character commit SHA, got '$REQUESTED_SHA'. The dispatching workflow passes the commit it resolved."
             exit 1
@@ -123,11 +125,11 @@ jobs:
           git init -q --bare --ref-format=reftable "$scratch"
           git -C "$scratch" fetch -q --filter=tree:0 "$REPO_URL" '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*'
           if ! git -C "$scratch" rev-parse --verify --quiet "$REQUESTED_SHA^{commit}" >/dev/null; then
-            echo "::error::Commit $REQUESTED_SHA is not in hanwha-cheoldong/adehone."
+            echo "::error::Commit $REQUESTED_SHA is not in hanwha-cheoldong/synapse-lab."
             exit 1
           fi
           if [[ -z "$(git -C "$scratch" for-each-ref --contains "$REQUESTED_SHA" refs/heads refs/tags | head -1)" ]]; then
-            echo "::error::Commit $REQUESTED_SHA is not reachable from any branch or tag of hanwha-cheoldong/adehone; refusing to build it."
+            echo "::error::Commit $REQUESTED_SHA is not reachable from any branch or tag of hanwha-cheoldong/synapse-lab; refusing to build it."
             exit 1
           fi
           echo "Vetted $CHANNEL $TAG at $REQUESTED_SHA"
@@ -291,7 +293,7 @@ jobs:
           app-id: ${{ secrets.HOURLY_RELEASE_APP_ID }}
           private-key: ${{ secrets.HOURLY_RELEASE_APP_PRIVATE_KEY }}
           owner: hanwha-cheoldong
-          repositories: adehone-${{ inputs.channel }}
+          repositories: ${{ steps.vetted.outputs.repo_name }}
 
       # Require existing release: publish:always would recreate a discarded mac draft as an untitled Windows-only release.
       - name: Confirm the target release still exists
@@ -299,10 +301,11 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ steps.app_token.outputs.token }}
+          DEV_REPO: hanwha-cheoldong/${{ steps.vetted.outputs.repo_name }}
         run: |
           set -euo pipefail
-          if ! gh release view "$TAG" --repo "hanwha-cheoldong/adehone-$CHANNEL" --json tagName >/dev/null 2>&1; then
-            echo "::error::Release $TAG no longer exists in hanwha-cheoldong/adehone-$CHANNEL; the mac leg most likely failed and discarded it. Not creating a Windows-only release."
+          if ! gh release view "$TAG" --repo "$DEV_REPO" --json tagName >/dev/null 2>&1; then
+            echo "::error::Release $TAG no longer exists in $DEV_REPO; the mac leg most likely failed and discarded it. Not creating a Windows-only release."
             exit 1
           fi
 
@@ -330,12 +333,13 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ steps.app_token.outputs.token }}
+          DEV_REPO: hanwha-cheoldong/${{ steps.vetted.outputs.repo_name }}
         run: |
           set -euo pipefail
-          assets="$(gh release view "$TAG" --repo "hanwha-cheoldong/adehone-$CHANNEL" --json assets --jq '.assets[].name')"
+          assets="$(gh release view "$TAG" --repo "$DEV_REPO" --json assets --jq '.assets[].name')"
           echo "Assets on $TAG:"
           echo "$assets"
-          for required in latest.yml adehone-windows-setup.exe; do
+          for required in latest.yml synapse-lab-windows-setup.exe; do
             if ! grep -qx "$required" <<<"$assets"; then
               echo "::error::$TAG is missing $required; Windows could not install this build."
               exit 1
@@ -361,7 +365,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for required in adehone-windows-setup.exe adehone-windows-setup.exe.blockmap latest.yml; do
+          for required in synapse-lab-windows-setup.exe synapse-lab-windows-setup.exe.blockmap latest.yml; do
             if [[ ! -s "dist/$required" ]]; then
               echo "::error::Missing or empty staged Windows artifact: $required"
               exit 1
@@ -385,8 +389,8 @@ jobs:
         with:
           name: dev-channel-windows-${{ inputs.tag }}
           path: |
-            dist/adehone-windows-setup.exe
-            dist/adehone-windows-setup.exe.blockmap
+            dist/synapse-lab-windows-setup.exe
+            dist/synapse-lab-windows-setup.exe.blockmap
             dist/latest.yml
           if-no-files-found: error
           retention-days: 3

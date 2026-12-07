@@ -1,11 +1,31 @@
 import { nativeImage, type NativeImage } from 'electron'
 
-// Five-pixel DEV text fits the empty glyph area without widening the production 14pt status item.
-const DEV_BADGE_ROWS = ['##..###.#.#', '#.#.#...#.#', '#.#.##..#.#', '#.#.#...#.#', '##..###..#.']
-const BADGE_OFFSET_X = 0
-const BADGE_OFFSET_Y = 3
-// Clear an antialias margin so the tail does not turn DEV into DEU.
-const BADGE_CLEAR_MARGIN = 1
+// Bottom-right DEV badge keeps the left glyph intact and leaves room for the top-right attention dot.
+const DEV_BADGE_1X = {
+  rows: ['##..###.#.#', '#.#.#...#.#', '#.#.##..#.#', '#.#.#...#.#', '##..###..#.'],
+  offsetX: 11,
+  offsetY: 8,
+  clearMargin: 1
+}
+
+// Native @2x pixel art provides diagonal V strokes and a 2px transparent cutout against the right circle.
+const DEV_BADGE_2X = {
+  rows: [
+    '####...#####.##...##',
+    '#####..#####.##...##',
+    '##..##.##....##...##',
+    '##..##.##....##...##',
+    '##..##.####..##...##',
+    '##..##.####...##.##.',
+    '##..##.##.....##.##.',
+    '##..##.##......###..',
+    '#####..#####...###..',
+    '####...#####....#...'
+  ],
+  offsetX: 23,
+  offsetY: 17,
+  clearMargin: 2
+}
 
 /** Stamp template-black/alpha pixels so macOS and attention tint preserve the dev badge across themes; empty images stay unchanged. */
 export function stampTrayDevBadge(base: NativeImage, scaleFactor = 1): NativeImage {
@@ -17,29 +37,44 @@ export function stampTrayDevBadge(base: NativeImage, scaleFactor = 1): NativeIma
   const bitmap = Buffer.from(base.toBitmap({ scaleFactor }))
   const pixelWidth = width * scaleFactor
   const pixelHeight = height * scaleFactor
+  const spec = scaleFactor >= 2 ? DEV_BADGE_2X : DEV_BADGE_1X
+  const unitScale = scaleFactor >= 2 ? Math.max(1, Math.round(scaleFactor / 2)) : 1
+  const clearMargin = spec.clearMargin * unitScale
 
-  const clearLeft = (BADGE_OFFSET_X - BADGE_CLEAR_MARGIN) * scaleFactor
-  const clearTop = (BADGE_OFFSET_Y - BADGE_CLEAR_MARGIN) * scaleFactor
-  const clearRight = (BADGE_OFFSET_X + DEV_BADGE_ROWS[0].length + BADGE_CLEAR_MARGIN) * scaleFactor
-  const clearBottom = (BADGE_OFFSET_Y + DEV_BADGE_ROWS.length + BADGE_CLEAR_MARGIN) * scaleFactor
-  for (let y = Math.max(0, clearTop); y < Math.min(pixelHeight, clearBottom); y++) {
-    for (let x = Math.max(0, clearLeft); x < Math.min(pixelWidth, clearRight); x++) {
-      bitmap.fill(0x00, (y * pixelWidth + x) * 4, (y * pixelWidth + x) * 4 + 4)
-    }
-  }
-
-  for (let row = 0; row < DEV_BADGE_ROWS.length; row++) {
-    const pattern = DEV_BADGE_ROWS[row]
+  // Clear a transparent cutout around each glyph pixel so DEV stays legible over the right circle.
+  for (let row = 0; row < spec.rows.length; row++) {
+    const pattern = spec.rows[row]
     for (let col = 0; col < pattern.length; col++) {
       if (pattern[col] !== '#') {
         continue
       }
-      // Scale badge pixels so Retina and 1x keep the same physical size.
-      for (let dy = 0; dy < scaleFactor; dy++) {
-        for (let dx = 0; dx < scaleFactor; dx++) {
-          const x = (BADGE_OFFSET_X + col) * scaleFactor + dx
-          const y = (BADGE_OFFSET_Y + row) * scaleFactor + dy
-          if (x >= pixelWidth || y >= pixelHeight) {
+      const baseX = spec.offsetX * unitScale + col * unitScale
+      const baseY = spec.offsetY * unitScale + row * unitScale
+      for (let dy = -clearMargin; dy < unitScale + clearMargin; dy++) {
+        for (let dx = -clearMargin; dx < unitScale + clearMargin; dx++) {
+          const x = baseX + dx
+          const y = baseY + dy
+          if (x < 0 || x >= pixelWidth || y < 0 || y >= pixelHeight) {
+            continue
+          }
+          const offset = (y * pixelWidth + x) * 4
+          bitmap.fill(0x00, offset, offset + 4)
+        }
+      }
+    }
+  }
+
+  for (let row = 0; row < spec.rows.length; row++) {
+    const pattern = spec.rows[row]
+    for (let col = 0; col < pattern.length; col++) {
+      if (pattern[col] !== '#') {
+        continue
+      }
+      for (let dy = 0; dy < unitScale; dy++) {
+        for (let dx = 0; dx < unitScale; dx++) {
+          const x = spec.offsetX * unitScale + col * unitScale + dx
+          const y = spec.offsetY * unitScale + row * unitScale + dy
+          if (x < 0 || x >= pixelWidth || y < 0 || y >= pixelHeight) {
             continue
           }
           const offset = (y * pixelWidth + x) * 4

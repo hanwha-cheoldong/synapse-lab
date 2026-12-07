@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/dialog'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { useNow } from '@/lib/window-activity/use-now'
+import { formatTargetDisplayVersion } from '../../../../../shared/app-display-version'
 import { getReleaseNotesUrlForVersion } from '../../../../../shared/updater/release-channel'
 import type { TeamUpdateRestart } from '../../../../../shared/updater/update-status-types'
 
@@ -36,9 +37,16 @@ export function RequiredUpdateRestartContent({
 }): React.JSX.Element {
   const t = useTranslate()
   const locale = useIntlLocale()
+  const target = formatTargetDisplayVersion(version)
   const title = requiredByOrca
-    ? t('updates.emergencyRequired.title', 'Orca {{version}} is required', { version })
-    : t('updates.teamRequired.title', 'Your team requires Orca {{version}}', { version })
+    ? t('updates.emergencyRequired.title', '{{brand}} {{version}} is required', {
+        brand: target.brand,
+        version: target.version
+      })
+    : t('updates.teamRequired.title', 'Your team requires {{brand}} {{version}}', {
+        brand: target.brand,
+        version: target.version
+      })
   const restartNow = t('updates.teamRequired.restartNow', 'Restart now')
   if (restart.phase === 'countdown') {
     return (

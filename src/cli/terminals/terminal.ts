@@ -27,6 +27,7 @@ import { printResult } from '../output/command-result-output'
 import {
   getOptionalPositiveIntegerFlag,
   getOptionalStringFlag,
+  getPresentStringFlag,
   getRequiredStringFlag,
   getRequiredStringFlagAllowingEmpty
 } from '../arguments/flags'
@@ -90,13 +91,14 @@ export const TERMINAL_HANDLERS: Record<string, CommandHandler> = {
     printResult(result, json, formatTerminalShow)
   },
   'terminal read': async ({ flags, client, cwd, json }) => {
-    const cursorFlag = getOptionalStringFlag(flags, 'cursor')
+    const cursorFlag = getPresentStringFlag(flags, 'cursor')
     const cursor =
-      cursorFlag !== undefined && /^\d+$/.test(cursorFlag)
-        ? Number.parseInt(cursorFlag, 10)
-        : undefined
-    if (cursorFlag !== undefined && cursor === undefined) {
-      throw new RuntimeClientError('invalid_argument', '--cursor must be a non-negative integer')
+      cursorFlag !== undefined && /^\d+$/.test(cursorFlag) ? Number(cursorFlag) : undefined
+    if (cursorFlag !== undefined && !Number.isSafeInteger(cursor)) {
+      throw new RuntimeClientError(
+        'invalid_argument',
+        '--cursor must be a non-negative safe integer'
+      )
     }
     const screen = flags.get('screen') === true
     // A screen is one current frame; a cursor would falsely imply pageable history.
@@ -116,7 +118,7 @@ export const TERMINAL_HANDLERS: Record<string, CommandHandler> = {
     if (screen && result.result.terminal.source === undefined) {
       throw new RuntimeClientError(
         'incompatible_runtime',
-        'This Orca host does not support --screen reads, so it answered with accumulated output instead of the rendered screen. Update Orca on the host, or drop --screen to read accumulated output deliberately.'
+        'This Synapse Lab host does not support --screen reads, so it answered with accumulated output instead of the rendered screen. Update Synapse Lab on the host, or drop --screen to read accumulated output deliberately.'
       )
     }
     printResult(result, json, formatTerminalRead)
@@ -145,7 +147,11 @@ export const TERMINAL_HANDLERS: Record<string, CommandHandler> = {
     const result = await client.call<{ stopped: number }>('terminal.stop', {
       worktree: await getRequiredWorktreeSelector(flags, 'worktree', cwd, client)
     })
-    printResult(result, json, (value) => `Stopped ${value.stopped} terminals.`)
+    printResult(
+      result,
+      json,
+      (value) => `Stopped ${value.stopped} ${value.stopped === 1 ? 'terminal' : 'terminals'}.`
+    )
   },
   'terminal rename': async ({ flags, client, cwd, json }) => {
     const result = await client.call<{ rename: RuntimeTerminalRename }>('terminal.rename', {
@@ -199,7 +205,7 @@ export const TERMINAL_HANDLERS: Record<string, CommandHandler> = {
       ) {
         throw new RuntimeClientError(
           'incompatible_runtime',
-          'This Orca host does not support --shell, and would silently create a terminal running its default shell instead. No terminal was created; update Orca on the execution host.'
+          'This Synapse Lab host does not support --shell, and would silently create a terminal running its default shell instead. No terminal was created; update Synapse Lab on the execution host.'
         )
       }
     }

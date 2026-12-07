@@ -1,6 +1,6 @@
 // Catalog copy must name the same repo config file as the source default and en.json. The extraction
-// check can't see this: its brand normalization reads adehone.yaml and orca.yaml as the same text.
-const CONFIG_FILE_NAME_RE = /\b(?:adehone|orca)\.yaml\b/gi
+// check can't see this: its brand normalization reads synapse-lab.yaml and orca.yaml as the same text.
+const CONFIG_FILE_NAME_RE = /\b(?:synapse-lab|orca)\.yaml\b/gi
 
 function namedConfigFiles(value) {
   const names = typeof value === 'string' ? (value.match(CONFIG_FILE_NAME_RE) ?? []) : []

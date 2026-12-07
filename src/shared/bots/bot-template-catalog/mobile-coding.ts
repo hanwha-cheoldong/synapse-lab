@@ -3,7 +3,7 @@ import type { BotTemplate } from '../bot-templates'
 export const BOT_TEMPLATES_MOBILE_CODING: readonly BotTemplate[] = [
   {
     id: 'android-dev',
-    category: 'coding',
+    category: 'synapse-lab',
     name: 'Android development',
     line: 'Plans, builds, tests, and reviews Android features with Kotlin/Compose workflows and mobile security guides.',
     firstChat:
@@ -52,7 +52,7 @@ export const BOT_TEMPLATES_MOBILE_CODING: readonly BotTemplate[] = [
   },
   {
     id: 'ios-dev',
-    category: 'coding',
+    category: 'synapse-lab',
     name: 'iOS development',
     line: 'Plans, builds, tests, and reviews iOS features with Swift/SwiftUI, Objective-C interop, and mobile security guides.',
     firstChat:
@@ -100,7 +100,7 @@ export const BOT_TEMPLATES_MOBILE_CODING: readonly BotTemplate[] = [
   },
   {
     id: 'mobile-web-dev',
-    category: 'coding',
+    category: 'synapse-lab',
     name: 'Mobile web development',
     line: 'Plans, builds, tests, and reviews responsive mobile web, PWA, and hybrid WebView features with ECC web & bridge guides.',
     firstChat:

@@ -1,3 +1,4 @@
+import { mainSessionFetch } from '../network/main-session-fetch'
 import type { OrcaAccountMachinePlatform } from '../../shared/orca-account-server-sign-in'
 import type { OrcaCloudAuthConfig } from './cloud-auth/profile-cloud-auth-config'
 
@@ -123,7 +124,7 @@ async function post(
 ): Promise<{ status: number; json: unknown }> {
   let response: Response
   try {
-    response = await fetch(new URL(path, `${config.apiBaseUrl}/`), {
+    response = await mainSessionFetch(new URL(path, `${config.apiBaseUrl}/`), {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(body),
@@ -190,7 +191,7 @@ function canonicalLink(raw: string): string {
     url = null
   }
   if (!url || (url.protocol !== 'https:' && url.protocol !== 'http:')) {
-    throw new Error('Orca Cloud sent a sign-in link Orca cannot show. Start again.')
+    throw new Error('Orca Cloud sent a sign-in link Synapse Lab cannot show. Start again.')
   }
   return url.href
 }

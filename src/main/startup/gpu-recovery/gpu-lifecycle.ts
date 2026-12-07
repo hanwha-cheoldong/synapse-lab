@@ -24,7 +24,8 @@ import {
   waitForInstallDirAclVerdict
 } from '../windows-install-permissions/windows-install-dir-acl-recovery'
 import { mainProcessState as state, gpuFallbackEnvironment } from '../main-process-state'
-import { formatAdehoneDisplayVersion } from '../../../shared/app-display-version'
+import { formatSynapseLabDisplayVersion } from '../../../shared/app-display-version'
+import { noteGpuInfoUpdate } from '../../diagnostics/gpu-process-activity'
 import { createGpuAccelerationAboutPanelOptions } from '../../menu/gpu-acceleration-about-panel'
 
 export type LazyGpuCrashDiagnosticsRecorder = Pick<GpuCrashDiagnosticsRecorder, 'warm' | 'record'>
@@ -82,7 +83,7 @@ export function updateGpuAccelerationAboutPanel(): void {
   app.setAboutPanelOptions(
     createGpuAccelerationAboutPanelOptions({
       appName: app.name,
-      appVersion: formatAdehoneDisplayVersion(app.getVersion()),
+      appVersion: formatSynapseLabDisplayVersion(app.getVersion()),
       platform: process.platform,
       gpuFallbackActive: state.gpuFallbackActiveThisLaunch,
       gpuFeatureStatus: state.gpuFeatureStatus
@@ -281,6 +282,7 @@ export async function handleGpuChildCrash(
 
 export function registerGpuLifecycleHandlers(): void {
   app.on('gpu-info-update', () => {
+    noteGpuInfoUpdate()
     state.gpuFeatureStatus = app.getGPUFeatureStatus()
     state.gpuCrashDiagnostics?.warm()
     if (app.isReady()) {

@@ -19,10 +19,10 @@ export const RELEASE_CHANNEL_LABELS: Readonly<Record<ReleaseChannel, string>> = 
 }
 
 /** Keep dev tags out of the 10-entry main releases feed, where hourlies would evict stable/RC updates. */
-export const HOURLY_RELEASE_REPO = 'hanwha-cheoldong/adehone-hourly'
-export const DAILY_RELEASE_REPO = 'hanwha-cheoldong/adehone-daily'
-export const ADHOC_RELEASE_REPO = 'hanwha-cheoldong/adehone-adhoc'
-export const MAIN_RELEASE_REPO = 'hanwha-cheoldong/adehone'
+export const HOURLY_RELEASE_REPO = 'hanwha-cheoldong/synapse-lab-hourly'
+export const DAILY_RELEASE_REPO = 'hanwha-cheoldong/synapse-lab-daily'
+export const ADHOC_RELEASE_REPO = 'hanwha-cheoldong/synapse-lab-adhoc'
+export const MAIN_RELEASE_REPO = 'hanwha-cheoldong/synapse-lab'
 export const MAIN_RELEASE_FEED_URL = `https://github.com/${MAIN_RELEASE_REPO}/releases/latest/download`
 
 /** The dev channels, each published to its own repo rather than the main one. */
@@ -74,6 +74,10 @@ export function isChannelSupportedOnPlatform(
   if (!hasDedicatedReleaseRepo(channel)) {
     return true
   }
+  // Only the daily dedicated repo is currently provisioned; hourly/adhoc repos do not exist yet.
+  if (channel === 'hourly' || channel === 'adhoc') {
+    return false
+  }
   // Dev workflows build Windows x64 only.
   if (isWindowsArm64Build(platform, arch)) {
     return false
@@ -105,13 +109,16 @@ export function normalizeTagToVersion(tag: string): string {
 }
 
 /** Timestamp versions prevent electron-updater treating successive builds as identical (1.4.160-hourly.202607281400). */
-const HOURLY_VERSION = /^\d+\.\d+\.\d+-hourly\.(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/
+const HOURLY_VERSION =
+  /^(?:\d+\.\d+\.\d+-)?\d+\.\d+\.\d+-hourly\.(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/
 
 /** Minute-stamped daily versions also permit unique forced recuts later the same day. */
-const DAILY_VERSION = /^\d+\.\d+\.\d+-daily\.(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/
+const DAILY_VERSION =
+  /^(?:\d+\.\d+\.\d+-)?\d+\.\d+\.\d+-daily\.(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/
 
 /** Use second-resolution adhoc stamps: concurrent branch dispatches lack hourly/daily serialization and can collide within a minute. */
-const ADHOC_VERSION = /^\d+\.\d+\.\d+-adhoc\.(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/
+const ADHOC_VERSION =
+  /^(?:\d+\.\d+\.\d+-)?\d+\.\d+\.\d+-adhoc\.(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/
 
 /** Anchor the whole version so garbage prefixes cannot parse as valid build stamps. */
 function parseStampedVersion(version: string, pattern: RegExp): Date | null {

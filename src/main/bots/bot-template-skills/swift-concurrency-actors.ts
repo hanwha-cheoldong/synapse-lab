@@ -1,3 +1,5 @@
+import { ECC_LICENSE_FILES } from './ecc-license'
+
 export const SKILL = `---
 name: swift-concurrency-actors
 description: Idiomatic Swift, Swift 6/6.2 strict concurrency (@MainActor, Sendable, @concurrent, structured concurrency), and actor-based thread-safe persistence patterns.
@@ -55,3 +57,5 @@ public actor LocalRepository<T: Codable & Identifiable & Sendable> where T.ID ==
 - **Objective-C ARC & Safety**: Always use \`__weak typeof(self) weakSelf = self;\` before blocks capturing \`self\`, check \`strongSelf\` inside, declare delegates as \`@property (nonatomic, weak)\`, use \`instancetype\` + \`NS_DESIGNATED_INITIALIZER\`, and propagate errors via \`NSError * _Nullable * _Nullable\`.
 - **Logging**: Replace legacy \`NSLog(...)\` in production paths with \`os_log\` / \`os.Logger\` and never pass unvalidated user strings as format strings.
 `
+
+export const SKILL_FILES = ECC_LICENSE_FILES

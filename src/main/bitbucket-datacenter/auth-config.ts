@@ -44,7 +44,11 @@ export function normalizeBitbucketDataCenterBaseUrl(rawUrl: string): string | nu
 }
 
 export function getEnvAuthConfig(): BitbucketDataCenterAuthConfig | null {
-  const rawBaseUrl = envValue('ORCA_BITBUCKET_DC_URL') ?? envValue('ORCA_BITBUCKET_DATACENTER_URL')
+  const rawBaseUrl =
+    envValue('SYNAPSE_LAB_BITBUCKET_DC_URL') ??
+    envValue('SYNAPSE_LAB_BITBUCKET_DATACENTER_URL') ??
+    envValue('ORCA_BITBUCKET_DC_URL') ??
+    envValue('ORCA_BITBUCKET_DATACENTER_URL')
   if (!rawBaseUrl) {
     return null
   }
@@ -53,14 +57,23 @@ export function getEnvAuthConfig(): BitbucketDataCenterAuthConfig | null {
     return null
   }
   const accessToken =
-    envValue('ORCA_BITBUCKET_DC_TOKEN') ?? envValue('ORCA_BITBUCKET_DATACENTER_TOKEN')
+    envValue('SYNAPSE_LAB_BITBUCKET_DC_TOKEN') ??
+    envValue('SYNAPSE_LAB_BITBUCKET_DATACENTER_TOKEN') ??
+    envValue('ORCA_BITBUCKET_DC_TOKEN') ??
+    envValue('ORCA_BITBUCKET_DATACENTER_TOKEN')
   if (accessToken) {
     return { baseUrl, authMode: 'token', accessToken }
   }
   const username =
-    envValue('ORCA_BITBUCKET_DC_USERNAME') ?? envValue('ORCA_BITBUCKET_DATACENTER_USERNAME')
+    envValue('SYNAPSE_LAB_BITBUCKET_DC_USERNAME') ??
+    envValue('SYNAPSE_LAB_BITBUCKET_DATACENTER_USERNAME') ??
+    envValue('ORCA_BITBUCKET_DC_USERNAME') ??
+    envValue('ORCA_BITBUCKET_DATACENTER_USERNAME')
   const password =
-    envValue('ORCA_BITBUCKET_DC_PASSWORD') ?? envValue('ORCA_BITBUCKET_DATACENTER_PASSWORD')
+    envValue('SYNAPSE_LAB_BITBUCKET_DC_PASSWORD') ??
+    envValue('SYNAPSE_LAB_BITBUCKET_DATACENTER_PASSWORD') ??
+    envValue('ORCA_BITBUCKET_DC_PASSWORD') ??
+    envValue('ORCA_BITBUCKET_DATACENTER_PASSWORD')
   if (username && password) {
     return { baseUrl, authMode: 'basic', username, password }
   }

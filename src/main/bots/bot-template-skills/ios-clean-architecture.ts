@@ -1,3 +1,5 @@
+import { ECC_LICENSE_FILES } from './ecc-license'
+
 export const SKILL = `---
 name: ios-clean-architecture
 description: Clean Architecture and protocol-oriented patterns for iOS — layer boundaries, pure-Swift domain, UseCases, Repositories, Mappers, Value Types, and Protocol-based DI.
@@ -77,3 +79,5 @@ Core -> (Foundation / OS frameworks only)
 - Wrap legacy Objective-C managers (\`.h\`/\`.m\`) behind Swift repository/service adapters in \`Data\` or \`Core\` implementing \`Domain\` protocols.
 - Add explicit nullability (\`NS_ASSUME_NONNULL_BEGIN\`/\`END\`, \`nullable\`/\`nonnull\`) and \`NS_SWIFT_NAME\` on Objective-C headers so Swift callers never receive implicitly unwrapped optionals (\`!\`).
 `
+
+export const SKILL_FILES = ECC_LICENSE_FILES

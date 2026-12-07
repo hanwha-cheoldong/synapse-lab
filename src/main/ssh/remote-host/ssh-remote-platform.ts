@@ -1,7 +1,6 @@
 export type RelayPlatform =
   | 'linux-x64'
   | 'linux-arm64'
-  | 'darwin-x64'
   | 'darwin-arm64'
   | 'win32-x64'
   | 'win32-arm64'
@@ -31,7 +30,7 @@ export function parseUnameToRelayPlatform(os: string, arch: string): RelayPlatfo
     relayArch = 'arm64'
   }
 
-  if (!relayOs || !relayArch) {
+  if (!relayOs || !relayArch || (relayOs === 'darwin' && relayArch === 'x64')) {
     return null
   }
   return `${relayOs}-${relayArch}` as RelayPlatform
@@ -69,15 +68,6 @@ const PLATFORM_INFO: Record<RelayPlatform, RemoteHostPlatform> = {
     relayPlatform: 'linux-arm64',
     os: 'linux',
     arch: 'arm64',
-    pathFlavor: 'posix',
-    commandDialect: 'posix',
-    pathSeparator: '/',
-    pathDelimiter: ':'
-  },
-  'darwin-x64': {
-    relayPlatform: 'darwin-x64',
-    os: 'darwin',
-    arch: 'x64',
     pathFlavor: 'posix',
     commandDialect: 'posix',
     pathSeparator: '/',
@@ -165,7 +155,28 @@ function hasUnsafeWindowsPathChar(value: string): boolean {
 
 export function normalizeRemoteHome(rawHome: string, host: RemoteHostPlatform): string {
   const home = rawHome.trim()
-  return isWindowsRemoteHost(host) ? normalizeWindowsRemotePath(home).replace(/\/+$/, '') : home
+  if (!isWindowsRemoteHost(host)) {
+    return home
+  }
+  return trimWindowsTrailingSlashes(normalizeWindowsRemotePath(home))
+}
+
+// Index loop: /\/+$/ backtracks quadratically on long slash runs.
+function trimTrailingSlashes(path: string, minLength = 0): string {
+  let end = path.length
+  while (end > minLength && path[end - 1] === '/') {
+    end -= 1
+  }
+  return path.slice(0, end)
+}
+
+// Keep a drive root's slash: bare C: is drive-relative on Windows.
+function trimWindowsTrailingSlashes(path: string): string {
+  return trimTrailingSlashes(path, /^[a-zA-Z]:\//.test(path) ? 3 : 0)
+}
+
+function dropLastPathSegment(path: string): string {
+  return path.slice(0, Math.max(path.lastIndexOf('/'), 0))
 }
 
 function hasUnsafeRemotePathChar(value: string): boolean {
@@ -215,12 +226,13 @@ export function remoteBasename(path: string, host: RemoteHostPlatform): string {
 }
 
 export function remoteDirname(path: string, host: RemoteHostPlatform): string {
-  const normalized = host.pathFlavor === 'windows' ? normalizeWindowsRemotePath(path) : path
-  const parts = normalized.split('/')
-  parts.pop()
-  const joined = parts.join('/')
-  if (host.pathFlavor === 'windows') {
-    return joined
+  if (host.pathFlavor !== 'windows') {
+    return dropLastPathSegment(trimTrailingSlashes(path)) || '/'
   }
-  return joined || '/'
+  const trimmed = trimWindowsTrailingSlashes(normalizeWindowsRemotePath(path))
+  if (/^\/\/[^/]+\/[^/]+$/.test(trimmed)) {
+    return trimmed
+  }
+  const parent = dropLastPathSegment(trimmed)
+  return /^[a-zA-Z]:$/.test(parent) ? `${parent}/` : parent
 }

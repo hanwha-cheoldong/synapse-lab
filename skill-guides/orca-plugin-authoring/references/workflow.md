@@ -67,7 +67,7 @@ re-checks changed commands and shortcuts), `ORCA plugin dev unload <dir>`.
   a dev plugin, run inside its folder. The result adds `replay: true` and `scenario`, and
   `errors` has what the render reported; an unknown name fails and lists the scenarios. Limits:
   a still frame (host-owned control values start from the tree's props), images show their
-  placeholder, no `--act`, local only (no `--environment`), and Orca's window must be hidden
+  placeholder, no `--act`, local only (no `--environment`), and Synapse Lab's window must be hidden
   or minimized. Default file `.orca/shots/<plugin-key>-<panel>.<scenario>.png`.
 - `ORCA plugin open <plugin-key> [--panel <id> | --editor <file>]` shows the panel in the right
   sidebar, or a file in the plugin's custom editor. Neither raises the window. `--editor` opens the
@@ -87,7 +87,7 @@ painted before the next; it needs the window hidden or minimized. A shot never c
 `--act` runs on a copy in a temporary folder workspace that is removed afterwards (`--in-place`
 acts on the file itself and keeps its tab open), and a shot without acts closes the tab it
 opened. Edits only mark the tab dirty, as typing does: to write them to disk, end an `--in-place`
-`--act` with `{"key":"s","modifiers":["meta"]}` (`"control"` on Linux and Windows). Before each `key` Orca focuses the editor's guest, so a canvas keeps getting keys. It exits 1 and lists `errors` when the editor threw, was blocked by its
+`--act` with `{"key":"s","modifiers":["meta"]}` (`"control"` on Linux and Windows). Before each `key` Synapse Lab focuses the editor's guest, so a canvas keeps getting keys. It exits 1 and lists `errors` when the editor threw, was blocked by its
 content policy, or never asked for its document within 5s; the PNG is written anyway. The theme
 and size are put back. Default file `.orca/shots/<plugin-key>-<editor>.png`.
 

@@ -26,7 +26,7 @@ concurrency:
 
 jobs:
   publish-win:
-    if: github.repository == 'hanwha-cheoldong/adehone'
+    if: github.repository == 'hanwha-cheoldong/synapse-lab' && inputs.channel == 'daily'
     environment: adhoc-mac-build
     runs-on: ubuntu-latest
     timeout-minutes: 165
@@ -35,13 +35,16 @@ jobs:
       TAG: ${{ inputs.tag }}
     steps:
       - name: Vet the requested inputs
+        id: vetted
         shell: bash
         run: |
           set -euo pipefail
           case "$CHANNEL" in
-            hourly|daily|adhoc) ;;
+            daily) repo_name="synapse-lab-daily" ;;
+            hourly|adhoc) repo_name="synapse-lab-$CHANNEL" ;;
             *) echo "::error::Unknown dev channel '$CHANNEL'."; exit 1 ;;
           esac
+          echo "repo_name=$repo_name" >>"$GITHUB_OUTPUT"
           if [[ ! "$TAG" =~ ^v([0-9]+(\.[0-9]+)*-)?[0-9]+\.[0-9]+\.[0-9]+-${CHANNEL}\.[0-9]+$ ]]; then
             echo "::error::Tag '$TAG' is not a $CHANNEL release tag."
             exit 1
@@ -58,7 +61,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for required in adehone-windows-setup.exe adehone-windows-setup.exe.blockmap latest.yml; do
+          for required in synapse-lab-windows-setup.exe synapse-lab-windows-setup.exe.blockmap latest.yml; do
             if [[ ! -s "staged-windows/$required" ]]; then
               echo "::error::Missing or empty staged Windows artifact: $required"
               exit 1
@@ -93,15 +96,16 @@ jobs:
           app-id: ${{ secrets.HOURLY_RELEASE_APP_ID }}
           private-key: ${{ secrets.HOURLY_RELEASE_APP_PRIVATE_KEY }}
           owner: hanwha-cheoldong
-          repositories: orca-${{ inputs.channel }}
+          repositories: ${{ steps.vetted.outputs.repo_name }}
 
       - name: Confirm the target release is live
         shell: bash
         env:
           GH_TOKEN: ${{ steps.app_token.outputs.token }}
+          DEV_REPO: hanwha-cheoldong/${{ steps.vetted.outputs.repo_name }}
         run: |
           set -euo pipefail
-          draft="$(gh release view "$TAG" --repo "hanwha-cheoldong/adehone-$CHANNEL" --json isDraft --jq '.isDraft')"
+          draft="$(gh release view "$TAG" --repo "$DEV_REPO" --json isDraft --jq '.isDraft')"
           if [[ "$draft" != false ]]; then
             echo "::error::Release $TAG is not live; refusing to publish Windows artifacts."
             exit 1
@@ -113,18 +117,20 @@ jobs:
           timeout_minutes: 5
           max_attempts: 2
           retry_wait_seconds: 10
-          command: gh release upload "$TAG" staged-windows/adehone-windows-setup.exe staged-windows/adehone-windows-setup.exe.blockmap staged-windows/latest.yml --clobber --repo "hanwha-cheoldong/adehone-$CHANNEL"
+          command: gh release upload "$TAG" staged-windows/synapse-lab-windows-setup.exe staged-windows/synapse-lab-windows-setup.exe.blockmap staged-windows/latest.yml --clobber --repo "$DEV_REPO"
         env:
           GH_TOKEN: ${{ steps.app_token.outputs.token }}
+          DEV_REPO: hanwha-cheoldong/${{ steps.vetted.outputs.repo_name }}
 
       - name: Verify Windows update manifest published
         shell: bash
         env:
           GH_TOKEN: ${{ steps.app_token.outputs.token }}
+          DEV_REPO: hanwha-cheoldong/${{ steps.vetted.outputs.repo_name }}
         run: |
           set -euo pipefail
-          assets="$(gh release view "$TAG" --repo "hanwha-cheoldong/adehone-$CHANNEL" --json assets --jq '.assets[].name')"
-          for required in latest.yml adehone-windows-setup.exe adehone-windows-setup.exe.blockmap; do
+          assets="$(gh release view "$TAG" --repo "$DEV_REPO" --json assets --jq '.assets[].name')"
+          for required in latest.yml synapse-lab-windows-setup.exe synapse-lab-windows-setup.exe.blockmap; do
             if ! grep -qx "$required" <<<"$assets"; then
               echo "::error::$TAG is missing $required; Windows could not install this build."
               exit 1

@@ -10,6 +10,7 @@ import {
 } from '../../native-chat/agent-session-wire/termination/structured-agent-session-stale-turn-verdict'
 
 import { providerExitStatusText } from '../../provider-process/provider-process-exit-status'
+import { disposeAcpPermissionMode } from '../options/acp-deferred-permission-mode'
 import type { AcpStructuredSession } from './acp-structured-session-contract'
 
 /** Close journaling once; unproven exits remain unverifiable until the host settles them. */
@@ -24,6 +25,7 @@ export function closeAcpSessionJournal(
     return
   }
   session.events?.observeExit?.(session.turns.heldSends)
+  disposeAcpPermissionMode(session)
   session.historyCatchUp?.abort()
   session.journalClosed = reason
   session.prompts.clear()
@@ -52,7 +54,7 @@ export function endAcpStructuredSession(
   // Orca's own close (stream loss, refusal) names the cause; the agent's stderr stays beside it.
   const lead = failureClose ?? session.journalClosed ?? `${session.spec.agent} ACP agent exited`
   const reason = session.closeRequested
-    ? `${session.spec.agent} ACP agent closed by Orca`
+    ? `${session.spec.agent} ACP agent closed by Synapse Lab`
     : `${lead}${how ? ` ${how}` : ''}${stderr ? `: ${stderr}` : ''}`
   // Spontaneous exit interrupts now; requested close leaves the host to revise an unverifiable turn.
   closeAcpSessionJournal(

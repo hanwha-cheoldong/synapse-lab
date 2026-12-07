@@ -3,7 +3,6 @@
 
 export const SERVER_TARGETS = [
   'darwin-arm64',
-  'darwin-x64',
   'linux-arm64-glibc',
   'linux-x64-glibc',
   'linux-arm64-musl',
@@ -56,7 +55,7 @@ export type NodeRuntimeAsset = {
 // @generated-begin by config/scripts/node-runtime/archive-identity/update-node-runtime-pin.mjs
 export const NODE_RUNTIME_PIN: NodeRuntimePin = {
   version: '24.22.3',
-  electron: '45.4.1',
+  electron: '45.6.1',
   napi: 10,
   headers: {
     file: 'node-v24.22.3-headers.tar.gz',
@@ -81,13 +80,6 @@ export const NODE_RUNTIME_ASSETS: Record<ServerTarget, NodeRuntimeAsset> = {
     archiveSha256: 'ff6e17d4874b76d272212b908cc020d6e815fba5a6c7eaaa06add725840307fd',
     executableSha256: 'ba7073582822078d8c90bca3facacc46690bc5366fab4b815aeef9148cd6e854',
     executableSize: 122586000
-  },
-  'darwin-x64': {
-    source: 'official',
-    archive: 'node-v24.22.3-darwin-x64.tar.gz',
-    archiveSha256: '977614af0504c81045e7fd85596dbca0e5f951b96681516dadafedcca8c447f7',
-    executableSha256: '796184b9a19ed300b1ba7cd0f7e49558fee9fc0f05080bb036025490a5a2edf3',
-    executableSize: 125755312
   },
   'linux-arm64-glibc': {
     source: 'official',

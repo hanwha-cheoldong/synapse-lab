@@ -7,7 +7,7 @@ import type { FeedbackImageDraft } from '@/components/sidebar/sidebar-feedback/f
 import type { GitHubViewer } from '../../../../../shared/github/pull-requests/pull-request-types'
 import { stripClientEnvironmentFooter } from '../../../../../shared/feedback/client-environment-info'
 import { FEEDBACK_PAYLOAD_TOO_LARGE_STATUS } from '../../../../../shared/feedback/feedback-image-limits'
-import { buildFeedbackNewIssueUrl } from '../../../../../shared/feedback/adehone-feedback-issue'
+import { buildFeedbackNewIssueUrl } from '../../../../../shared/feedback/synapse-lab-feedback-issue'
 import type { FeedbackGhCliStatus } from './SidebarFeedbackGitHubStatus'
 
 function getSubmitIdentity(
@@ -99,7 +99,7 @@ async function submitSidebarFeedback(params: SubmitFeedbackParams): Promise<void
       toast.info(
         translate(
           'auto.components.sidebar.SidebarFeedbackDialog.browserFallbackOpened',
-          'Opened the Adehone GitHub issue form in your browser.'
+          'Opened the Synapse Lab GitHub issue form in your browser.'
         )
       )
     }

@@ -16,7 +16,7 @@ import { extractLegacyAppImageCliWrapperTarget } from '../appimage/legacy-appima
 
 // Match after-install.sh's electron-builder name variants when reclaiming packaged launchers.
 const PACKAGED_LINUX_LAUNCHER_DIRECTORIES = [
-  '/opt/Adehone',
+  '/opt/Synapse Lab',
   '/opt/Orca',
   '/opt/orca-ide',
   '/opt/orca'
@@ -49,7 +49,7 @@ export class CliCommandInspection extends CliInstallLocation {
               supported: true,
               state: 'stale',
               currentTarget: managedTarget,
-              detail: `${commandPath} contains an older Orca launcher.`
+              detail: `${commandPath} contains an older Synapse Lab launcher.`
             })
           }
         }
@@ -100,7 +100,7 @@ export class CliCommandInspection extends CliInstallLocation {
         detail: isInstalled
           ? `Registered at ${commandPath}.`
           : isManagedStaleTarget
-            ? `${commandPath} points to an older Orca launcher.`
+            ? `${commandPath} points to an older Synapse Lab launcher.`
             : `${commandPath} points to a non-Orca launcher.`
       })
     } catch (error) {

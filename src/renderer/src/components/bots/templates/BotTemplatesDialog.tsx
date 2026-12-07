@@ -7,6 +7,7 @@ import {
   ChevronLeft,
   CodeXml,
   FileText,
+  FlaskConical,
   LayoutGrid,
   Link2,
   MessagesSquare,
@@ -47,6 +48,7 @@ import { BotTemplatesEmpty } from './BotTemplatesEmpty'
 const DETAIL_COLUMN_MIN_WIDTH = 896
 
 const CATEGORY_ICONS = {
+  'synapse-lab': FlaskConical,
   coding: CodeXml,
   releases: Rocket,
   support: MessagesSquare,

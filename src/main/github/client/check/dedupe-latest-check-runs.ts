@@ -1,3 +1,5 @@
+import type { PRCheckContext } from './pr-check-rollup'
+
 export type CheckRunRecency = {
   name?: string | null
   id?: number | null
@@ -60,4 +62,19 @@ export function dedupeLatestCheckRuns<T>(
     }
   }
   return result
+}
+
+export function dedupeLatestCheckRunContexts(
+  contexts: readonly PRCheckContext[]
+): PRCheckContext[] {
+  return dedupeLatestCheckRuns(contexts, (context) =>
+    context.__typename === 'CheckRun'
+      ? {
+          name: context.name,
+          id: context.databaseId,
+          startedAt: context.startedAt,
+          completedAt: context.completedAt
+        }
+      : null
+  )
 }

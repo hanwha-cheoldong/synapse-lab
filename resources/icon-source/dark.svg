@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" fill="none">
+  <defs>
+    
+    <linearGradient id="bg-grad" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141E33" />
+      <stop offset="100%" stop-color="#070B14" />
+    </linearGradient>
+
+    
+    <linearGradient id="rim-grad" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22" />
+      <stop offset="30%" stop-color="#FFFFFF" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.3" />
+    </linearGradient>
+
+    
+    <radialGradient id="cyan-dot" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#5CEBFF" />
+      <stop offset="55%" stop-color="#00C4FF" />
+      <stop offset="100%" stop-color="#0088CC" />
+    </radialGradient>
+
+    
+    <radialGradient id="orange-dot" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FF9E44" />
+      <stop offset="55%" stop-color="#FF6B00" />
+      <stop offset="100%" stop-color="#D94E00" />
+    </radialGradient>
+
+    
+    <radialGradient id="gap-glow-cyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00D2FF" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#00D2FF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="gap-glow-orange" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF7A1A" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#FF7A1A" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <filter id="tile-shadow" x="60" y="70" width="904" height="904" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000000" flood-opacity="0.38" />
+    </filter>
+  </defs>
+
+  
+  <g filter="url(#tile-shadow)">
+    <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg-grad)" />
+    <rect x="102" y="102" width="820" height="820" rx="183" stroke="url(#rim-grad)" stroke-width="4" />
+  </g>
+
+  
+  <circle cx="468" cy="512" r="140" fill="url(#gap-glow-cyan)" />
+  <circle cx="556" cy="512" r="140" fill="url(#gap-glow-orange)" />
+
+  
+  <circle cx="352" cy="512" r="138" fill="url(#cyan-dot)" />
+  <circle cx="672" cy="512" r="138" fill="url(#orange-dot)" />
+</svg>

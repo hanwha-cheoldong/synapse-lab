@@ -111,7 +111,7 @@ function verifyMacOSHelperApp() {
     'computer-use-macos',
     '.build',
     'release',
-    'Adehone Computer Use.app'
+    'Synapse Lab Computer Use.app'
   )
   if (!existsSync(appPath)) {
     console.error(

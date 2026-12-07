@@ -18,6 +18,9 @@ export async function callStructuredAgentSession<TResult>(
   options: {
     skipCompatibilityCheck?: true
     beforeSend?: () => void
+    /** Cancels a paired host's work; a local call only stops waiting unless abortableLocal is set. */
+    signal?: AbortSignal
+    abortableLocal?: boolean
     expectedEnvironmentRuntimeId?: string
     expectedEnvironmentPairingRevision?: number
   } = {}
@@ -30,7 +33,9 @@ export async function callStructuredAgentSession<TResult>(
       AGENT_SESSION_REWIND_RUNTIME_CAPABILITY
     ))
   ) {
-    throw new Error('Rewinding requires a newer Orca server. Update the server and try again.')
+    throw new Error(
+      'Rewinding requires a newer Synapse Lab server. Update the server and try again.'
+    )
   }
   const timeoutMs = STRUCTURED_AGENT_SESSION_METHOD_TIMEOUT_MS.get(method)
   return timeoutMs === undefined && Object.keys(options).length === 0

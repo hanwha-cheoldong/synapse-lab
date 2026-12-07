@@ -127,7 +127,7 @@ export async function captureOpenEditor(
       message:
         frame === 'error'
           ? 'The editor could not be loaded.'
-          : 'The editor stopped responding to Orca.'
+          : 'The editor stopped responding to Synapse Lab.'
     }
   }
   const subscription = load.met

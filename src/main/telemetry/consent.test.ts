@@ -1,10 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { GlobalSettings } from '../../shared/settings/global-settings-types'
 import { getDefaultSettings } from '../../shared/orca-profiles/constants'
-import { telemetryAtLaunch, telemetryWithOptIn } from './consent'
+import { resolveConsent, telemetryAtLaunch, telemetryWithOptIn } from './consent'
 
 const ENV = [
   'DO_NOT_TRACK',
+  'SYNAPSE_LAB_TELEMETRY_DISABLED',
   'ORCA_TELEMETRY_DISABLED',
   'CI',
   'GITHUB_ACTIONS',
@@ -51,5 +52,19 @@ describe('sharing resumed day', () => {
     t = telemetryWithOptIn(settings(t), false, noon(25))
     t = telemetryWithOptIn(settings(t), true, noon(26))
     expect(t.sharingResumedDay).toBe('2026-11-26')
+  })
+
+  it('respects SYNAPSE_LAB_TELEMETRY_DISABLED as well as ORCA_TELEMETRY_DISABLED fallback', () => {
+    for (const name of ENV) {
+      vi.stubEnv(name, '')
+    }
+    const base = settings({ optedIn: true, installId: 'i', existedBeforeTelemetryRelease: false })
+
+    vi.stubEnv('SYNAPSE_LAB_TELEMETRY_DISABLED', '1')
+    expect(resolveConsent(base)).toEqual({ effective: 'disabled', reason: 'orca_disabled' })
+
+    vi.stubEnv('SYNAPSE_LAB_TELEMETRY_DISABLED', '')
+    vi.stubEnv('ORCA_TELEMETRY_DISABLED', '1')
+    expect(resolveConsent(base)).toEqual({ effective: 'disabled', reason: 'orca_disabled' })
   })
 })

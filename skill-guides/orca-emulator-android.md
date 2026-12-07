@@ -35,6 +35,8 @@ drive the SDK and devices on the host that runs the Orca runtime, including a he
 
 ## Prerequisites
 
+- Mobile Emulator enabled in Settings. While it is disabled, `ORCA emulator devices` and
+  `attach` fail with `emulator_disabled`.
 - `adb` from the Android SDK (`ANDROID_HOME`, `ANDROID_SDK_ROOT`, or the per-OS default
   `%LOCALAPPDATA%\Android\Sdk`, `~/Library/Android/sdk`, `~/Android/Sdk`), or a standalone
   `adb` on `PATH` such as a distro `android-tools` package.
@@ -99,7 +101,7 @@ commands target it. Pass a selector only to override that or reach a second devi
   `adb shell input text`, which takes US-ASCII on one line only.
 - `gesture` is a straight swipe between the first and last point, so it fits scrolling and
   swiping but not a true multi-touch path.
-- Run `kill` when you are done. A helper left running holds the device until Orca quits.
+- Run `kill` when you are done. A helper left running holds the device until Synapse Lab quits.
 
 ## Examples
 

@@ -50,7 +50,9 @@ export function throwIfBrowserExtensionStorageAwaitingRestart(
   extensionId: string
 ): void {
   if (isStorageAwaitingRestart(sess, extensionId)) {
-    throw new Error("Restart Orca to finish removing this extension's old data, then try again")
+    throw new Error(
+      "Restart Synapse Lab to finish removing this extension's old data, then try again"
+    )
   }
 }
 
@@ -139,9 +141,16 @@ export async function clearBrowserExtensionProfileSessionData(
 export function removeUninstalledBrowserExtensionData(
   sess: Electron.Session,
   profileId: string,
-  installedIds: ReadonlySet<string>,
+  installedIds: ReadonlySet<string> | null,
   onUninstalled?: (extensionIds: ReadonlySet<string>) => void
 ): Promise<ReadonlySet<string>> {
+  // Why skip when null: an unreadable installed.json is not empty and must not wipe extension storage.
+  if (installedIds === null) {
+    console.warn(
+      '[browser-extensions] Installed extension list could not be read; skipping extension storage cleanup'
+    )
+    return Promise.resolve(new Set())
+  }
   return queueDataRemoval(sess, () =>
     removeUninstalledData(sess, profileId, { installedIds, onUninstalled })
   )

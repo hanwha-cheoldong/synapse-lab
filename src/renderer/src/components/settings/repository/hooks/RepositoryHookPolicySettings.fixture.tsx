@@ -6,7 +6,7 @@ export const advancedOpen = defineFixture({
   render: () => (
     <RepositoryHookCommandSourceSetting
       searchQuery=""
-      sharedFileName="adehone.yaml"
+      sharedFileName="synapse-lab.yaml"
       selectedPolicy="run-both"
       yamlState="loaded"
       yamlHooks={{ scripts: { setup: 'pnpm install' } }}
@@ -24,7 +24,7 @@ export const invalidYaml = defineFixture({
   render: () => (
     <RepositoryHookCommandSourceSetting
       searchQuery=""
-      sharedFileName="adehone.yaml"
+      sharedFileName="synapse-lab.yaml"
       selectedPolicy="run-both"
       yamlState="invalid"
       yamlHooks={null}
@@ -42,7 +42,7 @@ export const missingYaml = defineFixture({
   render: () => (
     <RepositoryHookCommandSourceSetting
       searchQuery=""
-      sharedFileName="adehone.yaml"
+      sharedFileName="synapse-lab.yaml"
       selectedPolicy="run-both"
       yamlState="missing"
       yamlHooks={null}

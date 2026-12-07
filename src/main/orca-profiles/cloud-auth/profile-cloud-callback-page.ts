@@ -165,7 +165,7 @@ export function orcaCloudCallbackOutcome(outcome: OrcaCloudCallbackOutcome): str
     return orcaCallbackOutcome({
       ok: null,
       heading: 'Orca sign-in was cancelled',
-      line: 'Orca stopped waiting for this sign-in. Return to Orca to sign in again.'
+      line: 'Synapse Lab stopped waiting for this sign-in. Return to Synapse Lab to sign in again.'
     })
   }
   return orcaCallbackOutcome({

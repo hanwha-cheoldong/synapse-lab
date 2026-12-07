@@ -7,7 +7,7 @@ function expectedNames(arch, version) {
   if (arch !== 'arm64' || !/^[0-9][0-9A-Za-z.+-]*$/.test(version)) {
     throw new Error('Invalid Mac architecture or version')
   }
-  return [`Adehone-${version}-arm64-mac.zip`, 'adehone-macos-arm64.dmg']
+  return [`Synapse Lab-${version}-arm64-mac.zip`, 'synapse-lab-macos-arm64.dmg']
 }
 
 export function validateManifest(manifest, arch, version) {

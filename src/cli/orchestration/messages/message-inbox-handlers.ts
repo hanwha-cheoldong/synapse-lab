@@ -1,11 +1,11 @@
 import type { CommandHandler } from '../../dispatch/dispatch'
 import { printResult } from '../../output/command-result-output'
 import {
-  getOptionalPositiveIntegerFlag,
   getOptionalStringFlag,
   getPresentStringFlag,
   getRequiredStringFlag
 } from '../../arguments/flags'
+import { getOptionalPositiveIntegerValueFlag } from '../numeric-flags'
 import {
   formatMessageReadOnlyTag,
   type OrchestrationMessageSummary as MessageSummary
@@ -65,7 +65,7 @@ export const ORCHESTRATION_INBOX_HANDLERS: Record<string, CommandHandler> = {
       messages: MessageSummary[]
       count: number
     }>('orchestration.inbox', {
-      limit: getOptionalPositiveIntegerFlag(flags, 'limit'),
+      limit: getOptionalPositiveIntegerValueFlag(flags, 'limit'),
       terminal: getPresentStringFlag(flags, 'terminal'),
       run
     })
@@ -73,7 +73,7 @@ export const ORCHESTRATION_INBOX_HANDLERS: Record<string, CommandHandler> = {
     if (run && result.result.messages.some((message) => message.run_id !== run)) {
       throw new RuntimeClientError(
         'incompatible_runtime',
-        'This server ignores --run. Update Orca on it, or use --terminal run:<run_id>.'
+        'This server ignores --run. Update Synapse Lab on it, or use --terminal run:<run_id>.'
       )
     }
     if (!full) {

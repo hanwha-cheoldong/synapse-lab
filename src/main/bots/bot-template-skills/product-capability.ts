@@ -12,6 +12,7 @@ Turn product intent (PRD, roadmap note, or discussion) into explicit engineering
 ## Non-Negotiable Rules
 
 - Never invent product truth; mark unresolved decisions explicitly as \`OPEN\`.
+- When asking the owner to resolve open scope, priority, or platform decisions with clear choices, present clickable options (or a \`Needs you\` item when asynchronous or automated) instead of plain numbered lists; fall back to plain text where cards are unsupported.
 - Separate **user-visible promises** from **implementation details**.
 - Distinguish **fixed policy** (security, compliance, SLA) from **open preference**.
 - Lock down **shared cross-platform contracts** (WebView JS bridge, deep links, API schemas, push payloads) in one place with an explicit \`version [n]\` before splitting work to platform bots.

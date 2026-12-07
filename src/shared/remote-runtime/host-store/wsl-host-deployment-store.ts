@@ -62,7 +62,12 @@ export const WslHostDeploymentRecordSchema = lazyZodSchema(() =>
     previousPairingPublicKeyB64: z.string().min(1).optional(),
     /** orcad's pinned Linux account (`wsl -u`); older records are pinned on their next verified connect. */
     linuxUser: WslLinuxUserNameSchema.optional(),
-    pendingStop: WslHostPendingStopSchema.optional()
+    pendingStop: WslHostPendingStopSchema.optional(),
+    /**
+     * #49559: false opts this host out of connecting at launch; absent means on, so only false is
+     * stored. Older builds strip the key (non-strict object) rather than reject the record.
+     */
+    connectOnLaunch: z.boolean().optional()
   })
 )
 
@@ -95,7 +100,7 @@ export class WslHostDeploymentStoreInvalidError extends Error {
     super(
       environmentId === undefined
         ? `Could not read Orca WSL host deployments at ${path}; the file is invalid.`
-        : `Could not read the Orca WSL host deployment for ${environmentId} at ${path}; it may need a newer version of Orca.`
+        : `Could not read the Synapse Lab WSL host deployment for ${environmentId} at ${path}; it may need a newer version of Synapse Lab.`
     )
     this.name = 'WslHostDeploymentStoreInvalidError'
   }
@@ -235,7 +240,7 @@ export function overlayWslHostDeployments(
   const hiddenIds = new Set(hidden.map((environment) => environment.id))
   if (hidden.length > 0) {
     warnUnreadableEnvironmentState(
-      `Hiding ${hidden.length} server(s) whose WSL deployment cannot be read (ids: ${hidden.map((environment) => environment.id).join(', ')}); they may need a newer version of Orca.`
+      `Hiding ${hidden.length} server(s) whose WSL deployment cannot be read (ids: ${hidden.map((environment) => environment.id).join(', ')}); they may need a newer version of Synapse Lab.`
     )
   }
   return environments
@@ -249,6 +254,7 @@ export function overlayWslHostDeployments(
         environmentId: _environmentId,
         createdAt: _createdAt,
         pendingStop: _pendingStop,
+        connectOnLaunch: _connectOnLaunch,
         pairingPublicKeyB64,
         previousPairingPublicKeyB64,
         ...link

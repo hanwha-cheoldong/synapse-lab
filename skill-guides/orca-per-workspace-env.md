@@ -4,7 +4,7 @@ description: >-
   Set up, review, debug, or validate an Orca per-workspace environment recipe: the
   on-demand, disposable runtime (cloud sandbox, VM, SSH host, or local container)
   Orca creates fresh for each workspace. Use to stand up a new recipe end to end,
-  fix an `environmentRecipes` entry in `adehone.yaml`, scaffold provider lifecycle
+  fix an `environmentRecipes` entry in `synapse-lab.yaml`, scaffold provider lifecycle
   scripts, or resolve an `orca vm recipe doctor` failure. Use `orca-cli` for
   ordinary worktree and workspace creation with no recipe involved.
 ---
@@ -17,9 +17,9 @@ the remote machine's own binary.
 
 ## Which config file
 
-`adehone.yaml` is the repo config file. When it is missing, `orca.yaml` is read instead; the two are
-never merged, and a broken or empty `adehone.yaml` does not fall back. Edit the one that exists
-(`adehone.yaml` first). Create `adehone.yaml` only when neither exists: a new one beside `orca.yaml`
+`synapse-lab.yaml` is the repo config file. When it is missing, `orca.yaml` is read instead; the two are
+never merged, and a broken or empty `synapse-lab.yaml` does not fall back. Edit the one that exists
+(`synapse-lab.yaml` first). Create `synapse-lab.yaml` only when neither exists: a new one beside `orca.yaml`
 hides everything in `orca.yaml`. Never rename an existing file unasked. Below, "the config file"
 means the file selected this way.
 
@@ -324,7 +324,7 @@ A timed-out `create` may still have started a VM, so make `create` idempotent pe
 `ORCA_VM_INSTANCE_ID` or have it record the resource before slow work starts.
 
 Orca records each VM before `create` runs. If `create` started but never returned a result (it
-failed, timed out, or Orca quit), Settings keeps the VM listed so the user can clean it up; if it
+failed, timed out, or Synapse Lab quit), Settings keeps the VM listed so the user can clean it up; if it
 was cancelled or rejected before starting, nothing is kept. That destroy
 payload has `instanceId` but no `recipeResult`, so `destroy` should find the resource from the
 instance id (for example, a name built from `ORCA_VM_INSTANCE_ID`) or exit non-zero if it can't.

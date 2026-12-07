@@ -7,16 +7,18 @@ test.beforeEach(async ({ orcaPage }) => {
   await orcaPage.setViewportSize({ width: 1440, height: 900 })
   await waitForSessionReady(orcaPage)
   await waitForActiveWorktree(orcaPage)
-  // New-style cards wrap the title in the details hover.
-  await orcaPage.evaluate(() =>
-    window.__store!.getState().updateSettings({ experimentalNewWorktreeCardStyle: true })
-  )
+  // New-style cards wrap the title in the details hover; show the default branch so the active card is rendered.
+  await orcaPage.evaluate(() => {
+    const store = window.__store!.getState()
+    store.updateSettings({ experimentalNewWorktreeCardStyle: true })
+    store.setHideDefaultBranchWorkspace(false)
+  })
 })
 
 async function renameByDoubleClick(page: Page, from: string, to: string): Promise<void> {
   const sidebar = page.locator('#workspace-list-region')
   await sidebar.getByText(from, { exact: true }).first().dblclick()
-  const input = page.getByRole('textbox', { name: 'Rename workspace' })
+  const input = page.locator('[data-worktree-title-rename-input="true"]')
   await expect(input).toBeFocused()
   await input.fill(to)
   await input.press('Enter')

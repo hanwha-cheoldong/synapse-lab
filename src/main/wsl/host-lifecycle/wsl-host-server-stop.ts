@@ -109,7 +109,7 @@ export async function stopWslHostServer(steps: WslHostServerStopSteps): Promise<
     problems.push(`Orca’s server kept running: ${result.reason}`)
   } else if (result.retirement !== 'retired') {
     provenLive ||= result.retirement === 'live'
-    problems.push('Orca’s server stopped, but its terminal daemon is still running.')
+    problems.push('Synapse Lab’s server stopped, but its terminal daemon is still running.')
   }
   return problems.length === 0
     ? { stopped: true }
@@ -186,7 +186,7 @@ export function decommissionWslHostOrcad(
           verdict: 'unverifiable',
           code: 'orcad_wsl_host_serving_instance_unproven',
           reason:
-            'the orcad this computer was connected to is not the one the distro records as active, so Orca could not prove it stopped.'
+            'the orcad this computer was connected to is not the one the distro records as active, so Synapse Lab could not prove it stopped.'
         }
       }
     }

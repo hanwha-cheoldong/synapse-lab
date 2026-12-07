@@ -1,6 +1,6 @@
 ---
 title: Install
-description: Download Orca for macOS, Windows, or Linux, and opt into RC builds.
+description: Download and install Orca for macOS, Windows (x64 and ARM64), or Linux, configure automatic updates, or opt into RC prerelease builds.
 ---
 
 import { Callout } from '@/components/docs/prose'
@@ -12,7 +12,7 @@ import { Callout } from '@/components/docs/prose'
     Orca is a desktop app. Download the latest build for your platform from GitHub:
   </p>
   <a
-    href="https://github.com/stablyai/orca/releases/latest"
+    href="https://github.com/hanwha-cheoldong/synapse-lab/releases/latest"
     className="inline-flex min-h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
   >
     Download latest release
@@ -22,21 +22,26 @@ import { Callout } from '@/components/docs/prose'
 <ul className="hidden md:block">
   <li>
     **macOS:** [Apple
-    Silicon](https://github.com/stablyai/orca/releases/latest/download/orca-macos-arm64.dmg) ·
-    [Intel](https://github.com/stablyai/orca/releases/latest/download/orca-macos-x64.dmg)
+    Silicon](https://github.com/hanwha-cheoldong/synapse-lab/releases/latest/download/synapse-lab-macos-arm64.dmg)
+    ·
+    [Intel](https://github.com/hanwha-cheoldong/synapse-lab/releases/latest/download/synapse-lab-macos-x64.dmg)
   </li>
   <li>
     **Windows:**
-    [installer](https://github.com/stablyai/orca/releases/latest/download/orca-windows-setup.exe)
+    [installer](https://github.com/hanwha-cheoldong/synapse-lab/releases/latest/download/synapse-lab-windows-setup.exe)
   </li>
   <li>
     **Linux:** AppImage
-    [x64](https://github.com/stablyai/orca/releases/latest/download/orca-linux.AppImage) ·
-    [arm64](https://github.com/stablyai/orca/releases/latest/download/orca-linux-arm64.AppImage) ·
-    [.deb](https://github.com/stablyai/orca/releases) ·
-    [.rpm](https://github.com/stablyai/orca/releases) — see [Linux](#linux) for which to pick
+    [x64](https://github.com/hanwha-cheoldong/synapse-lab/releases/latest/download/synapse-lab-linux.AppImage)
+    ·
+    [arm64](https://github.com/hanwha-cheoldong/synapse-lab/releases/latest/download/synapse-lab-linux-arm64.AppImage)
+    · [.deb](https://github.com/hanwha-cheoldong/synapse-lab/releases) ·
+    [.rpm](https://github.com/hanwha-cheoldong/synapse-lab/releases) — see [Linux](#linux) for which
+    to pick
   </li>
-  <li>Older versions: [GitHub Releases](https://github.com/stablyai/orca/releases).</li>
+  <li>
+    Older versions: [GitHub Releases](https://github.com/hanwha-cheoldong/synapse-lab/releases).
+  </li>
 </ul>
 
 ### Homebrew (macOS)
@@ -59,7 +64,11 @@ On first launch Orca will:
 
 ## Updates
 
-Orca auto-updates by default, tracking the **stable** channel. Stable releases are vetted; **RC (release candidate)** builds ship new features first, often daily.
+Orca checks the **stable** channel for updates. Under **Settings → General → Orca Updates**, choose **Check** to check without automatic installation, **Install** to download, install, and relaunch automatically, or **Off** to stop background checks. Check is the default for existing installs. With Off, you can still check manually unless a team policy disables it; required team updates can override the local setting. Automatic installation follows your check cadence, channel, and update delay. Orca waits if installation would terminate a live or launching in-process terminal, a WSL move is active, or window state cannot be saved. Agent CLI update checks have a separate switch under **Settings → Agents**.
+
+When agents need to resume or updates need attention, the status bar shows a pill. Open it to find agent resume actions and updates for Orca, servers, skills, and agent CLIs.
+
+Stable releases are vetted; **RC (release candidate)** builds ship new features first, often daily.
 
 On Linux, whether Orca can apply an update itself depends on which package you installed. See [Linux](#linux) before you pick one.
 
@@ -71,23 +80,25 @@ There is no permanent in-app opt-in for the RC channel. Modifier clicks on **Che
 | **Cmd+click** (macOS) / **Ctrl+click** (Windows/Linux) | Latest **perf**-tagged prerelease                                              |
 | **Option+click** (macOS only)                          | Pick a **validated local macOS build** that passes Orca’s compatibility checks |
 
-You can still download any build directly from the [GitHub Releases page](https://github.com/stablyai/orca/releases).
+You can still download any build directly from the [GitHub Releases page](https://github.com/hanwha-cheoldong/synapse-lab/releases).
 
 <Callout title="Don't like the current update">
   Older versions are always available on the [GitHub Releases
-  page](https://github.com/stablyai/orca/releases). Orca will not force-downgrade your worktree data
-  if you go back.
+  page](https://github.com/hanwha-cheoldong/synapse-lab/releases). Orca will not force-downgrade
+  your worktree data if you go back.
 </Callout>
 
 ## Platform notes
 
 ### macOS
 
-Signed and notarized. On first launch, macOS may still ask you to confirm — that's normal for Electron-based apps.
+Orca requires macOS 13.4 or later. Older Macs remain on their last compatible version through the in-app updater; macOS 13.0–13.3 users can update macOS before upgrading Orca. Orca is signed and notarized. On first launch, macOS may still ask you to confirm — that's normal for Electron-based apps.
 
 ### Windows
 
-The default shell can be set to PowerShell or CMD under [Settings → Terminal](/docs/settings). Most users want PowerShell.
+The default shell can be set to PowerShell or CMD under [Settings → Terminal](/docs/settings). Most users want PowerShell. The bundled `orca` command is a native program, so it runs without the Visual C++ Redistributable.
+
+On Windows on Arm, use the ARM64 installer for a native build. Its automatic updates stay on the ARM64 update channel.
 
 ### Linux
 
@@ -99,7 +110,7 @@ Each published release ships three Linux packages — an **AppImage**, a **`.deb
 | **`.deb`**   | You manage software with `apt` on Debian or Ubuntu        | Orca tells you a version is out and hands you the install command |
 | **`.rpm`**   | You manage software with `dnf`, `yum`, or `zypper`        | Same as `.deb`                                                    |
 
-The AppImage has a stable download link per architecture — [`orca-linux.AppImage`](https://github.com/stablyai/orca/releases/latest/download/orca-linux.AppImage) for x64 and [`orca-linux-arm64.AppImage`](https://github.com/stablyai/orca/releases/latest/download/orca-linux-arm64.AppImage) for arm64 — and needs `chmod +x` before its first run, because GitHub release assets carry no permission bits. The `.deb` and `.rpm` filenames carry the version and architecture, and the two formats spell architecture differently (`orca-ide_<version>_amd64.deb` or `_arm64.deb`; `orca-ide-<version>.x86_64.rpm` or `.aarch64.rpm`), so take those from the [Releases page](https://github.com/stablyai/orca/releases) rather than a fixed URL.
+The AppImage has a stable download link per architecture — [`synapse-lab-linux.AppImage`](https://github.com/hanwha-cheoldong/synapse-lab/releases/latest/download/synapse-lab-linux.AppImage) for x64 and [`synapse-lab-linux-arm64.AppImage`](https://github.com/hanwha-cheoldong/synapse-lab/releases/latest/download/synapse-lab-linux-arm64.AppImage) for arm64 — and needs `chmod +x` before its first run, because GitHub release assets carry no permission bits. The `.deb` and `.rpm` filenames carry the version and architecture, and the two formats spell architecture differently (`orca-ide_<version>_amd64.deb` or `_arm64.deb`; `orca-ide-<version>.x86_64.rpm` or `.aarch64.rpm`), so take those from the [Releases page](https://github.com/hanwha-cheoldong/synapse-lab/releases) rather than a fixed URL.
 
 #### How updating works
 

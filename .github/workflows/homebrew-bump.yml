@@ -1,6 +1,6 @@
 name: Homebrew Cask Bump
 
-# Update desktop stable/RC casks in hanwha-cheoldong/homebrew-adehone with release DMG hashes through release-cut workflow_call or manual backfill. Avoid release.published because mobile/non-desktop releases lack those DMGs and must never rewrite casks.
+# Update desktop stable/RC casks in hanwha-cheoldong/homebrew-synapse-lab with release DMG hashes through release-cut workflow_call or manual backfill. Avoid release.published because mobile/non-desktop releases lack those DMGs and must never rewrite casks.
 
 on:
   workflow_call:
@@ -18,12 +18,12 @@ on:
 
 jobs:
   bump-cask:
+    concurrency:
+      group: homebrew-cask-${{ inputs.tag }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
-    # Why: only desktop tags have the macOS DMGs this workflow downloads.
-    # A mobile tag such as `mobile-v0.0.1` must never rewrite either cask.
-    if: >
-      inputs.tag != '' &&
-      startsWith(inputs.tag, 'v')
+    # Disabled while hanwha-cheoldong/homebrew-synapse-lab is not created yet.
+    if: false
     permissions:
       contents: read
     steps:
@@ -84,7 +84,7 @@ jobs:
         run: |
           set -euo pipefail
           assets="$(gh release view "$TAG" --repo "${{ github.repository }}" --json assets --jq '.assets[].name')"
-          if grep -qx 'adehone-macos-x64.dmg' <<<"$assets"; then
+          if grep -qx 'synapse-lab-macos-x64.dmg' <<<"$assets"; then
             echo "present=true" >>"$GITHUB_OUTPUT"
           else
             echo "::notice::$TAG ships no Intel DMG (arm64 only); skipping the cask bump."
@@ -101,11 +101,11 @@ jobs:
           mkdir -p dmgs
           gh release download "$TAG" \
             --repo "${{ github.repository }}" \
-            --pattern 'adehone-macos-arm64.dmg' \
-            --pattern 'adehone-macos-x64.dmg' \
+            --pattern 'synapse-lab-macos-arm64.dmg' \
+            --pattern 'synapse-lab-macos-x64.dmg' \
             --dir dmgs
-          arm=$(sha256sum dmgs/adehone-macos-arm64.dmg | awk '{print $1}')
-          intel=$(sha256sum dmgs/adehone-macos-x64.dmg  | awk '{print $1}')
+          arm=$(sha256sum dmgs/synapse-lab-macos-arm64.dmg | awk '{print $1}')
+          intel=$(sha256sum dmgs/synapse-lab-macos-x64.dmg  | awk '{print $1}')
           echo "arm=$arm"     >>"$GITHUB_OUTPUT"
           echo "intel=$intel" >>"$GITHUB_OUTPUT"
 
@@ -122,16 +122,24 @@ jobs:
           import os, re, pathlib
           p = pathlib.Path(os.environ["CASK_PATH"])
           src = p.read_text()
-          src = re.sub(r'version "[^"]+"',
-                       f'version "{os.environ["VERSION"]}"', src, count=1)
-          src = re.sub(r'sha256 arm:\s*"[0-9a-f]+",\s*\n\s*intel:\s*"[0-9a-f]+"',
-                       'sha256 arm:   "{arm}",\n         intel: "{intel}"'.format(
-                           arm=os.environ["ARM_SHA"],
-                           intel=os.environ["INTEL_SHA"]),
-                       src, count=1)
+          for directive in ("version", "sha256"):
+              declarations = re.findall(rf"(?m)^[ \t]*{directive}\b", src)
+              if len(declarations) != 1:
+                  raise SystemExit(f"Expected one {directive} declaration in {p}")
+          src, versions = re.subn(
+              r'(?m)^  version "[^"]+"$', f'  version "{os.environ["VERSION"]}"', src
+          )
+          src, checksums = re.subn(
+              r'sha256 arm:\s*"[0-9a-f]+",\s*\n\s*intel:\s*"[0-9a-f]+"',
+              f'sha256 arm:   "{os.environ["ARM_SHA"]}",\n         intel: "{os.environ["INTEL_SHA"]}"',
+              src,
+          )
+          if versions != 1 or checksums != 1:
+              raise SystemExit(f"Expected one version and one architecture checksum pair in {p}")
           p.write_text(src)
           print(src)
           PY
+          ruby -c "$CASK_PATH"
 
       # Use org-installed buf0-bot’s short-lived App token for cross-repo pushes; GITHUB_TOKEN is repo-scoped.
       - name: Generate buf0-bot token
@@ -148,7 +156,7 @@ jobs:
         if: steps.intel.outputs.present == 'true'
         uses: actions/checkout@v6
         with:
-          repository: hanwha-cheoldong/homebrew-adehone
+          repository: hanwha-cheoldong/homebrew-synapse-lab
           path: tap
           token: ${{ steps.app-token.outputs.token }}
 
@@ -180,15 +188,16 @@ jobs:
           git checkout -b "$branch"
           git add "$CASK_PATH"
           git commit -m "$TITLE"
+          head_sha=$(git rev-parse HEAD)
           git push -u origin "$branch" --force
 
-          # Backfills can race an existing branch; update its PR title when creation finds one.
-          gh pr create \
-            --title "$TITLE" \
-            --body "Automated bump of $CASK_PATH from hanwha-cheoldong/adehone release $TAG." \
-            --base main \
-            --head "$branch" \
-            || gh pr edit "$branch" --title "$TITLE"
+          body="$RUNNER_TEMP/tap-pr.md"
+          printf 'Automated bump of %s from %s release %s.\n\nValidated revision: %s\nArtifact checksums and Ruby syntax: %s/%s/actions/runs/%s/attempts/%s\n' \
+            "$CASK_PATH" "$GITHUB_REPOSITORY" "$TAG" "$head_sha" \
+            "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$body"
 
-          # Squash immediately: this tap has no gates, so gh pr merge --auto silently no-ops.
-          gh pr merge "$branch" --squash --delete-branch
+          # A backfill can update an existing PR; keep its evidence tied to this revision.
+          gh pr create --title "$TITLE" --body-file "$body" --base main --head "$branch" \
+            || gh pr edit "$branch" --title "$TITLE" --body-file "$body"
+
+          gh pr merge "$branch" --squash --delete-branch --match-head-commit "$head_sha"

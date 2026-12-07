@@ -1,6 +1,9 @@
 import { parseRepoConfigFile } from '../../shared/workspace-setup/orca-yaml'
 import type { EnvironmentDoctorCheck } from '../../shared/workspace-setup/environment-doctor/environment-doctor-types'
-import { PREFERRED_REPO_CONFIG_FILE_NAME } from '../../shared/workspace-setup/repo-config-file'
+import {
+  LEGACY_REPO_CONFIG_FILE_NAME,
+  PREFERRED_REPO_CONFIG_FILE_NAME
+} from '../../shared/workspace-setup/repo-config-file'
 import {
   check,
   PROBE_TIMEOUT_MS,
@@ -28,7 +31,7 @@ export async function checkSetup(
   const fileName = selected ?? PREFERRED_REPO_CONFIG_FILE_NAME
   const yaml = selected ? await context.readRepoFile(selected) : null
   const hooks = selected && yaml !== null ? parseRepoConfigFile(yaml, selected) : null
-  if (selected === PREFERRED_REPO_CONFIG_FILE_NAME && !hooks) {
+  if (selected && selected !== LEGACY_REPO_CONFIG_FILE_NAME && !hooks) {
     return [
       check(
         'setup',

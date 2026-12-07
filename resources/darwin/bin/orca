@@ -34,12 +34,12 @@ function app_realpath() {
 
 APP_PATH="$(app_realpath "${BASH_SOURCE[0]}")"
 if [ -z "$APP_PATH" ]; then
-	echo "Unable to determine Adehone.app path from symlink: ${BASH_SOURCE[0]}"
+	echo "Unable to determine Synapse Lab.app path from symlink: ${BASH_SOURCE[0]}"
 	exit 1
 fi
 
 CONTENTS="$APP_PATH/Contents"
-ELECTRON="$CONTENTS/MacOS/Adehone"
+ELECTRON="$CONTENTS/MacOS/Synapse Lab"
 # The unpacked entrypoint runs directly in Electron's Node mode.
 CLI="$CONTENTS/Resources/app.asar.unpacked/out/cli/index.js"
 
@@ -93,8 +93,8 @@ function supports_packaged_node() {
 	return 0
 }
 
-NODE_CONTENTS="$CONTENTS/Helpers/Adehone Agents.app/Contents"
-NODE="$NODE_CONTENTS/MacOS/Adehone Agents"
+NODE_CONTENTS="$CONTENTS/Helpers/Synapse Lab Agents.app/Contents"
+NODE="$NODE_CONTENTS/MacOS/Synapse Lab Agents"
 if [ -x "$NODE" ] && supports_packaged_node; then
 	export ORCA_CLI_ELECTRON_EXECUTABLE="$ELECTRON"
 	unset ELECTRON_RUN_AS_NODE

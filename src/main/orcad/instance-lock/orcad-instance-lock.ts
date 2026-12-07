@@ -275,7 +275,7 @@ function possiblyReusedPidError(
   processName: (pid: number) => string | null
 ): OrcadInstanceLockError {
   const name = processName(existing.pid)
-  const holder = existing.role === 'desktop' ? 'the Orca desktop app' : 'orcad'
+  const holder = existing.role === 'desktop' ? 'the Synapse Lab desktop app' : 'orcad'
   return new OrcadInstanceLockError(
     'orcad_instance_lock_held',
     `The orcad instance lock at ${lockPath} names pid ${existing.pid}, which is still running ` +

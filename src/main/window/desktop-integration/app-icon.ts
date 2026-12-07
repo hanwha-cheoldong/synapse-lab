@@ -8,11 +8,9 @@ import { app, BrowserWindow, nativeImage } from 'electron'
 import classicIcon from '../../../../resources/icon.png?asset'
 import classicDevIcon from '../../../../resources/icon-dev.png?asset'
 import classicDevMacIcon from '../../../../resources/icon-dev-mac.png?asset'
-import watercolorIcon from '../../../../resources/app-icons/orca-watercolor.png?asset'
-import watercolorMacIcon from '../../../../resources/app-icons/orca-watercolor-mac.png?asset'
-import watercolorMacDockIcon from '../../../../resources/app-icons/orca-watercolor-mac.png?asset&asarUnpack'
-import blueIcon from '../../../../resources/app-icons/orca-blue.png?asset'
-import blueMacDockIcon from '../../../../resources/app-icons/orca-blue.png?asset&asarUnpack'
+import lightIcon from '../../../../resources/app-icons/orca-watercolor.png?asset'
+import lightMacIcon from '../../../../resources/app-icons/orca-watercolor-mac.png?asset'
+import lightMacDockIcon from '../../../../resources/app-icons/orca-watercolor-mac.png?asset&asarUnpack'
 import {
   CUSTOM_APP_ICON_ID,
   normalizeAppIconId,
@@ -25,15 +23,13 @@ const isMac = process.platform === 'darwin'
 
 // The -mac variants sit in Apple's 824/1024 icon tile; Windows and Linux keep their larger tiles (#5357).
 const APP_ICON_PATHS = {
-  classic: app.isPackaged ? classicIcon : isMac ? classicDevMacIcon : classicDevIcon,
-  watercolor: isMac ? watercolorMacIcon : watercolorIcon,
-  blue: blueIcon
+  dark: app.isPackaged ? classicIcon : isMac ? classicDevMacIcon : classicDevIcon,
+  light: isMac ? lightMacIcon : lightIcon
 } satisfies Record<BuiltInAppIconId, string>
 
 const MAC_DOCK_ICON_PATHS = {
-  watercolor: watercolorMacDockIcon,
-  blue: blueMacDockIcon
-} satisfies Record<Exclude<BuiltInAppIconId, 'classic'>, string>
+  light: lightMacDockIcon
+} satisfies Record<Exclude<BuiltInAppIconId, 'dark'>, string>
 
 type ExecFile = (
   file: string,
@@ -87,7 +83,7 @@ export function getAppIconPath(value: unknown): string {
   const iconId = normalizeAppIconId(value)
   if (iconId === CUSTOM_APP_ICON_ID) {
     // A missing import (removed file, copied settings) falls back instead of showing a blank tile.
-    return hasCustomAppIcon() ? getCustomAppIconPath() : APP_ICON_PATHS.classic
+    return hasCustomAppIcon() ? getCustomAppIconPath() : APP_ICON_PATHS.dark
   }
   return APP_ICON_PATHS[iconId]
 }
@@ -304,7 +300,7 @@ export function persistMacDockIcon(value: unknown, options: PersistMacDockIconOp
     if (generation !== macDockIconPersistenceGeneration) {
       return
     }
-    if (iconId === 'classic') {
+    if (iconId === 'dark') {
       const cleared = await clearMacCustomIconMetadata(execFile, appBundlePath)
       // Empty image reaches AppKit as nil, so the Dock draws the sharp bundle icns once no custom icon remains.
       if (cleared && generation === macDockIconPersistenceGeneration) {

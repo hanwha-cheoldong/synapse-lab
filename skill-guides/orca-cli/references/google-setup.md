@@ -107,5 +107,5 @@ When you resume, after a restart, a switch, or your owner finishing a step, read
   - `start-over` (Start over): a new run that keeps the account, path and services. Begin at `account`, with a new project.
 - No room for another project on Create a project: `ORCA bot google-setup fail --error "Your Google account has room for no more projects"`. Your owner sees Continue and Start over.
 - The project was removed (pending deletion, or no access): `fail --error "The Google Cloud project was removed"`. Start over builds a new one.
-- After Orca restarts, your setup page may be gone: open a new tab beside the chat and record it with `set --page <id>`.
+- After Synapse Lab restarts, your setup page may be gone: open a new tab beside the chat and record it with `set --page <id>`.
 - Say what's true and what's next ("The key didn't reach Orca"). Never blame ("you forgot"), and never say Google is connected before `done` goes through.

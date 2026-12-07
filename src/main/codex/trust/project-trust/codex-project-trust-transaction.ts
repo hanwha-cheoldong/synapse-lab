@@ -43,17 +43,14 @@ function planGrant(configPath: string, projectPath: string): ConfigEdit {
   const raw = readRawConfig(configPath)
   const existing = raw === null ? '' : stripLeadingBom(raw)
   const updated = upsertProjectTrustContent(existing, projectPath, 'trusted')
-  const created = !hasProjectTrustEntry(existing, projectPath)
+  // Null also when the project is an inline or dotted entry: the upsert then adds no table.
+  const written = hasProjectTrustEntry(existing, projectPath)
+    ? null
+    : findProjectTrustRemovedBytes(updated, projectPath)
   return {
     raw,
     updated: updated === existing ? (raw ?? '') : updated,
-    record: created
-      ? {
-          configPath,
-          projectPath,
-          written: findProjectTrustRemovedBytes(updated, projectPath) ?? ''
-        }
-      : null
+    record: written === null ? null : { configPath, projectPath, written }
   }
 }
 
@@ -78,7 +75,7 @@ function publishEdit(
     }
     current = replan()
   }
-  throw new Error(`${configPath} kept changing while Orca updated its project trust`)
+  throw new Error(`${configPath} kept changing while Synapse Lab updated its project trust`)
 }
 
 /** The records the ledger added, or null when it could not be published. */

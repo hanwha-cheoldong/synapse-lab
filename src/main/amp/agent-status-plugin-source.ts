@@ -48,7 +48,7 @@ export function getAmpPluginSource(): string {
     '}',
     '',
     'function resolveHookCoords(): HookCoords {',
-    '  // Re-read endpoints per event because Amp sessions can outlive an Orca restart.',
+    '  // Re-read endpoints per event because Amp sessions can outlive an Synapse Lab restart.',
     '  const fileEnv = readEndpointFile() ?? {}',
     '  return {',
     '    port: fileEnv.port || process.env.ORCA_AGENT_HOOK_PORT,',

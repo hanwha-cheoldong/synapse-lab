@@ -3,13 +3,13 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { formatReleaseTitleTimestamp } from './release-title-timestamp.mjs'
 import {
-  readAdehoneVersion,
+  readSynapseLabVersion,
   readPublishedVersionsFromEnv,
   resolveDevChannelBaseVersion
 } from './dev-channel-base-version.mjs'
 
 // UTC minute tags sort chronologically by semver.
-export function createHourlyBuildVersion(baseVersion, date, adehoneVersion) {
+export function createHourlyBuildVersion(baseVersion, date, synapseLabVersion) {
   const match = /^(\d+\.\d+\.\d+)(?:-[0-9A-Za-z.-]+)?$/.exec(baseVersion)
   if (!match) {
     throw new Error(`Package version is not valid semver: ${baseVersion}`)
@@ -26,7 +26,7 @@ export function createHourlyBuildVersion(baseVersion, date, adehoneVersion) {
     pad(date.getUTCMinutes())
   ].join('')
   // Strip RC tail: rc.N-hourly outranks RC and would offer untested builds automatically; base-hourly stays below RC/stable for explicit selection.
-  const prefix = adehoneVersion ? `${adehoneVersion}-` : ''
+  const prefix = synapseLabVersion ? `${synapseLabVersion}-` : ''
   return `${prefix}${match[1]}-hourly.${stamp}`
 }
 
@@ -68,14 +68,14 @@ export function getHourlyBuildIdentity(
   { packageVersion, publishedVersions, releaseNames } = {}
 ) {
   const packageJson = JSON.parse(readFileSync(resolve('package.json'), 'utf8'))
-  const adehoneVersion = readAdehoneVersion(packageJson)
+  const synapseLabVersion = readSynapseLabVersion(packageJson)
   const versionFromPackage = packageVersion ?? packageJson.version
   const commit = execFileSync('git', ['rev-parse', '--short=12', 'HEAD'], {
     encoding: 'utf8'
   }).trim()
   const base = resolveDevChannelBaseVersion(versionFromPackage, publishedVersions ?? [])
-  const version = createHourlyBuildVersion(base, now, adehoneVersion)
-  const fullBase = adehoneVersion ? `${adehoneVersion}-${base}` : base
+  const version = createHourlyBuildVersion(base, now, synapseLabVersion)
+  const fullBase = synapseLabVersion ? `${synapseLabVersion}-${base}` : base
   const buildNumber = nextHourlyBuildNumber(fullBase, releaseNames ?? [])
   return {
     commit,

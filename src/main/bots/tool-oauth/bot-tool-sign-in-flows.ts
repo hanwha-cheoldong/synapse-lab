@@ -116,7 +116,7 @@ function outcomePage(failure: BotToolSignInFailure | null): string {
     : orcaCallbackOutcome({
         ok: true,
         heading: 'Signed in',
-        line: 'You can close this tab and return to Orca.'
+        line: 'You can close this tab and return to Synapse Lab.'
       })
 }
 

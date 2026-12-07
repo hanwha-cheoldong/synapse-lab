@@ -24,7 +24,7 @@ export function BitbucketCardNote(props: {
       <p className="text-xs text-muted-foreground">
         {t(
           'auto.components.settings.bitbucket.integration.card.envManaged',
-          'Configured via environment variables. Unset the ORCA_BITBUCKET_* variables to manage this credential in Orca.'
+          'Configured via environment variables. Unset the SYNAPSE_LAB_BITBUCKET_* variables to manage this credential in Synapse Lab.'
         )}
       </p>
     )
@@ -50,11 +50,11 @@ export function BitbucketCardNote(props: {
         {props.remoteHost
           ? t(
               'auto.components.settings.bitbucket.integration.card.storedCredentialRemote',
-              'Saved in Orca on the selected server. ORCA_BITBUCKET_* environment variables there take precedence when set.'
+              'Saved in Synapse Lab on the selected server. SYNAPSE_LAB_BITBUCKET_* environment variables there take precedence when set.'
             )
           : t(
               'auto.components.settings.bitbucket.integration.card.storedCredential',
-              'Saved in Orca on this machine. ORCA_BITBUCKET_* environment variables take precedence when set.'
+              'Saved in Synapse Lab on this machine. SYNAPSE_LAB_BITBUCKET_* environment variables take precedence when set.'
             )}
       </p>
     )
@@ -63,7 +63,7 @@ export function BitbucketCardNote(props: {
     <p className="text-xs text-muted-foreground">
       {t(
         'auto.components.settings.bitbucket.integration.card.notConfigured',
-        'Connect a Bitbucket Cloud account with an Atlassian API token or an access token. ORCA_BITBUCKET_* environment variables work too and take precedence.'
+        'Connect a Bitbucket Cloud account with an Atlassian API token or an access token. SYNAPSE_LAB_BITBUCKET_* environment variables work too and take precedence.'
       )}
     </p>
   )

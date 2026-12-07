@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a problem with Adehone
+description: Report a problem with Synapse Lab
 title: '[Bug]: '
 type: Bug
 labels:
@@ -10,17 +10,17 @@ body:
   - type: markdown
     attributes:
       value: |
-        Use this form for Adehone bugs. Include enough detail for someone else to reproduce the issue.
+        Use this form for Synapse Lab bugs. Include enough detail for someone else to reproduce the issue.
 
   - type: dropdown
     id: where
     attributes:
-      label: Where were you using Adehone?
+      label: Where were you using Synapse Lab?
       description: Where you saw the bug.
       options:
         - Desktop only
         - Desktop + SSH host
-        - Desktop + Adehone server
+        - Desktop + Synapse Lab server
         - Desktop + WSL
         - Mobile app
         - Web browser
@@ -47,7 +47,7 @@ body:
     id: remote_os
     attributes:
       label: Remote host operating system
-      description: Only for SSH, Adehone server or web.
+      description: Only for SSH, Synapse Lab server or web.
       options:
         - Linux
         - macOS
@@ -58,10 +58,10 @@ body:
       required: false
 
   - type: input
-    id: Adehone_version
+    id: synapse_lab_version
     attributes:
-      label: Adehone version
-      description: 'macOS: Adehone > About Adehone. Windows/Linux: Help > About Adehone. Mobile: Settings > About.'
+      label: Synapse Lab version
+      description: 'macOS: Synapse Lab > About Synapse Lab. Windows/Linux: Help > About Synapse Lab. Mobile: Settings > About.'
       placeholder: v1.4.2
     validations:
       required: false
@@ -73,7 +73,7 @@ body:
       description: Describe the bug in your own words. Include a short summary, reproduction steps, and anything else that seems relevant.
       placeholder: |
         Short summary:
-        Adehone crashes when ...
+        Synapse Lab crashes when ...
 
         What happened?
 

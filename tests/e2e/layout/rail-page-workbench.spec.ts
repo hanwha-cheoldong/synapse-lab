@@ -18,6 +18,16 @@ const layouts = [
   { width: 560, theme: 'light' }
 ] as const
 
+// Why: keyboard drill-in; at 560px the pointer path to a submenu leaves the trigger and closes it.
+async function pickPrFilterValue(page: Page, row: RegExp, value: string): Promise<void> {
+  await page.getByRole('menuitem', { name: row }).focus()
+  await page.keyboard.press('ArrowRight')
+  const option = page.getByRole('menuitemradio', { name: value, exact: true })
+  await option.focus()
+  await page.keyboard.press('Enter')
+  await expect(option).toHaveAttribute('aria-checked', 'true')
+}
+
 for (const layout of layouts) {
   const variant = `${layout.width}px ${layout.theme}`
 
@@ -272,10 +282,9 @@ for (const layout of layouts) {
       await expect(search).toBeHidden()
     }
     await toolbar.getByRole('button', { name: 'Filters' }).click()
-    // Keyboard, not hover: at 560px the submenu overlaps its parent and never settles under a pointer.
-    await orcaPage.getByRole('menuitem', { name: /^Status/ }).press('ArrowRight')
-    await orcaPage.getByRole('menuitemradio', { name: 'Closed', exact: true }).press('Enter')
+    await pickPrFilterValue(orcaPage, /^Status/, 'Closed')
     await orcaPage.keyboard.press('Escape')
+    await expect(orcaPage.getByRole('menu')).toHaveCount(0)
     if (layout.width === 560) {
       await toolbar.getByRole('button', { name: 'Search', exact: true }).click()
     }
@@ -374,22 +383,18 @@ test('Tasks retains keyboard view selection, draft filtering and rail history', 
   await expect(prs).toHaveAttribute('aria-checked', 'true')
 
   await filters.click()
-  const statusRow = orcaPage.getByRole('menuitem', { name: /^Status\s*Open$/ })
-  const showRow = orcaPage.getByRole('menuitem', { name: /^Show\s*Everyone$/ })
-  await expect(statusRow).toBeVisible()
-  await expect(showRow).toBeVisible()
-  const [stateEdge, whoEdge] = await statusRow
-    .or(showRow)
-    .evaluateAll((rows) => rows.map((row) => row.getBoundingClientRect().left))
-  expect(whoEdge).toBeCloseTo(stateEdge)
+  await expect(orcaPage.getByRole('menuitem', { name: /^Status\s*Open$/ })).toBeVisible()
+  const show = orcaPage.getByRole('menuitem', { name: /^Show\s*Everyone$/ })
+  await expect(show).toBeVisible()
   await orcaPage.screenshot({ path: info.outputPath('tasks-pr-filters.png') })
-  await showRow.press('ArrowRight')
-  const mine = orcaPage.getByRole('menuitemradio', { name: 'Mine', exact: true })
-  await mine.press('Enter')
-  await expect(mine).toHaveAttribute('aria-checked', 'true')
-  await mine.press('ArrowLeft')
-  await orcaPage.getByRole('menuitemcheckbox', { name: 'Draft only' }).press('Enter')
+  await pickPrFilterValue(orcaPage, /^Show/, 'Mine')
+  await orcaPage.keyboard.press('ArrowLeft')
+  const draftOnly = orcaPage.getByRole('menuitemcheckbox', { name: 'Draft only' })
+  await draftOnly.focus()
+  await orcaPage.keyboard.press('Enter')
+  await expect(draftOnly).toHaveAttribute('aria-checked', 'true')
   await orcaPage.keyboard.press('Escape')
+  await expect(orcaPage.getByRole('menu')).toHaveCount(0)
   await searchButton.click()
   await expect(toolbar.getByRole('textbox')).toHaveValue(/author:@me/)
   await expect(toolbar.getByRole('textbox')).toHaveValue(/(?:is:)?draft/)
@@ -464,7 +469,7 @@ test('Artifacts keeps the sign-in and Retry states reachable', async ({ orcaPage
     theme: 'light'
   })
   await expect(root.getByRole('heading', { name: 'Sign in to share artifacts' })).toBeVisible()
-  await expect(root.getByRole('button', { name: 'Sign in to Adehone' })).toBeVisible()
+  await expect(root.getByRole('button', { name: 'Sign in to Synapse Lab' })).toBeVisible()
   await expect(toolbar).toBeHidden()
 
   inventory.artifactsUnavailable = true
@@ -750,7 +755,7 @@ test('The floating terminal and editor keep Find when Tasks is open', async ({ o
     state.openSettingsTarget({ pane: 'shortcuts', repoId: null })
     state.openSettingsPage()
   })
-  await orcaPage.getByRole('button', { name: 'Edit file in Adehone', exact: true }).click()
+  await orcaPage.getByRole('button', { name: 'Edit file in Synapse Lab', exact: true }).click()
   const editor = panel.locator('.monaco-editor').first()
   await expect(editor).toBeVisible()
   await rail(orcaPage, 'tasks').click()

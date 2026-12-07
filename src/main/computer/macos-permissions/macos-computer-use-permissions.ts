@@ -1,5 +1,4 @@
 import { spawn } from 'node:child_process'
-import { runProcess } from '@orca/process-host'
 import { assertTeamAllowsComputerUse } from '../computer-team-policy'
 import { RuntimeClientError } from '../runtime-client-error'
 import {
@@ -7,7 +6,11 @@ import {
   COMPUTER_SCREEN_LOCKED_MESSAGE
 } from '../../../shared/computer/computer-use-runtime-types'
 import { isHostShuttingDown } from '../../startup/quit/host-shutdown-state'
-import { readMacosBundleId, resetMacosTccPermission } from '../../macos-permissions/macos-tcc-reset'
+import { readMacosBundleId } from '../../macos-permissions/macos-tcc-reset'
+import {
+  closeExistingPermissionHelpers,
+  resetTccPermission
+} from './macos-computer-use-tcc-actions'
 import { resolveMacOSComputerUseAppPath } from '../macos-native/macos-native-provider-paths'
 import { resolveComputerUseHelperUnavailableReason } from './macos-computer-use-permission-status'
 import { computerUsePermissionStatusGate } from './macos-computer-use-permission-status-gate'
@@ -18,7 +21,7 @@ import type {
   ComputerUsePermissionStatusResult
 } from '../../../shared/computer/computer-use-permissions-types'
 
-const DEFAULT_COMPUTER_USE_BUNDLE_ID = 'com.hanwha.adehone.computer-use'
+const DEFAULT_COMPUTER_USE_BUNDLE_ID = 'com.hanwha.synapselab.computer-use'
 
 // One setup-helper spawn per 5s across every permission, on the monotonic clock; claimed synchronously.
 const SETUP_HELPER_LAUNCH_WINDOW_MS = 5_000
@@ -180,7 +183,10 @@ async function openComputerUsePermissionsAsync(
 
   const helperAppPath = resolveMacOSComputerUseAppPath()
   if (!helperAppPath) {
-    throw new RuntimeClientError('accessibility_error', 'Adehone Computer Use.app was not found')
+    throw new RuntimeClientError(
+      'accessibility_error',
+      'Synapse Lab Computer Use.app was not found'
+    )
   }
   // Wait out a reset before reading status, so this Open never sees pre-reset grants.
   while (resetInProgress) {
@@ -201,7 +207,7 @@ async function openComputerUsePermissionsAsync(
     // An error rather than launchedHelper: false, which clients render as "setup complete".
     throw new RuntimeClientError(
       'accessibility_error',
-      'Computer Use setup was cancelled because permissions were reset or Orca is quitting'
+      'Computer Use setup was cancelled because permissions were reset or Synapse Lab is quitting'
     )
   }
 
@@ -231,7 +237,7 @@ async function openComputerUsePermissionsAsync(
   if (launch === 'cancelled') {
     throw new RuntimeClientError(
       'accessibility_error',
-      'Computer Use setup was cancelled because permissions were reset or Orca is quitting'
+      'Computer Use setup was cancelled because permissions were reset or Synapse Lab is quitting'
     )
   }
 
@@ -279,7 +285,10 @@ async function resetComputerUsePermissionsAsync(): Promise<ComputerUsePermission
 
   const helperAppPath = resolveMacOSComputerUseAppPath()
   if (!helperAppPath) {
-    throw new RuntimeClientError('accessibility_error', 'Adehone Computer Use.app was not found')
+    throw new RuntimeClientError(
+      'accessibility_error',
+      'Synapse Lab Computer Use.app was not found'
+    )
   }
 
   const unavailableReason = resolveComputerUseHelperUnavailableReason()
@@ -304,34 +313,6 @@ async function resetComputerUsePermissionsAsync(): Promise<ComputerUsePermission
   }
 }
 
-async function closeExistingPermissionHelpers(): Promise<void> {
-  // Preserve concurrent status probes when replacing permission-setup helpers.
-  const setupHelperPatterns = [
-    'orca-computer-use-macos[[:space:]]+--permission([[:space:]]|$)',
-    'orca-computer-use-macos[[:space:]]+--permissions([[:space:]]|$)'
-  ]
-  for (const pattern of setupHelperPatterns) {
-    // Only actual completion permits a later launch; a timeout can settle before child exit.
-    await runProcess({
-      program: '/usr/bin/pkill',
-      args: ['-f', pattern],
-      timeoutMs: null,
-      stdio: 'ignore'
-    }).catch(() => undefined)
-  }
-}
-
-async function resetTccPermission(service: string, bundleId: string): Promise<void> {
-  // TCC grants survive uninstall; explicitly reset the helper's stable bundle identity.
-  const result = await resetMacosTccPermission(service, bundleId)
-  if (!result.ok) {
-    throw new RuntimeClientError(
-      'accessibility_error',
-      `Could not reset ${service}: ${result.detail}`
-    )
-  }
-}
-
 function nextPermissionStep(
   permissions: ComputerUsePermissionStatusResult['permissions']
 ): string | null {
@@ -339,5 +320,5 @@ function nextPermissionStep(
   if (!missing) {
     return null
   }
-  return `Grant ${missing.id === 'accessibility' ? 'Accessibility' : 'Screen Recording'} to Adehone Computer Use, then retry get-app-state.`
+  return `Grant ${missing.id === 'accessibility' ? 'Accessibility' : 'Screen Recording'} to Synapse Lab Computer Use, then retry get-app-state.`
 }

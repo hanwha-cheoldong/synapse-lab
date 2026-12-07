@@ -10,6 +10,7 @@ import {
 import { writePluginFileAtomically } from '../../plugins/installation/plugin-atomic-file-write'
 import {
   cliRefusal,
+  effectiveLaunchEnv,
   launchTextFilePath,
   NOT_PLAIN,
   platformOf,
@@ -74,7 +75,7 @@ export const pi: TerminalMcpAdapter = {
       launch,
       executable,
       { version: PI_REGISTERS_MCP_SERVERS_VERSION },
-      `Update Pi${launch.wsl ? ' in WSL' : ''} to ${PI_REGISTERS_MCP_SERVERS_VERSION} or later to use Orca’s servers in its terminal`
+      `Update Pi${launch.wsl ? ' in WSL' : ''} to ${PI_REGISTERS_MCP_SERVERS_VERSION} or later to use Synapse Lab’s servers in its terminal`
     )
     if (refused && !refused.delivered && refused.agentWide) {
       return refused
@@ -89,10 +90,10 @@ export const pi: TerminalMcpAdapter = {
       const command = path && withArgs(launch, this.executables, ['--extension', path])
       return command ? delivered(command) : skip(NOT_PLAIN)
     }
+    const env = effectiveLaunchEnv(launch)
     const agentDir =
-      launch.env.ORCA_PI_SOURCE_AGENT_DIR ??
-      launch.env.PI_CODING_AGENT_DIR ??
-      process.env.PI_CODING_AGENT_DIR ??
+      env.ORCA_PI_SOURCE_AGENT_DIR ??
+      env.PI_CODING_AGENT_DIR ??
       getDefaultPiAgentDir('pi', undefined)
     const installed = await installPiMcpExtension(agentDir)
     if (!installed) {

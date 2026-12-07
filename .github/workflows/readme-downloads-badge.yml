@@ -20,7 +20,7 @@ concurrency:
 jobs:
   update:
     # Badge updates belong to the upstream repository.
-    if: github.repository == 'hanwha-cheoldong/adehone'
+    if: github.repository == 'hanwha-cheoldong/synapse-lab'
     runs-on: ubuntu-latest
     steps:
       - name: Generate badge update token

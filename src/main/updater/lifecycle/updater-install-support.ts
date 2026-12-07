@@ -54,12 +54,9 @@ export abstract class UpdaterInstallSupport extends UpdaterCheckState {
   }
 
   protected allowsCurrentTeamUpdate(version: string): boolean {
-    return teamAllowsUpdate(
-      this.getTeamUpdatePolicy?.(),
-      this.teamUpdateApproval,
-      version,
-      this.activeUpdateSource === 'release' && !this.isPinnedBuildActive
-    )
+    const routine = this.activeUpdateSource === 'release' && !this.isPinnedBuildActive
+    const policy = this.getTeamUpdatePolicy?.()
+    return teamAllowsUpdate(policy, this.teamUpdateApproval, app.getVersion(), version, routine)
   }
 
   protected holdUpdateForTeamPolicy(version: string, scheduleRetry = true): boolean {
@@ -140,7 +137,7 @@ export abstract class UpdaterInstallSupport extends UpdaterCheckState {
       )
     }
     this.sendErrorStatus(
-      'This orca serve process was not started by an update-capable supervisor. Keep it running and update Orca through its service manager.',
+      'This orca serve process was not started by an update-capable supervisor. Keep it running and update Synapse Lab through its service manager.',
       true
     )
     return true
@@ -160,31 +157,29 @@ export abstract class UpdaterInstallSupport extends UpdaterCheckState {
       return false
     }
     const automatic = trigger === 'automatic'
-    if (automatic && this.getAutomaticUpdates?.() !== true) {
+    if (automatic && !this.isAutomaticDownloadAndInstallEnabled()) {
       this.cancelAutomaticInstall(version)
       return false
     }
 
     const wslHold = wslMoveInstallHold()
-    const hold = wslHold
-      ? { message: wslHold.message }
-      : automatic && hasAutomaticInstallBlockingWork()
-        ? { ...updaterCodedMessage('automaticInstallTerminalBusy'), retryable: false }
-        : null
-    if (!hold) {
+    if (!wslHold && !(automatic && hasAutomaticInstallBlockingWork())) {
       return true
     }
 
-    if (wslHold) {
-      recordUpdaterLifecycle(wslHold.lifecycleEvent, { version: version || null })
-    }
     this.resetQuitForUpdateState()
     this.sendToMainWindow('updater:quitAndInstallAborted')
+    if (!wslHold) {
+      // Live sessions deliberately hold the restart; the update stays ready and a later check retries.
+      this.sendStatus({ state: 'downloaded', version, automaticInstallHeld: true }, { force: true })
+      return false
+    }
+    recordUpdaterLifecycle(wslHold.lifecycleEvent, { version: version || null })
     this.sendInstallFailureStatus({
       state: 'error',
       version,
       retryAction: 'install',
-      ...hold
+      message: wslHold.message
     })
     return false
   }
@@ -238,8 +233,8 @@ export abstract class UpdaterInstallSupport extends UpdaterCheckState {
   /** macOS quitting re-stages a Squirrel-rejected update; elsewhere restart is not known to help. */
   protected getPreCommitInstallFailureMessage(): string {
     return process.platform === 'darwin'
-      ? 'Could not restart to install the update. Quit and reopen Orca, then try again.'
-      : 'Could not start the update installer. Orca remains open.'
+      ? 'Could not restart to install the update. Quit and reopen Synapse Lab, then try again.'
+      : 'Could not start the update installer. Synapse Lab remains open.'
   }
 
   /** Force repeated failures through the preload abort relay or identical retries leave the renderer stuck at its restart checkpoint. */

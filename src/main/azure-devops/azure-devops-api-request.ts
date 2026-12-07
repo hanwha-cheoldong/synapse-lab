@@ -72,6 +72,8 @@ export type AzureDevOpsRequestOptions = {
   searchParams?: Record<string, string | number>
   timeoutMs?: number
   onResponse?: (response: Response) => void
+  // Why: only a single-resource fetch may read 404 as absent; list 404s mean repo/access failure.
+  allowNotFound?: boolean
 }
 
 function envValue(name: string): string | null {
@@ -88,10 +90,19 @@ export function normalizeAzureDevOpsApiBaseUrl(value: string): string {
 
 export function getAzureDevOpsAuthConfig(): AzureDevOpsAuthConfig {
   return {
-    apiBaseUrl: envValue('ORCA_AZURE_DEVOPS_API_BASE_URL'),
-    pat: envValue('ORCA_AZURE_DEVOPS_TOKEN') ?? envValue('ORCA_AZURE_DEVOPS_PAT'),
-    accessToken: envValue('ORCA_AZURE_DEVOPS_ACCESS_TOKEN'),
-    username: envValue('ORCA_AZURE_DEVOPS_USERNAME')
+    apiBaseUrl:
+      envValue('SYNAPSE_LAB_AZURE_DEVOPS_API_BASE_URL') ??
+      envValue('ORCA_AZURE_DEVOPS_API_BASE_URL'),
+    pat:
+      envValue('SYNAPSE_LAB_AZURE_DEVOPS_TOKEN') ??
+      envValue('SYNAPSE_LAB_AZURE_DEVOPS_PAT') ??
+      envValue('ORCA_AZURE_DEVOPS_TOKEN') ??
+      envValue('ORCA_AZURE_DEVOPS_PAT'),
+    accessToken:
+      envValue('SYNAPSE_LAB_AZURE_DEVOPS_ACCESS_TOKEN') ??
+      envValue('ORCA_AZURE_DEVOPS_ACCESS_TOKEN'),
+    username:
+      envValue('SYNAPSE_LAB_AZURE_DEVOPS_USERNAME') ?? envValue('ORCA_AZURE_DEVOPS_USERNAME')
   }
 }
 
@@ -177,6 +188,9 @@ export async function requestAzureDevOpsJsonAtBase<T>(
       }
       const body = response.status === 400 ? await response.text().catch(() => '') : ''
       await cancelUnreadResponseBody(response)
+      if (response.status === 404 && options.allowNotFound) {
+        return null
+      }
       if (
         attempt >= AZURE_DEVOPS_MAX_REQUEST_ATTEMPTS ||
         !recordAzureDevOpsApiVersionRejection(url, response.status, body)

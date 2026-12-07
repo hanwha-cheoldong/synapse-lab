@@ -3,7 +3,6 @@ import { parseRepoConfigFile } from '../../shared/workspace-setup/orca-yaml'
 import type { OrcaHooks } from '../../shared/workspace-setup/orca-yaml-hook-types'
 import {
   LEGACY_REPO_CONFIG_FILE_NAME,
-  PREFERRED_REPO_CONFIG_FILE_NAME,
   type RepoConfigFileName
 } from '../../shared/workspace-setup/repo-config-file'
 import {
@@ -43,14 +42,14 @@ export async function readWorkspaceRepoConfig(
 }
 
 /**
- * Why: a broken adehone.yaml hides a working orca.yaml, so whoever skipped it has to say why
+ * Why: a broken synapse-lab.yaml hides a working orca.yaml, so whoever skipped it has to say why
  * nothing ran. An unusable orca.yaml stays as quiet as before.
  */
 export function unusableRepoConfigMessage(
   rootPath: string,
   config: { fileName: RepoConfigFileName; hooks: OrcaHooks | null } | null
 ): string | undefined {
-  if (config?.fileName !== PREFERRED_REPO_CONFIG_FILE_NAME || config.hooks) {
+  if (!config || config.fileName === LEGACY_REPO_CONFIG_FILE_NAME || config.hooks) {
     return undefined
   }
   return `${config.fileName} in ${rootPath} could not be read or has no supported settings, so none of its commands ran. ${LEGACY_REPO_CONFIG_FILE_NAME} is not used while ${config.fileName} exists.`

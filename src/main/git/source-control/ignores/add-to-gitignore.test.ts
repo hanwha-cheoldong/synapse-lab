@@ -22,7 +22,7 @@ describe('appendPathToGitignore', () => {
   let dir = ''
 
   beforeEach(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'adehone-gitignore-'))
+    dir = await mkdtemp(join(tmpdir(), 'synapse-lab-gitignore-'))
   })
 
   afterEach(async () => {

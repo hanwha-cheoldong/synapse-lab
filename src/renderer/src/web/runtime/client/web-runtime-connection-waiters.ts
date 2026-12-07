@@ -6,7 +6,6 @@ type WebRuntimeConnectionWaiterOptions = {
   getState: () => WebRuntimeConnectionState
   getAuthError: () => Error
   isIntentionallyClosed: () => boolean
-  getSetupFailure?: () => { error: unknown } | undefined
 }
 
 export class WebRuntimeConnectionWaiters {
@@ -18,10 +17,6 @@ export class WebRuntimeConnectionWaiters {
     if (signal?.aborted) {
       return Promise.reject(signal.reason)
     }
-    const failure = this.options.getSetupFailure?.()
-    if (failure) {
-      return Promise.reject(failure.error)
-    }
     if (this.options.getState() === 'connected') {
       return Promise.resolve()
     }
@@ -29,7 +24,7 @@ export class WebRuntimeConnectionWaiters {
       return Promise.reject(this.options.getAuthError())
     }
     if (this.options.isIntentionallyClosed()) {
-      return Promise.reject(new Error('Remote Orca runtime connection closed.'))
+      return Promise.reject(new Error('Remote Synapse Lab runtime connection closed.'))
     }
     return new Promise((resolve, reject) => {
       const cleanup = (): void => {

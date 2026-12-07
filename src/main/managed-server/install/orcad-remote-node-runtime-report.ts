@@ -32,7 +32,7 @@ export class RemoteNodeRuntimeSelfTestError extends RelayHostAnsweredError {
 export class RemoteNodeRuntimeNoexecError extends RelayHostAnsweredError {
   constructor(
     readonly output: string,
-    storeDir = 'Orca’s runtime folder'
+    storeDir = 'Synapse Lab’s runtime folder'
   ) {
     super(`The host does not allow running programs from ${storeDir}: ${output}`)
     this.name = 'RemoteNodeRuntimeNoexecError'
@@ -55,7 +55,7 @@ export function assertRemoteNodeRuntimeStoreExecutable(probe: string, storeDir: 
 export class RemoteWindowsBuildUnsupportedError extends RelayHostAnsweredError {
   constructor(readonly build: string) {
     super(
-      `The host runs Windows build ${build}, older than the Windows 10 / Server 2016 Orca's Node runtime needs.`
+      `The host runs Windows build ${build}, older than the Windows 10 / Server 2016 Synapse Lab's Node runtime needs.`
     )
     this.name = 'RemoteWindowsBuildUnsupportedError'
   }

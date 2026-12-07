@@ -39,9 +39,16 @@ function envValue(name: string): string | null {
 
 function getAuthConfig(): AzureDevOpsCreateAuthConfig {
   return {
-    pat: envValue('ORCA_AZURE_DEVOPS_TOKEN') ?? envValue('ORCA_AZURE_DEVOPS_PAT'),
-    accessToken: envValue('ORCA_AZURE_DEVOPS_ACCESS_TOKEN'),
-    username: envValue('ORCA_AZURE_DEVOPS_USERNAME')
+    pat:
+      envValue('SYNAPSE_LAB_AZURE_DEVOPS_TOKEN') ??
+      envValue('SYNAPSE_LAB_AZURE_DEVOPS_PAT') ??
+      envValue('ORCA_AZURE_DEVOPS_TOKEN') ??
+      envValue('ORCA_AZURE_DEVOPS_PAT'),
+    accessToken:
+      envValue('SYNAPSE_LAB_AZURE_DEVOPS_ACCESS_TOKEN') ??
+      envValue('ORCA_AZURE_DEVOPS_ACCESS_TOKEN'),
+    username:
+      envValue('SYNAPSE_LAB_AZURE_DEVOPS_USERNAME') ?? envValue('ORCA_AZURE_DEVOPS_USERNAME')
   }
 }
 
@@ -124,7 +131,7 @@ function classifyCreateError(error: unknown): CreateHostedReviewResult {
       ok: false,
       code: 'auth_required',
       error:
-        'Create PR failed: Azure DevOps is not authenticated. Next step: set ORCA_AZURE_DEVOPS_TOKEN in this environment.',
+        'Create PR failed: Azure DevOps is not authenticated. Next step: set SYNAPSE_LAB_AZURE_DEVOPS_TOKEN in this environment.',
       reason: 'auth_required'
     }
   }
@@ -209,7 +216,7 @@ export async function createAzureDevOpsPullRequest(
       reason: 'base_head_title_required'
     }
   }
-  if (head.toLowerCase() === base.toLowerCase()) {
+  if (head === base) {
     return {
       ok: false,
       code: 'validation',

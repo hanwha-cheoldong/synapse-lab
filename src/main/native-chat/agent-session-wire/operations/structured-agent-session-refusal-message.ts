@@ -13,8 +13,8 @@ function latchedMessage(record: AgentSessionRecord): string {
     return terminalOwnerRefusalMessage(record.lease)
   }
   return record.lease.ownerProcess
-    ? `Orca cannot prove that ${ownerDescription(record)} — the previous owner of this session — has exited, so it will not start a second agent on the same conversation. Quit that process and reopen this chat.`
-    : 'Orca cannot tell whether an agent started for this session before the app stopped, so it will not start a second one on the same conversation. Quit any leftover agent process for this workspace and reopen this chat.'
+    ? `Synapse Lab cannot prove that ${ownerDescription(record)} — the previous owner of this session — has exited, so it will not start a second agent on the same conversation. Quit that process and reopen this chat.`
+    : 'Synapse Lab cannot tell whether an agent started for this session before the app stopped, so it will not start a second one on the same conversation. Quit any leftover agent process for this workspace and reopen this chat.'
 }
 
 /** Prefer situation-specific wording when bare ownership/conflict codes would describe the wrong problem. */
@@ -31,7 +31,7 @@ const SITUATION_MESSAGES: Partial<Record<AgentSessionAnyRefusalReason, string>> 
     'Another chat is already working in this conversation. Open that chat to continue.',
   // Damage is also unreadable; updating alone cannot repair it.
   recordUnreadable:
-    "Orca can't read this chat's saved state. If a newer version of Orca saved it, update Orca to open it; otherwise start a new chat."
+    "Synapse Lab can't read this chat's saved state. If a newer version of Synapse Lab saved it, update Synapse Lab to open it; otherwise start a new chat."
 }
 
 const HELD_IN_TERMINAL_MESSAGE =

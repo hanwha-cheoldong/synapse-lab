@@ -6,10 +6,13 @@ import { RuntimeClientError } from '../../runtime/connection/types'
 import type { PluginHostListEntry } from '../../../shared/plugins/plugin-list-entry'
 import { isQualifiedPluginKey } from '../../../shared/plugins/frames/plugin-tab-key'
 import {
+  PLUGIN_MANIFEST_FILENAMES,
   parsePluginManifest,
   qualifiedPluginKey,
+  selectPluginManifestFilename,
   type PluginManifest
 } from '../../../shared/plugins/manifest/plugin-manifest'
+import { parseJsonWithoutByteOrderMark } from '../../../shared/text/byte-order-mark'
 import {
   localPluginPublisher,
   withPluginPublisher
@@ -45,19 +48,22 @@ function requireLocal(ctx: HandlerContext): void {
   if (process.env.ORCA_CLI_CWD || ctx.client.isRemote) {
     throw refuse(
       'invalid_environment',
-      "shot --scenario runs the plugin's code on this machine and shows it in the Orca on this machine, so it does not reach another host. Run it where Orca and the plugin folder are, without --environment."
+      "shot --scenario runs the plugin's code on this machine and shows it in the Synapse Lab on this machine, so it does not reach another host. Run it where Synapse Lab and the plugin folder are, without --environment."
     )
   }
 }
 
 async function readManifest(dir: string): Promise<PluginManifest> {
+  const manifestFileName =
+    selectPluginManifestFilename((fileName) => existsSync(join(dir, fileName))) ??
+    PLUGIN_MANIFEST_FILENAMES[0]
   let raw: unknown
   try {
-    raw = JSON.parse(await readFile(join(dir, 'orca-plugin.json'), 'utf8'))
+    raw = parseJsonWithoutByteOrderMark(await readFile(join(dir, manifestFileName), 'utf8'))
   } catch (error) {
     throw refuse(
       'invalid_argument',
-      `${dir} has no readable orca-plugin.json: ${error instanceof Error ? error.message : String(error)}`
+      `${dir} has no readable ${PLUGIN_MANIFEST_FILENAMES.join(' or ')}: ${error instanceof Error ? error.message : String(error)}`
     )
   }
   const parsed = parsePluginManifest(raw)
@@ -110,7 +116,7 @@ async function resolveFolder(
   if (!enclosing || !manifest || folderKey(manifest) !== target) {
     throw refuse(
       'invalid_argument',
-      `Run this inside ${target}'s folder, or pass the folder; Orca does not share where a development folder is.`,
+      `Run this inside ${target}'s folder, or pass the folder; Synapse Lab does not share where a development folder is.`,
       [`orca plugin shot <dir> --scenario <name>`]
     )
   }
@@ -208,7 +214,7 @@ export async function takePluginScenarioShot(
   if (reply.replay !== true) {
     throw refuse(
       'runtime_unsupported',
-      'This Orca does not draw shot --scenario previews; update Orca, then run it again.'
+      'This Synapse Lab does not draw shot --scenario previews; update Synapse Lab, then run it again.'
     )
   }
   const path =

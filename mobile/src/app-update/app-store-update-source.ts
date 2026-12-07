@@ -2,7 +2,7 @@ import * as z from 'zod'
 import type { AppUpdateCheckResult, AppUpdateSource } from './app-update-source'
 import { isNewerReleaseVersion } from './app-update-source'
 
-const LOOKUP_URL = 'https://itunes.apple.com/lookup?bundleId=com.hanwha.adehone.mobile'
+const LOOKUP_URL = 'https://itunes.apple.com/lookup?bundleId=com.hanwha.synapselab.mobile'
 
 type Fetch = typeof fetch
 

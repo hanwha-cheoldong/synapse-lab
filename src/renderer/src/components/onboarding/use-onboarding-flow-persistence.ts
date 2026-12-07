@@ -43,7 +43,12 @@ function notifyOnboardingCompleted(): void {
       id: 'onboarding-completed',
       duration: Infinity,
       closeButton: false,
-      cancel: {
+      description: translate(
+        'components.onboarding.completionNotice.body',
+        'Onboarding is complete. Enjoy using Synapse Lab!'
+      ),
+      classNames: { actionButton: '!ml-auto' },
+      action: {
         label: translate('components.onboarding.completionNotice.close', 'Close'),
         onClick: () => {}
       }

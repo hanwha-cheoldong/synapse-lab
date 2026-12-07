@@ -30,7 +30,7 @@ set -euo pipefail
 REPO="${REPO:-stablyai/orca}"
 BUCKET="${BUCKET:-orca-downloads}"
 PUBLIC_BASE="${PUBLIC_BASE:-https://downloads.orca.dev}"
-WEBSITE_ASSETS=(adehone-macos-arm64.dmg adehone-windows-setup.exe adehone-windows-setup-arm64.exe adehone-linux.AppImage)
+WEBSITE_ASSETS=(synapse-lab-macos-arm64.dmg synapse-lab-windows-setup.exe synapse-lab-windows-setup-arm64.exe synapse-lab-linux.AppImage)
 CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID:-57e6ddd3bb755dbf8e8dc7ff557e9014}"
 R2_ENDPOINT="https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com"
 # wrangler r2 object put caps single uploads at 300 MiB; the S3 path has no such cap.

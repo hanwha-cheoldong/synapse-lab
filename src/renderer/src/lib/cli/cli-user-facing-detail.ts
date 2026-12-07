@@ -121,7 +121,7 @@ const KNOWN_CLI_DETAILS: {
   {
     test: /(.+) contains an older Orca launcher\.?$/,
     key: 'auto.lib.cli.detail.olderLauncher',
-    fallback: '{{path}} contains an older Orca launcher.',
+    fallback: '{{path}} contains an older Synapse Lab launcher.',
     vars: (match) => ({ path: match?.[1] ?? '' })
   },
   {

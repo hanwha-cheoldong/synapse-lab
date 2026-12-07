@@ -2,12 +2,12 @@ import { ECC_LICENSE_FILES } from './ecc-license'
 
 export const SKILL = `---
 name: electron-security
-description: Electron security review for Adehone, covering the 20 items of the official checklist, secrets, and packaging/signing/auto-update review. Use when a change touches windows, webviews, preload, IPC, URLs, permissions, CSP, protocols, fuses, dependencies, or packaging.
+description: Electron security review for Synapse Lab, covering the 20 items of the official checklist, secrets, and packaging/signing/auto-update review. Use when a change touches windows, webviews, preload, IPC, URLs, permissions, CSP, protocols, fuses, dependencies, or packaging.
 ---
 
 # Electron Security Review
 
-Repository paths are relative to the Adehone workspace.
+Repository paths are relative to the Synapse Lab workspace.
 
 ## How to Review
 1. Check the diff against \`references/electron-security-checklist.md\`. For a security audit, walk all 20 items.

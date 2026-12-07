@@ -2,14 +2,14 @@
 
 const NUMBER = '(?:0|[1-9][0-9]*)'
 const VERSION = `${NUMBER}\\.${NUMBER}\\.${NUMBER}`
-const ADEHONE_PREFIX = `(?:${NUMBER}(?:\\.${NUMBER})*-)?`
+const SYNAPSE_LAB_PREFIX = `(?:${NUMBER}(?:\\.${NUMBER})*-)?`
 
 /** The stable desktop tag as a bash `[[ =~ ]]` pattern, for workflows that gate inline. */
-export const DESKTOP_STABLE_TAG_SHELL_PATTERN = `^v${ADEHONE_PREFIX}(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$`
+export const DESKTOP_STABLE_TAG_SHELL_PATTERN = `^v${SYNAPSE_LAB_PREFIX}(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$`
 
 export const DESKTOP_STABLE_TAG = new RegExp(DESKTOP_STABLE_TAG_SHELL_PATTERN)
 export const DESKTOP_RC_TAG = new RegExp(
-  `^v${ADEHONE_PREFIX}${VERSION}-rc\\.${NUMBER}(?:\\.[0-9A-Za-z]+)?$`
+  `^v${SYNAPSE_LAB_PREFIX}${VERSION}-rc\\.${NUMBER}(?:\\.[0-9A-Za-z]+)?$`
 )
 export const MOBILE_TAG = new RegExp(`^mobile(?:-android)?-v${VERSION}$`)
 

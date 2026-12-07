@@ -20,7 +20,7 @@ export const AUTOMATION_RUN_FAILURE_COPY = {
     'This automation was saved before Orca tracked which host it runs on, and its project is on more than one host. Open the automation and pick the host it should run on.',
   targetUnavailable: 'Automation run target is no longer available.',
   remoteSchedulingUnavailable:
-    'Remote-server automation scheduling is not available from this Orca client yet. Run this automation on the remote server or update Orca when durable remote scheduling is available.',
+    'Remote-server automation scheduling is not available from this Synapse Lab client yet. Run this automation on the remote server or update Synapse Lab when durable remote scheduling is available.',
   projectSetupMissing: 'Project is not set up on the selected automation host anymore.',
   projectSetupNotReady: 'Project setup on the selected automation host is {{setupState}}.',
   targetSetupMismatch: 'Automation run target no longer matches the selected project host setup.',
@@ -34,17 +34,31 @@ export const AUTOMATION_RUN_FAILURE_COPY = {
   agentNeverStarted: 'Automation agent never started after the prompt was submitted.',
   agentNoCompletion: 'Automation agent did not report completion.',
   agentInterrupted: 'The agent was interrupted before it finished this run.',
-  watchTimedOut: 'Orca stopped watching this run after 6h without a completion signal.',
+  watchTimedOut: 'Synapse Lab stopped watching this run after 6h without a completion signal.',
+  runCancelled: 'Cancelled before Orca saw it finish.',
   wslDistroStopped:
     'The WSL distro {{distro}} is stopped, so this scheduled run did not start it. Start the distro or use Run now; later runs go ahead while it runs.',
   botsOff: 'Bots are turned off in Settings, so Orca skipped this run.',
   botsOffByTeam: 'Bots are turned off by your team, so Orca skipped this run.',
   botMissing: 'The bot this automation runs as no longer exists.',
   botFolderMissing: "The bot's folder is no longer available.",
-  botPaused: '{{bot}} is paused, so Orca skipped this run.'
+  botPaused: '{{bot}} is paused, so Orca skipped this run.',
+  earlierRunQueued:
+    'An earlier scheduled run was still waiting to start, so Orca skipped this one.',
+  precheckDidNotExit: 'Precheck did not exit within {{seconds}} s.',
+  newWorkspaceDidNotStart: 'The new workspace and its agent did not start within {{seconds}} s.',
+  chatDidNotTakeRun: "The agent's chat did not take this run within {{seconds}} s.",
+  terminalDidNotStart: "The agent's terminal did not start within {{seconds}} s."
 } as const
 
 export type AutomationRunFailureCode = keyof typeof AUTOMATION_RUN_FAILURE_COPY
+
+/** A launch step outlived its limit; `seconds` is that limit. */
+export type AutomationLaunchStepTimeoutCode =
+  | 'precheckDidNotExit'
+  | 'newWorkspaceDidNotStart'
+  | 'chatDidNotTakeRun'
+  | 'terminalDidNotStart'
 
 /** Optional wire/persisted fields next to the English `error`; absent on older hosts and records. */
 export type AutomationRunFailureCodeFields = {
@@ -57,7 +71,11 @@ export type AutomationRunFailure = { error: string } & AutomationRunFailureCodeF
 export function automationRunFailure(
   errorCode: Exclude<
     AutomationRunFailureCode,
-    'projectSetupNotReady' | 'wslDistroStopped' | 'managedHostServer' | 'botPaused'
+    | 'projectSetupNotReady'
+    | 'wslDistroStopped'
+    | 'managedHostServer'
+    | 'botPaused'
+    | AutomationLaunchStepTimeoutCode
   >
 ): AutomationRunFailure
 export function automationRunFailure(
@@ -75,6 +93,10 @@ export function automationRunFailure(
 export function automationRunFailure(
   errorCode: 'botPaused',
   params: { bot: string }
+): AutomationRunFailure
+export function automationRunFailure(
+  errorCode: AutomationLaunchStepTimeoutCode,
+  params: { seconds: string }
 ): AutomationRunFailure
 export function automationRunFailure(
   errorCode: AutomationRunFailureCode,

@@ -1,4 +1,5 @@
 import { toast } from 'sonner'
+import { formatTargetDisplayVersion } from '../../../../../shared/app-display-version'
 import type { UpdateStatus } from '../../../../../shared/updater/update-status-types'
 import { translate } from '@/i18n/i18n'
 import { useAppStore } from '../../../store/index'
@@ -10,18 +11,22 @@ function applyUpdaterStatus(status: UpdateStatus): void {
   setUpdateStatus(status)
   if (status.automaticDownload && status.state === 'downloading') {
     if (!previous.automaticDownload || previous.state !== 'downloading') {
+      const target = formatTargetDisplayVersion(status.version)
       toast.info(
-        translate('updates.automatic.downloading', 'Downloading Orca {{version}}…', {
-          version: status.version
+        translate('updates.automatic.downloading', 'Downloading {{brand}} {{version}}…', {
+          brand: target.brand,
+          version: target.version
         }),
         { id: AUTOMATIC_UPDATE_TOAST_ID }
       )
     }
   } else if (status.automaticDownload && status.state === 'downloaded' && status.installing) {
     if (!previous.automaticDownload || previous.state !== 'downloaded' || !previous.installing) {
+      const target = formatTargetDisplayVersion(status.version)
       toast.loading(
-        translate('updates.automatic.installing', 'Installing Orca {{version}}…', {
-          version: status.version
+        translate('updates.automatic.installing', 'Installing {{brand}} {{version}}…', {
+          brand: target.brand,
+          version: target.version
         }),
         {
           id: AUTOMATIC_UPDATE_TOAST_ID,

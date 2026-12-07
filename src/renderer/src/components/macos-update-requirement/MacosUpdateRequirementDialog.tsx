@@ -1,5 +1,6 @@
 import { useRef, type JSX, type MouseEvent } from 'react'
 import { ArrowUpRight, ChevronDown } from 'lucide-react'
+import { formatTargetDisplayVersion } from '../../../../shared/app-display-version'
 import {
   isVenturaRequirement,
   type MacosUpgradeSupport
@@ -67,11 +68,14 @@ export function MacosUpdateRequirementDialog({
             })}
           </DialogTitle>
           <DialogDescription>
-            {t(
-              'macosUpdateRequirement.description',
-              'Orca {{version}} requires macOS {{macos}} or later. This version keeps working, but it won’t get new updates on this Mac.',
-              { version: requirement.version, macos }
-            )}
+            {(() => {
+              const target = formatTargetDisplayVersion(requirement.version)
+              return t(
+                'macosUpdateRequirement.description',
+                '{{brand}} {{version}} requires macOS {{macos}} or later. This version keeps working, but it won’t get new updates on this Mac.',
+                { brand: target.brand, version: target.version, macos }
+              )
+            })()}
           </DialogDescription>
         </DialogHeader>
 

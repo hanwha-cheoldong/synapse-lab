@@ -10,6 +10,7 @@ import type {
   RemoteServerUpdatePhase
 } from '../../../../../../shared/remote-runtime/host-updates/remote-server-update-coordinator'
 import { getRemoteServerNewerThanClientVersion } from '../../../../../../shared/remote-runtime/host-updates/remote-server-version-skew'
+import { formatTargetDisplayVersion } from '../../../../../../shared/app-display-version'
 import { getRuntimeServerConnectionLabel } from '../catalog/runtime-environment-host-details'
 
 import { getRemoteServerUpdatePhaseLabel } from '../updates/RemoteServerUpdateStatus'
@@ -117,8 +118,8 @@ export function getRuntimeServerVersionText(
 ): string | null {
   const version = entry?.currentVersion?.trim() || lastKnownVersion?.trim()
   return version
-    ? t('auto.components.settings.serverList.version', 'v{{version}}', {
-        version
+    ? t('auto.components.settings.serverList.version', '{{version}}', {
+        version: formatTargetDisplayVersion(version).fullLabel
       })
     : null
 }
@@ -130,8 +131,8 @@ export function getRuntimeServerNewerThanAppText(
 ): string | null {
   const clientVersion = entry ? getRemoteServerNewerThanClientVersion(entry) : null
   return clientVersion
-    ? t('auto.components.settings.serverList.newerThanApp', 'Newer than this app (v{{version}})', {
-        version: clientVersion
+    ? t('auto.components.settings.serverList.newerThanApp', 'Newer than this app ({{version}})', {
+        version: formatTargetDisplayVersion(clientVersion).fullLabel
       })
     : null
 }
@@ -144,8 +145,8 @@ export function getRuntimeServerAvailableUpdateText(
     return null
   }
   return entry.targetVersion
-    ? t('auto.components.settings.serverList.updateAvailable', 'v{{version}} available', {
-        version: entry.targetVersion
+    ? t('auto.components.settings.serverList.updateAvailable', '{{version}} available', {
+        version: formatTargetDisplayVersion(entry.targetVersion).fullLabel
       })
     : t('auto.components.settings.RemoteServerUpdateStatus.available', 'Update available')
 }

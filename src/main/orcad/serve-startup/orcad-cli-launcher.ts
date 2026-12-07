@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { chmod, mkdir, readFile, readdir, rename, rm } from 'node:fs/promises'
+import { chmod, lstat, mkdir, readFile, readdir, rename, rm } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import {
@@ -9,7 +9,11 @@ import {
 import { nodeFileContentsEqual } from '../../../shared/file-content/node-file-content-equality'
 import { buildUnixCliLauncher } from '../../cli/launchers/cli-dev-launcher'
 import { writeFileAtomically } from '../../filesystem/atomic-file-publication'
-import { resolveOrcadInstallRoot, resolveUserDataPath } from '../host-runtime/orcad-app-paths'
+import {
+  isBunCompiledExecutable,
+  resolveOrcadInstallRoot,
+  resolveUserDataPath
+} from '../host-runtime/orcad-app-paths'
 
 // The native Windows launcher selects server mode when this sibling config exists.
 export const ORCAD_WINDOWS_CLI_LAUNCHER_CONFIG_FILENAME = 'orca-launcher.cfg'
@@ -35,14 +39,21 @@ export async function prepareOrcadCliLauncher(): Promise<void> {
     launcherPath = await prepareWindowsLauncher(installRoot, entry, userDataPath, binDir)
     return
   }
-  const script = buildUnixCliLauncher(process.execPath, entry, userDataPath, 'node')
+  const script = buildUnixCliLauncher(
+    process.execPath,
+    entry,
+    userDataPath,
+    isBunCompiledExecutable() ? 'bun-compiled' : 'node'
+  )
   await mkdir(binDir, { recursive: true })
   // Older clients type the Linux desktop `orca-ide claude-teams` into server terminals.
   const names = process.platform === 'linux' ? ['orca', 'orca-ide'] : ['orca']
   for (const name of names) {
     const path = join(binDir, name)
     const current = await readFile(path, 'utf8').catch(() => null)
-    if (current !== script) {
+    // A link must be replaced even when its content matches, or chmod changes its target.
+    const isLink = (await lstat(path).catch(() => null))?.isSymbolicLink() ?? false
+    if (isLink || current !== script) {
       writeFileAtomically(path, script, { mode: 0o700 })
     }
     await chmod(path, 0o700)
@@ -53,9 +64,11 @@ export async function prepareOrcadCliLauncher(): Promise<void> {
 export function buildWindowsCliLauncherConfig(
   nodePath: string,
   cliEntryPath: string,
-  userDataPath: string
+  userDataPath: string,
+  runtimeKind: 'node' | 'bun-compiled' = 'node'
 ): string {
-  return `node=${nodePath}\ncli=${cliEntryPath}\nuser-data=${userDataPath}\n`
+  const runtimeLine = runtimeKind === 'bun-compiled' ? 'runtime=bun-compiled\n' : ''
+  return `node=${nodePath}\ncli=${cliEntryPath}\nuser-data=${userDataPath}\n${runtimeLine}`
 }
 
 /** Native exe preserves arguments that cmd.exe reparses through batch %*. */
@@ -83,7 +96,12 @@ async function prepareWindowsLauncher(
     }
   }
   const configPath = join(binDir, ORCAD_WINDOWS_CLI_LAUNCHER_CONFIG_FILENAME)
-  const config = buildWindowsCliLauncherConfig(process.execPath, entry, userDataPath)
+  const config = buildWindowsCliLauncherConfig(
+    process.execPath,
+    entry,
+    userDataPath,
+    isBunCompiledExecutable() ? 'bun-compiled' : 'node'
+  )
   if ((await readFile(configPath, 'utf8').catch(() => null)) !== config) {
     writeFileAtomically(configPath, config)
   }

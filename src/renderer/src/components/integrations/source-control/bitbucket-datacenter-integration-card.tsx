@@ -174,7 +174,7 @@ export function BitbucketDataCenterIntegrationCard(): React.JSX.Element {
                 <p className="truncate text-xs text-muted-foreground">
                   {t(
                     'auto.components.settings.bitbucketDatacenter.card.envConfigured',
-                    'Managed by ORCA_BITBUCKET_DC_URL and ORCA_BITBUCKET_DC_TOKEN'
+                    'Managed by SYNAPSE_LAB_BITBUCKET_DC_URL and SYNAPSE_LAB_BITBUCKET_DC_TOKEN'
                   )}
                 </p>
               </div>

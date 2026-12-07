@@ -59,6 +59,16 @@ export function botAvatarForHost(avatar: string, hostTakesNewMascots: boolean): 
   return hostTakesNewMascots || !standIn ? avatar : mascotAvatar(standIn)
 }
 
+/** Create/update params whose avatar, if any, is one the target host can draw. */
+export function withBotAvatarForHost<T extends { avatar?: string | null }>(
+  params: T,
+  hostTakesNewMascots: boolean
+): T {
+  return params.avatar
+    ? { ...params, avatar: botAvatarForHost(params.avatar, hostTakesNewMascots) }
+    : params
+}
+
 /** An upload, stored as this file in the bot's home. */
 export const BOT_AVATAR_FILE = 'avatar.png'
 /** Uploads are cropped square to this size: Slack's app icons take 512 to 2000 px. */

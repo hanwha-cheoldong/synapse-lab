@@ -13,7 +13,7 @@ link="/usr/bin/orca-ide"
 if [ -L "$link" ]; then
   target="$(readlink "$link" || true)"
   case "$target" in
-    /opt/Adehone/*|/opt/Orca/*|/opt/orca-ide/*|/opt/orca/*)
+    "/opt/Synapse Lab"/*|/opt/Orca/*|/opt/orca-ide/*|/opt/orca/*)
       rm -f "$link"
       ;;
   esac

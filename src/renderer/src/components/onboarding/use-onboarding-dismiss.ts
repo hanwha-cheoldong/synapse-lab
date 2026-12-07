@@ -6,6 +6,7 @@ import type { StepNumber } from './use-onboarding-flow-types'
 import { MOBILE_BOT_KINDS } from '../../../../shared/bots/mobile-bot-setup'
 
 export function useOnboardingDismiss({
+  canNavigate,
   inFlightRef,
   busyLabel,
   setBusyLabel,
@@ -15,6 +16,7 @@ export function useOnboardingDismiss({
   consumeStepDurationMs,
   closeWith
 }: {
+  canNavigate: () => boolean
   inFlightRef: MutableRefObject<boolean>
   busyLabel: string | null
   setBusyLabel: Dispatch<SetStateAction<string | null>>
@@ -26,7 +28,7 @@ export function useOnboardingDismiss({
 }) {
   return useCallback(
     async (advancedVia: 'button' | 'keyboard' = 'button'): Promise<boolean> => {
-      if (inFlightRef.current || busyLabel) {
+      if (!canNavigate() || inFlightRef.current || busyLabel) {
         return false
       }
       inFlightRef.current = true
@@ -42,6 +44,7 @@ export function useOnboardingDismiss({
         })
     },
     [
+      canNavigate,
       inFlightRef,
       busyLabel,
       closeWith,

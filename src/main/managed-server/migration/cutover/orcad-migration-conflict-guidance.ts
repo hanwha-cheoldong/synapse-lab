@@ -16,8 +16,8 @@ export function orcadMigrationConflictGuidance(error: unknown): string | null {
   const terminals = LINKED_PROJECT_TERMINALS.exec(message)
   if (terminals) {
     return (
-      `Terminals an older version of Orca started in ${terminals[1]} are still running, and this ` +
-      'host’s Orca server already has that project from another Orca desktop. Close them or ' +
+      `Terminals an older version of Synapse Lab started in ${terminals[1]} are still running, and this ` +
+      'host’s Synapse Lab server already has that project from another Synapse Lab desktop. Close them or ' +
       'end them on the host, then reconnect, or remove that project from this desktop and ' +
       'connect again.'
     )
@@ -25,9 +25,9 @@ export function orcadMigrationConflictGuidance(error: unknown): string | null {
   const unowned = UNOWNED_TERMINALS.exec(message)
   if (unowned) {
     return (
-      'A terminal an older version of Orca started on this host is still running, and Orca can’t ' +
+      'A terminal an older version of Synapse Lab started on this host is still running, and Synapse Lab can’t ' +
       'tell which project it belongs to. Close it or end it on the host, ' +
-      `then reconnect. Or, to use this host’s Orca server’s copy of ${unowned[1]}, remove that ` +
+      `then reconnect. Or, to use this host’s Synapse Lab server’s copy of ${unowned[1]}, remove that ` +
       'project from this desktop and connect again.'
     )
   }

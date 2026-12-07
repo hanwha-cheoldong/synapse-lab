@@ -220,12 +220,12 @@ export function RepositoryHookCommandSourceSetting({
       title: t('auto.components.settings.RepositoryHooksSection.c9bc1bfd8f', 'Advanced'),
       description: t(
         'auto.components.settings.RepositoryHooksSection.610d90fdbd',
-        'Command source and adehone.yaml details.'
+        'Command source and synapse-lab.yaml details.'
       ),
       keywords: [
         t('auto.components.settings.RepositoryHooksSection.c5a55a2d2e', 'advanced'),
         t('auto.components.settings.RepositoryHooksSection.4611b78617', 'command source'),
-        t('settings.repoConfigFile.searchKeyword', 'adehone.yaml'),
+        t('settings.repoConfigFile.searchKeyword', 'synapse-lab.yaml'),
         t('auto.components.settings.RepositoryHooksSection.39da2ae12f', 'orca.yaml'),
         t('auto.components.settings.RepositoryHooksSection.d2b3016c20', 'shared'),
         t('auto.components.settings.RepositoryHooksSection.2d03a514db', 'local'),
@@ -254,24 +254,26 @@ export function RepositoryHookCommandSourceSetting({
           }
         }}
       >
-        <div className="flex items-center gap-2">
-          <ChevronRight className="size-3.5 text-muted-foreground transition-transform group-open:rotate-90" />
-          <h5 className="text-sm font-semibold">
-            {t('auto.components.settings.RepositoryHooksSection.c9bc1bfd8f', 'Advanced')}
-          </h5>
-          <span className="text-xs text-muted-foreground">
-            {t(
-              'auto.components.settings.RepositoryHooksSection.bbbd6e0bc4',
-              'Command source & {{fileName}}',
-              { fileName: sharedFileName }
-            )}
+        <h5 className="flex min-w-0 flex-1 items-center justify-between gap-3 text-sm font-semibold">
+          <span className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-1.5">
+              {t('auto.components.settings.RepositoryHooksSection.c9bc1bfd8f', 'Advanced')}
+              <ChevronRight className="size-3.5 text-muted-foreground transition-transform group-open:rotate-90" />
+            </span>
+            <span className="text-xs font-normal text-muted-foreground">
+              {t(
+                'auto.components.settings.RepositoryHooksSection.bbbd6e0bc4',
+                'Command source & {{fileName}}',
+                { fileName: sharedFileName }
+              )}
+            </span>
           </span>
-        </div>
-        <span className="rounded-full border border-border bg-muted px-2 py-0.5 text-[11px] font-medium text-foreground">
-          {getCommandSourceLabel(selectedPolicy, sharedFileName, t)}
-        </span>
+          <span className="rounded-full border border-border bg-muted px-2 py-0.5 text-[11px] font-medium text-foreground">
+            {getCommandSourceLabel(selectedPolicy, sharedFileName, t)}
+          </span>
+        </h5>
       </summary>
-      <div className="space-y-5 pt-4 pl-5.5">
+      <div className="space-y-5 pt-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-1">
             <p className="text-sm font-medium">

@@ -12,7 +12,7 @@ import { captureRuntimeEnvironmentRequestRevision } from '../../rpc/environment-
 
 const REMOTE_DOWNLOAD_CHUNK_BYTES = 384 * 1024
 const REMOTE_DOWNLOAD_UPDATE_REQUIRED_MESSAGE =
-  'Remote file download requires a newer Orca server. Update the headless server and try again.'
+  'Remote file download requires a newer Synapse Lab server. Update the headless server and try again.'
 
 export type RemoteFileDownloadArgs = NonNullable<ReturnType<typeof getRemoteFileArgs>>
 
@@ -43,7 +43,8 @@ export async function remoteChunkedDownloadAvailable(
 
 export async function readRemoteDownloadChunk(
   remoteArgs: RemoteFileDownloadArgs,
-  offset: number
+  offset: number,
+  expectedEnvironmentPairingRevision?: ReturnType<typeof captureRuntimeEnvironmentRequestRevision>
 ): Promise<RuntimeFileReadChunkResult> {
   return callRuntimeRpc<RuntimeFileReadChunkResult>(
     remoteArgs.target,
@@ -54,7 +55,7 @@ export async function readRemoteDownloadChunk(
       offset,
       length: REMOTE_DOWNLOAD_CHUNK_BYTES
     },
-    { timeoutMs: 60_000 }
+    { timeoutMs: 60_000, expectedEnvironmentPairingRevision }
   )
 }
 
@@ -66,8 +67,12 @@ export async function downloadRemoteRuntimeFile(
   if (!(await remoteChunkedDownloadAvailable(remoteArgs))) {
     return downloadRemoteFileViaPreview(remoteArgs, suggestedName)
   }
+  // Why: every chunk must come from the pairing that was current when the download started.
+  const expectedEnvironmentPairingRevision = captureRuntimeEnvironmentRequestRevision(
+    remoteArgs.target.environmentId
+  )
   return streamDownloadedFile(suggestedName, (offset) =>
-    readRemoteDownloadChunk(remoteArgs, offset)
+    readRemoteDownloadChunk(remoteArgs, offset, expectedEnvironmentPairingRevision)
   )
 }
 

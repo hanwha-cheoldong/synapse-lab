@@ -25,10 +25,10 @@ export type AutomationRunTerminalObserver = {
 
 export function describeStrandedAutomationRun(run: AutomationRun): string {
   if (run.status === 'pending') {
-    return 'Orca stopped before this run could launch.'
+    return 'Synapse Lab stopped before this run could launch.'
   }
   if (run.status === 'dispatching') {
-    return 'Orca stopped before this run reported that its agent started.'
+    return 'Synapse Lab stopped before this run reported that its agent started.'
   }
   return 'Orca lost the terminal for this run before it reported completion.'
 }
@@ -36,7 +36,7 @@ export function describeStrandedAutomationRun(run: AutomationRun): string {
 // Log transport tokens while keeping run history readable.
 function describeObservationError(error: unknown): string {
   console.error('[automations] run completion observation failed:', error)
-  return 'Orca stopped watching this run before it reported completion.'
+  return 'Synapse Lab stopped watching this run before it reported completion.'
 }
 
 export class AutomationRunCompletionWatcher {

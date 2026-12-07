@@ -66,7 +66,7 @@ export class RuntimeSourceFence {
     if (response.ok === false) {
       throw new RuntimeClientError(
         'runtime_source_unverifiable',
-        `Could not confirm that the running Orca is the one that launched this terminal: ${response.error.message}`
+        `Could not confirm that the running Synapse Lab is the one that launched this terminal: ${response.error.message}`
       )
     }
     const sourceId = response.result.hostDescriptor?.installationId
@@ -112,10 +112,17 @@ export function isLaunchedByAnotherRuntime(
   userDataPath: string,
   platform: NodeJS.Platform = process.platform
 ): boolean {
-  return (
-    readRuntimeSourceStamp(env) !== null &&
-    resolveEnvRuntimeSource(env, userDataPath, platform) === null
-  )
+  const stamp = readRuntimeSourceStamp(env)
+  if (!stamp) {
+    return false
+  }
+  if (stamp.profilePath) {
+    if (platform !== 'win32' && isWindowsAbsolutePathLike(stamp.profilePath)) {
+      return true
+    }
+    return !isSameUserDataPath(userDataPath, stamp.profilePath)
+  }
+  return resolveEnvRuntimeSource(env, userDataPath, platform) === null
 }
 
 let foreignTerminalHandleDropped = false

@@ -6,7 +6,7 @@ import {
   type PluginLockEntry
 } from '../../../shared/plugins/installation/plugin-install-lockfile'
 import {
-  PLUGIN_MANIFEST_FILENAME,
+  PLUGIN_MANIFEST_FILENAMES,
   parseHostPluginManifest,
   parsePluginManifest,
   qualifiedPluginKey,
@@ -27,7 +27,7 @@ import {
 } from '../../../shared/plugins/approval/plugin-consent-fingerprint'
 import { validateDeclaredPluginArtifacts } from '../artifacts/plugin-artifact-validation'
 import { validatePluginFontArtifacts } from '../media/plugin-font-files'
-import { readPluginManifestText } from '../artifacts/plugin-manifest-file'
+import { readPluginManifestFile } from '../artifacts/plugin-manifest-file'
 import { readPluginCurrentPointer } from '../installation/plugin-current-pointer'
 import { readPluginLockfile } from '../installation/plugin-install-lockfile-store'
 import { hashPluginTree } from '../artifacts/plugin-content-hash'
@@ -96,15 +96,18 @@ async function readManifestDir(
   installedContentHash?: string
 ): Promise<DiscoveredPlugin> {
   let rawText: string
+  let manifestFileName: string = PLUGIN_MANIFEST_FILENAMES[0]
   try {
-    rawText = await readPluginManifestText(rootDir)
+    const manifestFile = await readPluginManifestFile(rootDir)
+    rawText = manifestFile.text
+    manifestFileName = manifestFile.fileName
   } catch (error) {
     return {
       rootDir,
       error:
         error instanceof Error && error.message.includes('exceeds')
           ? error.message
-          : `missing ${PLUGIN_MANIFEST_FILENAME}`,
+          : `missing ${PLUGIN_MANIFEST_FILENAMES.join(' or ')}`,
       isDev
     }
   }
@@ -114,7 +117,7 @@ async function readManifestDir(
   } catch (error) {
     return {
       rootDir,
-      error: `invalid JSON in ${PLUGIN_MANIFEST_FILENAME}: ${error instanceof Error ? error.message : String(error)}`,
+      error: `invalid JSON in ${manifestFileName}: ${error instanceof Error ? error.message : String(error)}`,
       isDev
     }
   }

@@ -17,12 +17,12 @@ export const MANAGED_SERVER_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['environment', 'update'],
-    summary: 'Update a managed Orca server to this build’s version',
+    summary: 'Update a managed Synapse Lab server to this build’s version',
     usage: 'orca environment update --environment <selector> [--force [--yes]] [--json]',
     allowedFlags: [...LOCAL_COMMAND_FLAGS, 'environment', 'force', 'yes'],
     notes: [
       'Without --force, an update that would restart over running terminals is deferred and reported, not applied.',
-      'When the server cannot count its terminals, --force alone still defers. --force --yes goes ahead only if no terminal daemon is running, and terminals the server runs itself end, the same as Update anyway in Settings > Orca on your SSH hosts.',
+      'When the server cannot count its terminals, --force alone still defers. --force --yes goes ahead only if no terminal daemon is running, and terminals the server runs itself end, the same as Update anyway in Settings > Synapse Lab on your SSH hosts.',
       SELECTOR_NOTE,
       DESKTOP_NOTE
     ],
@@ -38,12 +38,12 @@ export const MANAGED_SERVER_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['environment', 'recover'],
-    summary: 'Finish or undo a managed Orca server’s interrupted update, rollback or stop',
+    summary: 'Finish or undo a managed Synapse Lab server’s interrupted update, rollback or stop',
     usage:
       'orca environment recover --environment <selector> [--accept-changed-state --yes] [--json]',
     allowedFlags: [...LOCAL_COMMAND_FLAGS, 'environment', 'accept-changed-state', 'yes'],
     notes: [
-      'When a rejected build changed profile state, recover refuses rather than restart the previous build over it. --accept-changed-state --yes restores the prelaunch snapshot instead, the same as Restore in Settings > Orca on your SSH hosts; what the rejected build changed is discarded.',
+      'When a rejected build changed profile state, recover refuses rather than restart the previous build over it. --accept-changed-state --yes restores the prelaunch snapshot instead, the same as Restore in Settings > Synapse Lab on your SSH hosts; what the rejected build changed is discarded.',
       SELECTOR_NOTE,
       DESKTOP_NOTE
     ],

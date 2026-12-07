@@ -54,7 +54,7 @@ export const terminalSendHandler: CommandHandler = async ({ flags, client, cwd, 
   if (waitSubmitMs && !promptDeliverySupported) {
     throw new RuntimeClientError(
       'incompatible_runtime',
-      'This Orca host does not support --wait-submit. No input was sent; update Orca on the execution host, or omit only --wait-submit for a legacy prompt whose delivery cannot be observed or retried safely.'
+      'This Synapse Lab host does not support --wait-submit. No input was sent; update Synapse Lab on the execution host, or omit only --wait-submit for a legacy prompt whose delivery cannot be observed or retried safely.'
     )
   }
   const params = {

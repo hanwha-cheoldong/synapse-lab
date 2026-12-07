@@ -24,7 +24,7 @@ export const TOOL_RELAY_FRONT_FD_BUDGET =
 const ANSWER_LINGER_MS = 5_000
 
 const RESTARTING_MESSAGE =
-  'Orca is restarting, so this tool is briefly unavailable. Your session is still running. Wait a few seconds and try the tool again.'
+  'Synapse Lab is restarting, so this tool is briefly unavailable. Your session is still running. Wait a few seconds and try the tool again.'
 
 /**
  * The 503 every answer from the front carries. Plain text: the daemon never reads the request, so
@@ -67,6 +67,7 @@ export class DaemonToolRelayFront {
   readonly kept = new DaemonToolRelayKeptGrants()
   /** Told once the front's work is gone, after it alone kept the daemon from retiring. */
   onSettled: (() => void) | null = null
+  private refusesNewAgents = false
   private recheck = false
 
   constructor(
@@ -95,9 +96,14 @@ export class DaemonToolRelayFront {
     return (this.server ? 1 : 0) + this.held.size + this.answering.size + 2 * this.pipes.size
   }
 
+  /** Once this start can keep no more agents, new launches take no front and go app-bound. */
+  refuseNewAgents(): void {
+    this.refusesNewAgents = true
+  }
+
   /** This start's front port, listening from the first ask until the daemon exits. */
   open(): Promise<number> {
-    if (this.disposed) {
+    if (this.disposed || this.refusesNewAgents) {
       return Promise.reject(new Error('Tool relay front closed'))
     }
     this.listening ??= new Promise<number>((resolve, reject) => {

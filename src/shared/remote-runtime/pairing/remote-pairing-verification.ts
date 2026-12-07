@@ -110,8 +110,8 @@ export function verifyRemotePairingRuntimeStatus(
       kind: 'protocol-incompatible',
       message:
         compatibility.reason === 'client-too-old'
-          ? 'Update this Orca client before adding the remote host.'
-          : 'Update Orca on the remote host before adding it.'
+          ? 'Update this Synapse Lab client before adding the remote host.'
+          : 'Update Synapse Lab on the remote host before adding it.'
     }
   }
   if (!hasValidRuntimeStatus(status)) {

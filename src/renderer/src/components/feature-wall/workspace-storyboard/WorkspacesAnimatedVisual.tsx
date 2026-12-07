@@ -13,7 +13,7 @@ type WorkspaceMock = {
 }
 
 const WORKSPACES: readonly WorkspaceMock[] = [
-  { id: 'a', name: 'set up adehone.yaml', agents: ['claude'] },
+  { id: 'a', name: 'set up synapse-lab.yaml', agents: ['claude'] },
   { id: 'b', name: 'fix login race condition', agents: ['claude', 'opencode', 'codex'] },
   { id: 'c', name: 'speed up CI pipeline', agents: ['claude', 'codex'] }
 ]

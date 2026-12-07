@@ -72,7 +72,7 @@ export function resolveServiceCommand(
     if (isVersionScopedDir(dirname(explicit), userData)) {
       throw new RuntimeClientError(
         'invalid_argument',
-        `--command points at a launcher tied to one Orca version, which the next update replaces: ${explicit}. Pass the installed Orca app's \`${appCliName(deps.platform)}\` instead.`
+        `--command points at a launcher tied to one Synapse Lab version, which the next update replaces: ${explicit}. Pass the installed Synapse Lab app's \`${appCliName(deps.platform)}\` instead.`
       )
     }
     return explicit

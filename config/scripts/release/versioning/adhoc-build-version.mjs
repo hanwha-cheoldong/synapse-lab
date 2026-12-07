@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { formatReleaseTitleTimestamp } from './release-title-timestamp.mjs'
 import {
-  readAdehoneVersion,
+  readSynapseLabVersion,
   readPublishedVersionsFromEnv,
   resolveDevChannelBaseVersion
 } from './dev-channel-base-version.mjs'
@@ -12,7 +12,7 @@ import {
 export const ADHOC_LABEL_MAX_LENGTH = 32
 
 // UTC seconds avoid tag collisions between concurrent branch builds; hourly runs serialize and can use minutes.
-export function createAdhocBuildVersion(baseVersion, date, adehoneVersion) {
+export function createAdhocBuildVersion(baseVersion, date, synapseLabVersion) {
   const match = /^(\d+\.\d+\.\d+)(?:-[0-9A-Za-z.-]+)?$/.exec(baseVersion)
   if (!match) {
     throw new Error(`Package version is not valid semver: ${baseVersion}`)
@@ -30,7 +30,7 @@ export function createAdhocBuildVersion(baseVersion, date, adehoneVersion) {
     pad(date.getUTCSeconds())
   ].join('')
   // Strip RC tail so adhoc sorts below RC/hourly/stable; routine update checks must not offer unreviewed branch builds.
-  const prefix = adehoneVersion ? `${adehoneVersion}-` : ''
+  const prefix = synapseLabVersion ? `${synapseLabVersion}-` : ''
   return `${prefix}${match[1]}-adhoc.${stamp}`
 }
 
@@ -65,12 +65,12 @@ export function formatAdhocReleaseName(version, label, commit, date) {
 
 export function getAdhocBuildIdentity(now = new Date(), label = '', publishedVersions = []) {
   const packageJson = JSON.parse(readFileSync(resolve('package.json'), 'utf8'))
-  const adehoneVersion = readAdehoneVersion(packageJson)
+  const synapseLabVersion = readSynapseLabVersion(packageJson)
   const commit = execFileSync('git', ['rev-parse', '--short=12', 'HEAD'], {
     encoding: 'utf8'
   }).trim()
   const base = resolveDevChannelBaseVersion(packageJson.version, publishedVersions)
-  const version = createAdhocBuildVersion(base, now, adehoneVersion)
+  const version = createAdhocBuildVersion(base, now, synapseLabVersion)
   return {
     commit,
     version,

@@ -46,10 +46,13 @@ export function pluginInstallErrorMessage(cause: unknown): string {
   // Why: a fork of an official template keeps its reserved id/publisher, and this refusal used to
   // fall through to a generic failure with no hint to rename (#12598). Checked before the Git
   // heuristic because a reserved key such as `github.x` contains "git".
-  if (detail.includes('reserved for official orca plugins')) {
+  if (
+    detail.includes('reserved for official orca plugins') ||
+    detail.includes('reserved for official synapse lab plugins')
+  ) {
     return translate(
       'auto.components.settings.pluginError.installReservedIdentity',
-      'This plugin uses a name reserved for official Orca plugins, which install only from Orca’s catalog. For your own copy or fork, change "id" in orca-plugin.json so it doesn’t start with "orca-", and set "publisher" to your own name.'
+      'This plugin uses a name reserved for official Synapse Lab plugins, which install only from Synapse Lab’s catalog. For your own copy or fork, change "id" in synapse-lab-plugin.json (or orca-plugin.json) so it doesn’t start with "synapse-lab-" or "orca-", and set "publisher" to your own name.'
     )
   }
   if (/(git|repository|fetch|clone|checkout|remote)/.test(detail)) {

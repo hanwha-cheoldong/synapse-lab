@@ -208,7 +208,7 @@ export const NEVER_TRANSLATE_VALUES = new Set([
   '/signup',
   'npm run dev',
   'nbformat',
-  'adehone.yaml',
+  'synapse-lab.yaml',
   'orca.yaml',
   'upstream',
   'LIN-329',

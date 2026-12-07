@@ -31,10 +31,10 @@ cask "orca@rc" do
   conflicts_with cask: "orca"
   depends_on macos: :ventura
 
-  app "Adehone.app"
+  app "Synapse Lab.app"
 
   # Expose the symlink-resolving bundled CLI on PATH so headless hosts can use orca serve without the in-app installer.
-  binary "#{appdir}/Adehone.app/Contents/Resources/bin/orca"
+  binary "#{appdir}/Synapse Lab.app/Contents/Resources/bin/orca"
 
   # depends_on can't say 13.4, and Homebrew upgrades auto_updates casks past the in-app updater's macOS gate.
   preflight_steps do
@@ -49,10 +49,10 @@ cask "orca@rc" do
   zap trash: [
     "~/.orca",
     "~/Library/Application Support/Orca",
-    "~/Library/Caches/com.hanwha.adehone",
-    "~/Library/Caches/com.hanwha.adehone.ShipIt",
-    "~/Library/HTTPStorages/com.hanwha.adehone",
-    "~/Library/Preferences/com.hanwha.adehone.plist",
-    "~/Library/Saved Application State/com.hanwha.adehone.savedState",
+    "~/Library/Caches/com.hanwha.synapselab",
+    "~/Library/Caches/com.hanwha.synapselab.ShipIt",
+    "~/Library/HTTPStorages/com.hanwha.synapselab",
+    "~/Library/Preferences/com.hanwha.synapselab.plist",
+    "~/Library/Saved Application State/com.hanwha.synapselab.savedState",
   ]
 end

@@ -5,7 +5,7 @@ import type { BotChatTranslate } from './bot-chat-tree'
 export const BOT_FAILURE_COPY = {
   lookUnfinished: "The last look didn't finish.",
   lookTimedOut: 'The last look was stopped after {{minutes}} min.',
-  lookInterrupted: 'Adehone stopped during the last look.',
+  lookInterrupted: 'Synapse Lab stopped during the last look.',
   lookCouldNotStart: "The last look couldn't start.",
   lookAsleep: 'The last look was missed because this computer was asleep.',
   tidyUpUnfinished: "The last tidy-up didn't finish.",
@@ -14,14 +14,15 @@ export const BOT_FAILURE_COPY = {
   tidyUpAsleep: 'The last tidy-up was missed because this computer was asleep.',
   tidyUpUnreadChats: "The last tidy-up couldn't read its chats, so it didn't run.",
   tidyUpNoDraft: "The last tidy-up didn't reply with a new MEMORY.md.",
-  tidyUpNoOps: "The last tidy-up's reply wasn't a list of changes Adehone could read.",
+  tidyUpNoOps: "The last tidy-up's reply wasn't a list of changes Synapse Lab could read.",
   tidyUpAllSkipped:
-    'Adehone skipped every change the last tidy-up asked for, so nothing changed. ({{detail}})',
+    'Synapse Lab skipped every change the last tidy-up asked for, so nothing changed. ({{detail}})',
   tidyUpNotListLines:
     "The last tidy-up didn't run: MEMORY.md has more than a few lines that aren't list lines, and ops Tidy-up reads only list lines.",
   tidyUpMovedOnly:
-    'The last tidy-up moved status lines to memory/journal/, but Adehone could not use the rest of its reply. ({{detail}})',
-  tidyUpBadTopic: "The last tidy-up named a topic file Adehone can't write, so nothing changed.",
+    'The last tidy-up moved status lines to memory/journal/, but Synapse Lab could not use the rest of its reply. ({{detail}})',
+  tidyUpBadTopic:
+    "The last tidy-up named a topic file Synapse Lab can't write, so nothing changed.",
   tidyUpTooLong:
     "The last tidy-up's MEMORY.md was over {{max}} lines and no shorter, so nothing changed.",
   tidyUpTooManyRemoved: 'The last tidy-up took out too many lines at once, so nothing changed.',
@@ -39,9 +40,9 @@ export const BOT_FAILURE_COPY = {
   toolValueMissing: 'Enter a value for each row, or remove the row.',
   toolCredentialsUnreadable:
     'The bot’s saved tool credentials are unreadable. Re-enter the tool’s values.',
-  toolSignInManaged: 'Adehone signs in to this tool. Sign it in or out instead.',
-  toolCredentialsRaced: 'The bot’s tool credentials changed in another Adehone. Try again.',
-  toolSourceManaged: 'Adehone manages this tool. Change it where you set it up.',
+  toolSignInManaged: 'Synapse Lab signs in to this tool. Sign it in or out instead.',
+  toolCredentialsRaced: 'The bot’s tool credentials changed in another Synapse Lab. Try again.',
+  toolSourceManaged: 'Synapse Lab manages this tool. Change it where you set it up.',
   toolValuesUnmoved: 'A tool still holds its saved values. Reopen the bot’s tools to move them.',
   googleAccountsChanged:
     'Its Google accounts changed since you opened them. Check them and save again.',
@@ -64,7 +65,7 @@ export const BOT_FAILURE_COPY = {
   toolNotFound: 'This bot has no tool named {{name}}.',
   toolNeedsNoSignIn: '{{name}} uses its saved values and needs no sign-in.',
   toolSignInAgentUnsupported:
-    'Adehone signs {{name}} in only for Claude Code and Codex. Add it with its sign-in values instead.',
+    'Synapse Lab signs {{name}} in only for Claude Code and Codex. Add it with its sign-in values instead.',
   toolCodexNoSignInPage: 'Codex gave no sign-in page for {{name}}.',
   toolClaudeSignInFailed: "Claude couldn't start signing in to {{name}}.",
   toolClaudeNoSignInPage: "Claude didn't open a sign-in page for {{name}}.",
@@ -85,7 +86,7 @@ export const BOT_FAILURE_COPY = {
     '{{name}} is already in this group. Members need different names so mentions stay unambiguous.',
   // Sent only by hosts from before phones and paired windows could post to such groups.
   groupPostFromHost: 'To post in a group with bots on other computers, use {{host}}.',
-  groupPeerTooOld: 'Update Adehone on {{host}} to add its bots to a group.',
+  groupPeerTooOld: 'Update Synapse Lab on {{host}} to add its bots to a group.',
   groupMentionAmbiguous: 'Correct the ambiguous bot mention before sending.',
   groupMentionUnavailable: 'Correct the unavailable or ambiguous bot mention before sending.',
   groupReplierNotMember: 'Choose a current room member in Room replies.',
@@ -113,10 +114,12 @@ export const BOT_FAILURE_COPY = {
   groupAttachmentsUnavailable:
     "This computer can't take attachments right now. Try sending again in a moment.",
   groupAttachFailed: "Couldn't attach the files. Try sending again in a moment.",
+  itemsReadOnly:
+    'This Orca is older than the one that last changed your items. Update Orca to edit them.',
   composioKeyCantCreateSessions:
     'This Composio key can’t create sessions. It needs {{permission}}.',
   composioKeyNeedsPermission: 'This Composio key is missing a permission. It needs {{permission}}.',
-  composioKeyMissingPermission: 'This Composio key is missing a permission Adehone needs.'
+  composioKeyMissingPermission: 'This Composio key is missing a permission Synapse Lab needs.'
 } as const
 
 export type BotFailureCode = keyof typeof BOT_FAILURE_COPY

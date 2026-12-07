@@ -10,9 +10,10 @@ import {
   pluginCatalogReleaseSchema
 } from '../../../shared/plugins/catalog/plugin-catalog-release'
 import { catalogImagesFromManifest } from '../../../shared/plugins/images/plugin-manifest-catalog-images'
+import { parsePluginFileText } from '../../../shared/plugins/installation/plugin-file-validation'
 import { isPluginRepositoryPath } from '../../../shared/plugins/installation/plugin-path-safety'
 import {
-  PLUGIN_MANIFEST_FILENAME,
+  PLUGIN_MANIFEST_FILENAMES,
   parsePluginManifest
 } from '../../../shared/plugins/manifest/plugin-manifest'
 import { validatePluginInstallTree } from '../artifacts/plugin-artifact-validation'
@@ -21,7 +22,10 @@ import {
   type PluginGitBytesRunner
 } from '../installation/plugin-git-tree'
 import { hashPluginTree } from '../artifacts/plugin-content-hash'
-import { readPluginManifestText } from '../artifacts/plugin-manifest-file'
+import {
+  readPluginManifestFileText,
+  readPluginManifestText
+} from '../artifacts/plugin-manifest-file'
 import { formatPluginSchemaIssues } from '../../../shared/plugins/manifest/plugin-schema-issues'
 
 const GIT_QUERY_TIMEOUT_MS = 30_000
@@ -101,18 +105,25 @@ async function committedReleaseEntry(
     const withoutTree = (message: string) => message.replaceAll(`${tree}${sep}`, '')
     const hashed = await hashPluginTree(tree)
     let rawManifest: unknown
+    let encodingErrors: string[]
     try {
-      rawManifest = JSON.parse(await readPluginManifestText(tree))
+      // Why strict: catalog CI and older Orca reject a BOM the tolerant runtime reader strips.
+      ;({ raw: rawManifest, errors: encodingErrors } = parsePluginFileText(
+        await readPluginManifestFileText(tree)
+      ))
     } catch (error) {
       const detail = withoutTree(error instanceof Error ? error.message : String(error))
       return {
-        note: `no catalog release entry: HEAD has no valid ${PLUGIN_MANIFEST_FILENAME} (${detail})`
+        note: `no catalog release entry: HEAD has no valid ${PLUGIN_MANIFEST_FILENAMES.join(' or ')} (${detail})`
       }
     }
     const parsed = parsePluginManifest(rawManifest)
     const notInstallable = (reason: string) => ({
       note: `no catalog release entry: committed plugin is not installable (${reason})`
     })
+    if (encodingErrors.length > 0) {
+      return notInstallable(encodingErrors.join('; '))
+    }
     if (!hashed.ok) {
       return notInstallable(hashed.error)
     }
@@ -168,7 +179,7 @@ async function committedReleaseEntry(
 async function publisherOwnerWarning(pluginDir: string): Promise<string | undefined> {
   const remote = await gitText(pluginDir, ['remote', 'get-url', 'origin']).catch(() => '')
   const owner = parseGitRepositoryIdentity(remote)?.owner?.toLowerCase()
-  const manifest: unknown = await readFile(join(pluginDir, PLUGIN_MANIFEST_FILENAME), 'utf8')
+  const manifest: unknown = await readPluginManifestText(pluginDir)
     .then((text) => JSON.parse(text))
     .catch(() => null)
   const publisher =
@@ -176,7 +187,7 @@ async function publisherOwnerWarning(pluginDir: string): Promise<string | undefi
       ? manifest.publisher
       : undefined
   return owner && typeof publisher === 'string' && owner !== publisher.toLowerCase()
-    ? `Orca lists this plugin under the repository owner "${owner}", and older Orca refuses it because publisher is "${publisher}"; remove publisher or set it to "${owner}"`
+    ? `Synapse Lab lists this plugin under the repository owner "${owner}", and older Synapse Lab refuses it because publisher is "${publisher}"; remove publisher or set it to "${owner}"`
     : undefined
 }
 

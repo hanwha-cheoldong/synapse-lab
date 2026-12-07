@@ -167,7 +167,7 @@ export const PLUGIN_HOOK_SPECS = {
     mutable: [],
     deadlineMs: PLUGIN_HOOK_DEFAULT_DEADLINE_MS,
     summary:
-      'A worktree or folder workspace was created. Observe only: Orca does not wait for it, and results are ignored.'
+      'A worktree or folder workspace was created. Observe only: Synapse Lab does not wait for it, and results are ignored.'
   },
   'agent.launch.before': {
     payload: agentLaunchBeforeHookPayloadSchema,

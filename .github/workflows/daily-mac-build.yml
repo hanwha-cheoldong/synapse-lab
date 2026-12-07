@@ -1,6 +1,6 @@
 name: Daily macOS Dev Build
 
-# Publish daily develop builds to adehone-daily, separate from hourly and stable/RC feeds. Sign/notarize for update-preserved macOS TCC grants; PR/release pipelines own blocking validation, with E2E detached after publish. Cron 18:15 UTC means 10:15 PST/11:15 PDT, offset from hourly. Use the shared hourly App with write access to adehone-daily (setup-hourly-release-token.sh/setup-daily-release-repo.sh). Mint tokens again after build and upload because 2×45min retry can exceed their 1h life. Keep releases draft until manifests verify; drafts retain build numbers.
+# Publish daily develop builds to synapse-lab-daily, separate from hourly and stable/RC feeds. Sign/notarize for update-preserved macOS TCC grants; PR/release pipelines own blocking validation, with E2E detached after publish. Cron 18:15 UTC means 10:15 PST/11:15 PDT, offset from hourly. Use the shared hourly App with write access to synapse-lab-daily (setup-hourly-release-token.sh/setup-daily-release-repo.sh). Mint tokens again after build and upload because 2×45min retry can exceed their 1h life. Keep releases draft until manifests verify; drafts retain build numbers.
 
 on:
   schedule:
@@ -22,19 +22,47 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  DAILY_REPO: hanwha-cheoldong/adehone-daily
+  DAILY_REPO: hanwha-cheoldong/synapse-lab-daily
   # Keep ~30 days so a regression can be bisected without holding a full year.
   DAILY_RETAIN_COUNT: 30
 
 jobs:
   # Why: the app and the orcad template it ships must come from one commit, so resolve develop once.
   resolve-develop:
-    if: github.repository == 'hanwha-cheoldong/adehone'
+    if: github.repository == 'hanwha-cheoldong/synapse-lab'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    timeout-minutes: 20
     outputs:
       head_sha: ${{ steps.resolve.outputs.head_sha }}
     steps:
+      - name: Wait for weekly merge and version bump workflows
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          deadline=$((SECONDS + 15 * 60))
+          workflows=("weekly-merge-to-develop.yml" "synapse-lab-version-bump-on-merge.yml")
+          while (( SECONDS < deadline )); do
+            active=0
+            for wf in "${workflows[@]}"; do
+              for status in in_progress queued; do
+                count="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/${wf}/runs?status=${status}&per_page=1" --jq '.total_count // 0' 2>/dev/null || echo 0)"
+                if [[ "$count" -gt 0 ]]; then
+                  active=1
+                  echo "Waiting for ${wf} (${status}) to finish before resolving develop..."
+                fi
+              done
+            done
+            if [[ "$active" -eq 0 ]]; then
+              break
+            fi
+            sleep 30
+          done
+
       - name: Resolve develop
         id: resolve
         shell: bash
@@ -61,7 +89,7 @@ jobs:
     needs:
       - resolve-develop
       - orcad-template
-    if: github.repository == 'hanwha-cheoldong/adehone'
+    if: github.repository == 'hanwha-cheoldong/synapse-lab'
     outputs:
       tag: ${{ steps.release.outputs.tag }}
       version: ${{ steps.daily.outputs.version }}
@@ -80,7 +108,7 @@ jobs:
           ref: ${{ needs.resolve-develop.outputs.head_sha }}
           # Version helpers only read HEAD; published versions come from git tags.
           fetch-depth: 1
-          # Read this repo without persisted credentials; write adehone-daily through env-passed App token (zizmor: artipacked).
+          # Read this repo without persisted credentials; write synapse-lab-daily through env-passed App token (zizmor: artipacked).
           persist-credentials: false
 
       - name: Mint daily repo token
@@ -90,7 +118,7 @@ jobs:
           app-id: ${{ secrets.HOURLY_RELEASE_APP_ID }}
           private-key: ${{ secrets.HOURLY_RELEASE_APP_PRIVATE_KEY }}
           owner: hanwha-cheoldong
-          repositories: adehone-daily
+          repositories: synapse-lab-daily
 
       # Skip unchanged develop to avoid duplicate builds/tags and runner cost.
       - name: Check whether develop moved since the last daily
@@ -256,7 +284,7 @@ jobs:
           app-id: ${{ secrets.HOURLY_RELEASE_APP_ID }}
           private-key: ${{ secrets.HOURLY_RELEASE_APP_PRIVATE_KEY }}
           owner: hanwha-cheoldong
-          repositories: adehone-daily
+          repositories: synapse-lab-daily
 
       - name: Create daily release
         id: release
@@ -276,7 +304,7 @@ jobs:
           cat >"$notes_file" <<EOF
           Automated daily macOS and Windows dev build from commit \`$short_sha\`.
 
-          Built from [\`hanwha-cheoldong/adehone@$short_sha\`](https://github.com/hanwha-cheoldong/adehone/commit/$SHA).
+          Built from [\`hanwha-cheoldong/synapse-lab@$short_sha\`](https://github.com/hanwha-cheoldong/synapse-lab/commit/$SHA).
 
           **Unvetted.** No tests ran. The macOS build is signed and notarized like a
           release, so it installs through Orca's in-app updater and opens from a manual
@@ -284,7 +312,7 @@ jobs:
 
           **Windows builds are unsigned.** They install and update normally once you
           are on one, but a signed Stable or RC build cannot install one through the
-          in-app updater — download \`adehone-windows-setup.exe\` below and run it once
+          in-app updater — download \`synapse-lab-windows-setup.exe\` below and run it once
           (SmartScreen will warn about an unknown publisher). Every later switch,
           including back to Stable, works in-app from there.
           EOF
@@ -308,7 +336,7 @@ jobs:
           retry_wait_seconds: 30
           command: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON "$(if [ -f config/scripts/orcad-distribution/prebuilds/pinned-node-downloads.mjs ]; then printf %s config/scripts/orcad-distribution/prebuilds/pinned-node-downloads.mjs; else printf %s config/scripts/pinned-node-downloads.mjs; fi)" darwin-arm64 && node "$(if [ -f config/scripts/native-build/node-addons/ensure-native-runtime.mjs ]; then printf %s config/scripts/native-build/node-addons/ensure-native-runtime.mjs; else printf %s config/scripts/ensure-native-runtime.mjs; fi)" --runtime=electron && if { [ -f config/scripts/desktop-distribution/macos/build-mac-notarization-overlap.mjs ] || [ -f config/scripts/build-mac-notarization-overlap.mjs ]; }; then ORCA_MAC_DAILY=1 node "$(if [ -f config/scripts/desktop-distribution/macos/build-mac-notarization-overlap.mjs ]; then printf %s config/scripts/desktop-distribution/macos/build-mac-notarization-overlap.mjs; else printf %s config/scripts/build-mac-notarization-overlap.mjs; fi)" --publish always; else ORCA_MAC_DAILY=1 pnpm exec electron-builder --config config/electron-builder.config.cjs --mac --publish always; fi
         env:
-          # Give the publisher App write access to its configured adehone-daily target.
+          # Give the publisher App write access to its configured synapse-lab-daily target.
           GH_TOKEN: ${{ steps.app_token_publish.outputs.token }}
           ORCA_DAILY_BUILD_VERSION: ${{ steps.daily.outputs.version }}
           ORCA_BUILD_COMMIT: ${{ steps.daily.outputs.commit }}
@@ -330,7 +358,7 @@ jobs:
           app-id: ${{ secrets.HOURLY_RELEASE_APP_ID }}
           private-key: ${{ secrets.HOURLY_RELEASE_APP_PRIVATE_KEY }}
           owner: hanwha-cheoldong
-          repositories: adehone-daily
+          repositories: synapse-lab-daily
 
       # Builder cannot write this field, so older macOS updaters would install a build that won't launch.
       - name: Gate the update manifest on the minimum macOS

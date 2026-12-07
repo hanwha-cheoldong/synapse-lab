@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { mkdir, realpath, rm } from 'node:fs/promises'
 import { join, relative, resolve, sep } from 'node:path'
 import {
-  PLUGIN_MANIFEST_FILENAME,
+  PLUGIN_MANIFEST_FILENAMES,
   parseHostPluginManifest,
   qualifiedPluginKey,
   satisfiesOrcaEngineRange,
@@ -25,7 +25,7 @@ import { validatePluginInstallTree } from '../artifacts/plugin-artifact-validati
 import { renameWithWindowsRetry } from '../../filesystem/windows-rename-retry'
 import { hashPluginTree } from '../artifacts/plugin-content-hash'
 import { publishPluginInstall } from './plugin-install-publication'
-import { readPluginManifestText } from '../artifacts/plugin-manifest-file'
+import { readPluginManifestFile } from '../artifacts/plugin-manifest-file'
 import { pluginInstallTrustError } from './plugin-install-trust'
 import { pluginCatalogTakeoverError } from './plugin-catalog-install-guard'
 import { readPluginLockfile } from './plugin-install-lockfile-store'
@@ -58,11 +58,12 @@ async function readInstallManifest(
 ): Promise<{ ok: true; manifest: PluginManifest } | { ok: false; error: string }> {
   let raw: unknown
   try {
-    raw = JSON.parse(await readPluginManifestText(rootDir))
+    const { text } = await readPluginManifestFile(rootDir)
+    raw = JSON.parse(text)
   } catch (error) {
     return {
       ok: false,
-      error: `unreadable ${PLUGIN_MANIFEST_FILENAME}: ${error instanceof Error ? error.message : String(error)}`
+      error: `unreadable ${PLUGIN_MANIFEST_FILENAMES.join(' or ')}: ${error instanceof Error ? error.message : String(error)}`
     }
   }
   const parsed = parseHostPluginManifest(raw)
@@ -174,7 +175,8 @@ export async function installStagedPluginTree(input: {
     const takeoverError = pluginCatalogTakeoverError(
       sourceInspection.pluginKey,
       installed?.source,
-      null
+      null,
+      []
     )
     if (takeoverError) {
       return { ok: false, error: takeoverError }

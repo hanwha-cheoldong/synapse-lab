@@ -5,6 +5,8 @@
  */
 import { realpathSync } from 'node:fs'
 import { posix } from 'node:path'
+import { PLUGIN_MANIFEST_FILENAMES } from '../../../shared/plugins/manifest/plugin-manifest'
+import { readPluginManifestFile } from '../artifacts/plugin-manifest-file'
 import { resolvePluginModuleSpecifier } from '../panels/frame-serving/plugin-frame-module-resolution'
 import { parsePluginTranspileFailure } from '../panels/source-transpilation/plugin-source-transpile-failure'
 import { transpilePluginSource } from '../panels/source-transpilation/plugin-source-transpiler'
@@ -287,6 +289,9 @@ export async function checkPluginEditorEntry(
     }
   }
 
-  await visit(entryPath, 'orca-plugin.json')
+  const manifestFileName = await readPluginManifestFile(root)
+    .then((file) => file.fileName)
+    .catch(() => PLUGIN_MANIFEST_FILENAMES[0])
+  await visit(entryPath, manifestFileName)
   return { files: [...seen].sort(), issues, warnings }
 }

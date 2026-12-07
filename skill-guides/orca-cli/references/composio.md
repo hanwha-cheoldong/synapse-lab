@@ -39,7 +39,7 @@ When nothing arrives:
 - The "Composio events" hook's calls (`ORCA webhooks calls --hook <its id>`) show none: the wait is on Composio's side. Some apps are checked every few minutes rather than right away. If it's still missing after 15 minutes, have your owner look at the trigger's log in Composio.
 - Calls show as Refused: the reason after the call says why; read it before acting. Only a signature reason means your owner copies the signing secret from Composio again and pastes it under the webhook's Signing secret in Orca.
 - Calls show as Refused with "not for any bot": no automation of yours matched its filter. The call on the "Composio events" hook shows what it held (its `metadata.user_id` and `metadata.trigger_slug`).
-- When Composio says one of your sign-ins expired, Orca posts the Connect card in your Chat; tell your owner what stops working until they reconnect.
+- When Composio says one of your sign-ins expired, Synapse Lab posts the Connect card in your Chat; tell your owner what stops working until they reconnect.
 
 ## Another automation service
 

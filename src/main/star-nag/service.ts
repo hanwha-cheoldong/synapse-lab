@@ -20,6 +20,7 @@ import { ensureStarNagBaseline, shouldShowStarNagThresholdPrompt } from './thres
 
 const STAR_NAG_COOLDOWN_DAYS = 3
 const STAR_NAG_COOLDOWN_MS = STAR_NAG_COOLDOWN_DAYS * 24 * 60 * 60 * 1000
+const STAR_NAG_ENABLED = false
 
 export class StarNagService {
   private store: Store
@@ -52,6 +53,9 @@ export class StarNagService {
   }
 
   start(): void {
+    if (!STAR_NAG_ENABLED) {
+      return
+    }
     ensureStarNagBaseline(this.store, this.stats)
     this.disposeStatsListener = this.stats.onAgentStarted((total) => {
       this.handleAgentSpawned(total)
@@ -92,7 +96,7 @@ export class StarNagService {
   }
 
   private async maybeShow(source: StarNagPromptSource): Promise<boolean> {
-    if (this.promptVisible || this.evaluating) {
+    if (!STAR_NAG_ENABLED || this.promptVisible || this.evaluating) {
       return false
     }
     this.setEvaluating(true)
@@ -172,10 +176,16 @@ export class StarNagService {
   }
 
   private async prepareAgentValueMoment(): Promise<AgentValueMomentPreparation> {
+    if (!STAR_NAG_ENABLED) {
+      return { status: 'skipped' }
+    }
     return this.agentValueMoment.prepare()
   }
 
   private showPreparedAgentValueMoment(): void {
+    if (!STAR_NAG_ENABLED) {
+      return
+    }
     // Renderer rechecks idle/not-typing after the slow gh probe before showing.
     this.agentValueMoment.showPrepared()
   }
@@ -269,7 +279,7 @@ export class StarNagService {
   }
 
   private forceShow(): void {
-    if (this.promptVisible) {
+    if (!STAR_NAG_ENABLED || this.promptVisible) {
       return
     }
     if (this.evaluating) {

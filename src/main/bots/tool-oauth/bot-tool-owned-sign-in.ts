@@ -7,11 +7,13 @@ import {
   type BotToolSignInFailure,
   type BotToolSignInProgress
 } from '../../../shared/bot-tool-sign-in'
-import { newBotToolCredentialId, readBotToolOAuth } from '../bot-tool-credentials'
+import { newBotToolCredentialId } from '../bot-tool-credentials'
+import { readBotToolCredentialsReader } from '../bot-tool-credentials-async'
 import { botOwnTool, readBotToolServers, type BotToolNewCredential } from '../bot-tools-file'
 import { addBotTool, type BotToolsHome } from '../bot-tools-host'
 import type { RpcCallerIdentity } from '../../runtime/rpc/callers/rpc-caller-identity'
 import { discoverBotToolAuth } from './bot-tool-oauth-discovery'
+import { adoptLostBotToolSignIn, lostBotToolLogin } from './bot-tool-lost-login'
 import { BotToolSignInError, discoveryOptions, type BotToolOAuthKey } from './bot-tool-oauth'
 import { botToolSignInProgress, connectBotToolSignIn } from './bot-tool-sign-in-flows'
 
@@ -68,18 +70,37 @@ export async function addSortedBotTool(
   return botOwnTool(server, cli.folder)
 }
 
-/** The tool's sign-in, when Orca signs in to it; null for any other tool. */
+/**
+ * The tool's sign-in, when Orca signs in to it; null for any other tool. `starting`: a new sign-in
+ * starts on it, so a lost saved login (see bot-tool-lost-login) becomes a signed-out sign-in when
+ * its server offers one. Throws `BotToolSignInError` when it doesn't.
+ */
 export async function ownedSignInKey(
   folder: string,
-  name: string
+  name: string,
+  starting?: { signal?: AbortSignal }
 ): Promise<BotToolOAuthKey | null> {
   const server = (await readBotToolServers(folder)).find((entry) => entry.name === name)
   if (!server || !('url' in server) || !server.credential) {
     return null
   }
-  return readBotToolOAuth(folder, server.credential)
-    ? { folder, credentialId: server.credential }
-    : null
+  const key = { folder, credentialId: server.credential }
+  const reader = await readBotToolCredentialsReader(folder)
+  if (reader.oauth(server.credential)) {
+    return key
+  }
+  const lost = starting ? lostBotToolLogin(reader, server) : null
+  if (!lost) {
+    return null
+  }
+  const adopted = await adoptLostBotToolSignIn(
+    folder,
+    server.credential,
+    server.url,
+    lost,
+    starting?.signal
+  )
+  return adopted ? key : null
 }
 
 /** The host's words for a failure, for the CLI and any client that shows the host's message. */
@@ -88,7 +109,8 @@ export function botToolSignInMessage(code: BotToolSignInFailure): string {
 }
 
 /** What an Orca from before `bots.tools.signIn.*` is told for a tool Orca signs in to: no CLI sign-in instead. */
-export const BOT_TOOL_SIGN_IN_NEEDS_UPDATE = 'Update Orca on this device to sign in to this app.'
+export const BOT_TOOL_SIGN_IN_NEEDS_UPDATE =
+  'Update Synapse Lab on this device to sign in to this app.'
 
 /**
  * Connect for a tool Orca signs in to; null for any other tool. The browser opens on this computer,
@@ -98,16 +120,16 @@ export const BOT_TOOL_SIGN_IN_NEEDS_UPDATE = 'Update Orca on this device to sign
 export async function connectOwnedBotTool(
   folder: string,
   name: string,
-  { caller }: { caller?: RpcCallerIdentity }
+  { caller, signal }: { caller?: RpcCallerIdentity; signal?: AbortSignal }
 ): Promise<{ attemptId: string; authorizationOrigin: string } | null> {
-  const key = await ownedSignInKey(folder, name)
-  if (!key) {
-    return null
-  }
-  if (caller?.kind !== 'local-cli' && caller?.kind !== 'desktop') {
-    throw new Error(BOT_TOOL_SIGN_IN_NEEDS_UPDATE)
-  }
   try {
+    const key = await ownedSignInKey(folder, name, { signal })
+    if (!key) {
+      return null
+    }
+    if (caller?.kind !== 'local-cli' && caller?.kind !== 'desktop') {
+      throw new Error(BOT_TOOL_SIGN_IN_NEEDS_UPDATE)
+    }
     return await connectBotToolSignIn(key)
   } catch (error) {
     throw error instanceof BotToolSignInError ? new Error(botToolSignInMessage(error.code)) : error

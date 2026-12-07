@@ -49,7 +49,10 @@ async function updateCandidate(
   const { source } = entry
   switch (source.kind) {
     case 'bundled':
-      return { status: 'pinned', reason: 'It is bundled with Orca and updates with Orca.' }
+      return {
+        status: 'pinned',
+        reason: 'It is bundled with Synapse Lab and updates with Synapse Lab.'
+      }
     case 'marketplace':
       return catalogUpdateCandidate(host, deps.catalogs, entry, settleDroppedCatalog)
     case 'local-path':

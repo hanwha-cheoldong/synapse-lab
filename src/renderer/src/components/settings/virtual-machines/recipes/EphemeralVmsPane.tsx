@@ -1,4 +1,5 @@
 import { ArrowRight, Bot, Check, Copy, Loader2, RefreshCw, Server } from 'lucide-react'
+import { useUserManagedRepos } from '@/store/repos/user-managed-repos'
 import type React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
@@ -31,7 +32,7 @@ const AGENT_PROMPT =
 export function EphemeralVmsPane(): React.JSX.Element {
   const t = useTranslate()
   const openModal = useAppStore((state) => state.openModal)
-  const repos = useAppStore((state) => state.repos)
+  const repos = useUserManagedRepos()
   const activeRepoId = useAppStore((state) => state.activeRepoId)
   const setupRepo = pickEnvironmentSetupRepo(repos, activeRepoId)
   const [agentLaunching, setAgentLaunching] = useState(false)
@@ -232,7 +233,7 @@ export function EphemeralVmsPane(): React.JSX.Element {
             {setupRepo
               ? t(
                   'auto.components.settings.EphemeralVmsPane.setUpWithAgentHint',
-                  "Starts your default agent in {{repo}}. It edits the repo's adehone.yaml (or its existing orca.yaml), runs the doctors until they pass, and opens a PR.",
+                  "Starts your default agent in {{repo}}. It edits the repo's synapse-lab.yaml (or its existing orca.yaml), runs the doctors until they pass, and opens a PR.",
                   { repo: setupRepo.displayName }
                 )
               : t(
@@ -282,7 +283,7 @@ export function EphemeralVmsPane(): React.JSX.Element {
             <p className="text-xs text-muted-foreground">
               {t(
                 'auto.components.settings.EphemeralVmsPane.recipesHelp',
-                'Recipes from adehone.yaml (or orca.yaml when there is no adehone.yaml) and enabled plugins show up here, ready to launch a workspace on.'
+                'Recipes from synapse-lab.yaml (or orca.yaml when there is no synapse-lab.yaml) and enabled plugins show up here, ready to launch a workspace on.'
               )}
             </p>
           </div>

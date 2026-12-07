@@ -6,7 +6,7 @@ function parseVersionTriple(value) {
     return null
   }
   return {
-    adehonePrefix: match[1] ?? null,
+    synapseLabPrefix: match[1] ?? null,
     major: Number(match[2]),
     minor: Number(match[3]),
     patch: Number(match[4]),
@@ -54,6 +54,6 @@ export function readPublishedVersionsFromEnv(value = process.env.ORCA_PUBLISHED_
     .filter(Boolean)
 }
 
-export function readAdehoneVersion(packageJson) {
-  return packageJson?.adehoneVersion ?? '0.1.0'
+export function readSynapseLabVersion(packageJson) {
+  return packageJson?.synapseLabVersion ?? '0.1.0'
 }

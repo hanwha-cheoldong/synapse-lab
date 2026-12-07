@@ -81,7 +81,7 @@ async function askToOpenWindow(openWindowInBackground: OpenWindowInBackground): 
 function throwDesktopActivationBlocked(): never {
   throw new RuntimeClientError(
     'desktop_activation_blocked',
-    'Orca is running headlessly, but it cannot open a desktop window safely because the persistent terminal provider is unavailable. Quit Orca normally and start the app again; do not use open -n.'
+    'Synapse Lab is running headlessly, but it cannot open a desktop window safely because the persistent terminal provider is unavailable. Quit Synapse Lab normally and start the app again; do not use open -n.'
   )
 }
 

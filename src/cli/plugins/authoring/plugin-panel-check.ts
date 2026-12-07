@@ -7,7 +7,12 @@ import { z } from 'zod'
 import { pathInsidePluginRoot } from '../../../shared/plugins/artifacts/plugin-root-containment'
 import type { PluginDeclarativeNode } from '../../../shared/plugins/declarative/plugin-declarative-catalog'
 import { parsePluginDeclarativeTree } from '../../../shared/plugins/declarative/plugin-declarative-tree'
-import { parsePluginManifest } from '../../../shared/plugins/manifest/plugin-manifest'
+import {
+  PLUGIN_MANIFEST_FILENAMES,
+  parsePluginManifest,
+  selectPluginManifestFilename
+} from '../../../shared/plugins/manifest/plugin-manifest'
+import { parseJsonWithoutByteOrderMark } from '../../../shared/text/byte-order-mark'
 import { PLUGIN_PANEL_CHECK_SCRIPT } from './plugin-panel-check-script'
 import { selectPluginTestNode } from './plugin-test-node'
 import { pluginTestingFiles } from './plugin-test-runner'
@@ -125,8 +130,11 @@ async function checkTargets(
   dir: string,
   panelId?: string
 ): Promise<{ panels: CheckTarget[]; main: { path: string; url: string } | null }> {
+  const manifestFileName =
+    selectPluginManifestFilename((fileName) => existsSync(join(dir, fileName))) ??
+    PLUGIN_MANIFEST_FILENAMES[0]
   const parsed = parsePluginManifest(
-    JSON.parse(await readFile(join(dir, 'orca-plugin.json'), 'utf8'))
+    parseJsonWithoutByteOrderMark(await readFile(join(dir, manifestFileName), 'utf8'))
   )
   if (!parsed.ok) {
     return { panels: [], main: null }

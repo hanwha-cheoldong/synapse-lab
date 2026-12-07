@@ -104,7 +104,7 @@ export async function reclaimStaleOrcadInstanceLock(
   }
   const { evidence } = checked
   const found =
-    `${holder.role === 'desktop' ? 'The Orca desktop app' : 'orcad'} pid ${evidence.pid} on ` +
+    `${holder.role === 'desktop' ? 'The Synapse Lab desktop app' : 'orcad'} pid ${evidence.pid} on ` +
     `host ${evidence.host} took ${lockPath} ${evidence.ageMinutes} minutes ago, in boot ` +
     `${evidence.bootId} (this machine is now in boot ${evidence.currentBootId}), and nothing ` +
     'answers on this machine at its endpoints. The host name and boot checks cannot rule out ' +

@@ -9,12 +9,12 @@ export type LogStreamChild = ChildProcessByStdio<Writable, Readable, Readable>
 
 // TCC can attribute terminal access to the detached helper independently of the main app.
 const ORCA_RESPONSIBLE_IDENTIFIERS = new Set([
-  'com.hanwha.adehone',
-  'com.hanwha.adehone.helper',
-  'com.hanwha.adehone.dev',
-  'com.hanwha.adehone.dev.helper',
-  'com.hanwha.adehone.local',
-  'com.hanwha.adehone.local.helper'
+  'com.hanwha.synapselab',
+  'com.hanwha.synapselab.helper',
+  'com.hanwha.synapselab.dev',
+  'com.hanwha.synapselab.dev.helper',
+  'com.hanwha.synapselab.local',
+  'com.hanwha.synapselab.local.helper'
 ])
 
 const WATCHED_SERVICES = new Set([

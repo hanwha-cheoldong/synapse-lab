@@ -1,10 +1,6 @@
 import type { BotTemplate } from '../bot-templates'
-import { BOT_TEMPLATES_ADEHONE_CODING } from './electron-coding'
-import { BOT_TEMPLATES_MOBILE_CODING } from './mobile-coding'
 
 export const BOT_TEMPLATES_CODING: readonly BotTemplate[] = [
-  ...BOT_TEMPLATES_MOBILE_CODING,
-  ...BOT_TEMPLATES_ADEHONE_CODING,
   {
     id: 'pr-review',
     category: 'coding',
@@ -98,9 +94,9 @@ export const BOT_TEMPLATES_CODING: readonly BotTemplate[] = [
     name: 'Unreviewed agent work',
     line: 'A daily list of finished agent work nobody has looked at yet.',
     firstChat:
-      'Lists workspaces whose agent finished with changes you haven’t reviewed or turned into a pull request. Adehone already tells you when an agent is waiting on you; this covers what’s done.',
+      'Lists workspaces whose agent finished with changes you haven’t reviewed or turned into a pull request. Synapse Lab already tells you when an agent is waiting on you; this covers what’s done.',
     mascot: 'K2',
-    watches: 'Your Adehone workspaces',
+    watches: 'Your Synapse Lab workspaces',
     does: 'Lists workspaces whose agent finished with changes nobody reviewed or opened a pull request for.',
     reports: 'Here, weekdays at 9 AM',
     connectors: [],
@@ -129,7 +125,7 @@ export const BOT_TEMPLATES_CODING: readonly BotTemplate[] = [
     firstChat:
       'Lists workspaces whose pull request merged or that haven’t changed in two weeks, with any uncommitted changes. It removes only the ones you pick.',
     mascot: 'J1',
-    watches: 'Your Adehone workspaces and their pull requests',
+    watches: 'Your Synapse Lab workspaces and their pull requests',
     does: 'Lists workspaces that are done or abandoned, with uncommitted changes; removes only the ones you pick.',
     reports: 'Here, Fridays at 4 PM',
     connectors: ['github'],

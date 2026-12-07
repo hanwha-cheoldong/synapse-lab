@@ -149,7 +149,7 @@ async function installManagedHooksIntoWslRuntimeExclusively(
         configPath: plan.configPath,
         managedHooksPresent: true,
         detail:
-          'Hooks installed but trust is pending: the WSL distro stopped before Orca could write it. Orca writes it once the distro runs.'
+          'Hooks installed but trust is pending: the WSL distro stopped before Synapse Lab could write it. Synapse Lab writes it once the distro runs.'
       }
     }
     if (grant.lane === 'fallback') {

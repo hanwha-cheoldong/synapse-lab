@@ -5,7 +5,7 @@ description: >-
   syntaxes, language packs, custom editors, HTML or TSX components sidebar panels, palette
   commands and shortcuts, and Node worker commands that react to workspace and agent events.
   Use when the user asks to make, change, fix, or ship an Orca plugin, to add a panel,
-  command, theme, editor, or language to Orca, or works in a folder with an orca-plugin.json.
+  command, theme, editor, or language to Synapse Lab, or works in a folder with an orca-plugin.json.
   Use `orca-cli` only to list, enable, or disable plugins that are already installed.
 ---
 
@@ -89,7 +89,7 @@ with `terminal:send` can.
 ## Approval
 
 Content-only plugins (themes, icons, syntaxes, language packs) load without approval. Anything
-that runs code or acts in Orca fails with `approval_required` (exit `3`); `error.data` lists what it
+that runs code or acts in Synapse Lab fails with `approval_required` (exit `3`); `error.data` lists what it
 would be granted and the command with `--approve <fingerprint>`. Approving grants real access on
 the user's machine: show them that list, and re-run with `--approve` only when they asked for
 exactly this plugin and this access. Never approve on their behalf otherwise, and never pass a

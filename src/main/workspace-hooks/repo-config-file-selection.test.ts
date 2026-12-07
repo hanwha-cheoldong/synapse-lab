@@ -1,4 +1,4 @@
-// adehone.yaml/orca.yaml selection decides which repo commands are shown, approved and run, so every
+// synapse-lab.yaml/orca.yaml selection decides which repo commands are shown, approved and run, so every
 // read path is checked against real files and real Git.
 import { execFileSync } from 'node:child_process'
 import { chmodSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
@@ -133,8 +133,18 @@ async function everyPath(root: string) {
 describe('repo config file selection', () => {
   it.each<[string, Record<string, string>, string, string]>([
     ['only orca.yaml', { 'orca.yaml': config('orca') }, 'orca.yaml', 'orca'],
-    ['only adehone.yaml', { 'adehone.yaml': config('ade') }, 'adehone.yaml', 'ade'],
-    ['both', { 'adehone.yaml': config('ade'), 'orca.yaml': config('orca') }, 'adehone.yaml', 'ade']
+    [
+      'only synapse-lab.yaml',
+      { 'synapse-lab.yaml': config('synapse') },
+      'synapse-lab.yaml',
+      'synapse'
+    ],
+    [
+      'synapse-lab.yaml and orca.yaml',
+      { 'synapse-lab.yaml': config('synapse'), 'orca.yaml': config('orca') },
+      'synapse-lab.yaml',
+      'synapse'
+    ]
   ])('applies one whole file on every read path: %s', async (_name, files, fileName, label) => {
     const root = makeGitRepo(files)
     const paths = await everyPath(root)
@@ -170,26 +180,26 @@ describe('repo config file selection', () => {
   })
 
   const broken: [string, (root: string) => void][] = [
-    ['empty', (root) => writeFileSync(join(root, 'adehone.yaml'), '')],
-    ['invalid YAML', (root) => writeFileSync(join(root, 'adehone.yaml'), 'scripts: [unclosed')],
-    ['a directory', (root) => mkdirSync(join(root, 'adehone.yaml'))],
-    ['a dangling symlink', (root) => symlinkSync('missing.yaml', join(root, 'adehone.yaml'))],
-    ['a symlink loop', (root) => symlinkSync('adehone.yaml', join(root, 'adehone.yaml'))],
+    ['empty', (root) => writeFileSync(join(root, 'synapse-lab.yaml'), '')],
+    ['invalid YAML', (root) => writeFileSync(join(root, 'synapse-lab.yaml'), 'scripts: [unclosed')],
+    ['a directory', (root) => mkdirSync(join(root, 'synapse-lab.yaml'))],
+    ['a dangling symlink', (root) => symlinkSync('missing.yaml', join(root, 'synapse-lab.yaml'))],
+    ['a symlink loop', (root) => symlinkSync('synapse-lab.yaml', join(root, 'synapse-lab.yaml'))],
     ...(process.platform === 'win32' || process.getuid?.() === 0
       ? []
       : ([
           [
             'unreadable',
             (root) => {
-              writeFileSync(join(root, 'adehone.yaml'), config('ade'))
-              chmodSync(join(root, 'adehone.yaml'), 0o000)
+              writeFileSync(join(root, 'synapse-lab.yaml'), config('synapse'))
+              chmodSync(join(root, 'synapse-lab.yaml'), 0o000)
             }
           ]
         ] satisfies [string, (root: string) => void][]))
   ]
 
   it.each(broken)(
-    'never falls back to orca.yaml when adehone.yaml is %s',
+    'never falls back to orca.yaml when synapse-lab.yaml is %s',
     async (_name, breakFile) => {
       const root = makeDir({ 'orca.yaml': config('orca') })
       breakFile(root)
@@ -202,10 +212,10 @@ describe('repo config file selection', () => {
       await expect(inspectWorkspaceHooks(repoAt(root))).resolves.toMatchObject({
         hasHooks: true,
         hooks: null,
-        configFileName: 'adehone.yaml'
+        configFileName: 'synapse-lab.yaml'
       })
       const served = await serve(commands)
-      expect(served).toMatchObject({ hooks: null, configFileName: 'adehone.yaml' })
+      expect(served).toMatchObject({ hooks: null, configFileName: 'synapse-lab.yaml' })
       expect([served.setupTrust, served.archiveTrust, served.setupConfig]).toEqual([
         undefined,
         null,
@@ -224,7 +234,7 @@ describe('repo config file selection', () => {
         readRepoFile: (name) => createHostEnvironmentDoctorDeps().readFile(join(root, name))
       })
       expect(doctor).toMatchObject({ status: 'fail' })
-      expect(doctor!.message).toContain('adehone.yaml')
+      expect(doctor!.message).toContain('synapse-lab.yaml')
       await expect(describeUnusableRepoConfig(root)).resolves.toContain('orca.yaml is not used')
     }
   )
@@ -232,7 +242,7 @@ describe('repo config file selection', () => {
   it('keeps the file name a git ref selected when it has to read the checkout', async () => {
     const root = makeGitRepo({ 'orca.yaml': config('orca') })
     git(root, 'checkout', '-q', '-b', 'linked')
-    symlinkSync('elsewhere.yaml', join(root, 'adehone.yaml'))
+    symlinkSync('elsewhere.yaml', join(root, 'synapse-lab.yaml'))
     git(root, 'add', '-A')
     git(root, 'commit', '-q', '-m', 'link')
     git(root, 'checkout', '-q', 'main')
@@ -240,20 +250,20 @@ describe('repo config file selection', () => {
     // The checkout has only orca.yaml, which the ref never selected.
     await expect(readAtBranch(root, 'linked')).resolves.toEqual({ hooks: null })
 
-    writeFileSync(join(root, 'adehone.yaml'), config('ade'))
+    writeFileSync(join(root, 'synapse-lab.yaml'), config('synapse'))
     await expect(readAtBranch(root, 'linked')).resolves.toMatchObject({
-      hooks: { configFileName: 'adehone.yaml', scripts: { setup: 'echo setup-ade' } }
+      hooks: { configFileName: 'synapse-lab.yaml', scripts: { setup: 'echo setup-synapse' } }
     })
   })
 
-  it('does not fall back when the ref has an invalid adehone.yaml', async () => {
-    const root = makeGitRepo({ 'adehone.yaml': '', 'orca.yaml': config('orca') })
+  it('does not fall back when the ref has an invalid synapse-lab.yaml', async () => {
+    const root = makeGitRepo({ 'synapse-lab.yaml': '', 'orca.yaml': config('orca') })
     await expect(readAtBranch(root, 'main')).resolves.toEqual({ hooks: null })
   })
 
   it('keeps an approval across a file switch with the same commands', () => {
     const before = makeDir({ 'orca.yaml': config('same') })
-    const after = makeDir({ 'adehone.yaml': config('same') })
+    const after = makeDir({ 'synapse-lab.yaml': config('same') })
     const trust = (root: string) => {
       const hooks = loadHooks(root)!
       return hashOrcaHookTrustContent(
@@ -295,24 +305,24 @@ describe('repo config file selection', () => {
     }
 
     // Same commands under the new name: the approval still covers them.
-    const allowed = await prepare(worktreeWith('same', { 'adehone.yaml': config('orca') }))
+    const allowed = await prepare(worktreeWith('same', { 'synapse-lab.yaml': config('orca') }))
     expect(allowed.setupTrustMismatch).toBeUndefined()
     expect(allowed.setup).toBeDefined()
 
     const different = worktreeWith('different', {
-      'adehone.yaml': config('ade'),
+      'synapse-lab.yaml': config('synapse'),
       'orca.yaml': config('orca')
     })
     const skipped = await prepare(different)
-    expect(skipped.setupTrustMismatch).toMatchObject({ configFileName: 'adehone.yaml' })
+    expect(skipped.setupTrustMismatch).toMatchObject({ configFileName: 'synapse-lab.yaml' })
     expect(skipped.setup).toBeUndefined()
     expect(skipped.defaultTabs).toBeUndefined()
 
     const nothing = await prepare(
-      worktreeWith('unusable', { 'adehone.yaml': '', 'orca.yaml': config('orca') })
+      worktreeWith('unusable', { 'synapse-lab.yaml': '', 'orca.yaml': config('orca') })
     )
     expect(nothing.setup).toBeUndefined()
     expect(nothing.defaultTabs).toBeUndefined()
-    expect(nothing.warning).toContain('adehone.yaml')
+    expect(nothing.warning).toContain('synapse-lab.yaml')
   })
 })

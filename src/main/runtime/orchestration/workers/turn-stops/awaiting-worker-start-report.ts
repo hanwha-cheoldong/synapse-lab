@@ -32,7 +32,8 @@ const BLOCKED_SCREENS: Record<RuntimeTerminalWaitBlockedReason, string> = {
   'agent-interactive-prompt': 'a prompt',
   'agent-approval-prompt': 'an approval prompt',
   'agent-sign-in-prompt': 'a sign-in screen',
-  'agent-startup-menu-prompt': 'a startup menu'
+  'agent-startup-menu-prompt': 'a startup menu',
+  'agent-unexpected-composer-text': 'unexpected text in its composer'
 }
 
 /** The worker's last screen lines for a report, with any capability redacted; undefined when unreadable. */
@@ -143,8 +144,8 @@ export function settleRestartCutStart(
       worker,
       (handle, type) => runtime.notifyMessageArrived(handle, type),
       chatBeforeBrief
-        ? "Orca restarted after attaching the worker's chat and before sending this task's brief."
-        : 'Orca restarted before this worker had a terminal or chat, so its agent never started.'
+        ? "Synapse Lab restarted after attaching the worker's chat and before sending this task's brief."
+        : 'Synapse Lab restarted before this worker had a terminal or chat, so its agent never started.'
     )
   }
   if (!worker || !isWorkerAwaitingAgent(worker) || worker.runtime_epoch === runtimeId) {
@@ -154,8 +155,8 @@ export function settleRestartCutStart(
     dispatchId,
     'agent_readiness',
     worker.setup_state === 'running'
-      ? 'Orca restarted while its Setup was still running, so it never sent its brief.'
-      : 'Orca restarted while it waited for its agent, so it never typed its brief.'
+      ? 'Synapse Lab restarted while its Setup was still running, so it never sent its brief.'
+      : 'Synapse Lab restarted while it waited for its agent, so it never typed its brief.'
   )
   closeCutStructuredWorkerSession(worker, runtime)
   reportNeverReadyWorkerStart(db, failed, undefined, (handle, type) =>

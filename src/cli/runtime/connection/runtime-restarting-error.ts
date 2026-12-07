@@ -16,7 +16,7 @@ export function runtimeRestartingError(
     const seconds = Math.round((now - restart.writtenAt) / 1000)
     return new RuntimeClientError(
       'runtime_unavailable',
-      `Orca restarted ${seconds} s ago but hasn't come back, so it may be down. Your terminal session is still running.`,
+      `Synapse Lab restarted ${seconds} s ago but hasn't come back, so it may be down. Your terminal session is still running.`,
       {
         requestSent: false,
         restarting: runtimeRestartingData(restart, now),
@@ -28,7 +28,7 @@ export function runtimeRestartingError(
   }
   return new RuntimeClientError(
     'runtime_unavailable',
-    'Orca is restarting (an update or relaunch is in progress). Your terminal session is still running.',
+    'Synapse Lab is restarting (an update or relaunch is in progress). Your terminal session is still running.',
     {
       requestSent: false,
       restarting: runtimeRestartingData(restart, now),
@@ -52,10 +52,10 @@ export function runtimeRestartingData(
 export function runtimeRestartedSincePreflightError(): RuntimeClientError {
   return new RuntimeClientError(
     'runtime_unavailable',
-    'Orca restarted while this command was running, so nothing was sent.',
+    'Synapse Lab restarted while this command was running, so nothing was sent.',
     {
       requestSent: false,
-      nextSteps: ['Run the command again; it checks the restarted Orca first.']
+      nextSteps: ['Run the command again; it checks the restarted Synapse Lab first.']
     }
   )
 }
@@ -64,7 +64,7 @@ export function runtimeRestartedSincePreflightError(): RuntimeClientError {
 export function runtimeNotRunningError(): RuntimeClientError {
   return new RuntimeClientError(
     'runtime_unavailable',
-    'Orca is not running: the process that last served this profile has exited.',
+    'Synapse Lab is not running: the process that last served this profile has exited.',
     { requestSent: false }
   )
 }

@@ -3,6 +3,8 @@ import type { BotTemplateCategory } from '../../../../../shared/bots/bot-templat
 
 export function botTemplateCategoryLabel(category: BotTemplateCategory, t: Translate): string {
   switch (category) {
+    case 'synapse-lab':
+      return t('bots.templates.category.synapse-lab', 'Synapse Lab')
     case 'coding':
       return t('bots.templates.category.coding', 'Coding')
     case 'releases':

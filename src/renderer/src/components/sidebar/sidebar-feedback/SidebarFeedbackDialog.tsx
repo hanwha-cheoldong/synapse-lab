@@ -18,7 +18,7 @@ import {
   hasAttachableFeedbackImage
 } from '@/components/sidebar/sidebar-feedback/feedback-image-attachments'
 import { stripClientEnvironmentFooter } from '../../../../../shared/feedback/client-environment-info'
-import { ADEHONE_GITHUB_ISSUES_URL } from '../../../../../shared/feedback/adehone-feedback-issue'
+import { SYNAPSE_LAB_GITHUB_ISSUES_URL } from '../../../../../shared/feedback/synapse-lab-feedback-issue'
 import { SidebarFeedbackImageAttachments } from './SidebarFeedbackImageAttachments'
 import { SidebarFeedbackGitHubStatus } from './SidebarFeedbackGitHubStatus'
 import { useSidebarFeedbackEnvironmentPrefill } from './use-sidebar-feedback-environment-prefill'
@@ -27,7 +27,7 @@ import { useSidebarFeedbackImages } from './use-sidebar-feedback-images'
 import { useSidebarFeedbackSubmit } from './use-sidebar-feedback-submit'
 import { openHelpLink } from '../chrome/help-link-open'
 
-const GITHUB_ISSUES_URL = ADEHONE_GITHUB_ISSUES_URL
+const GITHUB_ISSUES_URL = SYNAPSE_LAB_GITHUB_ISSUES_URL
 const DISCORD_URL = 'https://discord.gg/fzjDKHxv8Q'
 const X_URL = 'https://x.com/orca_build'
 
@@ -142,7 +142,7 @@ export function SidebarFeedbackDialog({
           <DialogDescription className="text-xs">
             {t(
               'auto.components.sidebar.SidebarFeedbackDialog.a828fa4aee',
-              "Share what's working, what's broken, or what Adehone should do next."
+              "Share what's working, what's broken, or what Synapse Lab should do next."
             )}
           </DialogDescription>
         </DialogHeader>

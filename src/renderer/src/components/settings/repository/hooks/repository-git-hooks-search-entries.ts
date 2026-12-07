@@ -58,7 +58,7 @@ export function getRepositoryGitHooksSearchEntries(
           'auto.components.settings.repository.search.6b80f7d3c8',
           'local settings scripts'
         ),
-        ...translateSearchKeyword('settings.repoConfigFile.searchKeyword', 'adehone.yaml'),
+        ...translateSearchKeyword('settings.repoConfigFile.searchKeyword', 'synapse-lab.yaml'),
         ...translateSearchKeyword(
           'auto.components.settings.repository.search.9cad92fe77',
           'orca.yaml hooks'
@@ -94,7 +94,10 @@ export function getRepositoryGitHooksSearchEntries(
                 'auto.components.settings.repository.search.6b80f7d3c8',
                 'local settings scripts'
               ),
-              ...translateSearchKeyword('settings.repoConfigFile.searchKeyword', 'adehone.yaml'),
+              ...translateSearchKeyword(
+                'settings.repoConfigFile.searchKeyword',
+                'synapse-lab.yaml'
+              ),
               ...translateSearchKeyword(
                 'auto.components.settings.repository.search.9cad92fe77',
                 'orca.yaml hooks'
@@ -110,7 +113,7 @@ export function getRepositoryGitHooksSearchEntries(
       title: t('auto.components.settings.repository.search.cc11699c3d', 'Advanced'),
       description: t(
         'auto.components.settings.repository.search.d141897c90',
-        'Command source and adehone.yaml details.'
+        'Command source and synapse-lab.yaml details.'
       ),
       keywords: [
         repo.displayName,
@@ -123,7 +126,7 @@ export function getRepositoryGitHooksSearchEntries(
           'command source'
         ),
         ...translateSearchKeyword('auto.components.settings.repository.search.0432d2fb7c', 'local'),
-        ...translateSearchKeyword('settings.repoConfigFile.searchKeyword', 'adehone.yaml'),
+        ...translateSearchKeyword('settings.repoConfigFile.searchKeyword', 'synapse-lab.yaml'),
         ...translateSearchKeyword(
           'auto.components.settings.repository.search.603c68b68c',
           'orca.yaml'
@@ -184,7 +187,7 @@ export function getRepositoryGitHooksSearchEntries(
             ),
             description: t(
               'auto.components.settings.repository.search.d42d1e49c0',
-              'File-based linked-issue command configured via adehone.yaml and optional local override.'
+              'File-based linked-issue command configured via synapse-lab.yaml and optional local override.'
             ),
             keywords: [
               repo.displayName,
@@ -204,7 +207,10 @@ export function getRepositoryGitHooksSearchEntries(
                 'auto.components.settings.repository.search.9dc60d7f6d',
                 'github'
               ),
-              ...translateSearchKeyword('settings.repoConfigFile.searchKeyword', 'adehone.yaml'),
+              ...translateSearchKeyword(
+                'settings.repoConfigFile.searchKeyword',
+                'synapse-lab.yaml'
+              ),
               ...translateSearchKeyword(
                 'auto.components.settings.repository.search.603c68b68c',
                 'orca.yaml'

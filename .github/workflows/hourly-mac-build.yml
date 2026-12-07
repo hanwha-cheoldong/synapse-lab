@@ -1,9 +1,9 @@
 name: Hourly macOS Dev Build
 
-# Publish signed/notarized main builds to adehone-hourly; notarization preserves TCC grants across updates. PR/release gates own validation. Separate repo avoids hourly tags crowding stable/RC Atom entries. Provision shared HOURLY_RELEASE_APP_ID/private key with setup-hourly-release-token.sh and App write access there. Refresh one-hour token after read-only build; a retry may still outlive it, leaving only an invisible draft whose build number remains reserved until manifests validate.
+# Publish signed/notarized main builds to synapse-lab-hourly; notarization preserves TCC grants across updates. PR/release gates own validation. Separate repo avoids hourly tags crowding stable/RC Atom entries. Provision shared HOURLY_RELEASE_APP_ID/private key with setup-hourly-release-token.sh and App write access there. Refresh one-hour token after read-only build; a retry may still outlive it, leaving only an invisible draft whose build number remains reserved until manifests validate.
 
 on:
-  # Cron schedule disabled: only the daily dev-build channel is active for hanwha-cheoldong/adehone.
+  # Cron schedule disabled: only the daily dev-build channel is active for hanwha-cheoldong/synapse-lab.
   # - cron: '0 * * * *'
   workflow_dispatch:
     inputs:
@@ -21,14 +21,14 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  HOURLY_REPO: hanwha-cheoldong/adehone-hourly
+  HOURLY_REPO: hanwha-cheoldong/synapse-lab-hourly
   # Keep ~3 days of history so a regression can be bisected across a weekend.
   HOURLY_RETAIN_COUNT: 72
 
 jobs:
   # Avoid occupying the limited Mac pool when main has not moved.
   preflight:
-    if: false # disabled: only the daily dev-build channel is active for hanwha-cheoldong/adehone
+    if: false # disabled: only the daily dev-build channel is active for hanwha-cheoldong/synapse-lab
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -42,7 +42,7 @@ jobs:
           app-id: ${{ secrets.HOURLY_RELEASE_APP_ID }}
           private-key: ${{ secrets.HOURLY_RELEASE_APP_PRIVATE_KEY }}
           owner: hanwha-cheoldong
-          repositories: adehone-hourly
+          repositories: synapse-lab-hourly
           permission-contents: read
 
       - name: Check whether main moved since the last hourly
@@ -92,6 +92,7 @@ jobs:
       ref: ${{ needs.preflight.outputs.head_sha }}
       build_template: true
       reuse_windows_prebuild_cache: true
+      standalone_bun: ${{ vars.ORCA_ORCAD_STANDALONE_BUN == 'true' }}
 
   release-javascript:
     needs: preflight
@@ -125,7 +126,7 @@ jobs:
           ref: ${{ needs.preflight.outputs.head_sha }}
           # Version helpers only read HEAD; published versions come from git tags.
           fetch-depth: 1
-          # Read this repo without persisted credentials; write adehone-hourly via env App token (zizmor: artipacked).
+          # Read this repo without persisted credentials; write synapse-lab-hourly via env App token (zizmor: artipacked).
           persist-credentials: false
 
       - name: Mint hourly repo token
@@ -135,7 +136,7 @@ jobs:
           app-id: ${{ secrets.HOURLY_RELEASE_APP_ID }}
           private-key: ${{ secrets.HOURLY_RELEASE_APP_PRIVATE_KEY }}
           owner: hanwha-cheoldong
-          repositories: adehone-hourly
+          repositories: synapse-lab-hourly
 
       - name: Setup pnpm
         uses: ./.github/actions/setup-pnpm
@@ -258,6 +259,10 @@ jobs:
             native/socket-owner-macos/.build/release
           key: macos-native-helpers-v3-${{ hashFiles('native/*-macos/**', 'config/scripts/native-build/macos/**', 'config/scripts/native-build/posix/build-provider-exec.mjs', 'resources/build/entitlements.computer-use.mac.plist', 'resources/build/icon.icns') }}
 
+      # The arm64 runner's Rust has only its own target; packaging both arches needs the x64 Rust terminal host (#54923).
+      - name: Add the x64 Rust target
+        run: rustup target add x86_64-apple-darwin
+
       - name: Build app
         run: |
           if [ -n "$ORCA_RELEASE_JAVASCRIPT_SOURCE_SHA" ]; then
@@ -291,7 +296,7 @@ jobs:
           app-id: ${{ secrets.HOURLY_RELEASE_APP_ID }}
           private-key: ${{ secrets.HOURLY_RELEASE_APP_PRIVATE_KEY }}
           owner: hanwha-cheoldong
-          repositories: adehone-hourly
+          repositories: synapse-lab-hourly
 
       - name: Create hourly release
         id: release
@@ -313,7 +318,7 @@ jobs:
             --draft \
             --notes "Automated hourly macOS and Windows dev build from commit \`$short_sha\`.
 
-          Built from [\`hanwha-cheoldong/adehone@$short_sha\`](https://github.com/hanwha-cheoldong/adehone/commit/$SHA).
+          Built from [\`hanwha-cheoldong/synapse-lab@$short_sha\`](https://github.com/hanwha-cheoldong/synapse-lab/commit/$SHA).
 
           **Unvetted.** No tests ran. The macOS build is signed and notarized like a
           release, so it installs through Orca's in-app updater and opens from a manual
@@ -321,7 +326,7 @@ jobs:
 
           **Windows builds are unsigned.** They install and update normally once you
           are on one, but a signed Stable or RC build cannot install one through the
-          in-app updater — download \`adehone-windows-setup.exe\` below and run it once
+          in-app updater — download \`synapse-lab-windows-setup.exe\` below and run it once
           (SmartScreen will warn about an unknown publisher). Every later switch,
           including back to Stable, works in-app from there."
           echo "tag=$TAG" >>"$GITHUB_OUTPUT"
@@ -335,7 +340,7 @@ jobs:
           retry_wait_seconds: 30
           command: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON "$(if [ -f config/scripts/orcad-distribution/prebuilds/pinned-node-downloads.mjs ]; then printf %s config/scripts/orcad-distribution/prebuilds/pinned-node-downloads.mjs; else printf %s config/scripts/pinned-node-downloads.mjs; fi)" darwin-arm64 && node "$(if [ -f config/scripts/native-build/node-addons/ensure-native-runtime.mjs ]; then printf %s config/scripts/native-build/node-addons/ensure-native-runtime.mjs; else printf %s config/scripts/ensure-native-runtime.mjs; fi)" --runtime=electron && if { [ -f config/scripts/desktop-distribution/macos/build-mac-notarization-overlap.mjs ] || [ -f config/scripts/build-mac-notarization-overlap.mjs ]; }; then ORCA_MAC_HOURLY=1 node "$(if [ -f config/scripts/desktop-distribution/macos/build-mac-notarization-overlap.mjs ]; then printf %s config/scripts/desktop-distribution/macos/build-mac-notarization-overlap.mjs; else printf %s config/scripts/build-mac-notarization-overlap.mjs; fi)" --publish always; else ORCA_MAC_HOURLY=1 pnpm exec electron-builder --config config/electron-builder.config.cjs --mac --publish always; fi
         env:
-          # Give publisher token write access to configured adehone-hourly repo.
+          # Give publisher token write access to configured synapse-lab-hourly repo.
           GH_TOKEN: ${{ steps.app_token_publish.outputs.token }}
           ORCA_HOURLY_BUILD_VERSION: ${{ steps.hourly.outputs.version }}
           ORCA_BUILD_COMMIT: ${{ steps.hourly.outputs.commit }}

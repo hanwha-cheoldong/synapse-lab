@@ -19,6 +19,8 @@ export type OrcaHookTrustPrompt = {
   previouslyApproved: boolean
   /** Same-id repos on several hosts: approvals stay per version and Always trust can't cover them. */
   versionOnly: boolean
+  /** A folder owner's archive runs in the folder every workspace shares; null when the host can't name it. */
+  sharedFolder?: string | null
   /** The workspace exists but its create skipped this branch's setup, which differs from what was approved. */
   review?: 'created-branch'
 }
@@ -74,7 +76,7 @@ export function OrcaHookTrustDrawer({
             <Text style={styles.trustScope}>
               {t(
                 'components.setupHookTrustDrawer.alwaysTrustScope',
-                'Always trust runs future shared config changes (adehone.yaml or orca.yaml) in {{repoName}} without asking.',
+                'Always trust runs future shared config changes (synapse-lab.yaml or orca.yaml) in {{repoName}} without asking.',
                 { repoName: prompt.repoName }
               )}
             </Text>
@@ -177,11 +179,7 @@ function hookTrustCopy(
             'Run archive script from {{repoName}}?',
             repoName
           ),
-      description: t(
-        'components.setupHookTrustDrawer.archiveDescription',
-        "This repository's {{fileName}} runs before the workspace is deleted. Only run it if you trust this repository.",
-        file
-      ),
+      description: archiveDescription(t, prompt.sharedFolder, file),
       scriptLabel: changed
         ? t('components.setupHookTrustDrawer.newArchiveScriptLabel', 'New archive script')
         : t('components.setupHookTrustDrawer.archiveScriptLabel', 'Archive script')
@@ -277,3 +275,28 @@ const stylesSheet = themedStyleSheet((colors) => ({
     marginHorizontal: spacing.md
   }
 }))
+
+function archiveDescription(
+  t: Translate,
+  sharedFolder: string | null | undefined,
+  file: { fileName: string }
+): string {
+  if (sharedFolder === undefined) {
+    return t(
+      'components.setupHookTrustDrawer.archiveDescription',
+      "This repository's {{fileName}} runs before the workspace is deleted. Only run it if you trust this repository.",
+      file
+    )
+  }
+  return sharedFolder === null
+    ? t(
+        'components.setupHookTrustDrawer.archiveSharedFolderUnnamedDescription',
+        "Every workspace in this project shares one folder. This project's {{fileName}} archive script runs there before the workspace is deleted. Only run it if you trust this project.",
+        file
+      )
+    : t(
+        'components.setupHookTrustDrawer.archiveSharedFolderDescription',
+        "Every workspace in this project shares the folder {{folder}}. This project's {{fileName}} archive script runs there before the workspace is deleted. Only run it if you trust this project.",
+        { folder: sharedFolder, ...file }
+      )
+}

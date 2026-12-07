@@ -142,16 +142,16 @@ export function RepositoryHooksSection({
           !showArchive
             ? t(
                 'settings.groupHooks.description',
-                'Scripts that run in this folder when a workspace is created. Every workspace shares the folder. Local scripts are stored on this machine; `adehone.yaml` scripts are shared with your team. Without `adehone.yaml`, `orca.yaml` is used.'
+                'Scripts that run in this folder when a workspace is created. Every workspace shares the folder. Local scripts are stored on this machine; `synapse-lab.yaml` scripts are shared with your team. Without `synapse-lab.yaml`, `orca.yaml` is used.'
               )
             : isFolder
               ? t(
                   'components.settings.RepositoryHooksSection.folderDescription',
-                  'Scripts that run in this folder when a workspace is created or removed. Every workspace shares the folder. Local scripts are stored on this machine; `adehone.yaml` scripts are shared with your team. Without `adehone.yaml`, `orca.yaml` is used.'
+                  'Scripts that run in this folder when a workspace is created or removed. Every workspace shares the folder. Local scripts are stored on this machine; `synapse-lab.yaml` scripts are shared with your team. Without `synapse-lab.yaml`, `orca.yaml` is used.'
                 )
               : t(
                   'auto.components.settings.RepositoryHooksSection.8567127a40',
-                  'Scripts that run when worktrees are created or archived. Local scripts are stored on this machine; `adehone.yaml` scripts are shared with your team. Without `adehone.yaml`, `orca.yaml` is used.'
+                  'Scripts that run when worktrees are created or archived. Local scripts are stored on this machine; `synapse-lab.yaml` scripts are shared with your team. Without `synapse-lab.yaml`, `orca.yaml` is used.'
                 )
         }
       >
@@ -166,8 +166,8 @@ export function RepositoryHooksSection({
             'command',
             'local',
             'local settings scripts',
-            'adehone.yaml',
-            'adehone.yaml hooks',
+            'synapse-lab.yaml',
+            'synapse-lab.yaml hooks',
             'orca.yaml',
             'orca.yaml hooks',
             'hook'
@@ -273,8 +273,8 @@ export function RepositoryHooksSection({
               'command',
               'local',
               'local settings scripts',
-              'adehone.yaml',
-              'adehone.yaml hooks',
+              'synapse-lab.yaml',
+              'synapse-lab.yaml hooks',
               'orca.yaml',
               'orca.yaml hooks',
               'hook'
@@ -314,14 +314,14 @@ export function RepositoryHooksSection({
           title={t('auto.components.settings.RepositoryHooksSection.c9bc1bfd8f', 'Advanced')}
           description={t(
             'auto.components.settings.RepositoryHooksSection.610d90fdbd',
-            'Command source and adehone.yaml details.'
+            'Command source and synapse-lab.yaml details.'
           )}
           className="py-4"
           forceVisible={forceVisible}
           keywords={[
             'advanced',
             'command source',
-            'adehone.yaml',
+            'synapse-lab.yaml',
             'orca.yaml',
             'shared',
             'local',

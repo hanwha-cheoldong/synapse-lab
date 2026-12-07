@@ -48,7 +48,7 @@ const CASES = [
 try {
   if (!appImage) {
     fail(
-      'Usage: run-linux-cli-launch-contract-docker.mjs --appimage /path/to/adehone-linux.AppImage [--platform linux/amd64|linux/arm64]'
+      'Usage: run-linux-cli-launch-contract-docker.mjs --appimage /path/to/synapse-lab-linux.AppImage [--platform linux/amd64|linux/arm64]'
     )
   }
   if (commandArgs.includes('--platform') && !platform) {
@@ -177,18 +177,18 @@ function stageArtifacts() {
       '-v',
       `${artifactVolume}:/artifacts`,
       '-v',
-      `${appImage}:/input/adehone-linux.AppImage:ro`,
+      `${appImage}:/input/synapse-lab-linux.AppImage:ro`,
       '--entrypoint',
       'bash',
       tag,
       '-lc',
       [
         'set -euo pipefail',
-        'cp /input/adehone-linux.AppImage /artifacts/adehone-linux.AppImage',
-        'chmod +x /artifacts/adehone-linux.AppImage',
+        'cp /input/synapse-lab-linux.AppImage /artifacts/synapse-lab-linux.AppImage',
+        'chmod +x /artifacts/synapse-lab-linux.AppImage',
         'chown -R orca:orca /artifacts',
         // Use the AppImage runtime's no-FUSE extraction path.
-        'cd /artifacts && runuser --user orca -- ./adehone-linux.AppImage --appimage-extract >/dev/null',
+        'cd /artifacts && runuser --user orca -- ./synapse-lab-linux.AppImage --appimage-extract >/dev/null',
         'test -x /artifacts/squashfs-root/resources/bin/orca-ide'
       ].join(' && ')
     ],

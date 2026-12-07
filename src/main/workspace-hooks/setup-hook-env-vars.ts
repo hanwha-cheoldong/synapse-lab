@@ -13,6 +13,8 @@ export type HookWorkspaceIdentity = {
 
 // Path-valued keys only, so WSL and posix-shell launches translate them; names are not paths.
 export const SETUP_RUNNER_PATH_ENV_KEYS = [
+  'SYNAPSE_LAB_ROOT_PATH',
+  'SYNAPSE_LAB_WORKTREE_PATH',
   'ORCA_ROOT_PATH',
   'ORCA_WORKTREE_PATH',
   'CONDUCTOR_ROOT_PATH',
@@ -31,6 +33,9 @@ export function getSetupEnvVars(
       ? identity.displayName
       : getRuntimePathBasename(worktreePath)
   return {
+    SYNAPSE_LAB_ROOT_PATH: repo.path,
+    SYNAPSE_LAB_WORKTREE_PATH: worktreePath,
+    SYNAPSE_LAB_WORKSPACE_NAME: workspaceName,
     ORCA_ROOT_PATH: repo.path,
     ORCA_WORKTREE_PATH: worktreePath,
     ORCA_WORKSPACE_NAME: workspaceName,

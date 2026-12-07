@@ -6,7 +6,7 @@ import { MACOS_DEPLOYMENT_TARGET } from '../posix/build-provider-exec.mjs'
 const repoRoot = path.resolve(import.meta.dirname, '../../../..')
 const packagePath = path.join(repoRoot, 'native', 'computer-use-macos')
 const binaryPath = path.join(packagePath, '.build', 'release', 'orca-computer-use-macos')
-const appPath = path.join(packagePath, '.build', 'release', 'Adehone Computer Use.app')
+const appPath = path.join(packagePath, '.build', 'release', 'Synapse Lab Computer Use.app')
 const appExecutablePath = path.join(appPath, 'Contents', 'MacOS', 'orca-computer-use-macos')
 const appIconPath = path.join(appPath, 'Contents', 'Resources', 'AppIcon.icns')
 const entitlementsPath = path.join(
@@ -15,8 +15,8 @@ const entitlementsPath = path.join(
   'build',
   'entitlements.computer-use.mac.plist'
 )
-const bundleId = process.env.ORCA_COMPUTER_MACOS_BUNDLE_ID ?? 'com.hanwha.adehone.computer-use'
-const displayName = 'Adehone Computer Use'
+const bundleId = process.env.ORCA_COMPUTER_MACOS_BUNDLE_ID ?? 'com.hanwha.synapselab.computer-use'
+const displayName = 'Synapse Lab Computer Use'
 const signingIdentity = resolveSigningIdentity()
 const targetTriple = 'arm64-apple-macosx'
 
@@ -156,9 +156,9 @@ function infoPlist() {
   <key>LSUIElement</key>
   <true/>
   <key>NSAccessibilityUsageDescription</key>
-  <string>Adehone Computer Use needs Accessibility permission to read and interact with app interfaces when you ask Adehone to use apps.</string>
+  <string>Synapse Lab Computer Use needs Accessibility permission to read and interact with app interfaces when you ask Synapse Lab to use apps.</string>
   <key>NSScreenCaptureUsageDescription</key>
-  <string>Adehone Computer Use needs Screen Recording permission to capture app windows when you ask Adehone to inspect your screen.</string>
+  <string>Synapse Lab Computer Use needs Screen Recording permission to capture app windows when you ask Synapse Lab to inspect your screen.</string>
 </dict>
 </plist>
 `

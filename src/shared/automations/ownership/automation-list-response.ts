@@ -20,7 +20,7 @@ export type AutomationListResponseValidation =
   | { ok: false; error: AutomationListResponseFailure }
 
 const UNSUPPORTED_HOST_SCOPE_MESSAGE =
-  'This host does not support per-host automation lists. Update the Orca server to filter by host.'
+  'This host does not support per-host automation lists. Update the Synapse Lab server to filter by host.'
 const INVALID_RESPONSE_MESSAGE = 'This host returned an automation list Orca could not read.'
 
 function isRecord(value: unknown): value is Record<string, unknown> {

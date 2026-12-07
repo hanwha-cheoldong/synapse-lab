@@ -4,10 +4,10 @@ import type {
   FeedbackGitHubIssueSubmitResult
 } from '../../../shared/feedback/feedback-submit-contract'
 import {
-  ADEHONE_GITHUB_OWNER,
-  ADEHONE_GITHUB_REPO,
+  SYNAPSE_LAB_GITHUB_OWNER,
+  SYNAPSE_LAB_GITHUB_REPO,
   buildFeedbackIssueTitle
-} from '../../../shared/feedback/adehone-feedback-issue'
+} from '../../../shared/feedback/synapse-lab-feedback-issue'
 import { stripClientEnvironmentFooter } from '../../../shared/feedback/client-environment-info'
 import { ghExecFileAsync } from '../../git/command-runner/hosted-cli/gh-exec-file'
 import { isHostCommandMissing } from '../../git/command-runner/hosted-cli/github-cli-host-fallback'
@@ -80,7 +80,7 @@ function buildFeedbackIssueBody(
   return `${feedback}\n\n### Screenshots\n\n${screenshotsSection}`
 }
 
-/** Submit feedback directly as a GitHub issue on hanwha-cheoldong/adehone via authenticated gh CLI. */
+/** Submit feedback directly as a GitHub issue on hanwha-cheoldong/synapse-lab via authenticated gh CLI. */
 export async function submitFeedbackToGitHubIssue(
   args: FeedbackGitHubIssueSubmitArgs
 ): Promise<FeedbackGitHubIssueSubmitResult> {
@@ -120,8 +120,8 @@ export async function submitFeedbackToGitHubIssue(
         bytes: Buffer.from(image.data.buffer, image.data.byteOffset, image.data.byteLength),
         resolve: async () => ({
           ownerRepo: {
-            owner: ADEHONE_GITHUB_OWNER,
-            repo: ADEHONE_GITHUB_REPO,
+            owner: SYNAPSE_LAB_GITHUB_OWNER,
+            repo: SYNAPSE_LAB_GITHUB_REPO,
             host: 'github.com'
           },
           ghOptions: {}
@@ -135,7 +135,7 @@ export async function submitFeedbackToGitHubIssue(
 
   const title = buildFeedbackIssueTitle(trimmedFeedback)
   const body = buildFeedbackIssueBody(trimmedFeedback, uploadedImages)
-  const issuesEndpoint = `repos/${ADEHONE_GITHUB_OWNER}/${ADEHONE_GITHUB_REPO}/issues`
+  const issuesEndpoint = `repos/${SYNAPSE_LAB_GITHUB_OWNER}/${SYNAPSE_LAB_GITHUB_REPO}/issues`
 
   await acquire()
   try {

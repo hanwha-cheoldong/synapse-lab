@@ -2,12 +2,12 @@ import { ECC_LICENSE_FILES } from './ecc-license'
 
 export const SKILL = `---
 name: electron-react-ui
-description: React renderer work in Adehone following its design system, with React state, effect, accessibility, and performance rules. Use when creating or changing any UI, hook, or renderer state.
+description: React renderer work in Synapse Lab following its design system, with React state, effect, accessibility, and performance rules. Use when creating or changing any UI, hook, or renderer state.
 ---
 
 # Electron React UI
 
-Repository paths are relative to the Adehone workspace.
+Repository paths are relative to the Synapse Lab workspace.
 
 ## Design System First
 Read \`docs/STYLEGUIDE.md\` before UI work, and the deep-dive documents it lists for the area you touch. Its rules are not repeated here.

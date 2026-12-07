@@ -21,7 +21,7 @@ function assertHostSupportsSignIn(
   return assertHostCapability(
     ctx,
     capability,
-    'The running Orca on this host is too old to sign in from the terminal. Update Orca on this host and try again.'
+    'The running Synapse Lab on this host is too old to sign in from the terminal. Update Synapse Lab on this host and try again.'
   )
 }
 
