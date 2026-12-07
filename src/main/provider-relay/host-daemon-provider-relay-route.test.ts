@@ -209,6 +209,7 @@ describeUnix('installHostDaemonProviderRelayRoute', () => {
       pidPath,
       launchNonce,
       startedAtMs,
+      providerSpawn: true,
       protocolVersion: PROTOCOL_VERSION
     })
     servers.push(server)
@@ -397,6 +398,7 @@ describeUnix('installHostDaemonProviderRelayRoute', () => {
       pidPath,
       launchNonce: randomUUID(),
       startedAtMs: 1_700_000_000_000,
+      providerSpawn: true,
       protocolVersion: PROTOCOL_VERSION
     })
     servers.push(server)
