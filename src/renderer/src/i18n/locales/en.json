@@ -31709,6 +31709,10 @@
           "4": "Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through `제품 기획` via `orca orchestration send --to \"bot:제품 기획\" --type question`."
         }
       },
+      "devTokenQuota": {
+        "0": "When running build, test, or lint commands, inspect or summarize only failures, key errors, and stack traces rather than dumping full logs; offload formatting, linting, and typechecks to local scripts.",
+        "1": "Reply with changed code blocks, diff summaries, and core reasons only; never reprint unchanged whole files or refactor unrelated surrounding code, and keep standing rule files concise (within 50-100 lines)."
+      },
       "synapse-lab-dev": {
         "name": "Electron development",
         "line": "Plans, builds, proves, and reviews Synapse Lab features and fixes with Electron architecture and security guides.",

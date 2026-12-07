@@ -118,6 +118,11 @@ function startThemeAndSpeech(store: Store, fallbackMs: number): void {
     startWarmupOnce()
   }, fallbackMs)
   runAfterFirstWindowShown(() => {
+    void import('../workspaces/ignores/ensure-workspace-ignores')
+      .then(({ ensureRegisteredWorkspaceIgnores }) => ensureRegisteredWorkspaceIgnores(store))
+      .catch(() => {})
+  }, fallbackMs)
+  runAfterFirstWindowShown(() => {
     void import('../claude/theme-sync/claude-code-theme-sync-schedule')
       .then(({ startClaudeCodeThemeSync }) => {
         startClaudeCodeThemeSync({

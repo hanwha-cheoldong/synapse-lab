@@ -135,6 +135,14 @@
       "wslTranscriptFsSlow": "WSL transcript files are temporarily unavailable because filesystem access is taking too long. Try again shortly or restart Synapse Lab if the issue continues."
     }
   },
+  "antigravityAccountStore": {
+    "stage": {
+      "accountValidation": "account validation",
+      "decryption": "decryption",
+      "fileAccess": "file access",
+      "jsonParsing": "JSON parsing"
+    }
+  },
   "app": {
     "recoverableError": {
       "rootDescription": "The app shell could not finish rendering. Retry to remount it, or relaunch Synapse Lab if the error persists.",
@@ -4272,6 +4280,10 @@
         "needsSetup": "No deploy-tool connector: you add the automation’s address to your deploy tool by hand.",
         "reports": "Here, after each deploy",
         "watches": "Calls from your deploy tool"
+      },
+      "devTokenQuota": {
+        "0": "When running build, test, or lint commands, inspect or summarize only failures, key errors, and stack traces rather than dumping full logs; offload formatting, linting, and typechecks to local scripts.",
+        "1": "Reply with changed code blocks, diff summaries, and core reasons only; never reprint unchanged whole files or refactor unrelated surrounding code, and keep standing rule files concise (within 50-100 lines)."
       },
       "docs-upkeep": {
         "does": "Lists docs pages that no longer match what merged, with the line that is now wrong.",

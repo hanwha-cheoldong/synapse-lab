@@ -40,6 +40,11 @@ All UI work — layout, color, typography, spacing, component selection, UX beha
 - Only use when code does not describe
 - BE CONCISE. 1 LINE if possible (why not how)
 
+## Token & Quota Efficiency
+
+- Summarize only failures, key errors, and stack traces from build/test logs rather than dumping full output.
+- Output changed code blocks, diff summaries, and core reasons only; never reprint unchanged whole files or refactor unrelated surrounding code.
+
 # First Class Citizens
 
 Every change must consider these areas:
