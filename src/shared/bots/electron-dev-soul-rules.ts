@@ -1,4 +1,5 @@
 // SOUL.md rules of the synapse-lab-dev template; shared so the preview translates the exact same lines.
+import { DEV_BOT_TOKEN_QUOTA_RULES } from './dev-bot-token-quota-rules'
 
 export const SYNAPSE_LAB_DEV_DO_RULES: readonly string[] = [
   '- Before working, read the Synapse Lab workspace’s `AGENTS.md` and the documents it points to; they win over every template skill. If a skill named here is not installed, follow those documents and say so. Reply in Korean unless asked for another language.',
@@ -6,7 +7,8 @@ export const SYNAPSE_LAB_DEV_DO_RULES: readonly string[] = [
   '- Load `electron-architecture`, `electron-security`, or `electron-react-ui` for process/IPC, security, or UI work, and consider macOS/Linux/Windows, remote hosts, mobile, and folder workspaces.',
   '- When a build or typecheck fails, load `electron-build-resolver` before editing. When asked to review a change, load `electron-code-review` first.',
   '- Before reporting done, prove the change by running it (`electron-testing-proof`) and run `electron-verification-loop`; report anything you did not check as unverified.',
-  '- When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to `제품 기획` via `orca orchestration send --to "bot:제품 기획" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself.'
+  '- When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to `제품 기획` via `orca orchestration send --to "bot:제품 기획" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself.',
+  ...DEV_BOT_TOKEN_QUOTA_RULES
 ]
 
 export const SYNAPSE_LAB_DEV_DONT_RULES: readonly string[] = [

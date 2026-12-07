@@ -13,6 +13,7 @@ import {
 import { getWorktreeMirrorDistro } from '../execution-host/project-runtime-git-options'
 import type { ProjectRuntimeResolutionStore } from '../execution-host/local-project-runtime-resolution'
 import { blockedWslDistroForPath } from '../../wsl/filesystem/wsl-unc-access-gate'
+import { ensureWorkspaceIgnores } from '../ignores/ensure-workspace-ignores'
 
 // Match create's mirror-distro resolution so root preparation cannot target a different directory.
 type WorktreeRootPreparationSettings = Pick<GlobalSettings, 'workspaceDir' | 'nestWorkspaces'> &
@@ -27,7 +28,11 @@ export async function prepareLocalWorktreeRootForRepo(
   store: Pick<WorktreeRootPreparationStore, 'getSettings' | 'getProjects'>,
   repo: Repo
 ): Promise<void> {
-  if (getRepoExecutionHostId(repo) !== LOCAL_EXECUTION_HOST_ID || isFolderRepo(repo)) {
+  if (getRepoExecutionHostId(repo) !== LOCAL_EXECUTION_HOST_ID) {
+    return
+  }
+  await ensureWorkspaceIgnores(repo.path, { executionHostId: repo.executionHostId })
+  if (isFolderRepo(repo)) {
     return
   }
 
