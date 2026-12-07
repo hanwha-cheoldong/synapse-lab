@@ -1,0 +1,44 @@
+import { useCallback, useRef, useState } from 'react'
+import { COPIED_REPO_HOOKS_TEMPLATE } from './hooks/repository-hook-settings-draft'
+
+export function useCopiedOrcaYamlTemplate(): {
+  copiedTemplate: boolean
+  setRootRef: (node: HTMLDivElement | null) => void
+  handleCopyTemplate: () => Promise<void>
+} {
+  const [copiedTemplate, setCopiedTemplate] = useState(false)
+  const resetTimerRef = useRef<number | null>(null)
+  const isMountedRef = useRef(false)
+
+  const clearResetTimer = useCallback((): void => {
+    if (resetTimerRef.current !== null) {
+      window.clearTimeout(resetTimerRef.current)
+      resetTimerRef.current = null
+    }
+  }, [])
+
+  const setRootRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      isMountedRef.current = node !== null
+      if (node === null) {
+        clearResetTimer()
+      }
+    },
+    [clearResetTimer]
+  )
+
+  const handleCopyTemplate = useCallback(async (): Promise<void> => {
+    await window.api.ui.writeClipboardText(COPIED_REPO_HOOKS_TEMPLATE)
+    if (!isMountedRef.current) {
+      return
+    }
+    clearResetTimer()
+    setCopiedTemplate(true)
+    resetTimerRef.current = window.setTimeout(() => {
+      resetTimerRef.current = null
+      setCopiedTemplate(false)
+    }, 1500)
+  }, [clearResetTimer])
+
+  return { copiedTemplate, setRootRef, handleCopyTemplate }
+}

@@ -49,6 +49,8 @@ function lineCopy(line: UpdateStatusLine, t: Translate, intlLocale: string): Lin
       return { full: t('settings.about.status.checking', 'Checking…') }
     case 'up-to-date':
       return { full: t('settings.about.status.upToDate', 'Up to date') }
+    case 'release-not-ready':
+      return { full: t('updates.releaseNotReady.title', 'No update yet') }
     case 'held': {
       const displayVersion = formatTargetDisplayVersion(line.version).fullLabel
       return {

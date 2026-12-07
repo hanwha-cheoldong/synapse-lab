@@ -12,6 +12,7 @@ import {
   parsePluginManifest,
   selectPluginManifestFilename
 } from '../../../shared/plugins/manifest/plugin-manifest'
+import { parseJsonWithoutByteOrderMark } from '../../../shared/text/byte-order-mark'
 import { PLUGIN_PANEL_CHECK_SCRIPT } from './plugin-panel-check-script'
 import { selectPluginTestNode } from './plugin-test-node'
 import { pluginTestingFiles } from './plugin-test-runner'
@@ -133,7 +134,7 @@ async function checkTargets(
     selectPluginManifestFilename((fileName) => existsSync(join(dir, fileName))) ??
     PLUGIN_MANIFEST_FILENAMES[0]
   const parsed = parsePluginManifest(
-    JSON.parse(await readFile(join(dir, manifestFileName), 'utf8'))
+    parseJsonWithoutByteOrderMark(await readFile(join(dir, manifestFileName), 'utf8'))
   )
   if (!parsed.ok) {
     return { panels: [], main: null }

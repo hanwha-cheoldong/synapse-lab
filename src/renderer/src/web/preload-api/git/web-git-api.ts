@@ -112,13 +112,14 @@ export function createGitApi(): NonNullable<Partial<PreloadApi>['git']> {
       await callWorktreeGit('git.abortMerge', worktreePath)
     },
     ...createWebGitRebaseApi(),
-    diff: async ({ worktreePath, filePath, staged, compareAgainstHead, oldPath }) => {
+    diff: async ({ worktreePath, filePath, staged, compareAgainstHead, oldPath, encoding }) => {
       const file = await resolveRuntimeFilePath(filePath, worktreePath)
       return callRuntimeResult('git.diff', {
         worktree: toRuntimeWorktreeSelector(file.worktree.id),
         filePath: file.relativePath,
         staged,
         compareAgainstHead,
+        ...(encoding ? { encoding } : {}),
         ...(oldPath ? { oldPath } : {})
       })
     },
@@ -148,22 +149,24 @@ export function createGitApi(): NonNullable<Partial<PreloadApi>['git']> {
     rebaseFromBase: async ({ worktreePath, baseRef }) => {
       return callWorktreeGit('git.rebaseFromBase', worktreePath, { baseRef })
     },
-    branchDiff: async ({ worktreePath, filePath, compare, oldPath }) => {
+    branchDiff: async ({ worktreePath, filePath, compare, oldPath, encoding }) => {
       const file = await resolveRuntimeFilePath(filePath, worktreePath)
       return callRuntimeResult('git.branchDiff', {
         worktree: toRuntimeWorktreeSelector(file.worktree.id),
         filePath: file.relativePath,
         compare,
+        ...(encoding ? { encoding } : {}),
         oldPath
       })
     },
-    commitDiff: async ({ worktreePath, filePath, commitOid, parentOid, oldPath }) => {
+    commitDiff: async ({ worktreePath, filePath, commitOid, parentOid, oldPath, encoding }) => {
       const file = await resolveRuntimeFilePath(filePath, worktreePath)
       return callRuntimeResult('git.commitDiff', {
         worktree: toRuntimeWorktreeSelector(file.worktree.id),
         filePath: file.relativePath,
         commitOid,
         parentOid,
+        ...(encoding ? { encoding } : {}),
         oldPath
       })
     },

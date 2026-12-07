@@ -4,12 +4,12 @@ import { Button } from '@/components/ui/button'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { useTranslate } from '@/i18n/use-translate'
 import {
-  readBotHostListed,
   refreshBotHost,
-  subscribeToLoadedBots,
+  subscribeToBotCatalog,
   useBotsEnabled,
   useHostBots
 } from '@/lib/bot-catalog'
+import { readBotHostListed } from '@/lib/bot-catalog-snapshot'
 import { useBotHostHas } from '@/lib/bot-host-status'
 import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
 import { BotRunsOnPicker } from '@/components/bots/BotRunsOnPicker'
@@ -76,7 +76,7 @@ function MobileBotsForm({ done, onSkip }: Props): React.JSX.Element {
   const agentSetup = useBotAgentSetup(menu, hostId)
   const templates = useBotHostHas(hostId, BOTS_TEMPLATES_RUNTIME_CAPABILITY)
   const listed = useSyncExternalStore(
-    subscribeToLoadedBots,
+    subscribeToBotCatalog,
     () => readBotHostListed(hostId),
     () => readBotHostListed(hostId)
   )

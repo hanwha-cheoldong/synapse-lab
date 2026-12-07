@@ -6,6 +6,7 @@
  */
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { parseJsonWithoutByteOrderMark } from '../../../text/byte-order-mark'
 import { createMockHost, type MockHost, type MockHostOptions } from './testing-host'
 import { mountPanel, type MountOptions } from './testing-panel'
 import {
@@ -38,7 +39,9 @@ function nearestManifest(): Record<string, unknown> | null {
   for (let dir = process.cwd(); ; dir = dirname(dir)) {
     for (const fileName of PLUGIN_MANIFEST_FILENAMES) {
       try {
-        const manifest: unknown = JSON.parse(readFileSync(join(dir, fileName), 'utf8'))
+        const manifest: unknown = parseJsonWithoutByteOrderMark(
+          readFileSync(join(dir, fileName), 'utf8')
+        )
         return isRecord(manifest) ? manifest : null
       } catch {
         // try next candidate

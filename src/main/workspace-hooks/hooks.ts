@@ -1,8 +1,9 @@
 import { parseRepoConfigFile } from '../../shared/workspace-setup/orca-yaml'
 import { lstatSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { access } from 'node:fs/promises'
+import { access, lstat, readFile } from 'node:fs/promises'
 import {
+  REPO_CONFIG_FILE_NAMES,
   selectRepoConfigFileName,
   type RepoConfigFileName
 } from '../../shared/workspace-setup/repo-config-file'
@@ -128,12 +129,39 @@ export function loadHooks(repoPath: string): OrcaHooks | null {
   }
 }
 
+/** `loadHooks` off the main thread's sync fs: a missing or unreadable file is no hooks either way. */
+export async function loadHooksAsync(repoPath: string): Promise<OrcaHooks | null> {
+  for (const fileName of REPO_CONFIG_FILE_NAMES) {
+    const path = windowsFsPath(join(repoPath, fileName))
+    try {
+      await lstat(path)
+    } catch (error) {
+      if (isDefinitiveAbsence(error)) {
+        continue
+      }
+    }
+    try {
+      return parseRepoConfigFile(await readFile(path, 'utf-8'), fileName)
+    } catch {
+      return null
+    }
+  }
+  return null
+}
+
 export function getEffectiveHooks(
   repo: WorkspaceHookOwner,
   worktreePath?: string
 ): OrcaHooks | null {
   const hooksRoot = worktreePath ?? repo.path
   return getEffectiveHooksFromConfig(repo, loadHooks(hooksRoot))
+}
+
+export async function getEffectiveHooksAsync(
+  repo: WorkspaceHookOwner,
+  worktreePath?: string
+): Promise<OrcaHooks | null> {
+  return getEffectiveHooksFromConfig(repo, await loadHooksAsync(worktreePath ?? repo.path))
 }
 
 export function getSetupCommandSource(
@@ -170,7 +198,12 @@ export function runHook(
   repo: WorkspaceHookOwner,
   hooksPath?: string,
   projectRuntime?: ProjectExecutionRuntimeResolution | HookRuntimeTarget,
-  options: { identity?: HookWorkspaceIdentity; timeoutMs?: number; hooks?: OrcaHooks } = {}
+  options: {
+    identity?: HookWorkspaceIdentity
+    timeoutMs?: number
+    hooks?: OrcaHooks
+    extraEnv?: Record<string, string>
+  } = {}
   // Failed hooks without an observed exit are unverifiable to the removal gate (#19334).
 ): Promise<{ success: boolean; output: string; exitCode?: number }> {
   const timeoutMs = options.timeoutMs ?? HOOK_TIMEOUT
@@ -195,7 +228,11 @@ export function runHook(
     // Forward unattended Git flags to WSL; keep host askpass out of the guest.
     const guardedEnv = promptGuardShellEnv(wslEnv)
     const wslCli = wslHookOrcaCliEnv()
-    const guestEnv: Record<string, string> = { ...wslCli.env, ...wslEnv }
+    const guestEnv: Record<string, string> = {
+      ...options.extraEnv,
+      ...wslCli.env,
+      ...wslEnv
+    }
     for (const [key, value] of Object.entries(guardedEnv)) {
       if (value !== undefined && (key === 'GIT_TERMINAL_PROMPT' || key === 'GCM_INTERACTIVE')) {
         guestEnv[key] = value
@@ -216,7 +253,7 @@ export function runHook(
       .catch((error: unknown) => hookSpawnFailure(error, { hookName, cwd }))
   }
 
-  const shellHookEnv: NodeJS.ProcessEnv = { ...process.env }
+  const shellHookEnv: NodeJS.ProcessEnv = { ...process.env, ...options.extraEnv }
   applyHostHookOrcaCliEnv(shellHookEnv)
   Object.assign(shellHookEnv, getSetupEnvVars(repo, cwd, options.identity))
   dropIncoherentCondaActivationEnv(shellHookEnv)
