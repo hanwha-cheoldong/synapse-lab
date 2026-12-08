@@ -492,5 +492,5 @@
       "react-doctor/no-unstable-nested-components": "off"
     }
   },
-  "synapseLabVersion": "0.1.5"
+  "synapseLabVersion": "0.1.6"
 }
