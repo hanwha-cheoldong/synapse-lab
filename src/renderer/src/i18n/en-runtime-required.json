@@ -3628,10 +3628,6 @@
       "itemNotOwner": "This work is tracked in its owner's Synapse Lab. Only the agent's owner can open it.",
       "updateNeeded": "Update Synapse Lab on {{hosts}} to open this bot here."
     },
-    "devTokenQuota": {
-      "0": "When running build, test, or lint commands, inspect or summarize only failures, key errors, and stack traces rather than dumping full logs; offload formatting, linting, and typechecks to local scripts.",
-      "1": "Reply with changed code blocks, diff summaries, and core reasons only; never reprint unchanged whole files or refactor unrelated surrounding code, and keep standing rule files concise (within 50-100 lines)."
-    },
     "errors": {
       "purposeTooLongForHost": "Synapse Lab on {{host}} takes up to 200 characters for what it's for. Shorten it, or update Synapse Lab on {{host}}."
     },

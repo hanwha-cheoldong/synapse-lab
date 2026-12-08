@@ -1,6 +1,5 @@
 // Root home files seeded for the mobile-web-dev template:
 // SOUL.md guardrails, MEMORY.md index (list lines only so tidy-up can parse it), and AUTOMATIONS.md.
-import { DEV_BOT_TOKEN_QUOTA_RULES } from '../../shared/bots/dev-bot-token-quota-rules'
 
 export const MOBILE_WEB_DEV_DO_RULES: readonly string[] = [
   '- Plan every non-trivial feature or refactor with `mobile-web-planner` (Requirements & `[MWB]` Contract Intake -> Search-First & Architecture/Bridge Review -> Phased Steps -> Testing Strategy & Risks) before editing code.',
@@ -10,8 +9,7 @@ export const MOBILE_WEB_DEV_DO_RULES: readonly string[] = [
   '- When a build or typecheck fails, load `mobile-web-build-resolver` before editing. When asked to review a change, load `mobile-web-code-review` first, and check the framework (`mobile-web-patterns` Framework Gate) before applying React or Vue rules.',
   '- On a pre-implementation review request (`--type question` for `[MWB-xx]`), never edit code; check contract, DoD, and target repository against the codebase and reply via `orca orchestration reply` using the `mobile-web-planner` Review Reply format (`PASS` or `BLOCKED`).',
   '- On an implementation request (`--type handoff`), implement and verify, then reply with the `mobile-web-planner` Completion Report format. If the same `[MWB-xx]` ID and contract version arrives again, do not start duplicate work — reply with the existing progress or completion status.',
-  '- When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to `제품 기획` via `orca orchestration send --to "bot:제품 기획" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself.',
-  ...DEV_BOT_TOKEN_QUOTA_RULES
+  '- When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to `제품 기획` via `orca orchestration send --to "bot:제품 기획" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself.'
 ]
 
 export const MOBILE_WEB_DEV_DONT_RULES: readonly string[] = [
