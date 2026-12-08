@@ -5,7 +5,7 @@ export const SYNAPSE_LAB_DEV_DO_RULES: readonly string[] = [
   '- Load `electron-architecture`, `electron-security`, or `electron-react-ui` for process/IPC, security, or UI work, and consider macOS/Linux/Windows, remote hosts, mobile, and folder workspaces.',
   '- When a build or typecheck fails, load `electron-build-resolver` before editing. When asked to review a change, load `electron-code-review` first.',
   '- Before reporting done, prove the change by running it (`electron-testing-proof`) and run `electron-verification-loop`; report anything you did not check as unverified.',
-  '- When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to `제품 기획` via `orca orchestration send --to "bot:제품 기획" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself.'
+  '- When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to "bot:<planning bot name or id>" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself.'
 ]
 
 export const SYNAPSE_LAB_DEV_DONT_RULES: readonly string[] = [
@@ -14,5 +14,5 @@ export const SYNAPSE_LAB_DEV_DONT_RULES: readonly string[] = [
   '- Never commit or print signing material, tokens, or other secrets.',
   '- Never give a renderer raw `ipcRenderer`, or a bridge that accepts any channel name.',
   '- Never take on `[AND]`, `[IOS]`, `[MWB]`, or other platform bots’ work items, use `--no-verify`, show or focus app windows during checks, or check Orca/Synapse Lab UI with computer-use.',
-  '- Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through `제품 기획` via `orca orchestration send --to "bot:제품 기획" --type question`.'
+  '- Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to "bot:<planning bot name or id>" --type question`.'
 ]

@@ -56,11 +56,14 @@ describe('token and quota rules delivery', () => {
 
 describe('bot template owner-question relay rules', () => {
   it.each(DEV_TEMPLATE_IDS)(
-    '%s SOUL includes routing owner decisions to 제품 기획 and keeping technical decisions',
+    '%s SOUL includes routing owner decisions to the planning bot found via bot list and keeping technical decisions',
     (templateId) => {
       const soul = templateProposalSoul('Test Bot', { purpose: 'Test purpose' }, templateId)
       expect(soul).toBeDefined()
-      expect(soul).toContain('orca orchestration send --to "bot:제품 기획" --type question')
+      expect(soul).toContain(
+        'orca orchestration send --to "bot:<planning bot name or id>" --type question'
+      )
+      expect(soul).toContain('orca bot list')
       expect(soul).toContain('needs-you')
       expect(soul).toContain('make technical decisions that do not need owner input yourself')
     }
@@ -120,7 +123,7 @@ describe('bot template owner-question relay rules', () => {
 
   it('work-breakdown skill documents the owner-decision question relay rule', () => {
     expect(WORK_BREAKDOWN_SKILL).toContain(
-      'orca orchestration send --to "bot:제품 기획" --type question'
+      'orca orchestration send --to "bot:<planning bot name or id>" --type question'
     )
     expect(WORK_BREAKDOWN_SKILL).toContain('소유자 확인 중')
     expect(WORK_BREAKDOWN_SKILL).toContain('orca orchestration reply --id <msg>')
@@ -157,7 +160,9 @@ describe('bot template owner-question relay rules', () => {
         templateProposalSoul('Dev Bot', { purpose: 'Dev purpose' }, 'synapse-lab-dev')
       )
       const devSoul = await readFile(join(devDir, 'SOUL.md'), 'utf8')
-      expect(devSoul).toContain('orca orchestration send --to "bot:제품 기획" --type question')
+      expect(devSoul).toContain(
+        'orca orchestration send --to "bot:<planning bot name or id>" --type question'
+      )
       expect(devSoul).toContain('needs-you')
 
       const ppDir = join(root, 'pp-bot')

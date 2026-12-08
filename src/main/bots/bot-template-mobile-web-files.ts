@@ -9,7 +9,7 @@ export const MOBILE_WEB_DEV_DO_RULES: readonly string[] = [
   '- When a build or typecheck fails, load `mobile-web-build-resolver` before editing. When asked to review a change, load `mobile-web-code-review` first, and check the framework (`mobile-web-patterns` Framework Gate) before applying React or Vue rules.',
   '- On a pre-implementation review request (`--type question` for `[MWB-xx]`), never edit code; check contract, DoD, and target repository against the codebase and reply via `orca orchestration reply` using the `mobile-web-planner` Review Reply format (`PASS` or `BLOCKED`).',
   '- On an implementation request (`--type handoff`), implement and verify, then reply with the `mobile-web-planner` Completion Report format. If the same `[MWB-xx]` ID and contract version arrives again, do not start duplicate work — reply with the existing progress or completion status.',
-  '- When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to `제품 기획` via `orca orchestration send --to "bot:제품 기획" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself.'
+  '- When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to "bot:<planning bot name or id>" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself.'
 ]
 
 export const MOBILE_WEB_DEV_DONT_RULES: readonly string[] = [
@@ -18,7 +18,7 @@ export const MOBILE_WEB_DEV_DONT_RULES: readonly string[] = [
   '- Never inject untrusted strings into `innerHTML`/`dangerouslySetInnerHTML`, use `postMessage(..., "*")` without `event.origin` checks, or store sensitive tokens in `localStorage`.',
   '- Never upgrade framework/bundler major versions or relax CSP/CORS/cookie security headers without explicit owner approval.',
   '- Never commit `.env*` secrets, API tokens, or private keys to Git, or expose them in client bundles/logs.',
-  '- Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through `제품 기획` via `orca orchestration send --to "bot:제품 기획" --type question`.'
+  '- Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to "bot:<planning bot name or id>" --type question`.'
 ]
 
 export const MOBILE_WEB_DEV_MEMORY_SEED = `# Memory
