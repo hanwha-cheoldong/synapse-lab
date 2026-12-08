@@ -1,4 +1,4 @@
-export const SYNAPSE_LAB_VERSION = '0.1.6'
+export const SYNAPSE_LAB_VERSION = '0.1.7'
 
 // Legacy 2-part `0.1` prefix from pre-SemVer builds normalizes to 3-part SemVer `0.1.0` for other builds.
 const LEGACY_TWO_PART_PREFIX = /^0\.1-(\d+\.\d+\.\d+.*)$/
