@@ -16,10 +16,28 @@ describe('token and quota rules delivery', () => {
     'inspect or summarize only failures, key errors, and stack traces',
     'keep standing rule files concise (within 50-100 lines)'
   ]
+  const bot = (templateId: string): Bot => ({
+    id: 'bot-1',
+    name: 'Test Bot',
+    hostId: 'local',
+    folder: 'test-bot',
+    folderWorkspaceId: 'fw-1',
+    agent: 'claude',
+    avatar: null,
+    paused: false,
+    permissionMode: 'ask',
+    notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },
+    members: [],
+    slack: null,
+    chatSessionId: null,
+    linear: null,
+    github: null,
+    createdAt: 1,
+    updatedAt: 1,
+    templateId
+  })
   const agentsMd = (templateId: string) =>
-    generatedBotHomeFiles({ name: 'Test Bot', templateId } as Bot).find(
-      (file) => file.path === 'AGENTS.md'
-    )?.text ?? ''
+    generatedBotHomeFiles(bot(templateId)).find((file) => file.path === 'AGENTS.md')?.text ?? ''
 
   it.each(DEV_TEMPLATE_IDS)('%s keeps the rules out of SOUL.md and in AGENTS.md', (templateId) => {
     const soul = templateProposalSoul('Test Bot', { purpose: 'Test purpose' }, templateId)
