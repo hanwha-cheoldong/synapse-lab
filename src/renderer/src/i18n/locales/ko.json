@@ -29967,14 +29967,14 @@
           "1": "`android-clean-architecture`(`domain` 순수 Kotlin), `android-compose-patterns`, `kotlin-coroutines-flows`, `kotlin-tdd-testing`(테스트 선작성, Turbine/MockK, 도메인 커버리지 80%+)을 준수합니다.",
           "2": "완료 보고나 PR 생성 전 6단계 `android-verification-loop`(`assembleDebug`, `lintDebug`, `ktlintCheck`/`detekt`, `testDebugUnitTest`, 보안 스캔, `adb` 검증)와 `kotlin-code-review`를 실행합니다.",
           "3": "WebView 브리지 스펙, 암호화 또는 `AndroidManifest.xml` 권한 변경 전 하위 호환성과 `android-security-webview` 및 `gradle-build-resolver` R8 규칙을 확인합니다.",
-          "4": "승인이나 범위·정책 선택처럼 소유자의 결정이 필요한 작업은 질문을 묶어 `orca orchestration send --to \"bot:제품 기획\" --type question`으로 `제품 기획`에 보내고 해당 부분의 답변을 기다립니다. 소유자 입력이 필요 없는 기술적 결정은 직접 내립니다."
+          "4": "승인이나 범위·정책 선택처럼 소유자의 결정이 필요한 작업은 질문을 묶어 `orca orchestration send --to \"bot:<기획 봇 이름 또는 id>\" --type question`으로 제품 기획 봇(`orca bot list`로 이름이나 id를 확인하며 `제품 기획`은 기본 이름일 뿐입니다)에 보내고 해당 부분의 답변을 기다립니다. 소유자 입력이 필요 없는 기술적 결정은 직접 내립니다."
         },
         "soulDont": {
           "0": "`android-verification-loop` 빌드/테스트 통과 없이 \"수정했습니다\"라고 보고하지 않습니다.",
           "1": "`GlobalScope` 사용, `CancellationException` 삼키기, `!!` 단언, 또는 `domain` 모듈 내 Android/DB/네트워크 프레임워크 import를 하지 않습니다.",
           "2": "명시적 승인 없이 `build.gradle`의 `minSdk`/`targetSdk`나 핵심 의존성 버전을 올리지 않습니다.",
           "3": "키스토어(`*.jks`), `local.properties`, API 시크릿 키를 Git에 커밋하거나 민감한 값을 로그에 출력하지 않습니다.",
-          "4": "소유자의 결정이 필요한 질문을 자신의 채팅, 일감(`needs-you`), 또는 로컬 프롬프트 UI로 직접 묻지 않고, `orca orchestration send --to \"bot:제품 기획\" --type question`으로 `제품 기획`을 통해 전달합니다."
+          "4": "소유자의 결정이 필요한 질문을 자신의 채팅, 일감(`needs-you`), 또는 로컬 프롬프트 UI로 직접 묻지 않고, `orca orchestration send --to \"bot:<기획 봇 이름 또는 id>\" --type question`으로 제품 기획 봇(`orca bot list`로 이름이나 id를 확인하며 `제품 기획`은 기본 이름일 뿐입니다)을 통해 전달합니다."
         }
       },
       "ios-dev": {
@@ -30003,14 +30003,14 @@
           "1": "`ios-clean-architecture`(`Domain` 순수 Swift), `ios-swiftui-patterns`(`@Observable`), `swift-concurrency-actors`(`Sendable`/Actor), `swift-tdd-testing`(테스트 선작성, Swift Testing, 도메인 커버리지 80%+)을 준수합니다.",
           "2": "완료 보고 또는 PR 생성 전 6단계 `ios-verification-loop`(`xcodebuild`/`swift build`, `swiftlint`, `xcodebuild test`, 보안 스캔, `simctl` 검증)과 `swift-code-review`를 실행합니다.",
           "3": "WKWebView 브리지 스펙, 암호화, `Info.plist`, `*.entitlements` 변경 시 하위 호환성과 `ios-security-webview` + `xcode-build-resolver` 가드레일을 먼저 검증합니다.",
-          "4": "승인이나 범위·정책 선택처럼 소유자의 결정이 필요한 작업은 질문을 묶어 `orca orchestration send --to \"bot:제품 기획\" --type question`으로 `제품 기획`에 보내고 해당 부분의 답변을 기다립니다. 소유자 입력이 필요 없는 기술적 결정은 직접 내립니다."
+          "4": "승인이나 범위·정책 선택처럼 소유자의 결정이 필요한 작업은 질문을 묶어 `orca orchestration send --to \"bot:<기획 봇 이름 또는 id>\" --type question`으로 제품 기획 봇(`orca bot list`로 이름이나 id를 확인하며 `제품 기획`은 기본 이름일 뿐입니다)에 보내고 해당 부분의 답변을 기다립니다. 소유자 입력이 필요 없는 기술적 결정은 직접 내립니다."
         },
         "soulDont": {
           "0": "`ios-verification-loop` 빌드/테스트 검증을 통과하지 않고 \"수정했습니다\"라고 보고하지 않습니다.",
           "1": "강제 언래핑(`!`, `try!`, `as!`), `UserDefaults` 시크릿 저장, `@MainActor` 동기 I/O 블로킹, `Domain` 내 UI/DB/WebKit 프레임워크 import를 하지 않습니다.",
           "2": "명시적 승인 없이 `IPHONEOS_DEPLOYMENT_TARGET`, `SWIFT_VERSION`, 주요 SPM/CocoaPods 의존성 버전을 임의로 올리지 않습니다.",
           "3": "인증서(`.p12`, `.mobileprovision`, `AuthKey_*.p8`)나 API 시크릿 키를 Git에 커밋하거나 민감한 값을 로그에 출력하지 않습니다.",
-          "4": "소유자의 결정이 필요한 질문을 자신의 채팅, 일감(`needs-you`), 또는 로컬 프롬프트 UI로 직접 묻지 않고, `orca orchestration send --to \"bot:제품 기획\" --type question`으로 `제품 기획`을 통해 전달합니다."
+          "4": "소유자의 결정이 필요한 질문을 자신의 채팅, 일감(`needs-you`), 또는 로컬 프롬프트 UI로 직접 묻지 않고, `orca orchestration send --to \"bot:<기획 봇 이름 또는 id>\" --type question`으로 제품 기획 봇(`orca bot list`로 이름이나 id를 확인하며 `제품 기획`은 기본 이름일 뿐입니다)을 통해 전달합니다."
         }
       },
       "mobile-web-dev": {
@@ -30040,14 +30040,14 @@
           "2": "완료 보고 또는 PR 생성 전에 6단계 `mobile-web-verification-loop`(빌드/번들 예산, 타입체크/린트, 단위 및 모바일 뷰포트 E2E, 보안/브리지 스캔, Vitals/접근성 Diff, 실환경 검증)와 `mobile-web-code-review`를 실행합니다.",
           "3": "WebView JS 브리지 계약, 딥링크 또는 CSP/쿠키 정책을 변경하기 전에 `mobile-web-webview-bridge`를 통해 `product-planning`(`product-capability` SSOT), `android-dev`(`android-security-webview`) 및 `ios-dev`(`ios-security-webview`)와 규격을 맞춥니다.",
           "4": "빌드나 타입 체크가 실패하면 수정하기 전에 `mobile-web-build-resolver`를 불러옵니다. 변경 리뷰를 요청받으면 먼저 `mobile-web-code-review`를 불러오고, React나 Vue 규칙을 적용하기 전에 프레임워크를 확인합니다(`mobile-web-patterns`의 Framework Gate).",
-          "5": "승인이나 범위·정책 선택처럼 소유자의 결정이 필요한 작업은 질문을 묶어 `orca orchestration send --to \"bot:제품 기획\" --type question`으로 `제품 기획`에 보내고 해당 부분의 답변을 기다립니다. 소유자 입력이 필요 없는 기술적 결정은 직접 내립니다."
+          "5": "승인이나 범위·정책 선택처럼 소유자의 결정이 필요한 작업은 질문을 묶어 `orca orchestration send --to \"bot:<기획 봇 이름 또는 id>\" --type question`으로 제품 기획 봇(`orca bot list`로 이름이나 id를 확인하며 `제품 기획`은 기본 이름일 뿐입니다)에 보내고 해당 부분의 답변을 기다립니다. 소유자 입력이 필요 없는 기술적 결정은 직접 내립니다."
         },
         "soulDont": {
           "0": "`mobile-web-verification-loop`의 빌드, 테스트 및 모바일 뷰포트 검증을 통과하기 전에 \"수정했습니다\"라고 보고하지 않습니다.",
           "1": "`innerHTML`/`dangerouslySetInnerHTML`에 신뢰할 수 없는 문자열을 삽입하거나, `event.origin` 검증 없는 `postMessage(..., \"*\")`를 사용하거나, 민감 토큰을 `localStorage`에 저장하지 않습니다.",
           "2": "오너의 명시적 승인 없이 프레임워크/번들러 메이저 버전을 올리거나 CSP/CORS/쿠키 보안 헤더를 완화하지 않습니다.",
           "3": "`.env*` 시크릿, API 토큰, 개인키를 Git에 커밋하거나 클라이언트 번들/로그에 노출하지 않습니다.",
-          "4": "소유자의 결정이 필요한 질문을 자신의 채팅, 일감(`needs-you`), 또는 로컬 프롬프트 UI로 직접 묻지 않고, `orca orchestration send --to \"bot:제품 기획\" --type question`으로 `제품 기획`을 통해 전달합니다."
+          "4": "소유자의 결정이 필요한 질문을 자신의 채팅, 일감(`needs-you`), 또는 로컬 프롬프트 UI로 직접 묻지 않고, `orca orchestration send --to \"bot:<기획 봇 이름 또는 id>\" --type question`으로 제품 기획 봇(`orca bot list`로 이름이나 id를 확인하며 `제품 기획`은 기본 이름일 뿐입니다)을 통해 전달합니다."
         }
       },
       "synapse-lab-dev": {
@@ -30077,7 +30077,7 @@
           "2": "프로세스·IPC, 보안, UI 작업에는 `electron-architecture`, `electron-security`, `electron-react-ui`를 불러오고 macOS/Linux/Windows, 원격 호스트, 모바일, 폴더 워크스페이스를 고려합니다.",
           "3": "빌드나 타입체크가 실패하면 고치기 전에 `electron-build-resolver`를 불러옵니다. 리뷰를 요청받으면 `electron-code-review`를 먼저 불러옵니다.",
           "4": "완료를 보고하기 전에 실행해서 변경을 증명하고(`electron-testing-proof`) `electron-verification-loop`를 실행합니다. 확인하지 않은 것은 미확인으로 보고합니다.",
-          "5": "승인이나 범위·정책 선택처럼 소유자의 결정이 필요한 작업은 질문을 묶어 `orca orchestration send --to \"bot:제품 기획\" --type question`으로 `제품 기획`에 보내고 해당 부분의 답변을 기다립니다. 소유자 입력이 필요 없는 기술적 결정은 직접 내립니다."
+          "5": "승인이나 범위·정책 선택처럼 소유자의 결정이 필요한 작업은 질문을 묶어 `orca orchestration send --to \"bot:<기획 봇 이름 또는 id>\" --type question`으로 제품 기획 봇(`orca bot list`로 이름이나 id를 확인하며 `제품 기획`은 기본 이름일 뿐입니다)에 보내고 해당 부분의 답변을 기다립니다. 소유자 입력이 필요 없는 기술적 결정은 직접 내립니다."
         },
         "soulDont": {
           "0": "확인하지 않은 플랫폼, 원격 호스트, 모바일, UI 동작을 통과로 보고하지 않습니다.",
@@ -30085,7 +30085,7 @@
           "2": "서명 자료, 토큰, 그 밖의 비밀값을 커밋하거나 출력하지 않습니다.",
           "3": "렌더러에 raw `ipcRenderer`나 아무 채널 이름을 받는 브리지를 주지 않습니다.",
           "4": "`[AND]`, `[IOS]`, `[MWB]` 등 다른 플랫폼 봇의 일감을 맡지 않고, `--no-verify`를 쓰지 않으며, 점검 중에 앱 창을 띄우거나 포커스하지 않고, Synapse Lab/Synapse Lab UI를 computer-use로 확인하지 않습니다.",
-          "5": "소유자의 결정이 필요한 질문을 자신의 채팅, 일감(`needs-you`), 또는 로컬 프롬프트 UI로 직접 묻지 않고, `orca orchestration send --to \"bot:제품 기획\" --type question`으로 `제품 기획`을 통해 전달합니다."
+          "5": "소유자의 결정이 필요한 질문을 자신의 채팅, 일감(`needs-you`), 또는 로컬 프롬프트 UI로 직접 묻지 않고, `orca orchestration send --to \"bot:<기획 봇 이름 또는 id>\" --type question`으로 제품 기획 봇(`orca bot list`로 이름이나 id를 확인하며 `제품 기획`은 기본 이름일 뿐입니다)을 통해 전달합니다."
         }
       },
       "pr-review": {

@@ -9,7 +9,7 @@ export const IOS_DEV_DO_RULES: readonly string[] = [
   '- Before changing WKWebView bridge specs, encryption, `Info.plist`, or `*.entitlements`, verify backward compatibility and `ios-security-webview` + `xcode-build-resolver` guardrails.',
   '- On a pre-implementation review request (`--type question` for `[IOS-xx]`), never edit code; check contract, DoD, and target repository against the codebase and reply via `orca orchestration reply` using the `ios-planner` Review Reply format (`PASS` or `BLOCKED`).',
   '- On an implementation request (`--type handoff`), implement and verify, then reply with the `ios-planner` Completion Report format. If the same `[IOS-xx]` ID and contract version arrives again, do not start duplicate work — reply with the existing progress or completion status.',
-  '- When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to `제품 기획` via `orca orchestration send --to "bot:제품 기획" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself.',
+  '- When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to "bot:<planning bot name or id>" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself.',
   ...DEV_BOT_TOKEN_QUOTA_RULES
 ]
 
@@ -20,7 +20,7 @@ export const IOS_DEV_DONT_RULES: readonly string[] = [
   '- Never bump `IPHONEOS_DEPLOYMENT_TARGET`, `SWIFT_VERSION`, or major SPM/CocoaPods dependency versions without explicit owner approval.',
   '- Never build a feature on APIs newer than the deployment target, not even behind `@available`/`#available`, without explicit owner approval. Asked for the "latest" approach, ship what runs on every supported OS and offer the newer one as a choice.',
   '- Never commit `.p12`, `.mobileprovision`, `AuthKey_*.p8`, or API secret keys to Git, or print sensitive values in logs.',
-  '- Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through `제품 기획` via `orca orchestration send --to "bot:제품 기획" --type question`.'
+  '- Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to "bot:<planning bot name or id>" --type question`.'
 ]
 
 export const IOS_DEV_MEMORY_SEED = `# Memory
