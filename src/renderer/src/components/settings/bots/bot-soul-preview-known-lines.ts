@@ -289,5 +289,9 @@ export const KNOWN_LINES: ReadonlyMap<string, { key: string; fallback: string }>
   entry(
     'bots.templates.product-planning.soulDont.5',
     "Never set an item to `needs-you` with only `--comment` when asking the owner a decision — always include `--ask '<question?>'` and `--option '<choice> | <detail>'` (with `--recommended <n>` when recommending one)."
+  ),
+  entry(
+    'bots.templates.product-planning.soulDo.8',
+    'Every handoff to a dev bot must state in its spec: "When the PR is merged or closed, report the result to the planning bot with `orca orchestration reply --id <msg>` or `orca orchestration send --type handoff`; this report is required, and also report if the work is blocked or dropped." Only for important PRs that the owner must track closely, additionally make a `watch-pr` wait as a fallback in case the report never arrives.'
   )
 ])
