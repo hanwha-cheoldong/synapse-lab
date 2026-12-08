@@ -12,7 +12,7 @@ import type { GlobalSettings } from '../../../../../shared/settings/global-setti
 type SettingsAnswer = { settings: Partial<GlobalSettings>; botsBlockedByTeam?: boolean }
 
 /**
- * A paired server's own "Enable bots", which every device and phone paired to it follows; null
+ * A paired server's own "Enable CoBots", which every device and phone paired to it follows; null
  * until read. Turning it changes the server's setting, not this computer's.
  */
 export function useServerBotsEnabled(
@@ -62,7 +62,7 @@ export function useServerBotsEnabled(
         await refreshBotHost(hostId)
       } catch (error) {
         toast.error(
-          t('settings.bots.serverEnableFailed', 'Couldn’t change bots on {{host}}.', {
+          t('settings.bots.serverEnableFailed', 'Couldn’t change CoBots on {{host}}.', {
             host: hostName
           }),
           { description: error instanceof Error ? error.message : String(error) }

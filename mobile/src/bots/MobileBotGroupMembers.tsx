@@ -74,11 +74,11 @@ export function MobileBotGroupMembers({
   const missingKey = botGroupMissing(picked.length + remote.length, name, group !== undefined)
   const missing =
     remote.length > 0 && picked.length === 0
-      ? t('bots.groups.needsLocalBot', 'This group needs at least one bot on this computer.')
+      ? t('bots.groups.needsLocalBot', 'This group needs at least one CoBot on this computer.')
       : missingKey === 'pickTwo'
-        ? t('bots.groups.pickTwo', 'Pick 2 or more bots')
+        ? t('bots.groups.pickTwo', 'Pick 2 or more CoBots')
         : missingKey === 'pickOne'
-          ? t('bots.groups.pickOne', 'Pick a bot')
+          ? t('bots.groups.pickOne', 'Pick a CoBot')
           : missingKey === 'nameIt'
             ? t('bots.groups.nameIt', 'Name the group')
             : null
@@ -230,7 +230,7 @@ export function MobileBotGroupMembers({
           <SettingsNote>
             {t(
               'bots.groups.remoteOnComputer',
-              'Add or remove bots from other computers in Orca on {{host}}.',
+              'Add or remove CoBots from other computers in Orca on {{host}}.',
               { host: hostName }
             )}
           </SettingsNote>
@@ -253,7 +253,7 @@ export function MobileBotGroupMembers({
             serverName={outdatedPeer}
             feature={t(
               'bots.groups.peerNeedsNewerOrca',
-              'Adding its bots to a group needs a newer version.'
+              'Adding its CoBots to a group needs a newer version.'
             )}
           />
         </ListGroup>

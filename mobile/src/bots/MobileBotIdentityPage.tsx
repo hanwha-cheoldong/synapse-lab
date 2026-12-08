@@ -223,7 +223,7 @@ export function MobileBotIdentityPage(props: {
         onChangeText={setName}
         maxLength={BOT_NAME_MAX_LENGTH}
         editable={!locked}
-        accessibilityLabel={t('bots.picture.nameLabel', 'Bot name')}
+        accessibilityLabel={t('bots.picture.nameLabel', 'CoBot name')}
         returnKeyType="done"
         onSubmitEditing={() => void done()}
       />
@@ -300,7 +300,7 @@ export function MobileBotIdentityPage(props: {
       </ListGroup>
       {bot.slack ? (
         <SettingsNote>
-          {t('bots.picture.slackToo', 'Changes your bot’s picture in Slack too.')}
+          {t('bots.picture.slackToo', 'Changes your CoBot’s picture in Slack too.')}
         </SettingsNote>
       ) : null}
     </>

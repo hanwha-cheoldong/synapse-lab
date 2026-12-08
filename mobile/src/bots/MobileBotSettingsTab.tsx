@@ -239,7 +239,7 @@ export function MobileBotSettingsTab(props: {
                   { host: props.hostName }
                 )
           }
-          confirmLabel={t('bots.settings.deleteConfirm', 'Delete bot')}
+          confirmLabel={t('bots.settings.deleteConfirm', 'Delete CoBot')}
           destructive
           onCancel={() => setDeleting(false)}
           onConfirm={() => props.client && void deleteBot(props.client)}

@@ -100,8 +100,8 @@ export const BOT_ACCESS_COPY = {
   fixAskDone: 'New conversations start in Ask for approval.',
   undo: 'Undo',
   separateBot:
-    'A separate bot for the team gets its own permission, Google switch and tools. It still runs on {{computer}} as you.',
-  newBot: 'New bot…'
+    'A separate CoBot for the team gets its own permission, Google switch and tools. It still runs on {{computer}} as you.',
+  newBot: 'New CoBot…'
 } as const
 
 export type BotAccessCopyId = keyof typeof BOT_ACCESS_COPY

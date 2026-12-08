@@ -90,7 +90,7 @@ export function buildHostBotSections(inputs: HostBotSectionInputs): HostBotSecti
     ).forEach((identity) => listedIdentities.add(identity))
     unlisted(
       LOCAL_EXECUTION_HOST_ID,
-      t('bots.list.offEnd', 'Bots are off on {{host}}.', { host: local.hostLabel }),
+      t('bots.list.offEnd', 'CoBots are off on {{host}}.', { host: local.hostLabel }),
       false
     )
     // A search shows only what matches, so its line waits.
@@ -124,7 +124,7 @@ export function buildHostBotSections(inputs: HostBotSectionInputs): HostBotSecti
     if (listing.kind === 'update-needed') {
       unlisted(
         listing.hostId,
-        t('bots.list.updateToSee', 'Update Orca on {{host}} to see its bots.', { host }),
+        t('bots.list.updateToSee', 'Update Orca on {{host}} to see its CoBots.', { host }),
         true
       )
       continue
@@ -132,7 +132,7 @@ export function buildHostBotSections(inputs: HostBotSectionInputs): HostBotSecti
     if (listing.kind === 'read-failed') {
       unlisted(
         listing.hostId,
-        t('bots.list.readFailed', 'Couldn’t load the bots on {{host}}.', { host }),
+        t('bots.list.readFailed', 'Couldn’t load the CoBots on {{host}}.', { host }),
         false
       )
       continue
@@ -141,7 +141,7 @@ export function buildHostBotSections(inputs: HostBotSectionInputs): HostBotSecti
       // Its bots aren't listed until it connects, and their homes don't show as folders meanwhile.
       unlisted(
         listing.hostId,
-        t('bots.list.cantReach', 'Can’t reach {{host}}. Its bots show when it’s back.', {
+        t('bots.list.cantReach', 'Can’t reach {{host}}. Its CoBots show when it’s back.', {
           host
         }),
         true
@@ -184,7 +184,7 @@ export function buildHostBotSections(inputs: HostBotSectionInputs): HostBotSecti
       : []
     : [
         ...(total === 0 && newBotHostId
-          ? [{ key: 'no-bots', text: t('bots.list.noBotsYet', 'No bots yet.') }]
+          ? [{ key: 'no-bots', text: t('bots.list.noBotsYet', 'No CoBots yet.') }]
           : []),
         ...endLines
       ]
@@ -233,7 +233,7 @@ function botsSection(
   const { lines, botPreview = [], ...rest } = parts
   return {
     key: BOTS_GROUP_KEY,
-    title: t('bots.section.title', 'Bots'),
+    title: t('bots.section.title', 'CoBots'),
     ...rest,
     ...(lines.length > 0 ? { endLines: lines } : {}),
     botPreview

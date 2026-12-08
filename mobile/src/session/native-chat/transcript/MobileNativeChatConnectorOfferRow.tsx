@@ -63,22 +63,22 @@ function connectorDescription(t: Translate, source: ConnectorOfferSource): strin
     case 'slack':
       return t(
         'bots.connectorOffer.slack',
-        'Chat with the bot from Slack channels and direct messages.'
+        'Chat with the CoBot from Slack channels and direct messages.'
       )
     case 'google':
       return t(
         'bots.connectorOffer.google',
-        'Let the bot work in your Gmail, Calendar and Drive, and start automations on new mail.'
+        'Let the CoBot work in your Gmail, Calendar and Drive, and start automations on new mail.'
       )
     case 'linear':
       return t(
         'bots.connectorOffer.linear',
-        'Hand the bot issues by @mentioning or assigning it, and start automations on Linear events.'
+        'Hand the CoBot issues by @mentioning or assigning it, and start automations on Linear events.'
       )
     case 'github':
       return t(
         'bots.connectorOffer.github',
-        'Hand the bot work by @mentioning it, and start automations on GitHub events.'
+        'Hand the CoBot work by @mentioning it, and start automations on GitHub events.'
       )
   }
 }

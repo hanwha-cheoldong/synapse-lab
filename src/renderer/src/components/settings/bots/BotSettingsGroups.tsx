@@ -139,9 +139,9 @@ function connectorSummary(
     return translate('settings.bots.slackConnected', 'Connected')
   }
   return id === 'linear'
-    ? translate('settings.bots.noLinearBots', 'No bots on Linear yet')
+    ? translate('settings.bots.noLinearBots', 'No CoBots on Linear yet')
     : id === 'github'
-      ? translate('settings.bots.noGitHubBots', 'No bots on GitHub yet')
+      ? translate('settings.bots.noGitHubBots', 'No CoBots on GitHub yet')
       : id === 'google'
         ? translate('settings.bots.googleNotConnected', 'Not connected yet')
         : translate('settings.bots.noSlackWorkspaces', 'No Slack workspaces yet')
@@ -160,10 +160,14 @@ function ComputerConnectors({ computer }: { computer: BotSettingsComputer }): Re
         title={t('settings.bots.connectors', 'Connectors')}
         description={
           computer.local
-            ? t('settings.bots.connectorsDescription', 'Where people can reach your bots.')
-            : t('settings.bots.connectorsOnHost', 'Where people can reach the bots on {{host}}.', {
-                host: computer.name
-              })
+            ? t('settings.bots.connectorsDescription', 'Where people can reach your CoBots.')
+            : t(
+                'settings.bots.connectorsOnHost',
+                'Where people can reach the CoBots on {{host}}.',
+                {
+                  host: computer.name
+                }
+              )
         }
       />
       {computer.local ? null : (
@@ -198,7 +202,7 @@ function ComputerBots({ computer }: { computer: BotSettingsComputer }): React.JS
     return null
   }
   return (
-    <SettingsInsetGroup title={t('settings.bots.title', 'Bots')}>
+    <SettingsInsetGroup title={t('settings.bots.title', 'CoBots')}>
       {bots.map((bot) => (
         <SettingsInsetRow
           key={bot.id}
@@ -228,13 +232,13 @@ function ServerEnableRow({
   const { enabled, blocked, set } = useServerBotsEnabled(hostId, host)
   return (
     <SettingsSwitchRow
-      label={t('settings.bots.enableOnHost', 'Enable bots on {{host}}', { host })}
+      label={t('settings.bots.enableOnHost', 'Enable CoBots on {{host}}', { host })}
       description={
         blocked
-          ? t('settings.bots.teamDisabled', 'Bots are turned off by your team.')
+          ? t('settings.bots.teamDisabled', 'CoBots are turned off by your team.')
           : t(
               'settings.bots.enableOnHostDescription',
-              'Lets {{host}}’s bots take messages and run automations, for every device paired to it. Turning this off hides them everywhere; their folders, memory and chats stay on {{host}}.',
+              'Lets {{host}}’s CoBots take messages and run automations, for every device paired to it. Turning this off hides them everywhere; their folders, memory and chats stay on {{host}}.',
               { host }
             )
       }
@@ -270,7 +274,7 @@ function ServerGroup({ computer }: { computer: BotSettingsComputer }): React.JSX
         title={host}
         detail={t(
           'settings.bots.group.updateNeeded',
-          'Update Orca on {{host}} to manage its bots here',
+          'Update Orca on {{host}} to manage its CoBots here',
           {
             host
           }
@@ -310,7 +314,7 @@ function LiveServerGroup({ computer }: { computer: BotSettingsComputer }): React
         computer={computer}
         description={t(
           'settings.bots.composioKeyOnHost',
-          'One key for every bot on {{host}}, for the apps you connect at Composio. Your app sign-ins are held by Composio.',
+          'One key for every CoBot on {{host}}, for the apps you connect at Composio. Your app sign-ins are held by Composio.',
           { host }
         )}
       />
@@ -396,7 +400,7 @@ function LocalGroup({ computer }: { computer: BotSettingsComputer }): React.JSX.
         computer={computer}
         description={t(
           'settings.bots.composioKeyDescription',
-          'One key for every bot on this computer, for the apps you connect at Composio. Your app sign-ins are held by Composio.'
+          'One key for every CoBot on this computer, for the apps you connect at Composio. Your app sign-ins are held by Composio.'
         )}
       />
     </SettingsGroup>

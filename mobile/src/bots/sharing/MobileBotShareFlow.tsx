@@ -199,7 +199,7 @@ export function MobileBotShareFlow(props: ShareFlowProps) {
           ? pageTitle(nav.at(-2)!)
           : props.sharingOffered
             ? t('bots.share.shareCopy', 'Send a copy…')
-            : t('bots.share.shareBot', 'Share bot…')
+            : t('bots.share.shareBot', 'Share CoBot…')
       return (
         <>
           <SheetHeader
@@ -234,7 +234,7 @@ export function MobileBotShareFlow(props: ShareFlowProps) {
     const done = phase.kind === 'done'
     return (
       <>
-        <SheetHeader title={t('bots.share.title', 'Share bot')} onBack={props.onBack} />
+        <SheetHeader title={t('bots.share.title', 'Share CoBot')} onBack={props.onBack} />
         {props.banner}
         <MobileBotShareHero
           avatar={props.avatar}
@@ -279,7 +279,7 @@ export function MobileBotShareFlow(props: ShareFlowProps) {
                         ? null
                         : upToDate
                           ? t('bots.share.upToDate', 'Up to date')
-                          : t('bots.share.changedSince', 'Bot changed since')
+                          : t('bots.share.changedSince', 'CoBot changed since')
                     ]
                       .filter(Boolean)
                       .join(' · ')

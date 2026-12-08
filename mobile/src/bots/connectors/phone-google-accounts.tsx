@@ -148,13 +148,13 @@ export function GoogleDisconnectConfirm(props: {
         revoke
           ? t(
               'bots.google.disconnect.revokeNote',
-              'Bots stop using this account here, and Google cancels Orca’s access everywhere it was allowed.'
+              'CoBots stop using this account here, and Google cancels Orca’s access everywhere it was allowed.'
             )
           : accounts.length > 1
-            ? t('bots.google.disconnect.removeOneNote', 'Bots stop using this account here.')
+            ? t('bots.google.disconnect.removeOneNote', 'CoBots stop using this account here.')
             : t(
                 'bots.google.disconnect.removeNote',
-                'Bots stop using this account here. Bot settings stay, so Connect Google turns it back on.'
+                'CoBots stop using this account here. CoBot settings stay, so Connect Google turns it back on.'
               ),
         promoted
       ])}

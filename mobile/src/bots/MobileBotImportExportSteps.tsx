@@ -36,7 +36,7 @@ export function MobileBotImportExportSteps(props: {
         <SettingsNote>
           {t(
             'bots.import.noneFoundNote',
-            'No bots found in OpenClaw (~/.openclaw), Hermes (~/.hermes) or OpenBot.'
+            'No CoBots found in OpenClaw (~/.openclaw), Hermes (~/.hermes) or OpenBot.'
           )}
         </SettingsNote>
       ) : null}
@@ -44,7 +44,7 @@ export function MobileBotImportExportSteps(props: {
         <ListRow
           key="send"
           leading={<ListStepMark n={1} done={copied} />}
-          title={t('bots.import.sendStep', 'Send your old bot this message')}
+          title={t('bots.import.sendStep', 'Send your old CoBot this message')}
           wrapTitle
         />
         <ListRow

@@ -145,7 +145,7 @@ function writeServers(
         current ? undefined : { url, grant: 0, record: { resource: url } }
       )
       if (!entry) {
-        throw new Error('The bot’s tool credentials changed in another Synapse Lab. Try again.')
+        throw new Error('The CoBot’s tool credentials changed in another Synapse Lab. Try again.')
       }
       created.push(id)
     }

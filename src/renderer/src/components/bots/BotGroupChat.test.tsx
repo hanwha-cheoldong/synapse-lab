@@ -30,7 +30,7 @@ const threadGroup: BotGroup = {
 const bots: readonly Bot[] = [
   {
     id: 'bot-a',
-    name: 'Release bot',
+    name: 'Release CoBot',
     hostId: 'local',
     folder: 'release-bot',
     folderWorkspaceId: 'w-a',

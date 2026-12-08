@@ -25,7 +25,7 @@ export function botCreateMenuActions(input: {
   const { t } = input
   return [
     {
-      label: t('bots.section.newBot', 'New bot'),
+      label: t('bots.section.newBot', 'New CoBot'),
       icon: BotIcon,
       closeBeforePress: true,
       onPress: input.onNewBot

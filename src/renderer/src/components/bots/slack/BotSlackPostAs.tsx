@@ -167,7 +167,7 @@ export function BotSlackPostAs({
         <PopoverContent align="start" className="w-72">
           <div
             role="radiogroup"
-            aria-label={t('bots.slack.postAs.caption', 'In this bot’s Slack threads')}
+            aria-label={t('bots.slack.postAs.caption', 'In this CoBot’s Slack threads')}
             className="flex flex-col gap-1"
           >
             {(['person', 'computer'] as const).map((choice) => (

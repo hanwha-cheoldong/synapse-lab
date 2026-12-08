@@ -255,7 +255,7 @@ const FEATURE_TIP_DIALOG_TITLES = [
   // The Orca Bots tip auto-advances, and its shown page's title names the dialog.
   'Your AI teammate',
   'Its work, in one list',
-  'Bots work together'
+  'CoBots work together'
 ]
 
 async function dismissKnownOverlays(page) {

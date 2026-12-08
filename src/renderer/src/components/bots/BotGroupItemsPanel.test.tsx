@@ -29,11 +29,11 @@ const group: BotGroup = {
 }
 const planned = makeTestBotItem(1, {
   status: 'planned',
-  owner: { botId: 'a', name: 'Release bot' },
+  owner: { botId: 'a', name: 'Release CoBot' },
   chat: { kind: 'chat', id: 'room-a', title: 'Release crew' }
 })
-const first = { id: 'a', name: 'Release bot', hostId: 'local', avatar: null, paused: true }
-const second = { ...first, id: 'b', name: 'Docs bot' }
+const first = { id: 'a', name: 'Release CoBot', hostId: 'local', avatar: null, paused: true }
+const second = { ...first, id: 'b', name: 'Docs CoBot' }
 let members = [first, second]
 let outside = 0
 let capturedFilter: BotItemFilter | undefined

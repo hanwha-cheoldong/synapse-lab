@@ -58,7 +58,7 @@ export function MobileHomeBotsBottomBar(props: {
       <BottomSearchBar
         value={props.query}
         onChangeText={props.onQueryChange}
-        placeholder={t('home.bots.search', 'Search bots')}
+        placeholder={t('home.bots.search', 'Search CoBots')}
         // The tab bar under it already keeps clear of the home indicator.
         bottomInset={0}
         leading={{
@@ -97,7 +97,7 @@ export function MobileHomeBotsBottomBar(props: {
           />
           <SwitchRow
             label={t('home.bots.filterPaused', 'Paused')}
-            accessibilityLabel={t('home.bots.filterPausedLabel', 'Show paused bots')}
+            accessibilityLabel={t('home.bots.filterPausedLabel', 'Show paused CoBots')}
             value={props.filter.showPaused}
             onChange={(showPaused) => props.onFilterChange({ ...props.filter, showPaused })}
           />

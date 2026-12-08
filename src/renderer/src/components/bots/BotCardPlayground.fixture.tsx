@@ -51,7 +51,7 @@ const releaseBot: Bot = {
 const localBot: Bot = {
   ...releaseBot,
   id: 'docs',
-  name: 'Docs bot',
+  name: 'Docs CoBot',
   folder: 'docs-bot',
   folderWorkspaceId: 'fw-docs',
   avatar: mascotAvatar('H1'),

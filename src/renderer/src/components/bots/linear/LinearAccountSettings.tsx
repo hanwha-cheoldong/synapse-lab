@@ -37,7 +37,7 @@ function DefaultBotPicker({
   const onLinear = useHostBots(hostId).filter(
     (bot) => bot.linear?.workspaceId === workspace.workspaceId
   )
-  const label = t('bots.linear.account.defaultBot', 'Default bot for my requests')
+  const label = t('bots.linear.account.defaultBot', 'Default CoBot for my requests')
   // The default is the account's, so it may be a bot another of the owner's computers hosts.
   const elsewhere =
     workspace.defaultBotId && !onLinear.some((bot) => bot.id === workspace.defaultBotId)
@@ -62,7 +62,7 @@ function DefaultBotPicker({
       </SelectTrigger>
       <SelectContent>
         <SelectItem value={ASK_EACH_TIME}>
-          {t('bots.linear.account.askEachTime', 'Ask which bot')}
+          {t('bots.linear.account.askEachTime', 'Ask which CoBot')}
         </SelectItem>
         {onLinear.map((bot) => (
           <SelectItem key={bot.id} value={bot.id}>
@@ -71,7 +71,7 @@ function DefaultBotPicker({
         ))}
         {elsewhere ? (
           <SelectItem value={elsewhere}>
-            {t('bots.linear.account.otherComputer', 'A bot on another computer')}
+            {t('bots.linear.account.otherComputer', 'A CoBot on another computer')}
           </SelectItem>
         ) : null}
       </SelectContent>
@@ -119,7 +119,7 @@ export function LinearAccountSettings({
         hostName
           ? t(
               'bots.linear.account.descriptionOnHost',
-              'The Linear user {{host}}’s bots act as and are owned by. {{host}} keeps its sign-in.',
+              'The Linear user {{host}}’s CoBots act as and are owned by. {{host}} keeps its sign-in.',
               { host: hostName }
             )
           : t(
@@ -194,7 +194,7 @@ export function LinearAccountSettings({
             )
           : t(
               'bots.linear.account.linkHelp',
-              'To link your Linear account, or move it here from another Orca account, connect Linear from a bot’s Connectors.'
+              'To link your Linear account, or move it here from another Orca account, connect Linear from a CoBot’s Connectors.'
             )}
       </p>
     </section>

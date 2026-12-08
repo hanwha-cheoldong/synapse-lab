@@ -132,7 +132,7 @@ export function useBotGroupComposerTransport({
             accepted: false,
             error: t(
               'bots.groups.useEachBotSNativeSessionForCommands',
-              'Use each bot’s native session for commands.'
+              'Use each CoBot’s native session for commands.'
             )
           }
         : { handled: false, accepted: false, error: null },

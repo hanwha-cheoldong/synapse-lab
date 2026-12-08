@@ -45,7 +45,10 @@ export const BOT_TEMPLATES_RELEASES: readonly BotTemplate[] = [
     schedules: [],
     events: [],
     skills: ['release-notes-style'],
-    example: ['Draft for 1.5: 4 new, 9 fixed, 2 changed.', 'Biggest change: bots can share skills.']
+    example: [
+      'Draft for 1.5: 4 new, 9 fixed, 2 changed.',
+      'Biggest change: CoBots can share skills.'
+    ]
   },
   {
     id: 'ci-failures',

@@ -42,7 +42,7 @@ function ownBot(id: string, name: string, mascot: BotMascotId, createdAt: number
   }
 }
 
-const OWN = [ownBot('docs', 'Docs bot', 'D1', 2_000), ownBot('triage', 'Triage bot', 'K2', 1_000)]
+const OWN = [ownBot('docs', 'Docs CoBot', 'D1', 2_000), ownBot('triage', 'Triage bot', 'K2', 1_000)]
 
 const REQUEST: SharedBotRequestView = {
   shareId: 'share-release',

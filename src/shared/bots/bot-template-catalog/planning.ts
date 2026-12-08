@@ -75,7 +75,7 @@ export const BOT_TEMPLATES_PLANNING: readonly BotTemplate[] = [
     events: [],
     skills: ['spec-format'],
     example: [
-      'Draft: “Bot sharing v2”. 3 decisions, 2 open questions.',
+      'Draft: “CoBot sharing v2”. 3 decisions, 2 open questions.',
       'Saved to your Drive as a doc.'
     ]
   },

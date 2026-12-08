@@ -103,22 +103,26 @@ export function WorkspaceHandToBotSheet({
     <View>
       <SheetHeader
         titleAboveActions
-        title={t('bots.handToBot.title', 'Hand {{name}} to a bot', { name })}
+        title={t('bots.handToBot.title', 'Hand {{name}} to a CoBot', { name })}
         subtitle={
           count === 0
             ? t('bots.handToBot.noAgents', 'It has no agents running.')
             : count === 1
-              ? t('bots.handToBot.oneAgent', 'Its agent keeps running and works for the bot.')
-              : t('bots.handToBot.agents', 'Its {{n}} agents keep running and work for the bot.', {
-                  n: count
-                })
+              ? t('bots.handToBot.oneAgent', 'Its agent keeps running and works for the CoBot.')
+              : t(
+                  'bots.handToBot.agents',
+                  'Its {{n}} agents keep running and work for the CoBot.',
+                  {
+                    n: count
+                  }
+                )
         }
         leading={{ label: t('common.cancel', 'Cancel'), onPress: onClose, disabled: busy }}
       />
       <ScrollView style={styles.bots}>
         <ListGroup>
           <ListRow
-            title={t('bots.handToBot.newBot', 'New bot…')}
+            title={t('bots.handToBot.newBot', 'New CoBot…')}
             subtitle={t('bots.handToBot.newBotNote', 'Set one up for this workspace')}
             leading={
               <View style={styles.newTile}>

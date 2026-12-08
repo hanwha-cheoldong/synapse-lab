@@ -192,7 +192,7 @@ function NewBotForm(props: NewBotSheetProps) {
         return
       }
       setError(
-        error instanceof Error ? error.message : t('bots.new.failed', 'Couldn’t create the bot')
+        error instanceof Error ? error.message : t('bots.new.failed', 'Couldn’t create the CoBot')
       )
     } finally {
       setCreating(false)
@@ -315,7 +315,7 @@ function NewBotForm(props: NewBotSheetProps) {
         onAfterClose={props.onAfterClose}
       >
         <SheetHeader
-          title={t('bots.new.title', 'New bot')}
+          title={t('bots.new.title', 'New CoBot')}
           {...(proposal || !choosesComputer
             ? {
                 subtitle: proposal
@@ -341,7 +341,7 @@ function NewBotForm(props: NewBotSheetProps) {
             key="name"
             value={name}
             onChangeText={setName}
-            placeholder={t('bots.new.namePlaceholder', 'Name your bot')}
+            placeholder={t('bots.new.namePlaceholder', 'Name your CoBot')}
             maxLength={BOT_NAME_MAX_LENGTH}
             autoFocus
             autoCorrect={false}
@@ -389,10 +389,10 @@ function NewBotForm(props: NewBotSheetProps) {
                   ? {
                       subtitle:
                         nudge.count === 1
-                          ? t('bots.import.nudgeOne', 'We found a bot in {{app}}.', {
+                          ? t('bots.import.nudgeOne', 'We found a CoBot in {{app}}.', {
                               app: nudge.label
                             })
-                          : t('bots.import.nudgeMany', 'We found {{count}} bots in {{app}}.', {
+                          : t('bots.import.nudgeMany', 'We found {{count}} CoBots in {{app}}.', {
                               count: nudge.count,
                               app: nudge.label
                             })

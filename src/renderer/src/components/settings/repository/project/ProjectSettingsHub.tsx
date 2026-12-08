@@ -143,7 +143,7 @@ export function ProjectSettingsHub({
           title={t('settings.project.hub.contextGroup', 'Project context')}
           description={t(
             'settings.project.hub.contextGroupDesc',
-            'Code, secrets, MCP servers, and setup hooks provided to workspaces, bots, and sandboxes.'
+            'Code, secrets, MCP servers, and setup hooks provided to workspaces, CoBots, and sandboxes.'
           )}
         >
           {project ? (

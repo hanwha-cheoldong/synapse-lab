@@ -4,7 +4,7 @@ import type { Bot } from '../../../../../shared/bot-types'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 
 export function botTargetLabel(name: string): string {
-  return translate('automations.botTarget.option', 'Bot · {{name}}', { name })
+  return translate('automations.botTarget.option', 'CoBot · {{name}}', { name })
 }
 
 /** What an automation runs in: its bot, or its project. */
@@ -18,7 +18,7 @@ export function automationTargetLabel(
     const bot = bots.find((entry) => entry.id === botId)
     return bot
       ? botTargetLabel(bot.name)
-      : translate('automations.botTarget.deletedBot', 'Deleted bot')
+      : translate('automations.botTarget.deletedBot', 'Deleted CoBot')
   }
   return (
     repo?.displayName ??

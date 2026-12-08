@@ -134,7 +134,7 @@ describe('bots.offer.answer', () => {
     expect(sends).toHaveLength(1)
     expect(sends[0]?.body.blocks).toEqual([{ type: 'text', text: 'Dismiss' }])
 
-    for (const text of ['Create bot', 'Accept', 'Import 1 item']) {
+    for (const text of ['Create CoBot', 'Accept', 'Import 1 item']) {
       await expect(
         BOT_OFFER_ANSWER_METHOD.handler({ botId: 'b1', sessionId: 'chat-1', text }, teammate)
       ).rejects.toThrow('Only the owner can accept offer cards.')

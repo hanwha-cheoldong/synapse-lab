@@ -81,7 +81,7 @@ export function AutomationListFilterPills({
     <>
       {filter.bot ? (
         <RailPageFilterPill
-          label={t('auto.components.automations.AutomationListFilterMenu.bot', 'Bot')}
+          label={t('auto.components.automations.AutomationListFilterMenu.bot', 'CoBot')}
           value={filter.bot.name}
           onClear={() => onChange({ ...filter, bot: null })}
           removeLabel={removeBotFilterLabel(filter.bot.name)}

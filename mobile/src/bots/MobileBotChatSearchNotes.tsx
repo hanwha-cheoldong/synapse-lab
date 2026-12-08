@@ -26,7 +26,7 @@ export function MobileBotChatSearchNotes({
       {view.searchFailed && retry ? (
         <View style={styles.failed}>
           <Text style={styles.failedText}>
-            {t('bots.chats.searchFailed', "Couldn't search this bot's chats.")}
+            {t('bots.chats.searchFailed', "Couldn't search this CoBot's chats.")}
           </Text>
           <MobileBotTextButton label={t('bots.chats.searchRetry', 'Try again')} onPress={retry} />
         </View>

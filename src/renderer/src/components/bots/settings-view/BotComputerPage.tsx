@@ -61,7 +61,7 @@ export function BotComputerPage({
         host
           ? t(
               'bots.settingsView.computerOnHostFoot',
-              'Its connectors, tools and files live on {{host}}. Settings for all of {{host}}’s bots are in Settings › Bots.',
+              'Its connectors, tools and files live on {{host}}. Settings for all of {{host}}’s CoBots are in Settings › CoBots.',
               { host }
             )
           : t(
@@ -77,7 +77,7 @@ export function BotComputerPage({
           host
             ? t(
                 'bots.settingsView.pairedServer',
-                'Paired server · runs this bot’s chats, tools and automations'
+                'Paired server · runs this CoBot’s chats, tools and automations'
               )
             : t('bots.settingsView.thisComputerDetail', 'This computer')
         }

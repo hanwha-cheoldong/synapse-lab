@@ -300,7 +300,7 @@ function BotLinkResolver({
         break
       case 'unreachable':
         Alert.alert(
-          t('bots.link.botNotFound', 'Bot not found'),
+          t('bots.link.botNotFound', 'CoBot not found'),
           botLinkUnreachableLine(t, hostNames(resolution.hostIds), getUiIntlLocale())
         )
         break
@@ -309,7 +309,7 @@ function BotLinkResolver({
           Alert.alert(t('bots.link.itemNotOpened', 'Can’t open this'), botItemLinkNotOwnerLine(t))
           break
         }
-        Alert.alert(t('bots.link.botNotFound', 'Bot not found'), botLinkMissingLine(t))
+        Alert.alert(t('bots.link.botNotFound', 'CoBot not found'), botLinkMissingLine(t))
     }
     onDone()
   }, [

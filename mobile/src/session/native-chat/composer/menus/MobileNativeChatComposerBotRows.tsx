@@ -77,7 +77,7 @@ export function MobileNativeChatComposerBotRow({
       return (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={t('components.native-chat.composer.backToBots', 'Back to bots')}
+          accessibilityLabel={t('components.native-chat.composer.backToBots', 'Back to CoBots')}
           style={({ pressed }) => [styles.row, styles.main, pressed && styles.pressed]}
           onPress={() => onPick(row)}
         >

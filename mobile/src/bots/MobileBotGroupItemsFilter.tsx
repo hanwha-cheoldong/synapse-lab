@@ -32,7 +32,7 @@ export function MobileBotGroupItemsFilter({
         trailing={{ label: t('common.done', 'Done'), onPress: onDone }}
       />
       <ScrollView style={styles.root} contentContainerStyle={styles.scrollContent}>
-        <SectionHeader title={t('bots.groups.items.filterBot', 'Bot')} first />
+        <SectionHeader title={t('bots.groups.items.filterBot', 'CoBot')} first />
         <ListGroup>
           {members.map((bot) => {
             const on = botIds === null || botIds.includes(bot.id)

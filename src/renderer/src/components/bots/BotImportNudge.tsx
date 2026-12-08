@@ -40,8 +40,8 @@ export function BotImportNudge({
         <AgentIcon agent={nudge.app} size={16} className="shrink-0" />
         <span className="min-w-0">
           {nudge.count === 1
-            ? t('bots.import.nudgeOne', 'We found a bot in {{app}}.', { app: nudge.label })
-            : t('bots.import.nudgeMany', 'We found {{count}} bots in {{app}}.', {
+            ? t('bots.import.nudgeOne', 'We found a CoBot in {{app}}.', { app: nudge.label })
+            : t('bots.import.nudgeMany', 'We found {{count}} CoBots in {{app}}.', {
                 count: nudge.count,
                 app: nudge.label
               })}

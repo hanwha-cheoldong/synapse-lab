@@ -60,15 +60,15 @@ export const getWorkspaceCleanupSettingsSearchParts = createLocalizedCatalog(
       botWorkspaces: {
         title: translate(
           'components.settings.workspaceCleanup.rules.botWorkspaces',
-          'Delete finished bot workspaces'
+          'Delete finished CoBot workspaces'
         ),
         description: translate(
           'components.settings.workspaceCleanup.rules.botWorkspacesDescription',
-          'Temporary workspaces a bot created, once its work is finished and nothing local would be lost.'
+          'Temporary workspaces a CoBot created, once its work is finished and nothing local would be lost.'
         ),
         keywords: [
           ...cleanupKeywords(),
-          ...translateSearchKeyword('components.settings.workspaceCleanup.search.bots', 'bots')
+          ...translateSearchKeyword('components.settings.workspaceCleanup.search.bots', 'CoBots')
         ]
       },
       merged: {

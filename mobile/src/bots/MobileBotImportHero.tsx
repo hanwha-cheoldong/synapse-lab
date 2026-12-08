@@ -46,7 +46,7 @@ export function MobileBotImportHero(props: {
           props.picture
         )}
         <Text style={styles.label} numberOfLines={1}>
-          {existing ? existing.name : t('bots.import.newBot', 'New bot')}
+          {existing ? existing.name : t('bots.import.newBot', 'New CoBot')}
         </Text>
       </View>
     </View>

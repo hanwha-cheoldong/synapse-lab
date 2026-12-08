@@ -58,7 +58,7 @@ export function MobileHomeBotsTab(props: {
   const { isWideLayout, contentMaxWidth } = useResponsiveLayout()
   const { data } = props
   const tabTitle = useMobileHomeTabTitle()
-  const title = t('home.tabs.bots', 'Bots')
+  const title = t('home.tabs.bots', 'CoBots')
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState(DEFAULT_HOME_BOTS_FILTER)
   const [barHeight, setBarHeight] = useState(0)
@@ -90,7 +90,7 @@ export function MobileHomeBotsTab(props: {
       ? [
           {
             id: 'new-bot',
-            label: t('bots.section.newBot', 'New bot'),
+            label: t('bots.section.newBot', 'New CoBot'),
             icon: Bot,
             closeBeforePress: true,
             onPress: props.onNewBot
@@ -109,6 +109,7 @@ export function MobileHomeBotsTab(props: {
         ]
       : [])
   ]
+  const newLabel = t('home.bots.new', 'New CoBot or group')
   // Home has no manual order, so Reorder… stays on the computer's page.
   const header = (
     <MobileHomeTabHeader
@@ -119,9 +120,7 @@ export function MobileHomeBotsTab(props: {
           <NavBarButton
             ref={newRef}
             icon={Plus}
-            accessibilityLabel={
-              newActions.length === 1 ? newActions[0].label : t('home.bots.new', 'New bot or group')
-            }
+            accessibilityLabel={newActions.length === 1 ? newActions[0].label : newLabel}
             active={menuOpen}
             // With one choice, + opens it straight away instead of a one-row menu.
             onPress={newActions.length === 1 ? newActions[0].onPress : () => setMenuOpen(true)}
@@ -177,8 +176,8 @@ export function MobileHomeBotsTab(props: {
         {pageTitle}
         <MobileHomeTabEmpty
           icon={Bot}
-          title={t('home.bots.noBotsTitle', 'No bots yet')}
-          message={t('home.bots.pairComputer', 'Pair a computer to see its bots here.')}
+          title={t('home.bots.noBotsTitle', 'No CoBots yet')}
+          message={t('home.bots.pairComputer', 'Pair a computer to see its CoBots here.')}
         />
       </>
     )
@@ -205,7 +204,7 @@ export function MobileHomeBotsTab(props: {
           {pageTitle}
           <HostUpdateNotice
             variant="screen"
-            feature={t('home.bots.needsNewerOrca', 'Bots need a newer version.')}
+            feature={t('home.bots.needsNewerOrca', 'CoBots need a newer version.')}
             {...homeBotsUpdateTarget(notice.entries[0])}
             bottomInset={props.bottomInset}
           />
@@ -330,7 +329,7 @@ export function homeBotsNotice(
     return emptyNotice(only, reasons, t)
   }
   const lines = [
-    ...(empty ? [{ key: 'no-bots', text: t('bots.list.noBotsYet', 'No bots yet.') }] : []),
+    ...(empty ? [{ key: 'no-bots', text: t('bots.list.noBotsYet', 'No CoBots yet.') }] : []),
     ...reasons
       .filter((entry): entry is QuietReason => entry.reason !== 'update')
       .map((entry) => ({ key: `${entry.reason}:${entry.key}`, text: endLine(entry, t) }))
@@ -361,7 +360,7 @@ function HomeBotsUpdateRows(props: { entries: readonly HomeBotsUnavailable[] }) 
         <HostUpdateNotice
           key={entry.key}
           variant="row"
-          feature={t('home.bots.needsNewerOrca', 'Bots need a newer version.')}
+          feature={t('home.bots.needsNewerOrca', 'CoBots need a newer version.')}
           {...homeBotsUpdateTarget(entry)}
         />
       ))}
@@ -375,9 +374,9 @@ function endLine(entry: QuietReason, t: Translate): string {
   const host = entry.label
   switch (entry.reason) {
     case 'off':
-      return t('bots.list.offEnd', 'Bots are off on {{host}}.', { host })
+      return t('bots.list.offEnd', 'CoBots are off on {{host}}.', { host })
     case 'unreachable':
-      return t('bots.list.cantReach', 'Can’t reach {{host}}. Its bots show when it’s back.', {
+      return t('bots.list.cantReach', 'Can’t reach {{host}}. Its CoBots show when it’s back.', {
         host
       })
   }
@@ -396,26 +395,26 @@ function emptyNotice(
   if (!one) {
     return {
       kind: 'empty',
-      title: t('home.bots.offManyTitle', 'Bots are off on your computers'),
+      title: t('home.bots.offManyTitle', 'CoBots are off on your computers'),
       message: t(
         'home.bots.offManyBody',
-        'To turn them on, open Orca on each computer and go to Settings › Bots › Enable bots.'
+        'To turn them on, open Orca on each computer and go to Settings › CoBots › Enable CoBots.'
       )
     }
   }
   return {
     kind: 'empty',
-    title: t('bots.new.botsOffOn', 'Bots are off on {{host}}', { host: one.label }),
+    title: t('bots.new.botsOffOn', 'CoBots are off on {{host}}', { host: one.label }),
     // A server's switch is in its paired computer's Settings › Bots.
     message: one.desktopLabel
       ? t(
           'home.bots.offServerBody',
-          'To turn them on, open Orca on {{desktop}} and go to Settings › Bots › Enable bots on {{host}}.',
+          'To turn them on, open Orca on {{desktop}} and go to Settings › CoBots › Enable CoBots on {{host}}.',
           { desktop: one.desktopLabel, host: one.label }
         )
       : t(
           'home.bots.offOneBody',
-          'To turn them on, open Orca on {{host}} and go to Settings › Bots › Enable bots.',
+          'To turn them on, open Orca on {{host}} and go to Settings › CoBots › Enable CoBots.',
           { host: one.label }
         )
   }

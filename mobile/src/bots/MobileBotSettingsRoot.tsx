@@ -242,7 +242,7 @@ export function MobileBotSettingsRoot(props: {
         </Section>
         <Section>
           <ListRow
-            title={t('bots.settings.deleteBot', 'Delete bot…')}
+            title={t('bots.settings.deleteBot', 'Delete CoBot…')}
             destructive
             disabled={props.locked}
             onPress={props.onDelete}

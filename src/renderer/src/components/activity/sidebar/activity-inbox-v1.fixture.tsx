@@ -91,7 +91,7 @@ function BotsHeader() {
       <SidebarSectionHeader
         title="Bots"
         sectionId="bots"
-        fold={{ collapsed: true, label: 'Expand Bots', onToggle: () => {} }}
+        fold={{ collapsed: true, label: 'Expand CoBots', onToggle: () => {} }}
         actions={
           <HeaderIcon>
             <Plus className="size-3.5" />

@@ -258,7 +258,7 @@ function ServerNotice({
   const lead = !bot
     ? t(
         'bots.host.notice.notReachingHost',
-        'Slack, Linear and GitHub aren’t reaching bots on {{host}}.',
+        'Slack, Linear and GitHub aren’t reaching CoBots on {{host}}.',
         {
           host
         }

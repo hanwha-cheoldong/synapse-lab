@@ -34,14 +34,14 @@ export function botSignInWhereText(
   if (!input.onThisComputer) {
     return t(
       'bots.firstScreen.notSignedInOnBotComputer',
-      '{{agent}} isn’t signed in on the computer running this bot.',
+      '{{agent}} isn’t signed in on the computer running this CoBot.',
       { agent }
     )
   }
   return input.windowsWithWslHost
     ? t(
         'bots.firstScreen.notSignedInOnWindows',
-        '{{agent}} isn’t signed in on Windows. Signed in inside WSL? Make the bot on your WSL host instead.',
+        '{{agent}} isn’t signed in on Windows. Signed in inside WSL? Make the CoBot on your WSL host instead.',
         { agent }
       )
     : t('bots.firstScreen.notSignedInHere', '{{agent}} isn’t signed in on this computer.', {

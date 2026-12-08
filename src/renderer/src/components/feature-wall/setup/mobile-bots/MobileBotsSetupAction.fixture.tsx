@@ -185,7 +185,7 @@ async function pick(frame: HTMLElement, ...indexes: number[]): Promise<void> {
 
 async function installAndroidAndIos(frame: HTMLElement): Promise<void> {
   await pick(frame, 0, 1)
-  button(frame, 'Install selected bots').click()
+  button(frame, 'Install selected CoBots').click()
   await settle(800)
 }
 
@@ -209,7 +209,7 @@ export const partialFailure = step({
     await settle(800)
     expectDone(frame, true)
     await pick(frame, 1)
-    button(frame, 'Install selected bots').click()
+    button(frame, 'Install selected CoBots').click()
     await settle(800)
     expectDone(frame, false)
   }
@@ -262,7 +262,7 @@ export const secondRunJoinsFirst = step({
   fault: 'slow',
   interact: async (frame) => {
     await pick(frame, 0, 1)
-    button(frame, 'Install selected bots').click()
+    button(frame, 'Install selected CoBots').click()
     await settle(200)
     expectDone(frame, false)
     button(frame, 'Installing…').click()

@@ -155,7 +155,7 @@ export async function ensureOnboardingStarterBots(
     toast.error(
       translate(
         'components.onboarding.flow.actions.starterBotsFailed',
-        'Could not finish setting up starter bots'
+        'Could not finish setting up starter CoBots'
       ),
       { description: message }
     )

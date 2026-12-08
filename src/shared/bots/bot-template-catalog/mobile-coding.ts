@@ -116,7 +116,7 @@ export const BOT_TEMPLATES_MOBILE_CODING: readonly BotTemplate[] = [
       'mobile-web-performance-pwa'
     ],
     example: [
-      'Planned [MWB-04] with mobile-web-planner, aligned 11-API WebView bridge with Android/iOS bots, and passed 6-phase verification.',
+      'Planned [MWB-04] with mobile-web-planner, aligned 11-API WebView bridge with Android/iOS CoBots, and passed 6-phase verification.',
       'Flagged 100vh keyboard clipping, missing safe-area-inset-bottom, and postMessage(*) origin bypass.'
     ]
   }

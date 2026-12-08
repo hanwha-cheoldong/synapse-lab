@@ -50,7 +50,7 @@ function Crumb({
     ? t('bots.settingsView.backToSettings', 'Back to Settings')
     : host === 'panel'
       ? t('bots.settingsView.backToItems', 'Back to Home')
-      : t('bots.settingsView.backToBots', 'Back to Bots')
+      : t('bots.settingsView.backToBots', 'Back to CoBots')
   const sep = (
     <span aria-hidden className="shrink-0 text-muted-foreground">
       /
@@ -58,7 +58,7 @@ function Crumb({
   )
   return (
     <nav
-      aria-label={t('bots.settingsView.crumb', 'Bot settings')}
+      aria-label={t('bots.settingsView.crumb', 'CoBot settings')}
       className={cn(
         'flex h-11 min-w-0 shrink-0 items-center gap-1 text-[13px]',
         host === 'panel' ? 'border-b border-border pr-2.5 pl-1.5' : null

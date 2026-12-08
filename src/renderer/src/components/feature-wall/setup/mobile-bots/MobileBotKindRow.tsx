@@ -42,12 +42,12 @@ function failureText(failure: MobileBotFailure, t: Translate): string {
     case 'designation-missing':
       return t(
         'setupGuide.mobileBots.failedChosenMissing',
-        'The bot you chose is no longer in the list. Choose again, then retry.'
+        'The CoBot you chose is no longer in the list. Choose again, then retry.'
       )
     case 'partly-made':
       return t(
         'setupGuide.mobileBots.failedPartlyMade',
-        'Install failed and left a partly made bot, {{name}}. Delete it from Bots, then retry.',
+        'Install failed and left a partly made CoBot, {{name}}. Delete it from CoBots, then retry.',
         { name: failure.botName }
       )
     case 'no-template-origin':
@@ -59,7 +59,7 @@ function failureText(failure: MobileBotFailure, t: Translate): string {
     case 'unverified':
       return t(
         'setupGuide.mobileBots.failedUnverified',
-        'Couldn’t confirm this bot in the list. Retry to check again.'
+        'Couldn’t confirm this CoBot in the list. Retry to check again.'
       )
   }
 }
@@ -112,15 +112,15 @@ export function MobileBotKindRow(props: MobileBotKindRowProps): React.JSX.Elemen
   } else if (props.listed && savedBotId && !savedBot) {
     status = t(
       'setupGuide.mobileBots.chosenMissing',
-      'The bot you chose before isn’t in this list.'
+      'The CoBot you chose before isn’t in this list.'
     )
   } else if (props.listed && savedBot && props.unavailable.has(savedBot.id)) {
     status = t(
       'setupGuide.mobileBots.chosenTaken',
-      'The bot you chose before covers another kind now.'
+      'The CoBot you chose before covers another kind now.'
     )
   } else if (props.listed && savedBot) {
-    status = t('setupGuide.mobileBots.usingChosen', 'Using your bot: {{name}}', {
+    status = t('setupGuide.mobileBots.usingChosen', 'Using your CoBot: {{name}}', {
       name: savedBot.name
     })
   }
@@ -174,7 +174,7 @@ export function MobileBotKindRow(props: MobileBotKindRowProps): React.JSX.Elemen
             onClick={props.onReleaseBot}
             aria-label={t(
               'setupGuide.mobileBots.releaseNamed',
-              'Stop using the chosen bot for {{name}}',
+              'Stop using the chosen CoBot for {{name}}',
               {
                 name
               }
@@ -196,14 +196,14 @@ export function MobileBotKindRow(props: MobileBotKindRowProps): React.JSX.Elemen
             <SelectTrigger
               size="sm"
               className="w-full max-w-sm"
-              aria-label={t('setupGuide.mobileBots.botFor', 'Bot to use for {{name}}', { name })}
+              aria-label={t('setupGuide.mobileBots.botFor', 'CoBot to use for {{name}}', { name })}
               aria-describedby={unavailableBots.length > 0 ? unavailableId : undefined}
             >
               <SelectValue />
             </SelectTrigger>
             <SelectContent position="popper" align="start">
               <SelectItem value={NEW_BOT_VALUE}>
-                {t('setupGuide.mobileBots.createNew', 'Create a new bot')}
+                {t('setupGuide.mobileBots.createNew', 'Create a new CoBot')}
               </SelectItem>
               {bots.map((bot) => {
                 const taken = props.unavailable.get(bot.id)
@@ -224,7 +224,7 @@ export function MobileBotKindRow(props: MobileBotKindRowProps): React.JSX.Elemen
           {unavailableBots.length > 0 ? (
             <div id={unavailableId} className="text-xs break-words text-muted-foreground">
               <p>
-                {t('setupGuide.mobileBots.oneKind', 'A bot covers one kind. Not available here:')}
+                {t('setupGuide.mobileBots.oneKind', 'A CoBot covers one kind. Not available here:')}
               </p>
               <ul>
                 {unavailableBots.map((bot) => {

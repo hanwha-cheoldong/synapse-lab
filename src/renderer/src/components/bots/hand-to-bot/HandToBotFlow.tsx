@@ -227,15 +227,17 @@ export function HandToBotFlow({
     >
       <DialogContent className="max-w-md sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>{t('bots.handToBot.title', 'Hand {{name}} to a bot', { name })}</DialogTitle>
+          <DialogTitle>
+            {t('bots.handToBot.title', 'Hand {{name}} to a CoBot', { name })}
+          </DialogTitle>
           <DialogDescription>
             {count === 0
               ? t('bots.handToBot.noAgents', 'It has no agents running.')
               : count === 1
-                ? t('bots.handToBot.oneAgent', 'Its agent keeps running and works for the bot.')
+                ? t('bots.handToBot.oneAgent', 'Its agent keeps running and works for the CoBot.')
                 : t(
                     'bots.handToBot.agents',
-                    'Its {{n}} agents keep running and work for the bot.',
+                    'Its {{n}} agents keep running and work for the CoBot.',
                     {
                       n: count
                     }
@@ -266,13 +268,13 @@ export function HandToBotFlow({
                     <Plus className="size-3.5" />
                   </span>
                 }
-                name={t('bots.handToBot.newBot', 'New bot…')}
+                name={t('bots.handToBot.newBot', 'New CoBot…')}
                 detail={t('bots.handToBot.newBotNote', 'Set one up for this workspace')}
                 on={false}
                 trailing={<ChevronRight className="size-4 shrink-0 text-muted-foreground" />}
               />
               <RadioGroup
-                aria-label={t('bots.handToBot.pick', 'Bots')}
+                aria-label={t('bots.handToBot.pick', 'CoBots')}
                 value={pickedKey ?? ''}
                 onValueChange={(key) => {
                   setPopped(key)

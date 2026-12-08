@@ -180,7 +180,7 @@ export function MobileBotSlackSetup(props: {
             <SettingsNote>
               {t(
                 'bots.slack.setup.prepare',
-                'Continue to set up this bot’s Slack app, then approve it in Slack.'
+                'Continue to set up this CoBot’s Slack app, then approve it in Slack.'
               )}
             </SettingsNote>
             <SettingsSection>
@@ -217,7 +217,7 @@ export function MobileBotSlackSetup(props: {
                       )
                   : t(
                       'bots.slack.token.kept',
-                      'Orca Cloud keeps this token encrypted so your next bots in this workspace can reuse it.'
+                      'Orca Cloud keeps this token encrypted so your next CoBots in this workspace can reuse it.'
                     )
               }
             >
@@ -236,7 +236,7 @@ export function MobileBotSlackSetup(props: {
               <ListRow
                 leading={<StepNumber n={2} />}
                 title={t('bots.slack.token.step2Title', 'Pick the workspace')}
-                subtitle={t('bots.slack.token.step2', 'Select the workspace for your bot.')}
+                subtitle={t('bots.slack.token.step2', 'Select the workspace for your CoBot.')}
               />
               <ListRow
                 leading={<StepNumber n={3} />}

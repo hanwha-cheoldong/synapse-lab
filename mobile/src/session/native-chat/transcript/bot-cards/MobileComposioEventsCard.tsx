@@ -220,7 +220,7 @@ export function MobileComposioEventsCard({
             )
           : t(
               'chat.botCards.composio.eventsOneAddressNote',
-              'Orca turns on {{trigger}} for your sign-in. Your Composio project’s events come to Orca at one address, and each goes to the bot it’s for.',
+              'Orca turns on {{trigger}} for your sign-in. Your Composio project’s events come to Orca at one address, and each goes to the CoBot it’s for.',
               { trigger: trigger.name }
             )
       }

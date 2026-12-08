@@ -53,11 +53,11 @@ describe('chat open failure toast', () => {
 
   it('shows a plain reason as its body line, with no details to open', () => {
     act(() =>
-      showChatOpenUnavailable({ message: "Bot's Home didn't load.", retry: () => undefined })
+      showChatOpenUnavailable({ message: "CoBot's Home didn't load.", retry: () => undefined })
     )
     act(() => vi.advanceTimersByTime(0))
 
-    expect(screen.getByText("Bot's Home didn't load.")).toBeTruthy()
+    expect(screen.getByText("CoBot's Home didn't load.")).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Show details' })).toBeNull()
     expect(screen.getByRole('button', { name: 'Retry' })).toBeTruthy()
   })

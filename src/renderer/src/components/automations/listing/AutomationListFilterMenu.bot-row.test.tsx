@@ -9,7 +9,7 @@ import { botListFilter, type AutomationListFilter } from './automation-list-view
 afterEach(cleanup)
 
 const BOT = { workspaceId: 'folder:fixture-bot', name: 'Fixture Bot', hostId: 'local' } as const
-const ROW_NAME = 'Remove Bot filter: Fixture Bot'
+const ROW_NAME = 'Remove CoBot filter: Fixture Bot'
 
 function Harness(): React.JSX.Element {
   const [filter, setFilter] = useState<AutomationListFilter>(botListFilter(BOT))

@@ -50,10 +50,10 @@ const getLocalizedFeatureWallSetupChecklistCopyById = createLocalizedCatalog(
       )
     },
     'mobile-dev-bots': {
-      name: translate('setupGuide.mobileBots.stepName', 'Set up mobile dev bots'),
+      name: translate('setupGuide.mobileBots.stepName', 'Set up mobile dev CoBots'),
       description: translate(
         'setupGuide.mobileBots.stepDescription',
-        'Pick the Android, iOS, and mobile web bots you want. Bots are created from templates; no SDK, emulator, or simulator is installed.'
+        'Pick the Android, iOS, and mobile web CoBots you want. CoBots are created from templates; no SDK, emulator, or simulator is installed.'
       )
     },
     'agent-capabilities': {

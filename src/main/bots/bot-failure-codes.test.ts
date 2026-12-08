@@ -22,7 +22,7 @@ const english = (_key: string, fallback: string, values?: Record<string, unknown
     values && Object.hasOwn(values, name) ? String(values[name]) : slot
   )
 
-describe('bot failure codes', () => {
+describe('CoBot failure codes', () => {
   it('ships every code in the desktop and phone English catalogs, word for word', () => {
     for (const catalog of [
       'src/renderer/src/i18n/locales/en.json',
@@ -41,24 +41,24 @@ describe('bot failure codes', () => {
     expect(
       new BotFailureError('toolNameTakenByAgent', { agent: 'Codex', name: 'linear' }).message
     ).toBe(
-      'Your Codex already has a tool named linear, which this bot gets too. Pick another name with --name.'
+      'Your Codex already has a tool named linear, which this CoBot gets too. Pick another name with --name.'
     )
     expect(new BotFailureError('groupImagesTooLarge', { totalMb: 70, maxMb: 64 }).message).toBe(
       'These images add up to 70 MB. A group message takes up to 64 MB.'
     )
     // A value holding a slot stays verbatim.
     expect(new BotFailureError('toolNotFound', { name: '{{name}}' }).message).toBe(
-      'This bot has no tool named {{name}}.'
+      'This CoBot has no tool named {{name}}.'
     )
   })
 
-  it('keeps the owner notices, group errors and bot run skips in their old English', () => {
+  it('keeps the owner notices, group errors and CoBot run skips in their old English', () => {
     const en = JSON.parse(readFileSync(join(ROOT, 'src/renderer/src/i18n/locales/en.json'), 'utf8'))
     expect(en.bots.notices).toEqual(BOT_OWNER_NOTICE_COPY)
     // No desktop surface (a headless host): the English the banner and push sent before.
     expect(botOwnerNoticeText('couldNotFinish', { bot: 'Ada' })).toBe("Ada couldn't finish")
     expect(botOwnerNoticeText('folderMissing', { automation: 'Triage' })).toBe(
-      '"Triage" couldn\'t start because the bot\'s folder is missing.'
+      '"Triage" couldn\'t start because the CoBot\'s folder is missing.'
     )
     expect(botOwnerNoticeText('webhookRefusals', { automation: 'Deploys', refused: 12 })).toBe(
       '"Deploys" refused 12 calls in the last 10 minutes. If you don\'t expect them, pause it.'
@@ -90,7 +90,7 @@ describe('bot failure codes', () => {
       errorParams: { bot: 'Ada' }
     })
     expect(automationRunFailure('botsOff').error).toBe(
-      'Bots are turned off in Settings, so Orca skipped this run.'
+      'CoBots are turned off in Settings, so Orca skipped this run.'
     )
   })
 
