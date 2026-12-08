@@ -54,8 +54,8 @@ export const IOS_DEV_AUTOMATIONS_DOC = `# Automations
   1. \`git fetch\` 후 현재 작업 브랜치에서 \`xcodebuild build-for-testing\`(또는 \`swift build\`), \`swiftlint\`/\`swift-format\` 실행
   2. 빌드·정적 분석 결과 및 최신 커밋 요약을 간결한 아침 상태로 보고
 
-## 2. PR 자동 검증 및 코드 리뷰 파이프라인 (PR Trigger)
-- **트리거**: 풀 리퀘스트 생성/업데이트 시
+## 2. PR 자동 검증 및 코드 리뷰 파이프라인 (요청 시 수동 실행)
+- **트리거**: 소유자가 PR 검토를 요청할 때만 실행. GitHub 이벤트로 자동 실행되지 않으며, PR 상태는 \`gh\`로 직접 확인
 - **동작**:
   1. \`ios-verification-loop\` 6단계 검증(빌드, \`swiftlint\`/\`swift-format\`, 단위 테스트, 보안 diff 스캔, \`Info.plist\`/Entitlements/WKWebView 점검) 실행
   2. \`swift-code-review\` 기준으로 심각도별(CRITICAL/HIGH/MEDIUM/LOW) 리뷰 및 PASS/FAIL 리포트 게시

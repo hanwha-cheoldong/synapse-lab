@@ -12,7 +12,7 @@ export const BOT_TEMPLATES_RELEASES: readonly BotTemplate[] = [
     watches: 'Pull requests, checks and workspaces',
     does: 'Keeps a short readiness list: failing checks, pull requests waiting for review, open blockers.',
     reports: 'Here, weekday mornings',
-    connectors: ['github'],
+    connectors: [],
     schedules: [
       {
         id: 'readiness-list',
@@ -41,7 +41,7 @@ export const BOT_TEMPLATES_RELEASES: readonly BotTemplate[] = [
     watches: 'Pull requests merged since the last release',
     does: 'Drafts release notes for users in three groups: new, fixed, changed.',
     reports: 'Here, when you ask',
-    connectors: ['github'],
+    connectors: [],
     schedules: [],
     events: [],
     skills: ['release-notes-style'],
@@ -57,8 +57,8 @@ export const BOT_TEMPLATES_RELEASES: readonly BotTemplate[] = [
     mascot: 'G1',
     watches: 'Check runs in the repos you pick',
     does: 'Tells flaky checks from real failures, explains each failure, and keeps a list of flaky checks.',
-    reports: 'Here, Mondays at 9 AM and when a check fails',
-    connectors: ['github'],
+    reports: 'Here, Mondays at 9 AM and when you ask',
+    connectors: [],
     schedules: [
       {
         id: 'flaky-list',
@@ -69,19 +69,8 @@ export const BOT_TEMPLATES_RELEASES: readonly BotTemplate[] = [
           'Read the last week of check runs in the repos my owner picked and update the list of flaky checks with the ci-failure-triage skill, worst first.'
       }
     ],
-    events: [
-      {
-        id: 'check-failed',
-        name: 'When a check fails: say whether it’s flaky or real',
-        source: 'github',
-        event: 'ci_failed',
-        prompt:
-          'A check failed. If it isn’t on a branch my owner cares about, stop without posting. Otherwise sort it with the ci-failure-triage skill and post whether it is real, flaky or infrastructure, with the cause.'
-      }
-    ],
+    events: [],
     skills: ['ci-failure-triage'],
-    needsSetup:
-      'GitHub can’t filter failures by branch yet, so the bot looks at every failure in the repo and skips the ones that don’t matter. Each one costs a turn.',
     example: [
       '#4130 typecheck: a renamed export, two call sites missed. Fix is one commit.',
       'Flakiest this week: terminal-resize test, 4 of 30 runs.'
@@ -98,7 +87,7 @@ export const BOT_TEMPLATES_RELEASES: readonly BotTemplate[] = [
     watches: 'Calls from your deploy tool',
     does: 'Summarizes each deploy from the pull requests it shipped, and flags failed ones.',
     reports: 'Here, after each deploy',
-    connectors: ['github'],
+    connectors: [],
     schedules: [],
     events: [
       {

@@ -289,6 +289,6 @@ export const KNOWN_LINES: ReadonlyMap<string, { key: string; fallback: string }>
   ),
   entry(
     'bots.templates.product-planning.soulDo.8',
-    'Every handoff to a dev bot must state in its spec: "When the PR is merged or closed, report the result to the planning bot with `orca orchestration reply --id <msg>` or `orca orchestration send --type handoff`; this report is required, and also report if the work is blocked or dropped." Only for important PRs that the owner must track closely, additionally make a `watch-pr` wait as a fallback in case the report never arrives.'
+    'Every handoff to a dev bot must state in its spec: "When the PR is merged or closed, report the result to the planning bot with `orca orchestration reply --id <msg>` or `orca orchestration send --type handoff`; this report is required, and also report if the work is blocked or dropped." Nothing wakes me about a PR on GitHub: when my owner asks about a PR, check it with `gh` (`gh pr view`, `gh pr checks`) instead of waiting for an event.'
   )
 ])
