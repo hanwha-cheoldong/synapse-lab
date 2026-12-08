@@ -63,6 +63,17 @@ describe('bot template owner-question relay rules', () => {
     expect(PRODUCT_CAPABILITY_SKILL).toContain('present clickable options')
   })
 
+  it('product-planning SOUL requires PR merge/close reporting in handoff specs and limits watch-pr to important PRs', () => {
+    const soul = templateProposalSoul('제품 기획', { purpose: 'Test purpose' }, 'product-planning')
+    expect(soul).toBeDefined()
+    expect(soul).toContain('When the PR is merged or closed, report the result to the planning bot')
+    expect(soul).toContain(
+      'orca orchestration reply --id <msg>` or `orca orchestration send --type handoff'
+    )
+    expect(soul).toContain('blocked or dropped')
+    expect(soul).toContain('watch-pr')
+  })
+
   it('work-breakdown skill documents the owner-decision question relay rule', () => {
     expect(WORK_BREAKDOWN_SKILL).toContain(
       'orca orchestration send --to "bot:제품 기획" --type question'
