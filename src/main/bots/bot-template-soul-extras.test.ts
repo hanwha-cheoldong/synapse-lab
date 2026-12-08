@@ -3,13 +3,38 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { Bot } from '../../shared/bot-types'
-import { localBotHomeFilesystem, writeBotHome } from './bot-home'
+import { generatedBotHomeFiles, localBotHomeFilesystem, writeBotHome } from './bot-home'
 import { templateProposalSoul } from './bot-template-soul-extras'
 import { SKILL as WORK_BREAKDOWN_SKILL } from './bot-template-skills/work-breakdown'
 import { SKILL as PRD_AUTHORING_SKILL } from './bot-template-skills/prd-authoring'
 import { SKILL as PRODUCT_CAPABILITY_SKILL } from './bot-template-skills/product-capability'
 
 const DEV_TEMPLATE_IDS = ['synapse-lab-dev', 'android-dev', 'ios-dev', 'mobile-web-dev'] as const
+
+describe('token and quota rules delivery', () => {
+  const RULE_PHRASES = [
+    'inspect or summarize only failures, key errors, and stack traces',
+    'keep standing rule files concise (within 50-100 lines)'
+  ]
+  const agentsMd = (templateId: string) =>
+    generatedBotHomeFiles({ name: 'Test Bot', templateId } as Bot).find(
+      (file) => file.path === 'AGENTS.md'
+    )?.text ?? ''
+
+  it.each(DEV_TEMPLATE_IDS)('%s keeps the rules out of SOUL.md and in AGENTS.md', (templateId) => {
+    const soul = templateProposalSoul('Test Bot', { purpose: 'Test purpose' }, templateId)
+    for (const phrase of RULE_PHRASES) {
+      expect(soul).not.toContain(phrase)
+      expect(agentsMd(templateId)).toContain(phrase)
+    }
+  })
+
+  it('product-planning AGENTS.md has no token and quota rules', () => {
+    for (const phrase of RULE_PHRASES) {
+      expect(agentsMd('product-planning')).not.toContain(phrase)
+    }
+  })
+})
 
 describe('bot template owner-question relay rules', () => {
   it.each(DEV_TEMPLATE_IDS)(
