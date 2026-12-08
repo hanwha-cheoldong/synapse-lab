@@ -6256,13 +6256,7 @@
         "does": "Reviews each one and lists risky changes and missing tests, with file and line.",
         "reports": "Here, when a review is requested",
         "example1": "#4121: the retry counter is never reset, so a second outage stops retries.",
-        "example2": "No test covers the new timeout path.",
-        "events": {
-          "review-requested": {
-            "trigger": "When you’re asked to review a pull request",
-            "action": "Review it and post here"
-          }
-        }
+        "example2": "No test covers the new timeout path."
       },
       "bug-investigation": {
         "name": "Bug investigation",
@@ -6334,19 +6328,13 @@
         "firstChat": "Reviews last week’s merged pull requests in a repo you pick and lists anything that needs a second look, with file and line.",
         "watches": "Merged pull requests in the repos you pick",
         "does": "Checks them for leaked secrets, injection, missing auth and unsafe defaults.",
-        "reports": "Here, Mondays at 9 AM and when a pull request merges",
+        "reports": "Here, Mondays at 9 AM",
         "example1": "#4133 logs the full request headers, including the auth token.",
         "example2": "Nothing else this week.",
         "schedules": {
           "weekly-review": {
             "when": "Mondays at 9 AM",
             "what": "The week’s merged changes"
-          }
-        },
-        "events": {
-          "pr-merged": {
-            "trigger": "When a pull request merges",
-            "action": "Check it"
           }
         }
       },
@@ -6382,20 +6370,13 @@
         "firstChat": "Reads the last two weeks of check runs and lists the flaky ones, then explains each failing check on your open pull requests. It starts a fix only after you agree.",
         "watches": "Check runs in the repos you pick",
         "does": "Tells flaky checks from real failures, explains each failure, and keeps a list of flaky checks.",
-        "reports": "Here, Mondays at 9 AM and when a check fails",
-        "needsSetup": "GitHub can’t filter failures by branch yet, so the bot looks at every failure in the repo and skips the ones that don’t matter. Each one costs a turn.",
+        "reports": "Here, Mondays at 9 AM and when you ask",
         "example1": "#4130 typecheck: a renamed export, two call sites missed. Fix is one commit.",
         "example2": "Flakiest this week: terminal-resize test, 4 of 30 runs.",
         "schedules": {
           "flaky-list": {
             "when": "Mondays at 9 AM",
             "what": "Flaky checks"
-          }
-        },
-        "events": {
-          "check-failed": {
-            "trigger": "When a check fails",
-            "action": "Say whether it’s flaky or real"
           }
         }
       },
@@ -6470,15 +6451,9 @@
         "firstChat": "Goes through the last week of new issues in a repo you pick and proposes labels and duplicates here.",
         "watches": "New issues in the repos you pick",
         "does": "Proposes labels and duplicates, and lists missing details, for each new issue.",
-        "reports": "Here, when an issue is opened",
+        "reports": "Here, when you ask",
         "example1": "#2210: bug, windows, duplicate of #2188.",
-        "example2": "#2214 has no version or steps. Ask for them?",
-        "events": {
-          "issue-opened": {
-            "trigger": "When an issue is opened",
-            "action": "Propose labels and duplicates"
-          }
-        }
+        "example2": "#2214 has no version or steps. Ask for them?"
       },
       "briefing": {
         "name": "Project briefing",
@@ -6669,12 +6644,6 @@
             "when": "Weekdays at 9 AM",
             "what": "Daily Gradle build, lint & static analysis healthcheck"
           }
-        },
-        "events": {
-          "pr-verify": {
-            "trigger": "When a pull request is opened or updated",
-            "action": "Run 6-phase verification loop and Kotlin code review"
-          }
         }
       },
       "ios-dev": {
@@ -6690,12 +6659,6 @@
           "daily-morning-check": {
             "when": "Weekdays at 9 AM",
             "what": "Daily Xcode/Swift build, SwiftLint & static analysis healthcheck"
-          }
-        },
-        "events": {
-          "pr-verify": {
-            "trigger": "When a pull request is opened or updated",
-            "action": "Run 6-phase verification loop and Swift code review"
           }
         }
       },
@@ -6713,12 +6676,6 @@
             "when": "Weekdays at 9 AM",
             "what": "Daily build, typecheck & lint healthcheck"
           }
-        },
-        "events": {
-          "pr-verify": {
-            "trigger": "When a pull request is opened or updated",
-            "action": "Run 6-phase verification loop and mobile web code review"
-          }
         }
       },
       "synapse-lab-dev": {
@@ -6734,12 +6691,6 @@
           "daily-morning-check": {
             "when": "Weekdays at 9 AM",
             "what": "Daily Synapse Lab typecheck healthcheck"
-          }
-        },
-        "events": {
-          "pr-verify": {
-            "trigger": "When a pull request is opened or updated",
-            "action": "Verify and review it"
           }
         }
       }

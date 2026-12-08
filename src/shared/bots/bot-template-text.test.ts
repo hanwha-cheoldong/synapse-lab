@@ -83,7 +83,6 @@ describe('a template in Chinese', () => {
   it('lists its skills, automations and schedules in Chinese', () => {
     const template = BOT_TEMPLATES.find((entry) => entry.id === 'pr-review')!
     const words = botTemplatePartWords(template, tZh)
-    const own = zh.bots.templates['pr-review']
     expect(words.skills).toEqual([
       {
         skill: 'pr-review-checklist',
@@ -91,13 +90,7 @@ describe('a template in Chinese', () => {
         line: zh.bots.templateSkills.lines['pr-review-checklist']
       }
     ])
-    expect(words.events).toEqual([
-      {
-        id: 'review-requested',
-        trigger: own.events['review-requested'].trigger,
-        action: own.events['review-requested'].action
-      }
-    ])
+    expect(words.events).toEqual([])
     expect(botTemplatePartWords(standup, tZh).schedules).toEqual(
       standup.schedules.map((schedule) => ({
         id: schedule.id,

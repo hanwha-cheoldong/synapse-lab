@@ -28159,13 +28159,7 @@
         "does": "Her birini inceler; riskli değişiklikleri ve eksik testleri dosya ve satır bilgisiyle listeler.",
         "reports": "İnceleme istendiğinde, burada",
         "example1": "#4121: Yeniden deneme sayacı hiç sıfırlanmıyor; bu yüzden ikinci kesintide yeniden denemeler duruyor.",
-        "example2": "Yeni zaman aşımı durumunu kapsayan test yok.",
-        "events": {
-          "review-requested": {
-            "trigger": "Bir pull request'i incelemeniz istendiğinde",
-            "action": "İncele ve sonucu burada paylaş"
-          }
-        }
+        "example2": "Yeni zaman aşımı durumunu kapsayan test yok."
       },
       "bug-investigation": {
         "name": "Hata araştırması",
@@ -28237,19 +28231,13 @@
         "firstChat": "Seçtiğiniz repoda geçen hafta merge edilen pull request'leri inceler. Yeniden bakılması gereken yerleri dosya ve satır bilgisiyle listeler.",
         "watches": "Seçtiğiniz repolarda merge edilen pull request'ler",
         "does": "Açığa çıkmış gizli bilgileri, enjeksiyon açıklarını, eksik kimlik doğrulamasını ve güvenli olmayan varsayılanları arar.",
-        "reports": "Pazartesi günleri saat 09.00'da ve bir pull request merge edildiğinde, burada",
+        "reports": "Pazartesi günleri saat 09.00'da, burada",
         "example1": "#4133, kimlik doğrulama belirteci dahil tüm istek üst bilgilerini günlüğe yazıyor.",
         "example2": "Bu hafta başka bulgu yok.",
         "schedules": {
           "weekly-review": {
             "when": "Pazartesi günleri saat 09.00'da",
             "what": "Bu hafta merge edilen değişiklikler"
-          }
-        },
-        "events": {
-          "pr-merged": {
-            "trigger": "Bir pull request merge edildiğinde",
-            "action": "Kontrol et"
           }
         }
       },
@@ -28286,19 +28274,12 @@
         "watches": "Seçtiğiniz repolarda çalıştırılan kontroller",
         "does": "Tutarsız sonuçları gerçek hatalardan ayırır, her hatayı açıklar ve tutarsız kontrollerin listesini tutar.",
         "reports": "Pazartesi günleri saat 09.00'da ve bir kontrol başarısız olduğunda, burada",
-        "needsSetup": "GitHub hataları henüz branch'e göre filtreleyemediği için bot repodaki her hatayı inceler ve ilgisiz olanları atlar. Her hata bir tur harcar.",
         "example1": "#4130 tür denetimi: Dışa aktarılan bir ad değiştirilmiş ama kullanıldığı iki yer güncellenmemiş. Tek commit ile düzeltilebilir.",
         "example2": "Bu hafta en tutarsız test: terminal-resize, 30 çalıştırmanın 4'ünde başarısız oldu.",
         "schedules": {
           "flaky-list": {
             "when": "Pazartesi günleri saat 09.00'da",
             "what": "Tutarsız sonuç veren kontroller"
-          }
-        },
-        "events": {
-          "check-failed": {
-            "trigger": "Bir kontrol başarısız olduğunda",
-            "action": "Sonucun tutarsızlıktan mı yoksa gerçek bir hatadan mı kaynaklandığını belirt"
           }
         }
       },
@@ -28373,15 +28354,9 @@
         "firstChat": "Seçtiğiniz repoda son bir haftada açılan sorunları inceler. Etiket önerilerini ve olası yinelenen kayıtları burada gösterir.",
         "watches": "Seçtiğiniz repolardaki yeni sorunlar",
         "does": "Her yeni sorun için etiket önerir, olası yinelenen kayıtları belirtir ve eksik bilgileri listeler.",
-        "reports": "Bir sorun açıldığında, burada",
+        "reports": "İstediğinizde, burada",
         "example1": "#2210: hata, Windows, #2188 ile aynı sorun.",
-        "example2": "#2214 için sürüm ve yeniden üretme adımları belirtilmemiş. Bu bilgiler istensin mi?",
-        "events": {
-          "issue-opened": {
-            "trigger": "Bir sorun açıldığında",
-            "action": "Etiket öner ve olası yinelenen kayıtları göster"
-          }
-        }
+        "example2": "#2214 için sürüm ve yeniden üretme adımları belirtilmemiş. Bu bilgiler istensin mi?"
       },
       "briefing": {
         "name": "Proje özeti",

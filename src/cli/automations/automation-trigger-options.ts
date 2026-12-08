@@ -64,6 +64,9 @@ export function formatAutomationTriggerOptions(
     const words: Record<string, string> = EVENT_WORDS[source]
     if (bot && !heard?.includes(source)) {
       const name = CONNECTOR_SOURCE_NAMES[source]
+      if (source === 'github') {
+        return `${source}: none of these start ${bot.name}: GitHub events are not supported. Check a pull request or issue with \`gh\` when asked, or rely on its worker's merge or close report.`
+      }
       return `${source}: none of these start ${bot.name}, which has no ${name} connector (\`orca bot connectors --offer ${source}\` shows its owner a Connect card): ${AUTOMATION_EVENT_KINDS[source].map((event) => `${source}.${event}`).join(', ')}`
     }
     // GitHub's newer events and label=, and finished workflow runs, only where this bot's Orca Cloud

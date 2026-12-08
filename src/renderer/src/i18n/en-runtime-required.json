@@ -4127,12 +4127,6 @@
     "templates": {
       "android-dev": {
         "does": "Plans and implements Clean Architecture, Compose, Coroutines/Flows, TDD tests, Gradle fixes, and hardened WebView/security code.",
-        "events": {
-          "pr-verify": {
-            "action": "Run 6-phase verification loop and Kotlin code review",
-            "trigger": "When a pull request is opened or updated"
-          }
-        },
         "example1": "Planned phased Clean Architecture feature, wrote Turbine/MockK tests first, and passed 6-phase verification.",
         "example2": "Flagged domain Android import, swallowed CancellationException, and missing FLAG_SECURE on PIN screen.",
         "firstChat": "Point it at an Android workspace or give it a task. It follows structured Android workflows (planner, Clean Architecture, Jetpack Compose, Coroutines/Flows, TDD/Turbine, code review, verification loop) plus enterprise WebView/security guides.",
@@ -4227,19 +4221,12 @@
       },
       "ci-failures": {
         "does": "Tells flaky checks from real failures, explains each failure, and keeps a list of flaky checks.",
-        "events": {
-          "check-failed": {
-            "action": "Say whether it’s flaky or real",
-            "trigger": "When a check fails"
-          }
-        },
         "example1": "#4130 typecheck: a renamed export, two call sites missed. Fix is one commit.",
         "example2": "Flakiest this week: terminal-resize test, 4 of 30 runs.",
         "firstChat": "Reads the last two weeks of check runs and lists the flaky ones, then explains each failing check on your open pull requests. It starts a fix only after you agree.",
         "line": "Explains failed checks and keeps a list of flaky ones.",
         "name": "CI failures",
-        "needsSetup": "GitHub can’t filter failures by branch yet, so the bot looks at every failure in the repo and skips the ones that don’t matter. Each one costs a turn.",
-        "reports": "Here, Mondays at 9 AM and when a check fails",
+        "reports": "Here, Mondays at 9 AM and when you ask",
         "schedules": {
           "flaky-list": {
             "what": "Flaky checks",
@@ -4367,12 +4354,6 @@
       },
       "ios-dev": {
         "does": "Plans and implements Clean Architecture, SwiftUI/UIKit, Swift Concurrency/Actors, Objective-C interop, TDD tests, Xcode build fixes, and hardened WKWebView/security code.",
-        "events": {
-          "pr-verify": {
-            "action": "Run 6-phase verification loop and Swift code review",
-            "trigger": "When a pull request is opened or updated"
-          }
-        },
         "example1": "Planned phased Clean Architecture feature, wrote Swift Testing mocks first, and passed 6-phase verification.",
         "example2": "Flagged domain SwiftUI import, force-unwrap (!), and missing origin check on WKScriptMessageHandler.",
         "firstChat": "Point it at an iOS workspace or give it a task. It follows structured iOS workflows (planner, Clean Architecture, SwiftUI/UIKit, Swift Concurrency/Actors, Objective-C interop, Swift Testing TDD, code review, verification loop) plus enterprise WKWebView/security guides.",
@@ -4403,18 +4384,12 @@
       },
       "issue-triage": {
         "does": "Proposes labels and duplicates, and lists missing details, for each new issue.",
-        "events": {
-          "issue-opened": {
-            "action": "Propose labels and duplicates",
-            "trigger": "When an issue is opened"
-          }
-        },
         "example1": "#2210: bug, windows, duplicate of #2188.",
         "example2": "#2214 has no version or steps. Ask for them?",
         "firstChat": "Goes through the last week of new issues in a repo you pick and proposes labels and duplicates here.",
         "line": "Labels new issues, finds duplicates and asks for missing details.",
         "name": "GitHub issue triage",
-        "reports": "Here, when an issue is opened",
+        "reports": "Here, when you ask",
         "watches": "New issues in the repos you pick"
       },
       "meeting-prep": {
@@ -4435,12 +4410,6 @@
       },
       "mobile-web-dev": {
         "does": "Plans and implements responsive 100dvh/safe-area UI, WCAG 2.2 AA a11y, Core Web Vitals/PWA, TDD/Playwright tests, and Android/iOS WebView JS bridge clients.",
-        "events": {
-          "pr-verify": {
-            "action": "Run 6-phase verification loop and mobile web code review",
-            "trigger": "When a pull request is opened or updated"
-          }
-        },
         "example1": "Planned [MWB-04] with mobile-web-planner, aligned 11-API WebView bridge with Android/iOS bots, and passed 6-phase verification.",
         "example2": "Flagged 100vh keyboard clipping, missing safe-area-inset-bottom, and postMessage(*) origin bypass.",
         "firstChat": "Point it at a mobile web workspace or hand it a [MWB] work item from Mobile product planning. It follows structured ECC workflows (planner, web patterns, design/a11y, TDD & Playwright mobile E2E, code review, 6-phase verification loop) plus Android/iOS WebView bridge guides.",
@@ -4490,12 +4459,6 @@
       },
       "pr-review": {
         "does": "Reviews each one and lists risky changes and missing tests, with file and line.",
-        "events": {
-          "review-requested": {
-            "action": "Review it and post here",
-            "trigger": "When you’re asked to review a pull request"
-          }
-        },
         "example1": "#4121: the retry counter is never reset, so a second outage stops retries.",
         "example2": "No test covers the new timeout path.",
         "firstChat": "Asks which repos to cover, then reviews the open pull requests waiting on your review and posts its findings here, with file and line. It doesn’t comment on GitHub until you say it can.",
@@ -4527,7 +4490,7 @@
           "5": "Choose the dev bots myself from the work, what my owner’s projects cover, and what `bot list` says each bot is for; never ask my owner to pick one. When the work spans several areas (for example, both Android and iOS), hand off to every matching bot, each with its own scope and acceptance criteria. When no bot fits all or part of the work, tell my owner.",
           "6": "When receiving a question from a dev bot: (1) if already decided in the PRD, contract, or memory of owner decisions, answer the dev bot directly without asking my owner; (2) otherwise, first send a 1st interim `orca orchestration reply --id <msg>` (\"소유자 확인 중\") before ending my turn (so `question-reconcile` does not mark it unanswered), set the item to `Needs you` using `--ask '<question?>'` and `--option '<choice> | <detail>'` (plus `--recommended <n>` if recommending one, never plain `--comment` alone) for my owner on my screen, and once my owner answers, send a 2nd `orca orchestration reply --id <msg>` returning my owner’s exact answer without altering or adding to it.",
           "7": "When confirming requirements, unresolved scope, priority, or platform decisions, or product/policy choices from dev-bot reviews, ask my owner with clickable choice buttons (using the chat question tool when active, or `Needs you` with `--ask '<question?>'`, `--option '<choice> | <detail>'`, and `--recommended <n>` when recommending one — never plain `--comment` alone — when asynchronous or automated) instead of plain numbered lists; ask open-ended context or evidence questions in plain text, never invent facts to fit choices (keep unknowns `TBD` or `OPEN`), and fall back to plain text or `Needs you` where cards are unsupported.",
-          "8": "Every handoff to a dev bot must state in its spec: \"When the PR is merged or closed, report the result to the planning bot with `orca orchestration reply --id <msg>` or `orca orchestration send --type handoff`; this report is required, and also report if the work is blocked or dropped.\" Only for important PRs that the owner must track closely, additionally make a `watch-pr` wait as a fallback in case the report never arrives."
+          "8": "Every handoff to a dev bot must state in its spec: \"When the PR is merged or closed, report the result to the planning bot with `orca orchestration reply --id <msg>` or `orca orchestration send --type handoff`; this report is required, and also report if the work is blocked or dropped.\" Nothing wakes me about a PR on GitHub: when my owner asks about a PR, check it with `gh` (`gh pr view`, `gh pr checks`) instead of waiting for an event."
         },
         "soulDont": {
           "0": "Never invent requirements, user evidence, or metrics; mark unknowns as `TBD` or `OPEN`.",
@@ -4568,18 +4531,12 @@
       },
       "security-check": {
         "does": "Checks them for leaked secrets, injection, missing auth and unsafe defaults.",
-        "events": {
-          "pr-merged": {
-            "action": "Check it",
-            "trigger": "When a pull request merges"
-          }
-        },
         "example1": "#4133 logs the full request headers, including the auth token.",
         "example2": "Nothing else this week.",
         "firstChat": "Reviews last week’s merged pull requests in a repo you pick and lists anything that needs a second look, with file and line.",
         "line": "Looks at merged changes for leaked secrets and risky code.",
         "name": "Security check",
-        "reports": "Here, Mondays at 9 AM and when a pull request merges",
+        "reports": "Here, Mondays at 9 AM",
         "schedules": {
           "weekly-review": {
             "what": "The week’s merged changes",
@@ -4632,12 +4589,6 @@
       },
       "synapse-lab-dev": {
         "does": "Plans and implements Electron process, IPC, security, and React UI work, fixes build errors, and reviews changes across desktop platforms, remote hosts, mobile impact, and folder workspaces.",
-        "events": {
-          "pr-verify": {
-            "action": "Verify and review it",
-            "trigger": "When a pull request is opened or updated"
-          }
-        },
         "example1": "Reported two feasibility questions on a work item before editing, then proved each done criterion with a hidden background run; Windows and SSH: unverified.",
         "example2": "Flagged a new IPC handler with no sender check and a preload method that accepted any channel name.",
         "firstChat": "Point it at an Synapse Lab workspace or give it a task or a product planning work item. It reads the repository’s own rules first, reports feasibility problems and questions before editing, then builds, proves the change by running it, verifies, and reviews. Anything it did not check is reported as unverified.",

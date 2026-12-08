@@ -28982,19 +28982,12 @@
       },
       "ci-failures": {
         "does": "Distingue checks instáveis de falhas reais, explica cada falha e mantém uma lista dos checks instáveis.",
-        "events": {
-          "check-failed": {
-            "action": "Dizer se é instabilidade ou falha real",
-            "trigger": "Quando um check falha"
-          }
-        },
         "example1": "#4130 typecheck: uma exportação renomeada, dois pontos de chamada não atualizados. A correção é um commit.",
         "example2": "O mais instável da semana: teste de redimensionamento do terminal, 4 de 30 execuções.",
         "firstChat": "Lê as execuções de checks das últimas duas semanas e lista os instáveis, depois explica cada check com falha nos seus pull requests abertos. Só inicia uma correção depois que você concordar.",
         "line": "Explica checks com falha e mantém uma lista dos instáveis.",
         "name": "Falhas de CI",
-        "needsSetup": "O GitHub ainda não consegue filtrar falhas por branch, então o bot analisa todas as falhas do repo e ignora as que não importam. Cada uma custa um turno.",
-        "reports": "Aqui, segundas-feiras às 9h e quando um check falha",
+        "reports": "Aqui, segundas-feiras às 9h e quando você pedir",
         "schedules": {
           "flaky-list": {
             "what": "Checks instáveis",
@@ -29122,18 +29115,12 @@
       },
       "issue-triage": {
         "does": "Propõe rótulos e duplicatas, e lista os detalhes que faltam, para cada nova issue.",
-        "events": {
-          "issue-opened": {
-            "action": "Propor rótulos e duplicatas",
-            "trigger": "Quando uma issue é aberta"
-          }
-        },
         "example1": "#2210: bug, windows, duplicata de #2188.",
         "example2": "#2214 não tem versão nem passos. Pedir?",
         "firstChat": "Analisa as novas issues da última semana em um repo que você escolher e propõe rótulos e duplicatas aqui.",
         "line": "Rotula novas issues, encontra duplicatas e pede os detalhes que faltam.",
         "name": "Triagem de issues do GitHub",
-        "reports": "Aqui, quando uma issue é aberta",
+        "reports": "Aqui, quando você pedir",
         "watches": "Novas issues nos repos que você escolher"
       },
       "meeting-prep": {
@@ -29171,12 +29158,6 @@
       },
       "pr-review": {
         "does": "Revisa cada um e lista mudanças arriscadas e testes ausentes, com arquivo e linha.",
-        "events": {
-          "review-requested": {
-            "action": "Revisar e postar aqui",
-            "trigger": "Quando pedirem sua revisão em um pull request"
-          }
-        },
         "example1": "#4121: o contador de retry nunca é zerado, então uma segunda queda interrompe as novas tentativas.",
         "example2": "Nenhum teste cobre o novo caminho de timeout.",
         "firstChat": "Pergunta quais repos cobrir, depois revisa os pull requests abertos que aguardam sua revisão e publica as conclusões aqui, com arquivo e linha. Ele só comenta no GitHub quando você autorizar.",
@@ -29213,18 +29194,12 @@
       },
       "security-check": {
         "does": "Procura segredos vazados, injeção, falta de autenticação e padrões inseguros.",
-        "events": {
-          "pr-merged": {
-            "action": "Verificar",
-            "trigger": "Quando um pull request é mesclado"
-          }
-        },
         "example1": "#4133 registra os cabeçalhos completos da requisição, incluindo o token de autenticação.",
         "example2": "Nada mais esta semana.",
         "firstChat": "Revisa os pull requests mesclados na semana passada em um repo que você escolher e lista tudo o que merece uma segunda olhada, com arquivo e linha.",
         "line": "Analisa alterações mescladas em busca de segredos vazados e código arriscado.",
         "name": "Verificação de segurança",
-        "reports": "Aqui, às segundas-feiras às 9h e quando um pull request é mesclado",
+        "reports": "Aqui, às segundas-feiras às 9h",
         "schedules": {
           "weekly-review": {
             "what": "As mudanças mescladas da semana",
