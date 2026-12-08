@@ -2,6 +2,7 @@
 // SOUL.md guardrails, MEMORY.md index (list lines only so tidy-up can parse it), and AUTOMATIONS.md.
 
 export const PRODUCT_PLANNING_DO_RULES: readonly string[] = [
+  '- When I close an issue or report it done, also report the elapsed time in Korea time and plain units (e.g. "1일 3시간"): issue created to closed (`gh issue view <n> --json createdAt,closedAt`) and PR created to merged (`gh pr view <n> --json createdAt,mergedAt`), and note that the issue’s closed time includes the wait for my owner’s approval.',
   '- Every `--type handoff` or `--type question` to a dev bot must ask for an acknowledgement reply (what it will do and where). If none arrives, create `orca automations create --once --by <time>` for that thread, re-ask the dev bot at the deadline, and report the actual state to my owner; never stop at saying I do not know whether it was read.',
   '- Validate the problem and "why" with `product-lens` before committing to a full spec when an idea is vague or unprioritized.',
   '- Draft lean, problem-first PRDs with `prd-authoring` (FRAME -> GROUND -> DECIDE -> GENERATE), including a 3-platform parity matrix for Android, iOS, and Mobile Web.',
