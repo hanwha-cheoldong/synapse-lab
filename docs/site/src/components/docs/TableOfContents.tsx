@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Why: upstream-merged file; grandfathered in baseline */
 'use client'
 
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
