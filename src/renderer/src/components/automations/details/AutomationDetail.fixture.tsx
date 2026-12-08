@@ -48,6 +48,19 @@ export const neverRun = defineFixture({
   render: () => renderDetail()
 })
 
+export const missingProject = defineFixture({
+  width: 1000,
+  render: () =>
+    renderDetail({
+      runNowAvailability: {
+        canRunNow: false,
+        reason: 'missing-project',
+        message: '대상 프로젝트를 더 이상 사용할 수 없습니다.'
+      },
+      onReassignTarget: noop
+    })
+})
+
 export const healthy = defineFixture({
   width: 1000,
   render: () =>

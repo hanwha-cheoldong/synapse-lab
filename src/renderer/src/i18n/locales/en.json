@@ -20371,7 +20371,8 @@
           "createdByPluginTitle": "Plugin {{plugin}}",
           "createdByEnded": "Plugin removed or disabled; it must ask before changing this automation",
           "active": "Active",
-          "runNowStarting": "Starting…"
+          "runNowStarting": "Starting…",
+          "reassignProject": "Reassign project"
         },
         "AutomationEditorDialog": {
           "fb1896a5e7": "Cancel",
@@ -20874,7 +20875,8 @@
           "partialFailureOfHosts_other": "{{failed}} of {{count}} hosts could not be loaded"
         },
         "automationTargetAvailability": {
-          "hostMismatch": "The saved run host no longer matches this project setup."
+          "hostMismatch": "The saved run host no longer matches this project setup.",
+          "missingProject": "The target project is no longer available."
         },
         "launchSettings": {
           "needsFreshSession": "Agent launch settings require a fresh session for every run."

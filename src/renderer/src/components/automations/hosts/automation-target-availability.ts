@@ -61,7 +61,13 @@ export function getAutomationTargetAvailability(
     return unavailable('host-reselection', reselection)
   }
   if (!repo) {
-    return unavailable('missing-project', 'The target project is no longer available.')
+    return unavailable(
+      'missing-project',
+      t(
+        'auto.components.automations.automationTargetAvailability.missingProject',
+        'The target project is no longer available.'
+      )
+    )
   }
 
   if (automation.runContext) {

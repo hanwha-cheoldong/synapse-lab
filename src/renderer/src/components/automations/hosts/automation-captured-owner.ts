@@ -103,7 +103,8 @@ export function automationActionAvailability(
   if (captured.selector.kind === 'orphan') {
     const repair =
       captured.authority &&
-      captured.selector.issue === AUTOMATION_ORPHAN_ISSUES.hostReselection &&
+      (captured.selector.issue === AUTOMATION_ORPHAN_ISSUES.hostReselection ||
+        captured.selector.issue === AUTOMATION_ORPHAN_ISSUES.projectMissing) &&
       (action === 'edit' || action === 'save')
     return ORPHAN_ACTIONS.has(action) || repair
       ? { kind: 'orphan-fenced', precondition: ORPHAN_OWNER_PRECONDITION }
