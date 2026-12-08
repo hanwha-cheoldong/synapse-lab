@@ -3,13 +3,56 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { Bot } from '../../shared/bot-types'
-import { localBotHomeFilesystem, writeBotHome } from './bot-home'
+import { generatedBotHomeFiles, localBotHomeFilesystem, writeBotHome } from './bot-home'
 import { templateProposalSoul } from './bot-template-soul-extras'
 import { SKILL as WORK_BREAKDOWN_SKILL } from './bot-template-skills/work-breakdown'
 import { SKILL as PRD_AUTHORING_SKILL } from './bot-template-skills/prd-authoring'
 import { SKILL as PRODUCT_CAPABILITY_SKILL } from './bot-template-skills/product-capability'
 
 const DEV_TEMPLATE_IDS = ['synapse-lab-dev', 'android-dev', 'ios-dev', 'mobile-web-dev'] as const
+
+describe('token and quota rules delivery', () => {
+  const RULE_PHRASES = [
+    'inspect or summarize only failures, key errors, and stack traces',
+    'keep standing rule files concise (within 50-100 lines)'
+  ]
+  const bot = (templateId: string): Bot => ({
+    id: 'bot-1',
+    name: 'Test Bot',
+    hostId: 'local',
+    folder: 'test-bot',
+    folderWorkspaceId: 'fw-1',
+    agent: 'claude',
+    avatar: null,
+    paused: false,
+    permissionMode: 'ask',
+    notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },
+    members: [],
+    slack: null,
+    chatSessionId: null,
+    linear: null,
+    github: null,
+    createdAt: 1,
+    updatedAt: 1,
+    templateId
+  })
+  const agentsMd = (templateId: string) =>
+    generatedBotHomeFiles(bot(templateId)).find((file) => file.path === 'AGENTS.md')?.text ?? ''
+
+  it.each(DEV_TEMPLATE_IDS)('%s keeps the rules out of SOUL.md and in AGENTS.md', (templateId) => {
+    const soul = templateProposalSoul('Test Bot', { purpose: 'Test purpose' }, templateId)
+    for (const phrase of RULE_PHRASES) {
+      expect(soul).not.toContain(phrase)
+      expect(agentsMd(templateId)).toContain(phrase)
+    }
+  })
+
+  it('product-planning AGENTS.md has no token and quota rules', () => {
+    for (const phrase of RULE_PHRASES) {
+      expect(agentsMd('product-planning')).not.toContain(phrase)
+    }
+  })
+})
 
 describe('bot template owner-question relay rules', () => {
   it.each(DEV_TEMPLATE_IDS)(
@@ -66,7 +109,7 @@ describe('bot template owner-question relay rules', () => {
     expect(PRODUCT_CAPABILITY_SKILL).toContain('present clickable options')
   })
 
-  it('product-planning SOUL requires PR merge/close reporting in handoff specs and limits watch-pr to important PRs', () => {
+  it('product-planning SOUL requires PR merge/close reporting in handoff specs and points PR status checks to gh', () => {
     const soul = templateProposalSoul('제품 기획', { purpose: 'Test purpose' }, 'product-planning')
     expect(soul).toBeDefined()
     expect(soul).toContain('When the PR is merged or closed, report the result to the planning bot')
@@ -74,7 +117,8 @@ describe('bot template owner-question relay rules', () => {
       'orca orchestration reply --id <msg>` or `orca orchestration send --type handoff'
     )
     expect(soul).toContain('blocked or dropped')
-    expect(soul).toContain('watch-pr')
+    expect(soul).toContain('gh pr view')
+    expect(soul).not.toContain('watch-pr')
   })
 
   it('work-breakdown skill documents the owner-decision question relay rule', () => {

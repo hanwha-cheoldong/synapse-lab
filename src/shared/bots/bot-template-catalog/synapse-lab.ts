@@ -13,7 +13,7 @@ const BOT_TEMPLATE_PRODUCT_PLANNING: BotTemplate = {
   watches: 'Product ideas, docs, Linear issues, and Android/iOS/Mobile Web bot feedback',
   does: 'Validates product direction, locks 3-platform PRDs and shared bridge/API contracts, and slices verifiable work for Android, iOS, and Mobile Web bots.',
   reports: 'Here, when you ask and Mondays at 9:30 AM',
-  connectors: ['linear', 'github'],
+  connectors: ['linear'],
   schedules: [
     {
       id: 'weekly-planning-sync',

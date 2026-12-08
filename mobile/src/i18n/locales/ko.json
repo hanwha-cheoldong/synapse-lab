@@ -7210,13 +7210,7 @@
         "does": "PR을 하나씩 검토해 위험한 변경과 빠진 테스트를 파일과 줄 번호와 함께 정리합니다.",
         "reports": "이 채팅에서, 리뷰가 요청될 때",
         "example1": "#4121: 재시도 카운터가 초기화되지 않아 두 번째 장애부터는 재시도가 멈춥니다.",
-        "example2": "새 타임아웃 경로를 다루는 테스트가 없습니다.",
-        "events": {
-          "review-requested": {
-            "trigger": "PR 리뷰를 요청받을 때",
-            "action": "리뷰하고 이 채팅에 올리기"
-          }
-        }
+        "example2": "새 타임아웃 경로를 다루는 테스트가 없습니다."
       },
       "bug-investigation": {
         "name": "버그 조사",
@@ -7288,19 +7282,13 @@
         "firstChat": "선택한 저장소에서 지난주에 병합된 PR을 검토하고, 다시 살펴볼 항목을 파일과 줄 번호와 함께 정리합니다.",
         "watches": "선택한 저장소에서 병합된 PR",
         "does": "시크릿 유출, 인젝션, 인증 누락, 안전하지 않은 기본값을 점검합니다.",
-        "reports": "이 채팅에서, 매주 월요일 오전 9시와 PR이 병합될 때",
+        "reports": "이 채팅에서, 매주 월요일 오전 9시",
         "example1": "#4133이 인증 토큰을 포함한 요청 헤더 전체를 로그로 남깁니다.",
         "example2": "이번 주에는 그 외 항목이 없습니다.",
         "schedules": {
           "weekly-review": {
             "when": "매주 월요일 오전 9시",
             "what": "이번 주에 병합된 변경"
-          }
-        },
-        "events": {
-          "pr-merged": {
-            "trigger": "PR이 병합될 때",
-            "action": "확인하기"
           }
         }
       },
@@ -7336,20 +7324,13 @@
         "firstChat": "최근 2주간의 체크 실행 기록을 읽어 불안정한 체크를 정리한 뒤, 내 열린 PR에서 실패한 체크를 하나씩 설명합니다. 수정은 동의한 뒤에만 시작합니다.",
         "watches": "선택한 저장소의 체크 실행 기록",
         "does": "불안정한 체크와 진짜 실패를 구분하고, 실패마다 원인을 설명하며, 불안정한 체크 목록을 관리합니다.",
-        "reports": "이 채팅에서, 매주 월요일 오전 9시와 체크가 실패할 때",
-        "needsSetup": "GitHub는 아직 브랜치별로 실패를 필터링할 수 없어, 봇이 저장소의 모든 실패를 보고 중요하지 않은 것은 건너뜁니다. 실패마다 턴이 한 번씩 사용됩니다.",
+        "reports": "이 채팅에서, 매주 월요일 오전 9시와 요청 시",
         "example1": "#4130 typecheck: export 이름이 바뀌었는데 호출 위치 2곳이 빠졌습니다. 수정은 커밋 1개입니다.",
         "example2": "이번 주 가장 불안정한 항목: 터미널 크기 조절 테스트, 30회 중 4회 실패.",
         "schedules": {
           "flaky-list": {
             "when": "매주 월요일 오전 9시",
             "what": "불안정한 체크"
-          }
-        },
-        "events": {
-          "check-failed": {
-            "trigger": "체크가 실패할 때",
-            "action": "불안정한 체크인지 진짜 실패인지 알려 주기"
           }
         }
       },
@@ -7424,15 +7405,9 @@
         "firstChat": "선택한 저장소의 지난주 새 이슈를 훑어보고 라벨과 중복 후보를 이 채팅에 제안합니다.",
         "watches": "선택한 저장소의 새 이슈",
         "does": "새 이슈마다 라벨과 중복 후보를 제안하고 빠진 정보를 정리합니다.",
-        "reports": "이 채팅에서, 이슈가 열릴 때",
+        "reports": "이 채팅에서, 요청 시",
         "example1": "#2210: 버그, windows, #2188과 중복.",
-        "example2": "#2214에 버전과 재현 단계가 없습니다. 요청할까요?",
-        "events": {
-          "issue-opened": {
-            "trigger": "이슈가 열릴 때",
-            "action": "라벨과 중복 후보 제안하기"
-          }
-        }
+        "example2": "#2214에 버전과 재현 단계가 없습니다. 요청할까요?"
       },
       "briefing": {
         "name": "프로젝트 브리핑",
@@ -7607,12 +7582,6 @@
             "when": "평일 오전 9시",
             "what": "일일 빌드 및 린트 헬스체크"
           }
-        },
-        "events": {
-          "pr-verify": {
-            "trigger": "풀 리퀘스트가 열리거나 업데이트될 때",
-            "action": "Gradle 테스트 및 브리지/R8 검증 실행"
-          }
         }
       },
       "synapse-lab-dev": {
@@ -7628,12 +7597,6 @@
           "daily-morning-check": {
             "when": "평일 오전 9시",
             "what": "일일 Synapse Lab 타입체크 헬스체크"
-          }
-        },
-        "events": {
-          "pr-verify": {
-            "trigger": "풀 리퀘스트가 열리거나 업데이트될 때",
-            "action": "검증하고 리뷰"
           }
         }
       },
@@ -7667,12 +7630,6 @@
             "when": "Weekdays at 9 AM",
             "what": "Daily Xcode/Swift build, SwiftLint & static analysis healthcheck"
           }
-        },
-        "events": {
-          "pr-verify": {
-            "trigger": "When a pull request is opened or updated",
-            "action": "Run 6-phase verification loop and Swift code review"
-          }
         }
       },
       "mobile-web-dev": {
@@ -7688,12 +7645,6 @@
           "daily-morning-check": {
             "when": "Weekdays at 9 AM",
             "what": "Daily build, typecheck & lint healthcheck"
-          }
-        },
-        "events": {
-          "pr-verify": {
-            "trigger": "When a pull request is opened or updated",
-            "action": "Run 6-phase verification loop and mobile web code review"
           }
         }
       }

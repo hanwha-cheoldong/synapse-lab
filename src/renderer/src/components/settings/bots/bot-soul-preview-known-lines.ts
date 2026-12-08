@@ -1,5 +1,4 @@
 // Known template/proposal SOUL.md lines mapped to i18n keys for the read-only preview.
-import { DEV_BOT_TOKEN_QUOTA_RULES } from '../../../../../shared/bots/dev-bot-token-quota-rules'
 import {
   SYNAPSE_LAB_DEV_DO_RULES,
   SYNAPSE_LAB_DEV_DONT_RULES
@@ -20,8 +19,6 @@ export const KNOWN_LINES: ReadonlyMap<string, { key: string; fallback: string }>
   ),
   ...ruleEntries('bots.templates.synapse-lab-dev.soulDo', SYNAPSE_LAB_DEV_DO_RULES.slice(0, 6)),
   ...ruleEntries('bots.templates.synapse-lab-dev.soulDont', SYNAPSE_LAB_DEV_DONT_RULES),
-  entry('bots.devTokenQuota.0', (DEV_BOT_TOKEN_QUOTA_RULES[0] ?? '').slice('- '.length)),
-  entry('bots.devTokenQuota.1', (DEV_BOT_TOKEN_QUOTA_RULES[1] ?? '').slice('- '.length)),
   entry(
     'bots.templates.android-dev.soulDo.0',
     'Plan every non-trivial feature or refactor with `android-planner` (Requirements -> Search-First & Architecture Review -> Phased Steps -> Testing Strategy & Risks) before editing code.'
@@ -292,6 +289,6 @@ export const KNOWN_LINES: ReadonlyMap<string, { key: string; fallback: string }>
   ),
   entry(
     'bots.templates.product-planning.soulDo.8',
-    'Every handoff to a dev bot must state in its spec: "When the PR is merged or closed, report the result to the planning bot with `orca orchestration reply --id <msg>` or `orca orchestration send --type handoff`; this report is required, and also report if the work is blocked or dropped." Only for important PRs that the owner must track closely, additionally make a `watch-pr` wait as a fallback in case the report never arrives.'
+    'Every handoff to a dev bot must state in its spec: "When the PR is merged or closed, report the result to the planning bot with `orca orchestration reply --id <msg>` or `orca orchestration send --type handoff`; this report is required, and also report if the work is blocked or dropped." Nothing wakes me about a PR on GitHub: when my owner asks about a PR, check it with `gh` (`gh pr view`, `gh pr checks`) instead of waiting for an event.'
   )
 ])

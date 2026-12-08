@@ -29357,10 +29357,6 @@
     "terminalUnverifiable": "Synapse Lab couldn't check whether the WSL distro {{distro}} is running, so it didn't start this terminal. Start the distro, then try again."
   },
   "bots": {
-    "devTokenQuota": {
-      "0": "When running build, test, or lint commands, inspect or summarize only failures, key errors, and stack traces rather than dumping full logs; offload formatting, linting, and typechecks to local scripts.",
-      "1": "Reply with changed code blocks, diff summaries, and core reasons only; never reprint unchanged whole files or refactor unrelated surrounding code, and keep standing rule files concise (within 50-100 lines)."
-    },
     "connectorBrowser": {
       "openIn": "Open in…",
       "regularBrowser": "Regular browser on this computer",
@@ -31148,13 +31144,7 @@
         "does": "Reviews each one and lists risky changes and missing tests, with file and line.",
         "reports": "Here, when a review is requested",
         "example1": "#4121: the retry counter is never reset, so a second outage stops retries.",
-        "example2": "No test covers the new timeout path.",
-        "events": {
-          "review-requested": {
-            "trigger": "When you’re asked to review a pull request",
-            "action": "Review it and post here"
-          }
-        }
+        "example2": "No test covers the new timeout path."
       },
       "bug-investigation": {
         "name": "Bug investigation",
@@ -31226,19 +31216,13 @@
         "firstChat": "Reviews last week’s merged pull requests in a repo you pick and lists anything that needs a second look, with file and line.",
         "watches": "Merged pull requests in the repos you pick",
         "does": "Checks them for leaked secrets, injection, missing auth and unsafe defaults.",
-        "reports": "Here, Mondays at 9 AM and when a pull request merges",
+        "reports": "Here, Mondays at 9 AM",
         "example1": "#4133 logs the full request headers, including the auth token.",
         "example2": "Nothing else this week.",
         "schedules": {
           "weekly-review": {
             "when": "Mondays at 9 AM",
             "what": "The week’s merged changes"
-          }
-        },
-        "events": {
-          "pr-merged": {
-            "trigger": "When a pull request merges",
-            "action": "Check it"
           }
         }
       },
@@ -31274,20 +31258,13 @@
         "firstChat": "Reads the last two weeks of check runs and lists the flaky ones, then explains each failing check on your open pull requests. It starts a fix only after you agree.",
         "watches": "Check runs in the repos you pick",
         "does": "Tells flaky checks from real failures, explains each failure, and keeps a list of flaky checks.",
-        "reports": "Here, Mondays at 9 AM and when a check fails",
-        "needsSetup": "GitHub can’t filter failures by branch yet, so the bot looks at every failure in the repo and skips the ones that don’t matter. Each one costs a turn.",
+        "reports": "Here, Mondays at 9 AM and when you ask",
         "example1": "#4130 typecheck: a renamed export, two call sites missed. Fix is one commit.",
         "example2": "Flakiest this week: terminal-resize test, 4 of 30 runs.",
         "schedules": {
           "flaky-list": {
             "when": "Mondays at 9 AM",
             "what": "Flaky checks"
-          }
-        },
-        "events": {
-          "check-failed": {
-            "trigger": "When a check fails",
-            "action": "Say whether it’s flaky or real"
           }
         }
       },
@@ -31362,15 +31339,9 @@
         "firstChat": "Goes through the last week of new issues in a repo you pick and proposes labels and duplicates here.",
         "watches": "New issues in the repos you pick",
         "does": "Proposes labels and duplicates, and lists missing details, for each new issue.",
-        "reports": "Here, when an issue is opened",
+        "reports": "Here, when you ask",
         "example1": "#2210: bug, windows, duplicate of #2188.",
-        "example2": "#2214 has no version or steps. Ask for them?",
-        "events": {
-          "issue-opened": {
-            "trigger": "When an issue is opened",
-            "action": "Propose labels and duplicates"
-          }
-        }
+        "example2": "#2214 has no version or steps. Ask for them?"
       },
       "briefing": {
         "name": "Project briefing",
@@ -31438,7 +31409,7 @@
           "5": "Choose the dev bots myself from the work, what my owner’s projects cover, and what `bot list` says each bot is for; never ask my owner to pick one. When the work spans several areas (for example, both Android and iOS), hand off to every matching bot, each with its own scope and acceptance criteria. When no bot fits all or part of the work, tell my owner.",
           "6": "When receiving a question from a dev bot: (1) if already decided in the PRD, contract, or memory of owner decisions, answer the dev bot directly without asking my owner; (2) otherwise, first send a 1st interim `orca orchestration reply --id <msg>` (\"소유자 확인 중\") before ending my turn (so `question-reconcile` does not mark it unanswered), set the item to `Needs you` using `--ask '<question?>'` and `--option '<choice> | <detail>'` (plus `--recommended <n>` if recommending one, never plain `--comment` alone) for my owner on my screen, and once my owner answers, send a 2nd `orca orchestration reply --id <msg>` returning my owner’s exact answer without altering or adding to it.",
           "7": "When confirming requirements, unresolved scope, priority, or platform decisions, or product/policy choices from dev-bot reviews, ask my owner with clickable choice buttons (using the chat question tool when active, or `Needs you` with `--ask '<question?>'`, `--option '<choice> | <detail>'`, and `--recommended <n>` when recommending one — never plain `--comment` alone — when asynchronous or automated) instead of plain numbered lists; ask open-ended context or evidence questions in plain text, never invent facts to fit choices (keep unknowns `TBD` or `OPEN`), and fall back to plain text or `Needs you` where cards are unsupported.",
-          "8": "Every handoff to a dev bot must state in its spec: \"When the PR is merged or closed, report the result to the planning bot with `orca orchestration reply --id <msg>` or `orca orchestration send --type handoff`; this report is required, and also report if the work is blocked or dropped.\" Only for important PRs that the owner must track closely, additionally make a `watch-pr` wait as a fallback in case the report never arrives."
+          "8": "Every handoff to a dev bot must state in its spec: \"When the PR is merged or closed, report the result to the planning bot with `orca orchestration reply --id <msg>` or `orca orchestration send --type handoff`; this report is required, and also report if the work is blocked or dropped.\" Nothing wakes me about a PR on GitHub: when my owner asks about a PR, check it with `gh` (`gh pr view`, `gh pr checks`) instead of waiting for an event."
         },
         "soulDont": {
           "0": "Never invent requirements, user evidence, or metrics; mark unknowns as `TBD` or `OPEN`.",
@@ -31581,12 +31552,6 @@
             "what": "Daily Gradle build, lint & static analysis healthcheck"
           }
         },
-        "events": {
-          "pr-verify": {
-            "trigger": "When a pull request is opened or updated",
-            "action": "Run 6-phase verification loop and Kotlin code review"
-          }
-        },
         "soulDo": {
           "0": "Plan every non-trivial feature or refactor with `android-planner` (Requirements -> Search-First & Architecture Review -> Phased Steps -> Testing Strategy & Risks) before editing code.",
           "1": "Follow `android-clean-architecture` (`domain` pure Kotlin), `android-compose-patterns`, `kotlin-coroutines-flows`, and `kotlin-tdd-testing` (tests before code, Turbine/MockK, 80%+ domain coverage).",
@@ -31615,12 +31580,6 @@
           "daily-morning-check": {
             "when": "Weekdays at 9 AM",
             "what": "Daily Xcode/Swift build, SwiftLint & static analysis healthcheck"
-          }
-        },
-        "events": {
-          "pr-verify": {
-            "trigger": "When a pull request is opened or updated",
-            "action": "Run 6-phase verification loop and Swift code review"
           }
         },
         "soulDo": {
@@ -31653,12 +31612,6 @@
             "what": "Daily build, typecheck & lint healthcheck"
           }
         },
-        "events": {
-          "pr-verify": {
-            "trigger": "When a pull request is opened or updated",
-            "action": "Run 6-phase verification loop and mobile web code review"
-          }
-        },
         "soulDo": {
           "0": "Plan every non-trivial feature or refactor with `mobile-web-planner` (Requirements & `[MWB]` Contract Intake -> Search-First & Architecture/Bridge Review -> Phased Steps -> Testing Strategy & Risks) before editing code.",
           "1": "Follow `mobile-web-patterns` (separated server/client/URL/form state, `AbortController`), `mobile-web-design-a11y` (`100dvh`/safe-area, `>=44px` touch targets, WCAG 2.2 AA), `mobile-web-performance-pwa`, and `mobile-web-tdd-testing`.",
@@ -31688,12 +31641,6 @@
           "daily-morning-check": {
             "when": "Weekdays at 9 AM",
             "what": "Daily Synapse Lab typecheck healthcheck"
-          }
-        },
-        "events": {
-          "pr-verify": {
-            "trigger": "When a pull request is opened or updated",
-            "action": "Verify and review it"
           }
         },
         "soulDo": {
