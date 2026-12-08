@@ -1,4 +1,3 @@
-import { lazy, Suspense } from 'react'
 import { AdvancedPane } from '../advanced/AdvancedPane'
 import { ExperimentalPane } from '../advanced/ExperimentalPane'
 import { PluginsSettingsSection } from '../../plugins/list/PluginsSettingsSection'
@@ -6,12 +5,6 @@ import { SettingsSection } from '../section-layout/SettingsSection'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { getSettingsHostServerName, type SettingsRenderContext } from './settings-render-context'
-
-const DevToolsPane = import.meta.env.DEV
-  ? lazy(() =>
-      import('../advanced/DevToolsPane').then((module) => ({ default: module.DevToolsPane }))
-    )
-  : null
 
 export function renderAdvancedSettingsSection(
   context: SettingsRenderContext,
@@ -44,30 +37,6 @@ export function renderAdvancedSettingsSection(
   ) : null
 }
 
-export function renderDevSettingsSection(
-  context: SettingsRenderContext,
-  t: Translate = translate
-): React.JSX.Element | null {
-  const { model, navigation, view } = context
-  return model.showDesktopOnlySettings && import.meta.env.DEV ? (
-    <SettingsSection
-      id="dev"
-      title={t('auto.components.settings.Settings.3eac6fb97f', 'Dev tools')}
-      description={t(
-        'auto.components.settings.Settings.devDescription',
-        'Dev-only tools for exercising UI states.'
-      )}
-      searchEntries={navigation.getSectionSearchEntries('dev')}
-    >
-      {DevToolsPane && view.isSectionMounted('dev') ? (
-        <Suspense fallback={null}>
-          <DevToolsPane />
-        </Suspense>
-      ) : null}
-    </SettingsSection>
-  ) : null
-}
-
 export function renderExperimentalSettingsSection(
   context: SettingsRenderContext,
   t: Translate = translate
@@ -93,6 +62,8 @@ export function renderExperimentalSettingsSection(
         <ExperimentalPane
           settings={model.settings}
           updateSettings={model.updateSettings}
+          updateSettingsOrThrow={model.updateSettingsOrThrow}
+          hostScope={model.settingsHostScope}
           hiddenExperimentalUnlocked={model.hiddenExperimentalUnlocked}
           optInOnlyExperimentRows={model.optInOnlyExperimentRows}
         />

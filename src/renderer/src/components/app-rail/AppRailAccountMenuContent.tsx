@@ -17,6 +17,7 @@ import {
 } from '@/components/sidebar/chrome/help-menu-controller'
 import { refocusTriggerIfFocusLost } from './app-rail-menu-focus'
 import type { AppRailAccount } from './AppRailAccountMenu'
+import { isSynapseCloudUiEnabled } from '../../../../shared/feature-gates/synapse-account-ui'
 
 export type AppRailAccountMenuContentProps = {
   account: AppRailAccount | null
@@ -42,7 +43,11 @@ export function AppRailAccountMenuContent({
   viewAtOpenRef
 }: AppRailAccountMenuContentProps): React.JSX.Element {
   const t = useTranslate()
-  const canSignIn = useAppStore((s) => s.orcaProfileAuthStatus?.configured === true)
+  const accountUiEnabled = isSynapseCloudUiEnabled('accountRailMenu')
+  const visibleAccount = accountUiEnabled ? account : null
+  const canSignIn = useAppStore(
+    (s) => accountUiEnabled && s.orcaProfileAuthStatus?.configured === true
+  )
   const reconnect = useAppStore((s) => s.orcaProfileAuthStatus?.state === 'reconnect-required')
   const signingIn = useAppStore((s) => Boolean(s.orcaProfileSignInProgress))
   const settingsShortcut = useOptionalShortcutLabel('app.settings')
@@ -68,7 +73,7 @@ export function AppRailAccountMenuContent({
         refocusTriggerIfFocusLost(triggerRef.current)
       }}
     >
-      {account ? (
+      {visibleAccount ? (
         <div className="flex min-w-0 items-center gap-2 px-1.5 py-1.5">
           <span
             aria-hidden
@@ -76,15 +81,18 @@ export function AppRailAccountMenuContent({
               'flex shrink-0 items-center justify-center rounded-full bg-foreground/15 font-semibold text-foreground size-5 text-[10px]'
             )}
           >
-            {account.initial}
+            {visibleAccount.initial}
           </span>
           <div className="min-w-0">
-            <div className="truncate text-[13px] font-medium" title={account.name}>
-              {account.name}
+            <div className="truncate text-[13px] font-medium" title={visibleAccount.name}>
+              {visibleAccount.name}
             </div>
-            {account.email && account.email !== account.name ? (
-              <div className="truncate text-[11px] text-muted-foreground" title={account.email}>
-                {account.email}
+            {visibleAccount.email && visibleAccount.email !== visibleAccount.name ? (
+              <div
+                className="truncate text-[11px] text-muted-foreground"
+                title={visibleAccount.email}
+              >
+                {visibleAccount.email}
               </div>
             ) : null}
           </div>
@@ -106,7 +114,7 @@ export function AppRailAccountMenuContent({
               : t('appRail.signIn', 'Sign in')}
         </DropdownMenuItem>
       ) : null}
-      {account || canSignIn ? <DropdownMenuSeparator /> : null}
+      {visibleAccount || canSignIn ? <DropdownMenuSeparator /> : null}
       {milestones ? <MilestonesMenuItem milestones={milestones} progress="badge" /> : null}
       <DropdownMenuItem
         onSelect={onOpenSettings}
@@ -118,7 +126,7 @@ export function AppRailAccountMenuContent({
       </DropdownMenuItem>
       <DropdownMenuSeparator />
       {help.items}
-      {account ? (
+      {visibleAccount ? (
         <>
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={onRequestSignOut}>

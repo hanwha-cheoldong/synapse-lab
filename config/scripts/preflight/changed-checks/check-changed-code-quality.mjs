@@ -77,7 +77,10 @@ const SUPPRESSED_REACT_DOCTOR_DIAGNOSTICS = new Map([
     'react-doctor(no-adjust-state-on-prop-change)',
     new Set([
       'src/renderer/src/components/task-page/github/issue-creation/use-task-page-github-issue-draft.ts',
-      'src/renderer/src/components/task-page/jira/creation/use-task-page-jira-creation-state.ts'
+      'src/renderer/src/components/task-page/jira/creation/use-task-page-jira-creation-state.ts',
+      // Upstream Orca effects, unchanged by Synapse Lab; they surface only as merged-in lines.
+      'mobile/src/session/use-mobile-connect-sign-in.ts',
+      'src/renderer/src/components/settings/repository/project/use-project-secrets-state.ts'
     ])
   ],
   [

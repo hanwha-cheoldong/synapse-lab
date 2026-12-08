@@ -17,6 +17,7 @@ import { BotMemoryTopicFiles } from './BotMemoryTopicFiles'
 import type { BotSettingsPlace } from './bot-settings-place'
 import { BotSharingPage } from './BotSharingPage'
 import { BotWhoCanAskPage } from './BotWhoCanAskPage'
+import { isSynapseCloudUiEnabled } from '../../../../../shared/feature-gates/synapse-account-ui'
 
 type Update = (updates: BotUpdateParams['updates']) => Promise<Bot | null>
 
@@ -78,7 +79,7 @@ export function BotSettingsSubpage({
     case 'connectors':
       return <BotConnectorsSection bot={bot} />
     case 'who-can-ask':
-      return <BotWhoCanAskPage bot={bot} />
+      return isSynapseCloudUiEnabled('botCloudConnectors') ? <BotWhoCanAskPage bot={bot} /> : null
     case 'tools':
       return <BotToolsSection bot={bot} />
     case 'skills':
@@ -86,6 +87,9 @@ export function BotSettingsSubpage({
         <BotSkillsSection bot={bot} onChange={(skillProjects) => void update({ skillProjects })} />
       )
     case 'sharing':
-      return <BotSharingPage bot={bot} />
+      // Keyed, so an update or picks in flight for one agent never land on the next.
+      return isSynapseCloudUiEnabled('botSharing') ? (
+        <BotSharingPage key={bot.id} bot={bot} />
+      ) : null
   }
 }

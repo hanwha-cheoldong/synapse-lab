@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { BotItem, BotItemEvent } from '../../shared/bots/bot-items'
-import { formatBotItemShow } from './bot-items-format'
+import { formatBotItemShow, formatBotItemWrite } from './bot-items-format'
 
 const item: BotItem = {
   uid: 'i-1',
@@ -68,5 +68,32 @@ describe('formatBotItemShow', () => {
     expect(rendered).not.toContain('a wait ended')
     expect(rendered).toContain('e1  made "Header polish"')
     expect(rendered).toContain('e3  Orca: Wait on PR #48061 woke when CI finished · chat item-chat')
+  })
+
+  it('counts one link past the shown 50 in the singular', () => {
+    const links = (count: number): BotItem['links'] =>
+      Array.from({ length: count }, (_, index) => ({ kind: 'file', ref: `notes/${index}.md` }))
+
+    expect(formatBotItemShow({ item: { ...item, links: links(51) }, events: [] }, 4_000)).toContain(
+      '  1 earlier link; --json lists them all'
+    )
+    expect(formatBotItemShow({ item: { ...item, links: links(52) }, events: [] }, 4_000)).toContain(
+      '  2 earlier links; --json lists them all'
+    )
+  })
+})
+
+describe('formatBotItemWrite', () => {
+  it('prints advice tip and missing-ask/option note lines when present', () => {
+    const rendered = formatBotItemWrite({
+      item: { ...item, status: 'needs_you' },
+      eventId: 'e4',
+      advice: { codes: ['jargon'], tip: 'Posted. Tip: Say in plain words.' },
+      note: 'Note: --status needs-you was set without --ask or --option.'
+    })
+
+    expect(rendered).toContain('item 7 · Needs you · Header polish · Home Chat')
+    expect(rendered).toContain('Posted. Tip: Say in plain words.')
+    expect(rendered).toContain('Note: --status needs-you was set without --ask or --option.')
   })
 })

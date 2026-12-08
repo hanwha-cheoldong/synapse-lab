@@ -26,3 +26,11 @@ export async function migrateLegacyTemplateBotNames(
       })
   )
 }
+
+/** bots.list's listing, read after the one-time development bot rename. */
+export async function listingAfterTemplateNameMigration(
+  bots: Pick<BotController, 'list' | 'update' | 'listing'>
+): Promise<ReturnType<BotController['listing']>> {
+  await migrateLegacyTemplateBotNames(bots)
+  return bots.listing()
+}

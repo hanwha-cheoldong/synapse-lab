@@ -12,6 +12,7 @@ import {
   selectPluginManifestFilename,
   type PluginManifest
 } from '../../../shared/plugins/manifest/plugin-manifest'
+import { parseJsonWithoutByteOrderMark } from '../../../shared/text/byte-order-mark'
 import {
   localPluginPublisher,
   withPluginPublisher
@@ -58,7 +59,7 @@ async function readManifest(dir: string): Promise<PluginManifest> {
     PLUGIN_MANIFEST_FILENAMES[0]
   let raw: unknown
   try {
-    raw = JSON.parse(await readFile(join(dir, manifestFileName), 'utf8'))
+    raw = parseJsonWithoutByteOrderMark(await readFile(join(dir, manifestFileName), 'utf8'))
   } catch (error) {
     throw refuse(
       'invalid_argument',

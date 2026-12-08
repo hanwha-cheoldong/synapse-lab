@@ -1,3 +1,5 @@
+import { ECC_LICENSE_FILES } from './ecc-license'
+
 export const SKILL = `---
 name: ios-verification-loop
 description: 6-phase verification loop for iOS — Xcode/SwiftPM build, SwiftLint/swift-format, unit tests & coverage, security grep scan, diff review, and iOS Simulator acceptance with PASS/FAIL report.
@@ -47,3 +49,5 @@ Verification Report: PASS / FAIL
 - Manual Verification Needed: ...
 \`\`\`
 `
+
+export const SKILL_FILES = ECC_LICENSE_FILES

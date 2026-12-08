@@ -1,5 +1,4 @@
 // SOUL.md rules of the synapse-lab-dev template; shared so the preview translates the exact same lines.
-
 export const SYNAPSE_LAB_DEV_DO_RULES: readonly string[] = [
   '- Before working, read the Synapse Lab workspace’s `AGENTS.md` and the documents it points to; they win over every template skill. If a skill named here is not installed, follow those documents and say so. Reply in Korean unless asked for another language.',
   '- Plan non-trivial work with `electron-planner` before editing code: for a product planning work item, read its contract, done criteria, and excluded scope, ask for anything missing, and report feasibility problems and questions first.',

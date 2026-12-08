@@ -5,6 +5,7 @@ import {
   PLUGIN_MANIFEST_FILENAMES,
   type PluginManifestFilename
 } from '../../../shared/plugins/manifest/plugin-manifest'
+import { withoutByteOrderMark } from '../../../shared/text/byte-order-mark'
 
 // Bound startup/preview metadata reads independently of artifact payload sizes.
 export const PLUGIN_MANIFEST_MAX_BYTES = 1024 * 1024
@@ -24,14 +25,16 @@ async function readBoundedFile(filePath: string, fileName: string): Promise<stri
   return Buffer.concat(chunks, totalBytes).toString('utf8')
 }
 
+/** `rawText` keeps any BOM, for strict checks that must reject what older Synapse Lab cannot read; `text` is parse-ready. */
 export async function readPluginManifestFile(
   rootDir: string
-): Promise<{ fileName: PluginManifestFilename; text: string }> {
+): Promise<{ fileName: PluginManifestFilename; text: string; rawText: string }> {
   let lastError: unknown
   for (const fileName of PLUGIN_MANIFEST_FILENAMES) {
     try {
-      const text = await readBoundedFile(join(rootDir, fileName), fileName)
-      return { fileName, text }
+      const rawText = await readBoundedFile(join(rootDir, fileName), fileName)
+      // Why strip: every caller parses this text as JSON, and an editor's BOM is not a syntax error.
+      return { fileName, text: withoutByteOrderMark(rawText), rawText }
     } catch (error) {
       const code = error instanceof Error && 'code' in error ? error.code : undefined
       if (code === 'ENOENT') {
@@ -56,9 +59,13 @@ export async function missingPluginManifestMessage(rootDir: string): Promise<str
   return `no ${PLUGIN_MANIFEST_FILENAMES.join(' or ')} found in ${rootDir}`
 }
 
+/** The manifest text with any BOM kept. */
+export async function readPluginManifestFileText(rootDir: string): Promise<string> {
+  return (await readPluginManifestFile(rootDir)).rawText
+}
+
 export async function readPluginManifestText(rootDir: string): Promise<string> {
-  const { text } = await readPluginManifestFile(rootDir)
-  return text
+  return (await readPluginManifestFile(rootDir)).text
 }
 
 export async function declaredPublisher(rootDir: string): Promise<string | undefined> {

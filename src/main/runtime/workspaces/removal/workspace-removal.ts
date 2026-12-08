@@ -109,8 +109,8 @@ export abstract class OrcaRuntimeWithRemoveManagedWorktree extends RuntimeWorksp
         ? mods.finishAcceptedWorktreeRemoval(await inFlightRemoval, removalTarget.id, cleanupHostId)
         : inFlightRemoval
     }
-    const removal = (async (): Promise<RemoveWorktreeResult & { warning?: string }> => {
-      return withWorktreeSpan({ stage: 'remove', path: removalTarget.path }, async () => {
+    const removal = (async (): Promise<RemoveWorktreeResult & { warning?: string }> =>
+      withWorktreeSpan({ stage: 'remove', path: removalTarget.path }, async () => {
         const repoOwner = mods.resolveWorktreeRemovalRepoOwner(
           store,
           removalTarget.repoId,
@@ -123,6 +123,7 @@ export abstract class OrcaRuntimeWithRemoveManagedWorktree extends RuntimeWorksp
         }
         const repo = repoOwner.kind === 'resolved' ? repoOwner.repo : undefined
         const removalHostId = repo ? (cleanupHostId ?? getRepoExecutionHostId(repo)) : cleanupHostId
+        this.assertNoLiveChildWorker(removalTarget.id, removalHostId)
         const purgeRemovedWorktree = (): Promise<void> =>
           this.purgeRemovedWorktree(store, removalTarget.id, removalTarget.repoId, removalHostId)
         const orphanOrFolderResult = await removeOrphanOrFolderWorktree({
@@ -132,6 +133,7 @@ export abstract class OrcaRuntimeWithRemoveManagedWorktree extends RuntimeWorksp
           cleanupHostId,
           removalHostId,
           repo,
+          force,
           archive: { runHooks, allowFailedArchiveHook }
         })
         if (orphanOrFolderResult) {
@@ -171,7 +173,8 @@ export abstract class OrcaRuntimeWithRemoveManagedWorktree extends RuntimeWorksp
           repo!.path,
           removalTarget.path,
           force,
-          localWorktreeGitOptions
+          localWorktreeGitOptions,
+          Boolean(removedMeta)
         )
         if (!registeredWorktree) {
           return mods.removeRuntimeUnregisteredWorktree({
@@ -228,14 +231,22 @@ export abstract class OrcaRuntimeWithRemoveManagedWorktree extends RuntimeWorksp
             registeredWorktree.head,
             removedPushTarget
           )
+          mods.clearFailedWorktreeRemovalRecord(removalTarget.id)
           await purgeRemovedWorktree()
           this.notifyWorktreesChanged(repo!.id)
           return removalResult ?? {}
         }
+        // Reuse the initial listing only when zero async I/O or Git mutations ran before acceptance.
+        const canReusePrelisted =
+          registeredWorktrees.includes(registeredWorktree) &&
+          registeredWorktree.prunable !== true &&
+          !(force && process.platform === 'win32') &&
+          !(!force && removedMeta?.taskFolderMembers)
         return removeRuntimeRegisteredLocalWorktree({
           repo: repo!,
           target: removalTarget,
           registeredWorktree,
+          prelistedWorktrees: canReusePrelisted ? registeredWorktrees : undefined,
           removedPushTarget,
           store,
           localOptions: localWorktreeGitOptions,
@@ -245,6 +256,7 @@ export abstract class OrcaRuntimeWithRemoveManagedWorktree extends RuntimeWorksp
           allowFailedArchiveHook,
           allowUnverifiedPtyStop,
           deleteBranch,
+          isArchive: Boolean(options.archive),
           requestedDeleteBranch: options.deleteBranch,
           acquireWatcherRemoval: this.acquireFileWatcherRemoval,
           stopPtys: () =>
@@ -277,13 +289,12 @@ export abstract class OrcaRuntimeWithRemoveManagedWorktree extends RuntimeWorksp
           onRemoved: emitRemoved,
           publish: () => this.publishWorktreeRemovalChange(repo!.id)
         })
-      })
-    })()
+      }))()
     this.removeManagedWorktreeInFlight.track(cleanupScopeKey, optionsKey, removal)
     try {
       const accepted = await removal
       // A background removal emits this when Git finishes instead.
-      if (!accepted.removing) {
+      if (!accepted.removing && !accepted.replacementCheckoutAtPath) {
         emitRemoved()
       }
       if (!options.waitForBackgroundRemoval) {

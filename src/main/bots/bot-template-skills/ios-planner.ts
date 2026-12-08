@@ -1,3 +1,5 @@
+import { ECC_LICENSE_FILES } from './ecc-license'
+
 export const SKILL = `---
 name: ios-planner
 description: Planning specialist for iOS features and refactors — 4-step planning process, Search-First reuse, phased implementation plans, testing strategy, risks, and Red Flags.
@@ -102,3 +104,5 @@ Proceed with coding only on an implementation \`handoff\`. After completing impl
   - **Checks Not Run**: list any skipped checks and why (or \`None\`)
   - **PR Link**: URL if opened (or \`None\`)
 `
+
+export const SKILL_FILES = ECC_LICENSE_FILES

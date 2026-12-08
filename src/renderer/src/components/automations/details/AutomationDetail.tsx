@@ -49,6 +49,7 @@ type AutomationDetailProps = {
   /** Moves a row its host's Orca server now serves onto that server. */
   onMigrate?: (automation: Automation) => void
   isMigrating?: boolean
+  onReassignTarget?: () => void
 }
 
 type DetailProperty = {
@@ -132,7 +133,8 @@ export function AutomationDetail({
   onOpenRun,
   onShowAllRuns,
   onMigrate,
-  isMigrating
+  isMigrating,
+  onReassignTarget
 }: AutomationDetailProps): React.JSX.Element {
   const t = useTranslate()
   const intlLocale = useIntlLocale()
@@ -351,7 +353,17 @@ export function AutomationDetail({
       ) : null}
 
       {runNowAvailability?.canRunNow === false && !needsMigration ? (
-        <DetailNotice>{runNowAvailability.message}</DetailNotice>
+        <DetailNotice>
+          <span className="min-w-0 flex-1">{runNowAvailability.message}</span>
+          {runNowAvailability.reason === 'missing-project' && onReassignTarget && (
+            <Button type="button" variant="secondary" size="sm" onClick={onReassignTarget}>
+              {t(
+                'auto.components.automations.AutomationDetail.reassignProject',
+                'Reassign project'
+              )}
+            </Button>
+          )}
+        </DetailNotice>
       ) : null}
 
       {latestRunError ? (

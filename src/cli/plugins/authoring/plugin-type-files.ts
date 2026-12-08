@@ -6,6 +6,7 @@ import {
   parsePluginManifest,
   selectPluginManifestFilename
 } from '../../../shared/plugins/manifest/plugin-manifest'
+import { parseJsonWithoutByteOrderMark } from '../../../shared/text/byte-order-mark'
 
 /** Plugin-relative folder `orca plugin types` owns; dev hashing and loading skip it. */
 export const PLUGIN_TYPES_DIR = '.orca/types'
@@ -112,7 +113,7 @@ export async function pluginFolderWantsTypes(pluginDir: string): Promise<boolean
     : null
   let parsed: unknown = null
   try {
-    parsed = raw === null ? null : JSON.parse(raw)
+    parsed = raw === null ? null : parseJsonWithoutByteOrderMark(raw)
   } catch {
     return false
   }

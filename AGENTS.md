@@ -2,13 +2,14 @@
 
 - Unless the user asks for another language, write every reply in Korean, including progress updates and the final report. This applies even when the code, tool results, or earlier conversation are in English.
 
+# Never steal focus
+
+- Run tests and agent-launched apps with `ORCA_BACKGROUND_LAUNCH=1`. Never show, focus or activate windows on the user's desktop; use CDP screenshots of hidden renderers.
+
 # Checks
 
-- **Gate**: `pnpm check:changed` runs format, lint, typecheck, the tests that import your changes, and the ratchets your paths select, and prints only failures. Run it once when you are done editing (and again after a rebase or fix), then push. On the `merge` branch, run `pnpm check:dev` (`--base=origin/merge`) right before push instead of `pnpm check:local` (`--base=HEAD`). A pass is cached, so don't rerun it "to be sure", and don't also run `pnpm tc`, `pnpm lint`, or the full suite. Never `--no-verify`.
+- Gate: `pnpm check:changed` runs format, lint, typecheck and the tests your change affects. Run it once when done. On the `merge` branch, run `pnpm check:dev` (`--base=origin/merge`) right before push instead of `pnpm check:local` (`--base=HEAD`). Never `--no-verify`.
 - **While iterating**: run only what you touched: `pnpm test <file.test.ts> --maxWorkers=2`, `pnpm tc:node|tc:web|tc:cli`, `pnpm exec oxlint <files>`, `pnpm exec oxfmt --write <files>`. Transitive tests and the full suite are CI's job ([details](.github/CONTRIBUTING.md#targeting-local-tests)).
-- Run checks in the foreground with `timeout 900`. Don't background them and poll with `sleep`.
-- Stacked PRs: `ORCA_CODE_QUALITY_BASE=<ref>` or `--base=<ref>`; `--base=HEAD` covers only uncommitted edits.
-- CI: `gh pr checks --watch` or `gh run watch <id> --compact --exit-status` (no polling). Read failures with `gh run view <id> --log-failed`; for long logs, filter with `grep -nE "error|FAIL|✗"` instead of tailing.
 
 # Repo Rules
 
@@ -30,21 +31,19 @@ All UI work — layout, color, typography, spacing, component selection, UX beha
 - Use the `$electron` skill and Playwright CDP for rendered Orca UI checks. Do not use computer-use for Orca UI validation.
 - Rendered UI E2E checks need an explicit, reproducible viewport and state.
 - Screenshot presentational components without Electron: `pnpm fixtures:shot <id>` ([fixtures](docs/agents-md-refs/component-fixtures.md)).
+- Screenshots/GIFs: dev build with seeded data, fixtures or mockups only; never real data.
 
 # Code Style
-
-## Reuse Before Reimplementing
-
-Before writing new logic at any scale extend or generalize it instead of building a parallel version.
 
 ## Avoid Comments
 
 - Only use when code does not describe
 - BE CONCISE. 1 LINE if possible (why not how)
 
-## File and Module Naming
+## Token & Quota Efficiency
 
-Never use vague names like `helpers`, `utils`, `common`, `misc`, or `shared-stuff` for files, folders, or modules. They carry zero info and tend to become dumping grounds. Name files after what they _actually_ contain — prefer the concrete domain concept (e.g. `tab-group-state.ts`, `terminal-orphan-cleanup.ts`) over the generic role (`tabs-helpers.ts`, `terminal-utils.ts`). If you find yourself reaching for `helpers`, the file probably has more than one responsibility and should be split, or there's a better name hiding in the code that describes what the functions operate on.
+- Summarize only failures, key errors, and stack traces from build/test logs rather than dumping full output.
+- Output changed code blocks, diff summaries, and core reasons only; never reprint unchanged whole files or refactor unrelated surrounding code.
 
 # First Class Citizens
 

@@ -13,7 +13,7 @@ When information is missing, write \`TBD — needs validation via {method}\`. Ne
 
 ## 4-Phase Gated Workflow
 
-Each phase is a single gate — ask concise questions, wait for owner confirmation, then proceed.
+Each phase is a single gate — ask concise questions (using clickable choice buttons when offering options in active chat, and plain text for open-ended problem context or evidence while marking unknowns \`TBD\` or \`OPEN\`), wait for owner confirmation, then proceed.
 
 ### Phase 1 — FRAME
 - Restate the idea in one sentence and confirm alignment.

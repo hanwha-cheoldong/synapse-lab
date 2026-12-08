@@ -18,11 +18,15 @@ import { getSettingsHostServerName, type SettingsRenderContext } from './setting
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { WorkspaceCleanupSettingsPane } from '../workspace-cleanup/WorkspaceCleanupSettingsPane'
 import { runtimeTargetEnvironmentId } from '@/runtime/rpc/targets/runtime-client-target'
+import { isSynapseCloudUiEnabled } from '../../../../../shared/feature-gates/synapse-account-ui'
 
 export function renderOrcaAccountSettingsSection(
   context: SettingsRenderContext,
   t: Translate = translate
 ): React.JSX.Element | null {
+  if (!isSynapseCloudUiEnabled('accountSettings')) {
+    return null
+  }
   const { model, navigation, view } = context
   const serverName = getSettingsHostServerName(model, t)
   return model.showDesktopOnlySettings ? (
@@ -112,7 +116,6 @@ export function renderGeneralSettingsSection(
           }}
           settings={model.settings}
           updateSettings={model.updateSettings}
-          updateSettingsOrThrow={model.updateSettingsOrThrow}
           hostScope={model.settingsHostScope}
           fontSuggestions={model.terminalFontSuggestions}
           onRequestFontSuggestions={interactions.requestFontSuggestions}
@@ -130,7 +133,7 @@ export function renderIntegrationsSettingsSection(
   context: SettingsRenderContext,
   t: Translate = translate
 ): React.JSX.Element {
-  const { navigation, view } = context
+  const { model, navigation, view } = context
   return (
     <SettingsSection
       id="integrations"
@@ -141,7 +144,9 @@ export function renderIntegrationsSettingsSection(
       )}
       searchEntries={navigation.getSectionSearchEntries('integrations')}
     >
-      {view.isSectionMounted('integrations') ? <IntegrationsPane /> : null}
+      {view.isSectionMounted('integrations') ? (
+        <IntegrationsPane hostScope={model.settingsHostScope} />
+      ) : null}
     </SettingsSection>
   )
 }
@@ -192,7 +197,10 @@ export function renderAutomationsSettingsSection(
 export function renderArtifactsSettingsSection(
   context: SettingsRenderContext,
   t: Translate = translate
-): React.JSX.Element {
+): React.JSX.Element | null {
+  if (!isSynapseCloudUiEnabled('artifactSharing')) {
+    return null
+  }
   const { model, navigation, view } = context
   return (
     <SettingsSection
@@ -206,7 +214,11 @@ export function renderArtifactsSettingsSection(
       searchEntries={navigation.getSectionSearchEntries('artifacts')}
     >
       {view.isSectionMounted('artifacts') ? (
-        <ArtifactsSettingsPane settings={model.settings} updateSettings={model.updateSettings} />
+        <ArtifactsSettingsPane
+          hostScope={model.settingsHostScope}
+          settings={model.settings}
+          updateSettings={model.updateSettings}
+        />
       ) : null}
     </SettingsSection>
   )
@@ -215,7 +227,10 @@ export function renderArtifactsSettingsSection(
 export function renderShareSkillsSettingsSection(
   context: SettingsRenderContext,
   t: Translate = translate
-): React.JSX.Element {
+): React.JSX.Element | null {
+  if (!isSynapseCloudUiEnabled('skillSharing')) {
+    return null
+  }
   const { navigation, view } = context
   return (
     <SettingsSection
@@ -228,7 +243,9 @@ export function renderShareSkillsSettingsSection(
       )}
       searchEntries={navigation.getSectionSearchEntries('share-skills')}
     >
-      {view.isSectionMounted('share-skills') ? <ShareSkillsSettingsPane /> : null}
+      {view.isSectionMounted('share-skills') ? (
+        <ShareSkillsSettingsPane hostScope={context.model.settingsHostScope} />
+      ) : null}
     </SettingsSection>
   )
 }
@@ -237,6 +254,9 @@ export function renderSharedLinksSettingsSection(
   context: SettingsRenderContext,
   t: Translate = translate
 ): React.JSX.Element | null {
+  if (!isSynapseCloudUiEnabled('botSharing')) {
+    return null
+  }
   const { navigation, view } = context
   if (!navigation.navSections.some((section) => section.id === 'shared-links')) {
     return null

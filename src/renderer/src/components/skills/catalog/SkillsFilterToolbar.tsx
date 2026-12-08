@@ -19,6 +19,7 @@ import {
 } from '@/components/rail-page/RailPageToolbar'
 import { useTranslate } from '@/i18n/use-translate'
 import type { SkillSourceKind } from '../../../../../shared/skills/discovery/skills'
+import { isSynapseCloudUiEnabled } from '../../../../../shared/feature-gates/synapse-account-ui'
 import {
   resultCountLabel,
   shareLinkCountLabel,
@@ -88,12 +89,16 @@ export function SkillsFilterToolbar({
                 label: sourceKindLabel(kind, t),
                 count: totalCount === null ? null : sourceCounts[kind]
               })),
-              {
-                value: 'shared',
-                label: t('auto.components.skills.SkillsPage.sharedLinks', 'Shared links'),
-                count: linkCountKnown ? linkCount : null,
-                separatorBefore: true
-              }
+              ...(isSynapseCloudUiEnabled('skillSharing')
+                ? [
+                    {
+                      value: 'shared' as const,
+                      label: t('auto.components.skills.SkillsPage.sharedLinks', 'Shared links'),
+                      count: linkCountKnown ? linkCount : null,
+                      separatorBefore: true
+                    }
+                  ]
+                : [])
             ]}
           />
         }

@@ -3,21 +3,26 @@ import { getRepositoryGitHooksSearchEntries } from '@/components/settings/reposi
 import { getAdvancedPaneSearchEntries } from '@/components/settings/advanced/advanced-search'
 import { getDeveloperPermissionsPaneSearchEntries } from '@/components/settings/developer-permissions/developer-permissions-search'
 import { getExperimentalPaneSearchEntries } from '@/components/settings/advanced/experimental-search'
+import { getWslHostsSearchEntries } from '@/components/settings/wsl/hosts/wsl-hosts-search'
 import {
   getPluginsPaneSearchEntries,
   getPluginsSectionPresentation
 } from '@/components/settings/plugins/plugins-search'
 import { getRepositoryPaneSearchEntries } from '@/components/settings/repository/repository-search'
 import { buildSettingsProjectList } from '@/components/settings/navigation/settings-project-list'
+import { getSettingsGroupSectionId } from '@/components/settings/navigation/settings-project-tree'
+import {
+  getSettingsCheckoutsSearchEntry,
+  groupSettingsCheckoutsByHost
+} from './settings-checkout-list'
 import { getSshPaneSearchEntries } from '@/components/settings/ssh/ssh-search'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { SettingsNavSection } from '@/components/settings/navigation/settings-navigation-types'
-import { getRepoKindLabel } from '../../../../../shared/repository/repo-kind'
+import { getRepoKindLabel, isFolderRepo } from '../../../../../shared/repository/repo-kind'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import {
   Blocks,
-  Bug,
   Cable,
   FlaskConical,
   Server,
@@ -26,9 +31,15 @@ import {
   Wrench
 } from 'lucide-react'
 import type { SettingsNavigationBuildOptions } from './settings-navigation-build-options'
+import { isSynapseCloudUiEnabled } from '../../../../../shared/feature-gates/synapse-account-ui'
 
 export function buildRemoteSettingsSections(
-  { isMac, isWebClient, isDev, optInOnlyExperiments }: SettingsNavigationBuildOptions,
+  {
+    isMac,
+    isWebClient,
+    optInOnlyExperiments,
+    accountSelfDeleteAvailable = false
+  }: SettingsNavigationBuildOptions,
   runtimeEnvironmentsSearchEntry: SettingsNavSection['searchEntries'][number],
   t: Translate = translate
 ): SettingsNavSection[] {
@@ -59,7 +70,7 @@ export function buildRemoteSettingsSections(
             'Work on another machine from here.'
           ),
       icon: Server,
-      searchEntries: [runtimeEnvironmentsSearchEntry],
+      searchEntries: [runtimeEnvironmentsSearchEntry, ...getWslHostsSearchEntries()],
       group: 'remote'
     },
     ...(showDesktopOnlySettings && isMac
@@ -87,26 +98,11 @@ export function buildRemoteSettingsSections(
               'Low-level compatibility settings for troubleshooting.'
             ),
             icon: Wrench,
-            searchEntries: getAdvancedPaneSearchEntries(),
+            searchEntries: getAdvancedPaneSearchEntries({
+              includeDeleteAccount:
+                isSynapseCloudUiEnabled('accountSettings') && accountSelfDeleteAvailable
+            }),
             group: 'advanced'
-          }
-        ]
-      : []),
-    // Packaged/web builds must reject dev navigation even when callers pass isDev=true.
-    ...(showDesktopOnlySettings && import.meta.env.DEV && isDev
-      ? [
-          {
-            id: 'dev',
-            title: t('auto.hooks.useSettingsNavigationMetadata.dev', 'Dev Tools'),
-            description: t(
-              'auto.hooks.useSettingsNavigationMetadata.devDescription',
-              'Dev-only tools for exercising UI states.'
-            ),
-            // Use a distinct icon from sibling Advanced settings so adjacent rows remain distinguishable.
-            icon: Bug,
-            searchEntries: getDevToolsPaneSearchEntries(t),
-            group: 'advanced',
-            badge: t('auto.hooks.useSettingsNavigationMetadata.devBadge', 'Dev')
           }
         ]
       : []),
@@ -158,7 +154,7 @@ export function buildProjectSettingsSections(
       return owner
         ? [
             {
-              id: `group-${encodeURIComponent(owner.id)}`,
+              id: getSettingsGroupSectionId(owner.id),
               title: group.settingsLabel ?? group.name,
               description: owner.path,
               icon: SlidersHorizontal,
@@ -171,52 +167,31 @@ export function buildProjectSettingsSections(
         : []
     }),
     ...buildSettingsProjectList(repos, projectGrouping).map((settingsProject) => {
-      const { project, representativeRepoId, setups, checkoutLabel } = settingsProject
+      const { project, representativeRepoId, setups } = settingsProject
       const representativeRepo = reposById.get(representativeRepoId) ?? repos[0]
+      const hostCount = groupSettingsCheckoutsByHost(setups).length
       const hostSummary =
-        setups.length > 1
+        hostCount > 1
           ? t('auto.hooks.useSettingsNavigationMetadata.projectHostsSummary', '{{value0}} hosts', {
-              value0: setups.length
+              value0: hostCount
             })
           : (setups[0]?.path ?? representativeRepo.path)
+      const searchEntries = getRepositoryPaneSearchEntries(
+        representativeRepo,
+        { windowsRuntimeSupported: isWindowsTerminalHost },
+        t
+      )
+      if (!isFolderRepo(representativeRepo)) {
+        searchEntries.push(getSettingsCheckoutsSearchEntry(setups, t))
+      }
       return {
         id: `repo-${representativeRepoId}`,
-        title: checkoutLabel ?? project.displayName,
+        title: project.displayName,
         description: `${getRepoKindLabel(project)} • ${hostSummary}`,
         icon: SlidersHorizontal,
-        searchEntries: getRepositoryPaneSearchEntries(
-          representativeRepo,
-          {
-            windowsRuntimeSupported: isWindowsTerminalHost
-          },
-          t
-        ),
+        searchEntries,
         group: 'repositories'
       }
     })
-  ]
-}
-
-function getDevToolsPaneSearchEntries(
-  t: Translate = translate
-): SettingsNavSection['searchEntries'] {
-  return [
-    {
-      title: t(
-        'auto.hooks.useSettingsNavigationMetadata.devSearchNotificationPlayground',
-        'Notification playground'
-      ),
-      description: t(
-        'auto.hooks.useSettingsNavigationMetadata.devSearchNotificationPlaygroundDescription',
-        'Trigger representative toast and notification UI states.'
-      ),
-      keywords: [
-        t('auto.hooks.useSettingsNavigationMetadata.devSearchKeywordDev', 'dev'),
-        t('auto.hooks.useSettingsNavigationMetadata.devSearchKeywordToast', 'toast'),
-        t('auto.hooks.useSettingsNavigationMetadata.devSearchKeywordSonner', 'sonner'),
-        t('auto.hooks.useSettingsNavigationMetadata.devSearchKeywordError', 'error'),
-        t('auto.hooks.useSettingsNavigationMetadata.devSearchKeywordNotification', 'notification')
-      ]
-    }
   ]
 }

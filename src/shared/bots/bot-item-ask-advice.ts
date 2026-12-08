@@ -26,7 +26,8 @@ const PIECE_LIMIT = 200
 
 const TIPS: Record<BotItemAskAdviceCode, string> = {
   prose_choices: 'Give the choices as --option values after --ask, so they show as quick replies.',
-  no_question: 'Lead with the question itself, ending in a question mark.',
+  no_question:
+    "Pass the question with --ask '<question?>' and choices with --option '<choice> | <detail>', ending the question in a question mark.",
   long_question: 'Keep the question to one line under 140 characters; put the why in --comment.',
   long_context:
     'Keep --comment short or link to details; longer context fits in the same call with --comment-file instead.',
@@ -184,16 +185,13 @@ function prose(text: string): string {
   return withoutLinkTargets(withoutCode(text.slice(0, SCAN_LIMIT))).replace(/\S+/g, withoutUrl)
 }
 
+// Root, home, relative and drive paths with either separator, and UNC shares; not a lone `\`, which
+// escapes markdown.
+const PATH_START = /^(?:\/|\\\\|~[/\\]|\.{1,2}[/\\]|[A-Za-z]:[/\\])/
+
 /** A path, even wrapped in brackets or quotes: the bot pointed at it, so its ids are fine. */
 function isPath(token: string): boolean {
-  const bare = token.replace(/^[([{<"'\u201c\u2018`]+/, '')
-  return (
-    bare.startsWith('/') ||
-    bare.startsWith('~/') ||
-    bare.startsWith('./') ||
-    bare.startsWith('../') ||
-    /^[A-Za-z]:[\\/]/.test(bare)
-  )
+  return PATH_START.test(token.replace(/^[([{<"'\u201c\u2018`]+/, ''))
 }
 
 function hasHash(piece: string): boolean {

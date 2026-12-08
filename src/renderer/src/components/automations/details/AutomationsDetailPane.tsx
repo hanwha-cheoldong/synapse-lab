@@ -186,6 +186,7 @@ export function AutomationsDetailPane({
         projectName={selectedRepoDisplayName}
         projectDefaultBaseRef={selectedRepoDefaultBaseRef}
         workspaceName={selectedWorkspaceName}
+        onReassignTarget={selected ? () => openEditDialog(selected) : undefined}
         hostEntry={selectedHostEntry}
         hostLabelById={hostLabelById}
         runNowAvailability={selectedRunNowAvailability}
