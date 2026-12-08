@@ -92,7 +92,7 @@ export function MobileBotImportDoneCard({
           <Text style={[styles.pausedText, meta]}>
             {t(
               'chat.botCards.importDone.paused',
-              'Automations are paused so nothing runs twice. Turn them on once the old bot is switched off in {{app}}.',
+              'Automations are paused so nothing runs twice. Turn them on once the old CoBot is switched off in {{app}}.',
               { app: done.app }
             )}
           </Text>

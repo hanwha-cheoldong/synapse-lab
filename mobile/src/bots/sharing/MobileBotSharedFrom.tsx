@@ -144,7 +144,7 @@ function OriginalPage(props: {
     if (!review) {
       return (
         <>
-          <SheetHeader title={t('bots.share.receive.sharedBot', 'Shared bot')} onBack={back} />
+          <SheetHeader title={t('bots.share.receive.sharedBot', 'Shared CoBot')} onBack={back} />
           {props.banner}
           {!online ? null : read.kind === 'loading' ? (
             <View style={styles.loading}>
@@ -186,7 +186,7 @@ function OriginalPage(props: {
     }
     return (
       <>
-        <SheetHeader title={t('bots.share.receive.sharedBot', 'Shared bot')} onBack={back} />
+        <SheetHeader title={t('bots.share.receive.sharedBot', 'Shared CoBot')} onBack={back} />
         {props.banner}
         <MobileBotShareReviewOverview ctx={ctx} choosing={null} />
       </>

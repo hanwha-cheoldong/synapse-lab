@@ -222,7 +222,7 @@ function remoteFixture(
           state === 'created'
             ? frame.querySelector('button[aria-label="Open Ledger"]')
             : [...frame.querySelectorAll<HTMLButtonElement>('button')].find(
-                (button) => button.textContent === 'Create bot' && !button.disabled
+                (button) => button.textContent === 'Create CoBot' && !button.disabled
               )
         if (shown) {
           if (expanded) {

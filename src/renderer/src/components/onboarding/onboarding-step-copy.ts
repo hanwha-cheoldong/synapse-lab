@@ -70,12 +70,12 @@ export const stepCopy = {
   },
   starter_bots: {
     get title() {
-      return translate('components.onboarding.flow.starterBots.title', 'Set up your starter bots')
+      return translate('components.onboarding.flow.starterBots.title', 'Set up your starter CoBots')
     },
     get subtitle() {
       return translate(
         'components.onboarding.flow.starterBots.subtitle',
-        'Your mobile product planning bot is always created. Add the mobile development bots you need.'
+        'Your mobile product planning CoBot is always created. Add the mobile development CoBots you need.'
       )
     }
   },
@@ -137,7 +137,7 @@ export const stepTooltipLabels = {
   },
   starter_bots: {
     get value() {
-      return translate('components.onboarding.flow.stepTooltip.starterBots', 'Starter bots')
+      return translate('components.onboarding.flow.stepTooltip.starterBots', 'Starter CoBots')
     }
   },
   integrations: {

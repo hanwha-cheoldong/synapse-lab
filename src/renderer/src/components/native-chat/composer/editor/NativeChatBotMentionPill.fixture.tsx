@@ -86,7 +86,7 @@ export const states = defineFixture({
   width: 640,
   render: () => (
     <Composer
-      value={`ask ${botMentionToken({ id: 'gone', name: 'Old bot' })} or ${botMentionToken(QA)} or ${botMentionToken({ id: NORA.id, name: 'Nora (old name)' })} or ${botMentionToken(UX)}`}
+      value={`ask ${botMentionToken({ id: 'gone', name: 'Old CoBot' })} or ${botMentionToken(QA)} or ${botMentionToken({ id: NORA.id, name: 'Nora (old name)' })} or ${botMentionToken(UX)}`}
     />
   )
 })
@@ -97,7 +97,7 @@ export const notListed = defineFixture({
   render: () => (
     <Composer
       lookup={notListedYet}
-      value={`ask ${botMentionToken({ id: 'gone', name: 'Old bot' })} or ${botMentionToken(UX)}`}
+      value={`ask ${botMentionToken({ id: 'gone', name: 'Old CoBot' })} or ${botMentionToken(UX)}`}
     />
   )
 })

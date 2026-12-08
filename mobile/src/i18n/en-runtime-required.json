@@ -188,11 +188,11 @@
       "agentNeverStarted": "Automation agent never started after the prompt was submitted.",
       "agentNoCompletion": "Automation agent did not report completion.",
       "automationChanged": "The automation changed before this run could launch.",
-      "botFolderMissing": "The bot's folder is no longer available.",
-      "botMissing": "The bot this automation runs as no longer exists.",
+      "botFolderMissing": "The CoBot's folder is no longer available.",
+      "botMissing": "The CoBot this automation runs as no longer exists.",
       "botPaused": "{{bot}} is paused, so Synapse Lab skipped this run.",
-      "botsOff": "Bots are turned off in Settings, so Synapse Lab skipped this run.",
-      "botsOffByTeam": "Bots are turned off by your team, so Synapse Lab skipped this run.",
+      "botsOff": "CoBots are turned off in Settings, so Synapse Lab skipped this run.",
+      "botsOffByTeam": "CoBots are turned off by your team, so Synapse Lab skipped this run.",
       "chatDidNotTakeRun": "The agent's chat did not take this run within {{seconds}} s.",
       "destinationChanged": "The automation destination changed before this run could launch.",
       "earlierRunQueued": "An earlier scheduled run was still waiting to start, so Synapse Lab skipped this one.",
@@ -268,7 +268,7 @@
       "full": "Remove someone before adding {{person}}.",
       "heading": "Asking for access",
       "here": "here",
-      "newBot": "New bot…",
+      "newBot": "New CoBot…",
       "permissionFellBack": "{{agent}} has no {{mode}} mode, so {{name}} uses Ask for approval.",
       "place": "{{connector}} ({{workspace}})",
       "reachComputer": "Your files, commands and accounts on {{computer}}",
@@ -288,7 +288,7 @@
       "reject": "Reject",
       "removeAnyTime": "You can remove them from Who can ask at any time.",
       "review": "Review…",
-      "separateBot": "A separate bot for the team gets its own permission, Google switch and tools. It still runs on {{computer}} as you.",
+      "separateBot": "A separate CoBot for the team gets its own permission, Google switch and tools. It still runs on {{computer}} as you.",
       "summaryMany": "You and {{count}} other people can ask {{name}}.",
       "summaryOne": "You and {{person}} can ask {{name}}.",
       "summaryOnlyYou": "Only you can ask {{name}}.",
@@ -393,25 +393,25 @@
       "googleAccountsChanged": "Its Google accounts changed since you opened them. Check them and save again.",
       "groupAttachFailed": "Couldn't attach the files. Try sending again in a moment.",
       "groupAttachmentsUnavailable": "This computer can't take attachments right now. Try sending again in a moment.",
-      "groupBotGone": "A selected bot is no longer available.",
-      "groupBotTwice": "Choose each bot once.",
-      "groupBotUnavailable": "This bot is paused or unavailable. No other bot was substituted.",
+      "groupBotGone": "A selected CoBot is no longer available.",
+      "groupBotTwice": "Choose each CoBot once.",
+      "groupBotUnavailable": "This CoBot is paused or unavailable. No other CoBot was substituted.",
       "groupChanged": "The group changed. Reopen this dialog and try again.",
       "groupChangedBeforeSend": "The group changed. Review the current members before sending.",
-      "groupEmptyBeforeSend": "Every bot has left this group. Add a bot before sending.",
-      "groupEmptyBeforeThread": "Every bot has left this group. Add a bot before starting a thread.",
+      "groupEmptyBeforeSend": "Every CoBot has left this group. Add a CoBot before sending.",
+      "groupEmptyBeforeThread": "Every CoBot has left this group. Add a CoBot before starting a thread.",
       "groupImageNotStored": "Only pasted or attached images can go in a group message.",
       "groupImagesTooLarge": "These images add up to {{totalMb}} MB. A group message takes up to {{maxMb}} MB.",
       "groupImagesTooMany": "Group messages take up to {{max}} images.",
-      "groupLocalOnly": "Groups currently support bots on this local execution host only.",
+      "groupLocalOnly": "Groups currently support CoBots on this local execution host only.",
       "groupMailNeverStarted": "This mail never started a turn.",
-      "groupMentionAmbiguous": "Correct the ambiguous bot mention before sending.",
-      "groupMentionUnavailable": "Correct the unavailable or ambiguous bot mention before sending.",
+      "groupMentionAmbiguous": "Correct the ambiguous CoBot mention before sending.",
+      "groupMentionUnavailable": "Correct the unavailable or ambiguous CoBot mention before sending.",
       "groupMessageIdReused": "Message identity was already used.",
       "groupNameTaken": "{{name}} is already in this group. Members need different names so mentions stay unambiguous.",
-      "groupNeedsLocalBot": "This group needs at least one bot on this computer.",
-      "groupPeerTooOld": "Update Synapse Lab on {{host}} to add its bots to a group.",
-      "groupPostFromHost": "To post in a group with bots on other computers, use {{host}}.",
+      "groupNeedsLocalBot": "This group needs at least one CoBot on this computer.",
+      "groupPeerTooOld": "Update Synapse Lab on {{host}} to add its CoBots to a group.",
+      "groupPostFromHost": "To post in a group with CoBots on other computers, use {{host}}.",
       "groupRemoteUnreachable": "Couldn't reach {{host}}. {{detail}}",
       "groupRemoteUnreachableRetry": "Couldn't reach {{host}}. {{detail}} Post again to retry.",
       "groupReplierGone": "Choose a current member in Room replies.",
@@ -448,16 +448,16 @@
       "toolCodexCheckFailed": "Codex could not check or connect the tools. Check its setup and try again.",
       "toolCodexNoSignInPage": "Codex gave no sign-in page for {{name}}.",
       "toolCodexNoThread": "Codex started no thread to check the tools in.",
-      "toolCredentialsRaced": "The bot’s tool credentials changed in another Synapse Lab. Try again.",
-      "toolCredentialsUnreadable": "The bot’s saved tool credentials are unreadable. Re-enter the tool’s values.",
+      "toolCredentialsRaced": "The CoBot’s tool credentials changed in another Synapse Lab. Try again.",
+      "toolCredentialsUnreadable": "The CoBot’s saved tool credentials are unreadable. Re-enter the tool’s values.",
       "toolDestinationChanged": "The credential destination changed. Re-enter saved values or remove their rows.",
       "toolDetailsInvalid": "Tool details are invalid. Check the name, URL or executable and values.",
-      "toolGone": "This bot no longer has that tool.",
-      "toolNameTaken": "This bot already has a tool named {{name}}.",
-      "toolNameTakenByAgent": "Your {{agent}} already has a tool named {{name}}, which this bot gets too. Pick another name with --name.",
-      "toolNameTakenByCodexStdio": "Your Codex already has a local tool named {{name}}, so this bot's {{name}} can't run. Rename this bot's tool.",
+      "toolGone": "This CoBot no longer has that tool.",
+      "toolNameTaken": "This CoBot already has a tool named {{name}}.",
+      "toolNameTakenByAgent": "Your {{agent}} already has a tool named {{name}}, which this CoBot gets too. Pick another name with --name.",
+      "toolNameTakenByCodexStdio": "Your Codex already has a local tool named {{name}}, so this CoBot's {{name}} can't run. Rename this CoBot's tool.",
       "toolNeedsNoSignIn": "{{name}} uses its saved values and needs no sign-in.",
-      "toolNotFound": "This bot has no tool named {{name}}.",
+      "toolNotFound": "This CoBot has no tool named {{name}}.",
       "toolNotUpdated": "The tool was not updated.",
       "toolSavedValueGone": "That saved value is no longer available. Re-enter it or remove its row.",
       "toolSignInAddressIncomplete": "Paste the whole address the sign-in page ended on.",
@@ -468,7 +468,7 @@
       "toolSignInManaged": "Synapse Lab signs in to this tool. Sign it in or out instead.",
       "toolSourceManaged": "Synapse Lab manages this tool. Change it where you set it up.",
       "toolValueMissing": "Enter a value for each row, or remove the row.",
-      "toolValuesUnmoved": "A tool still holds its saved values. Reopen the bot’s tools to move them."
+      "toolValuesUnmoved": "A tool still holds its saved values. Reopen the CoBot’s tools to move them."
     },
     "firstScreen": {
       "projectsNone": "No projects in Synapse Lab yet",
@@ -493,7 +493,7 @@
     },
     "google": {
       "disconnect": {
-        "revokeNote": "Bots stop using this account here, and Google cancels Synapse Lab’s access everywhere it was allowed."
+        "revokeNote": "CoBots stop using this account here, and Google cancels Synapse Lab’s access everywhere it was allowed."
       },
       "hostChoice": {
         "orca": "Synapse Lab hosted"
@@ -509,13 +509,13 @@
       },
       "memberAgents_one": "{{count}} agent",
       "memberAgents_other": "{{count}} agents",
-      "memberCount_one": "{{count}} bot",
-      "memberCount_other": "{{count}} bots",
+      "memberCount_one": "{{count}} CoBot",
+      "memberCount_other": "{{count}} CoBots",
       "membersHere_one": "{{names}} is here.",
       "membersHere_other": "{{names}} are here.",
       "moreCount_one": "{{count}} more",
       "moreCount_other": "{{count}} more",
-      "remoteOnComputer": "Add or remove bots from other computers in Synapse Lab on {{host}}.",
+      "remoteOnComputer": "Add or remove CoBots from other computers in Synapse Lab on {{host}}.",
       "workingCount_one": "{{count}} working",
       "workingCount_other": "{{count}} working"
     },
@@ -565,8 +565,8 @@
       }
     },
     "link": {
-      "ambiguous": "This bot is on {{names}}. Open the chat in Synapse Lab on the one you want.",
-      "ambiguousUnnamed": "This bot is on more than one computer. Open the chat in Synapse Lab on the one you want.",
+      "ambiguous": "This CoBot is on {{names}}. Open the chat in Synapse Lab on the one you want.",
+      "ambiguousUnnamed": "This CoBot is on more than one computer. Open the chat in Synapse Lab on the one you want.",
       "unreachable": "Couldn’t reach {{names}}. Make sure Synapse Lab is running on one, then try again.",
       "unreachableSingle": "Couldn’t reach {{name}}. Make sure Synapse Lab is running there, then try again.",
       "unreachableUnnamed": "Couldn’t reach your computer. Make sure Synapse Lab is running there, then try again.",
@@ -576,17 +576,17 @@
       "updateOrca": "Update Synapse Lab"
     },
     "list": {
-      "showMoreBots_one": "Show {{count}} more bot",
-      "showMoreBots_other": "Show {{count}} more bots",
+      "showMoreBots_one": "Show {{count}} more CoBot",
+      "showMoreBots_other": "Show {{count}} more CoBots",
       "updateOrcaOn": "Update Synapse Lab on {{host}}",
-      "updateToSee": "Update Synapse Lab on {{host}} to see its bots."
+      "updateToSee": "Update Synapse Lab on {{host}} to see its CoBots."
     },
     "memory": {
       "topicLines_one": "{{count}} line",
       "topicLines_other": "{{count}} lines"
     },
     "new": {
-      "otherAccount": "{{host}} uses its own Synapse Lab account ({{email}}). Its bots post and connect as that account.",
+      "otherAccount": "{{host}} uses its own Synapse Lab account ({{email}}). Its CoBots post and connect as that account.",
       "updateDesktopFirst": "Update Synapse Lab on {{host}} first"
     },
     "panel": {
@@ -611,8 +611,8 @@
     },
     "share": {
       "error": {
-        "avatarRefused": "Synapse Lab Cloud refused the bot’s picture. Pick another picture, then try again.",
-        "unavailable": "Synapse Lab Cloud doesn’t accept bot shares yet."
+        "avatarRefused": "Synapse Lab Cloud refused the CoBot’s picture. Pick another picture, then try again.",
+        "unavailable": "Synapse Lab Cloud doesn’t accept CoBot shares yet."
       },
       "reconnect": "Sign in to Synapse Lab again to share.",
       "signIn": "Sign in to Synapse Lab to share.",
@@ -625,7 +625,7 @@
     },
     "slack": {
       "errors": {
-        "unknownBot": "Synapse Lab Cloud has not seen this bot yet. Try again in a minute.",
+        "unknownBot": "Synapse Lab Cloud has not seen this CoBot yet. Try again in a minute.",
         "unreachable": "Synapse Lab Cloud could not be reached. Check your connection and try again."
       },
       "postAs": {
@@ -640,7 +640,7 @@
         "uncertain": "Slack may have created an app named {{name}} that Synapse Lab cannot use. Delete it in Slack app settings if it is there, then set up again."
       },
       "token": {
-        "kept": "Synapse Lab Cloud keeps this token encrypted so your next bots in this workspace can reuse it."
+        "kept": "Synapse Lab Cloud keeps this token encrypted so your next CoBots in this workspace can reuse it."
       }
     },
     "templates": {
@@ -694,11 +694,11 @@
   "chat": {
     "botCards": {
       "composio": {
-        "browseOnComputer": "Browse more apps from the bot’s Tools in Synapse Lab on your computer.",
+        "browseOnComputer": "Browse more apps from the CoBot’s Tools in Synapse Lab on your computer.",
         "byHandDoneNote": "Synapse Lab then turns on {{trigger}} and saves Composio’s signing secret.",
         "connectKeyNote": "Opens Composio to enter your {{app}} API key. Composio keeps it, not Synapse Lab.",
         "connectNote": "Opens {{app}}’s sign-in from Composio in your browser. Composio keeps this sign-in, not Synapse Lab.",
-        "eventsOneAddressNote": "Synapse Lab turns on {{trigger}} for your sign-in. Your Composio project’s events come to Synapse Lab at one address, and each goes to the bot it’s for."
+        "eventsOneAddressNote": "Synapse Lab turns on {{trigger}} for your sign-in. Your Composio project’s events come to Synapse Lab at one address, and each goes to the CoBot it’s for."
       },
       "google": {
         "action": {
@@ -738,7 +738,7 @@
         "askedMany": "Asked to take over {{count}} workspaces",
         "askedOne": "Asked to take over 1 workspace",
         "asksFor": "Asks for {{agent}}",
-        "create": "Create bot",
+        "create": "Create CoBot",
         "created": "Created",
         "createdAskedMany": "Created · asked to take over {{count}} workspaces",
         "createdAskedOne": "Created · asked to take over 1 workspace",
@@ -748,7 +748,7 @@
         "deleted": "Created, then deleted",
         "does": "Does",
         "edit": "Edit",
-        "nameTaken": "You already have a bot named {{name}}.",
+        "nameTaken": "You already have a CoBot named {{name}}.",
         "open": "Open",
         "openBot": "Open {{name}}",
         "origin": "Proposed by {{bot}}",
@@ -769,7 +769,7 @@
       },
       "request": {
         "asked": "Asked",
-        "botsOff": "Bots are off.",
+        "botsOff": "CoBots are off.",
         "couldNotTake": "{{bot}} couldn't take it.",
         "handedTo": "Handed to",
         "notSentTo": "Not sent to",
@@ -1064,9 +1064,9 @@
       "updateAccessibilityLabel": "Synapse Lab {{version}} is available, tap to update"
     },
     "bots": {
-      "offManyBody": "To turn them on, open Synapse Lab on each computer and go to Settings › Bots › Enable bots.",
-      "offOneBody": "To turn them on, open Synapse Lab on {{host}} and go to Settings › Bots › Enable bots.",
-      "offServerBody": "To turn them on, open Synapse Lab on {{desktop}} and go to Settings › Bots › Enable bots on {{host}}.",
+      "offManyBody": "To turn them on, open Synapse Lab on each computer and go to Settings › CoBots › Enable CoBots.",
+      "offOneBody": "To turn them on, open Synapse Lab on {{host}} and go to Settings › CoBots › Enable CoBots.",
+      "offServerBody": "To turn them on, open Synapse Lab on {{desktop}} and go to Settings › CoBots › Enable CoBots on {{host}}.",
       "waits": {
         "access_one": "{{count}} access request",
         "access_other": "{{count}} access requests",
@@ -1286,8 +1286,8 @@
     "failure": {
       "agentCommandNotRunnable": "{{agent}}'s Command in Settings → Agents must be a program path or name Synapse Lab can find, with no arguments or variables. Change it or reset it.",
       "autoPermissionUnavailable": "{{agent}} doesn't offer Approve for me on this computer or account. Choose another permission, then retry your message.",
-      "botToolsGatewayOutdated": "{{agent}}'s gateway is still running an older copy of Synapse Lab's plugin, so this bot's tools can't act as the bot. Run `hermes gateway stop`, then start a new chat.",
-      "botToolsNeedStatusHooks": "{{agent}} bots need Agent status hooks: they are how a bot's tools act as the bot. Turn them on for {{agent}} in Settings → Agents, then start a new chat.",
+      "botToolsGatewayOutdated": "{{agent}}'s gateway is still running an older copy of Synapse Lab's plugin, so this CoBot's tools can't act as the CoBot. Run `hermes gateway stop`, then start a new chat.",
+      "botToolsNeedStatusHooks": "{{agent}} CoBots need Agent status hooks: they are how a CoBot's tools act as the CoBot. Turn them on for {{agent}} in Settings → Agents, then start a new chat.",
       "claudeBackgroundSessionOwned": "Claude is already running this conversation in a background session; to continue here, find it with `claude agents` and stop it, which interrupts its work.",
       "codexSystemHomeMissing": "Codex’s System Default folder was missing when this chat tried to start. On the computer running this chat, use a terminal with the same HOME as this chat and run `cd \"$HOME\" && env -u CODEX_HOME -u CODEX_SQLITE_HOME codex app-server` with the same supported Codex installation. Once Codex has created ~/.codex, stop that command and retry the chat.",
       "forkOriginalLatestOnly": "{{agent}} can only fork the latest response in the original chat. Open that chat and fork its latest response once it has finished.",

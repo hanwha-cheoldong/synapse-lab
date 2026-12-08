@@ -175,7 +175,7 @@ export const triageBot: Bot = {
 export const releaseBot: Bot = {
   ...fixtureCos,
   id: 'bot-release',
-  name: 'Release bot',
+  name: 'Release CoBot',
   avatar: mascotAvatar('R3'),
   folderWorkspaceId: 'fw-release'
 }

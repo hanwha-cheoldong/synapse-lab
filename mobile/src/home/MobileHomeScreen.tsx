@@ -184,7 +184,7 @@ export function MobileHomeScreen() {
           )
         : row.offline
           ? Alert.alert(
-              t('bots.list.cantReach', 'Can’t reach {{host}}. Its bots show when it’s back.', {
+              t('bots.list.cantReach', 'Can’t reach {{host}}. Its CoBots show when it’s back.', {
                 host: row.hostLabel
               })
             )

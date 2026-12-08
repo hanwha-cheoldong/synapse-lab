@@ -47,7 +47,7 @@ const BOTS = [
   bot('disk', 'Disk Space', 'D1', 0),
   bot('triage', 'Triage bot', 'K2', 1),
   bot('release', 'Release manager', 'H1', 2),
-  bot('docs', 'Docs bot', 'B1', 3),
+  bot('docs', 'Docs CoBot', 'B1', 3),
   bot('builder', 'Builder bot', 'F1', 4),
   bot('notes', 'Notes bot', 'J1', 5),
   bot('lint', 'Lint bot', 'M1', 6)
@@ -178,8 +178,8 @@ export const foldedTwoBotsHeader = defineFixture({
   setup: () => stubBots(BOTS.slice(0, 2))
 })
 
-// Three bots a drag placed, then "New bot" and a group made after the drag.
-const PLACED_AND_NEW = [...BOTS.slice(0, 3), bot('fresh', 'New bot', 'A1', undefined, 2)]
+// Three bots a drag placed, then "New CoBot" and a group made after the drag.
+const PLACED_AND_NEW = [...BOTS.slice(0, 3), bot('fresh', 'New CoBot', 'A1', undefined, 2)]
 const NEW_GROUP: BotGroup = {
   id: 'crew',
   name: 'Release crew',
@@ -222,7 +222,7 @@ export const plusMenu = defineFixture({
     </ConfirmationDialogProvider>
   ),
   interact: async () => {
-    const trigger = document.querySelector('[aria-label="New bot or group"]')
+    const trigger = document.querySelector('[aria-label="New CoBot or group"]')
     trigger?.dispatchEvent(
       new PointerEvent('pointerdown', { bubbles: true, button: 0, pointerType: 'mouse' })
     )
@@ -285,7 +285,7 @@ export const plusMenuNewBotSubmenu = defineFixture({
   interact: async (frame) => {
     await plusMenu.interact?.(frame)
     const newBot = [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')].find(
-      (item) => item.textContent === 'New bot'
+      (item) => item.textContent === 'New CoBot'
     )
     newBot?.focus()
     newBot?.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'ArrowRight' }))

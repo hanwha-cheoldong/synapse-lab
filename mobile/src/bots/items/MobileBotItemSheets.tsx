@@ -231,7 +231,7 @@ export function MobileBotItemSheets({
         })}
         message={t(
           'bots.items.stale.confirmWhy',
-          'Reason sent to the bot: “{{reason}}” Nothing is deleted.',
+          'Reason sent to the CoBot: “{{reason}}” Nothing is deleted.',
           { reason: stale?.reason ?? '' }
         )}
         cancelLabel={t('bots.items.cancel.keep', 'Keep')}

@@ -90,7 +90,7 @@ function Row({ value }: { value: NativeChatMessage }) {
 
 const MIRROR: NativeChatSlackMirror = {
   bot: () => null,
-  botName: 'Release bot',
+  botName: 'Release CoBot',
   sessionId: 's',
   link,
   anyPosted: true,

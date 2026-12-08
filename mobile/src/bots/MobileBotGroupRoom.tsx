@@ -196,7 +196,7 @@ export function MobileBotGroupRoom({
           workingCount > 0
             ? t('bots.groups.workingCount', '{{count}} working', { count: workingCount })
             : faces.length > 0
-              ? t('bots.groups.memberCount', '{{count}} bots', { count: faces.length })
+              ? t('bots.groups.memberCount', '{{count}} CoBots', { count: faces.length })
               : undefined
         }
         trailing={
@@ -272,7 +272,7 @@ export function MobileBotGroupRoom({
             agent={readers.find((turn) => turn.sessionId === selectedMember?.sessionId)?.agent}
             placeholder={t(
               'bots.groups.composerPlaceholder',
-              'Message the group, @ to mention a bot'
+              'Message the group, @ to mention a CoBot'
             )}
             disabled={!connected}
             onAttachImage={attachPhotos}

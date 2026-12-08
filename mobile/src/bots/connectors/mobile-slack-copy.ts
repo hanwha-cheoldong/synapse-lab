@@ -65,15 +65,15 @@ export function slackErrorMessage(
     case 'unknown_bot':
       return t(
         'bots.slack.errors.unknownBot',
-        'Orca Cloud has not seen this bot yet. Try again in a minute.'
+        'Orca Cloud has not seen this CoBot yet. Try again in a minute.'
       )
     case 'wrong_workspace':
       return t(
         'bots.slack.errors.wrongWorkspace',
-        'This bot’s Slack app is in another workspace. Remove it from Slack first.'
+        'This CoBot’s Slack app is in another workspace. Remove it from Slack first.'
       )
     case 'not_installed':
-      return t('bots.slack.errors.notInstalled', 'Add this bot to Slack first.')
+      return t('bots.slack.errors.notInstalled', 'Add this CoBot to Slack first.')
     case 'cloud_unreachable':
       return t(
         'bots.slack.errors.unreachable',

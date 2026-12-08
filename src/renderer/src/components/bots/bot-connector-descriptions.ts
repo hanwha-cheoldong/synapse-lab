@@ -12,32 +12,32 @@ export function connectorDescription(id: BotConnectorId): string {
     case 'webhooks':
       return translate(
         'bots.connectors.webhooks',
-        'Let any tool or script start the bot with a web request. Set up in chat.'
+        'Let any tool or script start the CoBot with a web request. Set up in chat.'
       )
     case 'slack':
       return translate(
         'bots.connectors.slack',
-        'Chat with the bot from Slack channels and direct messages.'
+        'Chat with the CoBot from Slack channels and direct messages.'
       )
     case 'discord':
       return translate(
         'bots.connectors.discord',
-        'Chat with the bot from Discord channels, threads, and direct messages.'
+        'Chat with the CoBot from Discord channels, threads, and direct messages.'
       )
     case 'google':
       return translate(
         'bots.connectors.google',
-        'Let the bot work in your Gmail, Calendar and Drive, and start automations on new mail.'
+        'Let the CoBot work in your Gmail, Calendar and Drive, and start automations on new mail.'
       )
     case 'linear':
       return translate(
         'bots.connectors.linear',
-        'Hand the bot issues by @mentioning or assigning it, and start automations on Linear events.'
+        'Hand the CoBot issues by @mentioning or assigning it, and start automations on Linear events.'
       )
     case 'github':
       return translate(
         'bots.connectors.github',
-        'Hand the bot work by @mentioning it, and start automations on GitHub events.'
+        'Hand the CoBot work by @mentioning it, and start automations on GitHub events.'
       )
   }
 }

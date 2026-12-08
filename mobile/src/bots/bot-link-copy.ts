@@ -69,18 +69,18 @@ export function botLinkAmbiguousLine(
   if (hostNames.length === 0) {
     return t(
       'bots.link.ambiguousUnnamed',
-      'This bot is on more than one computer. Open the chat in Orca on the one you want.'
+      'This CoBot is on more than one computer. Open the chat in Orca on the one you want.'
     )
   }
   return t(
     'bots.link.ambiguous',
-    'This bot is on {{names}}. Open the chat in Orca on the one you want.',
+    'This CoBot is on {{names}}. Open the chat in Orca on the one you want.',
     { names: joinHostNames(t, hostNames, intlLocale) }
   )
 }
 
 export function botLinkMissingLine(t: Translate): string {
-  return t('bots.link.missing', 'None of your paired computers has this bot.')
+  return t('bots.link.missing', 'None of your paired computers has this CoBot.')
 }
 
 /** An agent's link to its tracked work, opened by someone whose computers don't have that agent. */

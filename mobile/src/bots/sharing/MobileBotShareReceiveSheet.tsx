@@ -197,7 +197,7 @@ export function MobileBotShareReceiveSheet(props: {
       body = (
         <>
           <SheetHeader
-            title={t('bots.share.receive.have', 'You already have this bot')}
+            title={t('bots.share.receive.have', 'You already have this CoBot')}
             onBack={{
               label: t('bots.share.receive.back', 'Back'),
               onPress: () => setStep({ kind: 'paste' })
@@ -365,7 +365,7 @@ function ReviewSteps(props: {
   return (
     <>
       <SheetHeader
-        title={t('bots.share.receive.sharedBot', 'Shared bot')}
+        title={t('bots.share.receive.sharedBot', 'Shared CoBot')}
         onBack={{
           label: t('bots.share.receive.fromLink', 'From a link'),
           onPress: () => props.onStep({ kind: 'paste' })

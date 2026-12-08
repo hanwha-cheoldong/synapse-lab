@@ -53,7 +53,7 @@ export function BotProjectBindingGroup({
         title={t('bots.settingsView.boundProject', 'Bound project')}
         detail={t(
           'bots.settingsView.boundProjectDetail',
-          'Optional. Leave unset to keep this bot as a standalone folder bot.'
+          'Optional. Leave unset to keep this CoBot as a standalone folder CoBot.'
         )}
         wrapDetail
         end={
@@ -87,7 +87,7 @@ export function BotProjectBindingGroup({
                 decl.description ??
                 t(
                   'bots.settingsView.secretGrantDetail',
-                  'Allow this bot to use this project secret during owner-approved runs.'
+                  'Allow this CoBot to use this project secret during owner-approved runs.'
                 )
               }
               end={

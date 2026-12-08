@@ -139,7 +139,7 @@ export function MobileBotShareCreate(props: {
     {
       id: 'ask',
       label: t('bots.share.receive.ask', 'Ask for approval'),
-      description: t('bots.share.receive.askDetail', 'Picked for bots made from a link')
+      description: t('bots.share.receive.askDetail', 'Picked for CoBots made from a link')
     },
     {
       id: 'full-access',
@@ -158,7 +158,7 @@ export function MobileBotShareCreate(props: {
         <SheetHeader
           title={t('bots.settings.permissions', 'Permissions')}
           onBack={{
-            label: t('bots.new.title', 'New bot'),
+            label: t('bots.new.title', 'New CoBot'),
             onPress: () => props.setPermissionsOpen(false)
           }}
         />
@@ -179,13 +179,13 @@ export function MobileBotShareCreate(props: {
   return (
     <>
       <SheetHeader
-        title={t('bots.new.title', 'New bot')}
+        title={t('bots.new.title', 'New CoBot')}
         subtitle={
           review.publisher
             ? t('bots.share.receive.origin', 'From {{who}}’s link', { who: review.publisher })
             : t('bots.share.receive.originAnonymous', 'From a shared link')
         }
-        onBack={{ label: t('bots.share.receive.sharedBot', 'Shared bot'), onPress: props.onBack }}
+        onBack={{ label: t('bots.share.receive.sharedBot', 'Shared CoBot'), onPress: props.onBack }}
         trailing={{
           label: t('bots.new.create', 'Create'),
           onPress: () => void create(),
@@ -208,7 +208,7 @@ export function MobileBotShareCreate(props: {
           key="name"
           value={name}
           onChangeText={setName}
-          placeholder={t('bots.new.namePlaceholder', 'Name your bot')}
+          placeholder={t('bots.new.namePlaceholder', 'Name your CoBot')}
           maxLength={BOT_NAME_MAX_LENGTH}
           autoCorrect={false}
           returnKeyType="done"

@@ -194,8 +194,8 @@ export function MobileBotLinearPage(props: {
           : null
   const defaultBot = linked?.defaultBotId
     ? (props.hostBots.find((other) => other.id === linked.defaultBotId)?.name ??
-      t('bots.connect.otherComputer', 'A bot on another computer'))
-    : t('bots.connect.askEachTime', 'Ask which bot')
+      t('bots.connect.otherComputer', 'A CoBot on another computer'))
+    : t('bots.connect.askEachTime', 'Ask which CoBot')
   return (
     <>
       <SheetHeader
@@ -244,7 +244,7 @@ export function MobileBotLinearPage(props: {
             value={linked.userName || linked.userId}
           />
           <ListRow
-            title={t('bots.connect.defaultBot', 'Default bot for my requests')}
+            title={t('bots.connect.defaultBot', 'Default CoBot for my requests')}
             value={defaultBot}
             navigates
             disabled={!props.online}

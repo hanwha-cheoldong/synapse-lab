@@ -11,7 +11,7 @@ const LIVE_TOAST = '[data-sonner-toast]:not([data-removed="true"])'
 const AGENT = 'Test agent'
 const DETAIL = 'unreachable · structured_session_restore_timeout'
 // A server bot's Home that didn't load: one plain reason line, no raw output to disclose.
-const HOME_DID_NOT_LOAD = "Bot's Home didn't load."
+const HOME_DID_NOT_LOAD = "CoBot's Home didn't load."
 
 type ToastKind = 'starting' | 'failed' | 'home'
 

@@ -78,7 +78,7 @@ export function MobileBotComputerPage(props: {
           title={props.hostName}
           subtitle={t(
             'bots.settings.computerDetail',
-            'Runs this bot’s chats, tools and automations'
+            'Runs this CoBot’s chats, tools and automations'
           )}
         />
         <ListRow

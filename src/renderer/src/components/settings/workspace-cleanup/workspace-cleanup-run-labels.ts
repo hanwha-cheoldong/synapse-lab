@@ -18,7 +18,7 @@ export function formatCleanupRuleReasonBadge(
 ): string {
   switch (reason) {
     case 'bot-workspace':
-      return t('components.settings.workspaceCleanup.reason.botWorkspace', 'Bot workspace')
+      return t('components.settings.workspaceCleanup.reason.botWorkspace', 'CoBot workspace')
     case 'merged':
       return t('components.settings.workspaceCleanup.reason.merged', 'Merged')
     case 'unchanged':
@@ -53,16 +53,16 @@ export function formatCleanupKeepCause(
     case 'agent-running':
       return t('components.settings.workspaceCleanup.keep.agentRunning', 'Agent running')
     case 'bot-work-active':
-      return t('components.settings.workspaceCleanup.keep.botWorkActive', 'Bot work still active')
+      return t('components.settings.workspaceCleanup.keep.botWorkActive', 'CoBot work still active')
     case 'bot-workspace-shared':
       return t(
         'components.settings.workspaceCleanup.keep.botWorkspaceShared',
-        'Still needed by a bot'
+        'Still needed by a CoBot'
       )
     case 'bot-storage-unverified':
       return t(
         'components.settings.workspaceCleanup.keep.botStorageUnverified',
-        "Couldn't verify bot state"
+        "Couldn't verify CoBot state"
       )
     case 'open-pr':
       return t('components.settings.workspaceCleanup.keep.openPr', 'Pull request still open')

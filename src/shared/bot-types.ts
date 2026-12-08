@@ -48,9 +48,9 @@ export function tidyUpSupported(agent: string): boolean {
   return isBotAgent(agent)
 }
 
-export const UNNAMED_BOT_NAME = 'New bot'
+export const UNNAMED_BOT_NAME = 'New CoBot'
 
-/** `requested`, or with none "New bot", else the first free "New bot 2", "New bot 3"… among `bots`. */
+/** `requested`, or with none "New CoBot", else the first free "New bot 2", "New bot 3"… among `bots`. */
 export function newBotName(requested: string, bots: readonly { name: string }[]): string {
   if (requested.trim()) {
     return requested.trim()

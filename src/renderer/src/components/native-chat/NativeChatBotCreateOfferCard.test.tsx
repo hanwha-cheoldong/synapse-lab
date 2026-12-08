@@ -296,24 +296,24 @@ it('opens the prefilled edit dialog from the header pencil by keyboard', async (
   card()
   const edit = screen.getByRole('button', { name: 'Edit' })
   expect(edit.textContent).toBe('')
-  expect(screen.getByText('New bot').parentElement?.contains(edit)).toBe(true)
+  expect(screen.getByText('New CoBot').parentElement?.contains(edit)).toBe(true)
   await user.tab()
   expect(document.activeElement).toBe(edit)
   await user.keyboard('{Enter}')
-  expect(await screen.findByRole('dialog', { name: 'New bot' })).toBeTruthy()
+  expect(await screen.findByRole('dialog', { name: 'New CoBot' })).toBeTruthy()
   expect(screen.getByDisplayValue('Ledger')).toBeTruthy()
 })
 
 it('does not create an offer when Edit wins the same-frame race', async () => {
   card()
   const edit = screen.getByRole<HTMLButtonElement>('button', { name: 'Edit' })
-  const create = screen.getByRole<HTMLButtonElement>('button', { name: 'Create bot' })
+  const create = screen.getByRole<HTMLButtonElement>('button', { name: 'Create CoBot' })
   await waitFor(() => expect(create.disabled).toBe(false))
   await act(async () => {
     edit.click()
     create.click()
   })
-  await screen.findByRole('dialog', { name: 'New bot' })
+  await screen.findByRole('dialog', { name: 'New CoBot' })
   expect(calls.some(({ method }) => method === 'bots.offer.reserve')).toBe(false)
 })
 
@@ -321,7 +321,7 @@ it('keeps Edit and Create from racing, and reopens by the destination receipt ev
   const createWait = Promise.withResolvers<void>()
   beforeCreate = createWait.promise
   const first = card()
-  const create = screen.getByRole<HTMLButtonElement>('button', { name: 'Create bot' })
+  const create = screen.getByRole<HTMLButtonElement>('button', { name: 'Create CoBot' })
   await waitFor(() => expect(create.disabled).toBe(false))
   expect(screen.queryByRole('button', { name: 'Details of Ledger' })).toBeNull()
   expect(screen.getByRole('img', { name: 'Claude' }).parentElement?.textContent).toBe('Ledger')
@@ -375,7 +375,7 @@ it.each(['offline', 'older', 'replaced'] as const)(
     await waitFor(() =>
       expect(calls.some(({ method }) => method === 'bots.offer.reservation')).toBe(true)
     )
-    const create = screen.getByRole<HTMLButtonElement>('button', { name: 'Create bot' })
+    const create = screen.getByRole<HTMLButtonElement>('button', { name: 'Create CoBot' })
     expect(create.disabled).toBe(true)
     expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Edit' }).disabled).toBe(false)
     expect(screen.queryByRole('img', { name: 'Claude' })).toBeNull()
@@ -415,7 +415,7 @@ it('settles a reservation left pending from the destination receipt instead of c
 
 it('shows the owner Create bot and Edit without Not now', async () => {
   card('owner-home')
-  const create = screen.getByRole<HTMLButtonElement>('button', { name: 'Create bot' })
+  const create = screen.getByRole<HTMLButtonElement>('button', { name: 'Create CoBot' })
   await waitFor(() => expect(create.disabled).toBe(false))
   expect(screen.getByRole('button', { name: 'Edit' })).toBeTruthy()
   expect(screen.queryByRole('button', { name: 'Not now' })).toBeNull()
@@ -432,7 +432,7 @@ it('shows a teammate only Not now, hides create actions, and records their decli
   card('mate-home')
 
   const decline = screen.getByRole('button', { name: 'Not now' })
-  expect(screen.queryByRole('button', { name: 'Create bot' })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Create CoBot' })).toBeNull()
   expect(screen.queryByRole('button', { name: 'Edit' })).toBeNull()
   expect(screen.queryByRole('button', { name: 'Rename' })).toBeNull()
   expect(screen.queryByRole('button', { name: 'Check creation' })).toBeNull()

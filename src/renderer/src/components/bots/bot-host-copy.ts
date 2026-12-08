@@ -8,7 +8,7 @@ export const CONNECT_NO_BOT = 'no_bot'
 
 /** A server's sign-in pages open only in one of its bots' workspaces, so with none it needs one. */
 export function botHostNeedsBotMessage(host: string): string {
-  return translate('bots.host.createBotToConnect', 'Create a bot on {{host}} to connect this.', {
+  return translate('bots.host.createBotToConnect', 'Create a CoBot on {{host}} to connect this.', {
     host
   })
 }

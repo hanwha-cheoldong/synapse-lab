@@ -92,7 +92,7 @@ export function buildWorkflowSettingsSections(
               {
                 title: t('settings.sharedLinks.title', 'Shared links'),
                 keywords: [
-                  t('settings.sharedLinks.keywordBots', 'bots'),
+                  t('settings.sharedLinks.keywordBots', 'CoBots'),
                   t('settings.sharedLinks.keywordSkills', 'skills'),
                   t('settings.sharedLinks.keywordShare', 'share')
                 ]

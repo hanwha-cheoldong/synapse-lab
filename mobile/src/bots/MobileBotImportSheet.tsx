@@ -167,10 +167,10 @@ export function MobileBotImportSheet(props: {
   const oldLabel = exporting
     ? folder
       ? getRuntimePathBasename(folder.path)
-      : t('bots.import.oldBot', 'Old bot')
+      : t('bots.import.oldBot', 'Old CoBot')
     : pick
       ? BOT_IMPORT_APP_LABELS[pick.source.app]
-      : t('bots.import.oldBot', 'Old bot')
+      : t('bots.import.oldBot', 'Old CoBot')
 
   const back = () => {
     if (view === 'export' && picks.length > 0) {
@@ -299,8 +299,8 @@ export function MobileBotImportSheet(props: {
               onChangeText={setTypedName}
               placeholder={
                 pick?.bot.importedAs
-                  ? t('bots.import.nameAnother', 'Name a new bot')
-                  : t('bots.new.namePlaceholder', 'Name your bot')
+                  ? t('bots.import.nameAnother', 'Name a new CoBot')
+                  : t('bots.new.namePlaceholder', 'Name your CoBot')
               }
               maxLength={BOT_NAME_MAX_LENGTH}
               autoFocus={copying}
@@ -345,7 +345,7 @@ export function MobileBotImportSheet(props: {
         groups={[
           [
             {
-              label: t('bots.import.makeNew', 'Make a new bot instead'),
+              label: t('bots.import.makeNew', 'Make a new CoBot instead'),
               icon: Plus,
               closeBeforePress: true,
               onPress: () => {

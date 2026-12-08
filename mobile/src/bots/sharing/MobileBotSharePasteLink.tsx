@@ -28,7 +28,7 @@ export function MobileBotSharePasteLink(props: {
     <>
       <SheetHeader
         title={t('bots.share.receive.fromLink', 'From a link')}
-        onBack={{ label: t('bots.new.title', 'New bot'), onPress: props.onBack }}
+        onBack={{ label: t('bots.new.title', 'New CoBot'), onPress: props.onBack }}
         trailing={{
           label: t('bots.share.receive.continue', 'Continue'),
           disabled: !shareId,

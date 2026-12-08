@@ -234,8 +234,8 @@ export function SidebarBotsSection({
     }
   }
   const collapseLabel = collapsed
-    ? t('bots.section.expand', 'Expand Bots')
-    : t('bots.section.collapse', 'Collapse Bots')
+    ? t('bots.section.expand', 'Expand CoBots')
+    : t('bots.section.collapse', 'Collapse CoBots')
 
   return (
     // The sidebar's SidebarBotsSplit owns this section's height cap.
@@ -243,14 +243,14 @@ export function SidebarBotsSection({
     <div className={cn('flex min-h-0 flex-col', searchOpen && 'grow')}>
       {/* Each folded face is a button of its own above the shared fold button. */}
       <SidebarSectionHeader
-        title={t('bots.section.title', 'Bots')}
+        title={t('bots.section.title', 'CoBots')}
         sectionId="bots"
         reorderable={reorderable}
         fold={{
           collapsed,
           label: t(
             'bots.section.summary',
-            '{{action}}, {{total}} bots, {{attention}} need you, {{unread}} unread, {{working}} working',
+            '{{action}}, {{total}} CoBots, {{attention}} need you, {{unread}} unread, {{working}} working',
             {
               action: collapseLabel,
               total: preview.total,
@@ -327,7 +327,7 @@ export function SidebarBotsSection({
             {savedEntries.length > 0 && entries.length === 0 ? (
               collapsed ? null : (
                 <div className="px-4 text-xs text-muted-foreground">
-                  {t('bots.options.noneMatch', 'No bots match these filters.')}
+                  {t('bots.options.noneMatch', 'No CoBots match these filters.')}
                 </div>
               )
             ) : entries.length === 0 ? (

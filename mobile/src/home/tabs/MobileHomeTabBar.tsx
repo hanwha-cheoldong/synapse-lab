@@ -32,7 +32,7 @@ export function MobileHomeTabBar(props: {
   const styles = useThemedStyles(stylesSheet)
   const labels: Record<HomeTabId, string> = {
     feed: t('home.tabs.feed', 'Feed'),
-    bots: t('home.tabs.bots', 'Bots'),
+    bots: t('home.tabs.bots', 'CoBots'),
     agents: t('home.tabs.agents', 'Agents'),
     usage: t('home.tabs.usage', 'Usage'),
     automations: t('home.tabs.automations', 'Automations')

@@ -45,18 +45,18 @@ export function MobileSharedAgentNavBar({
         labeledBack ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={t('bots.shared.back', 'Back to bots')}
+            accessibilityLabel={t('bots.shared.back', 'Back to CoBots')}
             hitSlop={8}
             onPress={onBack}
             style={styles.back}
           >
             <ChevronLeft size={24} color={colors.accentBlue} />
-            <Text style={styles.backText}>{t('bots.shared.backLabel', 'Bots')}</Text>
+            <Text style={styles.backText}>{t('bots.shared.backLabel', 'CoBots')}</Text>
           </Pressable>
         ) : (
           <NavBarButton
             icon={ChevronLeft}
-            accessibilityLabel={t('bots.shared.back', 'Back to bots')}
+            accessibilityLabel={t('bots.shared.back', 'Back to CoBots')}
             onPress={onBack}
           />
         )
@@ -154,7 +154,7 @@ export function MobileSharedAgentUnavailable({
               ? t('bots.shared.removedTitle', 'You no longer have access to {{name}}', {
                   name: last.botName
                 })
-              : t('bots.shared.removedTitleUnnamed', 'You no longer have access to this bot')
+              : t('bots.shared.removedTitleUnnamed', 'You no longer have access to this CoBot')
           }
           message={
             last
@@ -163,7 +163,7 @@ export function MobileSharedAgentUnavailable({
                 })
               : undefined
           }
-          action={{ label: t('bots.shared.backToBots', 'Back to bots'), onPress: onBack }}
+          action={{ label: t('bots.shared.backToBots', 'Back to CoBots'), onPress: onBack }}
         />
       )}
     </View>

@@ -169,10 +169,10 @@ export function MobileSharedLinks(props: {
     </SettingsSection>
   ) : shares.length === 0 ? (
     <SettingsNote>
-      {t('bots.share.noLinks', 'No bot links. Share a bot from its settings.')}
+      {t('bots.share.noLinks', 'No CoBot links. Share a CoBot from its settings.')}
     </SettingsNote>
   ) : (
-    <SettingsSection title={t('settings.sharedLinks.bots', 'Bots')}>
+    <SettingsSection title={t('settings.sharedLinks.bots', 'CoBots')}>
       {/* Canonical links first; older builds' links stay listed, so nothing is stopped silently. */}
       {[...shares]
         .sort((a, b) => Number(b.canonical) - Number(a.canonical))

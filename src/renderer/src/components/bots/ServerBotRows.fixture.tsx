@@ -63,7 +63,7 @@ const release = bot('release', 'Release manager', 'H1', 'local', 'codex')
 const triage = bot('triage', 'Issue triage bot', 'K2', M4)
 const disk = bot('disk', 'Disk Space', 'D1', 'local')
 const builder = bot('builder', 'Builder bot 1', 'F1', LINUX)
-const docs = bot('docs', 'Docs bot', 'M1', M4, 'codex')
+const docs = bot('docs', 'Docs CoBot', 'M1', M4, 'codex')
 // No chat yet: its row says what it is for, from SOUL.md as Work Mac reads it.
 const planner = bot('planner', 'Planning bot', 'B1', M4)
 const BOTS = [release, triage, disk, builder, docs, planner]

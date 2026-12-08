@@ -87,7 +87,7 @@ export function MobileBotTemplatesSheet(props: {
 
   const main = (
     <View style={styles.page}>
-      <SheetHeader title={t('bots.templates.title', 'Bot templates')} onClose={props.onClose} />
+      <SheetHeader title={t('bots.templates.title', 'CoBot templates')} onClose={props.onClose} />
       <MobileSearchField
         value={query}
         onChangeText={setQuery}
@@ -146,7 +146,7 @@ export function MobileBotTemplatesSheet(props: {
         <ListGroup style={styles.blank}>
           <ListRow
             emphasis="content"
-            title={t('bots.templates.blank', 'Blank bot')}
+            title={t('bots.templates.blank', 'Blank CoBot')}
             subtitle={t('bots.templates.blankLine', 'Tell it what it’s for in its first chat.')}
             leading={<Plus size={18} color={colors.textMuted} />}
             onPress={() => props.onPick({ blank: true })}

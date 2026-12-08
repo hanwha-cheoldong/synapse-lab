@@ -323,7 +323,7 @@ export function NewBotDialog({
           />
         )}
         <DialogHeader>
-          <DialogTitle>{t('bots.new.title', 'New bot')}</DialogTitle>
+          <DialogTitle>{t('bots.new.title', 'New CoBot')}</DialogTitle>
           {shownOrigin ? <DialogDescription>{shownOrigin}</DialogDescription> : null}
         </DialogHeader>
         <form

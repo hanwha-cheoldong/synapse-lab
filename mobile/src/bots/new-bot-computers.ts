@@ -46,7 +46,7 @@ function refusalWords(
 ): string {
   switch (refusal) {
     case 'bots-off':
-      return t('bots.new.botsOffOn', 'Bots are off on {{host}}', { host: label })
+      return t('bots.new.botsOffOn', 'CoBots are off on {{host}}', { host: label })
     case 'update':
       return updateOrcaOn(label, t)
     case 'update-desktop':

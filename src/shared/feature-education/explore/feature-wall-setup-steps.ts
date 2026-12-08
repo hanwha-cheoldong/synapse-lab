@@ -88,10 +88,10 @@ export const FEATURE_WALL_SETUP_STEPS: readonly FeatureWallSetupStep[] = [
   },
   {
     id: 'mobile-dev-bots',
-    name: 'Set up mobile dev bots',
-    subtitle: 'Set up mobile dev bots',
+    name: 'Set up mobile dev CoBots',
+    subtitle: 'Set up mobile dev CoBots',
     description:
-      'Pick the Android, iOS, and mobile web bots you want. Bots are created from templates; no SDK, emulator, or simulator is installed.',
+      'Pick the Android, iOS, and mobile web CoBots you want. CoBots are created from templates; no SDK, emulator, or simulator is installed.',
     optional: true
   }
 ] as const

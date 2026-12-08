@@ -162,7 +162,7 @@ export function botSaveErrorMessage(error: unknown, hostName: string): string {
   return isHostNotConnectedError(error)
     ? translate('bots.items.write.offline', '{{host}} is offline.', { host: hostName })
     : error instanceof Error && error.message === 'bot_name_taken'
-      ? translate('bots.settings.nameTaken', 'Another bot already has that name.')
+      ? translate('bots.settings.nameTaken', 'Another CoBot already has that name.')
       : error instanceof Error && error.message === 'bot_avatar_invalid'
         ? translate(
             'bots.picture.invalid',

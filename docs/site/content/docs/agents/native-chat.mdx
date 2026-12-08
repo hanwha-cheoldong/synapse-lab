@@ -29,7 +29,7 @@ Structured chat is available for eligible sessions on local macOS, Linux, and na
 - **Kiro**: requires Kiro CLI 3.1.0 or later and uses the host's Kiro sign-in.
 - **Gemini CLI**: requires Gemini CLI 0.68.0 or later; if signed out, sign in through the CLI first.
 - **Goose & Auggie**: Goose Chat uses the provider and credentials configured on the host. Auggie Chat uses the host's Auggie sign-in and does not offer permission modes.
-- **DeepSeek Harness**: runs structured Chat UI and Bots through official `@deepseek-ai/dsh` (`dsh --profile acp`).
+- **DeepSeek Harness**: runs structured Chat UI and CoBots through official `@deepseek-ai/dsh` (`dsh --profile acp`).
 - **Hermes**: requires Hermes 0.23.0 or later on the workspace host. Start it from the New Tab menu or use **Resume in New Chat** on a terminal conversation in [Agent Session History](/docs/agents/session-history); it resumes in its original workspace and profile. Very long imports show recent messages while Hermes retains the full conversation. SSH workspaces do not support Hermes Chat; paired Remote Orca Servers do. The first chat after the Hermes gateway stops can take a minute to start.
 - **Cursor**: uses the Cursor sign-in on the host. Choose **Sign in** if needed, then select a model and its available effort and Fast options in the composer. Ask mode prompts for commands; Full access approves them. See [Cursor CLI in Orca](/docs/agents/cursor-cli).
 - **Antigravity**: runs on Google's `agy` CLI (see [Antigravity CLI setup](/docs/agents/antigravity)). If `agy` is not installed on the chat host, the chat offers **Install** to run Google's installer in a terminal, then **Check again**. Under **Settings → Antigravity → Sign in with**, you can use a Google account, a **Gemini API key** (paste and save it, or supply `GEMINI_API_KEY` in the launch environment), or **Google Agent Platform** with Application Default Credentials (run `gcloud auth application-default login` on the chat host; project and location are optional). Orca stores a saved key encrypted on that host, and saving or removing it restarts running Antigravity chats.
@@ -49,7 +49,7 @@ Under **Settings → Agents**, choose **Manual**, **Auto**, or **Yolo** for new 
 
 Working chats resume automatically after an Orca restart on new installs. Existing users keep their saved choice; profiles that never chose remain off. Change this behavior under **Settings → Chat UI → Behavior**. If automatic resume is off, Orca offers to resume an interrupted structured chat when you reconnect. You can close that dialog and open it later from the **chats to resume** item in the status bar. The item disappears when there are no longer chats available to resume. A chat tab you close stays closed instead of reappearing on the right.
 
-You can permanently delete an Orca chat from its sidebar row, the bot's **Chats** tab, or [Agent Session History](/docs/agents/session-history). Deleting a running chat stops it, but workers it started keep running. A bot's live Home Chat and group rooms cannot be deleted this way.
+You can permanently delete an Orca chat from its sidebar row, the CoBot's **Chats** tab, or [Agent Session History](/docs/agents/session-history). Deleting a running chat stops it, but workers it started keep running. A CoBot's live Home Chat and group rooms cannot be deleted this way.
 
 ## Fork a response and use Plan mode
 
