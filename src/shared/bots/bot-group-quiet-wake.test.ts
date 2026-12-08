@@ -9,7 +9,7 @@ import { isQuietBotGroupWake } from './bot-group-quiet-wake'
 const wake: BotGroupTurn = {
   operationId: 'item-wake',
   botId: 'release-bot',
-  botName: 'Release bot',
+  botName: 'Release CoBot',
   avatar: null,
   agent: 'claude',
   sessionId: 'bot-group-member-release',

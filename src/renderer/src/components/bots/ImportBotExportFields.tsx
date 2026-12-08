@@ -118,7 +118,7 @@ export function ImportBotExportFields({
       <Step
         n={1}
         done={copied}
-        title={t('bots.import.sendStep', 'Send your old bot this message')}
+        title={t('bots.import.sendStep', 'Send your old CoBot this message')}
         action={
           <Button
             type="button"

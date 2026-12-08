@@ -201,8 +201,8 @@ export function MobileBotGitHubPage(props: {
   const ready = account !== null && (state?.installations.length ?? 0) > 0
   const defaultBot = account?.defaultBotId
     ? (props.hostBots.find((other) => other.id === account.defaultBotId)?.name ??
-      t('bots.connect.otherComputer', 'A bot on another computer'))
-    : t('bots.connect.askEachTime', 'Ask which bot')
+      t('bots.connect.otherComputer', 'A CoBot on another computer'))
+    : t('bots.connect.askEachTime', 'Ask which CoBot')
   const repositories = installation
     ? installation.repositories === null
       ? [
@@ -328,7 +328,7 @@ export function MobileBotGitHubPage(props: {
         <SettingsSection title={t('bots.connect.account', 'Account')}>
           <ListRow title={t('bots.connect.linkedAs', 'Linked as')} value={`@${account.login}`} />
           <ListRow
-            title={t('bots.connect.defaultBot', 'Default bot for my requests')}
+            title={t('bots.connect.defaultBot', 'Default CoBot for my requests')}
             value={defaultBot}
             navigates
             disabled={!props.online}

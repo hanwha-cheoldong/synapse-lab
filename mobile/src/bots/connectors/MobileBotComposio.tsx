@@ -302,7 +302,7 @@ export function MobileBotComposioKey(props: ComposioScope & { onClose: () => voi
             ? t('chat.botCards.composio.replaceKey', 'Replace key')
             : t('bots.apps.composio.connectTitle', 'Connect Composio')
         }
-        subtitle={t('bots.apps.composio.once', 'Once, for all your bots')}
+        subtitle={t('bots.apps.composio.once', 'Once, for all your CoBots')}
         leading={{ label: t('common.cancel', 'Cancel'), onPress: props.onClose, disabled: busy }}
         trailing={{
           label: t('common.save', 'Save'),
@@ -358,7 +358,7 @@ export function MobileBotComposioKey(props: ComposioScope & { onClose: () => voi
         <SettingsNote error>{error}</SettingsNote>
       ) : (
         <SettingsNote>
-          {t('bots.apps.composio.keyOnHost', 'Stored on {{host}}; bots never see it.', {
+          {t('bots.apps.composio.keyOnHost', 'Stored on {{host}}; CoBots never see it.', {
             host: props.hostName
           })}
         </SettingsNote>

@@ -128,7 +128,7 @@ export function AutomationEditorSettingsSidebar({
       labelClassName={AUTOMATION_EDITOR_SECTION_LABEL_CLASS}
       label={
         offeredBots.length > 0
-          ? t('automations.botTarget.fieldLabel', 'Bot or project')
+          ? t('automations.botTarget.fieldLabel', 'CoBot or project')
           : t('auto.components.automations.AutomationEditorDialog.02d351877e', 'Project')
       }
     >
@@ -142,7 +142,7 @@ export function AutomationEditorSettingsSidebar({
         }}
         placeholder={
           offeredBots.length > 0
-            ? t('automations.botTarget.fieldPlaceholder', 'Select bot or project')
+            ? t('automations.botTarget.fieldPlaceholder', 'Select CoBot or project')
             : t('auto.components.automations.AutomationEditorDialog.0d17f4ca8f', 'Select project')
         }
         triggerClassName={`h-9 w-full min-w-0 ${pickerTriggerClassName}`}

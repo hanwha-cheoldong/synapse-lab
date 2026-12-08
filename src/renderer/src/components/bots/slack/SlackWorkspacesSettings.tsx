@@ -243,7 +243,7 @@ export function SlackWorkspacesSettings({
     toast.success(
       t(
         'bots.slack.workspaces.forgotten',
-        'Forgotten. Bots already there stay in Slack; new bots there need a new token.'
+        'Forgotten. CoBots already there stay in Slack; new CoBots there need a new token.'
       )
     )
   }
@@ -260,12 +260,12 @@ export function SlackWorkspacesSettings({
           account
             ? t(
                 'bots.slack.workspaces.descriptionFor',
-                'Orca Cloud keeps one encrypted token per workspace for {{account}}. The Slack user who connected it owns the bots it installs.',
+                'Orca Cloud keeps one encrypted token per workspace for {{account}}. The Slack user who connected it owns the CoBots it installs.',
                 { account }
               )
             : t(
                 'bots.slack.workspaces.description',
-                'For Slack, Orca Cloud keeps one encrypted token per workspace to create each bot’s app.'
+                'For Slack, Orca Cloud keeps one encrypted token per workspace to create each CoBot’s app.'
               )
         }
       />

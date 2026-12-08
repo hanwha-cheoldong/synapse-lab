@@ -53,10 +53,10 @@ export function MobileBotsSetupAction(props: Props): React.JSX.Element {
     <div className="max-w-xl space-y-3">
       <p className="text-sm text-muted-foreground">
         {teamBlocked
-          ? t('setupGuide.mobileBots.teamBlocked', 'Your team has turned bots off.')
+          ? t('setupGuide.mobileBots.teamBlocked', 'Your team has turned CoBots off.')
           : t(
               'setupGuide.mobileBots.botsOff',
-              'Bots are turned off. Turn on Enable bots in Settings › Bots to set these up.'
+              'CoBots are turned off. Turn on Enable CoBots in Settings › CoBots to set these up.'
             )}
       </p>
       <Button type="button" variant="ghost" size="sm" onClick={props.onSkip}>
@@ -96,16 +96,19 @@ function MobileBotsForm({ done, onSkip }: Props): React.JSX.Element {
   const savesOnly = !creates && (draft.kinds.length > 0 || savedHere)
   const cannotReach = Boolean(blocked || sleeping || waking) || hostChoice.busy
   const blockedReason = cannotReach
-    ? t('setupGuide.mobileBots.hostUnavailable', 'Bots can’t be set up on this computer right now.')
+    ? t(
+        'setupGuide.mobileBots.hostUnavailable',
+        'CoBots can’t be set up on this computer right now.'
+      )
     : !listed
-      ? t('setupGuide.mobileBots.loadingList', 'The bot list for this computer isn’t loaded yet.')
+      ? t('setupGuide.mobileBots.loadingList', 'The CoBot list for this computer isn’t loaded yet.')
       : creates && !templates
         ? t(
             'setupGuide.mobileBots.hostNeedsUpdate',
-            'Update the app on this computer to create bots from templates.'
+            'Update the app on this computer to create CoBots from templates.'
           )
         : creates && menu.choices.length === 0
-          ? t('setupGuide.mobileBots.noAgent', 'No agent is available for a new bot here.')
+          ? t('setupGuide.mobileBots.noAgent', 'No agent is available for a new CoBot here.')
           : null
   const confirmDisabled = running || nothingToSave || blockedReason !== null
 
@@ -138,7 +141,7 @@ function MobileBotsForm({ done, onSkip }: Props): React.JSX.Element {
       ? t('setupGuide.mobileBots.retry', 'Retry')
       : savesOnly
         ? t('setupGuide.mobileBots.save', 'Save selection')
-        : t('setupGuide.mobileBots.install', 'Install selected bots')
+        : t('setupGuide.mobileBots.install', 'Install selected CoBots')
 
   return (
     <div className="max-w-xl space-y-3">
@@ -151,7 +154,7 @@ function MobileBotsForm({ done, onSkip }: Props): React.JSX.Element {
       />
       <fieldset aria-busy={running}>
         <legend className="sr-only">
-          {t('setupGuide.mobileBots.legend', 'Mobile dev bots to set up')}
+          {t('setupGuide.mobileBots.legend', 'Mobile dev CoBots to set up')}
         </legend>
         <ul className="divide-y divide-border rounded-md border border-border">
           {MOBILE_BOT_KINDS.map((kind) => (
@@ -176,27 +179,27 @@ function MobileBotsForm({ done, onSkip }: Props): React.JSX.Element {
       <p className="text-xs text-muted-foreground">
         {t(
           'setupGuide.mobileBots.originNote',
-          'Bots made from these templates are found automatically. A bot you made yourself or got from a shared link counts only after you choose it here.'
+          'CoBots made from these templates are found automatically. A CoBot you made yourself or got from a shared link counts only after you choose it here.'
         )}
       </p>
       {creates ? (
         <p className="text-xs text-muted-foreground">
           {t(
             'setupGuide.mobileBots.firstChatNote',
-            'Each new bot starts its first chat on its own, which uses your agent’s usage.'
+            'Each new CoBot starts its first chat on its own, which uses your agent’s usage.'
           )}
         </p>
       ) : null}
       <p role="status" aria-live="polite" className="text-xs text-muted-foreground empty:hidden">
         {running
-          ? t('setupGuide.mobileBots.runningStatus', 'Setting up the selected bots…')
+          ? t('setupGuide.mobileBots.runningStatus', 'Setting up the selected CoBots…')
           : hasFailure
             ? t(
                 'setupGuide.mobileBots.someFailed',
-                'Some bots weren’t set up. Retry, or change the selection.'
+                'Some CoBots weren’t set up. Retry, or change the selection.'
               )
             : done && setup?.selection
-              ? t('setupGuide.mobileBots.allPresent', 'Every selected bot is in the list.')
+              ? t('setupGuide.mobileBots.allPresent', 'Every selected CoBot is in the list.')
               : draft.kinds.length > 0
                 ? blockedReason
                 : null}

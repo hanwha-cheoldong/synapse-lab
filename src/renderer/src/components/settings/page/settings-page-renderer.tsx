@@ -121,7 +121,7 @@ export function renderSettingsPage(
           title={
             // A bot's page is under Bots; its view draws its own crumb below.
             (botIdFromSettingsSectionId(model.activeSectionId) !== null
-              ? t('settings.bots.title', 'Bots')
+              ? t('settings.bots.title', 'CoBots')
               : navigation.navSections.find((section) => section.id === model.activeSectionId)
                   ?.title) ?? t('settings.breadcrumb.settings', 'Settings')
           }

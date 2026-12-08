@@ -327,7 +327,7 @@ function addFailedLine(error: unknown, picked: readonly BotMember[], t: Translat
   return full.scope === 'bot'
     ? t(
         'bots.whoCanAsk.fullBot',
-        'Nobody was added: {{names}} would go past the {{count}} people a bot can have.',
+        'Nobody was added: {{names}} would go past the {{count}} people a CoBot can have.',
         values
       )
     : t(

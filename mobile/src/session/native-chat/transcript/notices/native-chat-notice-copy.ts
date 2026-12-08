@@ -8,7 +8,7 @@ export function nativeChatNoticeCopy(t: Translate) {
     contextCleared: t('chat.notice.contextCleared', 'Context cleared'),
     forkedFrom: t('chat.notice.forkedFrom', 'Forked from'),
     plan: t('chat.notice.plan', 'Plan'),
-    botCreated: t('chat.notice.botCreated', 'Bot created')
+    botCreated: t('chat.notice.botCreated', 'CoBot created')
   }
 }
 

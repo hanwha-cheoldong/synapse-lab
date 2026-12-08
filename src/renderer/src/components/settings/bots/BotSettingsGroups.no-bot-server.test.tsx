@@ -197,7 +197,7 @@ async function showServer({ listed = true } = {}): Promise<void> {
   await settle()
 }
 
-const LINE = 'Create a bot on g16 to connect this.'
+const LINE = 'Create a CoBot on g16 to connect this.'
 const buttonLabels = (): string[] =>
   [...container.querySelectorAll('button')].map((button) => button.textContent?.trim() ?? '')
 const count = (text: string, labels: string[]): number =>

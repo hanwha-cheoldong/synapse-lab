@@ -95,7 +95,7 @@ function withoutGenerate(): void {
 }
 
 const openPicture = async (frame: HTMLElement): Promise<void> => {
-  frame.querySelector<HTMLButtonElement>('button[aria-label="Edit bot picture"]')?.click()
+  frame.querySelector<HTMLButtonElement>('button[aria-label="Edit CoBot picture"]')?.click()
   await new Promise((resolve) => setTimeout(resolve, 400))
 }
 

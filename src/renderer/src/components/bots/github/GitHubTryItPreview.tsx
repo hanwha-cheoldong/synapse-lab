@@ -76,7 +76,7 @@ export function GitHubTryItPreview({
         <GitHubComment
           avatar={<BotAvatar bot={bot} className="size-full rounded-md border-0" />}
           name={bot.name}
-          label={t('bots.github.setup.preview.bot', 'bot')}
+          label={t('bots.github.setup.preview.bot', 'CoBot')}
           time={now}
         >
           <span className="min-w-0 truncate">{reply}</span>

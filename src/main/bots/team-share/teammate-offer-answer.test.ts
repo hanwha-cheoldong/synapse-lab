@@ -57,7 +57,7 @@ it('records a teammate’s decline and refuses accept/create offer calls at the 
   const acceptAnswer = await r.send('mate-desk', 'bots.offer.answer', {
     botId: TEAMMATE.botId,
     sessionId: 'mate-chat',
-    text: 'Create bot'
+    text: 'Create CoBot'
   })
   expect(acceptAnswer.ok).toBe(false)
   if (!acceptAnswer.ok) {

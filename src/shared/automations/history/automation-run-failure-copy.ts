@@ -38,10 +38,10 @@ export const AUTOMATION_RUN_FAILURE_COPY = {
   runCancelled: 'Cancelled before Orca saw it finish.',
   wslDistroStopped:
     'The WSL distro {{distro}} is stopped, so this scheduled run did not start it. Start the distro or use Run now; later runs go ahead while it runs.',
-  botsOff: 'Bots are turned off in Settings, so Orca skipped this run.',
-  botsOffByTeam: 'Bots are turned off by your team, so Orca skipped this run.',
-  botMissing: 'The bot this automation runs as no longer exists.',
-  botFolderMissing: "The bot's folder is no longer available.",
+  botsOff: 'CoBots are turned off in Settings, so Orca skipped this run.',
+  botsOffByTeam: 'CoBots are turned off by your team, so Orca skipped this run.',
+  botMissing: 'The CoBot this automation runs as no longer exists.',
+  botFolderMissing: "The CoBot's folder is no longer available.",
   botPaused: '{{bot}} is paused, so Orca skipped this run.',
   earlierRunQueued:
     'An earlier scheduled run was still waiting to start, so Orca skipped this one.',

@@ -68,7 +68,7 @@ export function useMobileBotOfferAnswer(botId: string, cardId: string): MobileBo
     })
       .then((outcome) => {
         if (outcome === 'refused') {
-          setError(t('chat.botCards.offer.notSent', "Couldn't send that to the bot. Try again."))
+          setError(t('chat.botCards.offer.notSent', "Couldn't send that to the CoBot. Try again."))
         }
       })
       .catch((caught: unknown) => setError(errorMessage(caught)))

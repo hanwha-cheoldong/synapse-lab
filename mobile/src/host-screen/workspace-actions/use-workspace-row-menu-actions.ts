@@ -97,7 +97,7 @@ export function useWorkspaceRowMenuActions(args: {
       ? [
           {
             id: 'handToBot',
-            label: t('hostScreen.hostScreenOverlays.handOffToBot', 'To a bot'),
+            label: t('hostScreen.hostScreenOverlays.handOffToBot', 'To a CoBot'),
             icon: Bot,
             onPress: () => onHandToBot(row)
           }

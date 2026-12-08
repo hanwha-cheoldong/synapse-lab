@@ -180,7 +180,7 @@ export function MobileBotItemPage({
               {view.notFound
                 ? t(
                     'bots.items.open.notFound',
-                    '{{host}} didn’t find it. It may belong to a bot on another computer.',
+                    '{{host}} didn’t find it. It may belong to a CoBot on another computer.',
                     { host: hostName }
                   )
                 : t('bots.items.open.noAnswer', '{{host}} didn’t answer.', { host: hostName })}

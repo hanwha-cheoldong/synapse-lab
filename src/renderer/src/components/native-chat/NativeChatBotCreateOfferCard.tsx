@@ -172,7 +172,7 @@ function OfferCard({ messageId, teammate, ...props }: OfferCardProps): React.JSX
             <ProposalAvatar proposal={proposal} />
           )
         }
-        heading={t('components.native-chat.botCreateOffer.heading', 'New bot')}
+        heading={t('components.native-chat.botCreateOffer.heading', 'New CoBot')}
         trailing={
           !teammate && !card.checkCreation && view.open?.actions === 'editAndCreate' ? (
             <Tooltip>

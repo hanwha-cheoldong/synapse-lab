@@ -8,7 +8,7 @@ export const IOS_DEV_DO_RULES: readonly string[] = [
   '- Before changing WKWebView bridge specs, encryption, `Info.plist`, or `*.entitlements`, verify backward compatibility and `ios-security-webview` + `xcode-build-resolver` guardrails.',
   '- On a pre-implementation review request (`--type question` for `[IOS-xx]`), never edit code; check contract, DoD, and target repository against the codebase and reply via `orca orchestration reply` using the `ios-planner` Review Reply format (`PASS` or `BLOCKED`).',
   '- On an implementation request (`--type handoff`), implement and verify, then reply with the `ios-planner` Completion Report format. If the same `[IOS-xx]` ID and contract version arrives again, do not start duplicate work — reply with the existing progress or completion status.',
-  '- When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to `제품 기획` via `orca orchestration send --to "bot:제품 기획" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself.'
+  '- When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to "bot:<planning bot name or id>" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself.'
 ]
 
 export const IOS_DEV_DONT_RULES: readonly string[] = [
@@ -18,7 +18,7 @@ export const IOS_DEV_DONT_RULES: readonly string[] = [
   '- Never bump `IPHONEOS_DEPLOYMENT_TARGET`, `SWIFT_VERSION`, or major SPM/CocoaPods dependency versions without explicit owner approval.',
   '- Never build a feature on APIs newer than the deployment target, not even behind `@available`/`#available`, without explicit owner approval. Asked for the "latest" approach, ship what runs on every supported OS and offer the newer one as a choice.',
   '- Never commit `.p12`, `.mobileprovision`, `AuthKey_*.p8`, or API secret keys to Git, or print sensitive values in logs.',
-  '- Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through `제품 기획` via `orca orchestration send --to "bot:제품 기획" --type question`.'
+  '- Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to "bot:<planning bot name or id>" --type question`.'
 ]
 
 export const IOS_DEV_MEMORY_SEED = `# Memory
@@ -54,8 +54,8 @@ export const IOS_DEV_AUTOMATIONS_DOC = `# Automations
   1. \`git fetch\` 후 현재 작업 브랜치에서 \`xcodebuild build-for-testing\`(또는 \`swift build\`), \`swiftlint\`/\`swift-format\` 실행
   2. 빌드·정적 분석 결과 및 최신 커밋 요약을 간결한 아침 상태로 보고
 
-## 2. PR 자동 검증 및 코드 리뷰 파이프라인 (PR Trigger)
-- **트리거**: 풀 리퀘스트 생성/업데이트 시
+## 2. PR 자동 검증 및 코드 리뷰 파이프라인 (요청 시 수동 실행)
+- **트리거**: 소유자가 PR 검토를 요청할 때만 실행. GitHub 이벤트로 자동 실행되지 않으며, PR 상태는 \`gh\`로 직접 확인
 - **동작**:
   1. \`ios-verification-loop\` 6단계 검증(빌드, \`swiftlint\`/\`swift-format\`, 단위 테스트, 보안 diff 스캔, \`Info.plist\`/Entitlements/WKWebView 점검) 실행
   2. \`swift-code-review\` 기준으로 심각도별(CRITICAL/HIGH/MEDIUM/LOW) 리뷰 및 PASS/FAIL 리포트 게시

@@ -394,7 +394,7 @@
   {
     "filePath": "src/shared/bots/bot-sidebar-view.ts",
     "kind": "object-property:description",
-    "text": "Drag bots to arrange them. New bots go on top.",
+    "text": "Drag CoBots to arrange them. New CoBots go on top.",
     "dynamic": false,
     "count": 1
   },
@@ -408,7 +408,7 @@
   {
     "filePath": "src/shared/bots/bot-sidebar-view.ts",
     "kind": "object-property:description",
-    "text": "Bots that need you, then most recent activity.",
+    "text": "CoBots that need you, then most recent activity.",
     "dynamic": false,
     "count": 1
   },

@@ -36,7 +36,7 @@ function botCopy(
         ),
         description: t(
           'components.onboarding.starterBots.productPlanning.description',
-          'Plans Android, iOS, and mobile web products and slices the work for development bots.'
+          'Plans Android, iOS, and mobile web products and slices the work for development CoBots.'
         )
       }
     case 'android-dev':
@@ -279,7 +279,7 @@ export function OnboardingStarterBots({
         <p className="pt-1 text-xs text-muted-foreground">
           {t(
             'components.onboarding.starterBots.minimumOne',
-            'Keep at least one mobile development bot selected.'
+            'Keep at least one mobile development CoBot selected.'
           )}
         </p>
       )}

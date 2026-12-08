@@ -160,7 +160,7 @@ export function newBotComputerNote(
   return facts.otherAccount
     ? t(
         'bots.new.otherAccount',
-        '{{host}} uses its own Orca account ({{email}}). Its bots post and connect as that account.',
+        '{{host}} uses its own Orca account ({{email}}). Its CoBots post and connect as that account.',
         { host: facts.host, email: facts.otherAccount }
       )
     : null
@@ -178,7 +178,7 @@ export function NewBotComputerSheet(props: {
     <ActionSheetModal
       visible={props.visible}
       title={t('bots.new.computer', 'Computer')}
-      message={t('bots.new.computerMessage', 'Where the bot runs.')}
+      message={t('bots.new.computerMessage', 'Where the CoBot runs.')}
       onClose={props.onClose}
       actions={props.computers.map((computer) => ({
         id: computer.id,
@@ -256,7 +256,7 @@ export function NewBotImportUpdateNotice(props: { computer: NewBotComputer | und
   return (
     <NewBotUpdateNotice
       computer={props.computer}
-      feature={t('bots.import.needsNewerOrca', 'Importing bots needs a newer version.')}
+      feature={t('bots.import.needsNewerOrca', 'Importing CoBots needs a newer version.')}
     />
   )
 }

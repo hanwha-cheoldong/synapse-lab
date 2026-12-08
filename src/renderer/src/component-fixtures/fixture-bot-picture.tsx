@@ -151,7 +151,7 @@ export function Settings(): React.JSX.Element {
 }
 
 export const openPicture = async (frame: HTMLElement): Promise<void> => {
-  frame.querySelector<HTMLButtonElement>('button[aria-label="Edit bot picture"]')?.click()
+  frame.querySelector<HTMLButtonElement>('button[aria-label="Edit CoBot picture"]')?.click()
   await settle()
 }
 

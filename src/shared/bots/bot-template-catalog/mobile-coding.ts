@@ -12,7 +12,7 @@ export const BOT_TEMPLATES_MOBILE_CODING: readonly BotTemplate[] = [
     watches: 'Android workspaces, tasks, and pull requests you hand it',
     does: 'Plans and implements Clean Architecture, Compose, Coroutines/Flows, TDD tests, Gradle fixes, and hardened WebView/security code.',
     reports: 'Here, weekdays at 9 AM and after verification-loop checks',
-    connectors: ['github'],
+    connectors: [],
     schedules: [
       {
         id: 'daily-morning-check',
@@ -23,16 +23,7 @@ export const BOT_TEMPLATES_MOBILE_CODING: readonly BotTemplate[] = [
           'Run git fetch, ./gradlew assembleDebug, ./gradlew lintDebug, and configured ktlintCheck/detekt on the active Android workspace, then post a concise morning status summary.'
       }
     ],
-    events: [
-      {
-        id: 'pr-verify',
-        name: 'When a pull request is opened or updated: run 6-phase verification loop and Kotlin code review',
-        source: 'github',
-        event: 'pull_request',
-        prompt:
-          'Verify the Android pull request using android-verification-loop and kotlin-code-review: run Gradle build/tests/lint/ktlint/detekt, scan security & R8/WebView diffs, and post the PASS/FAIL report here.'
-      }
-    ],
+    events: [],
     skills: [
       'android-planner',
       'android-clean-architecture',
@@ -61,7 +52,7 @@ export const BOT_TEMPLATES_MOBILE_CODING: readonly BotTemplate[] = [
     watches: 'iOS workspaces, tasks, and pull requests you hand it',
     does: 'Plans and implements Clean Architecture, SwiftUI/UIKit, Swift Concurrency/Actors, Objective-C interop, TDD tests, Xcode build fixes, and hardened WKWebView/security code.',
     reports: 'Here, weekdays at 9 AM and after verification-loop checks',
-    connectors: ['github'],
+    connectors: [],
     schedules: [
       {
         id: 'daily-morning-check',
@@ -72,16 +63,7 @@ export const BOT_TEMPLATES_MOBILE_CODING: readonly BotTemplate[] = [
           'Run git fetch, xcodebuild build-for-testing (or swift build), and swiftlint/swift-format on the active iOS workspace, then post a concise morning status summary.'
       }
     ],
-    events: [
-      {
-        id: 'pr-verify',
-        name: 'When a pull request is opened or updated: run 6-phase verification loop and Swift code review',
-        source: 'github',
-        event: 'pull_request',
-        prompt:
-          'Verify the iOS pull request using ios-verification-loop and swift-code-review: run Xcode/SwiftPM build, tests, SwiftLint, scan security & Info.plist/Entitlements/WKWebView diffs, and post the PASS/FAIL report here.'
-      }
-    ],
+    events: [],
     skills: [
       'ios-planner',
       'ios-clean-architecture',
@@ -110,7 +92,7 @@ export const BOT_TEMPLATES_MOBILE_CODING: readonly BotTemplate[] = [
       'Mobile web workspaces, [MWB] tasks, WebView bridge specs, and pull requests you hand it',
     does: 'Plans and implements responsive 100dvh/safe-area UI, WCAG 2.2 AA a11y, Core Web Vitals/PWA, TDD/Playwright tests, and Android/iOS WebView JS bridge clients.',
     reports: 'Here, weekdays at 9 AM and after verification-loop checks',
-    connectors: ['github'],
+    connectors: [],
     schedules: [
       {
         id: 'daily-morning-check',
@@ -121,16 +103,7 @@ export const BOT_TEMPLATES_MOBILE_CODING: readonly BotTemplate[] = [
           'Run git fetch, production build, typecheck, and lint on the active mobile web workspace, then post a concise morning status summary.'
       }
     ],
-    events: [
-      {
-        id: 'pr-verify',
-        name: 'When a pull request is opened or updated: run 6-phase verification loop and mobile web code review',
-        source: 'github',
-        event: 'pull_request',
-        prompt:
-          'Verify the mobile web pull request using mobile-web-verification-loop and mobile-web-code-review: run build/bundle budget, typecheck/lint, unit & mobile-viewport E2E tests, scan XSS/CSP/WebView bridge diffs, and post the PASS/FAIL report here.'
-      }
-    ],
+    events: [],
     skills: [
       'mobile-web-planner',
       'mobile-web-patterns',
@@ -143,7 +116,7 @@ export const BOT_TEMPLATES_MOBILE_CODING: readonly BotTemplate[] = [
       'mobile-web-performance-pwa'
     ],
     example: [
-      'Planned [MWB-04] with mobile-web-planner, aligned 11-API WebView bridge with Android/iOS bots, and passed 6-phase verification.',
+      'Planned [MWB-04] with mobile-web-planner, aligned 11-API WebView bridge with Android/iOS CoBots, and passed 6-phase verification.',
       'Flagged 100vh keyboard clipping, missing safe-area-inset-bottom, and postMessage(*) origin bypass.'
     ]
   }

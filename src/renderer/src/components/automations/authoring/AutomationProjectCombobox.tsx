@@ -278,7 +278,7 @@ export default function AutomationProjectCombobox({
             ref={setInputNode}
             placeholder={
               bots.length > 0
-                ? t('automations.botTarget.search', 'Search bots and projects...')
+                ? t('automations.botTarget.search', 'Search CoBots and projects...')
                 : t(
                     'auto.components.automations.AutomationProjectCombobox.search',
                     'Search projects/folders...'
@@ -315,7 +315,7 @@ export default function AutomationProjectCombobox({
                   {bots.length > 0
                     ? t(
                         'automations.botTarget.searchEmpty',
-                        'No bots or projects match your search.'
+                        'No CoBots or projects match your search.'
                       )
                     : t(
                         'auto.components.automations.AutomationProjectCombobox.empty',

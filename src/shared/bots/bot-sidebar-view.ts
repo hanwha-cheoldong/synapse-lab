@@ -2,11 +2,15 @@ import type { WorkspaceViewChoice } from '../workspace-view/workspace-view-optio
 
 // Ids and meanings match the projects' Sort by; desktop and phone localize the labels.
 export const BOT_SIDEBAR_SORT_CHOICES = [
-  { id: 'manual', label: 'Manual', description: 'Drag bots to arrange them. New bots go on top.' },
+  {
+    id: 'manual',
+    label: 'Manual',
+    description: 'Drag CoBots to arrange them. New CoBots go on top.'
+  },
   {
     id: 'smart',
     label: 'Agent Activity',
-    description: 'Bots that need you, then most recent activity.'
+    description: 'CoBots that need you, then most recent activity.'
   },
   { id: 'recent', label: 'Recent' },
   { id: 'name', label: 'Name' }
@@ -14,7 +18,7 @@ export const BOT_SIDEBAR_SORT_CHOICES = [
 
 export type BotSidebarSortBy = (typeof BOT_SIDEBAR_SORT_CHOICES)[number]['id']
 
-/** The Bots section's "Bot options": how this computer's bots list, on desktop and on a paired phone. */
+/** The Bots section's "CoBot options": how this computer's bots list, on desktop and on a paired phone. */
 export type BotSidebarView = {
   sortBy: BotSidebarSortBy
   hidePausedBots: boolean

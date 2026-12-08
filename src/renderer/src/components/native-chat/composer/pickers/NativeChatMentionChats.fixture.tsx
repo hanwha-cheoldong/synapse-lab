@@ -26,13 +26,13 @@ const BOTS = [
     detail: 'Owns Orca performance audits and fixes'
   },
   {
-    name: 'Release bot',
+    name: 'Release CoBot',
     id: 'release',
     icon: avatar('🦉'),
     detail: 'Drafts release notes from merged PRs'
   },
   {
-    name: 'Docs bot',
+    name: 'Docs CoBot',
     id: 'docs',
     icon: avatar('🐢'),
     detail: 'Keeps the user docs current',
@@ -196,7 +196,7 @@ export const bots = defineFixture({
   render: () => (
     <Frame
       typed="Ask @"
-      files={['Perf bot', 'Release bot', 'README.md', 'src/main/startup.ts']}
+      files={['Perf bot', 'Release CoBot', 'README.md', 'src/main/startup.ts']}
       chats={null}
     />
   )
@@ -260,10 +260,10 @@ export const ownBot = defineFixture({
   render: () => (
     <Frame
       typed="Check with @"
-      files={['Release bot', 'Perf bot']}
+      files={['Release CoBot', 'Perf bot']}
       chats={null}
       mentions={[
-        { name: 'Release bot', id: 'release', icon: avatar('🦉'), note: 'Your other chats' },
+        { name: 'Release CoBot', id: 'release', icon: avatar('🦉'), note: 'Your other chats' },
         BOTS[0]
       ]}
     />

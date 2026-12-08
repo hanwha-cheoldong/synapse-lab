@@ -84,7 +84,7 @@ export function NativeChatImportDoneCard({ done }: { done: BotImportDone }): Rea
         <p className="mt-1 text-xs text-muted-foreground">
           {t(
             'components.native-chat.importDone.paused',
-            'Automations are paused so nothing runs twice. Turn them on once the old bot is switched off in {{app}}.',
+            'Automations are paused so nothing runs twice. Turn them on once the old CoBot is switched off in {{app}}.',
             { app: done.app }
           )}
         </p>

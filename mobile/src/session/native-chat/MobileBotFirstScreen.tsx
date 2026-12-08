@@ -141,7 +141,7 @@ export function MobileBotFirstScreen({
     {
       id: 'create',
       step: { state: 'done' as const },
-      label: t('bots.firstScreen.stepCreate', 'Create bot')
+      label: t('bots.firstScreen.stepCreate', 'Create CoBot')
     },
     {
       id: 'start',
@@ -185,7 +185,7 @@ export function MobileBotFirstScreen({
         <MobileBotAvatar avatar={identity.avatar} size={80} />
         <Text style={styles.name}>{bot.name}</Text>
         <Text style={styles.subtitle}>
-          {t('bots.firstScreen.subtitle', 'Your new bot · runs your {{agent}}', { agent })}
+          {t('bots.firstScreen.subtitle', 'Your new CoBot · runs your {{agent}}', { agent })}
         </Text>
       </View>
       <SectionHeader title={t('bots.firstScreen.setup', 'Setup')} />

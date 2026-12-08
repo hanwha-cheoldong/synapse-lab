@@ -245,7 +245,7 @@ export function MobileBotShareReviewOverview(props: {
         <View style={styles.foot}>
           {choosing.updated ? (
             <Text style={styles.hint}>
-              {t('bots.share.review.updated', '{{who}} updated this bot. Review it again.', {
+              {t('bots.share.review.updated', '{{who}} updated this CoBot. Review it again.', {
                 who: review.publisher ?? t('bots.share.review.theSharer', 'The sharer')
               })}
             </Text>
@@ -257,7 +257,7 @@ export function MobileBotShareReviewOverview(props: {
             />
           ) : (
             <SheetPrimaryButton
-              label={t('bots.share.review.createBot', 'Create bot…')}
+              label={t('bots.share.review.createBot', 'Create CoBot…')}
               onPress={choosing.onCreate}
             />
           )}

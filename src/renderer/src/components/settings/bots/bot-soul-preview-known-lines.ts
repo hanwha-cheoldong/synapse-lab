@@ -81,11 +81,11 @@ export const KNOWN_LINES: ReadonlyMap<string, { key: string; fallback: string }>
   ),
   entry(
     'bots.templates.android-dev.soulDo.4',
-    'When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to `제품 기획` via `orca orchestration send --to "bot:제품 기획" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself.'
+    'When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to "bot:<planning bot name or id>" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself.'
   ),
   entry(
     'bots.templates.android-dev.soulDont.4',
-    'Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through `제품 기획` via `orca orchestration send --to "bot:제품 기획" --type question`.'
+    'Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to "bot:<planning bot name or id>" --type question`.'
   ),
   entry(
     'bots.templates.ios-dev.soulDo.0',
@@ -145,11 +145,11 @@ export const KNOWN_LINES: ReadonlyMap<string, { key: string; fallback: string }>
   ),
   entry(
     'bots.templates.ios-dev.soulDo.4',
-    'When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to `제품 기획` via `orca orchestration send --to "bot:제품 기획" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself.'
+    'When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to "bot:<planning bot name or id>" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself.'
   ),
   entry(
     'bots.templates.ios-dev.soulDont.4',
-    'Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through `제품 기획` via `orca orchestration send --to "bot:제품 기획" --type question`.'
+    'Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to "bot:<planning bot name or id>" --type question`.'
   ),
   entry(
     'bots.templates.mobile-web-dev.soulDo.0',
@@ -209,11 +209,11 @@ export const KNOWN_LINES: ReadonlyMap<string, { key: string; fallback: string }>
   ),
   entry(
     'bots.templates.mobile-web-dev.soulDo.5',
-    'When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to `제품 기획` via `orca orchestration send --to "bot:제품 기획" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself.'
+    'When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to "bot:<planning bot name or id>" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself.'
   ),
   entry(
     'bots.templates.mobile-web-dev.soulDont.4',
-    'Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through `제품 기획` via `orca orchestration send --to "bot:제품 기획" --type question`.'
+    'Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to "bot:<planning bot name or id>" --type question`.'
   ),
   entry(
     'bots.templates.product-planning.soulDo.0',
@@ -289,6 +289,6 @@ export const KNOWN_LINES: ReadonlyMap<string, { key: string; fallback: string }>
   ),
   entry(
     'bots.templates.product-planning.soulDo.8',
-    'Every handoff to a dev bot must state in its spec: "When the PR is merged or closed, report the result to the planning bot with `orca orchestration reply --id <msg>` or `orca orchestration send --type handoff`; this report is required, and also report if the work is blocked or dropped." Only for important PRs that the owner must track closely, additionally make a `watch-pr` wait as a fallback in case the report never arrives.'
+    'Every handoff to a dev bot must state in its spec: "When the PR is merged or closed, report the result to the planning bot with `orca orchestration reply --id <msg>` or `orca orchestration send --type handoff`; this report is required, and also report if the work is blocked or dropped." Nothing wakes me about a PR on GitHub: when my owner asks about a PR, check it with `gh` (`gh pr view`, `gh pr checks`) instead of waiting for an event.'
   )
 ])

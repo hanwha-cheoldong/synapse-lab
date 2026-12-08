@@ -12,7 +12,7 @@ export const BOT_TEMPLATES_PLANNING: readonly BotTemplate[] = [
     watches: 'Linear projects and GitHub repos',
     does: 'Writes what changed, what’s blocked and what needs a decision.',
     reports: 'Here, Fridays at 3 PM',
-    connectors: ['github', 'linear'],
+    connectors: ['linear'],
     schedules: [
       {
         id: 'weekly-brief',
@@ -41,7 +41,7 @@ export const BOT_TEMPLATES_PLANNING: readonly BotTemplate[] = [
     watches: 'Merged pull requests and the docs in the repos you pick',
     does: 'Lists docs pages that no longer match what merged, with the line that is now wrong.',
     reports: 'Here, Wednesdays at 10 AM',
-    connectors: ['github'],
+    connectors: [],
     schedules: [
       {
         id: 'weekly-docs',
@@ -75,7 +75,7 @@ export const BOT_TEMPLATES_PLANNING: readonly BotTemplate[] = [
     events: [],
     skills: ['spec-format'],
     example: [
-      'Draft: “Bot sharing v2”. 3 decisions, 2 open questions.',
+      'Draft: “CoBot sharing v2”. 3 decisions, 2 open questions.',
       'Saved to your Drive as a doc.'
     ]
   },

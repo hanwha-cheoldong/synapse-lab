@@ -109,7 +109,7 @@ export function webhookHostLine(
 
 /** A bot name for copy that has none: the hook's bot isn't on this computer's list. */
 export function webhookUnknownBotName(): string {
-  return translate('bots.webhooks.theBot', 'the bot')
+  return translate('bots.webhooks.theBot', 'the CoBot')
 }
 
 /**
@@ -139,12 +139,12 @@ export function webhookFallbackText(
   return names
     ? translate(
         'bots.webhooks.fallbackNamed',
-        'Webhook “{{automation}}” is live. Copy its URL from Orca on a computer: Settings › Bots › {{bot}} › Webhooks. To pause or delete it, ask {{bot}} here.',
+        'Webhook “{{automation}}” is live. Copy its URL from Orca on a computer: Settings › CoBots › {{bot}} › Webhooks. To pause or delete it, ask {{bot}} here.',
         { automation: names.automationName, bot: names.botName }
       )
     : translate(
         'bots.webhooks.fallback',
-        'This webhook is live. Copy its URL from Orca on a computer, in the bot’s settings under Webhooks. To pause or delete it, ask the bot here.'
+        'This webhook is live. Copy its URL from Orca on a computer, in the CoBot’s settings under Webhooks. To pause or delete it, ask the CoBot here.'
       )
 }
 

@@ -103,7 +103,7 @@ export const BOT_TEMPLATES_PERSONAL: readonly BotTemplate[] = [
     watches: 'Your workspaces, pull requests and issues',
     does: 'Writes yesterday’s notes and today’s plan.',
     reports: 'Here, weekdays at 9 AM',
-    connectors: ['github', 'linear'],
+    connectors: ['linear'],
     schedules: [
       {
         id: 'daily-notes',
@@ -168,7 +168,7 @@ export const BOT_TEMPLATES_PERSONAL: readonly BotTemplate[] = [
     watches: 'Your calendar',
     does: 'Before each meeting, lists the issues, pull requests and docs it is about.',
     reports: 'Here, before each meeting',
-    connectors: ['google', 'github', 'linear'],
+    connectors: ['google', 'linear'],
     schedules: [],
     events: [
       {

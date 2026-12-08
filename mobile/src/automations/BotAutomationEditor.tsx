@@ -259,11 +259,11 @@ export function BotAutomationEditor(props: {
     )
   }
 
-  const botLabel = (name: string) => t('automations.botTarget.option', 'Bot · {{name}}', { name })
+  const botLabel = (name: string) => t('automations.botTarget.option', 'CoBot · {{name}}', { name })
   const pickBot = () =>
     props.present({
       kind: 'picker',
-      title: t('automations.botTarget.fieldLabel', 'Bot or project'),
+      title: t('automations.botTarget.fieldLabel', 'CoBot or project'),
       options: props.bots.map((entry) => ({
         value: entry.id,
         label: botLabel(entry.name),
@@ -286,11 +286,11 @@ export function BotAutomationEditor(props: {
     })
   const botRow = (
     <ListRow
-      title={t('automations.botTarget.fieldLabel', 'Bot or project')}
-      subtitle={bot ? bot.name : t('automations.botTarget.deletedBot', 'Deleted bot')}
+      title={t('automations.botTarget.fieldLabel', 'CoBot or project')}
+      subtitle={bot ? bot.name : t('automations.botTarget.deletedBot', 'Deleted CoBot')}
       subtitleLines={1}
-      accessibilityLabel={`${t('automations.botTarget.fieldLabel', 'Bot or project')}, ${
-        bot ? bot.name : t('automations.botTarget.deletedBot', 'Deleted bot')
+      accessibilityLabel={`${t('automations.botTarget.fieldLabel', 'CoBot or project')}, ${
+        bot ? bot.name : t('automations.botTarget.deletedBot', 'Deleted CoBot')
       }`}
       subtitleIcon={
         bot ? <MobileBotAvatar avatar={mobileBotAvatarSource(bot)} size={16} /> : undefined

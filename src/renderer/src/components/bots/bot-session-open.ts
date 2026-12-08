@@ -33,7 +33,7 @@ type BotHome = Pick<Bot, 'folderWorkspaceId'> & BotOnHost
 
 /** Why the open stopped, as the toast's one body line: the Home lives on the bot's host. */
 function homeDidNotLoad(): string {
-  return translate('bots.chatOpen.homeDidNotLoad', "Bot's Home didn't load.")
+  return translate('bots.chatOpen.homeDidNotLoad', "CoBot's Home didn't load.")
 }
 
 function admitHome(bot: BotHome): ReturnType<typeof activateAndRevealFolderWorkspaceWithOutcome> {

@@ -401,7 +401,7 @@ export function BotSettingsRoot({
           onClick={() => void deleteBot().then((deleted) => deleted && onDeleted())}
         >
           <Trash2 />
-          {t('bots.settingsView.deleteBot', 'Delete bot…')}
+          {t('bots.settingsView.deleteBot', 'Delete CoBot…')}
         </Button>
       </div>
     </>

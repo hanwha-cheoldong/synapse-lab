@@ -23,12 +23,12 @@ function copyFor(code: BotShareErrorCode): string {
     case BOT_SHARE_ERRORS.expired:
       return translate(
         'bots.share.error.expired',
-        'This share preview expired. Open Share bot again.'
+        'This share preview expired. Open Share CoBot again.'
       )
     case BOT_SHARE_ERRORS.prepareAgain:
       return translate(
         'bots.share.error.prepareAgain',
-        'This bot was shared from another window meanwhile. Open Share bot again.'
+        'This CoBot was shared from another window meanwhile. Open Share CoBot again.'
       )
     case BOT_SHARE_ERRORS.stopped:
       return translate(
@@ -38,19 +38,22 @@ function copyFor(code: BotShareErrorCode): string {
     case BOT_SHARE_ERRORS.moved:
       return translate(
         'bots.share.error.moved',
-        'This link was updated somewhere else. Open Share bot again to see it.'
+        'This link was updated somewhere else. Open Share CoBot again to see it.'
       )
     case BOT_SHARE_ERRORS.unavailable:
-      return translate('bots.share.error.unavailable', 'Orca Cloud doesn’t accept bot shares yet.')
+      return translate(
+        'bots.share.error.unavailable',
+        'Orca Cloud doesn’t accept CoBot shares yet.'
+      )
     case BOT_SHARE_ERRORS.avatarRefused:
       return translate(
         'bots.share.error.avatarRefused',
-        'Orca Cloud refused the bot’s picture. Pick another picture, then try again.'
+        'Orca Cloud refused the CoBot’s picture. Pick another picture, then try again.'
       )
     case BOT_SHARE_ERRORS.tooLarge:
       return translate(
         'bots.share.error.tooLarge',
-        'This bot is too large to share. Leave out some memory or skills, then try again.'
+        'This CoBot is too large to share. Leave out some memory or skills, then try again.'
       )
     case BOT_SHARE_ERRORS.signIn:
       return translate('bots.share.signIn', 'Sign in to Orca to share.')
@@ -65,7 +68,7 @@ export function botShareErrorMessage(cause: unknown): string {
     return copyFor(code)
   }
   if (cause instanceof Error && cause.message === 'bot_name_taken') {
-    return translate('bots.settings.nameTaken', 'Another bot already has that name.')
+    return translate('bots.settings.nameTaken', 'Another CoBot already has that name.')
   }
   // Unlike the desktop, the phone has no log to read: the computer's own reason is shown.
   return cause instanceof Error && cause.message

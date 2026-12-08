@@ -25,7 +25,7 @@ const ROWS: NativeChatRoomMention[] = [
     host: <WorktreeHostContextBadge label="Build Box" />,
     dimmed: true
   },
-  { name: 'Docs bot', icon: icon('📚'), unavailable: 'Paused' }
+  { name: 'Docs CoBot', icon: icon('📚'), unavailable: 'Paused' }
 ]
 
 export const bots = defineFixture({

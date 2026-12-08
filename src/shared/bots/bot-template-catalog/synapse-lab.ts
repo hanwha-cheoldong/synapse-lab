@@ -8,12 +8,12 @@ const BOT_TEMPLATE_PRODUCT_PLANNING: BotTemplate = {
   name: 'Mobile product planning',
   line: 'Plans across Android, iOS, and Mobile Web: validates the why, writes PRDs & shared contracts, and slices dev-ready items.',
   firstChat:
-    'Share a product idea, doc, or initiative. It validates the problem, drafts a 3-platform PRD and shared capability contract (Android, iOS, Mobile Web), and slices work into self-contained briefs for dev bots to review and build.',
+    'Share a product idea, doc, or initiative. It validates the problem, drafts a 3-platform PRD and shared capability contract (Android, iOS, Mobile Web), and slices work into self-contained briefs for dev CoBots to review and build.',
   mascot: 'PLN',
-  watches: 'Product ideas, docs, Linear issues, and Android/iOS/Mobile Web bot feedback',
-  does: 'Validates product direction, locks 3-platform PRDs and shared bridge/API contracts, and slices verifiable work for Android, iOS, and Mobile Web bots.',
+  watches: 'Product ideas, docs, Linear issues, and Android/iOS/Mobile Web CoBot feedback',
+  does: 'Validates product direction, locks 3-platform PRDs and shared bridge/API contracts, and slices verifiable work for Android, iOS, and Mobile Web CoBots.',
   reports: 'Here, when you ask and Mondays at 9:30 AM',
-  connectors: ['linear', 'github'],
+  connectors: ['linear'],
   schedules: [
     {
       id: 'weekly-planning-sync',

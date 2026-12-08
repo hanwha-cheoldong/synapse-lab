@@ -120,7 +120,7 @@ function MobileRemoteBotOfferCard({
           size={BOT_CARD_AVATAR_SIZE}
         />
       }
-      heading={t('chat.botCards.offer.heading', 'New bot')}
+      heading={t('chat.botCards.offer.heading', 'New CoBot')}
       title={proposal.name}
       meta={
         <MobileBotCardMeta fontScale={fontScale} lines={3}>
@@ -257,7 +257,7 @@ function MobileSameHostBotOfferCard({
   return (
     <MobileBotCardFrame
       avatar={avatar}
-      heading={t('chat.botCards.offer.heading', 'New bot')}
+      heading={t('chat.botCards.offer.heading', 'New CoBot')}
       title={view.title}
       trailing={
         runs ? (

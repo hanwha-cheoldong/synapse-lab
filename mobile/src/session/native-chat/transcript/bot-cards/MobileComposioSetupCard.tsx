@@ -126,12 +126,12 @@ function KeyCard({
               hostLabel
                 ? t(
                     'chat.botCards.composio.keyPurposeOnHost',
-                    'Your Composio project key lets the bots on {{host}} use the apps you connect there. It stays on {{host}}; bots never see it.',
+                    'Your Composio project key lets the CoBots on {{host}} use the apps you connect there. It stays on {{host}}; CoBots never see it.',
                     { host: hostLabel }
                   )
                 : t(
                     'chat.botCards.composio.keyPurpose',
-                    'Your Composio project key lets your bots use the apps you connect there. It stays on your computer; bots never see it.'
+                    'Your Composio project key lets your CoBots use the apps you connect there. It stays on your computer; CoBots never see it.'
                   )
             }
             fontScale={fontScale}
@@ -216,7 +216,7 @@ function ReadyCard({ scope }: { scope: MobileComposioScope }): React.JSX.Element
       }
       meta={
         gone
-          ? t('chat.botCards.composio.goneDetail', 'Set it up again from the bot’s Tools.')
+          ? t('chat.botCards.composio.goneDetail', 'Set it up again from the CoBot’s Tools.')
           : connection?.label
             ? t(
                 'chat.botCards.composio.readyAs',
@@ -239,7 +239,7 @@ function ReadyCard({ scope }: { scope: MobileComposioScope }): React.JSX.Element
         <MobileGoogleSetupOnComputer
           text={t(
             'chat.botCards.composio.browseOnComputer',
-            'Browse more apps from the bot’s Tools in Orca on your computer.'
+            'Browse more apps from the CoBot’s Tools in Orca on your computer.'
           )}
           fontScale={fontScale}
         />

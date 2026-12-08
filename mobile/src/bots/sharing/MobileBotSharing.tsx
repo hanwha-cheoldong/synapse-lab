@@ -303,7 +303,7 @@ function SharingPage(props: {
               title={
                 props.sharingOffered
                   ? t('bots.share.shareCopy', 'Send a copy…')
-                  : t('bots.share.shareBot', 'Share bot…')
+                  : t('bots.share.shareBot', 'Share CoBot…')
               }
               accent
               disabled={!props.online || read.kind === 'loading'}

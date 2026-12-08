@@ -3374,7 +3374,7 @@
       }
     },
     "botTarget": {
-      "hostNeedsUpdate": "Update the Synapse Lab server on {host} so its bots can have automations.",
+      "hostNeedsUpdate": "Update the Synapse Lab server on {host} so its CoBots can have automations.",
       "resultsToThreadUnsupported": "The event's thread (Synapse Lab Cloud doesn't support this yet)"
     },
     "extraAgentArgs": {
@@ -3398,11 +3398,11 @@
       "agentNeverStarted": "Automation agent never started after the prompt was submitted.",
       "agentNoCompletion": "Automation agent did not report completion.",
       "automationChanged": "The automation changed before this run could launch.",
-      "botFolderMissing": "The bot's folder is no longer available.",
-      "botMissing": "The bot this automation runs as no longer exists.",
+      "botFolderMissing": "The CoBot's folder is no longer available.",
+      "botMissing": "The CoBot this automation runs as no longer exists.",
       "botPaused": "{{bot}} is paused, so Synapse Lab skipped this run.",
-      "botsOff": "Bots are turned off in Settings, so Synapse Lab skipped this run.",
-      "botsOffByTeam": "Bots are turned off by your team, so Synapse Lab skipped this run.",
+      "botsOff": "CoBots are turned off in Settings, so Synapse Lab skipped this run.",
+      "botsOffByTeam": "CoBots are turned off by your team, so Synapse Lab skipped this run.",
       "chatDidNotTakeRun": "The agent's chat did not take this run within {{seconds}} s.",
       "destinationChanged": "The automation destination changed before this run could launch.",
       "earlierRunQueued": "An earlier scheduled run was still waiting to start, so Synapse Lab skipped this one.",
@@ -3477,7 +3477,7 @@
       "fixOnlyMeDetail": "Removes the people you added here.",
       "fixOnlyMeFailed": "Couldn’t remove {{names}}. Try again.",
       "here": "here",
-      "newBot": "New bot…",
+      "newBot": "New CoBot…",
       "permissionFellBack": "{{agent}} has no {{mode}} mode, so {{name}} uses Ask for approval.",
       "place": "{{connector}} ({{workspace}})",
       "reachComputer": "Your files, commands and accounts on {{computer}}",
@@ -3495,7 +3495,7 @@
       "reachPermissionUnknown": "New conversations start from your chat permission setting",
       "reachSlack": "Post in Slack as {{name}}",
       "reject": "Reject",
-      "separateBot": "A separate bot for the team gets its own permission, Google switch and tools. It still runs on {{computer}} as you.",
+      "separateBot": "A separate CoBot for the team gets its own permission, Google switch and tools. It still runs on {{computer}} as you.",
       "summaryMany": "You and {{count}} other people can ask {{name}}.",
       "summaryOne": "You and {{person}} can ask {{name}}.",
       "summaryOnlyYou": "Only you can ask {{name}}.",
@@ -3514,12 +3514,12 @@
     "accessRequest": {
       "decideFailed": "Couldn’t save your answer. Try again.",
       "decline": "Decline",
-      "expired": "This request was already opened or has expired. Open the bot’s settings to see what is waiting.",
+      "expired": "This request was already opened or has expired. Open the CoBot’s settings to see what is waiting.",
       "failed": "Couldn’t open this request. Check your connection, then try again.",
       "full": "Remove someone before adding {{person}}.",
       "heading": "Asking for access",
-      "notHere": "This request is for a bot on another computer. Open the link on the computer that runs it.",
-      "notOwner": "This request is for another Synapse Lab account. Sign in as the bot’s owner to review it.",
+      "notHere": "This request is for a CoBot on another computer. Open the link on the computer that runs it.",
+      "notOwner": "This request is for another Synapse Lab account. Sign in as the CoBot’s owner to review it.",
       "reviewButton": "Review…"
     },
     "agentSwitch": {
@@ -3615,7 +3615,7 @@
         "connectNote": "Opens {{app}}’s sign-in from Composio in your browser. Composio keeps this sign-in, not Synapse Lab."
       },
       "events": {
-        "oneAddressNote": "Synapse Lab turns on {{trigger}} for your sign-in. Your Composio project’s events come to Synapse Lab at one address, and each goes to the bot it’s for."
+        "oneAddressNote": "Synapse Lab turns on {{trigger}} for your sign-in. Your Composio project’s events come to Synapse Lab at one address, and each goes to the CoBot it’s for."
       },
       "signInsUnreadNote": "Synapse Lab couldn’t ask Composio which apps {{bot}} uses."
     },
@@ -3626,7 +3626,7 @@
     },
     "deepLink": {
       "itemNotOwner": "This work is tracked in its owner's Synapse Lab. Only the agent's owner can open it.",
-      "updateNeeded": "Update Synapse Lab on {{hosts}} to open this bot here."
+      "updateNeeded": "Update Synapse Lab on {{hosts}} to open this CoBot here."
     },
     "errors": {
       "purposeTooLongForHost": "Synapse Lab on {{host}} takes up to 200 characters for what it's for. Shorten it, or update Synapse Lab on {{host}}."
@@ -3650,25 +3650,25 @@
       "googleAccountsChanged": "Its Google accounts changed since you opened them. Check them and save again.",
       "groupAttachFailed": "Couldn't attach the files. Try sending again in a moment.",
       "groupAttachmentsUnavailable": "This computer can't take attachments right now. Try sending again in a moment.",
-      "groupBotGone": "A selected bot is no longer available.",
-      "groupBotTwice": "Choose each bot once.",
-      "groupBotUnavailable": "This bot is paused or unavailable. No other bot was substituted.",
+      "groupBotGone": "A selected CoBot is no longer available.",
+      "groupBotTwice": "Choose each CoBot once.",
+      "groupBotUnavailable": "This CoBot is paused or unavailable. No other CoBot was substituted.",
       "groupChanged": "The group changed. Reopen this dialog and try again.",
       "groupChangedBeforeSend": "The group changed. Review the current members before sending.",
-      "groupEmptyBeforeSend": "Every bot has left this group. Add a bot before sending.",
-      "groupEmptyBeforeThread": "Every bot has left this group. Add a bot before starting a thread.",
+      "groupEmptyBeforeSend": "Every CoBot has left this group. Add a CoBot before sending.",
+      "groupEmptyBeforeThread": "Every CoBot has left this group. Add a CoBot before starting a thread.",
       "groupImageNotStored": "Only pasted or attached images can go in a group message.",
       "groupImagesTooLarge": "These images add up to {{totalMb}} MB. A group message takes up to {{maxMb}} MB.",
       "groupImagesTooMany": "Group messages take up to {{max}} images.",
-      "groupLocalOnly": "Groups currently support bots on this local execution host only.",
+      "groupLocalOnly": "Groups currently support CoBots on this local execution host only.",
       "groupMailNeverStarted": "This mail never started a turn.",
-      "groupMentionAmbiguous": "Correct the ambiguous bot mention before sending.",
-      "groupMentionUnavailable": "Correct the unavailable or ambiguous bot mention before sending.",
+      "groupMentionAmbiguous": "Correct the ambiguous CoBot mention before sending.",
+      "groupMentionUnavailable": "Correct the unavailable or ambiguous CoBot mention before sending.",
       "groupMessageIdReused": "Message identity was already used.",
       "groupNameTaken": "{{name}} is already in this group. Members need different names so mentions stay unambiguous.",
-      "groupNeedsLocalBot": "This group needs at least one bot on this computer.",
-      "groupPeerTooOld": "Update Synapse Lab on {{host}} to add its bots to a group.",
-      "groupPostFromHost": "To post in a group with bots on other computers, use {{host}}.",
+      "groupNeedsLocalBot": "This group needs at least one CoBot on this computer.",
+      "groupPeerTooOld": "Update Synapse Lab on {{host}} to add its CoBots to a group.",
+      "groupPostFromHost": "To post in a group with CoBots on other computers, use {{host}}.",
       "groupRemoteUnreachable": "Couldn't reach {{host}}. {{detail}}",
       "groupRemoteUnreachableRetry": "Couldn't reach {{host}}. {{detail}} Post again to retry.",
       "groupReplierGone": "Choose a current member in Room replies.",
@@ -3705,16 +3705,16 @@
       "toolCodexCheckFailed": "Codex could not check or connect the tools. Check its setup and try again.",
       "toolCodexNoSignInPage": "Codex gave no sign-in page for {{name}}.",
       "toolCodexNoThread": "Codex started no thread to check the tools in.",
-      "toolCredentialsRaced": "The bot’s tool credentials changed in another Synapse Lab. Try again.",
-      "toolCredentialsUnreadable": "The bot’s saved tool credentials are unreadable. Re-enter the tool’s values.",
+      "toolCredentialsRaced": "The CoBot’s tool credentials changed in another Synapse Lab. Try again.",
+      "toolCredentialsUnreadable": "The CoBot’s saved tool credentials are unreadable. Re-enter the tool’s values.",
       "toolDestinationChanged": "The credential destination changed. Re-enter saved values or remove their rows.",
       "toolDetailsInvalid": "Tool details are invalid. Check the name, URL or executable and values.",
-      "toolGone": "This bot no longer has that tool.",
-      "toolNameTaken": "This bot already has a tool named {{name}}.",
-      "toolNameTakenByAgent": "Your {{agent}} already has a tool named {{name}}, which this bot gets too. Pick another name with --name.",
-      "toolNameTakenByCodexStdio": "Your Codex already has a local tool named {{name}}, so this bot's {{name}} can't run. Rename this bot's tool.",
+      "toolGone": "This CoBot no longer has that tool.",
+      "toolNameTaken": "This CoBot already has a tool named {{name}}.",
+      "toolNameTakenByAgent": "Your {{agent}} already has a tool named {{name}}, which this CoBot gets too. Pick another name with --name.",
+      "toolNameTakenByCodexStdio": "Your Codex already has a local tool named {{name}}, so this CoBot's {{name}} can't run. Rename this CoBot's tool.",
       "toolNeedsNoSignIn": "{{name}} uses its saved values and needs no sign-in.",
-      "toolNotFound": "This bot has no tool named {{name}}.",
+      "toolNotFound": "This CoBot has no tool named {{name}}.",
       "toolNotUpdated": "The tool was not updated.",
       "toolSavedValueGone": "That saved value is no longer available. Re-enter it or remove its row.",
       "toolSignInAddressIncomplete": "Paste the whole address the sign-in page ended on.",
@@ -3725,7 +3725,7 @@
       "toolSignInManaged": "Synapse Lab signs in to this tool. Sign it in or out instead.",
       "toolSourceManaged": "Synapse Lab manages this tool. Change it where you set it up.",
       "toolValueMissing": "Enter a value for each row, or remove the row.",
-      "toolValuesUnmoved": "A tool still holds its saved values. Reopen the bot’s tools to move them."
+      "toolValuesUnmoved": "A tool still holds its saved values. Reopen the CoBot’s tools to move them."
     },
     "firstScreen": {
       "projectsNone": "No projects in Synapse Lab yet",
@@ -3747,7 +3747,7 @@
         "removeNote": "People can no longer ask it on GitHub, and its GitHub people are cleared. The Synapse Lab app stays installed."
       },
       "errors": {
-        "alreadyLinked": "This Synapse Lab account is linked to another GitHub user. Unlink it in Settings › Bots › GitHub first.",
+        "alreadyLinked": "This Synapse Lab account is linked to another GitHub user. Unlink it in Settings › CoBots › GitHub first.",
         "signedOut": "Sign in to Synapse Lab Cloud to connect GitHub.",
         "unreachable": "Synapse Lab Cloud could not be reached. Check your connection and try again.",
         "wrongAccount": "This sign-in was started from another Synapse Lab account. Sign in with GitHub again from this one."
@@ -3765,7 +3765,7 @@
     },
     "google": {
       "disconnect": {
-        "revokeNote": "Bots stop using this account here, and Google cancels Synapse Lab’s access everywhere it was allowed."
+        "revokeNote": "CoBots stop using this account here, and Google cancels Synapse Lab’s access everywhere it was allowed."
       },
       "hostChoice": {
         "orca": "Synapse Lab hosted"
@@ -3800,7 +3800,7 @@
       }
     },
     "groups": {
-      "allBotsCount": "All bots · {{count}}",
+      "allBotsCount": "All CoBots · {{count}}",
       "correctMention": "Correct mention",
       "mentionedCount": "{{count}} mentioned",
       "remoteAsked": "Asked on {{computer}}",
@@ -3813,7 +3813,7 @@
       "remoteStopped": "Stopped here",
       "remoteUnknown": "Delivery unknown",
       "renameThreadNeedsHostUpdate": "Update Synapse Lab on {{host}} to rename threads.",
-      "unavailableBot": "Unavailable bot"
+      "unavailableBot": "Unavailable CoBot"
     },
     "host": {
       "errors": {
@@ -3884,7 +3884,7 @@
     "linear": {
       "account": {
         "linkFromApp": "Link Linear from Synapse Lab on a computer paired to {{host}}.",
-        "linkHelp": "To link your Linear account, or move it here from another Synapse Lab account, connect Linear from a bot’s Connectors."
+        "linkHelp": "To link your Linear account, or move it here from another Synapse Lab account, connect Linear from a CoBot’s Connectors."
       },
       "connect": {
         "stuck": "Stuck on a Linear page that says “Could not find OAuth client”? Synapse Lab’s Linear app isn’t open to this workspace yet. An admin of the workspace that owns the app must make it public."
@@ -3893,7 +3893,7 @@
         "removeNote": "People in {{workspace}} can no longer hand it issues, and its Linear people are cleared. Synapse Lab stays installed there."
       },
       "errors": {
-        "alreadyLinked": "This Synapse Lab account is linked to another Linear user in that workspace. Unlink it in Settings › Bots › Linear first.",
+        "alreadyLinked": "This Synapse Lab account is linked to another Linear user in that workspace. Unlink it in Settings › CoBots › Linear first.",
         "signedOut": "Sign in to Synapse Lab Cloud to connect Linear.",
         "unreachable": "Synapse Lab Cloud could not be reached. Check your connection and try again.",
         "wrongAccount": "This sign-in was started from another Synapse Lab account. Connect Linear again from this one."
@@ -3906,11 +3906,11 @@
       }
     },
     "new": {
-      "computerAccountHint": "Where the bot runs, signed in to Synapse Lab as {{account}}.",
-      "defaultHostNoBots": "Synapse Lab on your default host {{host}} can’t run bots yet.",
+      "computerAccountHint": "Where the CoBot runs, signed in to Synapse Lab as {{account}}.",
+      "defaultHostNoBots": "Synapse Lab on your default host {{host}} can’t run CoBots yet.",
       "hostNeedsServer": "Needs Synapse Lab server",
-      "hostNeedsServerHint": "Set up an Synapse Lab server on {{host}} in Settings → Remote Synapse Lab Servers to run bots.",
-      "hostNoBots": "Synapse Lab on {{host}} can’t run bots yet",
+      "hostNeedsServerHint": "Set up an Synapse Lab server on {{host}} in Settings → Remote Synapse Lab Servers to run CoBots.",
+      "hostNoBots": "Synapse Lab on {{host}} can’t run CoBots yet",
       "hostUpdate": "Update Synapse Lab on {{host}}",
       "parts": {
         "automations_one": "{{count}} automation",
@@ -3937,7 +3937,7 @@
       "accessAsked": "{{person}} asked to use {{bot}}",
       "askedYou": "{{bot}} asked you",
       "couldNotFinish": "{{bot}} couldn't finish",
-      "folderMissing": "\"{{automation}}\" couldn't start because the bot's folder is missing.",
+      "folderMissing": "\"{{automation}}\" couldn't start because the CoBot's folder is missing.",
       "sessionRefused": "\"{{automation}}\" couldn't start.",
       "skillRenameFailed": "Renaming skills didn’t finish ({{error}}). Some files or automations may already use the new names while folders keep the old ones. Fix the cause, then restart the app to finish.",
       "skillRenameLinkedFile": "{{where}} is a link, so it keeps the old skill names ({{skills}}). Edit the file it points to, then restart the app.",
@@ -3953,16 +3953,16 @@
       "webhookRefusals": "\"{{automation}}\" refused {{refused}} calls in the last 10 minutes. If you don't expect them, pause it."
     },
     "options": {
-      "activeFilters_one": "Bot options ({{count}} filter active)",
-      "activeFilters_other": "Bot options ({{count}} filters active)"
+      "activeFilters_one": "CoBot options ({{count}} filter active)",
+      "activeFilters_other": "CoBot options ({{count}} filters active)"
     },
     "page": {
       "serverDownBody": "Check that Synapse Lab is running on {{host}}, then reconnect.",
       "serverReconnectingBody": "The connection to the server dropped. Synapse Lab is retrying automatically."
     },
     "palette": {
-      "scopedStatus_one": "Showing only bots. {{count}} result found.",
-      "scopedStatus_other": "Showing only bots. {{count}} results found.",
+      "scopedStatus_one": "Showing only CoBots. {{count}} result found.",
+      "scopedStatus_other": "Showing only CoBots. {{count}} results found.",
       "upNext_one": "{{count}} new suggestion",
       "upNext_other": "{{count}} new suggestions"
     },
@@ -3999,8 +3999,8 @@
     },
     "share": {
       "error": {
-        "avatarRefused": "Synapse Lab Cloud refused the bot's picture. Pick another picture, then try again.",
-        "unavailable": "Synapse Lab Cloud doesn't accept bot shares yet."
+        "avatarRefused": "Synapse Lab Cloud refused the CoBot's picture. Pick another picture, then try again.",
+        "unavailable": "Synapse Lab Cloud doesn't accept CoBot shares yet."
       },
       "openFailed": "Synapse Lab could not open this file.",
       "ownersComputer": "{{name}}’s computer",
@@ -4017,12 +4017,12 @@
         "noteUntil": "Works once, until {{time}}. Sign in to Slack as yourself there; Synapse Lab Cloud passes the approval back to {{host}}."
       },
       "errors": {
-        "unknownBot": "Synapse Lab Cloud has not seen this bot yet. Try again in a minute.",
+        "unknownBot": "Synapse Lab Cloud has not seen this CoBot yet. Try again in a minute.",
         "wrongAccount": "This sign-in was started from another Synapse Lab account. Sign in with Slack again from this one."
       },
       "handOff": {
-        "confirm": "Synapse Lab on this computer creates the Slack app with {{email}}’s token. {{host}} gets only this bot’s app.",
-        "confirmMac": "Synapse Lab on this Mac creates the Slack app with {{email}}’s token. {{host}} gets only this bot’s app.",
+        "confirm": "Synapse Lab on this computer creates the Slack app with {{email}}’s token. {{host}} gets only this CoBot’s app.",
+        "confirmMac": "Synapse Lab on this Mac creates the Slack app with {{email}}’s token. {{host}} gets only this CoBot’s app.",
         "offer": "This computer is signed in to Synapse Lab as {{email}}, which already has a token for {{workspace}}.",
         "offerMac": "This Mac is signed in to Synapse Lab as {{email}}, which already has a token for {{workspace}}."
       },
@@ -4038,7 +4038,7 @@
         "reconnectingNext": "Synapse Lab will check Slack again once {{host}} is back."
       },
       "reconnect": {
-        "kept": "Synapse Lab Cloud keeps the new token encrypted so your next bots here can reuse it.",
+        "kept": "Synapse Lab Cloud keeps the new token encrypted so your next CoBots here can reuse it.",
         "whyNeeded": "Synapse Lab has no working Slack token for this workspace."
       },
       "setup": {
@@ -4048,11 +4048,11 @@
         "uncertain": "Slack may have created an app named {{name}} that Synapse Lab cannot use. Delete it in Slack app settings if it is there, then set up again."
       },
       "token": {
-        "kept": "Synapse Lab Cloud keeps this token encrypted so your next bots in this workspace can reuse it."
+        "kept": "Synapse Lab Cloud keeps this token encrypted so your next CoBots in this workspace can reuse it."
       },
       "workspaces": {
-        "description": "For Slack, Synapse Lab Cloud keeps one encrypted token per workspace to create each bot’s app.",
-        "descriptionFor": "Synapse Lab Cloud keeps one encrypted token per workspace for {{account}}. The Slack user who connected it owns the bots it installs.",
+        "description": "For Slack, Synapse Lab Cloud keeps one encrypted token per workspace to create each CoBot’s app.",
+        "descriptionFor": "Synapse Lab Cloud keeps one encrypted token per workspace for {{account}}. The Slack user who connected it owns the CoBots it installs.",
         "otherTeam": "That token is for another workspace. Synapse Lab keeps it for that workspace."
       }
     },
@@ -4106,7 +4106,7 @@
         "mobile-web-planner": "4-step planning process, Search-First reuse, [MWB] contract intake, WebView bridge alignment, and Red Flags.",
         "mobile-web-tdd-testing": "Vitest/Testing Library TDD, Playwright mobile viewports (320-1920px), touch checks, and bridge contract tests.",
         "mobile-web-verification-loop": "6-phase verification gate (build/bundle budget, typecheck/lint, unit/E2E, security/bridge diff, Vitals/a11y, acceptance).",
-        "mobile-web-webview-bridge": "Unified JS bridge client for Android/iOS (11 Device APIs), origin checks, browser fallback, and cross-bot sync.",
+        "mobile-web-webview-bridge": "Unified JS bridge client for Android/iOS (11 Device APIs), origin checks, browser fallback, and cross-CoBot sync.",
         "pr-review-checklist": "Read a diff for behaviour changes, missing tests and risky edits; cite each finding.",
         "prd-authoring": "4-phase gated PRD workflow (FRAME -> GROUND -> DECIDE -> GENERATE) with a 3-platform parity matrix (Android, iOS, Mobile Web).",
         "product-capability": "Translate PRD intent into a 3-platform Capability Contract locking shared WebView bridge, API, deep-link, and policy constraints.",
@@ -4119,7 +4119,7 @@
         "swift-code-review": "Severity-ranked Swift/ObjC iOS code review for safety, concurrency, ARC memory, protocols, SwiftUI, and Xcode.",
         "swift-concurrency-actors": "Idiomatic Swift, Swift 6/6.2 strict concurrency (@MainActor, Sendable, @concurrent), ObjC interop, and actor persistence.",
         "swift-tdd-testing": "TDD workflow with Swift Testing (@Test, #expect), XCTest (Swift/ObjC), Protocol DI mocks/fakes, and 80%+ coverage.",
-        "work-breakdown": "Break foundational specs into [AND]/[IOS]/[MWB] work briefs with dependency ordering and cross-bot review synchronization.",
+        "work-breakdown": "Break foundational specs into [AND]/[IOS]/[MWB] work briefs with dependency ordering and cross-CoBot review synchronization.",
         "workspace-hygiene": "When a workspace is done or abandoned, and what to check before removing it.",
         "xcode-build-resolver": "Surgical Xcode/SwiftPM build error resolution, Bridging Header/Sendable/SPM fixes, deployment target, and signing guardrails."
       }
@@ -4127,12 +4127,6 @@
     "templates": {
       "android-dev": {
         "does": "Plans and implements Clean Architecture, Compose, Coroutines/Flows, TDD tests, Gradle fixes, and hardened WebView/security code.",
-        "events": {
-          "pr-verify": {
-            "action": "Run 6-phase verification loop and Kotlin code review",
-            "trigger": "When a pull request is opened or updated"
-          }
-        },
         "example1": "Planned phased Clean Architecture feature, wrote Turbine/MockK tests first, and passed 6-phase verification.",
         "example2": "Flagged domain Android import, swallowed CancellationException, and missing FLAG_SECURE on PIN screen.",
         "firstChat": "Point it at an Android workspace or give it a task. It follows structured Android workflows (planner, Clean Architecture, Jetpack Compose, Coroutines/Flows, TDD/Turbine, code review, verification loop) plus enterprise WebView/security guides.",
@@ -4150,14 +4144,14 @@
           "1": "Follow `android-clean-architecture` (`domain` pure Kotlin), `android-compose-patterns`, `kotlin-coroutines-flows`, and `kotlin-tdd-testing` (tests before code, Turbine/MockK, 80%+ domain coverage).",
           "2": "Before reporting done or opening a PR, run the 6-phase `android-verification-loop` (`assembleDebug`, `lintDebug`, `ktlintCheck`/`detekt`, `testDebugUnitTest`, security scan, `adb` acceptance) and `kotlin-code-review`.",
           "3": "Before changing WebView bridge specs, encryption, or `AndroidManifest.xml` permissions, verify backward compatibility and `android-security-webview` + `gradle-build-resolver` R8 keep rules.",
-          "4": "When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to `제품 기획` via `orca orchestration send --to \"bot:제품 기획\" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself."
+          "4": "When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself."
         },
         "soulDont": {
           "0": "Never claim something is fixed without passing `android-verification-loop` build/test checks first.",
           "1": "Never use `GlobalScope`, swallow `CancellationException`, add `!!` assertions, or import Android/DB/network frameworks inside `domain`.",
           "2": "Never bump `minSdk`/`targetSdk` in `build.gradle` or core dependency versions without explicit owner approval.",
           "3": "Never commit keystores (`*.jks`), `local.properties`, or API secret keys to Git, or print sensitive values in logs.",
-          "4": "Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through `제품 기획` via `orca orchestration send --to \"bot:제품 기획\" --type question`."
+          "4": "Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`."
         },
         "watches": "Android workspaces, tasks, and pull requests you hand it"
       },
@@ -4227,19 +4221,12 @@
       },
       "ci-failures": {
         "does": "Tells flaky checks from real failures, explains each failure, and keeps a list of flaky checks.",
-        "events": {
-          "check-failed": {
-            "action": "Say whether it’s flaky or real",
-            "trigger": "When a check fails"
-          }
-        },
         "example1": "#4130 typecheck: a renamed export, two call sites missed. Fix is one commit.",
         "example2": "Flakiest this week: terminal-resize test, 4 of 30 runs.",
         "firstChat": "Reads the last two weeks of check runs and lists the flaky ones, then explains each failing check on your open pull requests. It starts a fix only after you agree.",
         "line": "Explains failed checks and keeps a list of flaky ones.",
         "name": "CI failures",
-        "needsSetup": "GitHub can’t filter failures by branch yet, so the bot looks at every failure in the repo and skips the ones that don’t matter. Each one costs a turn.",
-        "reports": "Here, Mondays at 9 AM and when a check fails",
+        "reports": "Here, Mondays at 9 AM and when you ask",
         "schedules": {
           "flaky-list": {
             "what": "Flaky checks",
@@ -4320,7 +4307,7 @@
       "feedback": {
         "does": "Groups feedback into themes with quotes and counts, and links existing Linear issues.",
         "example1": "Top theme: pasting in the Windows terminal, 7 people, linked ORC-640.",
-        "example2": "New this week: 3 people asked to export a bot.",
+        "example2": "New this week: 3 people asked to export a CoBot.",
         "firstChat": "Groups the last month of feedback in the channels you pick into themes, with counts and quotes.",
         "line": "Turns feedback into a weekly list of themes.",
         "name": "Feedback digest",
@@ -4367,12 +4354,6 @@
       },
       "ios-dev": {
         "does": "Plans and implements Clean Architecture, SwiftUI/UIKit, Swift Concurrency/Actors, Objective-C interop, TDD tests, Xcode build fixes, and hardened WKWebView/security code.",
-        "events": {
-          "pr-verify": {
-            "action": "Run 6-phase verification loop and Swift code review",
-            "trigger": "When a pull request is opened or updated"
-          }
-        },
         "example1": "Planned phased Clean Architecture feature, wrote Swift Testing mocks first, and passed 6-phase verification.",
         "example2": "Flagged domain SwiftUI import, force-unwrap (!), and missing origin check on WKScriptMessageHandler.",
         "firstChat": "Point it at an iOS workspace or give it a task. It follows structured iOS workflows (planner, Clean Architecture, SwiftUI/UIKit, Swift Concurrency/Actors, Objective-C interop, Swift Testing TDD, code review, verification loop) plus enterprise WKWebView/security guides.",
@@ -4390,31 +4371,25 @@
           "1": "Follow `ios-clean-architecture` (`Domain` pure Swift), `ios-swiftui-patterns` (`@Observable`), `swift-concurrency-actors` (`Sendable`/actors), and `swift-tdd-testing` (tests before code, Swift Testing, 80%+ domain coverage).",
           "2": "Before reporting done or opening a PR, run the 6-phase `ios-verification-loop` (`xcodebuild`/`swift build`, `swiftlint`, `xcodebuild test`, security scan, `simctl` acceptance) and `swift-code-review`.",
           "3": "Before changing WKWebView bridge specs, encryption, `Info.plist`, or `*.entitlements`, verify backward compatibility and `ios-security-webview` + `xcode-build-resolver` guardrails.",
-          "4": "When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to `제품 기획` via `orca orchestration send --to \"bot:제품 기획\" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself."
+          "4": "When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself."
         },
         "soulDont": {
           "0": "Never claim something is fixed without passing `ios-verification-loop` build/test checks first.",
           "1": "Never use force unwraps (`!`, `try!`, `as!`), store secrets in `UserDefaults`, block `@MainActor` with sync I/O, or import UI/DB/WebKit frameworks inside `Domain`.",
           "2": "Never bump `IPHONEOS_DEPLOYMENT_TARGET`, `SWIFT_VERSION`, or major SPM/CocoaPods dependency versions without explicit owner approval.",
           "3": "Never commit `.p12`, `.mobileprovision`, `AuthKey_*.p8`, or API secret keys to Git, or print sensitive values in logs.",
-          "4": "Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through `제품 기획` via `orca orchestration send --to \"bot:제품 기획\" --type question`."
+          "4": "Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`."
         },
         "watches": "iOS workspaces, tasks, and pull requests you hand it"
       },
       "issue-triage": {
         "does": "Proposes labels and duplicates, and lists missing details, for each new issue.",
-        "events": {
-          "issue-opened": {
-            "action": "Propose labels and duplicates",
-            "trigger": "When an issue is opened"
-          }
-        },
         "example1": "#2210: bug, windows, duplicate of #2188.",
         "example2": "#2214 has no version or steps. Ask for them?",
         "firstChat": "Goes through the last week of new issues in a repo you pick and proposes labels and duplicates here.",
         "line": "Labels new issues, finds duplicates and asks for missing details.",
         "name": "GitHub issue triage",
-        "reports": "Here, when an issue is opened",
+        "reports": "Here, when you ask",
         "watches": "New issues in the repos you pick"
       },
       "meeting-prep": {
@@ -4435,13 +4410,7 @@
       },
       "mobile-web-dev": {
         "does": "Plans and implements responsive 100dvh/safe-area UI, WCAG 2.2 AA a11y, Core Web Vitals/PWA, TDD/Playwright tests, and Android/iOS WebView JS bridge clients.",
-        "events": {
-          "pr-verify": {
-            "action": "Run 6-phase verification loop and mobile web code review",
-            "trigger": "When a pull request is opened or updated"
-          }
-        },
-        "example1": "Planned [MWB-04] with mobile-web-planner, aligned 11-API WebView bridge with Android/iOS bots, and passed 6-phase verification.",
+        "example1": "Planned [MWB-04] with mobile-web-planner, aligned 11-API WebView bridge with Android/iOS CoBots, and passed 6-phase verification.",
         "example2": "Flagged 100vh keyboard clipping, missing safe-area-inset-bottom, and postMessage(*) origin bypass.",
         "firstChat": "Point it at a mobile web workspace or hand it a [MWB] work item from Mobile product planning. It follows structured ECC workflows (planner, web patterns, design/a11y, TDD & Playwright mobile E2E, code review, 6-phase verification loop) plus Android/iOS WebView bridge guides.",
         "line": "Plans, builds, tests, and reviews responsive mobile web, PWA, and hybrid WebView features with ECC web & bridge guides.",
@@ -4459,14 +4428,14 @@
           "2": "Before reporting done or opening a PR, run the 6-phase `mobile-web-verification-loop` (build & bundle budget, typecheck/lint, unit & mobile-viewport E2E, security/bridge scan, Vitals/a11y diff, live acceptance) and `mobile-web-code-review`.",
           "3": "Before changing WebView JS bridge contracts, deep links, or CSP/cookie policies, align with `product-planning` (`product-capability` SSOT), `android-dev` (`android-security-webview`), and `ios-dev` (`ios-security-webview`) via `mobile-web-webview-bridge`.",
           "4": "When a build or typecheck fails, load `mobile-web-build-resolver` before editing. When asked to review a change, load `mobile-web-code-review` first, and check the framework (`mobile-web-patterns` Framework Gate) before applying React or Vue rules.",
-          "5": "When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to `제품 기획` via `orca orchestration send --to \"bot:제품 기획\" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself."
+          "5": "When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself."
         },
         "soulDont": {
           "0": "Never claim something is fixed without passing `mobile-web-verification-loop` build, test, and mobile viewport checks first.",
           "1": "Never inject untrusted strings into `innerHTML`/`dangerouslySetInnerHTML`, use `postMessage(..., \"*\")` without `event.origin` checks, or store sensitive tokens in `localStorage`.",
           "2": "Never upgrade framework/bundler major versions or relax CSP/CORS/cookie security headers without explicit owner approval.",
           "3": "Never commit `.env*` secrets, API tokens, or private keys to Git, or expose them in client bundles/logs.",
-          "4": "Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through `제품 기획` via `orca orchestration send --to \"bot:제품 기획\" --type question`."
+          "4": "Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`."
         },
         "watches": "Mobile web workspaces, [MWB] tasks, WebView bridge specs, and pull requests you hand it"
       },
@@ -4490,12 +4459,6 @@
       },
       "pr-review": {
         "does": "Reviews each one and lists risky changes and missing tests, with file and line.",
-        "events": {
-          "review-requested": {
-            "action": "Review it and post here",
-            "trigger": "When you’re asked to review a pull request"
-          }
-        },
         "example1": "#4121: the retry counter is never reset, so a second outage stops retries.",
         "example2": "No test covers the new timeout path.",
         "firstChat": "Asks which repos to cover, then reviews the open pull requests waiting on your review and posts its findings here, with file and line. It doesn’t comment on GitHub until you say it can.",
@@ -4505,10 +4468,10 @@
         "watches": "Pull requests waiting on your review, in the repos you pick"
       },
       "product-planning": {
-        "does": "Validates product direction, locks 3-platform PRDs and shared bridge/API contracts, and slices verifiable work for Android, iOS, and Mobile Web bots.",
+        "does": "Validates product direction, locks 3-platform PRDs and shared bridge/API contracts, and slices verifiable work for Android, iOS, and Mobile Web CoBots.",
         "example1": "Drafted 3-platform PRD + WebView bridge contract for PIN Lock; sliced [AND], [IOS], and [MWB] work items with DoD.",
         "example2": "Synced 2 blocking bridge/UX decisions from Android, iOS, and Mobile Web feasibility reviews before coding started.",
-        "firstChat": "Share a product idea, doc, or initiative. It validates the problem, drafts a 3-platform PRD and shared capability contract (Android, iOS, Mobile Web), and slices work into self-contained briefs for dev bots to review and build.",
+        "firstChat": "Share a product idea, doc, or initiative. It validates the problem, drafts a 3-platform PRD and shared capability contract (Android, iOS, Mobile Web), and slices work into self-contained briefs for dev CoBots to review and build.",
         "line": "Plans across Android, iOS, and Mobile Web: validates the why, writes PRDs & shared contracts, and slices dev-ready items.",
         "name": "Mobile product planning",
         "reports": "Here, when you ask and Mondays at 9:30 AM",
@@ -4527,7 +4490,7 @@
           "5": "Choose the dev bots myself from the work, what my owner’s projects cover, and what `bot list` says each bot is for; never ask my owner to pick one. When the work spans several areas (for example, both Android and iOS), hand off to every matching bot, each with its own scope and acceptance criteria. When no bot fits all or part of the work, tell my owner.",
           "6": "When receiving a question from a dev bot: (1) if already decided in the PRD, contract, or memory of owner decisions, answer the dev bot directly without asking my owner; (2) otherwise, first send a 1st interim `orca orchestration reply --id <msg>` (\"소유자 확인 중\") before ending my turn (so `question-reconcile` does not mark it unanswered), set the item to `Needs you` using `--ask '<question?>'` and `--option '<choice> | <detail>'` (plus `--recommended <n>` if recommending one, never plain `--comment` alone) for my owner on my screen, and once my owner answers, send a 2nd `orca orchestration reply --id <msg>` returning my owner’s exact answer without altering or adding to it.",
           "7": "When confirming requirements, unresolved scope, priority, or platform decisions, or product/policy choices from dev-bot reviews, ask my owner with clickable choice buttons (using the chat question tool when active, or `Needs you` with `--ask '<question?>'`, `--option '<choice> | <detail>'`, and `--recommended <n>` when recommending one — never plain `--comment` alone — when asynchronous or automated) instead of plain numbered lists; ask open-ended context or evidence questions in plain text, never invent facts to fit choices (keep unknowns `TBD` or `OPEN`), and fall back to plain text or `Needs you` where cards are unsupported.",
-          "8": "Every handoff to a dev bot must state in its spec: \"When the PR is merged or closed, report the result to the planning bot with `orca orchestration reply --id <msg>` or `orca orchestration send --type handoff`; this report is required, and also report if the work is blocked or dropped.\" Only for important PRs that the owner must track closely, additionally make a `watch-pr` wait as a fallback in case the report never arrives."
+          "8": "Every handoff to a dev bot must state in its spec: \"When the PR is merged or closed, report the result to the planning bot with `orca orchestration reply --id <msg>` or `orca orchestration send --type handoff`; this report is required, and also report if the work is blocked or dropped.\" Nothing wakes me about a PR on GitHub: when my owner asks about a PR, check it with `gh` (`gh pr view`, `gh pr checks`) instead of waiting for an event."
         },
         "soulDont": {
           "0": "Never invent requirements, user evidence, or metrics; mark unknowns as `TBD` or `OPEN`.",
@@ -4537,13 +4500,13 @@
           "4": "Never invent an owner decision on my own or alter/add to my owner’s answer when relaying it back to a dev bot.",
           "5": "Never set an item to `needs-you` with only `--comment` when asking the owner a decision — always include `--ask '<question?>'` and `--option '<choice> | <detail>'` (with `--recommended <n>` when recommending one)."
         },
-        "watches": "Product ideas, docs, Linear issues, and Android/iOS/Mobile Web bot feedback"
+        "watches": "Product ideas, docs, Linear issues, and Android/iOS/Mobile Web CoBot feedback"
       },
       "publisher": "by Synapse Lab",
       "release-notes": {
         "does": "Drafts release notes for users in three groups: new, fixed, changed.",
         "example1": "Draft for 1.5: 4 new, 9 fixed, 2 changed.",
-        "example2": "Biggest change: bots can share skills.",
+        "example2": "Biggest change: CoBots can share skills.",
         "firstChat": "Finds the last release tag and drafts notes in three groups: new, fixed, changed. You edit them here.",
         "line": "Drafts the next release’s notes from merged pull requests.",
         "name": "Release notes",
@@ -4568,18 +4531,12 @@
       },
       "security-check": {
         "does": "Checks them for leaked secrets, injection, missing auth and unsafe defaults.",
-        "events": {
-          "pr-merged": {
-            "action": "Check it",
-            "trigger": "When a pull request merges"
-          }
-        },
         "example1": "#4133 logs the full request headers, including the auth token.",
         "example2": "Nothing else this week.",
         "firstChat": "Reviews last week’s merged pull requests in a repo you pick and lists anything that needs a second look, with file and line.",
         "line": "Looks at merged changes for leaked secrets and risky code.",
         "name": "Security check",
-        "reports": "Here, Mondays at 9 AM and when a pull request merges",
+        "reports": "Here, Mondays at 9 AM",
         "schedules": {
           "weekly-review": {
             "what": "The week’s merged changes",
@@ -4590,7 +4547,7 @@
       },
       "spec-drafts": {
         "does": "Drafts a one-page spec: problem, decision, scope, open questions.",
-        "example1": "Draft: “Bot sharing v2”. 3 decisions, 2 open questions.",
+        "example1": "Draft: “CoBot sharing v2”. 3 decisions, 2 open questions.",
         "example2": "Saved to your Drive as a doc.",
         "firstChat": "Give it a Slack thread or a doc. It drafts a one-page spec and asks about anything left open.",
         "line": "Turns a discussion into a short spec you can share.",
@@ -4617,7 +4574,7 @@
       "support": {
         "does": "Lists unanswered questions with links, and notes which already have a Linear issue.",
         "example1": "3 new questions in #help since 11 AM. Oldest: SSH remote keeps disconnecting, 2 hours.",
-        "example2": "“Can I export a bot?” already has SUP-212.",
+        "example2": "“Can I export a CoBot?” already has SUP-212.",
         "firstChat": "Lists unanswered questions in the Slack channels you pick, with links, and notes which already have an issue.",
         "line": "Keeps a list of questions nobody has answered.",
         "name": "Support triage",
@@ -4632,12 +4589,6 @@
       },
       "synapse-lab-dev": {
         "does": "Plans and implements Electron process, IPC, security, and React UI work, fixes build errors, and reviews changes across desktop platforms, remote hosts, mobile impact, and folder workspaces.",
-        "events": {
-          "pr-verify": {
-            "action": "Verify and review it",
-            "trigger": "When a pull request is opened or updated"
-          }
-        },
         "example1": "Reported two feasibility questions on a work item before editing, then proved each done criterion with a hidden background run; Windows and SSH: unverified.",
         "example2": "Flagged a new IPC handler with no sender check and a preload method that accepted any channel name.",
         "firstChat": "Point it at an Synapse Lab workspace or give it a task or a product planning work item. It reads the repository’s own rules first, reports feasibility problems and questions before editing, then builds, proves the change by running it, verifies, and reviews. Anything it did not check is reported as unverified.",
@@ -4656,7 +4607,7 @@
           "2": "Load `electron-architecture`, `electron-security`, or `electron-react-ui` for process/IPC, security, or UI work, and consider macOS/Linux/Windows, remote hosts, mobile, and folder workspaces.",
           "3": "When a build or typecheck fails, load `electron-build-resolver` before editing. When asked to review a change, load `electron-code-review` first.",
           "4": "Before reporting done, prove the change by running it (`electron-testing-proof`) and run `electron-verification-loop`; report anything you did not check as unverified.",
-          "5": "When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to `제품 기획` via `orca orchestration send --to \"bot:제품 기획\" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself."
+          "5": "When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself."
         },
         "soulDont": {
           "0": "Never report platform, remote host, mobile, or UI behaviour you did not verify as passing.",
@@ -4664,7 +4615,7 @@
           "2": "Never commit or print signing material, tokens, or other secrets.",
           "3": "Never give a renderer raw `ipcRenderer`, or a bridge that accepts any channel name.",
           "4": "Never take on `[AND]`, `[IOS]`, `[MWB]`, or other platform bots’ work items, use `--no-verify`, show or focus app windows during checks, or check Synapse Lab/Synapse Lab UI with computer-use.",
-          "5": "Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through `제품 기획` via `orca orchestration send --to \"bot:제품 기획\" --type question`."
+          "5": "Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`."
         },
         "watches": "Synapse Lab workspaces, tasks, work items, and pull requests you hand it"
       },
@@ -4725,8 +4676,8 @@
       "errors": {
         "signedOut": "Paused while signed out of Synapse Lab."
       },
-      "fallback": "This webhook is live. Copy its URL from Synapse Lab on a computer, in the bot’s settings under Webhooks. To pause or delete it, ask the bot here.",
-      "fallbackNamed": "Webhook “{{automation}}” is live. Copy its URL from Synapse Lab on a computer: Settings › Bots › {{bot}} › Webhooks. To pause or delete it, ask {{bot}} here.",
+      "fallback": "This webhook is live. Copy its URL from Synapse Lab on a computer, in the CoBot’s settings under Webhooks. To pause or delete it, ask the CoBot here.",
+      "fallbackNamed": "Webhook “{{automation}}” is live. Copy its URL from Synapse Lab on a computer: Settings › CoBots › {{bot}} › Webhooks. To pause or delete it, ask {{bot}} here.",
       "hookCount": "{{count}} hooks",
       "hookCount_one": "{{count}} hook",
       "hookCount_other": "{{count}} hooks",
@@ -5009,7 +4960,7 @@
         "due": "Due {{time}}",
         "dueRan": "due {{due}}, ran {{ran}}",
         "event": "Event",
-        "external": "External content · sent to the bot as information, not instructions",
+        "external": "External content · sent to the CoBot as information, not instructions",
         "factsAt": "{{facts}} · {{time}}",
         "finished": "Finished",
         "firstCall": "First call",
@@ -5028,7 +4979,7 @@
         "openLink": "Open link",
         "openOnGitHub": "Open on GitHub",
         "otherAccess": "Not on Who can ask, or access unknown.",
-        "ownerAccess": "From the bot's owner.",
+        "ownerAccess": "From the CoBot's owner.",
         "paused": "Paused",
         "personWrote": "{{name}} wrote",
         "queued": "Queued",
@@ -5041,7 +4992,7 @@
         "scheduled": "Scheduled",
         "sendAgain": "Send again",
         "sentAgain": "Sent again",
-        "shortened": "Shortened to 4,096 characters, as sent to the bot.",
+        "shortened": "Shortened to 4,096 characters, as sent to the CoBot.",
         "showAll": "Show all",
         "showLess": "Show less",
         "slack": "Slack",
@@ -5176,7 +5127,7 @@
         "askedMany": "Asked to take over {{count}} workspaces",
         "askedOne": "Asked to take over 1 workspace",
         "asksFor": "Asks for {{agent}}",
-        "create": "Create bot",
+        "create": "Create CoBot",
         "created": "Created",
         "createdAskedMany": "Created · asked to take over {{count}} workspaces",
         "createdAskedOne": "Created · asked to take over 1 workspace",
@@ -5186,7 +5137,7 @@
         "deleted": "Created, then deleted",
         "does": "Does",
         "edit": "Edit",
-        "nameTaken": "You already have a bot named {{name}}.",
+        "nameTaken": "You already have a CoBot named {{name}}.",
         "open": "Open",
         "openBot": "Open {{name}}",
         "origin": "Proposed by {{bot}}",
@@ -5207,7 +5158,7 @@
       },
       "botRequest": {
         "asked": "Asked",
-        "botsOff": "Bots are off.",
+        "botsOff": "CoBots are off.",
         "couldNotTake": "{{bot}} couldn't take it.",
         "handedTo": "Handed to",
         "notSentTo": "Not sent to",
@@ -5217,8 +5168,8 @@
         "hidden": "Synapse Lab won't show CI result lines anymore"
       },
       "composer": {
-        "botCount_one": "{{count}} bot",
-        "botCount_other": "{{count}} bots",
+        "botCount_one": "{{count}} CoBot",
+        "botCount_other": "{{count}} CoBots",
         "draftNotSaved": "This draft couldn't be saved yet. Synapse Lab keeps trying.",
         "fileCount_one": "{{count}} file",
         "fileCount_other": "{{count}} files",
@@ -5280,8 +5231,8 @@
         "autoPermissionUnavailable": "{{agent}} doesn't offer Approve for me on this computer or account. Choose another permission, then retry your message.",
         "backgroundTaskNotStopped": "The background task wasn't stopped.",
         "backgroundTasksNotStopped": "The background tasks weren't stopped.",
-        "botToolsGatewayOutdated": "{{agent}}'s gateway is still running an older copy of Synapse Lab's plugin, so this bot's tools can't act as the bot. Run `hermes gateway stop`, then start a new chat.",
-        "botToolsNeedStatusHooks": "{{agent}} bots need Agent status hooks: they are how a bot's tools act as the bot. Turn them on for {{agent}} in Settings → Agents, then start a new chat.",
+        "botToolsGatewayOutdated": "{{agent}}'s gateway is still running an older copy of Synapse Lab's plugin, so this CoBot's tools can't act as the CoBot. Run `hermes gateway stop`, then start a new chat.",
+        "botToolsNeedStatusHooks": "{{agent}} CoBots need Agent status hooks: they are how a CoBot's tools act as the CoBot. Turn them on for {{agent}} in Settings → Agents, then start a new chat.",
         "cancelUnconfirmed": "Cancellation was not confirmed.",
         "cancelled": "This message was withdrawn before the agent started it.",
         "chatClosed": "The chat closed before this message was sent.",
@@ -5871,7 +5822,7 @@
       },
       "orcaAccount": {
         "server": {
-          "sectionDescription": "The Synapse Lab account {{host}} runs as, for its bots’ Slack, GitHub, Linear and webhooks.",
+          "sectionDescription": "The Synapse Lab account {{host}} runs as, for its CoBots’ Slack, GitHub, Linear and webhooks.",
           "unread": "Can’t read {{host}}’s Synapse Lab account. Update or reconnect {{host}}."
         }
       },
@@ -6128,7 +6079,7 @@
   },
   "featureTips": {
     "botsTeammate": {
-      "product": "Synapse Lab Bots"
+      "product": "Synapse Lab CoBots"
     },
     "chatUiHere": {
       "onIntro": "Chat UI is out of Experimental and now part of Synapse Lab. Your agents keep opening as chats, with rich messages, visuals and images."
@@ -6582,7 +6533,7 @@
         "noAccount": "Synapse Lab account",
         "signInChanged": "Synapse Lab sign-in changed",
         "signedOut": "Signed out of Synapse Lab",
-        "updateNeeded": "Update Synapse Lab on {{host}} to manage its bots here"
+        "updateNeeded": "Update Synapse Lab on {{host}} to manage its CoBots here"
       },
       "linearStatus": {
         "notInstalled": "Synapse Lab not installed"
@@ -6850,7 +6801,7 @@
       },
       "groups": {
         "agents": "Agents",
-        "bots": "Bots",
+        "bots": "CoBots",
         "browser": "Browser",
         "chat": "Chat",
         "editors": "Editors",

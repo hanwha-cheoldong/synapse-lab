@@ -197,7 +197,7 @@ export function ConnectorHandoff(props: {
   )
 }
 
-/** "Default bot for my requests": Ask which bot, or one of the host's bots on this service. */
+/** "Default CoBot for my requests": Ask which bot, or one of the host's bots on this service. */
 export function ConnectorDefaultBotPage(props: {
   bots: readonly { id: string; name: string }[]
   current: string | null
@@ -212,17 +212,22 @@ export function ConnectorDefaultBotPage(props: {
     return true
   })
   const choices = [
-    { id: null, name: t('bots.connect.askEachTime', 'Ask which bot') },
+    { id: null, name: t('bots.connect.askEachTime', 'Ask which CoBot') },
     ...props.bots,
     // A default the host's list doesn't have is a bot on another computer.
     ...(props.current && !props.bots.some((bot) => bot.id === props.current)
-      ? [{ id: props.current, name: t('bots.connect.otherComputer', 'A bot on another computer') }]
+      ? [
+          {
+            id: props.current,
+            name: t('bots.connect.otherComputer', 'A CoBot on another computer')
+          }
+        ]
       : [])
   ]
   return (
     <>
       <SheetHeader
-        title={t('bots.connect.defaultBot', 'Default bot for my requests')}
+        title={t('bots.connect.defaultBot', 'Default CoBot for my requests')}
         onBack={{ label: t('bots.connectors.backShort', 'Back'), onPress: props.onBack }}
       />
       {props.banner}

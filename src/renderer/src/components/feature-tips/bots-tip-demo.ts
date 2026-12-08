@@ -10,7 +10,7 @@ const ANSWERED_AT = AT + 60_000
 export function botsTipDemo(t: Translate) {
   const bot: Bot = {
     id: 'bots-tip-release-bot',
-    name: t('featureTips.botsTeammate.releaseBot', 'Release bot'),
+    name: t('featureTips.botsTeammate.releaseBot', 'Release CoBot'),
     hostId: 'local',
     folder: 'release-bot',
     folderWorkspaceId: 'bots-tip',

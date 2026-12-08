@@ -40,7 +40,7 @@ export function MobileBotGroupDeleteConfirm({
     <ConfirmModal
       visible={group !== null}
       title={t('bots.groups.deleteTitle', 'Delete {{name}}?', { name: asked?.name ?? '' })}
-      message={t('bots.groups.deleteDescription', 'Its bots are not deleted.')}
+      message={t('bots.groups.deleteDescription', 'Its CoBots are not deleted.')}
       confirmLabel={t('bots.groups.deleteConfirm', 'Delete group')}
       destructive
       onCancel={onClose}

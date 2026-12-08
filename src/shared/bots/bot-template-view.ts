@@ -85,7 +85,7 @@ export const BOT_TEMPLATE_SKILL_LINES: Record<BotTemplateSkill, string> = {
   'mobile-web-verification-loop':
     '6-phase verification gate (build/bundle budget, typecheck/lint, unit/E2E, security/bridge diff, Vitals/a11y, acceptance).',
   'mobile-web-webview-bridge':
-    'Unified JS bridge client for Android/iOS (11 Device APIs), origin checks, browser fallback, and cross-bot sync.',
+    'Unified JS bridge client for Android/iOS (11 Device APIs), origin checks, browser fallback, and cross-CoBot sync.',
   'mobile-web-performance-pwa':
     'Core Web Vitals targets, bundle budgets, image/font loading, compositor-only motion, and safe PWA caching.',
   'electron-planner':
@@ -111,7 +111,7 @@ export const BOT_TEMPLATE_SKILL_LINES: Record<BotTemplateSkill, string> = {
   'product-capability':
     'Translate PRD intent into a 3-platform Capability Contract locking shared WebView bridge, API, deep-link, and policy constraints.',
   'work-breakdown':
-    'Break foundational specs into [AND]/[IOS]/[MWB] work briefs with dependency ordering and cross-bot review synchronization.'
+    'Break foundational specs into [AND]/[IOS]/[MWB] work briefs with dependency ordering and cross-CoBot review synchronization.'
 }
 
 /** A template event's name split into its trigger and what it does ("…: review it and post here"). */

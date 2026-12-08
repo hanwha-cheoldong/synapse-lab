@@ -107,7 +107,7 @@ export function ImportBotDialog({
     exporting && hostId !== LOCAL_EXECUTION_HOST_ID
       ? t(
           'bots.import.exportNotOnServer',
-          'Export folders on this computer can’t go to {{host}} yet. Copy the folder to {{host}}, or create the bot here.',
+          'Export folders on this computer can’t go to {{host}} yet. Copy the folder to {{host}}, or create the CoBot here.',
           { host: hostChoice.host.label }
         )
       : null
@@ -216,12 +216,12 @@ export function ImportBotDialog({
             <DialogDescription>
               {t(
                 'bots.import.exportDescription',
-                'Ask your old bot for a copy of itself, then give the copy to your new bot.'
+                'Ask your old CoBot for a copy of itself, then give the copy to your new CoBot.'
               )}
             </DialogDescription>
           ) : (
             <DialogDescription className="sr-only">
-              {t('bots.import.description', 'Your new bot reads the old one and sets itself up.')}
+              {t('bots.import.description', 'Your new CoBot reads the old one and sets itself up.')}
             </DialogDescription>
           )}
         </DialogHeader>
@@ -247,8 +247,8 @@ export function ImportBotDialog({
             maxLength={BOT_NAME_MAX_LENGTH}
             placeholder={
               again
-                ? t('bots.import.nameAnother', 'Name a new bot')
-                : t('bots.new.namePlaceholder', 'Name your bot')
+                ? t('bots.import.nameAnother', 'Name a new CoBot')
+                : t('bots.new.namePlaceholder', 'Name your CoBot')
             }
             onChange={(event) => setTypedName(event.target.value)}
             onKeyDown={(event) => {
@@ -262,7 +262,7 @@ export function ImportBotDialog({
             <BotNameSuggestion suggestion={suggestion} onTake={setTypedName} compact>
               {again ? (
                 <span className="truncate text-xs leading-4 text-muted-foreground">
-                  {t('bots.import.importedBefore', '{{bot}} came from this bot', {
+                  {t('bots.import.importedBefore', '{{bot}} came from this CoBot', {
                     bot: again.name
                   })}
                 </span>
@@ -304,7 +304,7 @@ export function ImportBotDialog({
               <p className="text-xs text-muted-foreground">
                 {t(
                   'bots.import.noneFoundNote',
-                  'No bots found in OpenClaw (~/.openclaw), Hermes (~/.hermes) or OpenBot.'
+                  'No CoBots found in OpenClaw (~/.openclaw), Hermes (~/.hermes) or OpenBot.'
                 )}
               </p>
             ) : null}

@@ -12,18 +12,9 @@ export const BOT_TEMPLATES_CODING: readonly BotTemplate[] = [
     watches: 'Pull requests waiting on your review, in the repos you pick',
     does: 'Reviews each one and lists risky changes and missing tests, with file and line.',
     reports: 'Here, when a review is requested',
-    connectors: ['github'],
+    connectors: [],
     schedules: [],
-    events: [
-      {
-        id: 'review-requested',
-        name: 'When you’re asked to review a pull request: review it and post here',
-        source: 'github',
-        event: 'review_requested',
-        prompt:
-          'A pull request is waiting on my owner’s review. Review it with the pr-review-checklist skill and post the findings here, with file and line. Don’t comment on GitHub unless my owner said I can.'
-      }
-    ],
+    events: [],
     skills: ['pr-review-checklist'],
     example: [
       '#4121: the retry counter is never reset, so a second outage stops retries.',
@@ -41,7 +32,7 @@ export const BOT_TEMPLATES_CODING: readonly BotTemplate[] = [
     watches: 'Bug reports you hand it, and Linear issues assigned to you',
     does: 'Reproduces the bug in a new workspace, finds where it starts, and proposes a fix.',
     reports: 'Here, when it has a repro and a cause',
-    connectors: ['github', 'linear'],
+    connectors: ['linear'],
     schedules: [],
     events: [
       {
@@ -70,7 +61,7 @@ export const BOT_TEMPLATES_CODING: readonly BotTemplate[] = [
     watches: 'Packages in the repos you pick',
     does: 'Lists advisories and outdated packages, most urgent first; upgrades one group per pull request once agreed.',
     reports: 'Here, Mondays at 9 AM',
-    connectors: ['github'],
+    connectors: [],
     schedules: [
       {
         id: 'weekly-check',
@@ -128,7 +119,7 @@ export const BOT_TEMPLATES_CODING: readonly BotTemplate[] = [
     watches: 'Your Synapse Lab workspaces and their pull requests',
     does: 'Lists workspaces that are done or abandoned, with uncommitted changes; removes only the ones you pick.',
     reports: 'Here, Fridays at 4 PM',
-    connectors: ['github'],
+    connectors: [],
     schedules: [
       {
         id: 'weekly-list',
@@ -156,8 +147,8 @@ export const BOT_TEMPLATES_CODING: readonly BotTemplate[] = [
     mascot: 'N1',
     watches: 'Merged pull requests in the repos you pick',
     does: 'Checks them for leaked secrets, injection, missing auth and unsafe defaults.',
-    reports: 'Here, Mondays at 9 AM and when a pull request merges',
-    connectors: ['github'],
+    reports: 'Here, Mondays at 9 AM',
+    connectors: [],
     schedules: [
       {
         id: 'weekly-review',
@@ -168,16 +159,7 @@ export const BOT_TEMPLATES_CODING: readonly BotTemplate[] = [
           'Review last week’s merged pull requests in the repos my owner picked with the security-checklist skill. List anything that needs a second look, with file and line, or say nothing was found.'
       }
     ],
-    events: [
-      {
-        id: 'pr-merged',
-        name: 'When a pull request merges: check it',
-        source: 'github',
-        event: 'pr_merged',
-        prompt:
-          'A pull request merged. Check it with the security-checklist skill and post anything that needs a second look here, with file and line. Stay quiet if nothing does.'
-      }
-    ],
+    events: [],
     skills: ['security-checklist'],
     example: [
       '#4133 logs the full request headers, including the auth token.',

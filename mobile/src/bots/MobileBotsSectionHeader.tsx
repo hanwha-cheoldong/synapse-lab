@@ -61,7 +61,7 @@ export function MobileBotsSectionHeader({
       ref={addRef}
       onPress={() => onNew(addRef)}
       accessibilityRole="button"
-      accessibilityLabel={t('bots.new.title', 'New bot')}
+      accessibilityLabel={t('bots.new.title', 'New CoBot')}
       style={({ pressed }) => [styles.add, pressed && pressedStyle]}
     >
       <Plus size={16} color={colors.textSecondary} />
@@ -69,13 +69,13 @@ export function MobileBotsSectionHeader({
   ) : undefined
   return (
     <SectionHeader
-      title={t('bots.section.title', 'Bots')}
+      title={t('bots.section.title', 'CoBots')}
       count={count > 0 ? count : undefined}
       trailing={trailing}
       action={action}
       accessibilityLabel={t(
         'bots.section.summary',
-        '{{title}}, {{total}} bots, {{attention}} need you, {{unread}} unread, {{working}} working',
+        '{{title}}, {{total}} CoBots, {{attention}} need you, {{unread}} unread, {{working}} working',
         {
           title: section.title,
           total: preview.total,
@@ -120,9 +120,9 @@ export function MobileBotsShowMore({ hidden, onPress }: { hidden: number; onPres
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={t('bots.list.showMoreBots', 'Show {{count}} more bots', {
+      accessibilityLabel={t('bots.list.showMoreBots', 'Show {{count}} more CoBots', {
         count: hidden,
-        defaultValue_one: 'Show {{count}} more bot'
+        defaultValue_one: 'Show {{count}} more CoBot'
       })}
       style={({ pressed }) => [styles.showMore, pressed && styles.showMorePressed]}
     >

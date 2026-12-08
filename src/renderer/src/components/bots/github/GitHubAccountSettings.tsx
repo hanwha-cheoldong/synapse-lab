@@ -44,7 +44,7 @@ function DefaultBotPicker({
   const hostName = useBotHostLabel(hostId)
   // The host's account, so only its own bots.
   const bots = useHostBots(hostId).filter((bot) => bot.github)
-  const label = t('bots.github.account.defaultBot', 'Default bot for my requests')
+  const label = t('bots.github.account.defaultBot', 'Default CoBot for my requests')
   // The default is the account's, so it may be a bot another of the owner's computers hosts.
   const elsewhere =
     defaultBotId && !bots.some((bot) => bot.id === defaultBotId) ? defaultBotId : null
@@ -67,7 +67,7 @@ function DefaultBotPicker({
       </SelectTrigger>
       <SelectContent>
         <SelectItem value={ASK_EACH_TIME}>
-          {t('bots.github.account.askEachTime', 'Ask which bot')}
+          {t('bots.github.account.askEachTime', 'Ask which CoBot')}
         </SelectItem>
         {bots.map((bot) => (
           <SelectItem key={bot.id} value={bot.id}>
@@ -76,7 +76,7 @@ function DefaultBotPicker({
         ))}
         {elsewhere ? (
           <SelectItem value={elsewhere}>
-            {t('bots.github.account.otherComputer', 'A bot on another computer')}
+            {t('bots.github.account.otherComputer', 'A CoBot on another computer')}
           </SelectItem>
         ) : null}
       </SelectContent>
@@ -198,22 +198,22 @@ export function GitHubAccountSettings({
           ? several
             ? t(
                 'bots.github.account.descriptionOnHostPlural',
-                'The GitHub users {{host}}’s bots work as and are owned by.',
+                'The GitHub users {{host}}’s CoBots work as and are owned by.',
                 { host: hostName }
               )
             : t(
                 'bots.github.account.descriptionOnHost',
-                'The GitHub user {{host}}’s bots work as and are owned by.',
+                'The GitHub user {{host}}’s CoBots work as and are owned by.',
                 { host: hostName }
               )
           : several
             ? t(
                 'bots.github.account.descriptionPlural',
-                'Your GitHub accounts, so your bots know which comments are yours.'
+                'Your GitHub accounts, so your CoBots know which comments are yours.'
               )
             : t(
                 'bots.github.account.description',
-                'Your GitHub account, so your bots know which comments are yours.'
+                'Your GitHub account, so your CoBots know which comments are yours.'
               )
       }
     />
@@ -260,7 +260,7 @@ export function GitHubAccountSettings({
               )
             : t(
                 'bots.github.account.unlinked',
-                'Add GitHub from a bot’s Connectors to link your account.'
+                'Add GitHub from a CoBot’s Connectors to link your account.'
               )}
         </p>
       )}

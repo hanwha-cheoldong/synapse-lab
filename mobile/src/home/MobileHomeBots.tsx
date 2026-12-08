@@ -38,9 +38,9 @@ export const MobileHomeBots = memo(function MobileHomeBots(props: {
   return (
     <>
       <MobileHomeSectionHeading
-        title={t('bots.section.title', 'Bots')}
+        title={t('bots.section.title', 'CoBots')}
         count={props.rows.length}
-        aside={more ? t('home.bots.seeAll', 'See all bots') : undefined}
+        aside={more ? t('home.bots.seeAll', 'See all CoBots') : undefined}
         onAsidePress={more ? props.onSeeAll : undefined}
         first
       />
