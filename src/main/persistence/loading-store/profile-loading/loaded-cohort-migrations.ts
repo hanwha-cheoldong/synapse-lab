@@ -206,7 +206,7 @@ export class LoadedCohortMigrationOperations {
     return { ...state, settings: { ...state.settings, showMobileButton: true } }
   }
 
-  /** Chats and transcripts follow a deleted workspace on new profiles; saved ones keep the older combined switch's choice. */
+  /** Chats and transcripts follow a deleted workspace on new profiles; saved ones keep their stored split choice. */
   seedDeleteOrcaChatsWithWorkspace(state: PersistedState, savedProfile: unknown): PersistedState {
     const saved =
       isRecord(savedProfile) && isRecord(savedProfile.settings) ? savedProfile.settings : undefined
@@ -228,15 +228,14 @@ export class LoadedCohortMigrationOperations {
         }
       }
     }
-    const fresh = !isRecord(savedProfile) || isTelemetryOnlyProfile(savedProfile)
     this.runtime.loadNeedsSave = true
     return {
       ...state,
       settings: {
         ...state.settings,
-        deleteOrcaChatsWithWorkspace: fresh || combined,
-        deleteAgentTranscriptsWithWorkspace: fresh || combined,
-        deleteChatHistoryWithWorkspace: fresh || combined
+        deleteOrcaChatsWithWorkspace: true,
+        deleteAgentTranscriptsWithWorkspace: true,
+        deleteChatHistoryWithWorkspace: true
       }
     }
   }

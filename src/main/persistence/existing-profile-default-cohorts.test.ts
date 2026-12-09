@@ -243,7 +243,7 @@ describe('existing-profile default cohorts', () => {
     })
   })
 
-  it('deletes chats and transcripts with their workspace only for new profiles or an earlier opt-in', async () => {
+  it('deletes chats and transcripts with their workspace by default unless a profile stored its own choice', async () => {
     const fresh = createStore().getSettings()
     expect(fresh.deleteOrcaChatsWithWorkspace).toBe(true)
     expect(fresh.deleteAgentTranscriptsWithWorkspace).toBe(true)
@@ -256,12 +256,14 @@ describe('existing-profile default cohorts', () => {
         .deleteOrcaChatsWithWorkspace
     ).toBe(true)
 
-    writeDataFile(legacyProfile({ theme: 'dark' }))
+    writeDataFile(legacyProfile({ theme: 'dark', deleteChatHistoryWithWorkspace: false }))
     const existing = createStore()
-    expect(existing.getSettings().deleteOrcaChatsWithWorkspace).toBe(false)
+    expect(existing.getSettings().deleteOrcaChatsWithWorkspace).toBe(true)
+    expect(existing.getSettings().deleteAgentTranscriptsWithWorkspace).toBe(true)
+    expect(existing.getSettings().deleteChatHistoryWithWorkspace).toBe(true)
     await existing.flushAsync()
     await closeTestStores()
-    expect(createStore().getSettings().deleteOrcaChatsWithWorkspace).toBe(false)
+    expect(createStore().getSettings().deleteOrcaChatsWithWorkspace).toBe(true)
     await closeTestStores()
 
     writeDataFile(
