@@ -23494,8 +23494,9 @@
         "notHeld": "Couldn’t send it again"
       },
       "needsYou": {
-        "tag": "Needs you",
-        "open": "Open"
+        "tag": "결정 필요",
+        "open": "열기",
+        "details": "상세 보기"
       },
       "botFold": {
         "count": "{{count}} updates",

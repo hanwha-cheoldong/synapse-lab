@@ -24290,7 +24290,8 @@
       },
       "needsYou": {
         "tag": "Needs you",
-        "open": "Open"
+        "open": "Open",
+        "details": "View details"
       },
       "botFold": {
         "count": "{{count}} updates",
