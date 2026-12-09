@@ -1,16 +1,86 @@
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/class-names'
 import { useBotForWorkspace } from '@/components/bots/bot-workspace'
 import { openBotItem } from '@/components/bots/items/bot-item-open'
+import { BotItemStatusIcon } from '@/components/bots/items/BotItemStatusIcon'
+import { botItemStatusName } from '@/components/bots/items/bot-item-status-name'
+import type { Bot } from '../../../../../shared/bot-types'
 import type { NativeChatBotAskedItem } from '../../../../../shared/native-chat/transcript/bot-chat/native-chat-bot-chat-rows'
 import { useNativeChatVisualOwner } from '../media/visuals/native-chat-visual-owner'
+import { useBotItemLiveStatus, type BotItemLiveStatus } from './bot-item-live-status'
+
+export function NeedsYouCardView({
+  status,
+  question,
+  onOpen
+}: {
+  status: BotItemLiveStatus
+  question: string
+  onOpen: () => void
+}): React.JSX.Element {
+  const t = useTranslate()
+  // Only an item that still needs the owner keeps the orange tag and the filled Open button.
+  const asking = status === 'needs_you'
+  return (
+    <div
+      data-bot-needs-you={asking ? '' : undefined}
+      data-bot-asked-status={status}
+      className="flex items-start gap-2 py-1"
+    >
+      {asking ? (
+        <span className="mt-0.5 shrink-0 rounded-full bg-agent-question/[0.12] px-1.5 py-px text-xs font-medium text-agent-question-text dark:text-agent-question">
+          {t('components.native-chat.needsYou.tag', 'Needs you')}
+        </span>
+      ) : status === 'loading' || status === 'gone' ? null : (
+        <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-full bg-muted px-1.5 py-px text-xs font-medium text-muted-foreground">
+          <BotItemStatusIcon status={status} />
+          {botItemStatusName(status, t)}
+        </span>
+      )}
+      <p
+        className={cn(
+          'line-clamp-2 min-w-0 grow whitespace-pre-line text-sm',
+          asking ? 'text-chat-foreground-strong' : 'text-muted-foreground'
+        )}
+      >
+        {question}
+      </p>
+      <Button
+        type="button"
+        size="xs"
+        variant={asking ? 'outline' : 'ghost'}
+        className={cn('shrink-0', !asking && 'text-muted-foreground')}
+        onClick={onOpen}
+      >
+        {t('components.native-chat.needsYou.open', 'Open')}
+      </Button>
+    </div>
+  )
+}
+
+function NeedsYouCard({
+  bot,
+  item
+}: {
+  bot: Bot
+  item: NativeChatBotAskedItem
+}): React.JSX.Element {
+  const status = useBotItemLiveStatus(bot, item.uid)
+  return (
+    <NeedsYouCardView
+      status={status}
+      question={item.question}
+      onOpen={() => openBotItem(bot, item.uid)}
+    />
+  )
+}
 
 export function NativeChatBotNeedsYouCards({
   items
 }: {
   items: readonly NativeChatBotAskedItem[]
 }): React.JSX.Element | null {
-  const t = useTranslate()
   const bot = useBotForWorkspace(useNativeChatVisualOwner()?.worktreeId ?? null)
   if (!bot) {
     return null
@@ -18,27 +88,7 @@ export function NativeChatBotNeedsYouCards({
   return (
     <div className="flex flex-col gap-1.5">
       {items.map((item) => (
-        <div
-          key={item.questionId ?? item.uid}
-          data-bot-needs-you=""
-          className="flex items-start gap-2 py-1"
-        >
-          <span className="mt-0.5 shrink-0 rounded-full bg-agent-question/[0.12] px-1.5 py-px text-xs font-medium text-agent-question-text dark:text-agent-question">
-            {t('components.native-chat.needsYou.tag', 'Needs you')}
-          </span>
-          <p className="line-clamp-2 min-w-0 grow whitespace-pre-line text-sm text-chat-foreground-strong">
-            {item.question}
-          </p>
-          <Button
-            type="button"
-            size="xs"
-            variant="outline"
-            className="shrink-0"
-            onClick={() => openBotItem(bot, item.uid)}
-          >
-            {t('components.native-chat.needsYou.open', 'Open')}
-          </Button>
-        </div>
+        <NeedsYouCard key={item.questionId ?? item.uid} bot={bot} item={item} />
       ))}
     </div>
   )
