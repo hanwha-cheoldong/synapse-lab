@@ -49,8 +49,8 @@ export function NeedsYouCardView({
       <Button
         type="button"
         size="xs"
-        variant={asking ? 'outline' : 'ghost'}
-        className={cn('shrink-0', !asking && 'text-muted-foreground')}
+        variant={asking ? 'outline' : 'ghost-muted'}
+        className="shrink-0"
         onClick={onOpen}
       >
         {t('components.native-chat.needsYou.open', 'Open')}
