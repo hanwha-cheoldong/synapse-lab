@@ -53,7 +53,9 @@ export function NeedsYouCardView({
         className="shrink-0"
         onClick={onOpen}
       >
-        {t('components.native-chat.needsYou.open', 'Open')}
+        {asking
+          ? t('components.native-chat.needsYou.open', 'Open')
+          : t('components.native-chat.needsYou.details', 'View details')}
       </Button>
     </div>
   )
