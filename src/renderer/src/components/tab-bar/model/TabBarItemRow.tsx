@@ -286,6 +286,7 @@ function TabBarItemRow({
         canPin={!ruledSideChat}
         isBotHome={ruledHome}
         canContinueInTerminal={bot === null}
+        completionBot={bot}
         identityIcon={
           bot ? <BotAvatar bot={bot} className="size-3 rounded-[3px] text-3xs" /> : undefined
         }

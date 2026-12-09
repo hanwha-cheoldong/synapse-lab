@@ -32235,6 +32235,8 @@
       "handedOverInline": "handed over",
       "fromClosedChatInline": "from closed chat",
       "newTag": "New",
+      "completionDone": "Done",
+      "completionCanceled": "Canceled",
       "olderStep": "Show 8 more · {{count}} older",
       "older": "Show {{count}} older",
       "moreMatches_one": "{{count}} more match. Search for more of a name to narrow it.",

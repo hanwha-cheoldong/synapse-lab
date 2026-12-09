@@ -31212,6 +31212,8 @@
       "handedOverInline": "전달됨",
       "fromClosedChatInline": "닫힌 채팅에서 시작됨",
       "newTag": "새 항목",
+      "completionDone": "완료됨",
+      "completionCanceled": "취소됨",
       "olderStep": "8개 더 보기 · 이전 항목 {{count}}개",
       "untitled": "새 채팅",
       "unread": "읽지 않음",

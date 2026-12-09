@@ -3,6 +3,11 @@ import { defineFixture } from '../../../../component-fixtures/component-fixture'
 import { stubBots, stubServerBots } from '../../../../component-fixtures/fixture-bots'
 import { publishBots, readBots, setBotHostListing } from '@/lib/bot-catalog-snapshot'
 import type { Bot } from '../../../../../../shared/bot-types'
+import type {
+  BotItem,
+  BotItemLinkView,
+  BotItemStatus
+} from '../../../../../../shared/bots/bot-items'
 import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 import type { Tab } from '../../../../../../shared/workspace-layout/tab-groups/tab-types'
 import { BOTS_HOME_PIN_RUNTIME_CAPABILITY } from '../../../../../../shared/bot-runtime-capabilities'
@@ -84,6 +89,8 @@ type BotChatSceneOptions = {
   older?: boolean
   name?: string
   expect?: 'not rendered' | 'hidden' | 'shown'
+  /** The side chat's items, as its bot's host lists them. */
+  items?: BotItem[]
 }
 
 function botChatScene(
@@ -93,7 +100,8 @@ function botChatScene(
     side = false,
     older = false,
     name = bot.name,
-    expect = side || older ? 'not rendered' : 'shown'
+    expect = side || older ? 'not rendered' : 'shown',
+    items
   }: BotChatSceneOptions = {}
 ) {
   const ruled = hostId === 'local' || !older
@@ -165,6 +173,17 @@ function botChatScene(
         PAIRED_HOST
       )
       stubServerBots({ 'fixture-server': hostId === PAIRED_HOST ? [sceneBot] : [] })
+      if (items) {
+        const runtime = window.api.runtime
+        const fallback = runtime.call
+        Reflect.set(window.api, 'runtime', {
+          ...runtime,
+          call: async (request: Parameters<typeof fallback>[0]) =>
+            request.method === 'bots.items.owner.list'
+              ? { ok: true, result: { items, counts: {}, seenEventId: 'e0' } }
+              : fallback(request)
+        })
+      }
     },
     render: () => (
       <div style={{ width }}>
@@ -252,3 +271,53 @@ export const localSideChat = botChatScene('local', 720, { side: true })
 export const pairedSideChat = botChatScene(PAIRED_HOST, 720, { side: true })
 
 export const localSideChatNarrow = botChatScene('local', 300, { side: true, name: LONG_NAME })
+
+const sideItem = (
+  number: number,
+  status: BotItemStatus,
+  links: BotItemLinkView[] = []
+): BotItem => ({
+  uid: `item-${number}`,
+  number,
+  owner: { botId: bot.id, name: bot.name },
+  title: `Item ${number}`,
+  description: null,
+  doneMeans: null,
+  status,
+  chat: { id: 'fixture-side', kind: 'chat', title: null },
+  madeBy: null,
+  question: null,
+  closeNote: null,
+  wait: null,
+  links,
+  version: 1,
+  lastEventId: 'e1',
+  othersLastEventId: 'e1',
+  snoozedUntil: null,
+  lastActivityAt: 1,
+  createdAt: 1,
+  updatedAt: 1,
+  closedAt: status === 'done' || status === 'canceled' ? 1 : null
+})
+const closedIssue: BotItemLinkView = {
+  kind: 'url',
+  ref: 'https://github.com/acme/app/issues/231',
+  issue: { title: 'Issue', state: 'closed' }
+}
+
+/** Its item done and its GitHub issue closed: the tab and the header both say Done. */
+export const localSideChatDone = botChatScene('local', 720, {
+  side: true,
+  items: [sideItem(1, 'done', [closedIssue])]
+})
+
+export const localSideChatCanceled = botChatScene('local', 720, {
+  side: true,
+  items: [sideItem(1, 'canceled')]
+})
+
+/** One of two items still working: nothing is marked. */
+export const localSideChatPartlyDone = botChatScene('local', 720, {
+  side: true,
+  items: [sideItem(1, 'done'), sideItem(2, 'working')]
+})

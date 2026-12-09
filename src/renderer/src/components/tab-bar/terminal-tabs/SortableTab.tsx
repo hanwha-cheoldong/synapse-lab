@@ -32,6 +32,8 @@ import { useTerminalTabActivity } from './use-terminal-tab-activity'
 import { CLOSE_ALL_CONTEXT_MENUS_EVENT } from '@/lib/overlay-interaction/close-all-context-menus'
 
 import { useNativeChatNamingFailure } from '../session-actions/use-native-chat-naming-failure'
+import { useBotChatCompletion } from '../../bots/use-bot-chat-completion'
+import { BotChatCompletionMark } from '../../bots/BotChatCompletionMark'
 import { ForkMarkedName } from '../../native-chat/fork/ForkMarkedName'
 
 import {
@@ -74,12 +76,14 @@ export default function SortableTab({
   canPin = true,
   isBotHome = false,
   canContinueInTerminal = true,
+  completionBot = null,
   identityIcon,
   identityDetail,
   unread = false,
   fork
 }: SortableTabProps): React.JSX.Element {
   const t = useTranslate()
+  const completion = useBotChatCompletion(completionBot, nativeChat?.sessionId ?? null)
   const canClose = closable && !isPinned
   const naming = useNativeChatNamingFailure(namingFailure)
   // A chat's status and unread rows name it by its conversation's pane address.
@@ -274,6 +278,9 @@ export default function SortableTab({
           {titleNode}
         </span>
       )}
+      {completion && !isEditing ? (
+        <BotChatCompletionMark completion={completion} variant="icon" className="mr-1" />
+      ) : null}
       {tab.color && !isEditing && (
         <span
           data-tab-color-dot=""
