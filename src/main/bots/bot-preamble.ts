@@ -6,6 +6,11 @@ import {
   DEV_BOT_TOKEN_QUOTA_RULES,
   isDevBotTemplateId
 } from '../../shared/bots/dev-bot-token-quota-rules'
+import {
+  DEV_BOT_PR_OPEN_REPORT_RULES,
+  PLANNING_BOT_PR_REPORT_RULES,
+  isPlanningBotTemplateId
+} from '../../shared/bots/pr-open-report-rules'
 import { TEMPLATE_BOT_LANGUAGE_RULES } from '../../shared/bots/template-bot-language-rules'
 import { BOT_MEMORY_INDEX_LINE_CAP, loadedBotMemoryLines } from '../../shared/bot-memory-lines'
 import { fenceQuotedText } from '../../shared/quoted-text-fence'
@@ -194,7 +199,13 @@ export function buildBotPreamble(input: {
     rules,
     ...(input.templateId ? [`## Language Rules\n\n${TEMPLATE_BOT_LANGUAGE_RULES.join('\n')}`] : []),
     ...(isDevBotTemplateId(input.templateId)
-      ? [`## Token & Quota Rules\n\n${DEV_BOT_TOKEN_QUOTA_RULES.join('\n')}`]
+      ? [
+          `## Token & Quota Rules\n\n${DEV_BOT_TOKEN_QUOTA_RULES.join('\n')}`,
+          `## PR Report Rules\n\n${DEV_BOT_PR_OPEN_REPORT_RULES.join('\n')}`
+        ]
+      : []),
+    ...(isPlanningBotTemplateId(input.templateId)
+      ? [`## PR Report Rules\n\n${PLANNING_BOT_PR_REPORT_RULES.join('\n')}`]
       : [])
   ].join('\n\n')
 }
