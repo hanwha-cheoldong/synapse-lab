@@ -9,6 +9,7 @@ import {
   DEV_BOT_TOKEN_QUOTA_RULES,
   isDevBotTemplateId
 } from '../../shared/bots/dev-bot-token-quota-rules'
+import { TEMPLATE_BOT_LANGUAGE_RULES } from '../../shared/bots/template-bot-language-rules'
 import { starterSoul } from '../../shared/bot-soul'
 import { normalizeRuntimePathForComparison } from '../../shared/file-access/cross-platform-path'
 import { errnoCodeOrUnknown } from '../../shared/errors/errno-code'
@@ -171,6 +172,7 @@ export function generatedBotHomeFiles(bot: Bot): BotHomeFile[] {
         '- MEMORY.md is your memory: one line per fact, details in memory/<topic>.md.',
         `- Keep it current: date new lines, never store secrets. Remove or replace a line with \`orca bot memory forget --fact '<its words>'\` (single quotes, so the shell runs nothing in them; ${BOT_SHELL_QUOTING}); a line taken out any other way is put back.`,
         `- When setting an item to \`needs-you\` to ask your owner a decision, never use plain \`--comment\` alone — always pass \`--ask '<question?>'\` and \`--option '<choice> | <detail>'\` (with \`--recommended <n>\` when recommending one).`,
+        ...(bot.templateId ? ['', ...TEMPLATE_BOT_LANGUAGE_RULES] : []),
         ...(isDevBotTemplateId(bot.templateId) ? ['', ...DEV_BOT_TOKEN_QUOTA_RULES] : []),
         '',
         'Synapse Lab writes this file, CLAUDE.md and bot.json; edits to them are replaced.',

@@ -6,6 +6,7 @@ import {
   DEV_BOT_TOKEN_QUOTA_RULES,
   isDevBotTemplateId
 } from '../../shared/bots/dev-bot-token-quota-rules'
+import { TEMPLATE_BOT_LANGUAGE_RULES } from '../../shared/bots/template-bot-language-rules'
 import { BOT_MEMORY_INDEX_LINE_CAP, loadedBotMemoryLines } from '../../shared/bot-memory-lines'
 import { fenceQuotedText } from '../../shared/quoted-text-fence'
 import { BOT_QUIET_MARKER } from '../../shared/bot-quiet-result'
@@ -190,6 +191,7 @@ export function buildBotPreamble(input: {
     botNameLine(input.name),
     `## MEMORY.md\n\n${quotedBotMemory(input.memory)}`,
     rules,
+    ...(input.templateId ? [`## Language Rules\n\n${TEMPLATE_BOT_LANGUAGE_RULES.join('\n')}`] : []),
     ...(isDevBotTemplateId(input.templateId)
       ? [`## Token & Quota Rules\n\n${DEV_BOT_TOKEN_QUOTA_RULES.join('\n')}`]
       : [])
