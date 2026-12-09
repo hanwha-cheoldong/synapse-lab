@@ -64,6 +64,11 @@ describe('bot template owner-question relay rules', () => {
         'orca orchestration send --to "bot:<planning bot name or id>" --type question'
       )
       expect(soul).toContain('orca bot list')
+      expect(soul).toContain(
+        'to answer a message it sent, use `orca orchestration reply --id <msg>`'
+      )
+      expect(soul).toContain('the `bot:<id>` address the planning bot wrote in the delegation body')
+      expect(soul).toContain('"For:" description in `orca bot list`')
       expect(soul).toContain('needs-you')
       expect(soul).toContain('make technical decisions that do not need owner input yourself')
     }
@@ -116,6 +121,7 @@ describe('bot template owner-question relay rules', () => {
       'orca orchestration reply --id <msg>` or `orca orchestration send --type handoff'
     )
     expect(soul).toContain('blocked or dropped')
+    expect(soul).toContain('write my own id address (`bot:<id>`) in the delegation body')
     expect(soul).toContain('gh pr view')
     expect(soul).not.toContain('watch-pr')
   })
