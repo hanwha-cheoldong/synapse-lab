@@ -28,6 +28,8 @@ import { shownRowCount } from '../../../../shared/list-overflow'
 import { CONNECTOR_SOURCE_NAMES } from '../../../../shared/connectors/external-conversation-link'
 import { BotChatStatusSlot, useBotChatLabel } from './BotChatOriginIcon'
 import { BotChatPaging, FOLD_TOGGLE_CLASS, MENU_TAKES_PLACE } from './BotChatRowControls'
+import { BotChatCompletionMark } from './BotChatCompletionMark'
+import type { BotChatCompletion } from '../../../../shared/bots/bot-chat-completion'
 import { BotChatTreeWorkerRow } from './BotChatTreeWorkerRow'
 import { BotChatContextMenu, BotChatMoreButton, botChatHasMenu } from './BotChatRowMenu'
 import { openWorkspaceChatRow } from './bot-session-open'
@@ -207,12 +209,15 @@ export function BotChatTreeGroup({
   unfolded,
   onFold,
   loadMore,
-  hidePerson = false
+  hidePerson = false,
+  completion = null
 }: {
   bot: Bot
   workspaceId?: string
   chat: BotChatTreeChat
   hidePerson?: boolean
+  /** All its items and issues ended: the row says so. */
+  completion?: BotChatCompletion | null
   /** The panel's own fold, apart from the sidebar's; null for a search's chat hit, which lists no workers. */
   unfolded: boolean | null
   onFold: (open: boolean) => void
@@ -325,6 +330,7 @@ export function BotChatTreeGroup({
                   {t('bots.chats.newTag', 'New')}
                 </span>
               ) : null}
+              {completion ? <BotChatCompletionMark completion={completion} /> : null}
               <span className="flex-1" />
               {/* The ⋯ takes the time's place on hover, flush to the same edge, so nothing moves. */}
               <span className="group/chat-end relative flex h-5 min-w-6 shrink-0 items-center justify-end">

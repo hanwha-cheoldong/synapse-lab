@@ -24,6 +24,9 @@ import {
 } from '../../../../shared/bots/bot-sidebar-tree'
 import type { Worktree } from '../../../../shared/worktree/types'
 import { BotChatStatusSlot, useBotChatLabel } from './BotChatOriginIcon'
+import type { BotChatCompletion } from '../../../../shared/bots/bot-chat-completion'
+import { BotChatCompletionMark, useBotChatCompletionLabel } from './BotChatCompletionMark'
+import { botChatListCompletion, useBotChatCompletions } from './use-bot-chat-completion'
 import { BotChatPaging, BotChatRowEnd, useBotChatPress } from './BotChatRowControls'
 import type { BotChatTree } from './use-bot-chat-tree'
 import { BotChatContextMenu, BotChatMoreButton, botChatHasMenu } from './BotChatRowMenu'
@@ -198,6 +201,7 @@ export function BotSidebarChats({
     return labels
   }, [view.notes, t])
 
+  const completions = useBotChatCompletions(bot)
   const chatRow = (chatView: BotSidebarChatView<Worktree>, folded: boolean): React.JSX.Element => (
     <BotSidebarChat
       key={chatView.chat.chatId}
@@ -205,6 +209,7 @@ export function BotSidebarChats({
       // Listed under "Hide older", a chat is its row alone: its workspace cards (and their reads) stay
       // unmounted until it is opened or lifts back up.
       view={folded ? olderRowView(chatView) : chatView}
+      completion={botChatListCompletion(completions, chatView.chat)}
       folded={folded}
       onOlderFocus={setOlderFocused}
       notes={notes}
@@ -288,10 +293,13 @@ function BotSidebarChat({
   notes,
   lineageChildrenByParentIdentity,
   onStep,
-  onOpen
+  onOpen,
+  completion
 }: {
   bot: Bot
   view: BotSidebarChatView<Worktree>
+  /** All its items and issues ended. */
+  completion: BotChatCompletion | null
   /** Listed under "Hide older". */
   folded: boolean
   /** The row's chat id when focus enters a listed older row (or its menu), null when it leaves. */
@@ -308,6 +316,7 @@ function BotSidebarChat({
   const title = chatTitle(t, chat)
   const label = useBotChatLabel(chat, title)
   const trailing = trailingText(t, view.trailing, intlLocale)
+  const completionLabel = useBotChatCompletionLabel(completion ?? 'done')
   // A press only switches to the chat; only the chevron shows or hides its workers. Pressed while
   // its chat is already in front, it flashes that chat's pane so the press visibly lands.
   const pressRow = (event: { detail: number; repeat?: boolean }): void => {
@@ -336,7 +345,9 @@ function BotSidebarChat({
         <div
           role="button"
           data-bot-sidebar-chat={chat.chatId}
-          aria-label={[label, trailing].filter(Boolean).join(' · ')}
+          aria-label={[label, completion ? completionLabel : null, trailing]
+            .filter(Boolean)
+            .join(' · ')}
           // The chat whose tab is in front reads as the current row, as the open workspace's does.
           aria-current={active ? 'true' : undefined}
           tabIndex={0}
@@ -362,6 +373,7 @@ function BotSidebarChat({
           >
             {title}
           </span>
+          {completion ? <BotChatCompletionMark completion={completion} variant="icon" /> : null}
           <BotChatRowEnd
             text={trailing}
             fold={foldable ? { open, name: title, onToggle: () => toggle(open) } : null}

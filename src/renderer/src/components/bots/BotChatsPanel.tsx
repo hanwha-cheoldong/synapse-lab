@@ -20,6 +20,7 @@ import {
 } from '../../../../shared/bots/use-bot-chat-search'
 import type { BotChatSearchResult } from '../../../../shared/bots/bot-chat-search'
 import { BotChatTreeGroup } from './BotChatTreeGroup'
+import { botChatListCompletion, useBotChatCompletions } from './use-bot-chat-completion'
 import {
   BotUsageLimitStopsContext,
   indexUsageLimitStops,
@@ -113,6 +114,7 @@ export function BotChatsTab({
     [bot.folderWorkspaceId, chats]
   )
   const stops = useBotUsageLimitStops(bot, stopWorkspaces)
+  const completions = useBotChatCompletions(bot)
   const stopIndex = useMemo(() => indexUsageLimitStops(stops), [stops])
   const [steps, setSteps] = useState(0)
   const [query, setQuery] = useState('')
@@ -222,6 +224,7 @@ export function BotChatsTab({
               workspaceId={workspaceId}
               chat={chat}
               hidePerson={!entries || pick.kind !== 'everyone'}
+              completion={botChatListCompletion(completions, chat)}
               unfolded={searching ? null : unfolded.has(chat.chatId)}
               onFold={(open) => fold(chat.chatId, open)}
               loadMore={tree.loadMore}

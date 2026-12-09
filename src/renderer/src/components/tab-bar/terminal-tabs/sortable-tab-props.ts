@@ -3,6 +3,7 @@ import type { TerminalAgent } from '../../../../../shared/agent-status/identity/
 import type { TabDragItemData } from '../../tab-group/drag/tab-drag-data'
 import type { DropIndicator } from '../strip/drop-indicator'
 import type { NativeChatTabSession } from '../session-actions/tab-session-history-switch'
+import type { Bot } from '../../../../../shared/bot-types'
 import type { StructuredChatTabNamingFailure } from '@/runtime/native-chat/naming/structured-conversation-name'
 
 /** What the strip draws for a terminal or native chat tab; never a source of agent identity. */
@@ -53,6 +54,8 @@ export type SortableTabProps = {
   isBotHome?: boolean
   /** False for a bot's chats, which stay native chats. */
   canContinueInTerminal?: boolean
+  /** The bot a native chat tab belongs to: its chat is marked beside its title once its items and issues all ended. */
+  completionBot?: Bot | null
   /** Shown in place of the agent's icon, as a bot's picture on its chats. */
   identityIcon?: React.ReactNode
   /** Who the identity icon stands for when it cannot show all of them, as a group's members. */
