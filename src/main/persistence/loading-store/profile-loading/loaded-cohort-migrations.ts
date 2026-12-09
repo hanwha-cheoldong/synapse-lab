@@ -206,7 +206,7 @@ export class LoadedCohortMigrationOperations {
     return { ...state, settings: { ...state.settings, showMobileButton: true } }
   }
 
-  /** Orca chats follow a deleted workspace on new profiles; saved ones keep the older combined switch's choice. */
+  /** Chats and transcripts follow a deleted workspace on new profiles; saved ones keep the older combined switch's choice. */
   seedDeleteOrcaChatsWithWorkspace(state: PersistedState, savedProfile: unknown): PersistedState {
     const saved =
       isRecord(savedProfile) && isRecord(savedProfile.settings) ? savedProfile.settings : undefined
@@ -235,8 +235,8 @@ export class LoadedCohortMigrationOperations {
       settings: {
         ...state.settings,
         deleteOrcaChatsWithWorkspace: fresh || combined,
-        deleteAgentTranscriptsWithWorkspace: combined,
-        deleteChatHistoryWithWorkspace: combined
+        deleteAgentTranscriptsWithWorkspace: fresh || combined,
+        deleteChatHistoryWithWorkspace: fresh || combined
       }
     }
   }

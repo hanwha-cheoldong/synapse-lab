@@ -243,8 +243,11 @@ describe('existing-profile default cohorts', () => {
     })
   })
 
-  it('deletes Orca chats with their workspace only for new profiles or an earlier opt-in', async () => {
-    expect(createStore().getSettings().deleteOrcaChatsWithWorkspace).toBe(true)
+  it('deletes chats and transcripts with their workspace only for new profiles or an earlier opt-in', async () => {
+    const fresh = createStore().getSettings()
+    expect(fresh.deleteOrcaChatsWithWorkspace).toBe(true)
+    expect(fresh.deleteAgentTranscriptsWithWorkspace).toBe(true)
+    expect(fresh.deleteChatHistoryWithWorkspace).toBe(true)
     await closeTestStores()
 
     initializeNewOrcaProfileState('created', undefined, testState.dir)
@@ -261,6 +264,18 @@ describe('existing-profile default cohorts', () => {
     expect(createStore().getSettings().deleteOrcaChatsWithWorkspace).toBe(false)
     await closeTestStores()
 
+    writeDataFile(
+      legacyProfile({
+        deleteOrcaChatsWithWorkspace: false,
+        deleteAgentTranscriptsWithWorkspace: false,
+        deleteChatHistoryWithWorkspace: false
+      })
+    )
+    const optedOut = createStore().getSettings()
+    expect(optedOut.deleteOrcaChatsWithWorkspace).toBe(false)
+    expect(optedOut.deleteAgentTranscriptsWithWorkspace).toBe(false)
+    await closeTestStores()
+
     writeDataFile(legacyProfile({ deleteChatHistoryWithWorkspace: true }))
     const optedIn = createStore().getSettings()
     expect(optedIn.deleteOrcaChatsWithWorkspace).toBe(true)
@@ -269,7 +284,9 @@ describe('existing-profile default cohorts', () => {
 
   it('keeps the combined switch older builds read on only while both parts are on', async () => {
     const store = createStore()
-    expect(store.getSettings().deleteAgentTranscriptsWithWorkspace).toBe(false)
+    expect(store.getSettings().deleteChatHistoryWithWorkspace).toBe(true)
+    store.updateSettings({ deleteAgentTranscriptsWithWorkspace: false })
+    expect(store.getSettings().deleteChatHistoryWithWorkspace).toBe(false)
     store.updateSettings({ deleteAgentTranscriptsWithWorkspace: true })
     expect(store.getSettings().deleteChatHistoryWithWorkspace).toBe(true)
     store.updateSettings({ deleteOrcaChatsWithWorkspace: false })
