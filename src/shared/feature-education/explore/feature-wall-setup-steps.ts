@@ -11,9 +11,11 @@ export type FeatureWallSetupStepId =
 
 /** Steps that never count toward the checklist's progress. */
 export type FeatureWallSetupOptionalStepId = 'mobile-dev-bots'
+/** Defined steps kept out of the checklist while their feature is unavailable. */
+export type FeatureWallSetupHiddenStepId = 'task-sources'
 export type FeatureWallSetupCoreStepId = Exclude<
   FeatureWallSetupStepId,
-  FeatureWallSetupOptionalStepId
+  FeatureWallSetupOptionalStepId | FeatureWallSetupHiddenStepId
 >
 
 export type FeatureWallSetupStep = {
@@ -22,6 +24,8 @@ export type FeatureWallSetupStep = {
   readonly subtitle: string
   readonly description: string
   readonly optional?: true
+  /** Defined but not shown; persisted state for the id stays valid. */
+  readonly hidden?: true
 }
 
 export const FEATURE_WALL_SETUP_PARALLEL_WORK_STEP_IDS = [
@@ -32,7 +36,7 @@ export const FEATURE_WALL_SETUP_PARALLEL_WORK_STEP_IDS = [
 export type FeatureWallSetupCoreSectionId = 'parallel-work' | 'setup'
 export type FeatureWallSetupSectionId = FeatureWallSetupCoreSectionId | 'optional'
 
-export const FEATURE_WALL_SETUP_STEPS: readonly FeatureWallSetupStep[] = [
+const FEATURE_WALL_SETUP_STEP_DEFINITIONS: readonly FeatureWallSetupStep[] = [
   {
     id: 'two-worktrees',
     name: 'Work on two tasks at once',
@@ -70,7 +74,8 @@ export const FEATURE_WALL_SETUP_STEPS: readonly FeatureWallSetupStep[] = [
     id: 'task-sources',
     name: 'Connect integrations',
     subtitle: 'Connect integrations',
-    description: 'Start an agent from a task in one click and keep PR status in view.'
+    description: 'Start an agent from a task in one click and keep PR status in view.',
+    hidden: true
   },
   {
     id: 'setup-script',
@@ -96,6 +101,9 @@ export const FEATURE_WALL_SETUP_STEPS: readonly FeatureWallSetupStep[] = [
   }
 ] as const
 
+export const FEATURE_WALL_SETUP_STEPS: readonly FeatureWallSetupStep[] =
+  FEATURE_WALL_SETUP_STEP_DEFINITIONS.filter((step) => !step.hidden)
+
 export const FEATURE_WALL_SETUP_STEP_IDS = FEATURE_WALL_SETUP_STEPS.map((step) => step.id)
 
 /** The steps progress counts. */
@@ -109,7 +117,7 @@ export const FEATURE_WALL_SETUP_CORE_STEP_IDS: readonly FeatureWallSetupCoreStep
 export function isFeatureWallSetupCoreStepId(
   stepId: FeatureWallSetupStepId
 ): stepId is FeatureWallSetupCoreStepId {
-  return stepId !== 'mobile-dev-bots'
+  return stepId !== 'mobile-dev-bots' && stepId !== 'task-sources'
 }
 
 export function getFeatureWallSetupSteps(): readonly FeatureWallSetupStep[] {
