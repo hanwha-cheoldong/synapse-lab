@@ -186,7 +186,7 @@ describe('floating workspace default cohort', () => {
       claudeCodeThemeSync: false,
       claudeCodeThemeSyncOffer: 'pending',
       deleteOrcaChatsWithWorkspace: true,
-      deleteAgentTranscriptsWithWorkspace: false
+      deleteAgentTranscriptsWithWorkspace: true
     })
     rmSync(testState.dir, { recursive: true, force: true })
     writeDataFile(TELEMETRY_ONLY)
