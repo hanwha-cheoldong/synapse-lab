@@ -23,7 +23,7 @@ describe('the optional mobile bot setup step', () => {
     const legacy = getSetupGuideBrowserMilestoneAwareProgress(fresh, true)
 
     expect(legacy.stepDone['mobile-dev-bots']).toBe(false)
-    expect([legacy.coreDoneCount, legacy.coreTotal]).toEqual([8, 8])
+    expect([legacy.coreDoneCount, legacy.coreTotal]).toEqual([7, 7])
   })
 
   it('needs every picked kind, counting only a named bot still listed on that host', () => {

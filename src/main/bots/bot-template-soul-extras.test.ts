@@ -64,6 +64,11 @@ describe('bot template owner-question relay rules', () => {
         'orca orchestration send --to "bot:<planning bot name or id>" --type question'
       )
       expect(soul).toContain('orca bot list')
+      expect(soul).toContain(
+        'to answer a message it sent, use `orca orchestration reply --id <msg>`'
+      )
+      expect(soul).toContain('the `bot:<id>` address the planning bot wrote in the delegation body')
+      expect(soul).toContain('"For:" description in `orca bot list`')
       expect(soul).toContain('needs-you')
       expect(soul).toContain('make technical decisions that do not need owner input yourself')
     }
@@ -98,11 +103,10 @@ describe('bot template owner-question relay rules', () => {
   it('product-planning SOUL and skills include clickable choice guidance with TBD/OPEN and fallback rules', () => {
     const soul = templateProposalSoul('제품 기획', { purpose: 'Test purpose' }, 'product-planning')
     expect(soul).toBeDefined()
-    expect(soul).toContain(
-      'When confirming requirements, unresolved scope, priority, or platform decisions'
-    )
+    expect(soul).toContain('merging a PR, closing an issue, scope or wording choices')
+    expect(soul).toContain('never append a plain-sentence question to an answer')
     expect(soul).toContain('keep unknowns `TBD` or `OPEN`')
-    expect(soul).toContain('fall back to plain text or `Needs you` where cards are unsupported')
+    expect(soul).toContain('when cards are unsupported or the run is automated/background')
     expect(PRD_AUTHORING_SKILL).toContain(
       'clickable choice buttons when offering options in active chat'
     )
@@ -117,6 +121,7 @@ describe('bot template owner-question relay rules', () => {
       'orca orchestration reply --id <msg>` or `orca orchestration send --type handoff'
     )
     expect(soul).toContain('blocked or dropped')
+    expect(soul).toContain('write my own id address (`bot:<id>`) in the delegation body')
     expect(soul).toContain('gh pr view')
     expect(soul).not.toContain('watch-pr')
   })

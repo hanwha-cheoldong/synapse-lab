@@ -89,6 +89,18 @@ describe('bot home', () => {
     expect(JSON.parse(await readFile(join(folder, 'bot.json'), 'utf8')).agent).toBe('codex')
   })
 
+  it('tells every template bot, and no other bot, to talk with its owner in Korean', async () => {
+    const rule = 'Talk with your owner in Korean by default'
+    for (const templateId of ['product-planning', 'android-dev', 'ios-dev', 'electron-dev']) {
+      const folder = join(root, templateId)
+      await writeBotHome(fs, folder, makeBot({ templateId }))
+      expect(await readFile(join(folder, 'AGENTS.md'), 'utf8')).toContain(rule)
+    }
+    const plain = join(root, 'plain')
+    await writeBotHome(fs, plain, makeBot())
+    expect(await readFile(join(plain, 'AGENTS.md'), 'utf8')).not.toContain(rule)
+  })
+
   it('refuses only a home another bot owns', async () => {
     const folder = join(root, 'reviewer')
     await writeBotHome(fs, folder, makeBot())

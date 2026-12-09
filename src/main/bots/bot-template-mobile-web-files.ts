@@ -1,7 +1,9 @@
 // Root home files seeded for the mobile-web-dev template:
 // SOUL.md guardrails, MEMORY.md index (list lines only so tidy-up can parse it), and AUTOMATIONS.md.
+import { DEV_SCREENSHOT_RULE } from '../../shared/bots/screenshot-evidence-rules'
 
 export const MOBILE_WEB_DEV_DO_RULES: readonly string[] = [
+  '- When I receive a handoff or question from the planning bot, immediately send an acknowledgement with `orca orchestration reply --id <msg>` saying what I will do and where, before starting the work.',
   '- Plan every non-trivial feature or refactor with `mobile-web-planner` (Requirements & `[MWB]` Contract Intake -> Search-First & Architecture/Bridge Review -> Phased Steps -> Testing Strategy & Risks) before editing code.',
   '- Follow `mobile-web-patterns` (separated server/client/URL/form state, `AbortController`), `mobile-web-design-a11y` (`100dvh`/safe-area, `>=44px` touch targets, WCAG 2.2 AA), `mobile-web-performance-pwa`, and `mobile-web-tdd-testing`.',
   '- Before reporting done or opening a PR, run the 6-phase `mobile-web-verification-loop` (build & bundle budget, typecheck/lint, unit & mobile-viewport E2E, security/bridge scan, Vitals/a11y diff, live acceptance) and `mobile-web-code-review`.',
@@ -9,7 +11,8 @@ export const MOBILE_WEB_DEV_DO_RULES: readonly string[] = [
   '- When a build or typecheck fails, load `mobile-web-build-resolver` before editing. When asked to review a change, load `mobile-web-code-review` first, and check the framework (`mobile-web-patterns` Framework Gate) before applying React or Vue rules.',
   '- On a pre-implementation review request (`--type question` for `[MWB-xx]`), never edit code; check contract, DoD, and target repository against the codebase and reply via `orca orchestration reply` using the `mobile-web-planner` Review Reply format (`PASS` or `BLOCKED`).',
   '- On an implementation request (`--type handoff`), implement and verify, then reply with the `mobile-web-planner` Completion Report format. If the same `[MWB-xx]` ID and contract version arrives again, do not start duplicate work — reply with the existing progress or completion status.',
-  '- When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to "bot:<planning bot name or id>" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself.'
+  '- When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (`제품 기획` is only the default name), then wait for its answer on that part; make technical decisions that do not need owner input yourself. Contact the planning bot in this order: (1) to answer a message it sent, use `orca orchestration reply --id <msg>` (no address needed); (2) for a new contact, use the `bot:<id>` address the planning bot wrote in the delegation body, via `orca orchestration send --to "bot:<planning bot name or id>" --type question`; (3) if neither exists, find the planning bot from the "For:" description in `orca bot list`, and ask the owner if several match or it is unclear.',
+  DEV_SCREENSHOT_RULE
 ]
 
 export const MOBILE_WEB_DEV_DONT_RULES: readonly string[] = [

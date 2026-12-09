@@ -12,6 +12,8 @@ import { useDocumentDarkTheme } from '@/hooks/theme/use-document-dark-theme'
 import { useStructuredChatPaneActions } from './use-structured-chat-pane-actions'
 import { NativeChatResumeInCliButton } from './NativeChatResumeInCliButton'
 import { useBotForChatTab } from '../../../bots/bot-workspace'
+import { BotChatCompletionMark } from '../../../bots/BotChatCompletionMark'
+import { useBotChatCompletion } from '../../../bots/use-bot-chat-completion'
 import { BotHomeBanner } from '../../../bots/home-chat/BotHomeBanner'
 import { botHomeOfSession, botSharePersonName } from '../../../../../../shared/bots/bot-home-of'
 import { useSharedBotHostOf } from '@/runtime/hosts/shared-bot-hosts/shared-bot-host-catalog'
@@ -76,6 +78,7 @@ export function NativeChatPaneHeader({
   // Whose Home this chat is: on a shared agent the Home slot is the viewer's own.
   const homeOf = hostedChat && homeRule && bot ? botHomeOfSession(bot, nativeChat.sessionId) : null
   const sharedHost = useSharedBotHostOf(bot?.hostId ?? LOCAL_EXECUTION_HOST_ID)
+  const completion = useBotChatCompletion(bot, nativeChat.sessionId)
   const homeNote =
     homeOf === null || !bot
       ? undefined
@@ -96,6 +99,9 @@ export function NativeChatPaneHeader({
     >
       {homeOf !== null && bot ? (
         <BotHomeBanner bot={bot} note={homeNote} opensPage={sharedHost === null} />
+      ) : null}
+      {completion ? (
+        <BotChatCompletionMark completion={completion} className="ml-2 py-0.5 text-xs" />
       ) : null}
       <div className="pane-title-actions ml-auto flex shrink-0 items-center gap-0">
         {handOff && focused ? (

@@ -23,7 +23,8 @@ export const NEW_PROFILE_COHORT_SEEDS = {
   experimentalActivityCenter: DEFAULT_EXPERIMENTAL_SETTINGS.experimentalActivityCenter,
   showMobileButton: false,
   deleteOrcaChatsWithWorkspace: true,
-  deleteAgentTranscriptsWithWorkspace: false
+  deleteAgentTranscriptsWithWorkspace: true,
+  deleteChatHistoryWithWorkspace: true
 } as const satisfies Partial<GlobalSettings>
 
 /** Boolean cohorts frozen on first load: on for any profile saved before, the seed for a new one. */

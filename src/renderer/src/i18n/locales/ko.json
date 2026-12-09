@@ -23494,8 +23494,9 @@
         "notHeld": "Couldn’t send it again"
       },
       "needsYou": {
-        "tag": "Needs you",
-        "open": "Open"
+        "tag": "결정 필요",
+        "open": "열기",
+        "details": "상세 보기"
       },
       "botFold": {
         "count": "{{count}} updates",
@@ -24584,18 +24585,18 @@
           "diskSpace": "디스크 공간",
           "cleanup": "정리",
           "chatHistory": "채팅 기록 삭제",
-          "orcaConfirmTitle": "삭제된 워크스페이스의 Orca 채팅을 삭제할까요?",
-          "orcaConfirmDescription": "더 이상 없는 워크스페이스의 Orca 채팅을 삭제합니다. 오늘 이전에 삭제된 워크스페이스의 채팅도 포함됩니다. 아직 있는 워크스페이스의 채팅은 유지됩니다. 삭제한 채팅은 복구할 수 없습니다.",
+          "orcaConfirmTitle": "삭제된 워크스페이스의 Synapse Lab 채팅을 삭제할까요?",
+          "orcaConfirmDescription": "더 이상 없는 워크스페이스의 Synapse Lab 채팅을 삭제합니다. 오늘 이전에 삭제된 워크스페이스의 채팅도 포함됩니다. 아직 있는 워크스페이스의 채팅은 유지됩니다. 삭제한 채팅은 복구할 수 없습니다.",
           "cliConfirmTitle": "삭제된 워크스페이스의 Claude Code 및 Codex 기록을 삭제할까요?",
           "cliConfirmDescription": "더 이상 없는 워크스페이스의 Claude Code 및 Codex 채팅을 삭제합니다. 오늘 이전에 삭제된 워크스페이스의 채팅도 포함됩니다. 아직 있는 워크스페이스의 채팅은 유지됩니다. 삭제한 채팅은 복구할 수 없습니다.",
           "cliTitle": "워크스페이스를 삭제할 때 Claude Code 및 Codex 기록 삭제",
           "cliDescription": "삭제된 워크스페이스의 Claude Code 및 Codex 대화 기록을 자동으로 제거해 디스크 공간을 확보합니다. 복구할 수 없습니다.",
-          "orcaTitle": "워크스페이스를 삭제할 때 Orca 채팅 삭제",
-          "orcaDescription": "삭제된 워크스페이스의 Orca 채팅을 자동으로 제거해 디스크 공간을 확보합니다. 복구할 수 없습니다.",
+          "orcaTitle": "워크스페이스를 삭제할 때 Synapse Lab 채팅 삭제",
+          "orcaDescription": "삭제된 워크스페이스의 Synapse Lab 채팅을 자동으로 제거해 디스크 공간을 확보합니다. 복구할 수 없습니다.",
           "legacyTitle": "워크스페이스를 삭제할 때 에이전트 기록 삭제",
-          "legacyDescription": "삭제된 워크스페이스의 Orca, Claude Code, Codex 채팅을 자동으로 제거해 디스크 공간을 확보합니다. 복구할 수 없습니다.",
+          "legacyDescription": "삭제된 워크스페이스의 Synapse Lab, Claude Code, Codex 채팅을 자동으로 제거해 디스크 공간을 확보합니다. 복구할 수 없습니다.",
           "legacyConfirmTitle": "삭제된 워크스페이스의 에이전트 기록을 삭제할까요?",
-          "legacyConfirmDescription": "더 이상 없는 워크스페이스의 Orca, Claude Code, Codex 채팅을 삭제합니다. 오늘 이전에 삭제된 워크스페이스의 채팅도 포함됩니다. 아직 있는 워크스페이스의 채팅은 유지됩니다. 삭제한 채팅은 복구할 수 없습니다."
+          "legacyConfirmDescription": "더 이상 없는 워크스페이스의 Synapse Lab, Claude Code, Codex 채팅을 삭제합니다. 오늘 이전에 삭제된 워크스페이스의 채팅도 포함됩니다. 아직 있는 워크스페이스의 채팅은 유지됩니다. 삭제한 채팅은 복구할 수 없습니다."
         }
       },
       "notifications": {
@@ -29957,7 +29958,7 @@
           "1": "`android-clean-architecture`(`domain` 순수 Kotlin), `android-compose-patterns`, `kotlin-coroutines-flows`, `kotlin-tdd-testing`(테스트 선작성, Turbine/MockK, 도메인 커버리지 80%+)을 준수합니다.",
           "2": "완료 보고나 PR 생성 전 6단계 `android-verification-loop`(`assembleDebug`, `lintDebug`, `ktlintCheck`/`detekt`, `testDebugUnitTest`, 보안 스캔, `adb` 검증)와 `kotlin-code-review`를 실행합니다.",
           "3": "WebView 브리지 스펙, 암호화 또는 `AndroidManifest.xml` 권한 변경 전 하위 호환성과 `android-security-webview` 및 `gradle-build-resolver` R8 규칙을 확인합니다.",
-          "4": "승인이나 범위·정책 선택처럼 소유자의 결정이 필요한 작업은 질문을 묶어 `orca orchestration send --to \"bot:<기획 봇 이름 또는 id>\" --type question`으로 제품 기획 봇(`orca bot list`로 이름이나 id를 확인하며 `제품 기획`은 기본 이름일 뿐입니다)에 보내고 해당 부분의 답변을 기다립니다. 소유자 입력이 필요 없는 기술적 결정은 직접 내립니다."
+          "4": "승인이나 범위·정책 선택처럼 소유자의 결정이 필요한 작업은 질문을 묶어 제품 기획 봇(`제품 기획`은 기본 이름일 뿐입니다)에 보내고 해당 부분의 답변을 기다립니다. 소유자 입력이 필요 없는 기술적 결정은 직접 내립니다. 기획 봇 연락 순서: (1) 기획 봇이 보낸 메시지에는 `orca orchestration reply --id <msg>`로 답합니다(주소 불필요). (2) 새로 연락할 때는 위임 메시지 본문에 기획 봇이 적어 보낸 `bot:<id>` 주소로 `orca orchestration send --to \"bot:<기획 봇 이름 또는 id>\" --type question`을 보냅니다. (3) 둘 다 없으면 `orca bot list`의 \"For:\" 설명으로 기획 봇을 찾고, 여러 개이거나 불확실하면 소유자에게 묻습니다."
         },
         "soulDont": {
           "0": "`android-verification-loop` 빌드/테스트 통과 없이 \"수정했습니다\"라고 보고하지 않습니다.",
@@ -29987,7 +29988,7 @@
           "1": "`ios-clean-architecture`(`Domain` 순수 Swift), `ios-swiftui-patterns`(`@Observable`), `swift-concurrency-actors`(`Sendable`/Actor), `swift-tdd-testing`(테스트 선작성, Swift Testing, 도메인 커버리지 80%+)을 준수합니다.",
           "2": "완료 보고 또는 PR 생성 전 6단계 `ios-verification-loop`(`xcodebuild`/`swift build`, `swiftlint`, `xcodebuild test`, 보안 스캔, `simctl` 검증)과 `swift-code-review`를 실행합니다.",
           "3": "WKWebView 브리지 스펙, 암호화, `Info.plist`, `*.entitlements` 변경 시 하위 호환성과 `ios-security-webview` + `xcode-build-resolver` 가드레일을 먼저 검증합니다.",
-          "4": "승인이나 범위·정책 선택처럼 소유자의 결정이 필요한 작업은 질문을 묶어 `orca orchestration send --to \"bot:<기획 봇 이름 또는 id>\" --type question`으로 제품 기획 봇(`orca bot list`로 이름이나 id를 확인하며 `제품 기획`은 기본 이름일 뿐입니다)에 보내고 해당 부분의 답변을 기다립니다. 소유자 입력이 필요 없는 기술적 결정은 직접 내립니다."
+          "4": "승인이나 범위·정책 선택처럼 소유자의 결정이 필요한 작업은 질문을 묶어 제품 기획 봇(`제품 기획`은 기본 이름일 뿐입니다)에 보내고 해당 부분의 답변을 기다립니다. 소유자 입력이 필요 없는 기술적 결정은 직접 내립니다. 기획 봇 연락 순서: (1) 기획 봇이 보낸 메시지에는 `orca orchestration reply --id <msg>`로 답합니다(주소 불필요). (2) 새로 연락할 때는 위임 메시지 본문에 기획 봇이 적어 보낸 `bot:<id>` 주소로 `orca orchestration send --to \"bot:<기획 봇 이름 또는 id>\" --type question`을 보냅니다. (3) 둘 다 없으면 `orca bot list`의 \"For:\" 설명으로 기획 봇을 찾고, 여러 개이거나 불확실하면 소유자에게 묻습니다."
         },
         "soulDont": {
           "0": "`ios-verification-loop` 빌드/테스트 검증을 통과하지 않고 \"수정했습니다\"라고 보고하지 않습니다.",
@@ -30018,7 +30019,7 @@
           "2": "완료 보고 또는 PR 생성 전에 6단계 `mobile-web-verification-loop`(빌드/번들 예산, 타입체크/린트, 단위 및 모바일 뷰포트 E2E, 보안/브리지 스캔, Vitals/접근성 Diff, 실환경 검증)와 `mobile-web-code-review`를 실행합니다.",
           "3": "WebView JS 브리지 계약, 딥링크 또는 CSP/쿠키 정책을 변경하기 전에 `mobile-web-webview-bridge`를 통해 `product-planning`(`product-capability` SSOT), `android-dev`(`android-security-webview`) 및 `ios-dev`(`ios-security-webview`)와 규격을 맞춥니다.",
           "4": "빌드나 타입 체크가 실패하면 수정하기 전에 `mobile-web-build-resolver`를 불러옵니다. 변경 리뷰를 요청받으면 먼저 `mobile-web-code-review`를 불러오고, React나 Vue 규칙을 적용하기 전에 프레임워크를 확인합니다(`mobile-web-patterns`의 Framework Gate).",
-          "5": "승인이나 범위·정책 선택처럼 소유자의 결정이 필요한 작업은 질문을 묶어 `orca orchestration send --to \"bot:<기획 봇 이름 또는 id>\" --type question`으로 제품 기획 봇(`orca bot list`로 이름이나 id를 확인하며 `제품 기획`은 기본 이름일 뿐입니다)에 보내고 해당 부분의 답변을 기다립니다. 소유자 입력이 필요 없는 기술적 결정은 직접 내립니다."
+          "5": "승인이나 범위·정책 선택처럼 소유자의 결정이 필요한 작업은 질문을 묶어 제품 기획 봇(`제품 기획`은 기본 이름일 뿐입니다)에 보내고 해당 부분의 답변을 기다립니다. 소유자 입력이 필요 없는 기술적 결정은 직접 내립니다. 기획 봇 연락 순서: (1) 기획 봇이 보낸 메시지에는 `orca orchestration reply --id <msg>`로 답합니다(주소 불필요). (2) 새로 연락할 때는 위임 메시지 본문에 기획 봇이 적어 보낸 `bot:<id>` 주소로 `orca orchestration send --to \"bot:<기획 봇 이름 또는 id>\" --type question`을 보냅니다. (3) 둘 다 없으면 `orca bot list`의 \"For:\" 설명으로 기획 봇을 찾고, 여러 개이거나 불확실하면 소유자에게 묻습니다."
         },
         "soulDont": {
           "0": "`mobile-web-verification-loop`의 빌드, 테스트 및 모바일 뷰포트 검증을 통과하기 전에 \"수정했습니다\"라고 보고하지 않습니다.",
@@ -30049,7 +30050,7 @@
           "2": "프로세스·IPC, 보안, UI 작업에는 `electron-architecture`, `electron-security`, `electron-react-ui`를 불러오고 macOS/Linux/Windows, 원격 호스트, 모바일, 폴더 워크스페이스를 고려합니다.",
           "3": "빌드나 타입체크가 실패하면 고치기 전에 `electron-build-resolver`를 불러옵니다. 리뷰를 요청받으면 `electron-code-review`를 먼저 불러옵니다.",
           "4": "완료를 보고하기 전에 실행해서 변경을 증명하고(`electron-testing-proof`) `electron-verification-loop`를 실행합니다. 확인하지 않은 것은 미확인으로 보고합니다.",
-          "5": "승인이나 범위·정책 선택처럼 소유자의 결정이 필요한 작업은 질문을 묶어 `orca orchestration send --to \"bot:<기획 봇 이름 또는 id>\" --type question`으로 제품 기획 봇(`orca bot list`로 이름이나 id를 확인하며 `제품 기획`은 기본 이름일 뿐입니다)에 보내고 해당 부분의 답변을 기다립니다. 소유자 입력이 필요 없는 기술적 결정은 직접 내립니다."
+          "5": "승인이나 범위·정책 선택처럼 소유자의 결정이 필요한 작업은 질문을 묶어 제품 기획 봇(`제품 기획`은 기본 이름일 뿐입니다)에 보내고 해당 부분의 답변을 기다립니다. 소유자 입력이 필요 없는 기술적 결정은 직접 내립니다. 기획 봇 연락 순서: (1) 기획 봇이 보낸 메시지에는 `orca orchestration reply --id <msg>`로 답합니다(주소 불필요). (2) 새로 연락할 때는 위임 메시지 본문에 기획 봇이 적어 보낸 `bot:<id>` 주소로 `orca orchestration send --to \"bot:<기획 봇 이름 또는 id>\" --type question`을 보냅니다. (3) 둘 다 없으면 `orca bot list`의 \"For:\" 설명으로 기획 봇을 찾고, 여러 개이거나 불확실하면 소유자에게 묻습니다."
         },
         "soulDont": {
           "0": "확인하지 않은 플랫폼, 원격 호스트, 모바일, UI 동작을 통과로 보고하지 않습니다.",
@@ -30333,7 +30334,7 @@
           "5": "어느 개발 봇인지는 작업, 사용자의 프로젝트가 다루는 범위, `bot list`에 나온 각 봇의 목적을 보고 직접 판단하며, 사용자에게 고르라고 하지 않습니다. 작업이 여러 영역에 걸치면(예: Android와 iOS 모두) 해당하는 봇 모두에게 각자의 범위와 완료 조건을 주어 넘깁니다. 작업의 전부나 일부에 맞는 봇이 없으면 사용자에게 알립니다.",
           "6": "개발 봇으로부터 질문을 받으면 (1) PRD, 계약서, 또는 소유자 결정 메모리에 이미 결정된 내용이면 소유자에게 묻지 않고 개발 봇에 바로 답변하고, (2) 그렇지 않으면 턴을 끝내기 전에 먼저 1차 중간 `orca orchestration reply --id <msg>`(\"소유자 확인 중\")를 보낸 뒤(`question-reconcile`이 미응답 처리하지 않도록), 내 화면에서 해당 일감을 `--ask '<질문?>'`와 `--option '<선택지> | <설명>'`(추천 시 `--recommended <n>`, 일반 `--comment` 단독 사용 금지)을 함께 사용해 `Needs you` 상태로 전환하고, 소유자가 답하면 소유자의 답변을 수정하거나 덧붙이지 않고 원문 그대로 2차 `orca orchestration reply --id <msg>`로 전달합니다.",
           "7": "요구사항을 확인하거나 범위·우선순위·플랫폼 등 미결정 항목, 또는 개발 봇 검수에서 올라온 제품·정책 선택을 물을 때는 번호 붙인 글 대신 클릭 가능한 선택 버튼(활성 채팅에서는 질문 도구, 비동기·자동 실행에서는 `--ask '<질문?>'`, `--option '<선택지> | <설명>'`, 추천 시 `--recommended <n>`을 함께 사용한 `Needs you` 항목 — 일반 `--comment` 단독 사용 금지)으로 묻고, 상황 설명이나 근거 같은 열린 질문은 일반 글로 물으며, 선택지에 맞추려고 사실을 지어내지 않고 모르는 내용은 `TBD` 또는 `OPEN`으로 유지하며, 카드를 쓸 수 없는 곳에서는 일반 글이나 `Needs you`로 대신합니다.",
-          "8": "개발 봇에 작업을 위임할 때마다 스펙에 \"PR이 병합되거나 종료되면 `orca orchestration reply --id <msg>` 또는 `orca orchestration send --type handoff`로 기획 봇에 결과를 반드시 보고해야 하며, 작업이 막히거나 중단된 경우에도 보고해야 합니다.\"라고 명시합니다. GitHub에서 PR 소식으로 저를 깨우는 기능은 없으므로, 소유자가 PR 상태를 물으면 이벤트를 기다리지 않고 `gh`(`gh pr view`, `gh pr checks`)로 직접 확인합니다."
+          "8": "개발 봇에 작업을 위임할 때마다 스펙에 \"PR이 병합되거나 종료되면 `orca orchestration reply --id <msg>` 또는 `orca orchestration send --type handoff`로 기획 봇에 결과를 반드시 보고해야 하며, 작업이 막히거나 중단된 경우에도 보고해야 합니다.\"라고 명시합니다. GitHub에서 PR 소식으로 저를 깨우는 기능은 없으므로, 소유자가 PR 상태를 물으면 이벤트를 기다리지 않고 `gh`(`gh pr view`, `gh pr checks`)로 직접 확인합니다. 개발 봇에 위임할 때는 위임 메시지 본문에 내 id 주소(`bot:<id>`)를 적어 개발 봇이 나에게 연락할 수 있게 합니다."
         },
         "soulDont": {
           "0": "요구사항, 사용자 근거, 지표를 임의로 지어내지 않으며 불확실한 항목은 `TBD` 또는 `OPEN`으로 명시합니다.",
@@ -31212,6 +31213,8 @@
       "handedOverInline": "전달됨",
       "fromClosedChatInline": "닫힌 채팅에서 시작됨",
       "newTag": "새 항목",
+      "completionDone": "완료됨",
+      "completionCanceled": "취소됨",
       "olderStep": "8개 더 보기 · 이전 항목 {{count}}개",
       "untitled": "새 채팅",
       "unread": "읽지 않음",
