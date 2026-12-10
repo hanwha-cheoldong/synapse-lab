@@ -100,10 +100,10 @@ export function NativeChatPaneHeader({
       {homeOf !== null && bot ? (
         <BotHomeBanner bot={bot} note={homeNote} opensPage={sharedHost === null} />
       ) : null}
-      {completion ? (
-        <BotChatCompletionMark completion={completion} className="ml-2 py-0.5 text-xs" />
-      ) : null}
       <div className="pane-title-actions ml-auto flex shrink-0 items-center gap-0">
+        {completion ? (
+          <BotChatCompletionMark completion={completion} className="mr-1 py-0.5 text-xs" />
+        ) : null}
         {handOff && focused ? (
           <Tooltip>
             <TooltipTrigger asChild>
