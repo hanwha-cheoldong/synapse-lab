@@ -58,4 +58,36 @@ describe('NativeChatTerminalQuestionCard', () => {
     expect(hrefs).toContain('https://github.com/user-attachments/assets/abc-123')
     expect(links.some((a) => a.querySelector('a') !== null)).toBe(false)
   })
+
+  it('renders leading, trailing, and Korean recommendation markers as a badge after the title', () => {
+    const prompt: AskPrompt = {
+      questions: [
+        {
+          question: 'Pick one',
+          multiSelect: false,
+          options: [
+            { label: '(Recommended) Spaces' },
+            { label: 'Tabs (Recommended)' },
+            { label: '(추천) 공백' },
+            { label: '탭 (권장)' }
+          ]
+        }
+      ]
+    }
+
+    act(() => {
+      root.render(<NativeChatTerminalQuestionCard prompt={prompt} onAnswerInTerminal={() => {}} />)
+    })
+
+    const items = [...container.querySelectorAll('li')]
+    expect(items.map((li) => li.querySelector('span')?.textContent)).toEqual([
+      'Spaces',
+      'Tabs',
+      '공백',
+      '탭'
+    ])
+    for (const li of items) {
+      expect(li.textContent).toContain('Recommended')
+    }
+  })
 })

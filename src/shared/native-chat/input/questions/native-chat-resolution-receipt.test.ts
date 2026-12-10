@@ -32,4 +32,20 @@ describe('resolution receipt answers', () => {
       { key: 'q2', question: 'Question 2?', answer: 'Answer 2' }
     ])
   })
+
+  it('strips leading and Korean recommendation markers from receipt answers', () => {
+    const body: AgentJournalQuestionItem = {
+      kind: 'question',
+      question: 'Pick one',
+      options: [{ id: 'opt-1', label: '(추천) 공백' }],
+      resolution: {
+        state: 'resolved',
+        selectedOptionId: 'opt-1',
+        resolvedBy: 'desktop-renderer',
+        resolvedAt: 1
+      }
+    }
+
+    expect(nativeChatReceiptAnswers(body)).toEqual([{ key: 'q1', question: null, answer: '공백' }])
+  })
 })
