@@ -2,6 +2,7 @@ import type Database from '../../sqlite/sync-database'
 import type { AgentJournalCursor } from '../../../shared/agent-session/journal/agent-session-journal-identity'
 import type { AgentJournalRenderItem } from '../../../shared/agent-session/journal/agent-session-journal-types'
 import { latestStructuredAgentSessionPrompt } from '../../../shared/agent-session/requests/structured-agent-session-latest-request'
+import { antigravityUserDisplayText } from '../../../shared/agent-session/view/messages/antigravity-orca-context-prefix'
 import {
   readAgentJournalTurn,
   readAgentJournalTurnOutcome
@@ -34,31 +35,19 @@ export function readJournalDomainLifecycle(
 ): JournalSqlLifecycleReadResult {
   const prefix = [target.sessionId, target.epoch] as const
   if (operation.kind === 'latest-prompt') {
-    let prompt = ''
-    for (const row of db
-      .prepare(`SELECT payload_json FROM journal_items
+    const stmt = db.prepare(`SELECT payload_json FROM journal_items
       WHERE session_id=? AND epoch=? AND hidden=0 AND prompt=1
-      ORDER BY sequence DESC,ordinal DESC`)
-      .iterate(...prefix)) {
-      if (
-        typeof row !== 'object' ||
-        row === null ||
-        !('payload_json' in row) ||
-        typeof row.payload_json !== 'string'
-      ) {
-        continue
-      }
+      ORDER BY sequence DESC,sequence_index DESC,ordinal DESC`)
+    for (const row of stmt.iterate(...prefix)) {
       const item = readJournalStoredItem(db, prefix, row.payload_json)
       if (item.body.kind === 'message' && item.body.origin === 'restart-continuation') {
         continue
       }
-      prompt = latestStructuredAgentSessionPrompt([item])
-      break
+      if (antigravityUserDisplayText(item) !== null) {
+        return { kind: 'latest-prompt', prompt: latestStructuredAgentSessionPrompt([item]) }
+      }
     }
-    return {
-      kind: 'latest-prompt',
-      prompt
-    }
+    return { kind: 'latest-prompt', prompt: '' }
   }
   if (operation.kind === 'restart-progress') {
     return {

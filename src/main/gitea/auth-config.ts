@@ -1,13 +1,13 @@
 export type GiteaAuthConfig = {
   apiBaseUrl: string | null
+  apiBaseUrlFromEnv?: boolean
   token: string | null
 }
 
-let giteaApiBaseUrlResolver: (() => string | null | undefined) | null = null
+// Why unknown: the resolver reads persisted settings, which a hand-edited or older profile can fill with any JSON value.
+let giteaApiBaseUrlResolver: (() => unknown) | null = null
 
-export function setGiteaApiBaseUrlResolver(
-  resolver: (() => string | null | undefined) | null
-): void {
+export function setGiteaApiBaseUrlResolver(resolver: (() => unknown) | null): void {
   giteaApiBaseUrlResolver = resolver
 }
 
@@ -30,15 +30,24 @@ function isHttpOrHttpsUrl(rawUrl: string): boolean {
   }
 }
 
+function readResolvedGiteaApiBaseUrl(): string | null {
+  const raw = giteaApiBaseUrlResolver?.()
+  if (typeof raw !== 'string') {
+    return null
+  }
+  const trimmed = raw.trim()
+  return trimmed.length > 0 ? trimmed : null
+}
+
 export function getGiteaAuthConfig(): GiteaAuthConfig {
-  const configured =
-    giteaEnvValue('SYNAPSE_LAB_GITEA_API_BASE_URL') ??
-    giteaEnvValue('ORCA_GITEA_API_BASE_URL') ??
-    (giteaApiBaseUrlResolver?.()?.trim() || null)
+  const envUrl =
+    giteaEnvValue('SYNAPSE_LAB_GITEA_API_BASE_URL') ?? giteaEnvValue('ORCA_GITEA_API_BASE_URL')
+  const configured = envUrl ?? readResolvedGiteaApiBaseUrl()
   const apiBaseUrl =
     configured && isHttpOrHttpsUrl(configured) ? normalizeGiteaApiBaseUrl(configured) : null
   return {
     apiBaseUrl,
+    apiBaseUrlFromEnv: envUrl !== null,
     token: giteaEnvValue('SYNAPSE_LAB_GITEA_TOKEN') ?? giteaEnvValue('ORCA_GITEA_TOKEN')
   }
 }
@@ -70,7 +79,7 @@ export function giteaApiBaseUrlForRepo(repo: {
   if (repo.explicitHttpRemote) {
     return repo.apiBaseUrl
   }
-  const settings = giteaApiBaseUrlResolver?.()?.trim() || null
+  const settings = readResolvedGiteaApiBaseUrl()
   return settings && isHttpOrHttpsUrl(settings) && sameHostname(settings, repo.apiBaseUrl)
     ? normalizeGiteaApiBaseUrl(settings)
     : repo.apiBaseUrl

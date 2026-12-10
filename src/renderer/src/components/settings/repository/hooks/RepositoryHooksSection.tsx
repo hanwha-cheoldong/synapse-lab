@@ -1,9 +1,10 @@
+/* eslint-disable max-lines -- Why: upstream merge plus Synapse Lab additions slightly exceed the cap; split in a follow-up. */
 import {
   LEGACY_REPO_CONFIG_FILE_NAME,
   PREFERRED_REPO_CONFIG_FILE_NAME,
   type RepoConfigFileName
 } from '../../../../../../shared/workspace-setup/repo-config-file'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type {
   HookCommandSourcePolicy,
@@ -12,7 +13,11 @@ import type {
   SetupAgentStartupPolicy,
   SetupRunPolicy
 } from '../../../../../../shared/workspace-setup/orca-yaml-hook-types'
-import type { WorkspaceHookOwner } from '../../../../../../shared/workspace-setup/hooks/workspace-hook-owner'
+import {
+  isProjectGroupHookTrustKey,
+  type WorkspaceHookOwner
+} from '../../../../../../shared/workspace-setup/hooks/workspace-hook-owner'
+import { isOrcaHookRepoIdOnSeveralHosts } from '../../../../../../shared/workspace-setup/hooks/orca-hook-trust-entries'
 import { Button } from '@/components/ui/button'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import { getRepoExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
@@ -37,6 +42,7 @@ import {
   RepositorySetupAgentStartupSetting,
   RepositorySetupRunPolicySetting
 } from './RepositoryHookPolicySettings'
+import { OrcaYamlApprovalRow } from './OrcaYamlApprovalRow'
 import { RepositoryIssueCommandSetting } from './RepositoryIssueCommandSetting'
 import { useRepositoryHookSettingsDraft } from './use-repository-hook-settings-draft'
 import { useRepositoryIssueCommand } from './use-repository-issue-command'
@@ -79,6 +85,11 @@ export function RepositoryHooksSection({
   const t = useTranslate()
   useTranslation()
   const settingsSearchQuery = useAppStore((state) => state.settingsSearchQuery)
+  const repos = useAppStore((state) => state.repos)
+  const isRepoIdOnSeveralHosts = useMemo(
+    () => isOrcaHookRepoIdOnSeveralHosts(repos, repo.id),
+    [repos, repo.id]
+  )
   const selectedHostId = getRepoExecutionHostId(repo)
   const repoHostIdentity = `${selectedHostId}\0${repo.id}`
   const yamlState = yamlHooks
@@ -110,6 +121,8 @@ export function RepositoryHooksSection({
   const hasSharedSetupScript = Boolean(sharedSetupScript?.trim())
   const hasSharedArchiveScript = showArchive && Boolean(sharedArchiveScript?.trim())
   const hasSharedScript = hasSharedSetupScript || hasSharedArchiveScript
+  const showOrcaYamlApproval =
+    hasSharedScript && !isProjectGroupHookTrustKey(repo.id) && !isRepoIdOnSeveralHosts
   const hasLocalScript = Boolean(
     hookSettingsDraft.scripts.setup?.trim() ||
     (showArchive && hookSettingsDraft.scripts.archive?.trim())
@@ -155,6 +168,14 @@ export function RepositoryHooksSection({
                 )
         }
       >
+        {showOrcaYamlApproval ? (
+          <OrcaYamlApprovalRow
+            repoId={repo.id}
+            hostId={selectedHostId}
+            hasSharedSetup={hasSharedSetupScript}
+            forceVisible={forceVisible}
+          />
+        ) : null}
         <SearchableSetting
           title={t('auto.components.settings.RepositoryHooksSection.1ecf0b115a', 'Setup script')}
           description={getRepositoryHookScriptDescription(repo, 'setup', t)}

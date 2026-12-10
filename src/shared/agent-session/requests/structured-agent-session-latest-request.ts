@@ -33,6 +33,8 @@ import { assistantProse } from './structured-agent-session-assistant-prose'
 import { tookOverPrompt } from '../../native-chat/took-over-notice'
 import { BOT_CREATED_STATUS_LABEL } from '../../bot-created-kickoff'
 import { isQuietBotResult, stripQuietBotMarker } from '../../bot-quiet-result'
+import { antigravityMailEchoDisplayText } from '../view/messages/antigravity-mail-echo-display-text'
+import { antigravityUserDisplayText } from '../view/messages/antigravity-orca-context-prefix'
 
 export type StructuredAgentSessionLatestRequest = {
   kind: 'turn' | 'refused-send'
@@ -206,8 +208,12 @@ export function latestStructuredAgentSessionPrompt(
       continue
     }
     // Orca's kickoff to a new bot is not the owner's words; a hand-over's goal is.
-    return item.body.origin === 'bot-created'
-      ? BOT_CREATED_STATUS_LABEL
+    if (item.body.origin === 'bot-created') {
+      return BOT_CREATED_STATUS_LABEL
+    }
+    const agyUser = antigravityUserDisplayText(item)
+    return agyUser !== undefined
+      ? (agyUser ?? '')
       : (tookOverPrompt(item.body) ?? messageProse(connectorMessageShownBlocks(item.body)))
   }
   return ''
@@ -222,7 +228,8 @@ export function latestStructuredAgentSessionUserItem(
       item?.body.kind === 'message' &&
       item.body.role === 'user' &&
       isRootAgentJournalItem(item) &&
-      !isStructuredAgentSessionCommandEntry(item.body)
+      !isStructuredAgentSessionCommandEntry(item.body) &&
+      antigravityUserDisplayText(item) !== null
     ) {
       return item
     }
@@ -316,10 +323,16 @@ export function latestStructuredAgentSessionReportedMessage(
  *  empty for any other row. */
 export function rootAssistantProse(item: AgentJournalRenderItem): string {
   const { body } = item
-  return isRootAgentJournalItem(item) &&
-    body.kind === 'message' &&
-    body.role === 'assistant' &&
-    codexBrowserCompletionTitle(item) === null
-    ? withoutNativeChatVisualDirectiveLines(assistantProse(body.blocks))
-    : ''
+  if (
+    !isRootAgentJournalItem(item) ||
+    body.kind !== 'message' ||
+    body.role !== 'assistant' ||
+    codexBrowserCompletionTitle(item) !== null
+  ) {
+    return ''
+  }
+  const mailEcho = antigravityMailEchoDisplayText(item)
+  return withoutNativeChatVisualDirectiveLines(
+    mailEcho !== undefined ? (mailEcho ?? '') : assistantProse(body.blocks)
+  )
 }

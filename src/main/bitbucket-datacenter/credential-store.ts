@@ -181,7 +181,7 @@ export async function loadStoredBitbucketDataCenterSecret(options?: {
     return null
   }
   try {
-    const raw = readStoredCredentialToken('Bitbucket Data Center', await readFile(secretPath))
+    const raw = await readStoredCredentialToken('Bitbucket Data Center', await readFile(secretPath))
     if (!raw) {
       cachedSecret = null
       return null

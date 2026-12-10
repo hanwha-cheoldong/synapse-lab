@@ -19,6 +19,7 @@ import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import {
   getCreatedBranchCopy,
   getAutomationReviewCopy,
+  getDeletedArchiveApproveCopy,
   getTitle,
   getDescription,
   getScriptHeading
@@ -65,7 +66,13 @@ const OrcaYamlTrustDialog = React.memo(function OrcaYamlTrustDialog() {
       ? getCreatedBranchCopy(sourceFileName, t)
       : modalData.skippedSetupReview === 'automation'
         ? getAutomationReviewCopy(sourceFileName, t)
-        : null
+        : modalData.skippedSetupReview === 'deleted-archive'
+          ? getDeletedArchiveApproveCopy(repoName, t)
+          : null
+  const hideRunOnce =
+    automation ||
+    modalData.skippedSetupReview === 'deleted-archive' ||
+    modalData.skippedSetupReview === 'settings'
   const onResolve = typeof modalData.onResolve === 'function' ? modalData.onResolve : null
 
   const resolveAndClose = useCallback(
@@ -159,7 +166,7 @@ const OrcaYamlTrustDialog = React.memo(function OrcaYamlTrustDialog() {
           <Button variant="ghost" onClick={() => resolveAndClose('skip')}>
             {t('auto.components.sidebar.OrcaYamlTrustDialog.43b7bec4cd', "Don't run")}
           </Button>
-          {(!automation || versionOnly) && (
+          {(!hideRunOnce || versionOnly) && (
             <Button
               variant={repoWideTrust ? 'secondary' : 'default'}
               autoFocus={!repoWideTrust}

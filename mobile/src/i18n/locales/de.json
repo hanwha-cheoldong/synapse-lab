@@ -37,7 +37,12 @@
       "usageSignInLabel": "Abgemeldet"
     },
     "usage": {
-      "percentLeft": "{{value}} % übrig"
+      "percentLeft": "{{value}} % übrig",
+      "balance": "Guthaben",
+      "balanceBreakdown": "Aufgeladen: {{toppedUp}} · Gewährt: {{granted}}",
+      "currencyBalance": "Guthaben ({{currency}})",
+      "insufficientBalance": "Nicht genügend Guthaben für API-Aufrufe",
+      "noBalanceReported": "Kein Guthaben gemeldet"
     },
     "hostSignIn": {
       "errors": {
@@ -432,6 +437,8 @@
       "moreActions": "Weitere Aktionen"
     },
     "messageActionsSheet": {
+      "editAndResend": "Ändern & erneut senden",
+      "copyAndStartNewChat": "Kopieren & neuer Chat",
       "clipboardRejected": "Die Zwischenablage hat den Text abgewiesen.",
       "copyFailed": "Kopieren fehlgeschlagen",
       "copyMessage": "Nachricht kopieren",
@@ -864,7 +871,8 @@
       "textAttachment": "Textanhang",
       "byteSize": "{{size}} Byte",
       "saveUpdate": "Speichern wird mit einem Smartphone-Update verfügbar sein.",
-      "fullCopySaveUpdate": "„Vollständig kopieren“ und Speichern werden für diesen Anhang mit einem Smartphone-Update verfügbar sein."
+      "fullCopySaveUpdate": "„Vollständig kopieren“ und Speichern werden für diesen Anhang mit einem Smartphone-Update verfügbar sein.",
+      "hostUpdateFeature": "Textanhänge erfordern eine neuere Version."
     },
     "agentMessage": {
       "open": "{{name}} öffnen",
@@ -897,6 +905,15 @@
         "handedOff": "Übergeben",
         "task": "Aufgabe"
       }
+    },
+    "newChat": {
+      "busy": "Ein anderer Chat oder ein Terminal wird geöffnet. Warte kurz und starte dann den {{agent}}-Chat erneut.",
+      "fullMessageUnavailable": "Die vollständige Nachricht konnte nicht geladen werden.",
+      "imageCopyFailed": "Das Bild in dieser Nachricht konnte nicht kopiert werden.",
+      "imagesNotCopied": "Einige Bilder konnten nicht in den neuen Chat kopiert werden.",
+      "terminalImagesNotCopied": "Die Bilder konnten nicht ins Terminal kopiert werden.",
+      "draftAdded": "Die Nachricht wurde zum neuen Chat hinzugefügt.",
+      "draftNotAdded": "Der neue Chat enthält bereits eine Eingabe. Die Nachricht wurde nicht hinzugefügt."
     },
     "hostOutage": {
       "offlineAsOf": "{{host}} ist offline · Stand {{time}}",
@@ -1509,6 +1526,7 @@
     "dictationSetupSheet": {
       "description": "Ein Modell herunterladen oder auswählen und das Diktat auf dem gekoppelten Computer aktivieren – alles von hier aus.",
       "download": "Herunterladen",
+      "hostUpdateFeature": "Das Diktat erfordert eine neuere Version.",
       "downloadFailed": "Download fehlgeschlagen",
       "downloadModel": "{{model}} herunterladen",
       "enabled": "Diktat aktiviert",
@@ -1744,6 +1762,7 @@
       "openGitHubReleases": "GitHub Releases öffnen",
       "refreshRecoveryNote": "Wenn diese Meldung weiterhin erscheint, diesen Host entfernen und erneut koppeln.",
       "refreshWorkspaceBody": "Der für diesen Host zwischengespeicherte Arbeitsbereich ist älter als vom Host erwartet. Erneut mit diesem Host verbinden, um die aktuelle Version herunterzuladen.",
+      "desktopUpdateFeature": "Dieses Smartphone benötigt eine neuere Synapse Lab-Version auf dem Computer. Synapse Lab dort öffnen und nach Updates suchen.",
       "refreshWorkspaceTitle": "Mobilen Arbeitsbereich aktualisieren",
       "updateMobileTitle": "Synapse Lab Mobile aktualisieren",
       "updateRecoveryNote": "Bereits aktualisiert? Zu „Hosts“ zurückkehren und die Verbindung erneuern. Wenn diese Meldung weiterhin erscheint, diesen Host entfernen und erneut koppeln.",
@@ -1928,6 +1947,14 @@
       "viewedFile": "{{path}} angesehen"
     },
     "native-chat": {
+      "slashCommandDescriptions": {
+        "newChat": "Neuen Chat starten",
+        "compactContext": "Gesprächskontext komprimieren",
+        "mcpManage": "MCP-Server verwalten",
+        "model": "Modell auswählen",
+        "effort": "Denkaufwand auswählen",
+        "planSwitch": "In den Planmodus wechseln"
+      },
       "turnDiff": {
         "changed_one": "{{count}} geänderte Datei",
         "changed_other": "{{count}} geänderte Dateien",
@@ -1935,6 +1962,7 @@
         "showMoreFiles": "{{count}} weitere anzeigen"
       },
       "composer": {
+        "clearDescription": "Unterhaltungskontext leeren",
         "planMode": "Planen",
         "exitPlanMode": "Planungsmodus verlassen",
         "pastedTextLabel": "Eingefügter Text",
@@ -2239,6 +2267,7 @@
     "setup": {
       "alreadyActive": "Auf dem Computer oder einem anderen Smartphone wird bereits diktiert. Synapse Lab auf dem Computer aktualisieren, um auf mehreren Geräten gleichzeitig zu diktieren.",
       "cloudModelNeedsKey": "OpenAI-Schlüssel erforderlich",
+      "inUseNeedsUpdate": "Auf einem anderen Gerät wird bereits diktiert. Zum Diktieren auf beiden Geräten Synapse Lab aktualisieren ({{update}}).",
       "deleteFailed": "Modell konnte nicht gelöscht werden",
       "desktopUpdateRequired": "Die gekoppelte Synapse Lab-Desktop-App aktualisieren, um die Spracheingabeeinstellungen auf dem Smartphone zu nutzen.",
       "downloadFailed": "Download konnte nicht gestartet werden",
@@ -2683,6 +2712,12 @@
       "terminals_other": "{{count}} Terminals",
       "upToDate": "Aktuell",
       "alreadyCurrent": "Orca ist aktuell",
+      "serverUpdateAnyway": "{{server}} trotzdem aktualisieren?",
+      "updateAnyway": "Trotzdem aktualisieren",
+      "notNow": "Jetzt nicht",
+      "updateAnywayUncounted": "Synapse Lab konnte die Terminals auf diesem Host nicht zählen. Das Update wird nur ausgeführt, wenn dort kein Terminal-Daemon läuft, und alle Terminals, die Orcas Server selbst ausführt, werden beendet.",
+      "updateAnywayCounted": "Auf diesem Host laufen Terminals. Sie laufen während des Updates weiter, und ihre Bereiche verbinden sich erneut, wenn der Synapse Lab-Server neu startet.",
+      "serverUpdatedTo": "{{server}} auf {{version}} aktualisiert",
       "updateComputerFirst": "Zuerst {{computer}} aktualisieren"
     },
     "updateNotice": {
@@ -3431,6 +3466,8 @@
       "accountSwitchInProgress": "{{agent}}: Die Einrichtung auf diesem Host wird geändert. Nach Abschluss erneut versuchen.",
       "agentCommandNotRunnable": "Der Befehl für {{agent}} unter Einstellungen → Agenten muss ein Programmpfad oder -name sein, den Synapse Lab finden kann, ohne Argumente oder Variablen. Den Befehl ändern oder zurücksetzen.",
       "agentCommandFailed": "Der Befehl für {{agent}} unter Einstellungen → Agenten hat {{agent}} nicht gestartet: {{detail}}. Den Befehl ändern oder zurücksetzen.",
+      "antigravityAccountTypeUnsupported": "Antigravity unterstützt den ausgewählten Kontotyp nicht. Antigravity aktualisieren oder den Kontotyp in den Einstellungen ändern.",
+      "antigravityCloudProjectMissing": "Google Agent Platform benötigt ein Google Cloud-Projekt. `gcloud config set project <id>` ausführen oder ein Projekt in den Einstellungen eingeben.",
       "agentCommandNotSignedIn": "Auf dem Computer, auf dem dieser Chat läuft, mit `{{loginCommand}}` bei {{agent}} anmelden.",
       "agentNotSignedIn": "Bei {{agent}} anmelden.",
       "agentStarting": "Der Agent wird noch gestartet.",
@@ -3482,7 +3519,6 @@
       "compactionFailed": "Die Komprimierung ist fehlgeschlagen.",
       "compactionFailedQuoted": "Die Komprimierung ist fehlgeschlagen: {{detail}}.",
       "compactionUnconfirmed": "Der Abschluss der Komprimierung ist nicht bestätigt.",
-      "conversationOpenElsewhere": "Codex hält diese Unterhaltung noch offen. In einem Moment erneut versuchen oder andere Codex-Terminals schließen.",
       "conversationOpenInTerminal": "{{agent}} führt diese Unterhaltung bereits in einem anderen Terminal aus. Dort {{agent}} beenden oder das Terminal schließen, um hier fortzufahren.",
       "couldNotRestart": "{{agent}} konnte nicht neu gestartet werden.",
       "couldNotStart": "{{agent}} konnte nicht gestartet werden.",
@@ -3844,7 +3880,9 @@
     "useCloseActions": {
       "closeFailed": "Der Tab konnte nicht geschlossen werden. Versuche es erneut.",
       "closeFailedDesktopNotReady": "Der Tab konnte nicht geschlossen werden. Synapse Lab wird auf deinem Computer noch geladen. Versuche es gleich noch einmal.",
-      "chatNameEmpty": "Ein Chat-Name darf nicht leer sein"
+      "chatNameEmpty": "Ein Chat-Name darf nicht leer sein",
+      "chatRenameChangedElsewhere": "Der Chat wurde anderswo umbenannt.",
+      "chatRenameNotConfirmed": "Erneut versuchen."
     },
     "useContentCreateActions": {
       "browserCommandFailed": "Browser-Befehl fehlgeschlagen",
@@ -4400,6 +4438,7 @@
       "runsOn": "Läuft auf {{name}}",
       "dictationOffFooter": "In Chats und Terminals sprechen statt tippen.",
       "swipeToDelete": "Ein heruntergeladenes Modell zum Löschen nach links wischen.",
+      "hostUpdateFeature": "Die Einstellungen für die Spracheingabe erfordern eine neuere Version.",
       "title": "Spracheingabe",
       "toggleMode": "Umschalten",
       "updateFailed": "Aktualisierung fehlgeschlagen"
@@ -4902,6 +4941,7 @@
       "planModelWithoutThinking": "Modell „{{model}}“ unterstützt keine Einstellung des Denkaufwands.",
       "planThinkingLevelInvalid": "Die Denkstufe „{{level}}“ ist für {{model}} nicht gültig.",
       "commandTemplateEmptyDictationCleanup": "Die Befehlsvorlage für die Diktatnachbearbeitung ist leer.",
+      "claudeCliCannotRunToolFree": "Claude Code braucht ein Update.",
       "dictationCleanupAgentUnsupported": "Unter Einstellungen -> Spracheingabe -> Nachbearbeitung einen unterstützten Agenten für die KI-Nachbearbeitung auswählen. Unterstützte Agenten: {{agents}} oder Benutzerdefinierter Befehl.",
       "agentCannotGenerateDictationCleanup": "Agent „{{agent}}“ unterstützt keine Diktatnachbearbeitung. Unterstützte Agenten: {{agents}} oder Benutzerdefinierter Befehl.",
       "promptTooLargeForArgument": "Der Prompt für {{label}} ist zu groß, um ihn als einzelnes Befehlszeilenargument zu übergeben. Weniger Änderungen vormerken und erneut versuchen.",
@@ -5639,7 +5679,8 @@
       "updateMessage": "Diese Ansicht erfordert eine neuere Synapse Lab-Version auf dem Smartphone oder auf {{host}}.",
       "updateMessageNoHost": "Diese Ansicht erfordert eine neuere Synapse Lab-Version.",
       "serverTitle": "Server nicht erreichbar",
-      "serverMessage": "Das Smartphone kann den Server dieses Arbeitsbereichs über {{host}} nicht erreichen."
+      "serverMessage": "Das Smartphone kann den Server dieses Arbeitsbereichs über {{host}} nicht erreichen.",
+      "updateFeature": "Diese Ansicht erfordert eine neuere Version."
     },
     "iosTooOld": {
       "update": "Orca benötigt iOS {{version}} oder neuer. Unter Einstellungen > Allgemein > Softwareupdate aktualisieren.",
@@ -5930,7 +5971,7 @@
     },
     "botTarget": {
       "fieldLabel": "CoBot oder Projekt",
-      "option": "CoBot · {{name}}",
+      "option": "Bot · {{name}}",
       "deletedBot": "Gelöschter CoBot",
       "prompt": "Was soll getan werden?",
       "promptMissing": "Gib ein, was getan werden soll.",
@@ -6439,14 +6480,12 @@
       "heading": "Dienst verbinden",
       "connect": "{{service}} verbinden"
     },
-    "workspaces": {
-      "show": "Arbeitsbereiche von {{name}} anzeigen",
-      "hide": "Arbeitsbereiche von {{name}} ausblenden"
-    },
+    "workspaces": {},
     "groups": {
       "manageMembers": "Mitglieder verwalten",
       "newGroup": "Neue Gruppe",
       "cancel": "Abbrechen",
+      "back": "Zurück",
       "group": "Gruppe",
       "groupActions": "Gruppenaktionen",
       "pendingRequests": "Ausstehende Anfragen",
@@ -6476,6 +6515,8 @@
         "needsYouCount": "{{count}} braucht dich",
         "workingCount": "{{count}} arbeitet"
       },
+      "closeThread": "Thread schließen",
+      "closedThreads": "Geschlossene Threads",
       "newThreadTab": "Neuer Thread",
       "newThreadHint": "beginnt neu",
       "newThread": "Neuer Thread in {{name}}",
@@ -6934,7 +6975,7 @@
       "fixAskDone": "Neue Unterhaltungen starten im Modus „Genehmigung anfordern“.",
       "undo": "Rückgängig",
       "separateBot": "Ein separater CoBot für das Team bekommt eine eigene Berechtigung, einen eigenen Google-Schalter und eigene Werkzeuge. Er läuft weiterhin auf {{computer}} in deinem Namen.",
-      "newBot": "Neuer CoBot…",
+      "newBot": "Neuer Bot…",
       "whatTheyCanDo": "Was {{person}} tun kann",
       "reject": "Ablehnen",
       "controlBrief": "Sie können hier in deinem Namen handeln.",
@@ -7113,7 +7154,7 @@
       "stepCreate": "CoBot erstellen",
       "stepReply": "Erste Nachricht",
       "retryFailed": "Erneuter Versuch nicht möglich. Versuche es gleich noch einmal.",
-      "subtitle": "Dein neuer CoBot · nutzt dein {{agent}}",
+      "subtitle": "Dein neuer Bot · nutzt dein {{agent}}",
       "setup": "Einrichtung",
       "failed": "Einrichtung konnte nicht abgeschlossen werden",
       "tryAgain": "Erneut versuchen",
@@ -7313,7 +7354,7 @@
       "noAgents": "Es laufen keine Agents.",
       "oneAgent": "Sein Agent läuft weiter und arbeitet für den CoBot.",
       "agents": "Seine {{n}} Agents laufen weiter und arbeiten für den CoBot.",
-      "newBot": "Neuer CoBot…",
+      "newBot": "Neuer Bot…",
       "newBotNote": "Einen für diesen Arbeitsbereich einrichten",
       "hasIt": "Hat es jetzt",
       "goal": "Was soll er damit tun?",
@@ -7511,7 +7552,7 @@
       "toolClaudePrepareFailed": "{{name}} konnte in Claude Code nicht vorbereitet werden. Prüfe die Tool-Konfiguration.",
       "toolNameTaken": "Dieser CoBot hat bereits ein Tool namens {{name}}.",
       "toolNameTakenByAgent": "Dein {{agent}} hat bereits ein Tool namens {{name}}, das dieser CoBot ebenfalls bekommt. Wähle mit --name einen anderen Namen.",
-      "toolNameTakenByCodexStdio": "Dein Codex hat bereits ein lokales Tool namens {{name}}, daher kann {{name}} dieses CoBots nicht laufen. Benenne das Tool dieses CoBots um.",
+      "toolNameTakenByCodexStdio": "Codex hat bereits ein Tool namens {{name}}. Benenne das Tool {{name}} dieses Bots um.",
       "toolNotUpdated": "Das Tool wurde nicht aktualisiert.",
       "toolSignInAddressIncomplete": "Füge die vollständige Adresse ein, auf der die Anmeldeseite geendet hat.",
       "toolSignInAddressWrong": "Das ist nicht die Adresse, auf der diese Anmeldung endet. Starte sie mit Verbinden neu, melde dich an und füge dann die Adresse aus deinem Browser ein.",
@@ -7703,7 +7744,7 @@
       "copyFailed": "Link konnte nicht kopiert werden",
       "previewChanged": "Die Vorschau hat sich geändert. Prüfe sie vor dem Veröffentlichen.",
       "movedHere": "Dieser Link wurde an anderer Stelle aktualisiert.",
-      "shareBot": "CoBot teilen…",
+      "shareBot": "Bot teilen…",
       "countOf": "{{picked}} von {{all}}",
       "removeSecret": "Entferne das Secret, um zu veröffentlichen",
       "title": "CoBot teilen",
@@ -7760,7 +7801,7 @@
         "notes": "{{count}} Notizen",
         "updated": "{{who}} hat diesen CoBot aktualisiert. Prüfe ihn erneut.",
         "theSharer": "Die teilende Person",
-        "createBot": "CoBot erstellen…",
+        "createBot": "Bot erstellen…",
         "contact": "Verbindung zu {{host}} erlauben",
         "files": "{{count}} Dateien",
         "flagLine": "{{flag}}, Zeile {{line}}",
@@ -8322,7 +8363,7 @@
         "title": "Verbindung zu {{email}} trennen?",
         "revokeNote": "CoBots verwenden dieses Konto hier nicht mehr, und Google entzieht Synapse Lab überall den Zugriff, wo er erlaubt war.",
         "removeOneNote": "CoBots verwenden dieses Konto hier nicht mehr.",
-        "removeNote": "CoBots verwenden dieses Konto hier nicht mehr. Die CoBot-Einstellungen bleiben erhalten, sodass „Google verbinden“ es wieder aktiviert.",
+        "removeNote": "Bots verwenden dieses Konto hier nicht mehr. Die Bot-Einstellungen bleiben erhalten, sodass „Google verbinden“ es wieder aktiviert.",
         "promotes": "{{email}} wird zum Standard.",
         "confirm": "Verbindung trennen",
         "removeFromHost": "Von {{host}} entfernen",

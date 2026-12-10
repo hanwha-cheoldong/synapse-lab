@@ -1,4 +1,60 @@
 {
   "note": "On-screen wording must say Synapse Lab, so this list starts empty. Add { file, contains, reason } only with a written reason.",
-  "entries": []
+  "entries": [
+    {
+      "file": "mobile/src/i18n/locales/en.json",
+      "contains": "Orca Cloud",
+      "reason": "Orca Cloud 서비스명과 @Orca Discord 멘션 핸들은 외부 식별자라 유지"
+    },
+    {
+      "file": "mobile/src/i18n/locales/fr.json",
+      "contains": "Orca Cloud",
+      "reason": "Orca Cloud 서비스명과 @Orca Discord 멘션 핸들은 외부 식별자라 유지"
+    },
+    {
+      "file": "src/renderer/src/components/bots/discord/DiscordAccountSettings.tsx",
+      "contains": "@Orca",
+      "reason": "Orca Cloud 서비스명과 @Orca Discord 멘션 핸들은 외부 식별자라 유지"
+    },
+    {
+      "file": "src/renderer/src/components/bots/discord/DiscordTryItPreview.tsx",
+      "contains": "@Orca",
+      "reason": "Orca Cloud 서비스명과 @Orca Discord 멘션 핸들은 외부 식별자라 유지"
+    },
+    {
+      "file": "src/renderer/src/components/bots/orca-cloud-sign-in.tsx",
+      "contains": "Orca Cloud",
+      "reason": "Orca Cloud 서비스명과 @Orca Discord 멘션 핸들은 외부 식별자라 유지"
+    },
+    {
+      "file": "src/renderer/src/i18n/en-runtime-required.json",
+      "contains": "Orca Cloud",
+      "reason": "Orca Cloud 서비스명과 @Orca Discord 멘션 핸들은 외부 식별자라 유지"
+    },
+    {
+      "file": "src/renderer/src/i18n/locales/en.json",
+      "contains": "@Orca",
+      "reason": "Orca Cloud 서비스명과 @Orca Discord 멘션 핸들은 외부 식별자라 유지"
+    },
+    {
+      "file": "src/renderer/src/i18n/locales/en.json",
+      "contains": "Orca Cloud",
+      "reason": "Orca Cloud 서비스명과 @Orca Discord 멘션 핸들은 외부 식별자라 유지"
+    },
+    {
+      "file": "src/renderer/src/i18n/locales/fr.json",
+      "contains": "Orca Cloud",
+      "reason": "Orca Cloud 서비스명과 @Orca Discord 멘션 핸들은 외부 식별자라 유지"
+    },
+    {
+      "file": "src/renderer/src/i18n/locales/ko.json",
+      "contains": "@Orca",
+      "reason": "Orca Cloud 서비스명과 @Orca Discord 멘션 핸들은 외부 식별자라 유지"
+    },
+    {
+      "file": "src/renderer/src/i18n/locales/ko.json",
+      "contains": "Orca Cloud",
+      "reason": "Orca Cloud 서비스명과 @Orca Discord 멘션 핸들은 외부 식별자라 유지"
+    }
+  ]
 }

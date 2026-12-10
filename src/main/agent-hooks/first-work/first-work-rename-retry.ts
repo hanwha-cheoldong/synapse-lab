@@ -20,6 +20,7 @@ import { resolveGitRouteForHost } from '../../providers/execution-host-provider-
 import { guardWslUncPathAccess } from '../../wsl/filesystem/wsl-unc-access-gate'
 import { readBranchChangesForNaming } from './first-work-branch-changes'
 import { runFirstWorkRename, type FirstWorkBranchRenameDeps } from './first-work-branch-rename'
+import { clearFirstWorkAutomaticPause } from './first-work-generation-backoff'
 import {
   leaseNativeFirstMessageRead,
   readNativeFirstMessage,
@@ -71,6 +72,8 @@ export async function retryFirstWorkRename(
       finishedAt: now()
     }
   }
+  // Before join or start, with no await in between: an admitted click is never held by the pause.
+  clearFirstWorkAutomaticPause(worktreeId)
   const running = runningFirstWorkAttempt(worktreeId, incarnation)
   if (running) {
     return running.promise

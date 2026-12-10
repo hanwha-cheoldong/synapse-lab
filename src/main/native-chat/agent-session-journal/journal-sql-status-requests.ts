@@ -21,6 +21,7 @@ import {
 } from '../../../shared/agent-session/failures/agent-session-failure'
 import { agentJournalSubmissionKey } from '../../../shared/agent-session/journal/agent-session-journal-item-key'
 import { codexBrowserCompletionTitle } from '../../../shared/agent-session/journal/codex-browser-completion'
+import { antigravityUserDisplayText } from '../../../shared/agent-session/view/messages/antigravity-orca-context-prefix'
 import type { JournalSqlStatusContext } from './journal-sql-status-context'
 import {
   compareJournalStatusPositions,
@@ -86,6 +87,9 @@ export function readJournalSqlRequestStatus(
     if (item.body.kind === 'message' && item.body.origin === 'restart-continuation') {
       continue
     }
+    if (antigravityUserDisplayText(item) === null) {
+      continue
+    }
     prompt = item
     break
   }
@@ -143,7 +147,14 @@ export function readJournalSqlRequestStatus(
     ) {
       continue
     }
-    assistant = latestStructuredAgentSessionAssistantMessage([item], bodyOf)
+    if (item.body.kind === 'message' && item.body.role === 'user') {
+      break
+    }
+    const prose = latestStructuredAgentSessionAssistantMessage([item], bodyOf)
+    if (!prose.trim()) {
+      continue
+    }
+    assistant = prose
     assistantRow = row
     break
   }
