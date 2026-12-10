@@ -294,7 +294,7 @@ Pair with your desktop app to monitor and steer your agents from your phone.
 - **Twitter / X:** Follow **[@orca_build](https://x.com/orca_build)** for updates and announcements.
 - **WeChat:** Scan to join an Synapse Lab community WeChat group.
 
-  <img src="../assets/wechat-qr.jpg" alt="WeChat QR code for the Synapse Lab community" width="160" />
+  <img src="../assets/wechat-qr.png" alt="WeChat QR code for the Synapse Lab community" width="160" />
 
 - **Feedback &amp; Ideas:** We ship fast. Missing something? [Request a new feature](https://github.com/stablyai/orca/issues).
 - **Privacy:** See the [privacy &amp; telemetry docs](https://www.onorca.dev/docs/telemetry) for what anonymous usage data Synapse Lab collects and how to opt out.
