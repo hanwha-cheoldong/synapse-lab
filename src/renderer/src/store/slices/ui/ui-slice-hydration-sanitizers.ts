@@ -13,6 +13,7 @@ import {
   WORKSPACE_CLEANUP_CLASSIFIER_VERSION
 } from '../../../../../shared/workspace-cleanup/workspace-cleanup'
 import { isTopLevelView } from '../../../../../shared/ui-chrome/top-level-view'
+import { isMobileUiEnabled } from '../../../../../shared/feature-gates/mobile-ui'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { resolveVisibleWorkspaceHostIds } from '../../../../../shared/workspace-view/workspace-host-visibility'
 import { persistedUIValuesEqual } from '../../../../../shared/collections/persisted-ui-equality'
@@ -143,6 +144,9 @@ export function sanitizeHydratedActiveView(
   }
   // Why: a paired web client reads the desktop's last view, but plugins run only in the desktop app.
   if (value === 'plugins' && webClient) {
+    return 'terminal'
+  }
+  if (value === 'mobile' && !isMobileUiEnabled()) {
     return 'terminal'
   }
   return value

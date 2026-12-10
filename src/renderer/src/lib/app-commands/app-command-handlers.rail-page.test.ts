@@ -4,6 +4,10 @@ vi.mock('../../../../shared/feature-gates/synapse-account-ui', () => ({
   SYNAPSE_CLOUD_UI_ENABLED: true,
   isSynapseCloudUiEnabled: () => true
 }))
+vi.mock('../../../../shared/feature-gates/mobile-ui', () => ({
+  MOBILE_UI_ENABLED: true,
+  isMobileUiEnabled: () => true
+}))
 import { useAppStore } from '@/store/index'
 import type { AppState } from '@/store/types'
 import { TOGGLE_WORKSPACE_BOARD_EVENT } from '@/components/sidebar/workspace-board/surface/useWorkspaceBoardPanel'

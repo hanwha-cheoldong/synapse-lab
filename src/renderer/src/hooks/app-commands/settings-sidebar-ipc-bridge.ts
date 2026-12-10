@@ -14,6 +14,7 @@ import { openPluginInstallLink } from '../../store/plugins/navigation/plugin-pre
 import { emitProviderAccountOrderChanged } from '@/lib/provider-account-order-window-event'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
 import { isSynapseCloudUiEnabled } from '../../../../shared/feature-gates/synapse-account-ui'
+import { isMobileUiEnabled } from '../../../../shared/feature-gates/mobile-ui'
 
 function getShortcutPlatform(): NodeJS.Platform {
   if (navigator.userAgent.includes('Mac')) {
@@ -83,6 +84,7 @@ export function registerSettingsAndSidebarIpcBridge(unsubs: (() => void)[]): voi
   // Lost-registry auth loops need a visible remedy on either end; main throttles this notice once per session.
   unsubs.push(
     subscribeToUnpairedDeviceAuthNotification(window.api.mobile, () => {
+      const mobileUiEnabled = isMobileUiEnabled()
       toast.warning(
         translate(
           'auto.hooks.useIpcEvents.ef223fbb6b',
@@ -90,20 +92,29 @@ export function registerSettingsAndSidebarIpcBridge(unsubs: (() => void)[]): voi
         ),
         {
           id: 'unpaired-device-auth-failure',
-          description: translate(
-            'auto.hooks.useIpcEvents.11992d0337',
-            'If this was your phone or another Orca client, re-pair it from Settings → Mobile.'
-          ),
+          description: mobileUiEnabled
+            ? translate(
+                'auto.hooks.useIpcEvents.11992d0337',
+                'If this was your phone or another Orca client, re-pair it from Settings → Mobile.'
+              )
+            : translate(
+                'auto.hooks.useIpcEvents.unpairedDeviceDesktopOnlyDescription',
+                'If this was another Synapse Lab client, re-pair it from Settings → Remote Synapse Lab Servers.'
+              ),
           // Why: main emits this recovery path once per session, so it must remain visible until acted on or dismissed.
           duration: Infinity,
-          action: {
-            label: translate('auto.hooks.useIpcEvents.6573cfe955', 'Open Mobile Settings'),
-            onClick: () => {
-              const store = useAppStore.getState()
-              store.openSettingsTarget({ pane: 'mobile', repoId: null })
-              store.openSettingsPage()
-            }
-          }
+          ...(mobileUiEnabled
+            ? {
+                action: {
+                  label: translate('auto.hooks.useIpcEvents.6573cfe955', 'Open Mobile Settings'),
+                  onClick: () => {
+                    const store = useAppStore.getState()
+                    store.openSettingsTarget({ pane: 'mobile', repoId: null })
+                    store.openSettingsPage()
+                  }
+                }
+              }
+            : {})
         }
       )
     })

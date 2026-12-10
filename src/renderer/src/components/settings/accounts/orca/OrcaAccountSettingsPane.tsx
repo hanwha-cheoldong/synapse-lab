@@ -18,6 +18,7 @@ import {
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../../../shared/execution-host/execution-host'
 import { LinkedAccountsSettings } from './LinkedAccountsSettings'
 import { OrcaConsoleRow } from './OrcaConsoleRow'
+import { isMobileUiEnabled } from '../../../../../../shared/feature-gates/mobile-ui'
 
 export function accountStatusCopy(
   state: 'local' | 'unconfigured' | 'connected' | 'reconnect-required' | undefined,
@@ -250,15 +251,17 @@ export function OrcaAccountSettingsPane(): React.JSX.Element {
                   'Publish HTML and Markdown files, then manage every shared link from Orca.'
                 )}
               />
-              <AccountBenefit
-                icon={Smartphone}
-                className="md:pl-6"
-                title={t('auto.components.settings.orcaAccount.relayTitle', 'Orca Relay')}
-                description={t(
-                  'auto.components.settings.orcaAccount.relayDescription',
-                  'Connect Orca Mobile to this desktop across cellular or any Wi-Fi.'
-                )}
-              />
+              {isMobileUiEnabled() ? (
+                <AccountBenefit
+                  icon={Smartphone}
+                  className="md:pl-6"
+                  title={t('auto.components.settings.orcaAccount.relayTitle', 'Synapse Lab Relay')}
+                  description={t(
+                    'auto.components.settings.orcaAccount.relayDescription',
+                    'Connect Synapse Lab Mobile to this desktop across cellular or any Wi-Fi.'
+                  )}
+                />
+              ) : null}
             </div>
             {/* Put the third benefit below at full width so it cannot squeeze the existing pair. */}
             <AccountBenefit

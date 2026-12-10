@@ -12,6 +12,7 @@ import {
 } from '../../../../../../shared/terminal-themes/terminal-theme-defaults'
 import { getAvailableTerminalThemeOptions } from '@/lib/terminal/appearance/terminal-theme'
 import { useTranslate } from '@/i18n/use-translate'
+import { isMobileUiEnabled } from '../../../../../../shared/feature-gates/mobile-ui'
 import { cn } from '@/lib/class-names'
 import { Button } from '../../../ui/button'
 import {
@@ -137,11 +138,17 @@ export function ServerTerminalThemeSection({
   const description =
     setting.state === 'unsupported'
       ? getHostSettingUnsupportedNote(hostLabel, t)
-      : t(
-          'components.settings.terminalThemes.serverDescription',
-          'Terminal themes used by {{host}} for phones and headless terminals.',
-          { host: hostLabel }
-        )
+      : isMobileUiEnabled()
+        ? t(
+            'components.settings.terminalThemes.serverDescription',
+            'Terminal themes used by {{host}} for phones and headless terminals.',
+            { host: hostLabel }
+          )
+        : t(
+            'components.settings.terminalThemes.serverDescriptionDesktopOnly',
+            'Terminal themes used by {{host}} for headless terminals.',
+            { host: hostLabel }
+          )
 
   const pickerTitle = isLightTarget
     ? t('auto.components.settings.TerminalThemeSections.3d91303d0d', 'Light theme')

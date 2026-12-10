@@ -7,6 +7,7 @@ import { Card } from '../ui/card'
 import { NoticeCloseButton } from '../ui/notice-close-button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/collapsible'
 import { OrcaSignInButton, OrcaSignInWaitNotice } from '../orca-profiles/OrcaSignInProgress'
+import { isMobileUiEnabled } from '../../../../shared/feature-gates/mobile-ui'
 
 function FeatureRow({
   icon: Icon,
@@ -97,14 +98,16 @@ export function UnexpectedSignoutCardBody({
                   'Publish HTML and Markdown files and manage every shared link from Orca.'
                 )}
               />
-              <FeatureRow
-                icon={Smartphone}
-                title={t('auto.components.UnexpectedSignoutCard.6e3f1a9c5b', 'Orca Relay')}
-                description={t(
-                  'auto.components.UnexpectedSignoutCard.4b7d2e8f1a',
-                  'Connect Orca Mobile to this desktop across cellular or any Wi-Fi.'
-                )}
-              />
+              {isMobileUiEnabled() ? (
+                <FeatureRow
+                  icon={Smartphone}
+                  title={t('auto.components.UnexpectedSignoutCard.6e3f1a9c5b', 'Synapse Lab Relay')}
+                  description={t(
+                    'auto.components.UnexpectedSignoutCard.4b7d2e8f1a',
+                    'Connect Synapse Lab Mobile to this desktop across cellular or any Wi-Fi.'
+                  )}
+                />
+              ) : null}
               <FeatureRow
                 icon={BookOpen}
                 title={t('auto.components.UnexpectedSignoutCard.9a4c6b2d7e', 'Skill sharing')}

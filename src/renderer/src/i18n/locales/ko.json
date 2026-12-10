@@ -3325,7 +3325,8 @@
         "ef223fbb6b": "기기가 연결을 시도했지만 페어링되지 않았습니다.",
         "11992d0337": "귀하의 휴대폰이거나 다른 Synapse Lab 클라이언트인 경우 설정 → 모바일에서 다시 페어링하세요.",
         "6573cfe955": "모바일 설정 열기",
-        "unresolvedTerminalWorktreeOwner": "워크트리 소유자를 확인할 수 없어 터미널 생성을 사용할 수 없습니다."
+        "unresolvedTerminalWorktreeOwner": "워크트리 소유자를 확인할 수 없어 터미널 생성을 사용할 수 없습니다.",
+        "unpairedDeviceDesktopOnlyDescription": "다른 Synapse Lab 클라이언트인 경우 설정 → 원격 Synapse Lab 서버에서 다시 페어링하세요."
       },
       "useSettingsNavigationMetadata": {
         "4a728cd56b": "아직 구체화되고 있는 새로운 기능입니다. 한번 시도해 보세요.",
@@ -9872,7 +9873,8 @@
           "f5b0498e1f": "테스트 알림 보내기",
           "b3c7207c8f": "알림음",
           "38e3bbeb25": "사용자 지정 파일 선택",
-          "05f5c5ab50": "에이전트 입력 필요"
+          "05f5c5ab50": "에이전트 입력 필요",
+          "e4b5e909ffDesktopOnly": "꺼져 있으면 사이드바 필터 메뉴의 숨기기 스위치로 숨긴 워크스페이스는 읽지 않음 점을 표시하지 않고 이 컴퓨터로 알림을 보내지 않습니다."
         },
         "OpenAiTranscriptionKeyDialog": {
           "d246b2bdb3": "로컬 런타임 키는 가능한 경우 Electron 암호화 저장소를 사용하여 ~/.orca에 저장됩니다.",
@@ -12861,7 +12863,8 @@
         },
         "agent-workspace-trust-copy": {
           "title": "Synapse Lab이 에이전트를 시작할 때 폴더 신뢰",
-          "description": "Synapse Lab이 시작한 에이전트는 \"Do you trust this folder?\" 확인을 건너뛸 수 있으므로, 프로젝트의 에이전트 훅과 설정이 바로 실행됩니다. 저장소별로 해당 저장소 설정에서 끌 수 있습니다. 이 설정을 끄면 에이전트가 항상 확인을 요청합니다. 오케스트레이션 워커, 자동화, 휴대폰에서 시작한 에이전트처럼 사용자가 지켜보지 않는 동안 실행되는 에이전트가 확인을 요청하면 해당 터미널에서 응답할 때까지 기다립니다. 이미 신뢰한 폴더는 계속 신뢰됩니다."
+          "description": "Synapse Lab이 시작한 에이전트는 \"Do you trust this folder?\" 확인을 건너뛸 수 있으므로, 프로젝트의 에이전트 훅과 설정이 바로 실행됩니다. 저장소별로 해당 저장소 설정에서 끌 수 있습니다. 이 설정을 끄면 에이전트가 항상 확인을 요청합니다. 오케스트레이션 워커, 자동화, 휴대폰에서 시작한 에이전트처럼 사용자가 지켜보지 않는 동안 실행되는 에이전트가 확인을 요청하면 해당 터미널에서 응답할 때까지 기다립니다. 이미 신뢰한 폴더는 계속 신뢰됩니다.",
+          "descriptionDesktopOnly": "Synapse Lab이 시작한 에이전트는 \"Do you trust this folder?\" 확인을 건너뛸 수 있으므로, 프로젝트의 에이전트 훅과 설정이 바로 실행됩니다. 저장소별로 해당 저장소 설정에서 끌 수 있습니다. 이 설정을 끄면 에이전트가 항상 확인을 요청합니다. 오케스트레이션 워커나 자동화처럼 사용자가 지켜보지 않는 동안 실행되는 에이전트가 확인을 요청하면 해당 터미널에서 응답할 때까지 기다립니다. 이미 신뢰한 폴더는 계속 신뢰됩니다."
         },
         "agent-generated-tab-title-copy": {
           "19ad21615a": "탭 제목 자동 생성",
@@ -24740,7 +24743,8 @@
           "enabledDescription": "{{host}}이(가) 에이전트와 터미널에 대해 보내는 알림입니다. 휴대폰 푸시도 포함됩니다.",
           "sectionDescription": "{{host}}에서 에이전트와 터미널에 대해 보내는 알림입니다.",
           "loadFailed": "{{host}}의 알림을 불러오지 못했습니다.",
-          "retry": "다시 시도"
+          "retry": "다시 시도",
+          "enabledDescriptionDesktopOnly": "{{host}}이(가) 에이전트와 터미널에 대해 보내는 알림입니다."
         }
       },
       "orcaAccount": {
@@ -24768,7 +24772,8 @@
       "terminalThemes": {
         "serverDescription": "휴대폰과 헤드리스 터미널에서 {{host}}가 사용하는 터미널 테마입니다.",
         "serverLoadFailed": "{{host}}에서 터미널 테마를 불러올 수 없습니다.",
-        "retry": "다시 시도"
+        "retry": "다시 시도",
+        "serverDescriptionDesktopOnly": "헤드리스 터미널에서 {{host}}가 사용하는 터미널 테마입니다."
       },
       "mobile": {
         "remoteHostDescription": "휴대폰에서 {{host}}의 터미널과 에이전트를 제어합니다.",
