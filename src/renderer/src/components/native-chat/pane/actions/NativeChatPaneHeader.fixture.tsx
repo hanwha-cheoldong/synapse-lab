@@ -321,3 +321,9 @@ export const localSideChatPartlyDone = botChatScene('local', 720, {
   side: true,
   items: [sideItem(1, 'done'), sideItem(2, 'working')]
 })
+
+export const localSideChatDoneNarrow = botChatScene('local', 300, {
+  side: true,
+  name: LONG_NAME,
+  items: [sideItem(1, 'done', [closedIssue])]
+})
