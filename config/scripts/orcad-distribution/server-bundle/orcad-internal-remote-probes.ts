@@ -49,22 +49,30 @@ export function runOrcadInternalStdioBridge(portArg: string | undefined): void {
   })
 }
 
+function isJsonRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function readErrnoCode(error: unknown): string | undefined {
+  return isJsonRecord(error) && typeof error.code === 'string' ? error.code : undefined
+}
+
 /** Mirrors `readRuntimePid` in `orcad-remote-process-control.ts` without `BUN_BE_BUN=1`. */
 export function runOrcadInternalReadReadinessPid(readinessPath: string | undefined): void {
   if (!readinessPath) {
     process.exit(1)
   }
   try {
-    const parsed = JSON.parse(readFileSync(readinessPath, 'utf8')) as {
-      type?: unknown
-      health?: { pid?: unknown; stopRequests?: unknown }
+    const parsed: unknown = JSON.parse(readFileSync(readinessPath, 'utf8'))
+    if (!isJsonRecord(parsed) || parsed.type !== 'orca_server_ready') {
+      process.exit(1)
     }
-    const pid = parsed?.type === 'orca_server_ready' ? parsed.health?.pid : null
+    const health = isJsonRecord(parsed.health) ? parsed.health : null
+    const pid = health?.pid
     if (typeof pid !== 'number' || !Number.isSafeInteger(pid) || pid <= 1) {
       process.exit(1)
     }
-    const mode =
-      parsed.health?.stopRequests === ORCAD_STOP_REQUESTS_CAPABILITY ? 'request' : 'signal'
+    const mode = health?.stopRequests === ORCAD_STOP_REQUESTS_CAPABILITY ? 'request' : 'signal'
     process.stdout.write(`${String(pid)}:${mode}`)
   } catch {
     process.exit(1)
@@ -75,7 +83,18 @@ export function runOrcadInternalReadReadinessPid(readinessPath: string | undefin
 export function runOrcadInternalOwnerAdmission(ownersJson: string | undefined): void {
   let owners: { name: string; path: string }[]
   try {
-    owners = JSON.parse(ownersJson ?? '[]') as { name: string; path: string }[]
+    const rawOwners: unknown = JSON.parse(ownersJson ?? '[]')
+    if (
+      !Array.isArray(rawOwners) ||
+      !rawOwners.every(
+        (entry): entry is { name: string; path: string } =>
+          isJsonRecord(entry) && typeof entry.name === 'string' && typeof entry.path === 'string'
+      )
+    ) {
+      process.stdout.write('UNVERIFIABLE owner-list\n', () => process.exit(0))
+      return
+    }
+    owners = rawOwners
   } catch {
     process.stdout.write('UNVERIFIABLE owner-list\n', () => process.exit(0))
     return
@@ -129,14 +148,11 @@ export function runOrcadInternalOwnerAdmission(ownersJson: string | undefined): 
       ) {
         return invalid(owner)
       }
-      const record = JSON.parse(buffer.subarray(0, bytes).toString('utf8')) as {
-        pid?: unknown
-        machineIdentity?: unknown
-        bootId?: unknown
-        acquiredAt?: unknown
-        startedAt?: unknown
+      const record: unknown = JSON.parse(buffer.subarray(0, bytes).toString('utf8'))
+      if (!isJsonRecord(record)) {
+        return invalid(owner)
       }
-      const pid = record?.pid
+      const pid = record.pid
       if (typeof pid !== 'number' || !Number.isSafeInteger(pid) || pid <= 0) {
         return invalid(owner)
       }
@@ -168,7 +184,7 @@ export function runOrcadInternalOwnerAdmission(ownersJson: string | undefined): 
         process.kill(pid, 0)
         return `LIVE ${owner.name} ${String(pid)}${startToken}`
       } catch (error: unknown) {
-        const code = (error as NodeJS.ErrnoException | null)?.code
+        const code = readErrnoCode(error)
         if (code === 'ESRCH') {
           return null
         }
@@ -178,7 +194,7 @@ export function runOrcadInternalOwnerAdmission(ownersJson: string | undefined): 
         return invalid(owner)
       }
     } catch (error: unknown) {
-      return (error as NodeJS.ErrnoException | null)?.code === 'ENOENT' ? null : invalid(owner)
+      return readErrnoCode(error) === 'ENOENT' ? null : invalid(owner)
     } finally {
       if (fd !== undefined) {
         try {
