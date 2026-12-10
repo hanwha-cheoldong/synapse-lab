@@ -45,6 +45,7 @@ export function useOnboardingFlowActions({
   setStepIndex,
   selectedAgent,
   starterBotKinds,
+  createStarterGroup,
   starterBotAgents,
   resolveDefaultStarterBotAgents,
   starterBotsLoading = false,
@@ -73,7 +74,8 @@ export function useOnboardingFlowActions({
       const made = await ensureOnboardingStarterBots(
         skipped ? MOBILE_BOT_KINDS : starterBotKinds,
         botsAgents,
-        setError
+        setError,
+        { createGroup: skipped ? true : createStarterGroup }
       )
       // Why: skipping always leaves; only Continue stays open to retry a failed bot.
       if (!made && !skipped) {
@@ -94,6 +96,7 @@ export function useOnboardingFlowActions({
       setError,
       starterBotAgents,
       starterBotKinds,
+      createStarterGroup,
       worktreeId
     ]
   )

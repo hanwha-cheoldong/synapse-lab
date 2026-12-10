@@ -22736,6 +22736,12 @@
         "title": "入门流程已完成！",
         "body": "引导设置已完成。现在就尽情使用 Synapse Lab 吧！",
         "close": "关闭"
+      },
+      "starterBots": {
+        "groupTogether": "将这些 CoBot 归为一组",
+        "groupTogetherDescription": "在侧边栏创建移动团队组。",
+        "groupName": "移动团队",
+        "groupCreationFailed": "已创建启动 CoBot，但分组失败。你可以稍后手动创建该组。"
       }
     },
     "jiraUserPicker": {

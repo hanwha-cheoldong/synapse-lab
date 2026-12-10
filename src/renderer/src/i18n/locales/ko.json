@@ -21383,7 +21383,11 @@
         "minimumOne": "모바일 개발 코봇은 1개 이상 선택해야 합니다.",
         "agentFor": "{{name}} 코봇 에이전트",
         "checkingAgents": "에이전트 확인 중…",
-        "noAgentsFallback": "이 컴퓨터에서 바로 쓸 수 있는 에이전트가 없어 기본값 Claude Code로 설정됩니다."
+        "noAgentsFallback": "이 컴퓨터에서 바로 쓸 수 있는 에이전트가 없어 기본값 Claude Code로 설정됩니다.",
+        "groupTogether": "코봇을 그룹으로 묶기",
+        "groupTogetherDescription": "사이드바에 모바일 팀 그룹을 만듭니다.",
+        "groupName": "모바일 팀",
+        "groupCreationFailed": "시작 코봇은 생성되었지만 그룹으로 묶지 못했습니다. 나중에 그룹을 직접 만들 수 있습니다."
       },
       "completionNotice": {
         "title": "온보딩 완료!",
