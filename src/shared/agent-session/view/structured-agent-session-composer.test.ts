@@ -156,3 +156,37 @@ describe('/new alias for clear', () => {
     ])
   })
 })
+
+describe('working lock for /model and /effort', () => {
+  it('refuses /model and /effort while agentWorking is true and allows them once false', async () => {
+    for (const command of ['/model', '/effort']) {
+      const invoked: string[] = []
+      const { controller } = makeController({
+        agent: 'claude',
+        agentWorking: true,
+        invokeAction: async (id) => {
+          invoked.push(id)
+          return true
+        }
+      })
+
+      expect(
+        await dispatchStructuredAgentSessionComposerCommand(command, controller)
+      ).toMatchObject({
+        handled: true,
+        accepted: false,
+        refusedWhile: 'working',
+        errorCode: 'lockedWhileWorking'
+      })
+      expect(invoked).toEqual([])
+
+      expect(
+        await dispatchStructuredAgentSessionComposerCommand(command, {
+          ...controller,
+          agentWorking: false
+        })
+      ).toEqual({ handled: true, accepted: true, error: null })
+      expect(invoked).toEqual([command.slice(1)])
+    }
+  })
+})

@@ -21815,7 +21815,8 @@
         "mentionChecking": "Checking the CoBot's chat…",
         "clearingHold": "Clearing this chat…",
         "sendingPreviousMessage": "Sending your previous message…",
-        "sendTemporarilyBlocked": "Can't send right now — wait for the current action to finish"
+        "sendTemporarilyBlocked": "Can't send right now — wait for the current action to finish",
+        "modelLockedWhileWorking": "에이전트 작업이 끝나면 모델을 변경할 수 있습니다."
       },
       "tool": {
         "result": "결과",

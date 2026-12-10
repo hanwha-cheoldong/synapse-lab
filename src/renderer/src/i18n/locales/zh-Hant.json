@@ -21447,7 +21447,8 @@
         "loadingBotChats": "正在載入 {{name}} 的聊天…",
         "noMatchingChats": "沒有符合的聊天",
         "noOtherChats": "沒有其他聊天",
-        "retryChats": "重試"
+        "retryChats": "重試",
+        "modelLockedWhileWorking": "代理完成工作後即可變更模型。"
       },
       "tool": {
         "exitCode": "結束碼 {{value0}}",

@@ -210,6 +210,44 @@
       "tests": []
     },
     {
+      "id": "A10",
+      "area": "A",
+      "title": "작업 중 모델 선택기·슬래시 명령 잠금",
+      "issues": [71, 248],
+      "prs": [75],
+      "files": [
+        "src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPickers.tsx",
+        "mobile/src/session/native-chat/input/session-options/MobileNativeChatSessionOptionPickers.tsx",
+        "src/shared/agent-session/view/structured-agent-session-composer.ts"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPickers.tsx",
+          "text": "!props.isWorking"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPickers.tsx",
+          "text": "modelLockedWhileWorking"
+        },
+        {
+          "type": "contains",
+          "file": "mobile/src/session/native-chat/input/session-options/MobileNativeChatSessionOptionPickers.tsx",
+          "text": "isWorking && locksMidTurn(descriptor)"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/agent-session/view/structured-agent-session-composer.ts",
+          "text": "lockedWhileWorking"
+        }
+      ],
+      "tests": [
+        "src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPickers.test.tsx",
+        "src/shared/agent-session/view/structured-agent-session-composer.test.ts"
+      ]
+    },
+    {
       "id": "B1",
       "area": "B",
       "title": "아이콘·로고 교체",

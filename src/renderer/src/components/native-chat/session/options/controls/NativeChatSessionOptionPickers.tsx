@@ -100,14 +100,13 @@ function SessionOptionPopover(props: {
   const { model, options, pendingIds, demandModelCatalog } = props
   // Until released, the pill and picker stay as they were before switching: no agent icon or tabs.
   const harnessSwitch = isAgentSessionProviderSwitchReleased() ? props.harnessSwitch : null
+  // A mid-turn pick would show a model that is not the one answering.
   const canOpen =
-    Boolean(harnessSwitch) ||
-    [model, ...options].some(
-      (descriptor) =>
-        descriptor.settable &&
-        !pendingIds.has(descriptor.id) &&
-        (!props.isWorking || descriptor.transport === 'agent-session')
-    )
+    !props.isWorking &&
+    (Boolean(harnessSwitch) ||
+      [model, ...options].some(
+        (descriptor) => descriptor.settable && !pendingIds.has(descriptor.id)
+      ))
   // Why here: this unmounts with the pill, so a picker that went away comes back closed.
   const [open, setOpen] = useState(Boolean(props.defaultOpen))
   const [seenRequest, setSeenRequest] = useState<NativeChatOptionPickerRequest | null>(null)
@@ -225,7 +224,16 @@ function SessionOptionPopover(props: {
         accessibleName={accessibleName}
         ariaDescription={ariaDescription}
         disabled={!canOpen}
-        disabledReason={harnessSwitch ? null : (modelReason ?? optionsReason)}
+        disabledReason={
+          props.isWorking
+            ? t(
+                'components.native-chat.composer.modelLockedWhileWorking',
+                'You can change the model when the agent finishes working.'
+              )
+            : harnessSwitch
+              ? null
+              : (modelReason ?? optionsReason)
+        }
         dispatched={
           !pendingSwitch &&
           (sessionOptionDispatchUnconfirmed(model) ||

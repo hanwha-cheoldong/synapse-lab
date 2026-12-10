@@ -22813,7 +22813,8 @@
         "mentionChecking": "Checking the CoBot's chat…",
         "clearingHold": "Clearing this chat…",
         "sendingPreviousMessage": "Sending your previous message…",
-        "sendTemporarilyBlocked": "Can't send right now — wait for the current action to finish"
+        "sendTemporarilyBlocked": "Can't send right now — wait for the current action to finish",
+        "modelLockedWhileWorking": "You can change the model when the agent finishes working."
       },
       "tool": {
         "exitCode": "exit {{value0}}",

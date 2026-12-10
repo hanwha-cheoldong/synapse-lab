@@ -21503,7 +21503,8 @@
         "loadingBotChats": "Chargement des chats du bot {{name}}…",
         "noMatchingChats": "Aucun chat correspondant",
         "noOtherChats": "Aucun autre chat",
-        "retryChats": "Réessayer"
+        "retryChats": "Réessayer",
+        "modelLockedWhileWorking": "Vous pourrez changer de modèle quand l’agent aura terminé."
       },
       "tool": {
         "result": "Résultat",
