@@ -54,6 +54,7 @@ import {
 import { getTitlebarSidebarToggle } from '@/app-shell/chrome/titlebar-sidebar-toggle-ref'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { isSynapseCloudUiEnabled } from '../../../../shared/feature-gates/synapse-account-ui'
+import { isMobileUiEnabled } from '../../../../shared/feature-gates/mobile-ui'
 
 /** Icon-only app navigation below the left titlebar; one tab stop, arrow keys move within it. */
 export function AppRail({
@@ -275,7 +276,8 @@ export function AppRail({
   const customizeRows: AppRailCustomizeRow[] = APP_RAIL_DESTINATION_IDS.filter(
     (id) =>
       (id !== 'plugins' || !isWebClientLocation()) &&
-      (id !== 'artifacts' || isSynapseCloudUiEnabled('artifactSharing'))
+      (id !== 'artifacts' || isSynapseCloudUiEnabled('artifactSharing')) &&
+      (id !== 'mobile' || isMobileUiEnabled())
   ).map((id) => ({
     id,
     label: destinationLabel(id),

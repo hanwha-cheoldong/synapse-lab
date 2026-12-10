@@ -257,9 +257,7 @@
       },
       "UnexpectedSignoutCard": {
         "2c9a5b6e8d": "Publish HTML and Markdown files and manage every shared link from Synapse Lab.",
-        "4b7d2e8f1a": "Connect Synapse Lab Mobile to this desktop across cellular or any Wi-Fi.",
         "5a1c8d3e6f": "Sign in again to restore Artifact sharing, Synapse Lab Relay, and skill sharing.",
-        "6e3f1a9c5b": "Synapse Lab Relay",
         "7b4d9e1f2a": "Sign in again as {{value0}} to restore Artifact sharing, Synapse Lab Relay, and skill sharing.",
         "c5b3e8a17d": "Sign in to Synapse Lab"
       },
@@ -1281,9 +1279,7 @@
           "codexSessionSourceTooltip": "While history is shared across accounts, Synapse Lab copies this Codex home's conversations into ~/.codex so /resume lists them. Turns added in this folder after a conversation is copied don't reach the copy."
         },
         "AppearancePane": {
-          "61d842eca0": "Show the Synapse Lab Mobile shortcut in the sidebar. It remains available from Toolbox.",
-          "b707773a0d": "When enabled, closing the window keeps Synapse Lab running in the system tray instead of quitting.",
-          "d2b4ddbea0": "Show Synapse Lab Mobile button"
+          "b707773a0d": "When enabled, closing the window keeps Synapse Lab running in the system tray instead of quitting."
         },
         "AutoRenameBranchFromWorkSetting": {
           "12ea4a408d": "When an agent starts working in a new workspace, Synapse Lab renames its auto-generated branch (e.g.",
@@ -1997,8 +1993,6 @@
           "artifactsDescription": "Publish HTML and Markdown files, then manage every shared link from Synapse Lab.",
           "description": "Share work instantly and reach your desktop from Synapse Lab Mobile wherever you are.",
           "managed": "Your team manages some Synapse Lab settings.",
-          "relayDescription": "Connect Synapse Lab Mobile to this desktop across cellular or any Wi-Fi.",
-          "relayTitle": "Synapse Lab Relay",
           "reportingDisclosure": "The Devices view shows your Synapse Lab version, release channel, device name, platform, update status, required plugins Synapse Lab couldn’t install, and when the device last reported.",
           "searchDescription": "Sign in or out of the account used by Artifacts and Synapse Lab Relay.",
           "signIn": "Sign in to Synapse Lab",

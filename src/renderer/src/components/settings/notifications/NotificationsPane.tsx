@@ -16,6 +16,7 @@ import { NotificationSoundSection } from './NotificationSoundSection'
 import { PerfNoticeToggles } from './PerfNoticeToggles'
 import { sendNotificationSettingsTestNotification } from '@/components/notifications/notification-test-delivery'
 import { useTranslate } from '@/i18n/use-translate'
+import { isMobileUiEnabled } from '../../../../../shared/feature-gates/mobile-ui'
 
 type NotificationVolumeDraftState = {
   sourceVolume: number
@@ -210,10 +211,17 @@ export function NotificationsPane({
             'auto.components.settings.NotificationsPane.3b77513cd0',
             'Notify about hidden workspaces'
           )}
-          description={t(
-            'auto.components.settings.NotificationsPane.e4b5e909ff',
-            "When off, workspaces hidden by a Hide switch in the sidebar's Filters menu show no unread dot and send no notifications to this computer or your phone."
-          )}
+          description={
+            isMobileUiEnabled()
+              ? t(
+                  'auto.components.settings.NotificationsPane.e4b5e909ff',
+                  "When off, workspaces hidden by a Hide switch in the sidebar's Filters menu show no unread dot and send no notifications to this computer or your phone."
+                )
+              : t(
+                  'auto.components.settings.NotificationsPane.e4b5e909ffDesktopOnly',
+                  "When off, workspaces hidden by a Hide switch in the sidebar's Filters menu show no unread dot and send no notifications to this computer."
+                )
+          }
           checked={notificationSettings.notifyHiddenWorkspaces}
           onToggle={() =>
             void updateNotificationSettings({

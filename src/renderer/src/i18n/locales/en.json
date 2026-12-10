@@ -4211,7 +4211,8 @@
         "ef223fbb6b": "A device tried to connect but is not paired",
         "11992d0337": "If this was your phone or another Synapse Lab client, re-pair it from Settings → Mobile.",
         "6573cfe955": "Open Mobile Settings",
-        "unresolvedTerminalWorktreeOwner": "Terminal creation is unavailable because the worktree owner could not be resolved"
+        "unresolvedTerminalWorktreeOwner": "Terminal creation is unavailable because the worktree owner could not be resolved",
+        "unpairedDeviceDesktopOnlyDescription": "If this was another Synapse Lab client, re-pair it from Settings → Remote Synapse Lab Servers."
       },
       "useSettingsNavigationMetadata": {
         "4a728cd56b": "New features that are still taking shape. Give them a try.",
@@ -10834,7 +10835,8 @@
           "f5b0498e1f": "Send test notification",
           "b3c7207c8f": "Notification sound",
           "38e3bbeb25": "Choose custom file",
-          "05f5c5ab50": "Agent needs input"
+          "05f5c5ab50": "Agent needs input",
+          "e4b5e909ffDesktopOnly": "When off, workspaces hidden by a Hide switch in the sidebar's Filters menu show no unread dot and send no notifications to this computer."
         },
         "OpenAiTranscriptionKeyDialog": {
           "d246b2bdb3": "Local runtime keys are stored in ~/.orca using Electron encrypted storage when available.",
@@ -13815,7 +13817,8 @@
         },
         "agent-workspace-trust-copy": {
           "title": "Trust the folder when Synapse Lab starts an agent",
-          "description": "Agents Synapse Lab starts can skip their \"Do you trust this folder?\" prompt, so the project's agent hooks and settings run right away. You can turn this off for one repository in that repository's settings. Turn this off to let agents always ask. An agent that asks while running without you watching, such as an orchestration worker, an automation or an agent started from your phone, waits until you answer in its terminal. Folders already trusted stay trusted."
+          "description": "Agents Synapse Lab starts can skip their \"Do you trust this folder?\" prompt, so the project's agent hooks and settings run right away. You can turn this off for one repository in that repository's settings. Turn this off to let agents always ask. An agent that asks while running without you watching, such as an orchestration worker, an automation or an agent started from your phone, waits until you answer in its terminal. Folders already trusted stay trusted.",
+          "descriptionDesktopOnly": "Agents Synapse Lab starts can skip their \"Do you trust this folder?\" prompt, so the project's agent hooks and settings run right away. You can turn this off for one repository in that repository's settings. Turn this off to let agents always ask. An agent that asks while running without you watching, such as an orchestration worker or an automation, waits until you answer in its terminal. Folders already trusted stay trusted."
         },
         "agent-generated-tab-title-copy": {
           "19ad21615a": "Auto-generate tab titles",
@@ -25668,7 +25671,8 @@
           "enabledDescription": "Alerts {{host}} sends for its agents and terminals, including pushes to your phones.",
           "sectionDescription": "Alerts {{host}} sends for its agents and terminals.",
           "loadFailed": "Couldn't load notifications from {{host}}.",
-          "retry": "Try again"
+          "retry": "Try again",
+          "enabledDescriptionDesktopOnly": "Alerts {{host}} sends for its agents and terminals."
         }
       },
       "orcaAccount": {
@@ -25692,7 +25696,8 @@
       "terminalThemes": {
         "serverDescription": "Terminal themes used by {{host}} for phones and headless terminals.",
         "serverLoadFailed": "Couldn't load terminal themes from {{host}}.",
-        "retry": "Try again"
+        "retry": "Try again",
+        "serverDescriptionDesktopOnly": "Terminal themes used by {{host}} for headless terminals."
       }
     },
     "agentChildRow": {

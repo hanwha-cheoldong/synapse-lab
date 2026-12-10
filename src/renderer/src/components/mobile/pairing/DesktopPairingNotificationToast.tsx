@@ -10,6 +10,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
 import { NoticeCloseButton } from '../../ui/notice-close-button'
 import { MOBILE_SETTING_ANCHORS } from '../../settings/mobile/mobile-pane-search'
+import { isMobileUiEnabled } from '../../../../../shared/feature-gates/mobile-ui'
 
 const REVOKED_TOAST_DURATION_MS = 4_500
 
@@ -267,15 +268,17 @@ export function DesktopPairingNotificationCard({
             t('auto.components.mobile.DesktopPairingNotificationToast.revoke', 'Revoke')
           )}
         </Button>
-        <Button
-          type="button"
-          variant="ghost-muted"
-          size="sm-notice"
-          disabled={isRevoking}
-          onClick={onManage}
-        >
-          {t('auto.components.mobile.DesktopPairingNotificationToast.manage', 'Manage')}
-        </Button>
+        {notification.scope !== 'mobile' || isMobileUiEnabled() ? (
+          <Button
+            type="button"
+            variant="ghost-muted"
+            size="sm-notice"
+            disabled={isRevoking}
+            onClick={onManage}
+          >
+            {t('auto.components.mobile.DesktopPairingNotificationToast.manage', 'Manage')}
+          </Button>
+        ) : null}
         <Button
           type="button"
           variant="default"
