@@ -1,4 +1,3 @@
-/* eslint-disable max-lines -- Why: upstream merge plus Synapse Lab additions slightly exceed the cap; split in a follow-up. */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Keyboard } from 'react-native'
 import { useDesktopDefaultWorktreeHost } from '../runtime/use-desktop-default-worktree-host'
@@ -133,10 +132,8 @@ function NewWorktreeModalContent(props: NewWorktreeModalProps) {
     repoId: group ? undefined : selectedRepo?.id,
     visible
   })
-  const setupScript = useNewWorkspaceSetupScript({
-    client,
-    selectedRepo: group ? null : selectedRepo
-  })
+  const setupRepo = group ? null : selectedRepo
+  const setupScript = useNewWorkspaceSetupScript({ client, selectedRepo: setupRepo })
   // A kept note opens Options until the user folds them, so it isn't sent unseen.
   const [noteOptions, setNoteOptions] = useState<'closed' | 'open' | 'folded'>('closed')
   if (note && noteOptions === 'closed') {

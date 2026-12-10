@@ -842,7 +842,16 @@ describe('existing-profile default cohorts', () => {
     // Existing profile with setting off: eligible for the tip.
     rmSync(testState.dir, { recursive: true, force: true })
     testState.dir = mkdtempSync(join(tmpdir(), 'orca-default-cohorts-'))
-    writePersistedStateJson(dataFile(), JSON.stringify(legacyProfile({ theme: 'dark' })))
+    writePersistedStateJson(
+      dataFile(),
+      JSON.stringify(
+        legacyProfile({
+          theme: 'dark',
+          deleteOrcaChatsWithWorkspace: false,
+          deleteAgentTranscriptsWithWorkspace: false
+        })
+      )
+    )
     const existingOff = createStore()
     expect(existingOff.getSettings()).toMatchObject({
       deleteOrcaChatsWithWorkspace: false,

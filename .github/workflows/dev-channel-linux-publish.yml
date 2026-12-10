@@ -62,11 +62,11 @@ jobs:
           set -euo pipefail
           for required in \
             latest-linux.yml \
-            orca-linux.AppImage \
+            synapse-lab-linux.AppImage \
             "orca-ide_${VERSION}_amd64.deb" \
             "orca-ide-${VERSION}.x86_64.rpm" \
             latest-linux-arm64.yml \
-            orca-linux-arm64.AppImage \
+            synapse-lab-linux-arm64.AppImage \
             "orca-ide_${VERSION}_arm64.deb" \
             "orca-ide-${VERSION}.aarch64.rpm"; do
             if [[ ! -s "staged-linux/$required" ]]; then
@@ -126,11 +126,11 @@ jobs:
           command: >-
             gh release upload "$TAG"
             staged-linux/latest-linux.yml
-            staged-linux/orca-linux.AppImage
+            staged-linux/synapse-lab-linux.AppImage
             "staged-linux/orca-ide_${VERSION}_amd64.deb"
             "staged-linux/orca-ide-${VERSION}.x86_64.rpm"
             staged-linux/latest-linux-arm64.yml
-            staged-linux/orca-linux-arm64.AppImage
+            staged-linux/synapse-lab-linux-arm64.AppImage
             "staged-linux/orca-ide_${VERSION}_arm64.deb"
             "staged-linux/orca-ide-${VERSION}.aarch64.rpm"
             --clobber --repo "stablyai/orca-$CHANNEL"
@@ -146,11 +146,11 @@ jobs:
           assets="$(gh release view "$TAG" --repo "stablyai/orca-$CHANNEL" --json assets --jq '.assets[].name')"
           for required in \
             latest-linux.yml \
-            orca-linux.AppImage \
+            synapse-lab-linux.AppImage \
             "orca-ide_${VERSION}_amd64.deb" \
             "orca-ide-${VERSION}.x86_64.rpm" \
             latest-linux-arm64.yml \
-            orca-linux-arm64.AppImage \
+            synapse-lab-linux-arm64.AppImage \
             "orca-ide_${VERSION}_arm64.deb" \
             "orca-ide-${VERSION}.aarch64.rpm"; do
             if ! grep -qx "$required" <<<"$assets"; then

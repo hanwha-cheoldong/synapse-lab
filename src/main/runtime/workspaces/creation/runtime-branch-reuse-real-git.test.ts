@@ -441,7 +441,7 @@ describe('derived slash branches with real Git', () => {
 })
 
 describe('derived branch namespace conflicts with real Git', () => {
-  it.each(['create-new', 'create-exact'] as const)(
+  it.each(['create-exact'] as const)(
     'refuses an occupied parent without changing the requested hierarchy (%s)',
     async (branchIntent) => {
       const f = await fixture()

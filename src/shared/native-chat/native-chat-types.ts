@@ -1,4 +1,3 @@
-/* eslint-disable max-lines -- Why: upstream merge plus Synapse Lab additions slightly exceed the cap; split in a follow-up. */
 import type { BotTidyUpNote } from '../bots/bot-tidy-up'
 import type { LookAroundOffNote, TidyUpOffNote } from '../bots/bot-look-around-off-note'
 import type { TookOverNotice } from './took-over-notice'
@@ -446,18 +445,8 @@ export function isImageRefBlock(block: NativeChatBlock): block is NativeChatImag
   return block.type === 'image-ref'
 }
 
-export function isSubagentGroupBlock(
-  block: NativeChatBlock
-): block is NativeChatSubagentGroupBlock {
-  return block.type === 'subagent-group'
-}
-
-export function isSubagentBlock(block: NativeChatBlock): block is NativeChatSubagentBlock {
-  return block.type === 'subagent'
-}
-
-export function isBackgroundTaskBlock(
-  block: NativeChatBlock
-): block is NativeChatBackgroundTaskBlock {
-  return block.type === 'background-task'
-}
+export {
+  isBackgroundTaskBlock,
+  isSubagentBlock,
+  isSubagentGroupBlock
+} from './native-chat-subagent-block-guards'

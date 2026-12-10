@@ -2015,7 +2015,6 @@
           "incompatible": "This plugin requires a different Synapse Lab version.",
           "installGitMoved": "The repository changed after Synapse Lab checked it. Try again.",
           "installLimit": "The plugin exceeds Synapse Lab's install size or file-count limits.",
-          "installReservedIdentity": "This plugin uses a name reserved for official Synapse Lab plugins, which install only from Synapse Lab’s catalog. For your own copy or fork, change \"id\" in orca-plugin.json so it doesn’t start with \"orca-\", and set \"publisher\" to your own name.",
           "installedManifestUnloadable": "This version can't load in this Synapse Lab. Update or reinstall it."
         },
         "pluginInstallAction": {
@@ -3642,9 +3641,6 @@
       "updateNeeded": "Update Synapse Lab on {{hosts}} to open this CoBot here."
     },
     "discord": {
-      "account": {
-        "noBotsInServer": "No CoBots in this server"
-      },
       "connection": {
         "notInstalled": "Synapse Lab is not installed in {{server}}."
       },
@@ -3912,10 +3908,8 @@
     },
     "linear": {
       "account": {
-        "askEachTime": "Ask which CoBot",
         "linkFromApp": "Link Linear from Synapse Lab on a computer paired to {{host}}.",
-        "linkHelp": "To link your Linear account, or move it here from another Synapse Lab account, connect Linear from a CoBot’s Connectors.",
-        "otherComputer": "A CoBot on another computer"
+        "linkHelp": "To link your Linear account, or move it here from another Synapse Lab account, connect Linear from a CoBot’s Connectors."
       },
       "connect": {
         "stuck": "Stuck on a Linear page that says “Could not find OAuth client”? Synapse Lab’s Linear app isn’t open to this workspace yet. An admin of the workspace that owns the app must make it public."
@@ -3998,7 +3992,6 @@
       "upNext_other": "{{count}} new suggestions"
     },
     "panel": {
-      "manageInBotSettings": "Manage in CoBot Settings",
       "needYou_one": "{{count}} needs you",
       "needYou_other": "{{count}} need you",
       "showNeedYou_one": "Show panel · {{count}} needs you",
@@ -5208,7 +5201,6 @@
         "draftNotSaved": "This draft couldn't be saved yet. Synapse Lab keeps trying.",
         "fileCount_one": "{{count}} file",
         "fileCount_other": "{{count}} files",
-        "mentionChecking": "Checking the CoBot's chat…",
         "pasteSaving": "Saving pasted text…",
         "permissionAgentSettingsUnnamedHint": "Uses your {{agent}} permission settings. Synapse Lab can't show this mode.",
         "placeholder": "Ask anything, @ to mention files, / for commands"
@@ -5920,10 +5912,6 @@
           "description_one": "1 workspace matches right now. It'll be deleted a few seconds after you turn this on.",
           "description_other": "{{count}} workspaces match right now. They'll be deleted a few seconds after you turn this on."
         },
-        "protection": {
-          "alwaysKeptList": "Pinned workspaces, running agents or terminals, unsaved editor changes, uncommitted changes, and unpushed commits (CoBot workspaces on a named branch keep their branch).",
-          "keepIgnoredFilesDescription": "Applies to your workspaces, not CoBot workspaces. Files like .env and local config can't be recovered. node_modules and build output don't count."
-        },
         "rules": {
           "inactiveDescription": "No activity for {{count}} days.",
           "inactiveDescription_one": "No activity for 1 day.",
@@ -6628,7 +6616,6 @@
         "tidyUp": "Tidy-up · Undo puts back all of its MEMORY.md changes",
         "undo": "Undo"
       },
-      "noDiscordBots": "No CoBots on Discord yet",
       "skills": {
         "count_one": "{{count}} skill",
         "count_other": "{{count}} skills",

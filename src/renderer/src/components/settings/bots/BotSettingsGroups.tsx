@@ -1,4 +1,3 @@
-/* eslint-disable max-lines -- Why: upstream merge plus Synapse Lab additions slightly exceed the cap; split in a follow-up. */
 // Settings › Bots below the switches: each Orca account's Slack, Linear and GitHub once, then each
 // computer's own group (its Enable switch, connectors, Google and Composio key).
 import React, { useState } from 'react'
@@ -9,8 +8,6 @@ import {
   useBotConnectorAvailable
 } from '@/components/bots/bot-connectors'
 import { BotHostSignInNotice } from '@/components/bots/BotConnectorsHostNotice'
-import { ComposioKeyControl } from '@/components/bots/composio/ComposioKeyControl'
-import { useComposioEventsHolder } from '@/components/bots/composio/composio-key-client'
 import { selectExecutionHostDisplayLabel } from '@/runtime/hosts/display/execution-host-display-label'
 import { DiscordAccountSettings } from '@/components/bots/discord/DiscordAccountSettings'
 import { GitHubAccountSettings } from '@/components/bots/github/GitHubAccountSettings'
@@ -39,6 +36,7 @@ import { useSharedBotHosts } from '@/runtime/hosts/shared-bot-hosts/shared-bot-h
 import { SettingsSubsectionHeader, SettingsSwitchRow } from '../form-controls/SettingsFormControls'
 import type { BotSettingsAccount, BotSettingsComputer } from './bot-settings-computers'
 import { useServerBotsEnabled } from './use-server-bots-enabled'
+import { ComposioKeySection } from './ComposioKeySection'
 import { PairedServerAgentAccessSection } from './PairedServerAgentAccessSwitch'
 import { PairedHostServerAccessSwitches } from './PairedHostServerAccessSwitches'
 import { usePairedServerAgentAccess } from './use-paired-server-agent-access'
@@ -137,7 +135,7 @@ function connectorSummary(
   if (id === 'discord') {
     return bots.some((bot) => botDiscordServers(bot).length > 0)
       ? translate('settings.bots.slackConnected', 'Connected')
-      : translate('settings.bots.noDiscordBots', 'No bots on Discord yet')
+      : translate('settings.bots.noDiscordBots', 'No CoBots on Discord yet')
   }
   const connected =
     id === 'linear'
@@ -331,42 +329,6 @@ function LiveServerGroup({ computer }: { computer: BotSettingsComputer }): React
         )}
       />
     </SettingsGroup>
-  )
-}
-
-function ComposioKeySection({
-  computer,
-  description
-}: {
-  computer: BotSettingsComputer
-  description: string
-}): React.JSX.Element {
-  const t = useTranslate()
-  const holder = useComposioEventsHolder(computer.hostId)
-  const holderName = useAppStore((state) =>
-    holder ? selectExecutionHostDisplayLabel(state, holder) : null
-  )
-  return (
-    <section className="space-y-3">
-      <SettingsSubsectionHeader
-        title={t('settings.bots.composioKey', 'Composio key')}
-        description={description}
-      />
-      <ComposioKeyControl hostId={computer.hostId} />
-      {holder === null ? null : (
-        <p role="status" className="text-xs text-muted-foreground">
-          {t(
-            'settings.bots.composioEventsElsewhere',
-            'Composio events for this key go to {{holder}}. Use a separate key on {{host}}.',
-            {
-              holder:
-                holderName ?? t('settings.bots.composioEventsAnotherComputer', 'another computer'),
-              host: computer.name
-            }
-          )}
-        </p>
-      )}
-    </section>
   )
 }
 

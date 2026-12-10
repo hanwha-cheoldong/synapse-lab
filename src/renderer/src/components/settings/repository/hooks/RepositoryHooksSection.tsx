@@ -1,4 +1,3 @@
-/* eslint-disable max-lines -- Why: upstream merge plus Synapse Lab additions slightly exceed the cap; split in a follow-up. */
 import {
   LEGACY_REPO_CONFIG_FILE_NAME,
   PREFERRED_REPO_CONFIG_FILE_NAME,
@@ -43,9 +42,8 @@ import {
   RepositorySetupRunPolicySetting
 } from './RepositoryHookPolicySettings'
 import { OrcaYamlApprovalRow } from './OrcaYamlApprovalRow'
-import { RepositoryIssueCommandSetting } from './RepositoryIssueCommandSetting'
+import { RepositoryIssueCommandRow } from './RepositoryIssueCommandRow'
 import { useRepositoryHookSettingsDraft } from './use-repository-hook-settings-draft'
-import { useRepositoryIssueCommand } from './use-repository-issue-command'
 import { getRepositoryHookScriptDescription } from './repository-git-hooks-search-entries'
 
 type RepositoryHooksSectionProps = {
@@ -369,42 +367,5 @@ export function RepositoryHooksSection({
         </SearchableSetting>
       </SettingsGroup>
     </div>
-  )
-}
-
-/** The issue command needs a GitHub repo, so only Git projects mount its file inspection. */
-function RepositoryIssueCommandRow({
-  repo,
-  sharedFileName,
-  repoHostIdentity,
-  forceVisible
-}: {
-  repo: Repo
-  sharedFileName: RepoConfigFileName
-  repoHostIdentity: string
-  forceVisible: boolean
-}): React.JSX.Element {
-  const t = useTranslate()
-  const issueCommand = useRepositoryIssueCommand({
-    repoId: repo.id,
-    repoHostIdentity,
-    selectedHostId: getRepoExecutionHostId(repo)
-  })
-  return (
-    <SearchableSetting
-      title={t(
-        'auto.components.settings.RepositoryHooksSection.da00f141c2',
-        'Custom GitHub issue command'
-      )}
-      description={t(
-        'auto.components.settings.RepositoryHooksSection.2cc27dc12b',
-        'Optional per-user override for the linked-issue command.'
-      )}
-      className="py-4"
-      forceVisible={forceVisible}
-      keywords={['github issue command', 'issue command', 'workflow', 'agent', 'github']}
-    >
-      <RepositoryIssueCommandSetting {...issueCommand} sharedFileName={sharedFileName} />
-    </SearchableSetting>
   )
 }

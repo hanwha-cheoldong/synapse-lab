@@ -1,4 +1,3 @@
-/* eslint-disable max-lines -- Why: upstream merge plus Synapse Lab additions slightly exceed the cap; split in a follow-up. */
 import { botAutomationWhen } from '../../bots/bot-automation-when'
 import { AutomationWontFireNote } from './AutomationWontFireNote'
 import React from 'react'
@@ -10,10 +9,7 @@ import type { Automation } from '../../../../../shared/automations/automation-de
 import type { AutomationRun } from '../../../../../shared/automations/history/automation-run'
 import { formatUiAutomationSchedule } from './automation-schedule-label'
 import { formatUiNarrowDuration } from '@/i18n/relative-time-format'
-import {
-  AUTOMATION_EDITOR_SECTION_LABEL_CLASS,
-  AutomationRunErrorNotice
-} from '../automation-page-parts'
+import { AutomationRunErrorNotice } from '../automation-page-parts'
 import { indexLatestAutomationRuns } from '../../../../../shared/automation-last-run'
 import type { AutomationTargetAvailability } from '../hosts/automation-target-availability-types'
 import type { AutomationHostCatalogEntry } from '../hosts/automation-host-catalog-types'
@@ -28,6 +24,7 @@ import {
   botRunsInChatLabel,
   runsOnChatAgent
 } from '../authoring/automation-bot-runs-in-chat'
+import { DetailPropertySection, type DetailProperty } from './AutomationDetailPropertySection'
 import { AutomationDetailHealth } from './AutomationDetailHealth'
 import { AutomationRecentRunsRail } from './AutomationRecentRunsRail'
 import { AutomationsPageTitle } from '../AutomationsPageFrame'
@@ -56,45 +53,6 @@ type AutomationDetailProps = {
   onMigrate?: (automation: Automation) => void
   isMigrating?: boolean
   onReassignTarget?: () => void
-}
-
-type DetailProperty = {
-  key: string
-  label: string
-  value: React.ReactNode
-  title?: string
-  mono?: boolean
-}
-
-function DetailPropertySection({
-  title,
-  properties
-}: {
-  title: string
-  properties: DetailProperty[]
-}): React.JSX.Element {
-  return (
-    <section className="min-w-0 rounded-lg border border-border/60">
-      <h3
-        className={`border-b border-border/60 px-4 py-2.5 text-muted-foreground ${AUTOMATION_EDITOR_SECTION_LABEL_CLASS}`}
-      >
-        {title}
-      </h3>
-      <dl className="grid grid-cols-[minmax(6rem,auto)_minmax(0,1fr)] gap-x-6 gap-y-2.5 px-4 py-3 text-[13px]">
-        {properties.map((property) => (
-          <React.Fragment key={property.key}>
-            <dt className="text-muted-foreground">{property.label}</dt>
-            <dd
-              className={`min-w-0 break-words ${property.mono ? 'font-mono text-xs leading-5' : ''}`}
-              title={property.title}
-            >
-              {property.value}
-            </dd>
-          </React.Fragment>
-        ))}
-      </dl>
-    </section>
-  )
 }
 
 function formatGrace(minutes: number, t: Translate = translate): string {
