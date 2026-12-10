@@ -1,0 +1,84 @@
+name: Merge overlap report
+
+# Posts which Synapse Lab ledger files an upstream (orca) merge PR changed; see docs/SYNAPSE_LAB_MERGE_SAFEGUARDS.md.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+    branches: [merge]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: orca -> merge PR number to report on
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: merge-overlap-report-${{ github.event.pull_request.number || inputs.pr_number }}
+  cancel-in-progress: true
+
+jobs:
+  report:
+    if: >-
+      github.repository == 'hanwha-cheoldong/synapse-lab' &&
+      (github.event_name == 'workflow_dispatch' ||
+        (github.event.pull_request.head.repo.full_name == github.repository &&
+          (contains(github.event.pull_request.head.ref, 'orca') ||
+            contains(github.event.pull_request.head.ref, 'upstream') ||
+            contains(github.event.pull_request.labels.*.name, 'upstream-merge'))))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Resolve PR range
+        id: pr
+        uses: actions/github-script@v8
+        env:
+          INPUT_PR_NUMBER: ${{ inputs.pr_number }}
+        with:
+          script: |
+            const number = context.payload.pull_request?.number ?? Number(process.env.INPUT_PR_NUMBER)
+            const { data: pr } = await github.rest.pulls.get({ ...context.repo, pull_number: number })
+            if (pr.base.ref !== 'merge') {
+              core.setFailed(`PR #${number} does not target merge`)
+              return
+            }
+            core.setOutput('number', String(number))
+            core.setOutput('base', pr.base.sha)
+            core.setOutput('head', pr.head.sha)
+
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ steps.pr.outputs.head }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Build overlap list
+        env:
+          BASE_SHA: ${{ steps.pr.outputs.base }}
+          HEAD_SHA: ${{ steps.pr.outputs.head }}
+        run: node config/scripts/release/merge-overlap/merge-overlap-report.mjs "$BASE_SHA" "$HEAD_SHA" > overlap-comment.md
+
+      - name: Post or update sticky comment
+        uses: actions/github-script@v8
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+        with:
+          script: |
+            const fs = require('node:fs')
+            const body = fs.readFileSync('overlap-comment.md', 'utf8')
+            const marker = '<!-- synapse-lab-merge-overlap -->'
+            const issue_number = Number(process.env.PR_NUMBER)
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              ...context.repo,
+              issue_number,
+              per_page: 100
+            })
+            const existing = comments.find(c => c.body?.includes(marker))
+            if (existing) {
+              await github.rest.issues.updateComment({ ...context.repo, comment_id: existing.id, body })
+            } else {
+              await github.rest.issues.createComment({ ...context.repo, issue_number, body })
+            }
