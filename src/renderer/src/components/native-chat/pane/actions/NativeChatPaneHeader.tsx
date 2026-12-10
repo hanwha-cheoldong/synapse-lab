@@ -102,7 +102,14 @@ export function NativeChatPaneHeader({
       ) : null}
       <div className="pane-title-actions ml-auto flex shrink-0 items-center gap-0">
         {completion ? (
-          <BotChatCompletionMark completion={completion} className="mr-1 py-0.5 text-xs" />
+          <BotChatCompletionMark
+            completion={completion}
+            className={
+              completion === 'done'
+                ? 'mr-1 py-0.5 text-xs [--status-success-background:color-mix(in_srgb,var(--status-success)_10%,var(--orca-pane-title-bg,var(--chat-canvas)))]'
+                : 'mr-1 py-0.5 text-xs'
+            }
+          />
         ) : null}
         {handOff && focused ? (
           <Tooltip>
