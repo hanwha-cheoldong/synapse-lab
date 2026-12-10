@@ -1,6 +1,7 @@
-// Agents mark their suggestion inline ("Tabs (Recommended)", "(추천) 탭"); the card shows it as a pill instead.
+// Agents mark their suggestion inline ("Tabs (Recommended)", Korean "(추천)"/"(권장)"); the card shows it as a pill instead.
+// Unicode escapes keep the bundled orcad server output pure ASCII.
 const RECOMMENDED_MARKER =
-  /^\s*\((?:recommended|추천|권장)\)\s*|\s*\((?:recommended|추천|권장)\)\s*$/gi
+  /^\s*\((?:recommended|\ucd94\ucc9c|\uad8c\uc7a5)\)\s*|\s*\((?:recommended|\ucd94\ucc9c|\uad8c\uc7a5)\)\s*$/gi
 
 /** The label to show and whether it carried a leading/trailing recommendation marker; the answer keeps the full label. */
 export function nativeChatQuestionOptionLabel(label: string): {
