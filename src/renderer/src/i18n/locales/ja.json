@@ -20686,7 +20686,8 @@
         "loadingBotChats": "{{name}} のチャットを読み込み中…",
         "noMatchingChats": "一致するチャットがありません",
         "noOtherChats": "ほかのチャットはありません",
-        "retryChats": "再試行"
+        "retryChats": "再試行",
+        "modelLockedWhileWorking": "Agent の作業が終わるとモデルを変更できます。"
       },
       "tool": {
         "result": "結果",

@@ -21763,7 +21763,8 @@
         "retryChats": "Yeniden dene",
         "modelAndEffort": "Model ve akıl yürütme düzeyi",
         "modelsLoading": "Modeller yükleniyor…",
-        "signInForModels": "Kullanabileceğiniz modelleri görmek için oturum açın."
+        "signInForModels": "Kullanabileceğiniz modelleri görmek için oturum açın.",
+        "modelLockedWhileWorking": "Aracı işini bitirdiğinde modeli değiştirebilirsiniz."
       },
       "tool": {
         "exitCode": "çıkış {{value0}}",

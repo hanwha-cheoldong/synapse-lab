@@ -22912,7 +22912,8 @@
         "noOtherChats": "Других чатов нет",
         "retryChats": "Повторить",
         "noEffortLevels": "Нет уровней усилий",
-        "notSet": "Не задано"
+        "notSet": "Не задано",
+        "modelLockedWhileWorking": "Модель можно сменить, когда агент закончит работу."
       },
       "tool": {
         "exitCode": "код {{value0}}",

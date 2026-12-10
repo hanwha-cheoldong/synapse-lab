@@ -22631,7 +22631,8 @@
         "botChats": "Chats",
         "botChatsCount": "Chats de {{name}}, {{chatCount}}",
         "changeChat": "Trocar chat",
-        "chooseChat": "Escolher chat"
+        "chooseChat": "Escolher chat",
+        "modelLockedWhileWorking": "Você poderá mudar o modelo quando o agente terminar de trabalhar."
       },
       "tool": {
         "exitCode": "saída {{value0}}",

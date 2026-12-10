@@ -21095,7 +21095,8 @@
         "loadingBotChats": "Cargando los chats de {{name}}…",
         "noMatchingChats": "No hay chats coincidentes",
         "noOtherChats": "No hay otros chats",
-        "retryChats": "Reintentar"
+        "retryChats": "Reintentar",
+        "modelLockedWhileWorking": "Podrás cambiar el modelo cuando el agente termine de trabajar."
       },
       "tool": {
         "result": "Resultado",
