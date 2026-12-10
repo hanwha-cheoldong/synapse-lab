@@ -9,6 +9,7 @@ import { getMcpServersPaneSearchEntries } from '@/components/settings/mcp-server
 import { getMobileSettingsPaneSearchEntries } from '@/components/settings/mobile/mobile-settings-search'
 import { getOrcaAccountSettingsSearchEntries } from '@/components/settings/accounts/orca/orca-account-settings-search'
 import { isSynapseCloudUiEnabled } from '../../../../../shared/feature-gates/synapse-account-ui'
+import { isMobileUiEnabled } from '../../../../../shared/feature-gates/mobile-ui'
 import { OrcaLogoSettingsIcon } from '@/components/settings/page/orca-logo-settings-icon'
 import { getOrchestrationPaneSearchEntries } from '@/components/settings/orchestration/orchestration-search'
 import { getVoicePaneSearchEntries } from '@/components/settings/voice/voice-pane-search'
@@ -146,7 +147,11 @@ export function buildCapabilitySettingsSections(
 }
 
 export function buildSetupSettingsSections(
-  { isLocalWindowsHost, isWebClient }: SettingsNavigationBuildOptions,
+  {
+    isLocalWindowsHost,
+    isWebClient,
+    defaultWorktreeHostAvailable = false
+  }: SettingsNavigationBuildOptions,
   t: Translate = translate
 ): SettingsNavSection[] {
   const showDesktopOnlySettings = !isWebClient
@@ -198,7 +203,10 @@ export function buildSetupSettingsSections(
         'Workspace defaults, app setup, and maintenance.'
       ),
       icon: SlidersHorizontal,
-      searchEntries: getGeneralPaneSearchEntries({ includeProjectRuntime: isLocalWindowsHost }),
+      searchEntries: getGeneralPaneSearchEntries({
+        includeProjectRuntime: isLocalWindowsHost,
+        includeDefaultWorktreeHost: defaultWorktreeHostAvailable
+      }),
       group: 'setup'
     },
     ...(showDesktopOnlySettings
@@ -227,7 +235,7 @@ export function buildSetupSettingsSections(
       searchEntries: getIntegrationsPaneSearchEntries(),
       group: 'setup'
     },
-    ...(showDesktopOnlySettings
+    ...(showDesktopOnlySettings && isMobileUiEnabled()
       ? [
           {
             id: 'mobile',

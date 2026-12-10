@@ -51,7 +51,11 @@ export type IssueCommandReadResult = {
 export async function checkRuntimeHooks(
   hostId: ExecutionHostId,
   repoId: string,
-  options: { background?: boolean; createSource?: SetupHooksCreateSource } = {}
+  options: {
+    background?: boolean
+    createSource?: SetupHooksCreateSource
+    signal?: AbortSignal
+  } = {}
 ): Promise<HookCheckResult> {
   const target = getHookInspectionTarget(hostId)
   const createSource = options.createSource ? { createSource: options.createSource } : {}
@@ -67,13 +71,14 @@ export async function checkRuntimeHooks(
     target,
     'repo.hooksCheck',
     { repo: repoId, ...repoHooksCheckWakeParams(options.background), ...createSource },
-    { timeoutMs: 15_000 }
+    { timeoutMs: 15_000, ...(options.signal ? { signal: options.signal } : {}) }
   )
 }
 
 export async function inspectRuntimeSetupScriptImports(
   hostId: ExecutionHostId,
-  repoId: string
+  repoId: string,
+  options: { signal?: AbortSignal } = {}
 ): Promise<SetupScriptImportCandidate[]> {
   const target = getHookInspectionTarget(hostId)
   if (target.kind !== 'environment') {
@@ -83,7 +88,7 @@ export async function inspectRuntimeSetupScriptImports(
     target,
     'repo.setupScriptImports',
     { repo: repoId },
-    { timeoutMs: 15_000 }
+    { timeoutMs: 15_000, ...(options.signal ? { signal: options.signal } : {}) }
   )
 }
 

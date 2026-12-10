@@ -324,22 +324,40 @@ describe('NativeChatQuestionCard', () => {
     expect(container.textContent).toContain('2 of 3')
   })
 
-  it('shows a trailing (Recommended) as a pill while the option keeps its full name', () => {
+  it('shows leading, trailing, and Korean recommendation markers as a pill while keeping the raw label', () => {
+    const onAnswer = vi.fn()
     renderCard({
       prompt: {
         questions: [
           {
             question: 'Indent?',
             multiSelect: false,
-            options: [{ label: 'Spaces (Recommended)' }, { label: 'Tabs' }]
+            options: [
+              { label: '(Recommended) Spaces' },
+              { label: 'Tabs (Recommended)' },
+              { label: '(추천) 공백' },
+              { label: '탭' }
+            ]
           }
         ]
-      }
+      },
+      onAnswer
     })
-    const recommended = getByRole(container, 'button', { name: /Spaces \(Recommended\)/ })
-    expect(recommended.querySelector('[aria-hidden="true"]')?.textContent).toBe('Spaces')
-    expect(recommended.textContent).toContain('Recommended')
-    expect(optionRows()[1]!.textContent).toBe('2Tabs')
+    for (const [raw, shown] of [
+      ['(Recommended) Spaces', 'Spaces'],
+      ['Tabs (Recommended)', 'Tabs'],
+      ['(추천) 공백', '공백']
+    ] as const) {
+      const button = optionRows().find((row) => row.textContent?.includes(raw))!
+      expect(button).toBeDefined()
+      expect(button.querySelector('[aria-hidden="true"]')?.textContent).toBe(shown)
+      expect(button.textContent).toContain('Recommended')
+    }
+    expect(optionRows()[3]!.textContent).toBe('4탭')
+
+    act(() => optionRows()[2]!.click())
+    pressKey({ key: 'Enter' }, optionRows()[2]!)
+    expect(onAnswer).toHaveBeenCalledWith([{ indices: [2], other: '', attachments: undefined }])
   })
 
   it('sends once per press before the caller answers, retries after a refusal, and holds while pending', () => {

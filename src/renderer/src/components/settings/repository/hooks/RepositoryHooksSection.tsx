@@ -3,7 +3,7 @@ import {
   PREFERRED_REPO_CONFIG_FILE_NAME,
   type RepoConfigFileName
 } from '../../../../../../shared/workspace-setup/repo-config-file'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type {
   HookCommandSourcePolicy,
@@ -12,7 +12,11 @@ import type {
   SetupAgentStartupPolicy,
   SetupRunPolicy
 } from '../../../../../../shared/workspace-setup/orca-yaml-hook-types'
-import type { WorkspaceHookOwner } from '../../../../../../shared/workspace-setup/hooks/workspace-hook-owner'
+import {
+  isProjectGroupHookTrustKey,
+  type WorkspaceHookOwner
+} from '../../../../../../shared/workspace-setup/hooks/workspace-hook-owner'
+import { isOrcaHookRepoIdOnSeveralHosts } from '../../../../../../shared/workspace-setup/hooks/orca-hook-trust-entries'
 import { Button } from '@/components/ui/button'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import { getRepoExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
@@ -37,9 +41,9 @@ import {
   RepositorySetupAgentStartupSetting,
   RepositorySetupRunPolicySetting
 } from './RepositoryHookPolicySettings'
-import { RepositoryIssueCommandSetting } from './RepositoryIssueCommandSetting'
+import { OrcaYamlApprovalRow } from './OrcaYamlApprovalRow'
+import { RepositoryIssueCommandRow } from './RepositoryIssueCommandRow'
 import { useRepositoryHookSettingsDraft } from './use-repository-hook-settings-draft'
-import { useRepositoryIssueCommand } from './use-repository-issue-command'
 import { getRepositoryHookScriptDescription } from './repository-git-hooks-search-entries'
 
 type RepositoryHooksSectionProps = {
@@ -79,6 +83,11 @@ export function RepositoryHooksSection({
   const t = useTranslate()
   useTranslation()
   const settingsSearchQuery = useAppStore((state) => state.settingsSearchQuery)
+  const repos = useAppStore((state) => state.repos)
+  const isRepoIdOnSeveralHosts = useMemo(
+    () => isOrcaHookRepoIdOnSeveralHosts(repos, repo.id),
+    [repos, repo.id]
+  )
   const selectedHostId = getRepoExecutionHostId(repo)
   const repoHostIdentity = `${selectedHostId}\0${repo.id}`
   const yamlState = yamlHooks
@@ -110,6 +119,8 @@ export function RepositoryHooksSection({
   const hasSharedSetupScript = Boolean(sharedSetupScript?.trim())
   const hasSharedArchiveScript = showArchive && Boolean(sharedArchiveScript?.trim())
   const hasSharedScript = hasSharedSetupScript || hasSharedArchiveScript
+  const showOrcaYamlApproval =
+    hasSharedScript && !isProjectGroupHookTrustKey(repo.id) && !isRepoIdOnSeveralHosts
   const hasLocalScript = Boolean(
     hookSettingsDraft.scripts.setup?.trim() ||
     (showArchive && hookSettingsDraft.scripts.archive?.trim())
@@ -155,6 +166,14 @@ export function RepositoryHooksSection({
                 )
         }
       >
+        {showOrcaYamlApproval ? (
+          <OrcaYamlApprovalRow
+            repoId={repo.id}
+            hostId={selectedHostId}
+            hasSharedSetup={hasSharedSetupScript}
+            forceVisible={forceVisible}
+          />
+        ) : null}
         <SearchableSetting
           title={t('auto.components.settings.RepositoryHooksSection.1ecf0b115a', 'Setup script')}
           description={getRepositoryHookScriptDescription(repo, 'setup', t)}
@@ -348,42 +367,5 @@ export function RepositoryHooksSection({
         </SearchableSetting>
       </SettingsGroup>
     </div>
-  )
-}
-
-/** The issue command needs a GitHub repo, so only Git projects mount its file inspection. */
-function RepositoryIssueCommandRow({
-  repo,
-  sharedFileName,
-  repoHostIdentity,
-  forceVisible
-}: {
-  repo: Repo
-  sharedFileName: RepoConfigFileName
-  repoHostIdentity: string
-  forceVisible: boolean
-}): React.JSX.Element {
-  const t = useTranslate()
-  const issueCommand = useRepositoryIssueCommand({
-    repoId: repo.id,
-    repoHostIdentity,
-    selectedHostId: getRepoExecutionHostId(repo)
-  })
-  return (
-    <SearchableSetting
-      title={t(
-        'auto.components.settings.RepositoryHooksSection.da00f141c2',
-        'Custom GitHub issue command'
-      )}
-      description={t(
-        'auto.components.settings.RepositoryHooksSection.2cc27dc12b',
-        'Optional per-user override for the linked-issue command.'
-      )}
-      className="py-4"
-      forceVisible={forceVisible}
-      keywords={['github issue command', 'issue command', 'workflow', 'agent', 'github']}
-    >
-      <RepositoryIssueCommandSetting {...issueCommand} sharedFileName={sharedFileName} />
-    </SearchableSetting>
   )
 }

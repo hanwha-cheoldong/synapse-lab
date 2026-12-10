@@ -1,6 +1,7 @@
 import { useTranslate } from '@/i18n/use-translate'
 import { useBotHostLabel } from '@/components/bots/use-bot-host-label'
 import type { Bot, BotNotifications } from '../../../../../shared/bot-types'
+import { isMobileUiEnabled } from '../../../../../shared/feature-gates/mobile-ui'
 
 export type BotNotificationToggle = {
   key: keyof BotNotifications
@@ -34,13 +35,14 @@ export function useBotNotificationToggles(bot: Bot): BotNotificationToggle[] {
       key: 'couldNotFinish',
       label: t('settings.bots.notifyCouldNotFinish', 'Couldn’t finish'),
       // A server sends these as push only, so this computer never shows them.
-      description: host
-        ? t(
-            'settings.bots.notifyCouldNotFinishOnHostDescription',
-            'An automation run or worker fails. Only phones paired to {{host}} hear of it.',
-            { host }
-          )
-        : t('settings.bots.notifyCouldNotFinishDescription', 'An automation run or worker fails.')
+      description:
+        host && isMobileUiEnabled()
+          ? t(
+              'settings.bots.notifyCouldNotFinishOnHostDescription',
+              'An automation run or worker fails. Only phones paired to {{host}} hear of it.',
+              { host }
+            )
+          : t('settings.bots.notifyCouldNotFinishDescription', 'An automation run or worker fails.')
     }
   ]
 }

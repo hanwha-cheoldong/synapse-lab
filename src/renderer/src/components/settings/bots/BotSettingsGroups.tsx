@@ -8,9 +8,8 @@ import {
   useBotConnectorAvailable
 } from '@/components/bots/bot-connectors'
 import { BotHostSignInNotice } from '@/components/bots/BotConnectorsHostNotice'
-import { ComposioKeyControl } from '@/components/bots/composio/ComposioKeyControl'
-import { useComposioEventsHolder } from '@/components/bots/composio/composio-key-client'
 import { selectExecutionHostDisplayLabel } from '@/runtime/hosts/display/execution-host-display-label'
+import { DiscordAccountSettings } from '@/components/bots/discord/DiscordAccountSettings'
 import { GitHubAccountSettings } from '@/components/bots/github/GitHubAccountSettings'
 import { GoogleAccountSettings } from '@/components/bots/google/GoogleAccountSettings'
 import { useGoogleHost } from '@/components/bots/google/google-connect-client'
@@ -28,7 +27,7 @@ import { useBotHostNeedsBot } from '@/lib/bot-host-page'
 import { botHostNeedsBotMessage } from '@/components/bots/bot-host-copy'
 import { botHostTarget } from '@/lib/bot-hosts'
 import { useAppStore } from '@/store'
-import type { Bot } from '../../../../../shared/bot-types'
+import { botDiscordServers, type Bot } from '../../../../../shared/bot-types'
 import {
   toRuntimeExecutionHostId,
   type ExecutionHostId
@@ -37,6 +36,7 @@ import { useSharedBotHosts } from '@/runtime/hosts/shared-bot-hosts/shared-bot-h
 import { SettingsSubsectionHeader, SettingsSwitchRow } from '../form-controls/SettingsFormControls'
 import type { BotSettingsAccount, BotSettingsComputer } from './bot-settings-computers'
 import { useServerBotsEnabled } from './use-server-bots-enabled'
+import { ComposioKeySection } from './ComposioKeySection'
 import { PairedServerAgentAccessSection } from './PairedServerAgentAccessSwitch'
 import { PairedHostServerAccessSwitches } from './PairedHostServerAccessSwitches'
 import { usePairedServerAgentAccess } from './use-paired-server-agent-access'
@@ -117,6 +117,11 @@ export function BotAccountGroup({ account }: { account: BotSettingsAccount }): R
         account={account.email}
       />
       <LinearAccountSettings hostId={account.hostId} hostName={account.hostName} />
+      <DiscordAccountSettings
+        hostId={account.hostId}
+        botHostIds={account.hostIds}
+        hostName={account.hostName}
+      />
       <GitHubAccountSettings hostId={account.hostId} hostName={account.hostName} />
     </SettingsGroup>
   )
@@ -127,6 +132,11 @@ function connectorSummary(
   bots: readonly Bot[],
   googleConnected: boolean
 ): string {
+  if (id === 'discord') {
+    return bots.some((bot) => botDiscordServers(bot).length > 0)
+      ? translate('settings.bots.slackConnected', 'Connected')
+      : translate('settings.bots.noDiscordBots', 'No CoBots on Discord yet')
+  }
   const connected =
     id === 'linear'
       ? bots.some((bot) => bot.linear)
@@ -319,42 +329,6 @@ function LiveServerGroup({ computer }: { computer: BotSettingsComputer }): React
         )}
       />
     </SettingsGroup>
-  )
-}
-
-function ComposioKeySection({
-  computer,
-  description
-}: {
-  computer: BotSettingsComputer
-  description: string
-}): React.JSX.Element {
-  const t = useTranslate()
-  const holder = useComposioEventsHolder(computer.hostId)
-  const holderName = useAppStore((state) =>
-    holder ? selectExecutionHostDisplayLabel(state, holder) : null
-  )
-  return (
-    <section className="space-y-3">
-      <SettingsSubsectionHeader
-        title={t('settings.bots.composioKey', 'Composio key')}
-        description={description}
-      />
-      <ComposioKeyControl hostId={computer.hostId} />
-      {holder === null ? null : (
-        <p role="status" className="text-xs text-muted-foreground">
-          {t(
-            'settings.bots.composioEventsElsewhere',
-            'Composio events for this key go to {{holder}}. Use a separate key on {{host}}.',
-            {
-              holder:
-                holderName ?? t('settings.bots.composioEventsAnotherComputer', 'another computer'),
-              host: computer.name
-            }
-          )}
-        </p>
-      )}
-    </section>
   )
 }
 

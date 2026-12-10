@@ -2,6 +2,7 @@ import type { UISlice, UISliceGet, UISliceSet } from './ui-slice-contract'
 import { isSettingsNavigationTarget } from '../../../components/settings/navigation/settings-navigation-types'
 import { isFloatingWorkspaceInSettings } from '../../../../../shared/settings/floating-workspace-cohort'
 import { isSynapseCloudUiEnabled } from '../../../../../shared/feature-gates/synapse-account-ui'
+import { isMobileUiEnabled } from '../../../../../shared/feature-gates/mobile-ui'
 
 export function createUiSettingsActions(set: UISliceSet, get: UISliceGet): Partial<UISlice> {
   return {
@@ -36,7 +37,8 @@ export function createUiSettingsActions(set: UISliceSet, get: UISliceGet): Parti
         (target.pane === 'orca-account' && !isSynapseCloudUiEnabled('accountSettings')) ||
         (target.pane === 'artifacts' && !isSynapseCloudUiEnabled('artifactSharing')) ||
         (target.pane === 'share-skills' && !isSynapseCloudUiEnabled('skillSharing')) ||
-        (target.pane === 'shared-links' && !isSynapseCloudUiEnabled('botSharing'))
+        (target.pane === 'shared-links' && !isSynapseCloudUiEnabled('botSharing')) ||
+        (target.pane === 'mobile' && !isMobileUiEnabled())
       ) {
         set({ settingsNavigationTarget: null })
         return

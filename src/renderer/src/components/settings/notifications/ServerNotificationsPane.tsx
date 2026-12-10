@@ -6,6 +6,7 @@ import { Button } from '../../ui/button'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { useServerSettingValue, type HostSettingsReply } from '../host-scope/use-host-setting'
 import { NotificationSettingToggle } from './NotificationSettingToggle'
+import { isMobileUiEnabled } from '../../../../../shared/feature-gates/mobile-ui'
 
 function readHostNotificationSettings(
   settings: HostSettingsReply
@@ -79,11 +80,17 @@ export function ServerNotificationsPane({
                 'Update Orca on {{host}} to change its notifications here.',
                 { host }
               )
-            : t(
-                'components.settings.notifications.server.enabledDescription',
-                'Alerts {{host}} sends for its agents and terminals, including pushes to your phones.',
-                { host }
-              )
+            : isMobileUiEnabled()
+              ? t(
+                  'components.settings.notifications.server.enabledDescription',
+                  'Alerts {{host}} sends for its agents and terminals, including pushes to your phones.',
+                  { host }
+                )
+              : t(
+                  'components.settings.notifications.server.enabledDescriptionDesktopOnly',
+                  'Alerts {{host}} sends for its agents and terminals.',
+                  { host }
+                )
         }
         checked={values?.enabled ?? false}
         disabled={!values}

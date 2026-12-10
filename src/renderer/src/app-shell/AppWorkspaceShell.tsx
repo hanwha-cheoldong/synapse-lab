@@ -5,6 +5,7 @@ import { useAppStore } from '@/store/index'
 import { usePluginViewCaptureStore } from '@/store/plugins/capture/plugin-view-capture'
 import { useBotShareReceiveRequest } from '@/components/bots/sharing/bot-share-receive-open'
 import { useHandToBotRequest } from '@/components/bots/hand-to-bot/hand-to-bot-open'
+import { DiscordSetupMount } from '@/components/bots/discord/DiscordSetupMount'
 import { SlackSetupMount } from '@/components/bots/slack/SlackSetupMount'
 import { pendingCreationOpensNativeChat } from '@/lib/workspace/creation/pending-worktree-creation'
 import { showsFloatingRightSidebarToggle } from '@/components/right-sidebar/visibility/right-sidebar-visibility'
@@ -24,6 +25,7 @@ import { TitlebarMainStrip } from './chrome/TitlebarMainStrip'
 import type { AppChromeLayout } from './chrome/use-app-chrome-layout'
 import type { FloatingWorkspacePanelState } from '../components/floating-terminal/workspace/use-floating-workspace-panel'
 import { isSynapseCloudUiEnabled } from '../../../shared/feature-gates/synapse-account-ui'
+import { isMobileUiEnabled } from '../../../shared/feature-gates/mobile-ui'
 
 // Skips the shell render each workspace switch causes; its props only change on toggle.
 const MemoFloatingTerminalToggleButton = memo(FloatingTerminalToggleButton)
@@ -153,7 +155,7 @@ function ActivePage({ layout }: { layout: AppChromeLayout }): React.JSX.Element 
       {activeView === 'automations' ? <AutomationsPage /> : null}
       {activeView === 'activity' ? <ActivityPrototypePage /> : null}
       {activeView === 'space' ? <WorkspaceSpacePage /> : null}
-      {activeView === 'mobile' ? <MobilePage /> : null}
+      {isMobileUiEnabled() && activeView === 'mobile' ? <MobilePage /> : null}
       {activeView === 'plugins' ? <PluginsPage /> : null}
       {isSynapseCloudUiEnabled('botSharing') ? <BotShareReceiveMount /> : null}
       <BotTemplatesMount />
@@ -161,6 +163,7 @@ function ActivePage({ layout }: { layout: AppChromeLayout }): React.JSX.Element 
       {isSynapseCloudUiEnabled('botCloudConnectors') ? (
         <>
           <SlackSetupMount />
+          <DiscordSetupMount />
           <Suspense fallback={null}>
             <GitHubInstallMount />
           </Suspense>
@@ -201,8 +204,16 @@ export function AppWorkspaceShell(props: {
     [setOpenWithFocus]
   )
 
-  // With a titlebar above, the content column starts at the pane panel's top edge (main.css [data-shell-card-top]).
-  const contentStartsAtCardTop = !layout.leftTitlebarChromeLayout.shouldMount
+  // Without a docked left rail or open sidebar, inset the card's left edge so its rounded corners stay framed.
+  const insetCardLeft =
+    layout.appRailWidth === 0 &&
+    !(layout.showSidebar && layout.sidebarOpen) &&
+    layout.activeView !== 'settings'
+  // With a docked rail and collapsed sidebar, keep the top 36px on the frame so traffic lights and left controls
+  // never cross the card edge; the rounded card starts cleanly below the header row.
+  const cardBelowHeader = layout.appRailWidth > 0 && layout.leftTitlebarChromeLayout.isFloating
+  // Keep the workspace panel flush against the open right sidebar's 1px seam instead of separating them.
+  const connectedToRightSidebar = layout.showRightSidebarControls && layout.rightSidebarOpen
 
   return (
     // Avoid active-worktree reset keys that remount whole surfaces during wake.
@@ -221,6 +232,7 @@ export function AppWorkspaceShell(props: {
       <div
         className="app-shell-frame flex flex-row flex-1 min-h-0 overflow-hidden"
         data-shell-card=""
+        data-shell-card-no-status-bar={layout.statusBarShown === false ? '' : undefined}
       >
         {/* Keep the non-workspace titlebar from spanning the right sidebar. */}
         <div className="flex flex-col flex-1 min-w-0 min-h-0">
@@ -261,7 +273,10 @@ export function AppWorkspaceShell(props: {
             <div
               className="flex flex-col flex-1 min-w-0 min-h-0 overflow-hidden"
               data-workspace-shell-content=""
-              data-shell-card-top={contentStartsAtCardTop ? '' : undefined}
+              data-shell-card-inset-left={insetCardLeft ? '' : undefined}
+              data-shell-card-below-header={cardBelowHeader ? '' : undefined}
+              data-shell-card-right-connected={connectedToRightSidebar ? '' : undefined}
+              data-shell-card-settings={layout.activeView === 'settings' ? '' : undefined}
             >
               {/* Every page sits under the top bar; window controls and board sheets rely on it. */}
               {layout.stackedSidebarOpen ? (
@@ -287,7 +302,12 @@ export function AppWorkspaceShell(props: {
                 <div
                   ref={pageColumnRef}
                   data-app-page-column=""
-                  className="relative flex flex-1 min-w-0 min-h-0 flex-col"
+                  // Isolate non-workspace pages so sticky headers stay below the rail, sidebar handles, and floating panels.
+                  className={
+                    layout.terminalWorkbenchVisible
+                      ? 'relative flex flex-1 min-w-0 min-h-0 flex-col'
+                      : 'relative isolate flex flex-1 min-w-0 min-h-0 flex-col'
+                  }
                 >
                   {layout.shouldMountTerminalWorkbench ? (
                     <TerminalWorkbenchContainer isVisible={layout.terminalWorkbenchVisible}>
@@ -323,12 +343,6 @@ export function AppWorkspaceShell(props: {
                   </Suspense>
                   <SharedBotPendingPage />
                 </div>
-                {floatingWorkspace.showToggleButton && !capturingPluginShot ? (
-                  <MemoFloatingTerminalToggleButton
-                    open={floatingWorkspace.open}
-                    onToggle={toggleFloatingWorkspace}
-                  />
-                ) : null}
               </div>
             </div>
           </div>
@@ -351,6 +365,13 @@ export function AppWorkspaceShell(props: {
           >
             <RightSidebar />
           </RecoverableRenderErrorBoundary>
+        ) : null}
+        {/* Why: outside the content column so the parked launcher stays above the right sidebar too. */}
+        {floatingWorkspace.showToggleButton && !capturingPluginShot ? (
+          <MemoFloatingTerminalToggleButton
+            open={floatingWorkspace.open}
+            onToggle={toggleFloatingWorkspace}
+          />
         ) : null}
       </div>
     </RecoverableRenderErrorBoundary>

@@ -37,7 +37,12 @@
       "usageSignInLabel": "Déconnecté"
     },
     "usage": {
-      "percentLeft": "{{value}} % restant"
+      "percentLeft": "{{value}} % restant",
+      "balance": "Solde",
+      "balanceBreakdown": "Recharge : {{toppedUp}} · Crédit accordé : {{granted}}",
+      "currencyBalance": "Solde ({{currency}})",
+      "insufficientBalance": "Solde insuffisant pour les appels à l’API",
+      "noBalanceReported": "Solde non communiqué"
     },
     "hostSignIn": {
       "errors": {
@@ -439,6 +444,8 @@
       "moreActions": "Plus d’actions"
     },
     "messageActionsSheet": {
+      "editAndResend": "Modifier et renvoyer",
+      "copyAndStartNewChat": "Copier et créer un chat",
       "clipboardRejected": "Le presse-papiers a refusé le texte.",
       "copyFailed": "Échec de la copie",
       "copyMessage": "Copier le message",
@@ -904,7 +911,17 @@
       "textAttachment": "Pièce jointe texte",
       "byteSize": "{{size}} octets",
       "saveUpdate": "L’enregistrement sera disponible dans une mise à jour du téléphone.",
-      "fullCopySaveUpdate": "La copie intégrale et l’enregistrement de cette pièce jointe seront disponibles dans une mise à jour du téléphone."
+      "fullCopySaveUpdate": "La copie intégrale et l’enregistrement de cette pièce jointe seront disponibles dans une mise à jour du téléphone.",
+      "hostUpdateFeature": "Les pièces jointes texte nécessitent une version plus récente."
+    },
+    "newChat": {
+      "busy": "Une autre conversation ou un terminal s’ouvre. Patientez, puis réessayez d’ouvrir une conversation avec {{agent}}.",
+      "fullMessageUnavailable": "Impossible de charger le message complet.",
+      "imageCopyFailed": "Impossible de copier l’image de ce message.",
+      "imagesNotCopied": "Échec de la copie de certaines images dans la nouvelle conversation.",
+      "terminalImagesNotCopied": "Impossible de copier les images dans le terminal.",
+      "draftAdded": "Le message a été ajouté à la nouvelle conversation.",
+      "draftNotAdded": "La nouvelle conversation contient déjà une saisie. Message non ajouté."
     },
     "hostOutage": {
       "offlineAsOf": "{{host}} est hors ligne · état à {{time}}",
@@ -1281,7 +1298,7 @@
         "goneDetail": "Reconfigurez-la depuis les Outils du CoBot.",
         "readyAs": "En tant que {{label}}. Vos connexions aux apps sont conservées par Composio.",
         "custody": "Vos connexions aux apps sont conservées par Composio.",
-        "browseOnComputer": "Parcourez d’autres apps depuis les Outils du CoBot dans Synapse Lab sur votre ordinateur.",
+        "browseOnComputer": "Parcourez d’autres apps depuis les Outils du bot dans Synapse Lab sur votre ordinateur.",
         "browse": "Parcourir d’autres apps"
       },
       "webhookSetup": {
@@ -1553,6 +1570,7 @@
     "dictationSetupSheet": {
       "description": "Téléchargez ou choisissez un modèle et activez la dictée sur l'ordinateur appairé, le tout depuis cet écran.",
       "download": "Télécharger",
+      "hostUpdateFeature": "La dictée vocale nécessite une version plus récente.",
       "downloadFailed": "Échec du téléchargement",
       "downloadModel": "Télécharger {{model}}",
       "enabled": "Dictée activée",
@@ -1794,6 +1812,7 @@
       "openGitHubReleases": "Ouvrir GitHub Releases",
       "refreshRecoveryNote": "Si ce message persiste, supprimez cet hôte et appairez-le à nouveau.",
       "refreshWorkspaceBody": "La version de l'espace de travail en cache pour cet hôte est antérieure à celle attendue par l'hôte. Reconnectez-vous à cet hôte pour télécharger la version actuelle.",
+      "desktopUpdateFeature": "Ce téléphone nécessite une version plus récente d’Synapse Lab sur l’ordinateur. Ouvrez-y Synapse Lab et recherchez des mises à jour.",
       "refreshWorkspaceTitle": "Actualiser l'espace de travail mobile",
       "updateMobileTitle": "Mettre à jour Synapse Lab Mobile",
       "updateRecoveryNote": "Déjà à jour ? Revenez à l'écran Hôtes et actualisez la connexion. Si ce message persiste, supprimez cet hôte et appairez-le à nouveau.",
@@ -1981,6 +2000,14 @@
       "viewedFile": "{{path}} consulté"
     },
     "native-chat": {
+      "slashCommandDescriptions": {
+        "newChat": "Démarrer un nouveau chat",
+        "compactContext": "Compacter le contexte de la conversation",
+        "mcpManage": "Gérer les serveurs MCP",
+        "model": "Choisir le modèle",
+        "effort": "Choisir l'effort de raisonnement",
+        "planSwitch": "Passer en mode Plan"
+      },
       "turnDiff": {
         "changed_many": "{{count}} fichiers modifiés",
         "changed_one": "{{count}} fichier modifié",
@@ -1989,12 +2016,13 @@
         "showMoreFiles": "Afficher {{count}} de plus"
       },
       "composer": {
+        "clearDescription": "Effacer le contexte de la conversation",
         "planMode": "Planifier",
         "exitPlanMode": "Quitter le mode plan",
         "pastedTextLabel": "Texte collé",
         "botChats": "Chats",
         "backToBots": "Retour aux CoBots",
-        "loadingBotChats": "Chargement des chats du CoBot {{name}}…",
+        "loadingBotChats": "Chargement des chats du bot {{name}}…",
         "noOtherChats": "Aucun autre chat",
         "noMatchingChats": "Aucun chat correspondant",
         "retryChats": "Réessayer",
@@ -2297,6 +2325,7 @@
     "setup": {
       "alreadyActive": "La dictée est déjà utilisée sur l'ordinateur ou un autre téléphone. Mettez à jour Synapse Lab sur l'ordinateur pour dicter depuis plusieurs appareils à la fois.",
       "cloudModelNeedsKey": "Nécessite une clé OpenAI",
+      "inUseNeedsUpdate": "La dictée est déjà utilisée sur un autre appareil. Pour dicter depuis les deux, mettez à jour Synapse Lab ({{update}}).",
       "deleteFailed": "Impossible de supprimer le modèle",
       "desktopUpdateRequired": "Mettez à jour l'application Synapse Lab sur l'ordinateur appairé pour utiliser les paramètres vocaux du mobile.",
       "downloadFailed": "Impossible de démarrer le téléchargement",
@@ -2633,7 +2662,7 @@
     },
     "bots": {
       "newGroupOn": "Créer un groupe sur",
-      "noBotsTitle": "Aucun CoBot pour l’instant",
+      "noBotsTitle": "Aucun bot pour l’instant",
       "seeAll": "Voir tous les CoBots",
       "offOneBody": "Pour les activer, ouvrez Synapse Lab sur {{host}} et allez dans Paramètres › CoBots › Activer les CoBots.",
       "offServerBody": "Pour les activer, ouvrez Synapse Lab sur {{desktop}} et allez dans Paramètres › CoBots › Activer les CoBots sur {{host}}.",
@@ -2751,6 +2780,12 @@
       "terminals_other": "{{count}} terminaux",
       "upToDate": "À jour",
       "alreadyCurrent": "Orca est à jour",
+      "serverUpdateAnyway": "Mettre à jour {{server}} quand même ?",
+      "updateAnyway": "Mettre à jour quand même",
+      "notNow": "Pas maintenant",
+      "updateAnywayUncounted": "Synapse Lab n’a pas pu compter les terminaux de cet hôte. La mise à jour n’a lieu que si aucun daemon de terminal n’y est en cours d’exécution, et tous les terminaux exécutés par le serveur d’Synapse Lab lui-même seront fermés.",
+      "updateAnywayCounted": "Des terminaux sont en cours d’exécution sur cet hôte. Ils continuent de tourner pendant la mise à jour, et leurs volets se reconnectent au redémarrage du serveur Synapse Lab.",
+      "serverUpdatedTo": "{{server}} mis à jour vers {{version}}",
       "updateComputerFirst": "Mettez d’abord à jour {{computer}}"
     },
     "updateNotice": {
@@ -3545,6 +3580,8 @@
       "accountSwitchInProgress": "La configuration de {{agent}} est en cours de modification sur cet hôte. Réessayez une fois l'opération terminée.",
       "agentCommandNotRunnable": "{{agent}} : la Commande dans Paramètres → Agents doit être le chemin ou le nom d'un programme qu'Synapse Lab peut trouver, sans arguments ni variables. Modifiez-la ou réinitialisez-la.",
       "agentCommandFailed": "La Commande de {{agent}} dans Réglages → Agents n’a pas lancé {{agent}} : {{detail}}. Modifiez-la ou réinitialisez-la.",
+      "antigravityAccountTypeUnsupported": "Antigravity ne prend pas en charge le type de compte sélectionné. Mettez à jour Antigravity ou modifiez le type de compte dans Paramètres.",
+      "antigravityCloudProjectMissing": "Google Agent Platform nécessite un projet Google Cloud. Exécutez `gcloud config set project <id>` ou saisissez un projet dans Paramètres.",
       "agentCommandNotSignedIn": "Connectez-vous à {{agent}} avec `{{loginCommand}}` sur l’ordinateur qui exécute ce chat.",
       "agentNotSignedIn": "Connectez-vous à {{agent}}.",
       "agentStarting": "L'agent est encore en cours de démarrage.",
@@ -3597,7 +3634,6 @@
       "compactionFailed": "La compaction a échoué.",
       "compactionFailedQuoted": "La compaction a échoué : {{detail}}.",
       "compactionUnconfirmed": "La fin de la compaction n'est pas confirmée.",
-      "conversationOpenElsewhere": "Codex maintient encore cette conversation ouverte. Réessayez dans un instant ou fermez les autres terminaux Codex.",
       "conversationOpenInTerminal": "{{agent}} exécute déjà cette conversation dans un autre terminal. Quittez {{agent}} là-bas ou fermez ce terminal pour continuer ici.",
       "couldNotRestart": "{{agent}} n'a pas pu redémarrer.",
       "couldNotStart": "{{agent}} n'a pas pu démarrer.",
@@ -3960,7 +3996,9 @@
     "useCloseActions": {
       "closeFailed": "Impossible de fermer l’onglet. Réessayez.",
       "closeFailedDesktopNotReady": "Impossible de fermer l’onglet. Synapse Lab est encore en cours de chargement sur votre ordinateur. Réessayez dans un instant.",
-      "chatNameEmpty": "Le nom du chat ne peut pas être vide"
+      "chatNameEmpty": "Le nom du chat ne peut pas être vide",
+      "chatRenameChangedElsewhere": "La discussion a été renommée ailleurs.",
+      "chatRenameNotConfirmed": "Réessayez."
     },
     "useContentCreateActions": {
       "browserCommandFailed": "Échec de la commande du navigateur",
@@ -4524,6 +4562,7 @@
       "runsOn": "S'exécute sur {{name}}",
       "dictationOffFooter": "Parlez au lieu de taper dans les chats et les terminaux.",
       "swipeToDelete": "Balayez un modèle téléchargé vers la gauche pour le supprimer.",
+      "hostUpdateFeature": "Les paramètres vocaux nécessitent une version plus récente.",
       "title": "Voix",
       "toggleMode": "Bascule",
       "updateFailed": "Impossible de mettre à jour"
@@ -5043,6 +5082,7 @@
       "planModelWithoutThinking": "Le modèle « {{model}} » ne prend pas en charge les niveaux d’effort de réflexion.",
       "planThinkingLevelInvalid": "Le niveau de réflexion « {{level}} » n’est pas valide pour {{model}}.",
       "commandTemplateEmptyDictationCleanup": "Le modèle de commande pour la correction de la dictée est vide.",
+      "claudeCliCannotRunToolFree": "Claude Code doit être mis à jour.",
       "dictationCleanupAgentUnsupported": "Choisissez un agent compatible pour la correction par IA dans Paramètres -> Voix -> Correction. Agents compatibles : {{agents}}, ou Commande personnalisée.",
       "agentCannotGenerateDictationCleanup": "L’agent « {{agent}} » ne prend pas en charge la correction de la dictée. Agents compatibles : {{agents}}, ou Commande personnalisée.",
       "promptTooLargeForArgument": "Le prompt de {{label}} est trop volumineux pour être transmis en un seul argument de ligne de commande. Stagez moins de modifications et réessayez.",
@@ -5793,7 +5833,8 @@
       "updateMessage": "Cet écran nécessite une version plus récente d'Synapse Lab sur votre téléphone ou sur {{host}}.",
       "updateMessageNoHost": "Cet écran nécessite une version plus récente d'Synapse Lab.",
       "serverTitle": "Impossible de joindre ce serveur",
-      "serverMessage": "Votre téléphone ne parvient pas à joindre le serveur de cet espace de travail via {{host}}."
+      "serverMessage": "Votre téléphone ne parvient pas à joindre le serveur de cet espace de travail via {{host}}.",
+      "updateFeature": "Cet écran nécessite une version plus récente."
     },
     "iosTooOld": {
       "update": "Orca nécessite iOS {{version}} ou version ultérieure. Mettez-le à jour dans Réglages > Général > Mise à jour logicielle.",
@@ -6078,7 +6119,7 @@
       "botsOff": "Les CoBots sont désactivés dans les Réglages, donc Synapse Lab a ignoré cette exécution.",
       "botsOffByTeam": "Les CoBots sont désactivés par votre équipe ; Synapse Lab a donc ignoré cette exécution.",
       "botMissing": "Le CoBot sous lequel cette automatisation s’exécute n’existe plus.",
-      "botFolderMissing": "Le dossier du CoBot n’est plus disponible.",
+      "botFolderMissing": "Le dossier du bot n’est plus disponible.",
       "botPaused": "{{bot}} est en pause, donc Synapse Lab a ignoré cette exécution.",
       "earlierRunQueued": "Une exécution planifiée précédente attendait encore de démarrer, Synapse Lab a donc ignoré celle-ci.",
       "precheckDidNotExit": "La vérification préalable ne s'est pas terminée en {{seconds}} s.",
@@ -6089,7 +6130,7 @@
     },
     "botTarget": {
       "fieldLabel": "CoBot ou projet",
-      "option": "CoBot · {{name}}",
+      "option": "Bot · {{name}}",
       "deletedBot": "CoBot supprimé",
       "prompt": "Que doit-il faire ?",
       "promptMissing": "Indiquez ce qu’il doit faire.",
@@ -6444,8 +6485,8 @@
       "pairRequired": "Pour ouvrir ce lien, jumelez ce téléphone à un ordinateur, puis rouvrez le lien.",
       "pairAction": "Jumeler un ordinateur",
       "openFailed": "Impossible d’ouvrir ce lien",
-      "ambiguous": "Ce CoBot se trouve sur {{names}}. Ouvrez la conversation dans Synapse Lab sur l’ordinateur de votre choix.",
-      "ambiguousUnnamed": "Ce CoBot se trouve sur plusieurs ordinateurs. Ouvrez la conversation dans Synapse Lab sur l’ordinateur de votre choix.",
+      "ambiguous": "Ce bot se trouve sur {{names}}. Ouvrez la conversation dans Synapse Lab sur l’ordinateur de votre choix.",
+      "ambiguousUnnamed": "Ce bot se trouve sur plusieurs ordinateurs. Ouvrez la conversation dans Synapse Lab sur l’ordinateur de votre choix.",
       "computer": "votre ordinateur",
       "updateNeeded": "Mettez Synapse Lab à jour sur {{names}} pour ouvrir ce lien.",
       "updateNeededUnnamed": "Mettez Synapse Lab à jour sur votre ordinateur pour ouvrir ce lien.",
@@ -6501,7 +6542,7 @@
       "items": "Éléments",
       "access": "Accès",
       "whoCanAsk": "Qui peut demander",
-      "deleteBot": "Supprimer le CoBot…",
+      "deleteBot": "Supprimer le bot…",
       "accountChecking": "Vérification…",
       "signedOut": "Déconnecté d’Synapse Lab",
       "orcaAccount": "Compte Synapse Lab",
@@ -6566,7 +6607,7 @@
       "notYet": "{{name}} n’a pas encore fait de tour d’horizon. Lancez-en un maintenant dans Paramètres, sinon le CoBot en fait de lui-même plusieurs fois par jour.",
       "startFailed": "Cette suggestion n’est plus dans la liste.",
       "lookNowRunning": "Tour d’horizon déjà en cours.",
-      "lookNowPaused": "Activez le CoBot pour faire un tour d’horizon.",
+      "lookNowPaused": "Activez le bot pour faire un tour d’horizon.",
       "lookNowFailed": "Impossible de lancer un tour d’horizon. Réessayez.",
       "newInUpNext": "Nouveautés dans Suggestions : {{count}}"
     },
@@ -6601,14 +6642,12 @@
       "heading": "Connecter un service",
       "connect": "Connecter {{service}}"
     },
-    "workspaces": {
-      "show": "Afficher les espaces de travail de {{name}}",
-      "hide": "Masquer les espaces de travail de {{name}}"
-    },
+    "workspaces": {},
     "groups": {
       "manageMembers": "Gérer les membres",
       "newGroup": "Nouveau groupe",
       "cancel": "Annuler",
+      "back": "Retour",
       "group": "Groupe",
       "groupActions": "Actions du groupe",
       "pendingRequests": "Demandes en attente",
@@ -6640,6 +6679,8 @@
         "needsYouCount_many": "{{count}} ont besoin de vous",
         "workingCount_many": "{{count}} en cours"
       },
+      "closeThread": "Fermer le fil",
+      "closedThreads": "Fils fermés",
       "newThreadTab": "Nouveau fil",
       "newThreadHint": "repart de zéro",
       "newThread": "Nouveau fil dans {{name}}",
@@ -6653,8 +6694,8 @@
       "remoteAsked": "Demande envoyée sur {{computer}}",
       "remoteMayAnswer": "Peut encore répondre sur {{computer}}.",
       "remoteShortened": "Réponse abrégée. La réponse complète est sur {{computer}}.",
-      "needsLocalBot": "Ce groupe a besoin d’au moins un CoBot sur cet ordinateur.",
-      "remoteOnComputer": "Ajoutez ou retirez des CoBots d’autres ordinateurs dans Synapse Lab sur {{host}}.",
+      "needsLocalBot": "Ce groupe a besoin d’au moins un bot sur cet ordinateur.",
+      "remoteOnComputer": "Ajoutez ou retirez des bots d’autres ordinateurs dans Synapse Lab sur {{host}}.",
       "handoffsPaused": "En pause après {{count}} transferts. Répondez pour continuer.",
       "deleteTitle": "Supprimer {{name}} ?",
       "deleteDescription": "Ses CoBots ne sont pas supprimés.",
@@ -6897,7 +6938,7 @@
         "openInBrowser": "Ouvrir dans le navigateur",
         "copyLink": "Copier le lien",
         "copyPath": "Copier le chemin",
-        "fileOutside": "{{path}} n’est pas dans le dossier de ce CoBot",
+        "fileOutside": "{{path}} n’est pas dans le dossier de ce bot",
         "automation": "Automatisation",
         "automationOn": "Réveillera l’agent pour cet élément",
         "watchingPr": "Surveille la PR #{{number}}"
@@ -7111,7 +7152,7 @@
       "fixAskDone": "Les nouvelles conversations démarrent en mode Demander l’approbation.",
       "undo": "Annuler",
       "separateBot": "Un CoBot distinct pour l’équipe dispose de sa propre autorisation, de son propre interrupteur Google et de ses propres outils. Il s’exécute toujours sur {{computer}} en votre nom.",
-      "newBot": "Nouveau CoBot…",
+      "newBot": "Nouveau bot…",
       "whatTheyCanDo": "Ce que {{person}} peut faire",
       "reject": "Refuser",
       "controlBrief": "Ces personnes peuvent agir en votre nom ici.",
@@ -7292,7 +7333,7 @@
       "stepCreate": "Créer le CoBot",
       "stepReply": "Premier message",
       "retryFailed": "Impossible de réessayer. Réessayez dans un instant.",
-      "subtitle": "Votre nouveau CoBot · utilise votre {{agent}}",
+      "subtitle": "Votre nouveau bot · utilise votre {{agent}}",
       "setup": "Configuration",
       "failed": "Impossible de terminer la configuration",
       "tryAgain": "Réessayer",
@@ -7362,7 +7403,7 @@
       "title": "Nom et image",
       "mascot": "Mascotte",
       "choosePhoto": "Choisir dans Photos",
-      "slackToo": "Modifie aussi l’image de votre CoBot dans Slack."
+      "slackToo": "Modifie aussi l’image de votre bot dans Slack."
     },
     "agentSwitch": {
       "title": "Passer {{name}} à {{agent}} ?",
@@ -7468,7 +7509,7 @@
       "signInFailure": {
         "unsupported": "Cette app n’est pas encore prise en charge.",
         "unavailable": "Impossible de joindre cette app. Vérifiez l’adresse, puis réessayez.",
-        "noTool": "Ce CoBot n’a plus cet outil.",
+        "noTool": "Ce bot n’a plus cet outil.",
         "desktopOnly": "Connectez-vous depuis Synapse Lab sur {{host}}.",
         "denied": "L’accès n’a pas été autorisé.",
         "expired": "La connexion a expiré. Réessayez.",
@@ -7492,7 +7533,7 @@
       "noAgents": "Aucun agent ne s’exécute.",
       "oneAgent": "Son agent continue de s’exécuter et travaille pour le CoBot.",
       "agents": "Ses {{n}} agents continuent de s’exécuter et travaillent pour le CoBot.",
-      "newBot": "Nouveau CoBot…",
+      "newBot": "Nouveau bot…",
       "newBotNote": "En configurer un pour cet espace de travail",
       "hasIt": "L’a maintenant",
       "goal": "Que doit-il en faire ?",
@@ -7677,7 +7718,7 @@
       "tidyUpTooManyFiled": "Le dernier rangement a classé plus de {{max}} lignes à la fois, rien n’a donc changé.",
       "tidyUpChanged": "MEMORY.md a changé pendant le dernier rangement, rien n’a donc changé.",
       "tidyUpNotApplied": "Les modifications du dernier rangement n’ont pas pu être enregistrées, rien n’a donc changé.",
-      "toolGone": "Ce CoBot n’a plus cet outil.",
+      "toolGone": "Ce bot n’a plus cet outil.",
       "toolDetailsInvalid": "Les informations de l’outil ne sont pas valides. Vérifiez le nom, l’URL ou l’exécutable et les valeurs.",
       "toolDestinationChanged": "La destination des identifiants a changé. Saisissez à nouveau les valeurs enregistrées ou supprimez leurs lignes.",
       "toolSavedValueGone": "Cette valeur enregistrée n’est plus disponible. Saisissez-la à nouveau ou supprimez sa ligne.",
@@ -7694,7 +7735,7 @@
       "toolClaudePrepareFailed": "Impossible de préparer {{name}} dans Claude Code. Vérifiez la configuration de l’outil.",
       "toolNameTaken": "Ce CoBot a déjà un outil nommé {{name}}.",
       "toolNameTakenByAgent": "Votre {{agent}} a déjà un outil nommé {{name}}, que ce CoBot reçoit aussi. Choisissez un autre nom avec --name.",
-      "toolNameTakenByCodexStdio": "Votre Codex a déjà un outil local nommé {{name}}, donc {{name}} de ce CoBot ne peut pas s’exécuter. Renommez l’outil de ce CoBot.",
+      "toolNameTakenByCodexStdio": "Codex a déjà un outil nommé {{name}}. Renommez l’outil {{name}} de ce bot.",
       "toolNotUpdated": "L’outil n’a pas été mis à jour.",
       "toolSignInAddressIncomplete": "Collez l’adresse complète sur laquelle la page de connexion s’est terminée.",
       "toolSignInAddressWrong": "Ce n’est pas l’adresse sur laquelle cette connexion se termine. Recommencez avec Connecter, connectez-vous, puis collez l’adresse affichée par votre navigateur.",
@@ -7717,9 +7758,9 @@
       "groupChanged": "Le groupe a changé. Rouvrez cette boîte de dialogue et réessayez.",
       "groupReplierGone": "Choisissez un membre actuel dans Réponses du salon.",
       "groupEmptyBeforeThread": "Tous les CoBots ont quitté ce groupe. Ajoutez un CoBot avant de démarrer un fil.",
-      "groupNeedsLocalBot": "Ce groupe a besoin d’au moins un CoBot sur cet ordinateur.",
+      "groupNeedsLocalBot": "Ce groupe a besoin d’au moins un bot sur cet ordinateur.",
       "groupNameTaken": "{{name}} est déjà dans ce groupe. Les membres doivent avoir des noms différents pour que les mentions restent sans ambiguïté.",
-      "groupPostFromHost": "Pour publier dans un groupe avec des CoBots sur d’autres ordinateurs, utilisez {{host}}.",
+      "groupPostFromHost": "Pour publier dans un groupe avec des bots sur d’autres ordinateurs, utilisez {{host}}.",
       "groupPeerTooOld": "Mettez à jour Synapse Lab sur {{host}} pour ajouter ses CoBots à un groupe.",
       "attachmentUnreadable": "Impossible de lire {{name}}.",
       "attachmentTooLarge": "{{name}} dépasse {{maxMb}} Mo.",
@@ -7886,7 +7927,7 @@
       "copyFailed": "Impossible de copier le lien",
       "previewChanged": "L’aperçu a changé. Vérifiez-le avant de publier.",
       "movedHere": "Ce lien a été mis à jour ailleurs.",
-      "shareBot": "Partager le CoBot…",
+      "shareBot": "Partager le bot…",
       "countOf": "{{picked}} sur {{all}}",
       "removeSecret": "Retirez le secret pour publier",
       "title": "Partager le CoBot",
@@ -7973,7 +8014,7 @@
         "prepareAgain": "Ce CoBot a été partagé depuis une autre fenêtre entre-temps. Rouvrez « Partager le CoBot ».",
         "stopped": "Ce lien a été désactivé. Publiez pour créer un nouveau lien.",
         "moved": "Ce lien a été mis à jour ailleurs. Rouvrez « Partager le CoBot » pour le voir.",
-        "unavailable": "Synapse Lab Cloud n’accepte pas encore les partages de CoBots.",
+        "unavailable": "Orca Cloud n’accepte pas encore les partages de bots.",
         "avatarRefused": "Synapse Lab Cloud a refusé l’image du CoBot. Choisissez une autre image, puis réessayez.",
         "tooLarge": "Ce CoBot est trop volumineux pour être partagé. Excluez une partie de la mémoire ou des skills, puis réessayez."
       },
@@ -8108,7 +8149,7 @@
         "slackRefused": "Slack a refusé de configurer l’app.",
         "slackRefusedReason": "Slack a refusé de configurer l’app : {{reason}}",
         "unknownBot": "Synapse Lab Cloud n’a pas encore vu ce CoBot. Réessayez dans une minute.",
-        "wrongWorkspace": "L’app Slack de ce CoBot se trouve dans un autre espace de travail. Retirez-la d’abord de Slack.",
+        "wrongWorkspace": "L’app Slack de ce bot se trouve dans un autre espace de travail. Retirez-la d’abord de Slack.",
         "notInstalled": "Ajoutez d’abord ce CoBot à Slack.",
         "unreachable": "Impossible de joindre Synapse Lab Cloud. Vérifiez votre connexion et réessayez."
       },
@@ -8123,7 +8164,7 @@
         "createShort": "Créer",
         "settingUp": "Configuration de votre app Slack…",
         "readyTitle": "Votre app Slack est prête",
-        "prepare": "Continuez pour configurer l’app Slack de ce CoBot, puis approuvez-la dans Slack.",
+        "prepare": "Continuez pour configurer l’app Slack de ce bot, puis approuvez-la dans Slack.",
         "continue": "Poursuivre la configuration",
         "readyDetail": "Approuvez-la dans Slack pour terminer. Si votre espace de travail exige qu’un administrateur approuve les nouvelles apps, {{name}} le rejoint dès que c’est fait.",
         "approve": "Approuver dans Slack",
@@ -8506,7 +8547,7 @@
       "disconnect": {
         "title": "Déconnecter {{email}} ?",
         "revokeNote": "Les CoBots cessent d’utiliser ce compte ici, et Google révoque l’accès d’Synapse Lab partout où il avait été autorisé.",
-        "removeOneNote": "Les CoBots cessent d’utiliser ce compte ici.",
+        "removeOneNote": "Les bots cessent d’utiliser ce compte ici.",
         "removeNote": "Les CoBots cessent d’utiliser ce compte ici. Les réglages des CoBots sont conservés : Connecter Google le réactive donc.",
         "promotes": "{{email}} devient le compte par défaut.",
         "confirm": "Déconnecter",
@@ -8535,7 +8576,7 @@
     "list": {
       "updateOrcaOn": "Mettre à jour Synapse Lab sur {{host}}",
       "cantReach": "Impossible de joindre {{host}}. Ses CoBots s’afficheront une fois la connexion rétablie.",
-      "noBotsYet": "Aucun CoBot pour l’instant.",
+      "noBotsYet": "Aucun bot pour l’instant.",
       "offline": "Hors ligne",
       "offEnd": "Les CoBots sont désactivés sur {{host}}.",
       "readFailed": "Impossible de charger les CoBots de {{host}}.",

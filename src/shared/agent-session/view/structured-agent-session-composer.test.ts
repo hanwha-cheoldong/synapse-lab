@@ -6,6 +6,7 @@ import { buildNativeChatPickerItems } from '../../native-chat/input/composer/nat
 import { queuedMessageEditAcceptsText } from '../../native-chat/input/queued-messages/queued-message-edit-command'
 import {
   dispatchStructuredAgentSessionComposerCommand,
+  isBareStructuredAgentSessionCompactCommand,
   isStructuredAgentSessionComposerCommand,
   structuredAgentSessionCommandChangesConversation,
   type StructuredAgentSessionComposerOptions
@@ -33,6 +34,15 @@ function makeController(overrides: Partial<StructuredAgentSessionComposerOptions
     }
   }
 }
+
+it('treats only a bare /compact, in any case, as the compaction command', () => {
+  for (const text of ['/compact', '/COMPACT', '/Compact  \n']) {
+    expect(isBareStructuredAgentSessionCompactCommand(text)).toBe(true)
+  }
+  for (const text of [' /compact', '/compact now', '/compacted', 'compact']) {
+    expect(isBareStructuredAgentSessionCompactCommand(text)).toBe(false)
+  }
+})
 
 describe('/new alias for clear', () => {
   it('resolves /new to host clear on antigravity and codex without claiming other agents', async () => {
@@ -144,5 +154,39 @@ describe('/new alias for clear', () => {
       { kind: 'command', token: '/new' },
       { kind: 'skill', token: '/new' }
     ])
+  })
+})
+
+describe('working lock for /model and /effort', () => {
+  it('refuses /model and /effort while agentWorking is true and allows them once false', async () => {
+    for (const command of ['/model', '/effort']) {
+      const invoked: string[] = []
+      const { controller } = makeController({
+        agent: 'claude',
+        agentWorking: true,
+        invokeAction: async (id) => {
+          invoked.push(id)
+          return true
+        }
+      })
+
+      expect(
+        await dispatchStructuredAgentSessionComposerCommand(command, controller)
+      ).toMatchObject({
+        handled: true,
+        accepted: false,
+        refusedWhile: 'working',
+        errorCode: 'lockedWhileWorking'
+      })
+      expect(invoked).toEqual([])
+
+      expect(
+        await dispatchStructuredAgentSessionComposerCommand(command, {
+          ...controller,
+          agentWorking: false
+        })
+      ).toEqual({ handled: true, accepted: true, error: null })
+      expect(invoked).toEqual([command.slice(1)])
+    }
   })
 })
