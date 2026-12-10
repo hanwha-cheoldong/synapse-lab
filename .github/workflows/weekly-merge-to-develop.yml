@@ -163,7 +163,7 @@ jobs:
                 return
               }
               if (pr.mergeable === false || pr.mergeable_state === 'dirty') {
-                await failWithoutMerg(`Merge conflict detected (mergeable_state=${pr.mergeable_state}).`)
+                await failWithoutMerging(`Merge conflict detected (mergeable_state=${pr.mergeable_state}).`)
                 return
               }
 
@@ -188,14 +188,14 @@ jobs:
               const pullRequestReviews = reviewData?.repository?.pullRequest
               const reviewDecision = pullRequestReviews?.reviewDecision
               if (reviewDecision === 'CHANGES_REQUESTED') {
-                await failWithoutMerg('PR has unresolved requested changes (reviewDecision=CHANGES_REQUESTED).')
+                await failWithoutMerging('PR has unresolved requested changes (reviewDecision=CHANGES_REQUESTED).')
                 return
               }
               const changeRequesters = (pullRequestReviews?.latestOpinionatedReviews?.nodes ?? [])
                 .filter(review => review?.state === 'CHANGES_REQUESTED')
                 .map(review => review?.author?.login ?? 'unknown')
               if (changeRequesters.length > 0) {
-                await failWithoutMerg(
+                await failWithoutMerging(
                   `PR has unresolved requested changes from: ${changeRequesters.join(', ')}.`
                 )
                 return
@@ -215,7 +215,7 @@ jobs:
               )
               if (failedRuns.length > 0) {
                 const summary = failedRuns.map(run => `${run.name} (${run.conclusion})`).join(', ')
-                await failWithoutMerg(`Required or triggered check(s) failed: ${summary}`)
+                await failWithoutMerging(`Required or triggered check(s) failed: ${summary}`)
                 return
               }
 
@@ -225,7 +225,7 @@ jobs:
                 ref: headSha
               })
               if (combinedStatus.state === 'failure' || combinedStatus.state === 'error') {
-                await failWithoutMerg(`Commit status check failed (state=${combinedStatus.state}).`)
+                await failWithoutMerging(`Commit status check failed (state=${combinedStatus.state}).`)
                 return
               }
 
@@ -255,4 +255,4 @@ jobs:
               await new Promise(resolve => setTimeout(resolve, 30_000))
             }
 
-            await failWithoutMerg('Timed out waiting for PR checks or mergeability status to settle.')
+            await failWithoutMerging('Timed out waiting for PR checks or mergeability status to settle.')

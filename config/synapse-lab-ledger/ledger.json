@@ -1,0 +1,476 @@
+{
+  "note": "Synapse Lab features that upstream orca merges must not drop. Human-readable table: docs/SYNAPSE_LAB_FEATURE_LEDGER.md. Check types: file-exists, contains (exact text), json-value (dotted path).",
+  "features": [
+    {
+      "id": "A1",
+      "area": "A",
+      "title": "완료/취소 강조 표시",
+      "issues": [231],
+      "prs": [232],
+      "files": [
+        "src/renderer/src/components/bots/BotChatCompletionMark.tsx",
+        "src/renderer/src/components/bots/BotChatTreeGroup.tsx",
+        "src/shared/bots/bot-chat-completion.ts"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/bots/BotChatCompletionMark.tsx"
+        },
+        { "type": "file-exists", "file": "src/shared/bots/bot-chat-completion.ts" },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/bots/BotChatTreeGroup.tsx",
+          "text": "<BotChatCompletionMark completion={completion} />"
+        }
+      ],
+      "tests": ["src/shared/bots/bot-chat-completion.test.ts"]
+    },
+    {
+      "id": "A2",
+      "area": "A",
+      "title": "Needs you 카드 상태 반영",
+      "issues": [233],
+      "prs": [234],
+      "files": [
+        "src/renderer/src/components/native-chat/bot-items/NativeChatBotNeedsYouCard.tsx",
+        "src/renderer/src/components/native-chat/bot-items/bot-item-live-status.ts"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/native-chat/bot-items/bot-item-live-status.ts"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/native-chat/bot-items/NativeChatBotNeedsYouCard.tsx",
+          "text": "useBotItemLiveStatus"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "A3",
+      "area": "A",
+      "title": "코봇(CoBots) 라벨",
+      "issues": [],
+      "prs": [216],
+      "files": ["src/renderer/src/i18n/locales/ko.json"],
+      "checks": [
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/ko.json",
+          "path": "settings.bots.title",
+          "value": "코봇"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "A4",
+      "area": "A",
+      "title": "사용 불가 서비스 연동 단계 숨김",
+      "issues": [225],
+      "prs": [228],
+      "files": ["src/shared/feature-education/explore/feature-wall-setup-steps.ts"],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/shared/feature-education/explore/feature-wall-setup-steps.ts",
+          "text": "FeatureWallSetupHiddenStepId = 'task-sources'"
+        }
+      ],
+      "tests": ["src/shared/feature-education/explore/feature-wall-setup-steps.test.ts"]
+    },
+    {
+      "id": "A5",
+      "area": "A",
+      "title": "계정·클라우드 UI 기능 게이트",
+      "issues": [191],
+      "prs": [204],
+      "files": [
+        "src/shared/feature-gates/synapse-account-ui.ts",
+        "src/renderer/src/components/app-rail/AppRailAccountMenu.tsx",
+        "src/renderer/src/app-shell/root-surfaces/AppNotificationCards.tsx",
+        "src/renderer/src/components/settings/bots/BotConnectorsSection.tsx"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/shared/feature-gates/synapse-account-ui.ts",
+          "text": "SYNAPSE_CLOUD_UI_ENABLED"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/app-rail/AppRailAccountMenu.tsx",
+          "text": "isSynapseCloudUiEnabled"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/app-shell/root-surfaces/AppNotificationCards.tsx",
+          "text": "isSynapseCloudUiEnabled"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/settings/bots/BotConnectorsSection.tsx",
+          "text": "isSynapseCloudUiEnabled"
+        }
+      ],
+      "tests": ["src/renderer/src/components/bots/team-sharing-hidden.test.tsx"]
+    },
+    {
+      "id": "A6",
+      "area": "A",
+      "title": "워크스페이스 삭제 옵션 기본값 켜짐·문구",
+      "issues": [],
+      "prs": [227],
+      "files": [
+        "src/renderer/src/components/settings/agents/behavior/DeleteAgentHistoryWithWorkspaceSetting.tsx",
+        "src/main/persistence/loading-store/profile-loading/new-profile-cohort-seeds.ts"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/settings/agents/behavior/DeleteAgentHistoryWithWorkspaceSetting.tsx"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/main/persistence/loading-store/profile-loading/new-profile-cohort-seeds.ts"
+        }
+      ],
+      "tests": [
+        "src/main/persistence/existing-profile-default-cohorts.test.ts",
+        "src/main/persistence/floating-workspace-default-cohort.test.ts"
+      ]
+    },
+    {
+      "id": "A7",
+      "area": "A",
+      "title": "프로젝트 없는 자동화 대상 재지정",
+      "issues": [],
+      "prs": [206],
+      "files": [
+        "src/renderer/src/components/automations/hosts/automation-captured-owner.ts",
+        "src/renderer/src/components/automations/details/AutomationDetail.tsx"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/automations/hosts/automation-captured-owner.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/automations/details/AutomationDetail.tsx"
+        }
+      ],
+      "tests": ["src/renderer/src/components/automations/hosts/automation-captured-owner.test.ts"]
+    },
+    {
+      "id": "A8",
+      "area": "A",
+      "title": "업데이트 화면 Synapse Lab 버전 병기",
+      "issues": [152],
+      "prs": [156],
+      "files": [
+        "src/renderer/src/components/settings/updates/synapse-lab-version-display.test.tsx",
+        "config/scripts/static-analysis/ratchets/source-budget/check-synapse-lab-version-display-ratchet.mjs"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "config/scripts/static-analysis/ratchets/source-budget/check-synapse-lab-version-display-ratchet.mjs"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/maintenance/update-card/RequiredUpdateRestartContent.tsx"
+        }
+      ],
+      "tests": ["src/renderer/src/components/settings/updates/synapse-lab-version-display.test.tsx"]
+    },
+    {
+      "id": "A9",
+      "area": "A",
+      "title": "트레이 아이콘·문구",
+      "issues": [176],
+      "prs": [177, 180],
+      "files": [
+        "src/main/tray/system-tray.ts",
+        "src/main/tray/tray-dev-badge.ts",
+        "resources/tray/orca-menu-barTemplate.png"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/main/tray/system-tray.ts",
+          "text": "Synapse Lab - activity waiting"
+        },
+        { "type": "file-exists", "file": "src/main/tray/tray-dev-badge.ts" },
+        { "type": "file-exists", "file": "resources/tray/orca-menu-barTemplate.png" }
+      ],
+      "tests": []
+    },
+    {
+      "id": "B1",
+      "area": "B",
+      "title": "아이콘·로고 교체",
+      "issues": [160],
+      "prs": [167],
+      "files": ["resources/tray/orca-menu-barTemplate.png"],
+      "checks": [{ "type": "file-exists", "file": "resources/icon-source/generate.sh" }],
+      "tests": []
+    },
+    {
+      "id": "B2",
+      "area": "B",
+      "title": "리브랜딩 명령어·설정·식별자·워크플로",
+      "issues": [],
+      "prs": [168, 169, 171, 172, 173, 184],
+      "files": [
+        "package.json",
+        "config/electron-builder.config.cjs",
+        "src/shared/updater/release-channel.ts"
+      ],
+      "checks": [
+        { "type": "json-value", "file": "package.json", "path": "name", "value": "synapse-lab" },
+        {
+          "type": "json-value",
+          "file": "package.json",
+          "path": "productName",
+          "value": "Synapse Lab"
+        },
+        {
+          "type": "json-value",
+          "file": "package.json",
+          "path": "homepage",
+          "value": "https://github.com/hanwha-cheoldong/synapse-lab"
+        },
+        {
+          "type": "contains",
+          "file": "config/electron-builder.config.cjs",
+          "text": "productName: 'Synapse Lab'"
+        }
+      ],
+      "tests": [],
+      "also": "check-synapse-lab-brand-ratchet.mjs가 나머지 식별자·repo slug·푸시 origin을 이미 점검"
+    },
+    {
+      "id": "B3",
+      "area": "B",
+      "title": "모바일 식별자·푸시 계약·로케일",
+      "issues": [],
+      "prs": [175],
+      "files": ["src/main/runtime/push/push-gateway-origin.ts"],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/main/runtime/push/push-gateway-origin.ts",
+          "text": "https://push.synapse-lab.dev"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "B4",
+      "area": "B",
+      "title": "i18n 사용자 문구 Synapse Lab 리브랜딩",
+      "issues": [159],
+      "prs": [166],
+      "files": ["src/renderer/src/i18n/locales/en.json", "src/renderer/src/i18n/locales/ko.json"],
+      "checks": [
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/ko.json",
+          "path": "bots.palette.section",
+          "value": "코봇"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "B5",
+      "area": "B",
+      "title": "신규 Orca 문자열 → Synapse Lab 치환 (화면 문구에 Orca 금지)",
+      "issues": [240],
+      "prs": [],
+      "files": ["config/synapse-lab-ledger/orca-string-allowlist.json"],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "config/scripts/static-analysis/ratchets/source-budget/check-synapse-lab-new-orca-strings-ratchet.mjs"
+        }
+      ],
+      "tests": [],
+      "also": "PR의 추가 줄만 검사(증가분). 허용 목록은 사유가 있는 항목만"
+    },
+    {
+      "id": "C1",
+      "area": "C",
+      "title": "선택지 버튼 규칙",
+      "issues": [217, 93, 183],
+      "prs": [219, 194, 183],
+      "files": ["src/main/bots/bot-template-product-planning-files.ts"],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-product-planning-files.ts",
+          "text": "with clickable choice buttons (`ask_question`)"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "C2",
+      "area": "C",
+      "title": "스크린샷 규칙",
+      "issues": [229],
+      "prs": [230],
+      "files": ["src/shared/bots/screenshot-evidence-rules.ts"],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/shared/bots/screenshot-evidence-rules.ts",
+          "text": "include screenshots in its acceptance criteria"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/screenshot-evidence-rules.ts",
+          "text": "capture screenshots whenever possible"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "C3",
+      "area": "C",
+      "title": "한국어 기본 규칙",
+      "issues": [],
+      "prs": [222],
+      "unconfirmed": "PR 번호는 제목 검색으로 찾음, 소유자 확인 필요",
+      "files": ["src/shared/bots/template-bot-language-rules.ts"],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/shared/bots/template-bot-language-rules.ts",
+          "text": "Talk with your owner in Korean by default"
+        }
+      ],
+      "tests": ["src/main/bots/bot-home.test.ts"]
+    },
+    {
+      "id": "C4",
+      "area": "C",
+      "title": "GitHub 커넥터 미사용",
+      "issues": [212],
+      "prs": [223, 214],
+      "files": ["src/main/bots/bot-preamble.ts", "src/shared/bots/bot-connectors-view.ts"],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-preamble.ts",
+          "text": "GitHub has no connector here"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "C5",
+      "area": "C",
+      "title": "기획 봇 연락 순서",
+      "issues": [208],
+      "prs": [224, 210],
+      "files": [
+        "src/shared/bots/electron-dev-soul-rules.ts",
+        "src/main/bots/bot-template-android-files.ts",
+        "src/main/bots/bot-template-ios-files.ts",
+        "src/main/bots/bot-template-mobile-web-files.ts"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/shared/bots/electron-dev-soul-rules.ts",
+          "text": "Contact the planning bot in this order"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "C6",
+      "area": "C",
+      "title": "--ask/--option 규칙",
+      "issues": [200],
+      "prs": [201],
+      "files": ["src/main/bots/bot-template-product-planning-files.ts"],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-product-planning-files.ts",
+          "text": "always include `--ask '<question?>'`"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "C7",
+      "area": "C",
+      "title": "토큰·쿼터 절약 규칙",
+      "issues": [193],
+      "prs": [199, 209],
+      "unconfirmed": "PR 번호는 제목 검색으로 찾음, 소유자 확인 필요",
+      "files": ["src/shared/bots/dev-bot-token-quota-rules.ts"],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/shared/bots/dev-bot-token-quota-rules.ts",
+          "text": "inspect or summarize only failures, key errors, and stack traces"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/dev-bot-token-quota-rules.ts",
+          "text": "keep standing rule files concise (within 50-100 lines)"
+        }
+      ],
+      "tests": ["src/main/bots/bot-template-soul-extras.test.ts"]
+    },
+    {
+      "id": "C8",
+      "area": "C",
+      "title": "Synapse Lab 템플릿 카테고리",
+      "issues": [181],
+      "prs": [185],
+      "unconfirmed": "소유자 목록의 PR #185와 일치하나 확인 필요",
+      "files": [
+        "src/shared/bots/bot-template-catalog/synapse-lab.ts",
+        "src/shared/bots/bot-templates.ts"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
+          "text": "category: 'synapse-lab'"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-templates.ts",
+          "text": "BOT_TEMPLATES_SYNAPSE_LAB"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "C9",
+      "area": "C",
+      "title": "개발 봇 PR 보고·기획 봇 병합 질문",
+      "issues": [236],
+      "prs": [239],
+      "files": ["src/shared/bots/pr-open-report-rules.ts"],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/shared/bots/pr-open-report-rules.ts",
+          "text": "Never merge without my owner’s answer"
+        }
+      ],
+      "tests": ["src/main/bots/bot-preamble.test.ts"]
+    }
+  ]
+}
