@@ -28,15 +28,14 @@ import {
   gitUrlPluginPublisher,
   localPluginPublisher
 } from '../../../shared/plugins/installation/plugin-publisher-derivation'
-import {
-  isSameGitRepository,
-  splitQualifiedPluginKey
-} from '../../../shared/plugins/catalog/plugin-marketplace'
-import { declaredPublisher, missingPluginManifestMessage } from '../artifacts/plugin-manifest-file'
-export { declaredPublisher }
+import { isSameGitRepository } from '../../../shared/plugins/catalog/plugin-marketplace'
 import { pluginCatalogTakeoverError, type RegisteredCatalogs } from './plugin-catalog-install-guard'
+import { missingPluginManifestMessage } from '../artifacts/plugin-manifest-file'
+import { declaredPublisher, installedPublisherFor } from './plugin-install-publisher'
 
 export type { PluginInstallResult } from './plugin-install-staging'
+export { declaredPublisher, installedPublisherFor } from './plugin-install-publisher'
+
 export { removeInstalledPlugin, retireBundledPlugin } from './plugin-removal'
 export {
   PLUGIN_LOCKFILE_MAX_BYTES,
@@ -174,6 +173,11 @@ export async function installPluginFromMarketplace(input: {
   requireInstalled?: boolean
   requireMissing?: boolean
   expectedInstalledContentHash?: string
+  /**
+   * Runs inside the serialized install queue only after guards/checkout/validation pass, before
+   * publish. Must not wait on the plugin service queue: an uninstall holds it while waiting here.
+   */
+  beforePublish?: (priorEntry: PluginLockEntry | null) => Promise<void>
 }): Promise<PluginInstallResult> {
   const source = pluginInstallSourceSchema.parse({
     kind: 'marketplace',
@@ -186,6 +190,7 @@ export async function installPluginFromMarketplace(input: {
   if (!PLUGIN_COMMIT_PATTERN.test(input.expectedResolvedCommit)) {
     return { ok: false, error: 'invalid previewed plugin commit' }
   }
+  const { beforePublish } = input
   return serializePluginMutation(input.pluginsDir, async () => {
     const entry = (await readPluginLockfile(input.pluginsDir)).plugins[input.expectedPluginKey]
     if (input.requireMissing && entry) {
@@ -232,7 +237,8 @@ export async function installPluginFromMarketplace(input: {
         identity: { pluginKey: input.expectedPluginKey },
         ...(input.release ? { release: input.release } : {}),
         blockedPluginReason: input.blockedPluginReason,
-        manifestError: input.manifestError
+        manifestError: input.manifestError,
+        ...(beforePublish ? { beforePublish: () => beforePublish(entry ?? null) } : {})
       })
     } catch (error) {
       return { ok: false, error: error instanceof Error ? error.message : String(error) }
@@ -298,14 +304,4 @@ export async function rollbackInstalledPlugin(input: {
       resolvedCommit: provenance.resolvedCommit
     }
   })
-}
-
-/** Publisher of an existing install from the same source, so reinstalling keeps its key. */
-export async function installedPublisherFor(
-  pluginsDir: string,
-  sameSource: (source: PluginLockEntry['source']) => boolean
-): Promise<string | null> {
-  const entries = Object.values((await readPluginLockfile(pluginsDir)).plugins)
-  const entry = entries.find((candidate) => sameSource(candidate.source))
-  return entry ? (splitQualifiedPluginKey(entry.pluginKey)?.publisher ?? null) : null
 }

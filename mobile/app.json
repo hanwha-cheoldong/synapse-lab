@@ -91,7 +91,7 @@
         "android.permission.USE_FINGERPRINT"
       ],
       "package": "com.hanwha.synapselab.mobile",
-      "versionCode": 37,
+      "versionCode": 40,
       "googleServicesFile": "./google-services.json"
     },
     "plugins": [

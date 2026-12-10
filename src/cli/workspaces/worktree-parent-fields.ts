@@ -4,6 +4,7 @@ import type {
   CrossStoreInferredSource,
   CrossStoreParentRef
 } from '../../shared/worktree/lineage-types'
+import type { WorkspaceBotOwner } from '../../shared/worktree/types'
 import {
   assertFolderParentSetSupported,
   supportsCrossStoreLineage
@@ -134,7 +135,12 @@ async function inferCallerCrossStoreParent(
     }
     const resolved = (
       await local.call<
-        { parent: CrossStoreParentRef; source: CrossStoreInferredSource } | { reason: string }
+        | {
+            parent: CrossStoreParentRef
+            source: CrossStoreInferredSource
+            botOwner?: WorkspaceBotOwner
+          }
+        | { reason: string }
       >(
         'worktree.resolveCallerParent',
         {
@@ -148,7 +154,11 @@ async function inferCallerCrossStoreParent(
     if ('reason' in resolved) {
       return notNested(resolved.reason)
     }
-    return { crossStoreParent: resolved.parent, crossStoreParentInferredFrom: resolved.source }
+    return {
+      crossStoreParent: resolved.parent,
+      crossStoreParentInferredFrom: resolved.source,
+      ...(resolved.botOwner ? { botOwner: resolved.botOwner } : {})
+    }
   } catch (error) {
     return notNested(error instanceof Error ? error.message : String(error))
   }

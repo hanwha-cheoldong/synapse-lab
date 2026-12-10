@@ -13,7 +13,7 @@ import {
 } from '../../../../shared/execution-host/execution-host'
 import type { RemoveWorktreeResult } from '../../../../shared/worktree/create-types'
 import { readWorktreeMetaForRepo } from '../../../persistence/host-qualified-worktree-meta'
-import { getEffectiveHooks } from '../../../workspace-hooks/hooks'
+import { hasEffectiveArchiveScriptAsync } from '../../../workspace-hooks/archive-hook-config-lookup'
 import { blockedWslDistroForPath } from '../../../wsl/filesystem/wsl-unc-access-gate'
 import { getLocalProjectWorktreeGitOptions } from '../../../workspaces/execution-host/project-runtime-git-options'
 import {
@@ -29,6 +29,7 @@ import { isFolderRepo } from '../../../../shared/repository/repo-kind'
 import { getRuntimeFolderWorkspaceRootId } from '../catalog/runtime-folder-workspace'
 import { killAllProcessesForWorktree } from './lazy-worktree-teardown'
 import { teardownFolderWorkspacePtys } from './folder-workspace-pty-teardown'
+import { assertRuntimeWorktreeRemovalTargetUnchanged } from './runtime-worktree-removal-target'
 import { teardownStops } from './owned-session-teardown-policy'
 
 type WorkspaceRegistrationRemovalRuntime = WorktreeTeardownRuntime &
@@ -66,6 +67,7 @@ export async function removeOrphanOrFolderWorktree({
   archive: { runHooks: boolean; allowFailedArchiveHook: boolean }
 }): Promise<(RemoveWorktreeResult & { warning?: string }) | undefined> {
   if (!repo) {
+    await assertRuntimeWorktreeRemovalTargetUnchanged(store, removalTarget)
     const orphanHost = parseExecutionHostId(store.getWorktreeMeta(removalTarget.id)?.hostId)
     if (cleanupHostId && orphanHost?.id !== cleanupHostId) {
       throw new Error(
@@ -126,6 +128,7 @@ export async function removeOrphanOrFolderWorktree({
   if (!isFolderRepo(repo)) {
     return undefined
   }
+  await assertRuntimeWorktreeRemovalTargetUnchanged(store, removalTarget)
   if (removalTarget.id === getRuntimeFolderWorkspaceRootId(repo)) {
     throw new Error('Cannot delete the project root workspace. Remove the folder project instead.')
   }
@@ -153,8 +156,9 @@ export async function removeOrphanOrFolderWorktree({
   const archiveSkipped =
     !archive.runHooks &&
     isRepoOnCatalogHost(repo) &&
-    !(await blockedWslDistroForPath(repo.path)) &&
-    Boolean(getEffectiveHooks(repo)?.scripts.archive)
+    (await hasEffectiveArchiveScriptAsync(repo, undefined, {
+      canReadFilesystem: async () => !(await blockedWslDistroForPath(repo.path))
+    }))
   // Use the resolved SSH owner, including executionHostId-only rows; runtime-nested targets belong to that environment's namespace.
   const folderHost = parseExecutionHostId(removalHostId)
   const folderConnectionId = folderHost?.kind === 'ssh' ? folderHost.targetId : null
@@ -187,6 +191,7 @@ export async function removeOrphanOrFolderWorktree({
       ...(archiveHookOverride ? { archiveHookOverride } : {}),
       ...(archiveSkipped
         ? {
+            archiveHookSkipped: { reason: 'skipped' as const },
             warning: `${(await findWorkspaceConfigFile(repo.path))?.fileName ?? PREFERRED_REPO_CONFIG_FILE_NAME} archive hook skipped for this folder workspace; pass --run-hooks to run it.`
           }
         : {})

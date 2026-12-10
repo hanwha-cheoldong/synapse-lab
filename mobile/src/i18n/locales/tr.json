@@ -37,7 +37,12 @@
       "usageSignInLabel": "Oturum kapalı"
     },
     "usage": {
-      "percentLeft": "%{{value}} kaldı"
+      "percentLeft": "%{{value}} kaldı",
+      "balance": "Bakiye",
+      "balanceBreakdown": "Yüklenen: {{toppedUp}} · Verilen: {{granted}}",
+      "currencyBalance": "Bakiye ({{currency}})",
+      "insufficientBalance": "API çağrıları için bakiye yetersiz",
+      "noBalanceReported": "Bakiye bildirilmedi"
     },
     "hostSignIn": {
       "errors": {
@@ -432,6 +437,8 @@
       "moreActions": "Diğer işlemler"
     },
     "messageActionsSheet": {
+      "editAndResend": "Düzenle ve tekrar gönder",
+      "copyAndStartNewChat": "Kopyala, yeni sohbet aç",
       "clipboardRejected": "Metin panoya kopyalanamadı.",
       "copyFailed": "Kopyalanamadı",
       "copyMessage": "Mesajı kopyala",
@@ -858,7 +865,17 @@
       "textAttachment": "Metin eki",
       "byteSize": "{{size}} bayt",
       "saveUpdate": "Kaydetme özelliği bir telefon güncellemesiyle kullanılabilecek.",
-      "fullCopySaveUpdate": "Bu ek için Tümünü Kopyala ve Kaydet özellikleri bir telefon güncellemesiyle kullanılabilecek."
+      "fullCopySaveUpdate": "Bu ek için Tümünü Kopyala ve Kaydet özellikleri bir telefon güncellemesiyle kullanılabilecek.",
+      "hostUpdateFeature": "Metin ekleri daha yeni bir sürüm gerektirir."
+    },
+    "newChat": {
+      "busy": "Başka bir sohbet veya terminal açılıyor. Biraz bekleyip {{agent}} ile sohbet başlatmayı tekrar deneyin.",
+      "fullMessageUnavailable": "Mesajın tamamı yüklenemedi.",
+      "imageCopyFailed": "Bu mesajdaki görsel kopyalanamadı.",
+      "imagesNotCopied": "Bazı görseller yeni sohbete kopyalanamadı.",
+      "terminalImagesNotCopied": "Görseller terminale kopyalanamadı.",
+      "draftAdded": "Mesaj yeni sohbete eklendi.",
+      "draftNotAdded": "Yeni sohbetin giriş alanı zaten dolu. Mesaj eklenmedi."
     },
     "hostOutage": {
       "offlineAsOf": "{{host}} çevrimdışı · {{time}} itibarıyla",
@@ -1509,6 +1526,7 @@
     "dictationSetupSheet": {
       "description": "Bir model indirin veya seçin ve eşleştirilmiş bilgisayarda sesli yazmayı etkinleştirin — tümünü buradan yapabilirsiniz.",
       "download": "İndir",
+      "hostUpdateFeature": "Sesli yazma daha yeni bir sürüm gerektirir.",
       "downloadFailed": "İndirme tamamlanamadı",
       "downloadModel": "{{model}} modelini indir",
       "enabled": "Sesli yazma etkin",
@@ -1744,6 +1762,7 @@
       "openGitHubReleases": "GitHub Releases Sayfasını Aç",
       "refreshRecoveryNote": "Bu mesaj görünmeye devam ederse bu sunucuyu kaldırıp yeniden eşleştirin.",
       "refreshWorkspaceBody": "Bu sunucu için önbelleğe alınan çalışma alanı, sunucunun beklediğinden daha eski. Güncel sürümü indirmek için bu sunucuya yeniden bağlanın.",
+      "desktopUpdateFeature": "Bu telefon için bilgisayarda daha yeni bir Synapse Lab sürümü gerekiyor. Orada Synapse Lab’yı açın ve güncellemeleri kontrol edin.",
       "refreshWorkspaceTitle": "Mobil çalışma alanını yenileyin",
       "updateMobileTitle": "Synapse Lab Mobile'ı güncelleyin",
       "updateRecoveryNote": "Zaten güncellediniz mi? Sunucular bölümüne dönüp bağlantıyı yenileyin. Bu mesaj görünmeye devam ederse bu sunucuyu kaldırıp yeniden eşleştirin.",
@@ -1904,7 +1923,16 @@
       "label": "Mermaid diyagramı"
     },
     "native-chat": {
+      "slashCommandDescriptions": {
+        "newChat": "Yeni bir sohbet başlat",
+        "compactContext": "Sohbet bağlamını sıkıştır",
+        "mcpManage": "MCP sunucularını yönet",
+        "model": "Modeli seç",
+        "effort": "Akıl yürütme düzeyini seç",
+        "planSwitch": "Plan moduna geç"
+      },
       "composer": {
+        "clearDescription": "Konuşma bağlamını temizle",
         "planMode": "Plan",
         "exitPlanMode": "Plan modundan çık",
         "pastedTextLabel": "Yapıştırılan metin",
@@ -2239,6 +2267,7 @@
     "setup": {
       "alreadyActive": "Dikte şu anda bilgisayarda veya başka bir telefonda kullanılıyor. Aynı anda birden fazla cihazdan dikte etmek için bilgisayardaki Synapse Lab'yı güncelleyin.",
       "cloudModelNeedsKey": "OpenAI anahtarı gerekli",
+      "inUseNeedsUpdate": "Dikte şu anda başka bir cihazda kullanılıyor. Her iki cihazdan da dikte etmek için {{update}}.",
       "deleteFailed": "Model silinemedi",
       "desktopUpdateRequired": "Mobil ses ayarlarını kullanmak için eşleştirilmiş bilgisayardaki Synapse Lab uygulamasını güncelleyin.",
       "downloadFailed": "İndirme başlatılamadı",
@@ -2683,6 +2712,12 @@
       "terminals_other": "{{count}} terminal",
       "upToDate": "Güncel",
       "alreadyCurrent": "Orca güncel",
+      "serverUpdateAnyway": "{{server}} yine de güncellensin mi?",
+      "updateAnyway": "Yine de güncelle",
+      "notNow": "Şimdi değil",
+      "updateAnywayUncounted": "Synapse Lab bu sunucudaki terminalleri sayamadı. Güncelleme yalnızca sunucuda terminal arka plan hizmeti çalışmıyorsa sürer. Synapse Lab sunucusunun doğrudan çalıştırdığı terminaller kapanır.",
+      "updateAnywayCounted": "Bu sunucuda terminaller çalışıyor. Güncelleme boyunca çalışmaya devam ederler ve Synapse Lab sunucusu yeniden başladığında bölmeleri yeniden bağlanır.",
+      "serverUpdatedTo": "{{server}}, {{version}} sürümüne güncellendi",
       "updateComputerFirst": "Önce {{computer}} bilgisayarını güncelleyin"
     },
     "updateNotice": {
@@ -3419,6 +3454,8 @@
       "accountSwitchInProgress": "Bu ana makinede {{agent}} yapılandırması değiştiriliyor. İşlem tamamlandıktan sonra yeniden deneyin.",
       "agentCommandNotRunnable": "Ayarlar → Ajanlar bölümündeki {{agent}} Komut ayarı, Synapse Lab'nın bulabileceği bir program yolu veya adı olmalı; argüman ya da değişken içermemelidir. Değiştirin veya sıfırlayın.",
       "agentCommandFailed": "Ayarlar → Ajanlar bölümündeki {{agent}} Komut ayarı {{agent}} uygulamasını başlatmadı: {{detail}}. Değiştirin veya sıfırlayın.",
+      "antigravityAccountTypeUnsupported": "Antigravity seçilen hesap türünü desteklemiyor. Antigravity'yi güncelleyin veya Ayarlar bölümünde hesap türünü değiştirin.",
+      "antigravityCloudProjectMissing": "Google Agent Platform için bir Google Cloud projesi gerekir. `gcloud config set project <id>` komutunu çalıştırın veya Ayarlar bölümünde bir proje girin.",
       "agentCommandNotSignedIn": "Bu sohbetin çalıştığı bilgisayarda `{{loginCommand}}` komutuyla {{agent}} oturumu açın.",
       "agentNotSignedIn": "{{agent}} oturumu açın.",
       "agentStarting": "Ajan hâlâ başlatılıyor.",
@@ -3468,7 +3505,6 @@
       "compactionFailed": "Bağlam sıkıştırılamadı.",
       "compactionFailedQuoted": "Bağlam sıkıştırılamadı: {{detail}}.",
       "compactionUnconfirmed": "Bağlam sıkıştırma işleminin tamamlandığı doğrulanamadı.",
-      "conversationOpenElsewhere": "Codex bu sohbeti hâlâ açık tutuyor. Biraz sonra yeniden deneyin veya diğer Codex terminallerini kapatın.",
       "conversationOpenInTerminal": "{{agent}} bu sohbeti zaten başka bir terminalde yürütüyor. Burada devam etmek için o terminalde {{agent}} uygulamasından çıkın veya terminali kapatın.",
       "couldNotRestart": "{{agent}} yeniden başlatılamadı.",
       "couldNotStart": "{{agent}} başlatılamadı.",
@@ -3844,7 +3880,9 @@
     "useCloseActions": {
       "closeFailed": "Sekme kapatılamadı. Tekrar deneyin.",
       "closeFailedDesktopNotReady": "Sekme kapatılamadı. Synapse Lab bilgisayarınızda hâlâ yükleniyor. Birazdan tekrar deneyin.",
-      "chatNameEmpty": "Sohbet adı boş olamaz"
+      "chatNameEmpty": "Sohbet adı boş olamaz",
+      "chatRenameChangedElsewhere": "Sohbet başka bir yerde yeniden adlandırıldı.",
+      "chatRenameNotConfirmed": "Tekrar deneyin."
     },
     "useContentCreateActions": {
       "browserCommandFailed": "Tarayıcı komutu çalıştırılamadı",
@@ -4380,7 +4418,8 @@
       "model": "Model",
       "runsOn": "{{name}} üzerinde çalışır",
       "dictationOffFooter": "Sohbetlerde ve terminallerde yazmak yerine konuşun.",
-      "swipeToDelete": "İndirilen modeli silmek için sola kaydırın."
+      "swipeToDelete": "İndirilen modeli silmek için sola kaydırın.",
+      "hostUpdateFeature": "Ses ayarları daha yeni bir sürüm gerektirir."
     },
     "voiceTranscribeOn": {
       "heading": "Yazıya dökme yeri",
@@ -4886,6 +4925,7 @@
       "planModelWithoutThinking": "“{{model}}” modeli düşünme çabası düzeyini desteklemiyor.",
       "planThinkingLevelInvalid": "“{{level}}” düşünme düzeyi {{model}} için geçerli değil.",
       "commandTemplateEmptyDictationCleanup": "Dikte düzeltmesi için komut şablonu boş.",
+      "claudeCliCannotRunToolFree": "Claude Code'un güncellenmesi gerekiyor.",
       "dictationCleanupAgentUnsupported": "Yapay zekâ ile düzeltme için Ayarlar -> Ses -> Düzeltme bölümünde desteklenen bir ajan seçin. Desteklenen ajanlar: {{agents}} veya Özel komut.",
       "agentCannotGenerateDictationCleanup": "“{{agent}}” ajanı dikte düzeltmesini desteklemiyor. Desteklenen ajanlar: {{agents}} veya Özel komut.",
       "promptTooLargeForArgument": "{{label}} istemi tek bir komut satırı argümanı olarak iletilemeyecek kadar büyük. Daha az değişikliği stage'e ekleyip yeniden deneyin.",
@@ -5636,7 +5676,8 @@
       "updateMessage": "Bu ekran için telefonunuzda veya {{host}} üzerinde daha yeni bir Synapse Lab sürümü gerekiyor.",
       "updateMessageNoHost": "Bu ekran için daha yeni bir Synapse Lab sürümü gerekiyor.",
       "serverTitle": "Bu sunucuya ulaşılamıyor",
-      "serverMessage": "Telefonunuz bu çalışma alanının sunucusuna {{host}} üzerinden ulaşamıyor."
+      "serverMessage": "Telefonunuz bu çalışma alanının sunucusuna {{host}} üzerinden ulaşamıyor.",
+      "updateFeature": "Bu ekran daha yeni bir sürüm gerektirir."
     },
     "downloadProgress": {
       "megabytes": "{{received}} / {{total}} MB"
@@ -5932,7 +5973,7 @@
     "wontFire": "Çalışmayacak: {{connectors}} bağlayıcısı gerekiyor",
     "botTarget": {
       "fieldLabel": "CoBot veya proje",
-      "option": "CoBot · {{name}}",
+      "option": "Bot · {{name}}",
       "deletedBot": "Silinmiş CoBot",
       "prompt": "Ne yapmalı?",
       "promptMissing": "Ne yapması gerektiğini yazın.",
@@ -6302,7 +6343,7 @@
       "fixAskDone": "Yeni sohbetler “Onay iste” modunda başlar.",
       "undo": "Geri al",
       "separateBot": "Ekip için ayrı bir CoBot’un kendi izinleri, Google erişim ayarı ve araçları olur. CoBot yine {{computer}} üzerinde sizin adınıza çalışır.",
-      "newBot": "Yeni CoBot…",
+      "newBot": "Yeni bot…",
       "whatTheyCanDo": "{{person}} hangi işlemleri yapabilir?",
       "reject": "Reddet",
       "controlBrief": "Burada sizin adınıza işlem yapabilirler.",
@@ -6686,7 +6727,7 @@
         "unlink": "GitHub hesabının bağlantısını kaldır",
         "reconnect": "Yeniden bağlan"
       },
-      "howToAskPlain": "Bir sorunda veya pull request'te {{mention}} {{handle}} … yazarak CoBot’tan bahsedin.",
+      "howToAskPlain": "Bir sorunda veya pull request'te {{mention}} {{handle}} … yazarak bottan bahsedin.",
       "addMore": "Repository veya kuruluş ekle",
       "checkingInstalls": "GitHub’daki değişiklikler kontrol ediliyor…",
       "connect": {
@@ -6860,7 +6901,7 @@
       "items": "Öğeler",
       "access": "Erişim",
       "whoCanAsk": "Kimler sorabilir",
-      "deleteBot": "CoBot’u sil…",
+      "deleteBot": "Botu sil…",
       "accountChecking": "Kontrol ediliyor…",
       "signedOut": "Synapse Lab oturumu kapatıldı",
       "orcaAccount": "Synapse Lab hesabı",
@@ -6963,6 +7004,8 @@
         "needsYouCount": "{{count}} sizi bekliyor",
         "workingCount": "{{count}} çalışıyor"
       },
+      "closeThread": "İleti dizisini kapat",
+      "closedThreads": "Kapatılan ileti dizileri",
       "newThreadTab": "Yeni ileti dizisi",
       "newThreadHint": "sıfırdan başlar",
       "newThread": "{{name}} içinde yeni ileti dizisi",
@@ -7070,7 +7113,10 @@
         "does": "Her birini inceler; riskli değişiklikleri ve eksik testleri dosya ve satır bilgisiyle listeler.",
         "reports": "İnceleme istendiğinde, burada",
         "example1": "#4121: Yeniden deneme sayacı hiç sıfırlanmıyor; bu yüzden ikinci kesintide yeniden denemeler duruyor.",
-        "example2": "Yeni zaman aşımı durumunu kapsayan test yok."
+        "example2": "Yeni zaman aşımı durumunu kapsayan test yok.",
+        "events": {
+          "review-requested": {}
+        }
       },
       "bug-investigation": {
         "name": "Hata araştırması",
@@ -7150,6 +7196,9 @@
             "when": "Pazartesi günleri saat 09.00'da",
             "what": "Bu hafta merge edilen değişiklikler"
           }
+        },
+        "events": {
+          "pr-merged": {}
         }
       },
       "release": {
@@ -7192,6 +7241,9 @@
             "when": "Pazartesi günleri saat 09.00'da",
             "what": "Tutarsız sonuç veren kontroller"
           }
+        },
+        "events": {
+          "check-failed": {}
         }
       },
       "deploy-watch": {
@@ -7267,7 +7319,10 @@
         "does": "Her yeni sorun için etiket önerir, olası yinelenen kayıtları belirtir ve eksik bilgileri listeler.",
         "reports": "İstediğinizde, burada",
         "example1": "#2210: hata, Windows, #2188 ile aynı sorun.",
-        "example2": "#2214 için sürüm ve yeniden üretme adımları belirtilmemiş. Bu bilgiler istensin mi?"
+        "example2": "#2214 için sürüm ve yeniden üretme adımları belirtilmemiş. Bu bilgiler istensin mi?",
+        "events": {
+          "issue-opened": {}
+        }
       },
       "briefing": {
         "name": "Proje özeti",
@@ -8102,7 +8157,7 @@
       "noAgents": "Çalışan ajanı yok.",
       "oneAgent": "Ajanı çalışmaya devam eder ve CoBot için çalışır.",
       "agents": "{{n}} ajanı çalışmaya devam eder ve CoBot için çalışır.",
-      "newBot": "Yeni CoBot…",
+      "newBot": "Yeni bot…",
       "newBotNote": "Bu çalışma alanı için bir tane kur",
       "hasIt": "Artık onda",
       "goal": "Bununla ne yapmalı?",
@@ -8681,10 +8736,7 @@
       "agentAsked": "{{bot}}, {{agent}} ajanını istedi.",
       "agentAskedUnavailableOn": "{{bot}}, {{agent}} ajanını istedi ancak {{computer}} bu ajanı çalıştıramıyor."
     },
-    "workspaces": {
-      "show": "{{name}} için çalışma alanlarını göster",
-      "hide": "{{name}} için çalışma alanlarını gizle"
-    },
+    "workspaces": {},
     "usageLimit": {
       "continuesAt": "{{time}} saatinde devam eder",
       "continues": "{{time}} saatinde devam eder",

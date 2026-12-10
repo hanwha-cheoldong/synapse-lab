@@ -187,6 +187,7 @@ export function AutomationsDetailPane({
         projectDefaultBaseRef={selectedRepoDefaultBaseRef}
         workspaceName={selectedWorkspaceName}
         onReassignTarget={selected ? () => openEditDialog(selected) : undefined}
+        botName={bots.find((bot) => bot.id === selected?.bot?.botId)?.name}
         hostEntry={selectedHostEntry}
         hostLabelById={hostLabelById}
         runNowAvailability={selectedRunNowAvailability}

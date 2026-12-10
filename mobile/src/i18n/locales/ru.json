@@ -34,7 +34,12 @@
       "usageSignInMessage": "Для этой учётной записи нужен повторный вход."
     },
     "usage": {
-      "percentLeft": "Осталось {{value}}%"
+      "percentLeft": "Осталось {{value}}%",
+      "balance": "Баланс",
+      "balanceBreakdown": "Пополнено: {{toppedUp}} · Начислено: {{granted}}",
+      "currencyBalance": "Баланс ({{currency}})",
+      "insufficientBalance": "Недостаточно средств для вызовов API",
+      "noBalanceReported": "Данные о балансе не предоставлены"
     },
     "codex": {
       "usageSignInLabel": "Вход не выполнен"
@@ -446,6 +451,8 @@
       "moreActions": "Другие действия"
     },
     "messageActionsSheet": {
+      "editAndResend": "Править и переотправить",
+      "copyAndStartNewChat": "Копировать в новый чат",
       "clipboardRejected": "Не удалось записать текст в буфер обмена.",
       "copyFailed": "Не удалось скопировать",
       "copyMessage": "Копировать сообщение",
@@ -927,7 +934,17 @@
       "textAttachment": "Текстовое вложение",
       "byteSize": "{{size}} байт",
       "saveUpdate": "Сохранение станет доступно после обновления приложения на телефоне.",
-      "fullCopySaveUpdate": "Полное копирование и сохранение этого вложения станут доступны после обновления приложения на телефоне."
+      "fullCopySaveUpdate": "Полное копирование и сохранение этого вложения станут доступны после обновления приложения на телефоне.",
+      "hostUpdateFeature": "Для текстовых вложений нужна более новая версия."
+    },
+    "newChat": {
+      "busy": "Открывается другой чат или терминал. Подождите и снова попробуйте начать чат с {{agent}}.",
+      "fullMessageUnavailable": "Не удалось загрузить сообщение целиком.",
+      "imageCopyFailed": "Не удалось скопировать изображение из этого сообщения.",
+      "imagesNotCopied": "Некоторые изображения не удалось скопировать в новый чат.",
+      "terminalImagesNotCopied": "Не удалось скопировать изображения в терминал.",
+      "draftAdded": "Сообщение добавлено в новый чат.",
+      "draftNotAdded": "В новом чате поле ввода уже не пусто. Сообщение не добавлено."
     },
     "hostOutage": {
       "offlineAsOf": "{{host}} не в сети · на {{time}}",
@@ -1597,6 +1614,7 @@
     "dictationSetupSheet": {
       "description": "Скачайте или выберите модель и включите диктовку на сопряжённом компьютере прямо здесь.",
       "download": "Скачать",
+      "hostUpdateFeature": "Для диктовки нужна более новая версия.",
       "downloadFailed": "Не удалось скачать",
       "downloadModel": "Скачать {{model}}",
       "enabled": "Диктовка включена",
@@ -1844,6 +1862,7 @@
       "openGitHubReleases": "Открыть GitHub Releases",
       "refreshRecoveryNote": "Если сообщение не исчезнет, удалите этот сервер и выполните сопряжение заново.",
       "refreshWorkspaceBody": "Версия рабочего пространства этого сервера в кэше старее той, которую ожидает сервер. Подключитесь к этому серверу заново, чтобы загрузить актуальную версию.",
+      "desktopUpdateFeature": "Этому телефону нужна более новая версия Synapse Lab на компьютере. Откройте там Synapse Lab и проверьте наличие обновлений.",
       "refreshWorkspaceTitle": "Обновите мобильное рабочее пространство",
       "updateMobileTitle": "Обновите Synapse Lab Mobile",
       "updateRecoveryNote": "Уже обновили? Вернитесь в раздел «Серверы» и обновите подключение. Если сообщение не исчезнет, удалите этот сервер и выполните сопряжение заново.",
@@ -2006,7 +2025,16 @@
       "label": "Диаграмма Mermaid"
     },
     "native-chat": {
+      "slashCommandDescriptions": {
+        "newChat": "Начать новый чат",
+        "compactContext": "Сжать контекст переписки",
+        "mcpManage": "Управлять серверами MCP",
+        "model": "Выбрать модель",
+        "effort": "Выбрать глубину рассуждений",
+        "planSwitch": "Перейти в режим планирования"
+      },
       "composer": {
+        "clearDescription": "Очистить контекст разговора",
         "planMode": "План",
         "exitPlanMode": "Выйти из режима планирования",
         "pastedTextLabel": "Вставленный текст",
@@ -2355,6 +2383,7 @@
     "setup": {
       "alreadyActive": "Диктовка уже используется на компьютере или другом телефоне. Обновите Synapse Lab на компьютере, чтобы диктовать с нескольких устройств одновременно.",
       "cloudModelNeedsKey": "Нужен ключ OpenAI",
+      "inUseNeedsUpdate": "Диктовка уже используется на другом устройстве. Чтобы диктовать с обоих, обновите Synapse Lab ({{update}}).",
       "deleteFailed": "Не удалось удалить модель",
       "desktopUpdateRequired": "Чтобы использовать настройки диктовки на телефоне, обновите Synapse Lab на сопряжённом компьютере.",
       "downloadFailed": "Не удалось начать загрузку",
@@ -2669,7 +2698,7 @@
       "feed": "Лента",
       "usage": "Использование",
       "agents": "Агенты",
-      "bots": "CoBots",
+      "bots": "Боты",
       "chooseComputer": "{{desktop}}, выбрать другой компьютер"
     },
     "usage": {
@@ -2819,6 +2848,11 @@
       "terminals_other": "{{count}} терминала",
       "upToDate": "Обновлений нет",
       "alreadyCurrent": "Установлена актуальная версия Orca",
+      "serverUpdateAnyway": "Всё равно обновить {{server}}?",
+      "updateAnyway": "Всё равно обновить",
+      "notNow": "Не сейчас",
+      "updateAnywayCounted": "На этом хосте работают терминалы. Во время обновления они продолжат работу, а их панели подключатся снова после перезапуска сервера Synapse Lab.",
+      "serverUpdatedTo": "{{server}} обновлён до {{version}}",
       "updateAnywayUncounted": "Orca не удалось подсчитать терминалы на этом хосте. Обновление будет выполнено, только если там не запущен демон терминалов. Все терминалы, которые запускает сам сервер Orca, будут завершены.",
       "updateComputerFirst": "Сначала обновите {{computer}}"
     },
@@ -2871,7 +2905,7 @@
       "status": "Статус",
       "handOff": "Передать",
       "handOffToAgent": "Агенту",
-      "handOffToBot": "CoBot"
+      "handOffToBot": "Боту"
     },
     "workspaceDetailsSheet": {
       "checksFailing": "Проверки: не пройдены",
@@ -3654,6 +3688,8 @@
       "accountSwitchInProgress": "Настройка {{agent}} на этом сервере меняется. Дождитесь завершения и повторите попытку.",
       "agentCommandNotRunnable": "В поле «Команда» для {{agent}} в разделе «Настройки → Агенты» нужно указать путь к программе или её имя, по которому Synapse Lab сможет её найти, без аргументов и переменных. Измените или сбросьте значение этого поля.",
       "agentCommandFailed": "Поле «Команда» для {{agent}} в разделе «Настройки → Агенты» не запустило {{agent}}: {{detail}}. Измените или сбросьте значение этого поля.",
+      "antigravityAccountTypeUnsupported": "Antigravity не поддерживает выбранный тип учётной записи. Обновите Antigravity или измените тип учётной записи в разделе «Настройки».",
+      "antigravityCloudProjectMissing": "Для Google Agent Platform нужен проект Google Cloud. Выполните `gcloud config set project <id>` или укажите проект в разделе «Настройки».",
       "agentCommandNotSignedIn": "Войдите в {{agent}} командой `{{loginCommand}}` на компьютере с этим чатом.",
       "agentNotSignedIn": "Войдите в {{agent}}.",
       "agentStarting": "Агент ещё запускается.",
@@ -3703,7 +3739,6 @@
       "compactionFailed": "Не удалось сократить контекст.",
       "compactionFailedQuoted": "Не удалось сократить контекст: {{detail}}.",
       "compactionUnconfirmed": "Сокращение контекста не подтверждено.",
-      "conversationOpenElsewhere": "Codex всё ещё держит этот разговор открытым. Повторите попытку чуть позже или закройте другие терминалы Codex.",
       "conversationOpenInTerminal": "{{agent}} уже работает с этим разговором в другом терминале. Завершите {{agent}} там или закройте этот терминал, чтобы продолжить здесь.",
       "couldNotRestart": "{{agent}}: перезапуск не удался.",
       "couldNotStart": "{{agent}}: запуск не удался.",
@@ -4077,7 +4112,9 @@
     "useCloseActions": {
       "closeFailed": "Не удалось закрыть вкладку. Попробуйте ещё раз.",
       "closeFailedDesktopNotReady": "Не удалось закрыть вкладку. Synapse Lab на компьютере ещё загружается. Попробуйте ещё раз через минуту.",
-      "chatNameEmpty": "Название чата не может быть пустым"
+      "chatNameEmpty": "Название чата не может быть пустым",
+      "chatRenameChangedElsewhere": "Чат был переименован на другом устройстве.",
+      "chatRenameNotConfirmed": "Попробуйте снова."
     },
     "useContentCreateActions": {
       "browserCommandFailed": "Не удалось выполнить команду браузера",
@@ -4629,7 +4666,8 @@
       "model": "Модель",
       "runsOn": "Работает на {{name}}",
       "dictationOffFooter": "Говорите вместо ввода текста в чатах и терминалах.",
-      "swipeToDelete": "Смахните скачанную модель влево, чтобы удалить её."
+      "swipeToDelete": "Смахните скачанную модель влево, чтобы удалить её.",
+      "hostUpdateFeature": "Для настроек голоса нужна более новая версия."
     },
     "voiceTranscribeOn": {
       "heading": "Где распознавать",
@@ -4697,7 +4735,7 @@
     },
     "sharedLinks": {
       "title": "Общие ссылки",
-      "bots": "CoBots",
+      "bots": "Боты",
       "description": "Ссылки, которые вы опубликовали."
     }
   },
@@ -5169,6 +5207,7 @@
       "planModelWithoutThinking": "Модель «{{model}}» не поддерживает настройку глубины рассуждений.",
       "planThinkingLevelInvalid": "Глубина рассуждений «{{level}}» недопустима для {{model}}.",
       "commandTemplateEmptyDictationCleanup": "Не задан шаблон команды для правки диктовки.",
+      "claudeCliCannotRunToolFree": "Нужно обновить Claude Code.",
       "dictationCleanupAgentUnsupported": "Выберите поддерживаемого агента для правки с ИИ в разделе «Настройки -> Голос -> Правка текста». Поддерживаемые агенты: {{agents}} или «Своя команда».",
       "agentCannotGenerateDictationCleanup": "Агент «{{agent}}» не поддерживает правку диктовки. Поддерживаемые агенты: {{agents}} или «Своя команда».",
       "promptTooLargeForArgument": "Запрос для {{label}} слишком большой для передачи одним аргументом командной строки. Добавьте в индекс меньше изменений и повторите попытку.",
@@ -5945,7 +5984,8 @@
       "updateMessage": "Для этого экрана нужна более новая версия Synapse Lab на телефоне или на {{host}}.",
       "updateMessageNoHost": "Для этого экрана нужна более новая версия Synapse Lab.",
       "serverTitle": "Не удаётся подключиться к этому серверу",
-      "serverMessage": "Телефон не может подключиться к серверу этого рабочего пространства через {{host}}."
+      "serverMessage": "Телефон не может подключиться к серверу этого рабочего пространства через {{host}}.",
+      "updateFeature": "Для этого экрана нужна более новая версия."
     },
     "downloadProgress": {
       "megabytes": "{{received}} из {{total}} МБ"
@@ -6258,7 +6298,7 @@
       "minute": "Минута",
       "runs": "Запуски",
       "fieldLabel": "CoBot или проект",
-      "option": "CoBot · {{name}}",
+      "option": "Бот · {{name}}",
       "deletedBot": "Удалённый CoBot",
       "prompt": "Что он должен сделать?",
       "promptMissing": "Введите, что он должен сделать.",
@@ -6522,7 +6562,7 @@
   },
   "bots": {
     "section": {
-      "title": "CoBots",
+      "title": "Боты",
       "summary": "{{title}}, CoBots: {{total}}, ждут вас: {{attention}}, непрочитанных: {{unread}}, работают: {{working}}",
       "newBot": "Новый CoBot",
       "reorderTitle": "Порядок CoBots",
@@ -6683,7 +6723,7 @@
         "needsYouCount_other": "{{count}} требует внимания",
         "workingCount_one": "{{count}} в работе",
         "workingCount_other": "{{count}} в работе",
-        "filterBot": "CoBot",
+        "filterBot": "Бот",
         "needsYouCount": "{{count}} требует внимания",
         "workingCount": "{{count}} в работе",
         "needsYouCount_few": "{{count}} ждут вас",
@@ -6691,6 +6731,8 @@
         "workingCount_few": "{{count}} в работе",
         "workingCount_many": "{{count}} в работе"
       },
+      "closeThread": "Закрыть ветку",
+      "closedThreads": "Закрытые ветки",
       "newThreadTab": "Новая ветка",
       "newThreadHint": "начинает заново",
       "newThread": "Новая ветка в {{name}}",
@@ -6748,7 +6790,7 @@
       "starting": "Запуск…",
       "peerReadItems": "{{bot}} прочитал обновление своих элементов",
       "remoteOnComputer": "Добавляйте или удаляйте CoBots с других компьютеров в Synapse Lab на {{host}}.",
-      "memberCount": "CoBots: {{count}}",
+      "memberCount": "Ботов: {{count}}",
       "memberAgents_one": "{{count}} агент",
       "memberAgents_other": "{{count}} агента",
       "memberAgents_few": "{{count}} агента",
@@ -6760,10 +6802,10 @@
       "workingCount_few": "Работают: {{count}}",
       "workingCount_many": "Работают: {{count}}",
       "workingCount_other": "Работают: {{count}}",
-      "memberCount_one": "{{count}} CoBot",
-      "memberCount_few": "{{count}} CoBot",
-      "memberCount_many": "{{count}} CoBots",
-      "memberCount_other": "{{count}} CoBot",
+      "memberCount_one": "{{count}} бот",
+      "memberCount_few": "{{count}} бота",
+      "memberCount_many": "{{count}} ботов",
+      "memberCount_other": "{{count}} бота",
       "moreCount_one": "ещё {{count}}",
       "moreCount_few": "ещё {{count}}",
       "moreCount_many": "ещё {{count}}",
@@ -6801,6 +6843,9 @@
       "originTemplateNamed": "Из шаблона «{{template}}»",
       "noMatch": "Нет шаблонов по запросу «{{query}}»",
       "security-check": {
+        "events": {
+          "pr-merged": {}
+        },
         "name": "Проверка безопасности",
         "line": "Ищет в слитых изменениях утёкшие секреты и рискованный код.",
         "firstChat": "Проверяет пул-реквесты, слитые за прошлую неделю в выбранном вами репозитории, и перечисляет всё, на что стоит взглянуть ещё раз, с указанием файла и строки.",
@@ -6843,6 +6888,9 @@
         "example2": "Главное изменение: CoBots могут делиться навыками."
       },
       "issue-triage": {
+        "events": {
+          "issue-opened": {}
+        },
         "name": "Разбор задач GitHub",
         "line": "Ставит метки новым задачам, находит дубликаты и запрашивает недостающие сведения.",
         "firstChat": "Просматривает новые задачи за последнюю неделю в выбранном вами репозитории и предлагает здесь метки и дубликаты.",
@@ -6860,7 +6908,10 @@
         "does": "Проверяет каждый и перечисляет рискованные изменения и недостающие тесты с указанием файла и строки.",
         "reports": "Здесь, когда запрошена проверка",
         "example1": "#4121: счётчик повторов не сбрасывается, поэтому при втором сбое повторы прекращаются.",
-        "example2": "Новый путь с тайм-аутом не покрыт тестами."
+        "example2": "Новый путь с тайм-аутом не покрыт тестами.",
+        "events": {
+          "review-requested": {}
+        }
       },
       "bug-investigation": {
         "name": "Расследование ошибок",
@@ -6940,6 +6991,9 @@
             "when": "По понедельникам в 9:00",
             "what": "Нестабильные проверки"
           }
+        },
+        "events": {
+          "check-failed": {}
         }
       },
       "deploy-watch": {
@@ -8447,10 +8501,7 @@
       "agentAsked": "CoBot {{bot}} запросил агента {{agent}}.",
       "agentAskedUnavailableOn": "CoBot {{bot}} запросил агента {{agent}}, но {{computer}} не может его запустить."
     },
-    "workspaces": {
-      "show": "Показать рабочие пространства {{name}}",
-      "hide": "Скрыть рабочие пространства {{name}}"
-    },
+    "workspaces": {},
     "list": {
       "updateOrcaOn": "Обновите Synapse Lab на {{host}}",
       "cantReach": "Не удаётся связаться с {{host}}. Его CoBots появятся, когда он вернётся.",

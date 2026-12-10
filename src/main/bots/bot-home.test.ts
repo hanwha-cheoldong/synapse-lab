@@ -89,6 +89,39 @@ describe('bot home', () => {
     expect(JSON.parse(await readFile(join(folder, 'bot.json'), 'utf8')).agent).toBe('codex')
   })
 
+  it('gives dev bots the PR-open report rule and the planning bot the merge-question rule only', async () => {
+    const devRule = 'report to the planning bot once, right then'
+    const planRule = 'ask my owner in Korean whether to merge it'
+    const cases: [string, boolean, boolean][] = [
+      ['synapse-lab-dev', true, false],
+      ['android-dev', true, false],
+      ['ios-dev', true, false],
+      ['mobile-web-dev', true, false],
+      ['product-planning', false, true],
+      ['other-template', false, false],
+      ['plain', false, false]
+    ]
+    for (const [templateId, dev, plan] of cases) {
+      const folder = join(root, `pr-${templateId}`)
+      await writeBotHome(fs, folder, makeBot(templateId === 'plain' ? {} : { templateId }))
+      const text = await readFile(join(folder, 'AGENTS.md'), 'utf8')
+      expect(text.includes(devRule)).toBe(dev)
+      expect(text.includes(planRule)).toBe(plan)
+    }
+  })
+
+  it('tells every template bot, and no other bot, to talk with its owner in Korean', async () => {
+    const rule = 'Talk with your owner in Korean by default'
+    for (const templateId of ['product-planning', 'android-dev', 'ios-dev', 'electron-dev']) {
+      const folder = join(root, templateId)
+      await writeBotHome(fs, folder, makeBot({ templateId }))
+      expect(await readFile(join(folder, 'AGENTS.md'), 'utf8')).toContain(rule)
+    }
+    const plain = join(root, 'plain')
+    await writeBotHome(fs, plain, makeBot())
+    expect(await readFile(join(plain, 'AGENTS.md'), 'utf8')).not.toContain(rule)
+  })
+
   it('refuses only a home another bot owns', async () => {
     const folder = join(root, 'reviewer')
     await writeBotHome(fs, folder, makeBot())

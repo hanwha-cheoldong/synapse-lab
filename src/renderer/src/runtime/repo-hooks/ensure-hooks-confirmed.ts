@@ -18,120 +18,29 @@ import type { SetupTrustMismatch } from '../../../../shared/worktree/create-type
 import {
   checkRuntimeHooks,
   checkRuntimeGroupHooks,
-  readRuntimeIssueCommand,
-  type IssueCommandReadResult
+  readRuntimeIssueCommand
 } from '@/runtime/repo-hooks/runtime-hooks-client'
 import {
   confirmScriptContent,
+  HOOK_TRUST_ABORTED,
   isDesktopHookRepoTrusted,
-  SKIP,
+  raceHookTrustAbort,
+  skipHookApproval,
   RUN_ANY,
   type HookTrustApproval,
   type HookTrustContext,
   type SkippedSetupReview
 } from './hook-script-confirmation'
 export type { HookTrustApproval, SkippedSetupReview } from './hook-script-confirmation'
+export {
+  readAndConfirmRuntimeIssueCommand,
+  type ConfirmedRuntimeIssueCommand
+} from './confirm-runtime-issue-command'
+import { enqueueTrustPrompt, NEVER_CANCEL_TRUST_CHECK } from './trust-prompt-queue'
 import {
   getRepoExecutionHostId,
   type ExecutionHostId
 } from '../../../../shared/execution-host/execution-host'
-
-const NEVER_CANCEL_TRUST_CHECK = (): boolean => false
-
-// Serialize the singleton modal callback so overlapping worktree actions cannot replace it.
-let trustPromptChain: Promise<unknown> = Promise.resolve()
-
-function enqueueTrustPrompt<T>(task: () => Promise<T>): Promise<T> {
-  const next = trustPromptChain.then(task, task)
-  trustPromptChain = next.catch(() => undefined)
-  return next
-}
-
-async function confirmIssueCommandReadResult(
-  state: AppState,
-  repoId: string,
-  hostId: ExecutionHostId,
-  result: IssueCommandReadResult,
-  isCancelled: () => boolean = NEVER_CANCEL_TRUST_CHECK,
-  context: HookTrustContext = 'workspace'
-): Promise<'run' | 'skip'> {
-  if (isCancelled()) {
-    return 'skip'
-  }
-  if (isUserOwnedIssueCommand(result)) {
-    return 'run'
-  }
-  if (result.status === 'error') {
-    return 'skip'
-  }
-  const approval = await confirmScriptContent(
-    state,
-    repoId,
-    'issueCommand',
-    getIssueCommandTrustContent(result),
-    hostId,
-    isCancelled,
-    undefined,
-    undefined,
-    context,
-    getIssueCommandTrustSourceName(result)
-  )
-  return approval.decision
-}
-
-export type ConfirmedRuntimeIssueCommand = {
-  result: IssueCommandReadResult
-  template: string
-  trustDecision: 'run' | 'skip'
-}
-
-function confirmRuntimeIssueCommandRead(
-  state: AppState,
-  repoId: string,
-  hostId: ExecutionHostId,
-  result: IssueCommandReadResult,
-  isCancelled: () => boolean = NEVER_CANCEL_TRUST_CHECK,
-  context: HookTrustContext = 'workspace'
-): Promise<ConfirmedRuntimeIssueCommand> {
-  return enqueueTrustPrompt(async () => ({
-    result,
-    template: getIssueCommandTrustContent(result),
-    trustDecision: await confirmIssueCommandReadResult(
-      state,
-      repoId,
-      hostId,
-      result,
-      isCancelled,
-      context
-    )
-  }))
-}
-
-export async function readAndConfirmRuntimeIssueCommand(
-  state: AppState,
-  repoId: string,
-  hostId: ExecutionHostId,
-  isCancelled: () => boolean = NEVER_CANCEL_TRUST_CHECK,
-  context: HookTrustContext = 'workspace'
-): Promise<ConfirmedRuntimeIssueCommand> {
-  let result: IssueCommandReadResult
-  try {
-    // Creating a workspace is a user act: it may start the repo's stopped WSL distro.
-    result = await readRuntimeIssueCommand(hookRepoOwnerHostId(state, repoId, hostId), repoId, {
-      wakeWslDistro: true
-    })
-  } catch {
-    result = {
-      status: 'error',
-      localContent: null,
-      sharedContent: null,
-      effectiveContent: null,
-      localFilePath: '',
-      source: 'none'
-    }
-  }
-  return confirmRuntimeIssueCommandRead(state, repoId, hostId, result, isCancelled, context)
-}
 
 export async function ensureHooksConfirmed(
   ...args: Parameters<typeof ensureHooksApproved>
@@ -171,6 +80,71 @@ export function confirmCreatedWorktreeSetupContent(
   })
 }
 
+/** Prompt to review and approve a repo's orca.yaml script from a post-delete toast or settings. */
+export function reviewOrcaYamlApproval(
+  getState: () => AppState,
+  repoId: string,
+  scriptKind: 'setup' | 'archive',
+  hostId?: ExecutionHostId,
+  review: Extract<SkippedSetupReview, 'deleted-archive' | 'settings'> = 'settings',
+  runtimeOwnerEnvironmentId?: string | null,
+  signal?: AbortSignal
+): Promise<HookTrustApproval> {
+  return enqueueTrustPrompt(async () => {
+    if (signal?.aborted) {
+      return skipHookApproval('cancelled')
+    }
+    const state = getState()
+    let resolvedHostId: ExecutionHostId
+    let scriptContent: string
+    try {
+      resolvedHostId = hookRepoOwnerHostId(state, repoId, hostId, runtimeOwnerEnvironmentId)
+      if (!findHookRepo(state, repoId, resolvedHostId)) {
+        return skipHookApproval('inspection-failed')
+      }
+      const trustKind: OrcaHookTrustKind = review === 'settings' ? 'archive' : scriptKind
+      if (isDesktopHookRepoTrusted(state, repoId, 'workspace', trustKind, resolvedHostId)) {
+        return RUN_ANY
+      }
+      const group = state.projectGroups.find((entry) => projectGroupHookTrustKey(entry) === repoId)
+      const result = await raceHookTrustAbort(
+        group
+          ? checkRuntimeGroupHooks(getRepoExecutionHostId(group), group.id)
+          : checkRuntimeHooks(resolvedHostId, repoId, {}),
+        signal
+      )
+      if (result === HOOK_TRUST_ABORTED || signal?.aborted) {
+        return skipHookApproval('cancelled')
+      }
+      // Why: malformed or empty orca.yaml returns status='ok' with hasHooks=true, hooks=null; fail closed on Approve.
+      if (result.status === 'error' || (result.hasHooks && !result.hooks)) {
+        return skipHookApproval('inspection-failed')
+      }
+      const yamlHooks = (result.hooks as OrcaHooks | null) ?? null
+      scriptContent =
+        scriptKind === 'setup'
+          ? getSetupTrustContent(yamlHooks)
+          : (yamlHooks?.scripts?.archive ?? '').trim()
+    } catch {
+      return skipHookApproval('inspection-failed')
+    }
+    const latest = getState()
+    // Why: if the captured owner disappeared mid-read, confirming could trust a same-ID repo on another host.
+    return !findHookRepo(latest, repoId, resolvedHostId)
+      ? skipHookApproval('inspection-failed')
+      : confirmScriptContent(
+          latest,
+          repoId,
+          scriptKind,
+          scriptContent,
+          resolvedHostId,
+          undefined,
+          signal,
+          review
+        )
+  })
+}
+
 export async function ensureHooksApproved(
   // Read current trust when dequeued so earlier prompts’ decisions apply.
   stateOrGetter: AppState | (() => AppState),
@@ -186,7 +160,7 @@ export async function ensureHooksApproved(
 ): Promise<HookTrustApproval> {
   return enqueueTrustPrompt(async () => {
     if (isCancelled() || signal?.aborted) {
-      return SKIP
+      return skipHookApproval('cancelled')
     }
     const state = typeof stateOrGetter === 'function' ? stateOrGetter() : stateOrGetter
     if (isDesktopHookRepoTrusted(state, repoId, context, scriptKind, hostId)) {
@@ -208,7 +182,7 @@ export async function ensureHooksApproved(
           return RUN_ANY
         }
         if (result.status === 'error') {
-          return SKIP
+          return skipHookApproval('inspection-failed')
         }
         if (result.source === 'none') {
           return RUN_ANY
@@ -238,7 +212,7 @@ export async function ensureHooksApproved(
               scriptKind === 'setup' && createSource ? { createSource } : {}
             )
         if (result.status === 'error') {
-          return SKIP
+          return skipHookApproval('inspection-failed')
         }
         const yamlHooks = (result.hooks as OrcaHooks | null) ?? null
         // The same parse as the content below, so the prompt names the bytes it shows.
@@ -252,7 +226,7 @@ export async function ensureHooksApproved(
       }
     } catch {
       // Fail closed: if we cannot inspect the script, we cannot trust it.
-      return SKIP
+      return skipHookApproval('inspection-failed')
     }
 
     return confirmScriptContent(

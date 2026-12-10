@@ -12,15 +12,14 @@ import {
   type AgentSessionFailureFact
 } from '../failures/agent-session-failure'
 import { agentJournalSubmissionKey } from '../journal/agent-session-journal-item-key'
-import { codexBrowserCompletionTitle } from '../journal/codex-browser-completion'
 import { connectorMessageShownBlocks } from '../../connector-asker-prompt'
 import { isRootAgentJournalItem } from '../journal/agent-session-journal-producer'
 import {
   readAgentJournalTurn,
   readAgentJournalTurnOutcome
 } from '../lifecycle/records/agent-session-turn-record'
+import { rootAssistantProse } from './structured-agent-session-root-assistant-prose'
 import { classifyDispatchRejection } from './structured-agent-session-dispatch-rejection'
-import { withoutNativeChatVisualDirectiveLines } from '../../native-chat/visuals/native-chat-visual-directive'
 import { isUnansweredStructuredAgentSessionDispatch } from './structured-agent-session-unanswered-dispatch'
 import {
   commandTurnsOf,
@@ -29,10 +28,10 @@ import {
   type AgentJournalBodyLookup
 } from './structured-agent-session-command-entry'
 import type { NativeChatBlock } from '../../native-chat/native-chat-types'
-import { assistantProse } from './structured-agent-session-assistant-prose'
 import { tookOverPrompt } from '../../native-chat/took-over-notice'
 import { BOT_CREATED_STATUS_LABEL } from '../../bot-created-kickoff'
 import { isQuietBotResult, stripQuietBotMarker } from '../../bot-quiet-result'
+import { antigravityUserDisplayText } from '../view/messages/antigravity-orca-context-prefix'
 
 export type StructuredAgentSessionLatestRequest = {
   kind: 'turn' | 'refused-send'
@@ -206,8 +205,15 @@ export function latestStructuredAgentSessionPrompt(
       continue
     }
     // Orca's kickoff to a new bot is not the owner's words; a hand-over's goal is.
-    return item.body.origin === 'bot-created'
-      ? BOT_CREATED_STATUS_LABEL
+    if (item.body.origin === 'bot-created') {
+      return BOT_CREATED_STATUS_LABEL
+    }
+    const agyUser = antigravityUserDisplayText(item)
+    if (agyUser === null) {
+      continue
+    }
+    return agyUser !== undefined
+      ? agyUser
       : (tookOverPrompt(item.body) ?? messageProse(connectorMessageShownBlocks(item.body)))
   }
   return ''
@@ -222,7 +228,8 @@ export function latestStructuredAgentSessionUserItem(
       item?.body.kind === 'message' &&
       item.body.role === 'user' &&
       isRootAgentJournalItem(item) &&
-      !isStructuredAgentSessionCommandEntry(item.body)
+      !isStructuredAgentSessionCommandEntry(item.body) &&
+      antigravityUserDisplayText(item) !== null
     ) {
       return item
     }
@@ -312,14 +319,4 @@ export function latestStructuredAgentSessionReportedMessage(
   return ''
 }
 
-/** A root agent message's prose, without visual directives, which belong only in the transcript;
- *  empty for any other row. */
-export function rootAssistantProse(item: AgentJournalRenderItem): string {
-  const { body } = item
-  return isRootAgentJournalItem(item) &&
-    body.kind === 'message' &&
-    body.role === 'assistant' &&
-    codexBrowserCompletionTitle(item) === null
-    ? withoutNativeChatVisualDirectiveLines(assistantProse(body.blocks))
-    : ''
-}
+export { rootAssistantProse }
