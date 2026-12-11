@@ -184,6 +184,8 @@ function StarterBotRow({
 export function OnboardingStarterBots({
   kinds,
   onKindsChange,
+  createGroup,
+  onCreateGroupChange,
   agents,
   onAgentChange,
   agentMenu,
@@ -191,6 +193,8 @@ export function OnboardingStarterBots({
 }: {
   kinds: readonly MobileBotKind[]
   onKindsChange: (kinds: readonly MobileBotKind[]) => void
+  createGroup: boolean
+  onCreateGroupChange: (create: boolean) => void
   agents: StarterBotAgents
   onAgentChange: (templateId: StarterBotTemplateId, agent: BotAgent) => void
   agentMenu: BotAgentMenu
@@ -283,6 +287,25 @@ export function OnboardingStarterBots({
           )}
         </p>
       )}
+      <div className="flex items-start gap-3 pt-2">
+        <Checkbox
+          id="onboarding-create-starter-group"
+          checked={createGroup}
+          onCheckedChange={(next) => onCreateGroupChange(next === true)}
+          className="mt-0.5"
+        />
+        <label htmlFor="onboarding-create-starter-group" className="cursor-pointer">
+          <span className="block text-sm font-medium text-foreground">
+            {t('components.onboarding.starterBots.groupTogether', 'Group these CoBots together')}
+          </span>
+          <span className="block text-xs text-muted-foreground">
+            {t(
+              'components.onboarding.starterBots.groupTogetherDescription',
+              'Create a Mobile Team group in the sidebar.'
+            )}
+          </span>
+        </label>
+      </div>
     </div>
   )
 }
