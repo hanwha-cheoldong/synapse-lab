@@ -34,6 +34,24 @@ export type BotOwnSkillsView = {
   }[]
 }
 
+export type BotGlobalSkillEntry = {
+  name: string
+  description: string | null
+  source: 'claude' | 'agents'
+}
+
+export type BotGlobalPluginEntry = {
+  id: string
+  name: string
+  skillCount: number
+  mcpServerCount: number
+}
+
+export type BotGlobalSkillsView = {
+  skills: BotGlobalSkillEntry[]
+  plugins: BotGlobalPluginEntry[]
+}
+
 /** Agents that skip the linked skill folders Orca loads project skills from, so their bots get a list instead. */
 export const BOT_AGENTS_LISTING_LINKED_SKILLS: readonly string[] = [
   'grok',

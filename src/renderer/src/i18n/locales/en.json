@@ -2041,7 +2041,12 @@
         "ownNone": "No skills of its own yet.",
         "ownShort": "Own skills",
         "showMore": "Show {{count}} more",
-        "notLoaded": "No agent loads it"
+        "notLoaded": "No agent loads it",
+        "isolateTitle": "Isolate account skills & plugins",
+        "isolateDescription": "Only load allowed skills and plugins from your account. Changes apply from the next new session.",
+        "pluginBundle": "{{skills}} skills · {{servers}} MCP servers",
+        "contextTitle": "Estimated fixed context",
+        "contextTotal": "~{{tokens}} tokens"
       },
       "askNewHomeChat": "Ask before a new Home Chat",
       "askNewHomeChatDescription": "Confirm before New Home Chat replaces the conversation a CoBot carries.",

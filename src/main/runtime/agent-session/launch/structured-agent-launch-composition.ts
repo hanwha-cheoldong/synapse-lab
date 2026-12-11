@@ -1,6 +1,7 @@
 // Compose shared admission, cwd, environment, visuals and child sealing; agent parts add only agent-specific inputs and never set cwd/sealed env.
 
 import { toolFreeSession, type ReadOnlySessionMode } from '../../../bots/bot-look-around-policy'
+import type { BotClaudeSkillPolicy } from '../../../bots/bot-global-skills'
 import { SessionMcpTools } from '../../../mcp-servers/session-mcp-tools'
 import {
   pinProviderRelayFront,
@@ -69,6 +70,11 @@ export type StructuredAgentLaunchSources = {
   resolveLinkedSkills?: (record: AgentSessionRecord) => Promise<LinkedSkills>
   /** A bot's own skill folders (skills/<name> in its home), for an agent to load directly; absent: none. */
   resolveOwnSkills?: (record: AgentSessionRecord) => Promise<readonly string[]>
+  /** Optional per-bot Claude skill/plugin isolation policy. */
+  resolveClaudeSkillPolicy?: (
+    record: AgentSessionRecord,
+    claudeConfigDir: string | null
+  ) => Promise<BotClaudeSkillPolicy | null>
   /** The agent loaded fewer linked skills than its instructions said; this section replaces it. */
   reportLinkedSkills?: (sessionId: string, linkedSkills: string | null) => void
 }
@@ -94,6 +100,8 @@ export type StructuredAgentLaunchBasis = {
   linkedSkills(): Promise<LinkedSkills>
   /** The bot's own skill folders; none for any other chat. */
   ownSkills(): Promise<readonly string[]>
+  /** Optional per-bot Claude skill/plugin isolation policy. */
+  claudeSkillPolicy?: (claudeConfigDir: string | null) => Promise<BotClaudeSkillPolicy | null>
   /** After launch, when the agent turned the linked skill roots down. */
   linkedSkillsRefused(linkedSkills: string | null): void
   commandSettings(): StructuredAgentCommandSettings
@@ -229,6 +237,14 @@ async function composedPart<L>(
     ownSkills: once(async () =>
       toolFree ? [] : ((await sources.resolveOwnSkills?.(record)) ?? [])
     ),
+    ...(sources.resolveClaudeSkillPolicy
+      ? {
+          claudeSkillPolicy: (claudeConfigDir: string | null) =>
+            toolFree
+              ? Promise.resolve(null)
+              : sources.resolveClaudeSkillPolicy!(record, claudeConfigDir)
+        }
+      : {}),
     linkedSkillsRefused: (linkedSkills) =>
       sources.reportLinkedSkills?.(record.sessionId, linkedSkills),
     commandSettings: once(() => sources.resolveCommandSettings?.() ?? {}),
@@ -334,6 +350,9 @@ export function structuredAgentLaunchSources(
       ? { resolveLinkedSkills: deps.resolveSessionLinkedSkills }
       : {}),
     ...(deps.resolveSessionOwnSkills ? { resolveOwnSkills: deps.resolveSessionOwnSkills } : {}),
+    ...(deps.resolveSessionClaudeSkillPolicy
+      ? { resolveClaudeSkillPolicy: deps.resolveSessionClaudeSkillPolicy }
+      : {}),
     ...(deps.reportSessionLinkedSkills
       ? { reportLinkedSkills: deps.reportSessionLinkedSkills }
       : {}),

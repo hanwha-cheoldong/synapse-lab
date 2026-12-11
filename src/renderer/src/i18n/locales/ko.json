@@ -1227,7 +1227,12 @@
         "ownShort": "자체 스킬",
         "showMore": "{{count}} 더 보기",
         "notLoaded": "불러오는 에이전트 없음",
-        "count_one": "스킬 {{count}}개"
+        "count_one": "스킬 {{count}}개",
+        "isolateTitle": "계정 전역 스킬·플러그인 격리",
+        "isolateDescription": "허용한 계정 스킬과 플러그인만 불러옵니다. 변경 사항은 다음 새 세션부터 적용됩니다.",
+        "pluginBundle": "스킬 {{skills}}개 · MCP 서버 {{servers}}개",
+        "contextTitle": "고정 컨텍스트 추정치",
+        "contextTotal": "약 {{tokens}} 토큰"
       },
       "askNewHomeChat": "새 홈 채팅 시작 전 확인",
       "askNewHomeChatDescription": "새 홈 채팅이 코봇의 현재 대화를 대체하기 전에 확인을 요청합니다.",
