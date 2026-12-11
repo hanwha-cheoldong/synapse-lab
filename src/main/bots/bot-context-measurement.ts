@@ -1,5 +1,6 @@
 // Measures a bot's fixed context breakdown by category (system/tools, SOUL, MEMORY, template
 // rules, skills, MCP servers, and per-turn blocks) for Settings and before/after comparison.
+import { readFile } from 'node:fs/promises'
 import type { Bot } from '../../shared/bot-types'
 import {
   estimateContextTokens,
@@ -28,10 +29,28 @@ import {
   readBotHomeFiles
 } from './bot-preamble'
 import { botHomeFolder, localBotHomeFilesystem } from './bot-home'
-import { readBotLaunchServers } from './bot-tools-file'
-import { mcpServersForLaunch } from '../mcp-servers/mcp-host-list-launch'
+import { botToolsPath } from './bot-tools-path'
+import { mcpHostListFolder } from '../mcp-servers/mcp-host-list-folder'
 import { BOT_ACTIVE_WORK } from './bot-active-work'
 import { BOT_RECENT_CHATS } from './bot-recent-chats'
+
+async function countToolsFileServers(folder: string): Promise<number> {
+  try {
+    const raw = await readFile(botToolsPath(folder), 'utf8')
+    const parsed: unknown = JSON.parse(raw)
+    if (
+      typeof parsed === 'object' &&
+      parsed !== null &&
+      'servers' in parsed &&
+      Array.isArray(parsed.servers)
+    ) {
+      return parsed.servers.length
+    }
+    return 0
+  } catch {
+    return 0
+  }
+}
 
 function category(
   id: BotContextBreakdownCategory['id'],
@@ -57,14 +76,10 @@ export async function measureBotFixedContext(
   }
 ): Promise<BotContextBreakdown> {
   const home = botHomeFolder(bot)
-  const [files, ownTools, hostTools] = await Promise.all([
+  const [files, ownMcpCount, hostMcpCount] = await Promise.all([
     readBotHomeFiles(localBotHomeFilesystem, home),
-    readBotLaunchServers(home).catch(() => ({ servers: [] })),
-    bot.hostMcpServers
-      ? mcpServersForLaunch(bot.agent, { key: bot.projectId ?? null }).catch(() => ({
-          servers: []
-        }))
-      : Promise.resolve({ servers: [] })
+    countToolsFileServers(home),
+    bot.hostMcpServers ? countToolsFileServers(mcpHostListFolder()) : Promise.resolve(0)
   ])
 
   const { block: rulesAndTools } = botRulesSections(bot.agent)
@@ -111,7 +126,7 @@ export async function measureBotFixedContext(
     ownList.length + projectList.length + activeGlobalSkills.length + pluginSkillCount
 
   const pluginMcpCount = activePlugins.reduce((sum, p) => sum + p.mcpServerCount, 0)
-  const activeOrcaMcpCount = ownTools.servers.length + hostTools.servers.length
+  const activeOrcaMcpCount = ownMcpCount + hostMcpCount
   const totalMcpCount = activeOrcaMcpCount + pluginMcpCount
   // Typical MCP server schema + instructions average ~600 chars per connected server.
   const mcpText = totalMcpCount > 0 ? 'x'.repeat(totalMcpCount * 600) : ''
