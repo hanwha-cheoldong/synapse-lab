@@ -4,6 +4,7 @@ import { randomMascotAvatar } from '../../shared/bot-avatar'
 import type { Bot } from '../../shared/bot-types'
 import type { BotImportedFrom } from '../../shared/bots/bot-import'
 import { LOCAL_EXECUTION_HOST_ID } from '../../shared/execution-host/execution-host'
+import { defaultAllowedGlobalSkills } from '../../shared/bots/bot-skill-allowlist'
 import type { BotCreateParams } from '../../shared/rpc-contract/bots-params'
 
 /** What a new bot keeps of the import it was made by; the reply itself goes in its home. */
@@ -36,6 +37,11 @@ export function newBotRecord(
     chatSessionId: null,
     firstRun: true,
     ...(input.importFrom ? { importedFrom: importedFrom(input.importFrom) } : {}),
+    isolateUserSkills: true,
+    allowedGlobalSkills: defaultAllowedGlobalSkills(
+      input.fromTemplate?.id ?? input.seed?.templateId
+    ),
+    allowedPlugins: [],
     linear: null,
     github: null,
     createdAt: now,

@@ -173,15 +173,6 @@ export function claudeStructuredLaunchPart(
     // Refused, Orca's servers go nowhere this launch, so no list edit is this chat's.
     noteSessionIgnoresHostMcp(basis.record.sessionId, refused.mcpConfig)
     const linked = await basis.linkedSkills()
-    const discovery = claudeDiscoveryOptions({
-      configuredArgs: launchArgs,
-      ...(deps.attachmentDirectory ? { attachmentDirectory: deps.attachmentDirectory } : {}),
-      visuals: visuals && {
-        pluginDir: visuals.pluginDir,
-        scratchDirectory: visuals.visuals.folder
-      },
-      linkedRoot: linked.root
-    })
     const permission = claudeStructuredPermissionOptions(basis.permissionMode ?? 'ask')
     // --resume fails without a transcript; --session-id collides with an existing one.
     const leafUuid = head && continuesChain ? claudeProviderHandleLeafUuid(head) : null
@@ -233,6 +224,23 @@ export function claudeStructuredLaunchPart(
       followDesktopSelection
     )
     const launchHome = accountRecipe.home
+    const skillPolicy = (await basis.claudeSkillPolicy?.(launchHome)) ?? null
+    const discovery = claudeDiscoveryOptions({
+      configuredArgs: launchArgs,
+      ...(deps.attachmentDirectory ? { attachmentDirectory: deps.attachmentDirectory } : {}),
+      visuals: visuals && {
+        pluginDir: visuals.pluginDir,
+        scratchDirectory: visuals.visuals.folder
+      },
+      linkedRoot: linked.root,
+      ...(skillPolicy
+        ? {
+            isolateUserSkills: skillPolicy.isolateUserSkills,
+            extraPlugins: skillPolicy.extraPlugins,
+            extraSkillDirs: skillPolicy.extraSkillDirs
+          }
+        : {})
+    })
     // Read the config of the account directory the spawn pins, as session acquisition does.
     const launchEnv = { ...baseEnv, ...claudeConfigDirEnvPatch(launchHome, { env: baseEnv }) }
     const chromeArgs = await claudeInChromeDefaultArgs(launchEnv, [...prefixArgs, ...launchArgs])

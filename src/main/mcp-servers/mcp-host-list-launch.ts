@@ -16,6 +16,7 @@ import {
 import {
   botToolEntries,
   botToolsPath,
+  isLaunchServerAuthenticated,
   readBotToolsSnapshot,
   type BotToolsSnapshot
 } from '../bots/bot-tools-file'
@@ -182,7 +183,15 @@ async function launchEntries(
   // Read only: a launch never writes the list, even to give an entry edited outside Orca its id.
   const snapshot = await read(folder)
   const all = botToolEntries(snapshot)
-  return { snapshot, all, on: all.filter(({ extras }) => isOnForLaunch(extras, agent, workspace)) }
+  return {
+    snapshot,
+    all,
+    on: all.filter(
+      ({ server, extras }) =>
+        isOnForLaunch(extras, agent, workspace) &&
+        isLaunchServerAuthenticated(server, snapshot.credentials)
+    )
+  }
 }
 
 /** A server a launch gets, with its id (null for an entry edited outside Orca that has none yet). */

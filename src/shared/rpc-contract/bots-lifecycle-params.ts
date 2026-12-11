@@ -157,6 +157,9 @@ export const BotUpdate = lazyZodSchema(() =>
         /** null takes the outfit off; any well-formed id is kept, as on create. */
         avatarOutfit: BotStoredOutfitSchema.nullable().optional(),
         paused: z.boolean().optional(),
+        isolateUserSkills: z.boolean().optional(),
+        allowedGlobalSkills: z.array(z.string().min(1).max(128)).max(100).optional(),
+        allowedPlugins: z.array(z.string().min(1).max(160)).max(50).optional(),
         sidebarOrder: z.number().int().nonnegative().optional(),
         /** null clears the override. */
         permissionMode: z.enum(AGENT_CHAT_PERMISSION_MODES).nullable().optional(),

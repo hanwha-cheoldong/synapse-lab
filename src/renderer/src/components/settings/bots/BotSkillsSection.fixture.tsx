@@ -139,7 +139,54 @@ function stubRuntime(hostMcpServers?: boolean): void {
     'bots.list': () => ({ bots: [] }),
     'bots.skillProjects.scan': (params) => ({
       projects: Array.isArray(params.repoIds) ? params.repoIds.map((id) => VIEWS[String(id)]) : [],
-      ...(params.botId ? { own: OWN } : {})
+      ...(params.botId
+        ? {
+            own: OWN,
+            global: {
+              skills: [
+                {
+                  name: 'orca-cli',
+                  description: 'Operate Orca worktrees, terminals, and browser',
+                  source: 'claude'
+                },
+                {
+                  name: 'orchestration',
+                  description: 'Coordinate worker agents',
+                  source: 'claude'
+                },
+                { name: 'pdf', description: 'Extract and edit PDF documents', source: 'claude' }
+              ],
+              plugins: [
+                { id: 'design@synced', name: 'design', skillCount: 14, mcpServerCount: 4 },
+                {
+                  id: 'document-skills@synced',
+                  name: 'document-skills',
+                  skillCount: 16,
+                  mcpServerCount: 0
+                }
+              ]
+            },
+            contextBreakdown: {
+              totalChars: 28400,
+              totalEstimatedTokens: 7100,
+              measuredAt: 1700000000000,
+              categories: [
+                {
+                  id: 'systemAndTools',
+                  label: 'System & tools',
+                  chars: 22000,
+                  estimatedTokens: 5500
+                },
+                { id: 'soul', label: 'SOUL.md', chars: 1800, estimatedTokens: 450 },
+                { id: 'memory', label: 'MEMORY.md', chars: 320, estimatedTokens: 80 },
+                { id: 'templateRules', label: 'Template rules', chars: 1120, estimatedTokens: 280 },
+                { id: 'skills', label: 'Skills', chars: 1600, estimatedTokens: 400 },
+                { id: 'mcp', label: 'MCP servers', chars: 600, estimatedTokens: 150 },
+                { id: 'turnBlocks', label: 'Turn blocks', chars: 960, estimatedTokens: 240 }
+              ]
+            }
+          }
+        : {})
     })
   }
   Reflect.set(window.api, 'runtime', {
@@ -166,7 +213,12 @@ function Page({ bot, skills }: { bot: Bot; skills: boolean }): React.JSX.Element
   )
 }
 
-const linked = atlas({ skillProjects: ['orca', 'api', 'website'] })
+const linked = atlas({
+  skillProjects: ['orca', 'api', 'website'],
+  isolateUserSkills: true,
+  allowedGlobalSkills: ['orca-cli', 'orchestration'],
+  allowedPlugins: []
+})
 
 export const before = defineFixture({
   width: 720,
@@ -221,4 +273,22 @@ export const noneLinked = defineFixture({
   store: { repos: REPOS },
   setup: () => stubRuntime(),
   render: () => <Page bot={atlas()} skills />
+})
+
+export const skillsAndContext = defineFixture({
+  width: 720,
+  store: { repos: REPOS },
+  setup: () => stubRuntime(),
+  render: () => (
+    <div className="p-6">
+      <BotSkillsSection
+        bot={atlas({
+          isolateUserSkills: true,
+          allowedGlobalSkills: ['orca-cli', 'orchestration'],
+          allowedPlugins: []
+        })}
+        onChange={() => {}}
+      />
+    </div>
+  )
 })
