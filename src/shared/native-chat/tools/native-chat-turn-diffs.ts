@@ -129,6 +129,57 @@ export function nativeChatTurnDiffs(
 
 export const NATIVE_CHAT_TURN_DIFF_FILE_LIMIT = 20
 
+/** Hide files deleted during the turn or no longer present on disk; omit empty turns. */
+export function filterNativeChatTurnDiff(
+  diff: NativeChatTurnDiff,
+  isFileVisible?: (path: string) => boolean
+): NativeChatTurnDiff | undefined {
+  let kept: NativeChatTurnDiffFile[] | null = null
+  for (let index = 0; index < diff.files.length; index += 1) {
+    const file = diff.files[index]!
+    const visible = !file.deleted && (isFileVisible ? isFileVisible(file.path) : true)
+    if (visible) {
+      kept?.push(file)
+    } else if (kept === null) {
+      kept = diff.files.slice(0, index)
+    }
+  }
+  if (kept === null) {
+    return diff
+  }
+  if (kept.length === 0) {
+    return undefined
+  }
+  const hasFileTruncation = diff.files.some((file) => file.truncated)
+  return {
+    files: kept,
+    added: kept.reduce((sum, file) => sum + file.added, 0),
+    removed: kept.reduce((sum, file) => sum + file.removed, 0),
+    truncated: (diff.truncated && !hasFileTruncation) || kept.some((file) => file.truncated)
+  }
+}
+
+export function filterNativeChatTurnDiffs(
+  diffs: ReadonlyMap<string, NativeChatTurnDiff>,
+  isFileVisible?: (path: string) => boolean
+): ReadonlyMap<string, NativeChatTurnDiff> {
+  if (diffs.size === 0) {
+    return diffs
+  }
+  let changed = false
+  const filtered = new Map<string, NativeChatTurnDiff>()
+  for (const [key, diff] of diffs) {
+    const next = filterNativeChatTurnDiff(diff, isFileVisible)
+    if (next !== diff) {
+      changed = true
+    }
+    if (next) {
+      filtered.set(key, next)
+    }
+  }
+  return changed ? filtered : diffs
+}
+
 /** Compare recorded inputs so unrelated streaming turns do not repaint existing outcome cards. */
 export function sameNativeChatTurnDiff(
   left: NativeChatTurnDiff | undefined,
@@ -149,6 +200,7 @@ export function sameNativeChatTurnDiff(
           file.added === other.added &&
           file.removed === other.removed &&
           file.truncated === other.truncated &&
+          file.deleted === other.deleted &&
           file.edits.length === other.edits.length &&
           file.edits.every((edit, editIndex) => {
             const candidate = other.edits[editIndex]!

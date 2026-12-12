@@ -48,6 +48,18 @@ type WatcherState<Target> = {
   refresh: () => void
 }
 
+/** Wrap a literal file path for existence lookup without re-parsing line/column suffixes. */
+export function nativeChatLiteralFilePathLink(path: string): ParsedTerminalFileLink {
+  return {
+    pathText: path,
+    line: null,
+    column: null,
+    startIndex: 0,
+    endIndex: path.length,
+    displayText: path
+  }
+}
+
 /** One per chat: which detected paths name files on the chat's host, shared by every rendered message. */
 export function createNativeChatFileLinkChecker<Target>(
   host: NativeChatFileLinkHostAccess<Target>

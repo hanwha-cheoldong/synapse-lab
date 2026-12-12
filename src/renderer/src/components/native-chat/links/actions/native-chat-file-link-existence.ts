@@ -8,6 +8,9 @@ import {
   type FileLinkPathExistence,
   type FileLinkTarget
 } from '@/components/terminal-pane/links/files/terminal-file-link-target'
+import { isHostPathOutsideWorkspace } from '@/components/terminal-pane/links/files/terminal-host-file-link-existence'
+import { HostFileRefusal } from '@/components/terminal-pane/host-files/host-file-refusal'
+import { resolveHostWorkspaceFile } from '@/components/terminal-pane/host-files/terminal-host-workspace-file'
 import { getTerminalFileContext } from '@/components/terminal-pane/host-files/terminal-file-path-mapping'
 import { runtimeTargetEnvironmentId } from '@/runtime/rpc/targets/runtime-client-target'
 import { isWindowsFileLinkHost } from '../../../../../../shared/file-links/file-uri-path'
@@ -25,9 +28,32 @@ export type NativeChatFileLinkHost = FileLinkHost & {
   connectionId: string | null | undefined
 }
 
+async function resolveRemoteHostOutsideWorkspacePathExists(
+  target: FileLinkTarget
+): Promise<boolean> {
+  if (/^[\\/]{2}/.test(target.absolutePath)) {
+    return false
+  }
+  try {
+    const resolved = await resolveHostWorkspaceFile(target.fileContext, target.absolutePath, {
+      existenceOnly: true,
+      hostFileOnly: true
+    })
+    return resolved !== null
+  } catch (error) {
+    if (error instanceof HostFileRefusal) {
+      return false
+    }
+    throw error
+  }
+}
+
 export function createNativeChatFileLinkExistence(
   host: NativeChatFileLinkHost,
-  pathExists: FileLinkPathExistence = createTerminalPathExistenceBatch()
+  pathExists: FileLinkPathExistence = createTerminalPathExistenceBatch(),
+  hostOutsideWorkspaceExists: (
+    target: FileLinkTarget
+  ) => Promise<boolean> = resolveRemoteHostOutsideWorkspacePathExists
 ): NativeChatFileLinkExistence {
   // Why: until an SSH workspace's connection is known, an unrouted check would stat this machine (#6648).
   const hostUnresolved =
@@ -62,6 +88,9 @@ export function createNativeChatFileLinkExistence(
           runtimeTargetEnvironmentId(target.fileContext.target)
       ) {
         throw new Error('The workspace host changed or could not be determined')
+      }
+      if (isHostPathOutsideWorkspace(target)) {
+        return hostOutsideWorkspaceExists(target)
       }
       return pathExists(target.fileContext, target.absolutePath, target.isRemoteRuntimePath)
     }

@@ -68,6 +68,42 @@ function useRecheckWhenHostReturns(
   }, [existence, sshUp, runtime])
 }
 
+function useRecheckWhenReturnedToView(
+  existence: NativeChatFileLinkExistence | null,
+  isVisible: boolean,
+  isFocusedGroup: boolean
+): void {
+  const seen = useRef<{
+    existence: NativeChatFileLinkExistence | null
+    isVisible: boolean
+    isFocusedGroup: boolean
+  } | null>(null)
+  useEffect(() => {
+    const previous = seen.current
+    seen.current = { existence, isVisible, isFocusedGroup }
+    if (!existence || previous?.existence !== existence) {
+      return
+    }
+    const becameVisible = isVisible && !previous.isVisible
+    const becameFocused = isVisible && isFocusedGroup && !previous.isFocusedGroup
+    if (becameVisible || becameFocused) {
+      existence.recheck()
+    }
+  }, [existence, isVisible, isFocusedGroup])
+  useEffect(() => {
+    if (!existence || !isVisible) {
+      return
+    }
+    const onFocus = (): void => {
+      existence.recheck()
+    }
+    window.addEventListener('focus', onFocus)
+    return () => {
+      window.removeEventListener('focus', onFocus)
+    }
+  }, [existence, isVisible])
+}
+
 export function useRecheckNativeChatFileLinksWhenTurnEnds(isWorking: boolean): void {
   useRecheckNativeChatFileLinksWhenSettled(
     useContext(NativeChatFileLinkExistenceContext),
@@ -79,7 +115,9 @@ export function useRecheckNativeChatFileLinksWhenTurnEnds(isWorking: boolean): v
  *  folder the chat runs in. */
 
 export function useNativeChatTabFileLinkExistence(
-  tabId: string
+  tabId: string,
+  isVisible = true,
+  isFocusedGroup = true
 ): NativeChatFileLinkExistence | null {
   const context = useNativeChatFileLinkContext(tabId)
   const worktreeId = context?.worktreeId
@@ -104,6 +142,7 @@ export function useNativeChatTabFileLinkExistence(
     [connectionId, cwd, runtimeEnvironmentId, worktreeId, worktreePath]
   )
   useRecheckWhenHostReturns(existence, useFileLinkHostEpoch(connectionId, runtimeEnvironmentId))
+  useRecheckWhenReturnedToView(existence, isVisible, isFocusedGroup)
   return existence
 }
 
