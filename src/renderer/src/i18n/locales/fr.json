@@ -23791,6 +23791,12 @@
         "title": "Prise en main terminée !",
         "body": "L'intégration est terminée. Profitez bien d'Synapse Lab !",
         "close": "Fermer"
+      },
+      "starterBots": {
+        "groupTogether": "Regrouper ces CoBots",
+        "groupTogetherDescription": "Créer un groupe Équipe mobile dans la barre latérale.",
+        "groupName": "Équipe mobile",
+        "groupCreationFailed": "Les CoBots de démarrage ont été créés, mais leur regroupement a échoué. Vous pourrez créer le groupe plus tard."
       }
     },
     "jiraUserPicker": {

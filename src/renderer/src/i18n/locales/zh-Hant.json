@@ -20967,6 +20967,12 @@
         "title": "入門流程已完成！",
         "body": "導覽設定已完成。現在就盡情使用 Synapse Lab 吧！",
         "close": "關閉"
+      },
+      "starterBots": {
+        "groupTogether": "將這些 CoBot 歸為一組",
+        "groupTogetherDescription": "在側邊欄建立行動團隊群組。",
+        "groupName": "行動團隊",
+        "groupCreationFailed": "已建立啟動 CoBot，但分組失敗。你可以稍後手動建立群組。"
       }
     },
     "jiraIssueAssigneeField": {

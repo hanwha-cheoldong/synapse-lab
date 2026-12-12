@@ -84,7 +84,11 @@ export function BotSettingsSubpage({
       return <BotToolsSection bot={bot} />
     case 'skills':
       return (
-        <BotSkillsSection bot={bot} onChange={(skillProjects) => void update({ skillProjects })} />
+        <BotSkillsSection
+          bot={bot}
+          onChange={(skillProjects) => void update({ skillProjects })}
+          onUpdate={(updates) => void update(updates)}
+        />
       )
     case 'sharing':
       // Keyed, so an update or picks in flight for one agent never land on the next.

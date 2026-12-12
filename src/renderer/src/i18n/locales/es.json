@@ -24012,6 +24012,12 @@
         "title": "¡Onboarding completado!",
         "body": "La incorporación se ha completado. ¡Disfruta usando Synapse Lab!",
         "close": "Cerrar"
+      },
+      "starterBots": {
+        "groupTogether": "Agrupar estos CoBots",
+        "groupTogetherDescription": "Crea un grupo Equipo móvil en la barra lateral.",
+        "groupName": "Equipo móvil",
+        "groupCreationFailed": "Los CoBots iniciales se crearon, pero no se pudieron agrupar. Puedes crear el grupo más tarde."
       }
     },
     "jiraUserPicker": {

@@ -71,6 +71,7 @@ export type OnboardingFlowActionsArgs = {
   setStepIndex: Dispatch<SetStateAction<number>>
   selectedAgent: TuiAgent | null
   starterBotKinds: readonly MobileBotKind[]
+  createStarterGroup: boolean
   starterBotAgents: StarterBotAgents
   resolveDefaultStarterBotAgents: () => Promise<StarterBotAgents>
   starterBotsLoading?: boolean

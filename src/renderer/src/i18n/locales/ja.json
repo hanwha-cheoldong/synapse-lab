@@ -20294,6 +20294,12 @@
         "title": "初期設定が完了しました！",
         "body": "オンボーディングが完了しました。Synapse Labをぜひお楽しみください！",
         "close": "閉じる"
+      },
+      "starterBots": {
+        "groupTogether": "これらのCoBotをグループ化",
+        "groupTogetherDescription": "サイドバーにモバイルチームグループを作成します。",
+        "groupName": "モバイルチーム",
+        "groupCreationFailed": "スターターCoBotは作成されましたが、グループ化に失敗しました。後でグループを作成できます。"
       }
     },
     "native-chat": {

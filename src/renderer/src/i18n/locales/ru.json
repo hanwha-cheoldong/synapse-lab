@@ -22413,6 +22413,12 @@
         "title": "Начальная настройка завершена!",
         "body": "Настройка завершена. Приятной работы с Synapse Lab!",
         "close": "Закрыть"
+      },
+      "starterBots": {
+        "groupTogether": "Объединить эти CoBot в группу",
+        "groupTogetherDescription": "Создать группу «Мобильная команда» на боковой панели.",
+        "groupName": "Мобильная команда",
+        "groupCreationFailed": "Стартовые CoBot созданы, но объединить их не удалось. Вы сможете создать группу позже."
       }
     },
     "jiraIssueAssigneeField": {

@@ -9,7 +9,10 @@ const {
   refreshBotHostMock,
   updateBotMock,
   installMobileBotsMock,
-  readMobileBotInstallMock
+  readMobileBotInstallMock,
+  callBotGroupRpcMock,
+  readBotGroupsOnHostMock,
+  refreshBotHostGroupsMock
 } = vi.hoisted(() => ({
   createBotMock: vi.fn(),
   readBotsEnabledMock: vi.fn(() => true),
@@ -27,7 +30,10 @@ const {
       outcomes: {},
       unusableBots: new Set<string>()
     })
-  )
+  ),
+  callBotGroupRpcMock: vi.fn(async () => ({ group: {} })),
+  readBotGroupsOnHostMock: vi.fn((): { members: { botId: string }[]; name: string }[] => []),
+  refreshBotHostGroupsMock: vi.fn(async () => undefined)
 }))
 
 vi.mock('@/lib/bot-catalog', () => ({
@@ -42,6 +48,12 @@ vi.mock('../feature-wall/setup/mobile-bots/mobile-bot-setup-install', () => ({
   installMobileBots: installMobileBotsMock,
   readMobileBotInstall: readMobileBotInstallMock
 }))
+
+vi.mock('@/lib/bot-group-rpc', () => ({ callBotGroupRpc: callBotGroupRpcMock }))
+vi.mock('@/lib/bot-group-catalog-snapshot', () => ({
+  readBotGroupsOnHost: readBotGroupsOnHostMock
+}))
+vi.mock('@/lib/bot-group-list', () => ({ refreshBotHostGroups: refreshBotHostGroupsMock }))
 
 vi.mock('@/store', () => ({
   useAppStore: {
@@ -88,6 +100,7 @@ describe('onboarding starter bots', () => {
       outcomes: {},
       unusableBots: new Set()
     })
+    readBotGroupsOnHostMock.mockReturnValue([])
   })
 
   it('picks preferred ready agent, falls back by priority, and defaults to claude when none are ready', () => {
@@ -121,5 +134,47 @@ describe('onboarding starter bots', () => {
         'ios-dev': { agent: 'grok' }
       }
     })
+  })
+
+  it('creates one group for the planning bot and selected existing development bots', async () => {
+    readHostBotsMock.mockReturnValue([
+      makeBot('bot-plan', 'product-planning'),
+      makeBot('bot-and', 'android-dev')
+    ])
+
+    await createOnboardingStarterBots(['android-dev'], {
+      'product-planning': 'claude',
+      'android-dev': 'claude',
+      'ios-dev': 'claude',
+      'mobile-web-dev': 'claude'
+    })
+
+    expect(callBotGroupRpcMock).toHaveBeenCalledWith(
+      { hostId: LOCAL_EXECUTION_HOST_ID },
+      'bots.groups.create',
+      { name: 'Mobile Team', botIds: ['bot-plan', 'bot-and'] }
+    )
+  })
+
+  it('does not create a group when grouping is disabled or an exact group already exists', async () => {
+    readHostBotsMock.mockReturnValue([
+      makeBot('bot-plan', 'product-planning'),
+      makeBot('bot-and', 'android-dev')
+    ])
+    const agents = {
+      'product-planning': 'claude',
+      'android-dev': 'claude',
+      'ios-dev': 'claude',
+      'mobile-web-dev': 'claude'
+    } as const
+
+    await createOnboardingStarterBots(['android-dev'], agents, { createGroup: false })
+    expect(callBotGroupRpcMock).not.toHaveBeenCalled()
+
+    readBotGroupsOnHostMock.mockReturnValue([
+      { members: [{ botId: 'bot-plan' }, { botId: 'bot-and' }], name: 'Existing' }
+    ])
+    await createOnboardingStarterBots(['android-dev'], agents)
+    expect(callBotGroupRpcMock).not.toHaveBeenCalled()
   })
 })
