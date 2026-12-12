@@ -269,6 +269,12 @@ export const BotSchema = lazyZodSchema(() =>
     sharedFrom: BotSharedFromSchema.optional().catch(undefined),
     /** The built-in template it was made from. */
     templateId: z.string().max(64).optional().catch(undefined),
+    /** When true, user-level ~/.claude skills and plugins are isolated unless explicitly allowed. */
+    isolateUserSkills: z.boolean().optional().catch(undefined),
+    /** Global or built-in skill names allowed when `isolateUserSkills` is enabled. */
+    allowedGlobalSkills: z.array(z.string().min(1).max(128)).max(100).optional().catch(undefined),
+    /** User plugin IDs (e.g. `design@market`) allowed when `isolateUserSkills` is enabled. */
+    allowedPlugins: z.array(z.string().min(1).max(160)).max(50).optional().catch(undefined),
     createdAt: z.number(),
     updatedAt: z.number()
   })

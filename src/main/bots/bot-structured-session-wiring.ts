@@ -22,6 +22,7 @@ import type { BotChatJournal } from './bot-turn-rows'
 import type { BotRecentChatsSection } from './bot-recent-chats'
 import { BOT_FIRST_RUN_RULES, botSessionAgent } from './bot-preamble'
 import { botOwnSkillFolders, linkBotOwnSkills } from './bot-own-skills'
+import { resolveBotClaudeSkillPolicy } from './bot-global-skills'
 import { botSessionInstructions } from './bot-session-instructions'
 import { createBotSessionMentions } from './bot-session-mentions'
 import type { BotController } from './bot-controller'
@@ -91,6 +92,7 @@ export function botStructuredSessionWiring(deps: {
     | 'launchTools'
     | 'resolveSessionLinkedSkills'
     | 'resolveSessionOwnSkills'
+    | 'resolveSessionClaudeSkillPolicy'
     | 'prepareSessionLinkedSkills'
     | 'reportSessionLinkedSkills'
     | 'prepareSessionLaunch'
@@ -271,12 +273,11 @@ export function botStructuredSessionWiring(deps: {
     },
     resolveSessionOwnSkills: async (record) => {
       const bot = botOfRecord(record)
-      return bot
-        ? botOwnSkillFolders(botHomeFolder(bot)).catch((error: unknown) => {
-            console.warn("[bots] the bot's own skills could not be read", bot.id, error)
-            return []
-          })
-        : []
+      return bot ? botOwnSkillFolders(botHomeFolder(bot)).catch(() => []) : []
+    },
+    resolveSessionClaudeSkillPolicy: async (record, claudeConfigDir) => {
+      const bot = botOfRecord(record)
+      return bot ? resolveBotClaudeSkillPolicy(bot, botHomeFolder(bot), claudeConfigDir) : null
     },
     prepareSessionLinkedSkills: async (record) => {
       const bot = botOfRecord(record)

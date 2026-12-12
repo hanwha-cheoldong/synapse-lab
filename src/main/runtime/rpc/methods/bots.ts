@@ -37,6 +37,8 @@ import { deleteBotHandler } from './bots-delete-cleanup'
 import { defineMethod, type RpcContext, notShared } from '../core'
 import { botSkillProjectViews } from '../../../bots/bot-skill-projects'
 import { botOwnSkillsView } from '../../../bots/bot-own-skills'
+import { readBotGlobalSkillsView } from '../../../bots/bot-global-skills'
+import { measureBotFixedContext } from '../../../bots/bot-context-measurement'
 import { botHomeFolder } from '../../../bots/bot-home'
 import { listedBotsFacts, listedNeedsYouFacts, needsLegacyBotCounts } from './bots-list-facts'
 import { listingAfterTemplateNameMigration } from '../../../bots/bot-template-name-migration'
@@ -184,11 +186,24 @@ export const BOT_METHODS = [
       const bot = params.botId
         ? runtime.bots.list().find((entry) => entry.id === params.botId)
         : undefined
-      const [projects, own] = await Promise.all([
+      const [projects, own, global] = await Promise.all([
         botSkillProjectViews(params.repoIds, runtime.listRepos()),
-        bot ? botOwnSkillsView(botHomeFolder(bot)) : undefined
+        bot ? botOwnSkillsView(botHomeFolder(bot)) : undefined,
+        bot ? readBotGlobalSkillsView().catch(() => undefined) : undefined
       ])
-      return own ? { projects, own } : { projects }
+      const contextBreakdown = bot
+        ? await measureBotFixedContext(bot, {
+            ...(own ? { ownSkills: own } : {}),
+            projectSkills: projects,
+            ...(global ? { globalSkills: global } : {})
+          }).catch(() => undefined)
+        : undefined
+      return {
+        projects,
+        ...(own ? { own } : {}),
+        ...(global ? { global } : {}),
+        ...(contextBreakdown ? { contextBreakdown } : {})
+      }
     }
   }),
   defineMethod({

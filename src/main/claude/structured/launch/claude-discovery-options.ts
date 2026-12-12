@@ -22,21 +22,33 @@ export function claudeDiscoveryOptions(input: {
    *  chat's own scratch folder, for its launch only, which holds the chat's output, not skills. */
   visuals?: { pluginDir: string | null; scratchDirectory?: string } | null
   linkedRoot?: NativeChatSkillRoot | null
+  /** When true, omit `'user'` from `settingSources` so ~/.claude plugins/skills are not inherited. */
+  isolateUserSkills?: boolean
+  extraPlugins?: readonly { type: 'local'; path: string }[]
+  extraSkillDirs?: readonly string[]
 }): ClaudeDiscoveryOptions {
   const configured = claudeStructuredLaunchArgs(input.configuredArgs)
+  const plugins = [
+    ...(input.visuals?.pluginDir
+      ? [{ type: 'local' as const, path: input.visuals.pluginDir }]
+      : []),
+    ...(input.extraPlugins ?? [])
+  ]
+  const settingSources = input.isolateUserSkills
+    ? CLAUDE_DEFAULT_SETTING_SOURCES.filter((source) => source !== 'user')
+    : [...CLAUDE_DEFAULT_SETTING_SOURCES]
   return {
     additionalDirectories: [
       ...configured.additionalDirectories,
       ...(input.attachmentDirectory ? [input.attachmentDirectory] : []),
       ...(input.visuals?.scratchDirectory ? [input.visuals.scratchDirectory] : []),
+      ...(input.extraSkillDirs ?? []),
       // The bot's skill-only folder, even empty: Claude loads its .claude/skills links and picks up
       // later ones (checked on 2.1.319), and it holds no project settings, plugins or commands.
       ...(input.linkedRoot ? [input.linkedRoot.pluginDir] : [])
     ],
-    ...(input.visuals?.pluginDir
-      ? { plugins: [{ type: 'local' as const, path: input.visuals.pluginDir }] }
-      : {}),
-    settingSources: [...CLAUDE_DEFAULT_SETTING_SOURCES],
+    ...(plugins.length > 0 ? { plugins } : {}),
+    settingSources,
     extraArgs: configured.extraArgs
   }
 }

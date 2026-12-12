@@ -319,6 +319,8 @@ export default function OnboardingFlow({
                 <OnboardingStarterBots
                   kinds={flow.starterBotKinds}
                   onKindsChange={flow.setStarterBotKinds}
+                  createGroup={flow.createStarterGroup}
+                  onCreateGroupChange={flow.setCreateStarterGroup}
                   agents={flow.starterBotAgents}
                   onAgentChange={flow.setStarterBotAgent}
                   agentMenu={flow.starterBotMenu}

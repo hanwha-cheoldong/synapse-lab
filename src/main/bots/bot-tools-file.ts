@@ -332,6 +332,15 @@ function ownTool(
   }
 }
 
+/** True unless the server has an Orca OAuth fingerprint (`['oauth', url, grant]`) with `grant === 0`. */
+export function isLaunchServerAuthenticated(
+  server: BotToolServer,
+  credentials: ReadonlyMap<string, unknown>
+): boolean {
+  const fp = 'url' in server && server.credential ? credentials.get(server.credential) : undefined
+  return !Array.isArray(fp) || fp[0] !== 'oauth' || (typeof fp[2] === 'number' && fp[2] > 0)
+}
+
 /** A bot's own servers for a launch in its home folder. `launched` comes from the same read, so a
  *  write during launch can't look applied. */
 export async function readBotLaunchServers(folder: string): Promise<{
@@ -342,7 +351,9 @@ export async function readBotLaunchServers(folder: string): Promise<{
   const epoch = botToolsEpoch(folder)
   const snapshot = await readBotToolsSnapshot(folder)
   return {
-    servers: snapshot.servers,
+    servers: snapshot.servers.filter((server) =>
+      isLaunchServerAuthenticated(server, snapshot.credentials)
+    ),
     launched: { folder, revision: botToolsRevision(snapshot.version, epoch), epoch }
   }
 }

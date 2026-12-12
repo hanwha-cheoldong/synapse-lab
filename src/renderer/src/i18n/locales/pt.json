@@ -22375,6 +22375,12 @@
         "title": "Integração concluída!",
         "body": "A integração foi concluída. Aproveite ao máximo o Synapse Lab!",
         "close": "Fechar"
+      },
+      "starterBots": {
+        "groupTogether": "Agrupar estes CoBots",
+        "groupTogetherDescription": "Crie um grupo Equipe móvel na barra lateral.",
+        "groupName": "Equipe móvel",
+        "groupCreationFailed": "Os CoBots iniciais foram criados, mas não foi possível agrupá-los. Você pode criar o grupo mais tarde."
       }
     },
     "jiraUserPicker": {

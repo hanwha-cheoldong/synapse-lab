@@ -91,6 +91,7 @@ type BotChatSceneOptions = {
   expect?: 'not rendered' | 'hidden' | 'shown'
   /** The side chat's items, as its bot's host lists them. */
   items?: BotItem[]
+  scrolled?: boolean
 }
 
 function botChatScene(
@@ -101,7 +102,8 @@ function botChatScene(
     older = false,
     name = bot.name,
     expect = side || older ? 'not rendered' : 'shown',
-    items
+    items,
+    scrolled = false
   }: BotChatSceneOptions = {}
 ) {
   const ruled = hostId === 'local' || !older
@@ -127,20 +129,47 @@ function botChatScene(
     sessionId: tab.entityId,
     status: 'ready',
     readPhase: 'ready',
-    messages: [
-      {
-        id: 'release-draft',
-        role: 'assistant',
-        source: 'transcript',
-        timestamp: null,
-        blocks: [
+    messages: scrolled
+      ? [
           {
-            type: 'text',
-            text: 'The release notes draft is ready for review. I grouped the fixes by area and kept the wording short so it fits the changelog.'
+            id: 'release-draft-scrolled-1',
+            role: 'assistant',
+            source: 'transcript',
+            timestamp: null,
+            blocks: [
+              {
+                type: 'text',
+                text: 'The release notes draft is ready for review across every workspace and platform target. Keep the summary concise, verify the opaque completion pill sits cleanly over dense scrolled body text without bleed-through, and confirm narrow panes stay aligned.\n\nEach section groups fixes by area with exact verification notes, build status, and release checklist details extending across the full width of the transcript column so characters pass directly behind the top-right completion badge and action buttons.\n\nAdditional lines ensure the scroll container overflows comfortably and remains positioned under the chromeless pane header.'
+              }
+            ]
+          },
+          {
+            id: 'release-draft-scrolled-2',
+            role: 'assistant',
+            source: 'transcript',
+            timestamp: null,
+            blocks: [
+              {
+                type: 'text',
+                text: 'Follow-up verification lines keep the transcript scrollable in both wide and narrow pane layouts.'
+              }
+            ]
           }
         ]
-      }
-    ],
+      : [
+          {
+            id: 'release-draft',
+            role: 'assistant',
+            source: 'transcript',
+            timestamp: null,
+            blocks: [
+              {
+                type: 'text',
+                text: 'The release notes draft is ready for review. I grouped the fixes by area and kept the wording short so it fits the changelog.'
+              }
+            ]
+          }
+        ],
     hasMore: false,
     loadingEarlier: false,
     olderHistoryGeneration: 0,
@@ -256,6 +285,12 @@ function botChatScene(
       }
       frame.querySelector<HTMLElement>('[data-home-fixture-measurement]')!.textContent =
         `Pane ${width}px · header content ${containerWidth}px · banner ${visibility}`
+      if (scrolled) {
+        const scroller = frame.querySelector<HTMLElement>('[data-native-chat-scroll]')
+        if (scroller) {
+          scroller.scrollTop = 36
+        }
+      }
     }
   })
 }
@@ -326,4 +361,17 @@ export const localSideChatDoneNarrow = botChatScene('local', 300, {
   side: true,
   name: LONG_NAME,
   items: [sideItem(1, 'done', [closedIssue])]
+})
+
+export const localSideChatDoneScrolled = botChatScene('local', 720, {
+  side: true,
+  items: [sideItem(1, 'done', [closedIssue])],
+  scrolled: true
+})
+
+export const localSideChatDoneNarrowScrolled = botChatScene('local', 300, {
+  side: true,
+  name: LONG_NAME,
+  items: [sideItem(1, 'done', [closedIssue])],
+  scrolled: true
 })

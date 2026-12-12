@@ -21278,6 +21278,12 @@
         "title": "Kurulum tamamlandı!",
         "body": "Kurulum tamamlandı. Şimdi Synapse Lab'u keyifle kullanmaya başlayın!",
         "close": "Kapat"
+      },
+      "starterBots": {
+        "groupTogether": "Bu CoBot'ları grupla",
+        "groupTogetherDescription": "Kenar çubuğunda Mobil Ekip grubu oluşturun.",
+        "groupName": "Mobil Ekip",
+        "groupCreationFailed": "Başlangıç CoBot'ları oluşturuldu ancak gruplanamadı. Grubu daha sonra oluşturabilirsiniz."
       }
     },
     "jiraIssueAssigneeField": {

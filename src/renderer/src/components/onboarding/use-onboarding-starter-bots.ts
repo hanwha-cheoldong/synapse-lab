@@ -21,6 +21,7 @@ export function useOnboardingStarterBots({
   selectedAgentRef: { readonly current: TuiAgent | null }
 }) {
   const [starterBotKinds, setStarterBotKinds] = useState<readonly MobileBotKind[]>(MOBILE_BOT_KINDS)
+  const [createStarterGroup, setCreateStarterGroup] = useState(true)
   const [starterBotAgentOverrides, setStarterBotAgentOverrides] = useState<
     Partial<Record<StarterBotTemplateId, BotAgent>>
   >({})
@@ -83,6 +84,8 @@ export function useOnboardingStarterBots({
   return {
     starterBotKinds,
     setStarterBotKinds,
+    createStarterGroup,
+    setCreateStarterGroup,
     starterBotMenu,
     starterBotAgents,
     setStarterBotAgent,

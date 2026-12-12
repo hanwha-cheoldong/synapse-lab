@@ -32,8 +32,17 @@ import {
 import type { BotAgentSkillsFolder } from '../../../../../shared/bots/bot-package'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import { SettingsSubsectionHeader } from '../form-controls/SettingsFormControls'
-import { botSkillSourceNames, useBotOwnSkills, useBotSkillProjects } from './use-bot-skill-projects'
+import {
+  botSkillSourceNames,
+  useBotSkillProjects,
+  useBotSkillsScan
+} from './use-bot-skill-projects'
 import { FolderLine, PlainRow, SkillList, skillCount, type ListedSkill } from './BotSkillRowParts'
+import {
+  FixedContextCard,
+  GlobalSkillsCard,
+  type BotSkillPolicyUpdate
+} from './BotGlobalSkillsCard'
 
 function RemoveButton({ onRemove }: { onRemove: () => void }): React.JSX.Element {
   const t = useTranslate()
@@ -326,17 +335,19 @@ function LinkProjectRow(props: {
 /** Settings › Bots › this bot › Skills: its own skills, then projects whose skills it loads when a chat starts. */
 export function BotSkillsSection({
   bot,
-  onChange
+  onChange,
+  onUpdate
 }: {
   bot: Bot
   onChange: (skillProjects: string[]) => void
+  onUpdate?: (updates: BotSkillPolicyUpdate) => void
 }): React.JSX.Element {
   const t = useTranslate()
   const intlLocale = useIntlLocale()
   const repos = useUserManagedRepos()
   const linked = bot.skillProjects ?? []
   const views = useBotSkillProjects(bot, linked)
-  const own = useBotOwnSkills(bot)
+  const { own, global, contextBreakdown } = useBotSkillsScan(bot)
   const agent = botAgentLabel(bot.agent)
   const listsSkills =
     BOT_AGENTS_LISTING_LINKED_SKILLS.includes(bot.agent) &&
@@ -386,6 +397,8 @@ export function BotSkillsSection({
         ))}
         <LinkProjectRow bot={bot} repos={repos} linked={linked} onChange={onChange} />
       </div>
+      {global ? <GlobalSkillsCard bot={bot} global={global} onUpdate={onUpdate} /> : null}
+      {contextBreakdown ? <FixedContextCard breakdown={contextBreakdown} /> : null}
     </section>
   )
 }

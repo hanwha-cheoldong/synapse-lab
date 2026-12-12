@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react'
 import { translate } from '@/i18n/i18n'
 import { callBotRpc, type BotOnHost, type BotRef } from '@/lib/bot-hosts'
 import type {
+  BotGlobalSkillsView,
   BotOwnSkillsView,
   BotSkillProjectView
 } from '../../../../../shared/bots/bot-skill-projects'
+import type { BotContextBreakdown } from '../../../../../shared/bots/bot-context-breakdown'
 
 /** The projects' skills as the bot's host reads them: its projects are that host's. */
 export function scanBotSkillProjects(
@@ -49,32 +51,53 @@ export function useBotSkillProjects(
   return views
 }
 
-/** The bot's own skills as its host reads them, read again when its agent changes; undefined until
- *  the read lands, null from a host too old to send them. */
-export function useBotOwnSkills(
-  bot: BotRef & { agent: string }
-): BotOwnSkillsView | null | undefined {
-  const [own, setOwn] = useState<BotOwnSkillsView | null | undefined>(undefined)
+/** The bot's own skills, owner global skills/plugins, and fixed context breakdown. */
+export function useBotSkillsScan(bot: BotRef & { agent: string }): {
+  own: BotOwnSkillsView | null | undefined
+  global: BotGlobalSkillsView | null | undefined
+  contextBreakdown: BotContextBreakdown | null | undefined
+} {
+  const [state, setState] = useState<{
+    own: BotOwnSkillsView | null | undefined
+    global: BotGlobalSkillsView | null | undefined
+    contextBreakdown: BotContextBreakdown | null | undefined
+  }>({ own: undefined, global: undefined, contextBreakdown: undefined })
   const { hostId, id, agent } = bot
   useEffect(() => {
     let current = true
-    setOwn(undefined)
-    void callBotRpc<{ own?: BotOwnSkillsView }>({ hostId }, 'bots.skillProjects.scan', {
+    setState({ own: undefined, global: undefined, contextBreakdown: undefined })
+    void callBotRpc<{
+      own?: BotOwnSkillsView
+      global?: BotGlobalSkillsView
+      contextBreakdown?: BotContextBreakdown
+    }>({ hostId }, 'bots.skillProjects.scan', {
       repoIds: [],
       botId: id
     })
-      .then((answer) => answer.own ?? null)
-      .catch(() => null)
+      .then((answer) => ({
+        own: answer.own ?? null,
+        global: answer.global ?? null,
+        contextBreakdown: answer.contextBreakdown ?? null
+      }))
+      .catch(() => ({ own: null, global: null, contextBreakdown: null }))
       .then((read) => {
         if (current) {
-          setOwn(read)
+          setState(read)
         }
       })
     return () => {
       current = false
     }
   }, [hostId, id, agent])
-  return own
+  return state
+}
+
+/** The bot's own skills as its host reads them, read again when its agent changes; undefined until
+ *  the read lands, null from a host too old to send them. */
+export function useBotOwnSkills(
+  bot: BotRef & { agent: string }
+): BotOwnSkillsView | null | undefined {
+  return useBotSkillsScan(bot).own
 }
 
 /** What a bot loads skills from, as a names line lists it: its own skills, when it has any, then its projects. */
