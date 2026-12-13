@@ -280,7 +280,9 @@ function unwrapExplicitFileLink(node: MarkdownNode, exists: FileLinkExists): Mar
     return null
   }
   const linkPath = parseFileLinkLocation(route.pathText)?.pathText ?? route.pathText
-  if (!exists(nativeChatLiteralFilePathLink(linkPath))) return node.children ?? []
+  if (!exists(nativeChatLiteralFilePathLink(linkPath))) {
+    return node.children ?? []
+  }
   // The location encoding is lossy (`a.png%3A3` reads back as line 3), so keep what was written.
   node.data = {
     ...linkData(node),
@@ -295,7 +297,9 @@ function transformFileLinks(
   exists: FileLinkExists,
   windowsHost: boolean
 ): void {
-  if (!node.children || node.type === 'image') return
+  if (!node.children || node.type === 'image') {
+    return
+  }
   const children: MarkdownNode[] = []
   for (const child of node.children) {
     if (child.type === 'link') {
