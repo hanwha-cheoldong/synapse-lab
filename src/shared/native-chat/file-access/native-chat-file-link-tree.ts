@@ -39,6 +39,18 @@ type MarkdownNode = {
   children?: MarkdownNode[]
 }
 
+/** Wrap a literal file path for existence lookup without re-parsing line/column suffixes. */
+export function nativeChatLiteralFilePathLink(path: string): ParsedTerminalFileLink {
+  return {
+    pathText: path,
+    line: null,
+    column: null,
+    startIndex: 0,
+    endIndex: path.length,
+    displayText: path
+  }
+}
+
 /** Whether a detected path names a file on the chat's host; the terminal's own check. */
 export type FileLinkExists = (link: ParsedTerminalFileLink) => boolean
 
@@ -273,30 +285,45 @@ function inlineCodeFileLink(
   return link ? createFileLinkNode(link, node) : null
 }
 
+function unwrapExplicitFileLink(node: MarkdownNode, exists: FileLinkExists): MarkdownNode[] | null {
+  const route = routeNativeChatHref(node.url)
+  if (route.kind !== 'file') {
+    return null
+  }
+  const linkPath = parseFileLinkLocation(route.pathText)?.pathText ?? route.pathText
+  if (!exists(nativeChatLiteralFilePathLink(linkPath))) {
+    return node.children ?? []
+  }
+  // The location encoding is lossy (`a.png%3A3` reads back as line 3), so keep what was written.
+  node.data = {
+    ...linkData(node),
+    nativeChatAuthoredUrl: authoredNativeChatLinkUrl(node) ?? node.url
+  }
+  // Resolve URL syntax once before wrapping literal location text.
+  node.url = createNativeChatFileHref(formatFileLinkLocation(route))
+  return null
+}
+
 function transformFileLinks(
   node: MarkdownNode,
   exists: FileLinkExists,
   windowsHost: boolean
 ): void {
-  if (node.type === 'link') {
-    const route = routeNativeChatHref(node.url)
-    if (route.kind === 'file') {
-      // The location encoding is lossy (`a.png%3A3` reads back as line 3), so keep what was written.
-      node.data = {
-        ...linkData(node),
-        nativeChatAuthoredUrl: authoredNativeChatLinkUrl(node) ?? node.url
-      }
-      // Resolve URL syntax once before wrapping literal location text.
-      node.url = createNativeChatFileHref(formatFileLinkLocation(route))
-    }
-    return
-  }
   if (!node.children || node.type === 'image') {
     return
   }
 
   const children: MarkdownNode[] = []
   for (const child of node.children) {
+    if (child.type === 'link') {
+      const unwrapped = unwrapExplicitFileLink(child, exists)
+      if (unwrapped) {
+        children.push(...unwrapped)
+      } else {
+        children.push(child)
+      }
+      continue
+    }
     if (child.type === 'text' && child.value !== undefined) {
       appendTextNode(child.value, exists, windowsHost, children)
       continue
@@ -311,7 +338,7 @@ function transformFileLinks(
   node.children = children
 }
 
-/** Explicit markdown links stay links; detected paths in an mdast tree link only once `exists` confirms them, in place. */
+/** Explicit markdown links and detected paths in an mdast tree link only once `exists` confirms them, in place. */
 export function linkNativeChatFilePaths(
   tree: MarkdownNode,
   exists: FileLinkExists,
