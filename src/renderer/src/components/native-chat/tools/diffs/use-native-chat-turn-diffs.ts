@@ -2,9 +2,12 @@ import { useMemo } from 'react'
 import type { NativeChatSubagentRow } from '../../../../../../shared/native-chat/transcript/native-chat-transcript-projection'
 import { nativeChatRowsInTranscriptOrder } from '../../subagents/native-chat-subagent-scope'
 import {
+  filterNativeChatTurnDiffs,
   nativeChatTurnDiffs,
   type NativeChatTurnDiff
 } from '../../../../../../shared/native-chat/tools/native-chat-turn-diffs'
+import { nativeChatLiteralFilePathLink } from '../../../../../../shared/native-chat/file-access/native-chat-file-link-existence'
+import { useNativeChatFileLinkExists } from '../../links/actions/use-native-chat-file-link-existence'
 import type { NativeChatTurnRows } from '../../conversation/slots/use-native-chat-turn-membership'
 
 const NO_TURN_DIFFS: ReadonlyMap<string, NativeChatTurnDiff> = new Map()
@@ -18,11 +21,20 @@ export function useNativeChatTurnDiffs(
   const messages = turns ? (turns.structureMessages ?? turns.messages) : null
   const turnKeys = turns?.turnKeys
   const partialTurnKey = turns?.partialTurnKey
-  return useMemo(() => {
+  const rawDiffs = useMemo(() => {
     if (!messages || !turnKeys) {
       return NO_TURN_DIFFS
     }
     const merged = nativeChatRowsInTranscriptOrder(messages, turnKeys, subagentRows)
     return nativeChatTurnDiffs(merged.messages, merged.turnKeys, undefined, partialTurnKey)
   }, [messages, partialTurnKey, subagentRows, turnKeys])
+  const fileExists = useNativeChatFileLinkExists(rawDiffs.size > 0, false)
+  return useMemo(
+    () =>
+      filterNativeChatTurnDiffs(
+        rawDiffs,
+        fileExists ? (path) => fileExists(nativeChatLiteralFilePathLink(path)) : undefined
+      ),
+    [fileExists, rawDiffs]
+  )
 }

@@ -1,4 +1,4 @@
-import { useCallback, useMemo, type RefObject } from 'react'
+import { useCallback, useContext, useMemo, type RefObject } from 'react'
 import type { CommentMarkdownLinkClickHandler } from '@/components/comment-markdown/comment-markdown-element-renderers'
 import type { LinkActionRequest } from '@/components/link-actions/link-action-request'
 import { openDetectedFilePath } from '@/components/terminal-pane/links/files/terminal-file-open-routing'
@@ -10,6 +10,7 @@ import type { AppState } from '@/store/types'
 import { isTerminalLinkActionActivation } from '@/components/terminal-pane/links/gestures/terminal-link-activation'
 import { useAppStore } from '../../../../store/index'
 import { routeNativeChatHref } from '../../../../../../shared/native-chat/file-access/native-chat-href-routing'
+import { NativeChatFileLinkExistenceContext } from './native-chat-file-link-existence'
 import { resolveNativeChatFileLink } from './native-chat-file-link'
 import type { NativeChatFileLinkContext } from './native-chat-file-link-context'
 import { nativeChatPlainLinkClickBehavior } from './native-chat-link-click-behavior'
@@ -52,7 +53,8 @@ export function nativeChatExplicitFileDestination(
 }
 
 function createNativeChatExplicitFileOpener(
-  context: NativeChatFileLinkContext
+  context: NativeChatFileLinkContext,
+  onNotFound?: () => void
 ): NativeChatFileOpener {
   return {
     worktreeId: context.worktreeId,
@@ -69,23 +71,34 @@ function createNativeChatExplicitFileOpener(
         : 'editor'
     },
     open: (href, { destination }) =>
-      openNativeChatFileHref(href, context, { explicitDestination: destination })
+      openNativeChatFileHref(href, context, { explicitDestination: destination, onNotFound })
   }
 }
 
 export function useNativeChatExplicitFileOpener(
   context: NativeChatFileLinkContext | null
 ): NativeChatFileOpener | undefined {
+  const existence = useContext(NativeChatFileLinkExistenceContext)
   return useMemo(
-    () => (context ? createNativeChatExplicitFileOpener(context) : undefined),
-    [context]
+    () =>
+      context
+        ? createNativeChatExplicitFileOpener(
+            context,
+            existence ? () => existence.recheck() : undefined
+          )
+        : undefined,
+    [context, existence]
   )
 }
 
 function openNativeChatFileHref(
   href: string | undefined,
   context: NativeChatFileLinkContext,
-  options: { openWithSystemDefault?: boolean; explicitDestination?: ExplicitFileOpenDestination }
+  options: {
+    openWithSystemDefault?: boolean
+    explicitDestination?: ExplicitFileOpenDestination
+    onNotFound?: () => void
+  }
 ): void {
   const route = routeNativeChatHref(href)
   if (route.kind !== 'file') {
@@ -97,7 +110,7 @@ function openNativeChatFileHref(
     return
   }
   openDetectedFilePath(target.absolutePath, target.line, target.column, {
-    ...nativeChatFileOpenDeps(target, context),
+    ...nativeChatFileOpenDeps(target, context, options.onNotFound),
     openWithSystemDefault: options.openWithSystemDefault ?? false,
     ...(options.explicitDestination
       ? {
@@ -114,6 +127,7 @@ export function useNativeChatFileLinkClick(
   request?: (request: LinkActionRequest) => void,
   rootRef?: RefObject<HTMLElement | null>
 ): CommentMarkdownLinkClickHandler | undefined {
+  const existence = useContext(NativeChatFileLinkExistenceContext)
   const openFileLink = useCallback<CommentMarkdownLinkClickHandler>(
     (event, href) => {
       if (!context) {
@@ -132,8 +146,12 @@ export function useNativeChatFileLinkClick(
       if (behavior === 'none') {
         return
       }
+      const onNotFound = existence ? () => existence.recheck() : undefined
       if (behavior === 'open' || !request) {
-        openNativeChatFileHref(href, context, { openWithSystemDefault: event.shiftKey })
+        openNativeChatFileHref(href, context, {
+          openWithSystemDefault: event.shiftKey,
+          onNotFound
+        })
         return
       }
       const target = resolveNativeChatFileLink(href, context)
@@ -149,10 +167,10 @@ export function useNativeChatFileLinkClick(
         anchorY: keyboardAnchor?.bottom ?? event.clientY,
         restoreFocus: () =>
           (anchor.isConnected ? anchor : rootRef?.current)?.focus({ preventScroll: true }),
-        ...nativeChatFileLinkActions(target, context)
+        ...nativeChatFileLinkActions(target, context, undefined, onNotFound)
       })
     },
-    [context, request, rootRef]
+    [context, existence, request, rootRef]
   )
   return context ? openFileLink : undefined
 }

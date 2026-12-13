@@ -1,5 +1,7 @@
 import { cn } from '@/lib/class-names'
+import { nativeChatLiteralFilePathLink } from '../../../../../../shared/native-chat/file-access/native-chat-file-link-existence'
 import { createNativeChatFileHref } from '../../../../../../shared/native-chat/file-access/native-chat-href-routing'
+import { useNativeChatFileLinkExists } from '../../links/actions/use-native-chat-file-link-existence'
 import { useNativeChatLinkClick } from '../../links/actions/native-chat-link-click-context'
 
 /** Expose the full path accessibly; a link handler opens the file without toggling its row. */
@@ -16,7 +18,9 @@ export function NativeChatToolFileTarget({
   openable?: boolean
 }): React.JSX.Element {
   const chatLinkClick = useNativeChatLinkClick()
-  const onLinkClick = openable ? chatLinkClick : undefined
+  const fileExists = useNativeChatFileLinkExists(openable && chatLinkClick !== undefined, false)
+  const existsOnDisk = fileExists ? fileExists(nativeChatLiteralFilePathLink(path)) : true
+  const onLinkClick = openable && existsOnDisk ? chatLinkClick : undefined
   if (!onLinkClick) {
     return (
       <>

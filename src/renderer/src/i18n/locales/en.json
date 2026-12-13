@@ -22580,8 +22580,7 @@
         "showMoreFiles": "Show {{count}} more",
         "hide": "Hide",
         "hidden": "Synapse Lab won't show turn diffs anymore",
-        "showDiff": "Show diff: {{path}}",
-        "deleted": "Deleted"
+        "showDiff": "Show diff: {{path}}"
       },
       "receipt": {
         "unavailable": "Selected answer unavailable",

@@ -22694,7 +22694,6 @@
         "showMoreFiles": "Показать ещё: {{count}}",
         "hide": "Скрыть",
         "hidden": "Synapse Lab больше не будет показывать изменения за ход",
-        "deleted": "Удалено",
         "showDiff": "Показать изменения: {{path}}"
       },
       "receipt": {
