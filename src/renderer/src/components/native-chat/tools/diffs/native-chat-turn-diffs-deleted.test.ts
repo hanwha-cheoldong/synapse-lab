@@ -111,7 +111,11 @@ describe('filterNativeChatTurnDiffs', () => {
     // First lookup schedules host checks; once settled, only the existing file is visible.
     expect(evaluate().size).toBe(0)
     await Promise.resolve()
-    expect(evaluate().get('turn')?.files.map((file) => file.path)).toEqual(['src/app.ts'])
+    expect(
+      evaluate()
+        .get('turn')
+        ?.files.map((file) => file.path)
+    ).toEqual(['src/app.ts'])
 
     // Later deletion followed by recheck hides the file and removes the now-empty turn.
     disk.delete('src/app.ts')
