@@ -397,7 +397,9 @@ export function BotSkillsSection({
         ))}
         <LinkProjectRow bot={bot} repos={repos} linked={linked} onChange={onChange} />
       </div>
-      {global ? <GlobalSkillsCard bot={bot} global={global} onUpdate={onUpdate} /> : null}
+      {bot.agent === 'claude' && global ? (
+        <GlobalSkillsCard bot={bot} global={global} onUpdate={onUpdate} />
+      ) : null}
       {contextBreakdown ? <FixedContextCard breakdown={contextBreakdown} /> : null}
     </section>
   )

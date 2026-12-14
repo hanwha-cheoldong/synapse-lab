@@ -186,10 +186,11 @@ export const BOT_METHODS = [
       const bot = params.botId
         ? runtime.bots.list().find((entry) => entry.id === params.botId)
         : undefined
+      const isClaude = bot?.agent === 'claude'
       const [projects, own, global] = await Promise.all([
         botSkillProjectViews(params.repoIds, runtime.listRepos()),
         bot ? botOwnSkillsView(botHomeFolder(bot)) : undefined,
-        bot ? readBotGlobalSkillsView().catch(() => undefined) : undefined
+        isClaude ? readBotGlobalSkillsView().catch(() => undefined) : undefined
       ])
       const contextBreakdown = bot
         ? await measureBotFixedContext(bot, {
