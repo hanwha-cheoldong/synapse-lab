@@ -1,13 +1,15 @@
-import { parseRepoConfigFile } from '../../shared/workspace-setup/orca-yaml'
 import { lstatSync, readFileSync } from 'node:fs'
+import { windowsComSpec } from '@orca/process-host/windows-system-binary'
+import { wslBridgeOfflineDistroOfPath } from '../wsl/host-lifecycle/wsl-bridge-offline'
+import { access } from 'node:fs/promises'
 import { join } from 'node:path'
-import { access, lstat, readFile } from 'node:fs/promises'
+import { parseRepoConfigFile } from '../../shared/workspace-setup/orca-yaml'
 import {
-  REPO_CONFIG_FILE_NAMES,
   selectRepoConfigFileName,
   type RepoConfigFileName
 } from '../../shared/workspace-setup/repo-config-file'
 import { isDefinitiveAbsence } from '../../shared/errors/definitive-filesystem-absence'
+import { readWorkspaceRepoConfig } from './repo-config-read'
 import { resolveHookCommandSourcePolicy } from '../../shared/workspace-setup/hooks/hook-command-source-policy'
 import { getEffectiveHooksFromConfig } from './effective-hook-config'
 import { getHookRuntimeTarget, getHookWslContext } from './hook-runtime-target'
@@ -99,18 +101,20 @@ function hookSpawnFailure(
 }
 
 async function getHookShell(): Promise<string> {
-  if (process.platform === 'win32') {
-    return process.env.ComSpec || 'cmd.exe'
-  }
   // Why: keep /bin/bash wherever it exists; non-FHS Linux (NixOS) has bash only on PATH.
-  return access('/bin/bash').then(
-    () => '/bin/bash',
-    () => 'bash'
-  )
+  return process.platform === 'win32'
+    ? windowsComSpec()
+    : access('/bin/bash').then(
+        () => '/bin/bash',
+        () => 'bash'
+      )
 }
 
 export function loadHooks(repoPath: string): OrcaHooks | null {
-  // A UNC drive-mount repo's file opens only through its drive path.
+  // An offline bridge project's orca.yaml is reached only over 9P (slice 10): it has no hooks now.
+  if (wslBridgeOfflineDistroOfPath(repoPath)) {
+    return null
+  }
   const pathFor = (fileName: RepoConfigFileName): string => windowsFsPath(join(repoPath, fileName))
   // lstat: a dangling symlink or any error but absence keeps that file selected, never the next.
   const fileName = selectRepoConfigFileName((candidate) => {
@@ -131,32 +135,27 @@ export function loadHooks(repoPath: string): OrcaHooks | null {
   }
 }
 
+/** Single async read returning both presence and parsed hooks; only definitive absence means no file. */
+export async function readHooksFileAsync(
+  repoPath: string
+): Promise<{ exists: boolean; hooks: OrcaHooks | null }> {
+  if (wslBridgeOfflineDistroOfPath(repoPath)) {
+    return { exists: false, hooks: null }
+  }
+  const config = await readWorkspaceRepoConfig(repoPath)
+  return { exists: config !== null, hooks: config?.hooks ?? null }
+}
+
 /** `loadHooks` off the main thread's sync fs: a missing or unreadable file is no hooks either way. */
 export async function loadHooksAsync(repoPath: string): Promise<OrcaHooks | null> {
-  for (const fileName of REPO_CONFIG_FILE_NAMES) {
-    const path = windowsFsPath(join(repoPath, fileName))
-    try {
-      await lstat(path)
-    } catch (error) {
-      if (isDefinitiveAbsence(error)) {
-        continue
-      }
-    }
-    try {
-      return parseRepoConfigFile(await readFile(path, 'utf-8'), fileName)
-    } catch {
-      return null
-    }
-  }
-  return null
+  return (await readHooksFileAsync(repoPath)).hooks
 }
 
 export function getEffectiveHooks(
   repo: WorkspaceHookOwner,
   worktreePath?: string
 ): OrcaHooks | null {
-  const hooksRoot = worktreePath ?? repo.path
-  return getEffectiveHooksFromConfig(repo, loadHooks(hooksRoot))
+  return getEffectiveHooksFromConfig(repo, loadHooks(worktreePath ?? repo.path))
 }
 
 export async function getEffectiveHooksAsync(
@@ -166,35 +165,39 @@ export async function getEffectiveHooksAsync(
   return getEffectiveHooksFromConfig(repo, await loadHooksAsync(worktreePath ?? repo.path))
 }
 
+function resolveSetupCommandSource(
+  repo: WorkspaceHookOwner,
+  yamlHooks: OrcaHooks | null
+): { source: 'yaml' | 'local' | 'both'; command: string } | null {
+  const yamlSetup = yamlHooks?.scripts.setup?.trim()
+  const localSetup = repo.hookSettings?.scripts.setup?.trim()
+  const policy = resolveHookCommandSourcePolicy(repo.hookSettings?.commandSourcePolicy, {
+    hasLocalScript: Boolean(localSetup)
+  })
+  if (policy === 'local-only') {
+    return localSetup ? { source: 'local', command: localSetup } : null
+  }
+  if (policy === 'run-both' && yamlSetup && localSetup) {
+    return { source: 'both', command: `${yamlSetup}\n${localSetup}` }
+  }
+  return yamlSetup ? { source: 'yaml', command: yamlSetup } : null
+}
+
 export function getSetupCommandSource(
   repo: WorkspaceHookOwner,
   worktreePath?: string
 ): { source: 'yaml' | 'local' | 'both'; command: string } | null {
-  const hooksRoot = worktreePath ?? repo.path
-  const yamlHooks = loadHooks(hooksRoot)
-  const yamlSetup = yamlHooks?.scripts.setup?.trim()
-  const localSetup = repo.hookSettings?.scripts.setup?.trim()
-  const rawPolicy = repo.hookSettings?.commandSourcePolicy
-  const policy = resolveHookCommandSourcePolicy(rawPolicy, {
-    hasLocalScript: Boolean(localSetup)
-  })
-
-  if (policy === 'local-only') {
-    return localSetup ? { source: 'local', command: localSetup } : null
-  }
-
-  if (policy === 'run-both' && yamlSetup && localSetup) {
-    return { source: 'both', command: `${yamlSetup}\n${localSetup}` }
-  }
-
-  if (yamlSetup) {
-    return { source: 'yaml', command: yamlSetup }
-  }
-
-  return null
+  return resolveSetupCommandSource(repo, loadHooks(worktreePath ?? repo.path))
 }
 
-export function runHook(
+export async function getSetupCommandSourceAsync(
+  repo: WorkspaceHookOwner,
+  worktreePath?: string
+): Promise<{ source: 'yaml' | 'local' | 'both'; command: string } | null> {
+  return resolveSetupCommandSource(repo, await loadHooksAsync(worktreePath ?? repo.path))
+}
+
+export async function runHook(
   hookName: 'setup' | 'archive',
   cwd: string,
   repo: WorkspaceHookOwner,
@@ -210,11 +213,11 @@ export function runHook(
 ): Promise<{ success: boolean; output: string; exitCode?: number }> {
   const timeoutMs = options.timeoutMs ?? HOOK_TIMEOUT
   // A caller that already resolved the hooks passes them, so the config file is read once.
-  const hooks = options.hooks ?? getEffectiveHooks(repo, hooksPath)
+  const hooks = options.hooks ?? (await getEffectiveHooksAsync(repo, hooksPath))
   const script = hooks?.scripts[hookName]
 
   if (!script) {
-    return Promise.resolve({ success: true, output: '' })
+    return { success: true, output: '' }
   }
 
   const runtimeTarget = getHookRuntimeTarget(projectRuntime)
@@ -222,22 +225,19 @@ export function runHook(
 
   if (wslInfo) {
     // WSL hooks need Linux paths for ORCA_* values, including Windows UNC paths.
-    const envVars = getSetupEnvVars(repo, cwd, options.identity)
-    const wslEnv: Record<string, string> = {}
-    for (const [key, value] of Object.entries(envVars)) {
-      wslEnv[key] = toLinuxPath(value)
-    }
+    const wslEnv = Object.fromEntries(
+      Object.entries(getSetupEnvVars(repo, cwd, options.identity)).map(([k, v]) => [
+        k,
+        toLinuxPath(v)
+      ])
+    )
     // Forward unattended Git flags to WSL; keep host askpass out of the guest.
     const guardedEnv = promptGuardShellEnv(wslEnv)
     const wslCli = wslHookOrcaCliEnv()
-    const guestEnv: Record<string, string> = {
-      ...options.extraEnv,
-      ...wslCli.env,
-      ...wslEnv
-    }
-    for (const [key, value] of Object.entries(guardedEnv)) {
-      if (value !== undefined && (key === 'GIT_TERMINAL_PROMPT' || key === 'GCM_INTERACTIVE')) {
-        guestEnv[key] = value
+    const guestEnv: Record<string, string> = { ...options.extraEnv, ...wslCli.env, ...wslEnv }
+    for (const key of ['GIT_TERMINAL_PROMPT', 'GCM_INTERACTIVE'] as const) {
+      if (guardedEnv[key] !== undefined) {
+        guestEnv[key] = guardedEnv[key]
       }
     }
 
@@ -271,12 +271,18 @@ export function runHook(
             return
           }
           settled = true
-          if (deadline) {
-            clearTimeout(deadline)
-          }
+          clearTimeout(deadline)
           // A timed-out runner is being killed anyway; deleting it stops cmd before its next line.
           void hookCommand.cleanup?.()
           resolve(result)
+        }
+        const finishProcess = (code: number | null, timedOut: boolean): void => {
+          settle(
+            classifyHookProcessResult(
+              { code, stdout: readSink(stdout), stderr: readSink(stderr), timedOut },
+              { hookName, cwd, timeoutMs }
+            )
+          )
         }
         // exec ignores detached; spawn creates the process group needed for tree termination.
         let child: ReturnType<typeof spawn>
@@ -308,27 +314,12 @@ export function runHook(
           settle(hookProcessError(error, readSink(stdout), readSink(stderr), { hookName, cwd }))
         })
         child.on('close', (code, signal) => {
-          settle(
-            classifyHookProcessResult(
-              {
-                code: signal ? null : code,
-                stdout: readSink(stdout),
-                stderr: readSink(stderr),
-                timedOut: false
-              },
-              { hookName, cwd, timeoutMs }
-            )
-          )
+          finishProcess(signal ? null : code, false)
         })
         // Arming after settlement could later signal a reused PID.
         if (!settled) {
           deadline = setTimeout(() => {
-            settle(
-              classifyHookProcessResult(
-                { code: null, stdout: readSink(stdout), stderr: readSink(stderr), timedOut: true },
-                { hookName, cwd, timeoutMs }
-              )
-            )
+            finishProcess(null, true)
             // Terminate descendants too, with a SIGTERM grace period for cooperative hooks to clean up.
             void signalProcessTree(child, 'SIGTERM')
             setTimeout(() => {

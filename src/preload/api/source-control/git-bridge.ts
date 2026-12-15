@@ -1,4 +1,6 @@
 import type { GitBlameResult } from '../../../shared/git/blame/git-blame-types'
+import type { GitCommitOutcome } from '../../../shared/host-copy/host-copy'
+import type { DiscardStagedReceipt } from '../../../shared/source-control/listing/source-control-discard-all-sequence'
 import type { GitInspectionApi } from './git-inspection-api'
 import type {
   GitCommitAction,
@@ -31,8 +33,6 @@ import type { PreloadApi } from '../../api-types'
 
 type WorktreeArgs = { worktreePath: string; connectionId?: string }
 type WorktreePushTargetArgs = WorktreeArgs & { worktreeId?: string; pushTarget?: GitPushTarget }
-type WorktreeFileArgs = WorktreeArgs & { filePath: string }
-type WorktreeFilesArgs = WorktreeArgs & { filePaths: string[] }
 type AbortArgs = WorktreeArgs & GitAbortOperationRequest
 
 export const gitApi = {
@@ -137,7 +137,7 @@ export const gitApi = {
     worktreePath: string
     message: string
     connectionId?: string
-  }): Promise<{ success: boolean; error?: string }> => ipcRenderer.invoke('git:commit', args),
+  }): Promise<GitCommitOutcome> => ipcRenderer.invoke('git:commit', args),
   createBranch: (args: {
     worktreePath: string
     name: string
@@ -169,8 +169,7 @@ export const gitApi = {
   completeMerge: (args: {
     worktreePath: string
     connectionId?: string
-  }): Promise<{ success: boolean; error?: string }> =>
-    ipcRenderer.invoke('git:completeMerge', args),
+  }): Promise<GitCommitOutcome> => ipcRenderer.invoke('git:completeMerge', args),
   generateCommitMessage: (args: {
     worktreePath: string
     worktreeId?: string
@@ -208,20 +207,44 @@ export const gitApi = {
     worktreePath: string
     connectionId?: string
   }): Promise<void> => ipcRenderer.invoke('git:cancelGeneratePullRequestFields', args),
-  stage: (args: WorktreeFileArgs): Promise<void> => ipcRenderer.invoke('git:stage', args),
-  resolveConflict: (args: WorktreeFileArgs & { resolution: ConflictResolution }): Promise<void> =>
-    ipcRenderer.invoke('git:resolveConflict', args),
+  stage: (args: { worktreePath: string; filePath: string; connectionId?: string }): Promise<void> =>
+    ipcRenderer.invoke('git:stage', args),
+  resolveConflict: (args: {
+    worktreePath: string
+    filePath: string
+    resolution: ConflictResolution
+    connectionId?: string
+  }): Promise<void> => ipcRenderer.invoke('git:resolveConflict', args),
   addToGitignore: (
     args: WorktreeArgs & { relativePath: string; isDirectory: boolean }
   ): Promise<boolean> => ipcRenderer.invoke('git:addToGitignore', args),
-  bulkStage: (args: WorktreeFilesArgs & { scope?: GitStageWorktreeScope }): Promise<void> =>
-    ipcRenderer.invoke('git:bulkStage', args),
-  unstage: (args: WorktreeFileArgs): Promise<void> => ipcRenderer.invoke('git:unstage', args),
-  bulkUnstage: (args: WorktreeFilesArgs): Promise<void> =>
-    ipcRenderer.invoke('git:bulkUnstage', args),
-  discard: (args: WorktreeFileArgs): Promise<void> => ipcRenderer.invoke('git:discard', args),
-  bulkDiscard: (args: WorktreeFilesArgs): Promise<void> =>
-    ipcRenderer.invoke('git:bulkDiscard', args),
+  bulkStage: (args: {
+    worktreePath: string
+    filePaths: string[]
+    connectionId?: string
+    scope?: GitStageWorktreeScope
+  }): Promise<void> => ipcRenderer.invoke('git:bulkStage', args),
+  unstage: (args: {
+    worktreePath: string
+    filePath: string
+    connectionId?: string
+  }): Promise<void> => ipcRenderer.invoke('git:unstage', args),
+  bulkUnstage: (args: {
+    worktreePath: string
+    filePaths: string[]
+    connectionId?: string
+  }): Promise<void> => ipcRenderer.invoke('git:bulkUnstage', args),
+  discard: (args: {
+    worktreePath: string
+    filePath: string
+    connectionId?: string
+  }): Promise<void> => ipcRenderer.invoke('git:discard', args),
+  bulkDiscard: (args: {
+    worktreePath: string
+    filePaths: string[]
+    connectionId?: string
+    stagedPaths?: string[]
+  }): Promise<void | DiscardStagedReceipt> => ipcRenderer.invoke('git:bulkDiscard', args),
   remoteFileUrl: (args: {
     worktreePath: string
     relativePath: string

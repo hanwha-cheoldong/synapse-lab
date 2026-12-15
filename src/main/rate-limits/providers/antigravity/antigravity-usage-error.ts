@@ -23,7 +23,7 @@ export const ANTIGRAVITY_USAGE_FAILURE_REASONS: Partial<Record<UsageRateLimitFai
   }
 
 export const ANTIGRAVITY_UNSUPPORTED_USAGE_COMMAND_REASON =
-  'Antigravity usage is not available. This version of the Antigravity CLI answers `/usage` as a prompt instead of a command, so Orca stopped asking rather than spend quota on it. Update `agy` and restart Orca.'
+  'Antigravity usage is not available. This version of the Antigravity CLI answers `/usage` as a prompt instead of a command, so Synapse Lab stopped asking rather than spend quota on it. Update `agy` and restart Synapse Lab.'
 
 export function antigravitySpawnFailureMessage(error: unknown): string {
   return `Antigravity usage is not available. The Antigravity CLI could not be started: ${error instanceof Error ? error.message : 'unknown error'}.`
@@ -60,6 +60,18 @@ export const ANTIGRAVITY_CONFLICTING_SYSTEM_PROXY_REASON =
 
 export const ANTIGRAVITY_PROXY_AUTH_REQUIRED_REASON =
   'Antigravity usage is not available. The network proxy requires authentication (HTTP 407). Configure proxy credentials under Settings → Advanced → Network.'
+
+// `agy usage` prints this same prose for a revoked token and a transient refresh error (#65208).
+const AMBIGUOUS_USAGE_SILENT_AUTH_PHRASE = 'please sign in to view account usage'
+
+export const ANTIGRAVITY_SILENT_AUTH_UNVERIFIED_REASON =
+  'Antigravity usage is not available right now. Could not verify Antigravity sign-in. Try refreshing again; if this keeps happening, run `agy` to sign in.'
+
+export const ANTIGRAVITY_NO_QUOTA_REASON =
+  'Antigravity usage is not available. agy reported no quota for this account.'
+
+// `agy usage` (1.5.22+) exits 1 with this where `agy -p /usage` answers SUCCESS with empty groups.
+const NO_QUOTA_SUMMARY_PHRASE = 'no quota summary is available for this account'
 
 export type AntigravityUsageFailure = {
   failureKind: UsageRateLimitFailureKind
@@ -127,6 +139,13 @@ export function classifyAntigravityUsageFailure(output: string): AntigravityUsag
     }
   }
   const lowered = output.toLowerCase()
+  if (lowered.includes(AMBIGUOUS_USAGE_SILENT_AUTH_PHRASE)) {
+    return {
+      failureKind: 'usage-unavailable',
+      signedOut: false,
+      message: ANTIGRAVITY_SILENT_AUTH_UNVERIFIED_REASON
+    }
+  }
   if (SIGNED_OUT_PHRASES.some((phrase) => lowered.includes(phrase))) {
     return { failureKind: 'missing-credentials', signedOut: true }
   }
@@ -162,7 +181,8 @@ export function buildMissingAntigravityReadingResult(
   result: { code: number | null; stdout: string; stderr: string },
   timestamp: number
 ): ProviderRateLimits {
-  const failure = classifyAntigravityUsageFailure(`${result.stdout}\n${result.stderr}`)
+  const output = `${result.stdout}\n${result.stderr}`
+  const failure = classifyAntigravityUsageFailure(output)
   if (failure?.signedOut) {
     return antigravityUsageUnavailable(
       ANTIGRAVITY_SIGNED_OUT_REASON,
@@ -178,6 +198,9 @@ export function buildMissingAntigravityReadingResult(
       failure.failureKind,
       timestamp
     )
+  }
+  if (output.toLowerCase().includes(NO_QUOTA_SUMMARY_PHRASE)) {
+    return antigravityUsageUnavailable(ANTIGRAVITY_NO_QUOTA_REASON, 'usage-unavailable', timestamp)
   }
   const envelopeError = formatAgyErrorForDisplay(readAntigravityErrorEnvelope(result.stdout) ?? '')
   if (envelopeError) {

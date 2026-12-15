@@ -5,6 +5,7 @@ import { scopeHooksToRepoKind } from '../../shared/folder-workspaces/folder-work
 import { MAX_ORCA_YAML_BYTES } from '../../shared/workspace-setup/orca-yaml-file-limit'
 import type { WorkspaceHookOwner } from '../../shared/workspace-setup/hooks/workspace-hook-owner'
 import { blockedWslDistroForPath } from '../wsl/filesystem/wsl-unc-access-gate'
+import { wslBridgeOfflineDistroOfPath } from '../wsl/host-lifecycle/wsl-bridge-offline'
 import { findWorkspaceConfigFile } from './repo-config-read'
 import { iterateLfScriptLines } from './setup-runner-script-text'
 
@@ -36,6 +37,10 @@ export async function inspectWorkspaceHooks(
   repo: Pick<WorkspaceHookOwner, 'path' | 'kind'>,
   background?: boolean
 ) {
+  // An offline bridge project's orca.yaml is reached only over 9P (slice 10): no hooks, as loadHooks.
+  if (wslBridgeOfflineDistroOfPath(repo.path)) {
+    return { status: 'ok' as const, hasHooks: false, hooks: null, mayNeedUpdate: false }
+  }
   const release = await hookInspectionSlots.acquire(background ? 1 : 0)
   try {
     // A distro can stop while this inspection waits for a slot.

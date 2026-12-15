@@ -9,6 +9,7 @@ import { GIT_IGNORE_METHODS } from './git-ignore-methods'
 import {
   GitAbortOperation,
   GitBranchCompare,
+  GitBulkDiscard,
   GitBulkPaths,
   GitBulkStage,
   GitCheckout,
@@ -270,9 +271,9 @@ export const GIT_METHODS = [
     name: 'git.bulkDiscard',
     permission: 'workspace',
     share: 'not-shared',
-    params: GitBulkPaths,
+    params: GitBulkDiscard,
     handler: async (params, { runtime }) =>
-      runtime.bulkDiscardRuntimeGitPaths(params.worktree, params.filePaths)
+      runtime.bulkDiscardRuntimeGitPaths(params.worktree, params.filePaths, params.stagedPaths)
   }),
   defineMethod({
     name: 'git.remoteFileUrl',

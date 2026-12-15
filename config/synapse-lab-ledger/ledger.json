@@ -34,17 +34,17 @@
       "prs": [234],
       "files": [
         "src/renderer/src/components/native-chat/bot-items/NativeChatBotNeedsYouCard.tsx",
-        "src/renderer/src/components/native-chat/bot-items/bot-item-live-status.ts"
+        "src/renderer/src/components/native-chat/bot-items/bot-item-live-read.ts"
       ],
       "checks": [
         {
           "type": "file-exists",
-          "file": "src/renderer/src/components/native-chat/bot-items/bot-item-live-status.ts"
+          "file": "src/renderer/src/components/native-chat/bot-items/bot-item-live-read.ts"
         },
         {
           "type": "contains",
           "file": "src/renderer/src/components/native-chat/bot-items/NativeChatBotNeedsYouCard.tsx",
-          "text": "useBotItemLiveStatus"
+          "text": "useBotItemLiveRead"
         }
       ],
       "tests": []
@@ -217,18 +217,19 @@
       "prs": [75],
       "files": [
         "src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPickers.tsx",
+        "src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPopover.tsx",
         "mobile/src/session/native-chat/input/session-options/MobileNativeChatSessionOptionPickers.tsx",
         "src/shared/agent-session/view/structured-agent-session-composer.ts"
       ],
       "checks": [
         {
           "type": "contains",
-          "file": "src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPickers.tsx",
+          "file": "src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPopover.tsx",
           "text": "!props.isWorking"
         },
         {
           "type": "contains",
-          "file": "src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPickers.tsx",
+          "file": "src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPopover.tsx",
           "text": "modelLockedWhileWorking"
         },
         {
