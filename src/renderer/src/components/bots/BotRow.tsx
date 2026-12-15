@@ -27,6 +27,7 @@ import {
   botFoldLiveStatus,
   type BotWorkspaceLiveCounts
 } from '../../../../shared/bots/bot-sidebar-workspaces'
+import { BotAgentBadge } from './BotAgentBadge'
 import { BotAvatar } from './BotAvatar'
 import { FOLD_TOGGLE_CLASS } from './BotChatRowControls'
 import { botRowLineAge, BotRowLineView } from './BotRowActivityLine'
@@ -106,7 +107,12 @@ export function BotRow({
       <BotSidebarRow
         avatar={<BotAvatar bot={bot} className="size-8 rounded-md text-sm" />}
         name={bot.name}
-        nameMark={shareLine ? <BotShareMark line={shareLine} /> : null}
+        nameMark={
+          <>
+            <BotAgentBadge agent={bot.agent} />
+            {shareLine ? <BotShareMark line={shareLine} /> : null}
+          </>
+        }
         workspaceId={workspaceId}
         hostId={bot.hostId}
         status={offline ? null : status}

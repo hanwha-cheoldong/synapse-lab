@@ -286,6 +286,38 @@
       ]
     },
     {
+      "id": "A12",
+      "area": "A",
+      "title": "봇 목록 AI 에이전트 아이콘 배지",
+      "issues": [267],
+      "prs": [],
+      "files": [
+        "src/renderer/src/components/bots/BotAgentBadge.tsx",
+        "src/renderer/src/components/bots/BotRow.tsx"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/bots/BotAgentBadge.tsx"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/bots/BotRow.tsx",
+          "text": "<BotAgentBadge"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/ko.json",
+          "path": "bots.row.agentBadge",
+          "value": "에이전트: {{agent}}"
+        }
+      ],
+      "tests": [
+        "src/renderer/src/components/bots/BotAgentBadge.test.tsx",
+        "src/renderer/src/components/bots/BotRow.test.tsx"
+      ]
+    },
+    {
       "id": "B1",
       "area": "B",
       "title": "아이콘·로고 교체",

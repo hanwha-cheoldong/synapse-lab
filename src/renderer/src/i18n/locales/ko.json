@@ -31283,7 +31283,9 @@
       "waitingForUntil": "{{label}} 대기 중 · {{time}}까지",
       "connecting": "연결 중…",
       "share": "공유…",
-      "permissionNeeded": "권한 필요"
+      "permissionNeeded": "권한 필요",
+      "agentBadge": "에이전트: {{agent}}",
+      "unknownAgent": "알 수 없는 에이전트"
     },
     "items": {
       "view": {

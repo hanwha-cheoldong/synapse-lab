@@ -28904,7 +28904,9 @@
       "delete": "CoBot’u sil",
       "settings": "CoBot ayarları…",
       "share": "Paylaş…",
-      "permissionNeeded": "İzin gerekiyor"
+      "permissionNeeded": "İzin gerekiyor",
+      "agentBadge": "Ajan: {{agent}}",
+      "unknownAgent": "Bilinmeyen ajan"
     },
     "items": {
       "view": {

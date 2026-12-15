@@ -28577,7 +28577,9 @@
       "waitingForUntil": "正在等待 {{label}} · 直到 {{time}}",
       "connecting": "正在連線…",
       "share": "共享…",
-      "permissionNeeded": "需要權限"
+      "permissionNeeded": "需要權限",
+      "agentBadge": "代理: {{agent}}",
+      "unknownAgent": "未知代理"
     },
     "items": {
       "view": {

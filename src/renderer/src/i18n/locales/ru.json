@@ -30204,7 +30204,9 @@
       "settings": "Настройки CoBot…",
       "connecting": "Подключение…",
       "share": "Поделиться…",
-      "permissionNeeded": "Нужно разрешение"
+      "permissionNeeded": "Нужно разрешение",
+      "agentBadge": "Агент: {{agent}}",
+      "unknownAgent": "Неизвестный агент"
     },
     "items": {
       "view": {

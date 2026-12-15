@@ -28969,7 +28969,9 @@
       "waitingForUntil": "Wartet auf {{label}} · bis {{time}}",
       "connecting": "Verbindung wird hergestellt…",
       "share": "Teilen…",
-      "permissionNeeded": "Berechtigung erforderlich"
+      "permissionNeeded": "Berechtigung erforderlich",
+      "agentBadge": "Agent: {{agent}}",
+      "unknownAgent": "Unbekannter Agent"
     },
     "items": {
       "view": {
