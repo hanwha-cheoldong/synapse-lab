@@ -47,8 +47,12 @@ jobs:
 
   build-mac-arch:
     needs: qualification-template
-    if: ${{ !cancelled() && (!inputs.qualification_only || needs.qualification-template.result == 'success') && (github.repository == 'hanwha-cheoldong/synapse-lab') }}
-    # Keep Blacksmith mac notarization outside SignPath’s GitHub-hosted Windows provenance.
+    if: ${{ !cancelled() && (!inputs.qualification_only || needs.qualification-template.result == 'success') && github.repository == 'hanwha-cheoldong/synapse-lab' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # Synapse Lab ships arm64 only; adhoc-mac-manifests.mjs merges exactly the arm64 manifest.
+        arch: [arm64]
     runs-on: macos-15
     # Two 45m pack/notarize attempts fit; stay under the parent's 110m dispatch deadline in run-release-mac-build-workflow.mjs.
     timeout-minutes: 95
@@ -125,14 +129,14 @@ jobs:
         shell: bash
         run: if [ -f config/scripts/electron-installation/prune-electron-download-cache.mjs ]; then node config/scripts/electron-installation/prune-electron-download-cache.mjs; fi
 
-      # Retry transient Electron CDN 504s; install the arm64 optional natives the package targets.
+      # Retry transient Electron CDN 504s; install only host + target optional natives for this architecture leg.
       - name: Install dependencies
         uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60 # v4
         with:
           timeout_minutes: 10
           max_attempts: 3
           retry_wait_seconds: 30
-          command: pnpm install --frozen-lockfile --cpu=current,arm64
+          command: pnpm install --frozen-lockfile --cpu=current,${{ matrix.arch }}
 
       # Build required out/mobile-web only when shared release JavaScript is not restored.
       - uses: ./.github/actions/install-mobile-dependencies
@@ -318,7 +322,7 @@ jobs:
           timeout_minutes: 45
           max_attempts: 3
           retry_wait_seconds: 30
-          command: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON "$(if [ -f config/scripts/orcad-distribution/prebuilds/pinned-node-downloads.mjs ]; then printf %s config/scripts/orcad-distribution/prebuilds/pinned-node-downloads.mjs; else printf %s config/scripts/pinned-node-downloads.mjs; fi)" darwin-arm64 && node "$(if [ -f config/scripts/native-build/node-addons/ensure-native-runtime.mjs ]; then printf %s config/scripts/native-build/node-addons/ensure-native-runtime.mjs; else printf %s config/scripts/ensure-native-runtime.mjs; fi)" --runtime=electron && if { [ -f config/scripts/desktop-distribution/macos/build-mac-notarization-overlap.mjs ] || [ -f config/scripts/build-mac-notarization-overlap.mjs ]; }; then ORCA_MAC_RELEASE=1 node "$(if [ -f config/scripts/desktop-distribution/macos/build-mac-notarization-overlap.mjs ]; then printf %s config/scripts/desktop-distribution/macos/build-mac-notarization-overlap.mjs; else printf %s config/scripts/build-mac-notarization-overlap.mjs; fi)" --publish "$ORCA_MAC_PUBLISH" --draft; else ORCA_MAC_RELEASE=1 pnpm exec electron-builder --config config/electron-builder.config.cjs --mac --publish "$ORCA_MAC_PUBLISH" -c.publish.releaseType=draft; fi
+          command: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON "$(if [ -f config/scripts/orcad-distribution/prebuilds/pinned-node-downloads.mjs ]; then printf %s config/scripts/orcad-distribution/prebuilds/pinned-node-downloads.mjs; else printf %s config/scripts/pinned-node-downloads.mjs; fi)" darwin-${{ matrix.arch }} && node "$(if [ -f config/scripts/native-build/node-addons/ensure-native-runtime.mjs ]; then printf %s config/scripts/native-build/node-addons/ensure-native-runtime.mjs; else printf %s config/scripts/ensure-native-runtime.mjs; fi)" --runtime=electron && ORCA_MAC_RELEASE=1 pnpm exec electron-builder --config config/electron-builder.config.cjs --mac dmg zip --${{ matrix.arch }} --publish never
         env:
           ORCA_REUSE_PREPARED_NATIVE_RUNTIME: '1'
           ORCA_REQUIRE_ORCAD_TEMPLATE: '1'
@@ -431,7 +435,7 @@ jobs:
 
   build-mac:
     needs: build-mac-arch
-    if: ${{ !cancelled() && needs.build-mac-arch.result == 'success' && github.repository == 'stablyai/orca' }}
+    if: ${{ !cancelled() && needs.build-mac-arch.result == 'success' && github.repository == 'hanwha-cheoldong/synapse-lab' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

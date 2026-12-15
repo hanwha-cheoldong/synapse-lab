@@ -108,14 +108,10 @@ jobs:
     timeout-minutes: 10
     outputs:
       version: ${{ steps.hourly.outputs.version }}
-      head_sha: ${{ needs.preflight.outputs.head_sha }}
-      published: ${{ steps.publish_live.outcome == 'success' && 'true' || 'false' }}
-    # macos-15 is arm64, so afterPack can boot the packaged terminal host.
-    runs-on: macos-15
-    # Allow 150min for install 3×10 + publish 2×45 + ~25 setup/build/verify; outer timeout otherwise interrupts cleanup.
-    timeout-minutes: 150
-    env:
-      NODE_OPTIONS: --max-old-space-size=4096
+      build_number: ${{ steps.hourly.outputs.build_number }}
+      name: ${{ steps.hourly.outputs.name }}
+      commit: ${{ steps.hourly.outputs.commit }}
+      tag: ${{ steps.release.outputs.tag }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -130,7 +126,7 @@ jobs:
             /config/scripts/release/versioning/
             /config/scripts/hourly-build-version.mjs
           sparse-checkout-cone-mode: false
-          # Read this repo without persisted credentials; write orca-hourly via env App token (zizmor: artipacked).
+          # Read this repo without persisted credentials; write synapse-lab-hourly via env App token (zizmor: artipacked).
           persist-credentials: false
 
       - name: Mint hourly repo token
@@ -202,7 +198,7 @@ jobs:
             --draft \
             --notes "Automated hourly macOS, Windows, and Linux dev build from commit \`$short_sha\`.
 
-          Built from [\`stablyai/orca@$short_sha\`](https://github.com/stablyai/orca/commit/$SHA).
+          Built from [\`hanwha-cheoldong/synapse-lab@$short_sha\`](https://github.com/hanwha-cheoldong/synapse-lab/commit/$SHA).
 
           **Unvetted.** No tests ran. The macOS build is signed and notarized like a
           release, so it installs through Orca's in-app updater and opens from a manual
@@ -210,7 +206,7 @@ jobs:
 
           **Windows builds are unsigned.** They install and update normally once you
           are on one, but a signed Stable or RC build cannot install one through the
-          in-app updater — download \`orca-windows-setup.exe\` below and run it once
+          in-app updater — download \`synapse-lab-windows-setup.exe\` below and run it once
           (SmartScreen will warn about an unknown publisher). Every later switch,
           including back to Stable, works in-app from there."
           echo "tag=$TAG" >>"$GITHUB_OUTPUT"
@@ -227,9 +223,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        arch: [x64, arm64]
-    # Match each slice to its native GitHub-hosted macOS runner so afterPack boots both terminal hosts natively.
-    runs-on: ${{ matrix.arch == 'x64' && 'macos-15-intel' || 'macos-15' }}
+        # Synapse Lab ships arm64 only; adhoc-mac-manifests.mjs merges exactly the arm64 manifest.
+        arch: [arm64]
+    runs-on: macos-15
     # Allow 150min for install 3×10 + publish 2×45 + ~25 setup/build/verify; outer timeout otherwise interrupts cleanup.
     timeout-minutes: 150
     env:
@@ -241,7 +237,7 @@ jobs:
           ref: ${{ needs.preflight.outputs.head_sha }}
           # Version helpers only read HEAD; published versions come from git tags.
           fetch-depth: 1
-          # Read this repo without persisted credentials; write orca-hourly via env App token (zizmor: artipacked).
+          # Read this repo without persisted credentials; write synapse-lab-hourly via env App token (zizmor: artipacked).
           persist-credentials: false
 
       - name: Setup pnpm
@@ -284,14 +280,14 @@ jobs:
         shell: bash
         run: if [ -f config/scripts/electron-installation/prune-electron-download-cache.mjs ]; then node config/scripts/electron-installation/prune-electron-download-cache.mjs; fi
 
-      # Install the arm64 optional natives the macOS package targets.
+      # Install only host + target optional natives for this architecture leg.
       - name: Install dependencies
         uses: nick-fields/retry@v4
         with:
           timeout_minutes: 10
           max_attempts: 3
           retry_wait_seconds: 30
-          command: pnpm install --frozen-lockfile --cpu=current,arm64
+          command: pnpm install --frozen-lockfile --cpu=current,${{ matrix.arch }}
 
       # Build required out/mobile-web only when shared dev JavaScript is not restored.
       - uses: ./.github/actions/install-mobile-dependencies
@@ -395,57 +391,14 @@ jobs:
           name: orcad-template
           path: out/orcad-template
 
-      # Refresh write token after build to give long notary/upload work a full hour.
-      - name: Re-mint hourly repo token for publish
-        id: app_token_publish
-        uses: actions/create-github-app-token@v2
-        with:
-          app-id: ${{ secrets.HOURLY_RELEASE_APP_ID }}
-          private-key: ${{ secrets.HOURLY_RELEASE_APP_PRIVATE_KEY }}
-          owner: hanwha-cheoldong
-          repositories: synapse-lab-hourly
-
-      - name: Create hourly release
-        id: release
-        shell: bash
-        env:
-          GH_TOKEN: ${{ steps.app_token_publish.outputs.token }}
-          TAG: v${{ steps.hourly.outputs.version }}
-          NAME: ${{ steps.hourly.outputs.name }}
-          SHA: ${{ needs.preflight.outputs.head_sha }}
-        run: |
-          set -euo pipefail
-          # Freshness parses the 12-character source SHA from the body even though titles show seven.
-          short_sha="${SHA:0:12}"
-          # Precreate a known tag as draft so builder cannot infer it from package.json.
-          # Keep incomplete assets invisible until manifest verification, even if timeout kills the job without cleanup.
-          gh release create "$TAG" \
-            --repo "$HOURLY_REPO" \
-            --title "$NAME" \
-            --draft \
-            --notes "Automated hourly macOS, Windows, and Linux dev build from commit \`$short_sha\`.
-
-          Built from [\`hanwha-cheoldong/synapse-lab@$short_sha\`](https://github.com/hanwha-cheoldong/synapse-lab/commit/$SHA).
-
-          **Unvetted.** No tests ran. The macOS build is signed and notarized like a
-          release, so it installs through Orca's in-app updater and opens from a manual
-          download without a Gatekeeper prompt — but nothing here has been reviewed.
-
-          **Windows builds are unsigned.** They install and update normally once you
-          are on one, but a signed Stable or RC build cannot install one through the
-          in-app updater — download \`synapse-lab-windows-setup.exe\` below and run it once
-          (SmartScreen will warn about an unknown publisher). Every later switch,
-          including back to Stable, works in-app from there."
-          echo "tag=$TAG" >>"$GITHUB_OUTPUT"
-
-      - name: Publish hourly macOS artifacts
+      - name: Package and notarize this Mac architecture
         uses: nick-fields/retry@v4
         with:
           # Allow two 45min pack/notarize attempts; next hourly picks the same commit rather than paying for a third.
           timeout_minutes: 45
           max_attempts: 2
           retry_wait_seconds: 30
-          command: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON "$(if [ -f config/scripts/orcad-distribution/prebuilds/pinned-node-downloads.mjs ]; then printf %s config/scripts/orcad-distribution/prebuilds/pinned-node-downloads.mjs; else printf %s config/scripts/pinned-node-downloads.mjs; fi)" darwin-arm64 && node "$(if [ -f config/scripts/native-build/node-addons/ensure-native-runtime.mjs ]; then printf %s config/scripts/native-build/node-addons/ensure-native-runtime.mjs; else printf %s config/scripts/ensure-native-runtime.mjs; fi)" --runtime=electron && if { [ -f config/scripts/desktop-distribution/macos/build-mac-notarization-overlap.mjs ] || [ -f config/scripts/build-mac-notarization-overlap.mjs ]; }; then ORCA_MAC_HOURLY=1 node "$(if [ -f config/scripts/desktop-distribution/macos/build-mac-notarization-overlap.mjs ]; then printf %s config/scripts/desktop-distribution/macos/build-mac-notarization-overlap.mjs; else printf %s config/scripts/build-mac-notarization-overlap.mjs; fi)" --publish always; else ORCA_MAC_HOURLY=1 pnpm exec electron-builder --config config/electron-builder.config.cjs --mac --publish always; fi
+          command: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON "$(if [ -f config/scripts/orcad-distribution/prebuilds/pinned-node-downloads.mjs ]; then printf %s config/scripts/orcad-distribution/prebuilds/pinned-node-downloads.mjs; else printf %s config/scripts/pinned-node-downloads.mjs; fi)" darwin-${{ matrix.arch }} && node "$(if [ -f config/scripts/native-build/node-addons/ensure-native-runtime.mjs ]; then printf %s config/scripts/native-build/node-addons/ensure-native-runtime.mjs; else printf %s config/scripts/ensure-native-runtime.mjs; fi)" --runtime=electron && ORCA_MAC_HOURLY=1 pnpm exec electron-builder --config config/electron-builder.config.cjs --mac dmg zip --${{ matrix.arch }} --publish never
         env:
           ORCA_HOURLY_BUILD_VERSION: ${{ needs.prepare-hourly-mac-release.outputs.version }}
           ORCA_BUILD_COMMIT: ${{ needs.prepare-hourly-mac-release.outputs.commit }}
@@ -487,8 +440,8 @@ jobs:
         with:
           app-id: ${{ secrets.HOURLY_RELEASE_APP_ID }}
           private-key: ${{ secrets.HOURLY_RELEASE_APP_PRIVATE_KEY }}
-          owner: stablyai
-          repositories: orca-hourly
+          owner: hanwha-cheoldong
+          repositories: synapse-lab-hourly
 
       - name: Upload verified architecture assets to the draft
         shell: bash
@@ -547,8 +500,8 @@ jobs:
         with:
           app-id: ${{ secrets.HOURLY_RELEASE_APP_ID }}
           private-key: ${{ secrets.HOURLY_RELEASE_APP_PRIVATE_KEY }}
-          owner: stablyai
-          repositories: orca-hourly
+          owner: hanwha-cheoldong
+          repositories: synapse-lab-hourly
 
       - name: Require both architecture jobs
         env:
