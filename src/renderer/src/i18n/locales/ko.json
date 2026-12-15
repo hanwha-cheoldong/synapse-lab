@@ -28763,7 +28763,10 @@
       "importGhosttyConfig": "Ghostty 설정 가져오기",
       "importKittyConfig": "Kitty 설정 가져오기",
       "pickAppIcon": "앱 아이콘 선택",
-      "appIconImage": "앱 아이콘 이미지"
+      "appIconImage": "앱 아이콘 이미지",
+      "markdownTranslateTitle": "{{file}} 번역 · {{agent}}",
+      "markdownTranslateCopy": "전체 복사",
+      "markdownTranslateCopied": "복사됨"
     }
   },
   "taskProviders": {
@@ -34162,6 +34165,32 @@
       "confirmDescription": "로그인 화면으로 돌아갑니다. 로컬 프로젝트와 워크스페이스는 그대로 유지됩니다.",
       "confirmCancel": "취소",
       "confirmAction": "로그아웃"
+    }
+  },
+  "markdownTranslate": {
+    "button": "번역",
+    "tooltip": "한글로 번역해 새 창에 표시",
+    "chooseAi": "번역 AI 선택",
+    "useDefault": "기본 AI 사용",
+    "cancel": "번역 취소",
+    "progress": "{{done}}/{{total}}",
+    "blocked": {
+      "detecting": "사용할 수 있는 AI를 확인하는 중입니다…",
+      "noAgent": "번역에 쓸 수 있는 AI가 없습니다. Claude 또는 Antigravity를 설치하고 켜 주세요.",
+      "noContent": "문서를 아직 불러오지 못했습니다."
+    },
+    "noContent": "문서를 아직 불러오지 못했습니다.",
+    "tooLarge": "문서가 너무 커서 번역할 수 없습니다.",
+    "unavailable": "번역에 쓸 수 있는 AI가 없습니다.",
+    "failed": "번역하지 못했습니다.",
+    "failedPart": "{{total}}개 중 {{index}}번째 부분에서 번역하지 못했습니다.",
+    "reason": {
+      "notLoggedIn": "AI에 로그인되어 있지 않습니다. 터미널에서 해당 AI에 로그인한 뒤 다시 시도해 주세요.",
+      "timedOut": "AI 응답이 너무 오래 걸렸습니다. 다시 시도하거나 다른 AI를 선택해 주세요.",
+      "notInstalled": "AI를 실행하지 못했습니다. 설치되어 있는지 확인해 주세요.",
+      "tokensChanged": "AI가 그대로 두어야 할 부분(코드, 링크)을 바꿨습니다. 다시 시도해 주세요.",
+      "tooLong": "문서가 이 AI에 쓰기에는 너무 깁니다.",
+      "unknown": "AI가 오류를 알려 왔습니다: {{detail}}"
     }
   }
 }

@@ -26875,7 +26875,10 @@
       "importGhosttyConfig": "导入 Ghostty 配置",
       "importKittyConfig": "导入 Kitty 配置",
       "pickAppIcon": "选择应用程序图标",
-      "appIconImage": "应用程序图标图片"
+      "appIconImage": "应用程序图标图片",
+      "markdownTranslateTitle": "{{file}} translation · {{agent}}",
+      "markdownTranslateCopy": "Copy all",
+      "markdownTranslateCopied": "Copied"
     }
   },
   "taskProviders": {
@@ -31630,6 +31633,32 @@
       "confirmDescription": "您将返回登录界面。您的本地项目和工作区将保持不变。",
       "confirmCancel": "取消",
       "confirmAction": "退出登录"
+    }
+  },
+  "markdownTranslate": {
+    "button": "Translate",
+    "tooltip": "Translate to Korean in a new window",
+    "chooseAi": "Choose translation AI",
+    "useDefault": "Use default AI",
+    "cancel": "Cancel translation",
+    "progress": "{{done}}/{{total}}",
+    "blocked": {
+      "detecting": "Checking available AI…",
+      "noAgent": "No AI available for translation. Install and enable Claude or Antigravity.",
+      "noContent": "The document is not loaded yet."
+    },
+    "noContent": "The document is not loaded yet.",
+    "tooLarge": "The document is too large to translate.",
+    "unavailable": "No AI is available for translation.",
+    "failed": "Translation failed.",
+    "failedPart": "Translation failed at part {{index}} of {{total}}.",
+    "reason": {
+      "notLoggedIn": "The AI is not signed in. Sign in to it in a terminal, then try again.",
+      "timedOut": "The AI took too long to answer. Try again, or pick another AI.",
+      "notInstalled": "The AI could not be started. Check that it is installed.",
+      "tokensChanged": "The AI altered text that must stay as is (code, links). Try again.",
+      "tooLong": "The document is too long for this AI.",
+      "unknown": "The AI reported an error: {{detail}}"
     }
   }
 }

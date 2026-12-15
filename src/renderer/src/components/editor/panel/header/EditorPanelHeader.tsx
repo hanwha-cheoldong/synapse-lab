@@ -26,6 +26,7 @@ import { useShortcutKeyDetails } from '@/lib/keyboard/useShortcutLabel'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { ArtifactPublishButton } from '@/components/artifacts/ArtifactPublishButton'
 import { editorArtifactSourceKey } from '../editor-artifact-upload'
+import { MarkdownTranslateHeaderControls } from '../../../markdown-translate/MarkdownTranslateHeaderControls'
 import { useEditorHeaderReloadControls } from '../../external-changes/reload-from-disk/EditorHeaderReloadControls'
 import type { EditorReloadUi } from '../../external-changes/reload-from-disk/editor-reload-from-disk-feedback'
 
@@ -67,6 +68,8 @@ type EditorPanelHeaderProps = {
   onExportMarkdownToPdf: () => void
   createArtifactRequest?: ArtifactRequestSource
   /** Reload from Disk; absent where the panel can't reload (e.g. fixtures without a panel). */
+  /** Current editor text for the Markdown translate button; absent hides it. */
+  readTranslateText?: () => string | null
   onReloadFromDisk?: (ui?: EditorReloadUi) => void
 }
 
@@ -104,6 +107,7 @@ export function EditorPanelHeader({
   onToggleMarkdownFrontmatter,
   onExportMarkdownToPdf,
   createArtifactRequest,
+  readTranslateText,
   onReloadFromDisk
 }: EditorPanelHeaderProps): React.JSX.Element {
   const t = useTranslate()
@@ -180,6 +184,9 @@ export function EditorPanelHeader({
         </SendNotesSlot>
       )}
       {clearNotes.dialog}
+      {isMarkdown && readTranslateText ? (
+        <MarkdownTranslateHeaderControls activeFile={activeFile} readText={readTranslateText} />
+      ) : null}
       {reloadControls.headerControls}
       {canOpenPreview && (
         <TooltipProvider>

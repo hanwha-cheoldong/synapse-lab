@@ -318,6 +318,37 @@
       ]
     },
     {
+      "id": "A13",
+      "area": "A",
+      "title": "md 편집기 한글 번역 버튼 (결과는 별도 읽기 전용 창)",
+      "issues": [242],
+      "prs": [],
+      "files": [
+        "src/shared/markdown-translate/markdown-translate-protect.ts",
+        "src/main/markdown-translate/markdown-translate-service.ts",
+        "src/main/window/translation-result-window.ts",
+        "src/preload/translation-result.ts",
+        "src/renderer/src/components/markdown-translate/MarkdownTranslateHeaderControls.tsx",
+        "src/renderer/src/components/editor/panel/header/EditorPanelHeader.tsx"
+      ],
+      "checks": [
+        { "type": "file-exists", "file": "src/main/window/translation-result-window.ts" },
+        { "type": "file-exists", "file": "src/preload/translation-result.ts" },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/editor/panel/header/EditorPanelHeader.tsx",
+          "text": "<MarkdownTranslateHeaderControls"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/ko.json",
+          "path": "markdownTranslate.button",
+          "value": "번역"
+        }
+      ],
+      "tests": ["src/shared/markdown-translate/markdown-translate.test.ts"]
+    },
+    {
       "id": "B1",
       "area": "B",
       "title": "아이콘·로고 교체",
