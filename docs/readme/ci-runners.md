@@ -22,10 +22,9 @@ native slots, architectures, cache identities, and upload conditions.
 
 ## Cache stores
 
-All Linux and Windows jobs share GitHub's Actions cache store (macOS packaging
-jobs on Blacksmith use Blacksmith's transparent cache). Native module keys
-include the OS image, so a hosted `ubuntu-22.04` consumer needs a hosted
-`ubuntu-22.04` warm leg.
+All jobs share GitHub's Actions cache store. Native module keys include the OS
+image (and architecture for per-arch macOS packaging jobs), so a hosted
+`ubuntu-22.04` consumer needs a hosted `ubuntu-22.04` warm leg.
 
 GitHub's Actions cache is capped at 10 GB per repository and evicts the least
 recently used entries first. Seed shared caches from `main`; avoid per-PR saves
@@ -37,17 +36,12 @@ patterns in `.github/actions`.
 SignPath requires every job in the signing workflow to use GitHub-hosted runners,
 including jobs inside reusable workflows. `release-cut.yml` runs template
 qualification, dependency security, and shared JavaScript compilation on
-GitHub-hosted runners.
-
-The production Mac build runs on Blacksmith in the separately dispatched
-`release-mac-build.yml`. Keep its exact-run identity checks and publication gates.
-Moving more production work to Blacksmith requires another isolated workflow;
-changing a runner label inside `release-cut.yml` breaks signing provenance.
+GitHub-hosted runners, and dispatches `release-mac-build.yml` with exact-run
+identity checks and publication gates.
 
 ## Platform exceptions
 
 - Windows signing and its rehearsal stay on GitHub-hosted runners for SignPath provenance.
 - Linux libc qualification keeps its pinned manylinux and Alpine containers.
 
-Runner availability: <https://docs.blacksmith.sh/blacksmith-runners/overview>.
 Signing requirements: <https://docs.signpath.io/trusted-build-systems/github>.

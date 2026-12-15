@@ -156,7 +156,7 @@ export const getWorkspaceCleanupSettingsSearchParts = createLocalizedCatalog(
         ),
         description: translate(
           'components.settings.workspaceCleanup.protection.keepIgnoredFilesDescription',
-          "Applies to your workspaces, not CoBot workspaces. Files like .env and local config can't be recovered. node_modules and build output don't count."
+          "Doesn't apply to the Delete finished CoBot workspaces rule. Files like .env and local config can't be recovered. node_modules and build output don't count."
         ),
         keywords: [
           ...translateSearchKeyword(

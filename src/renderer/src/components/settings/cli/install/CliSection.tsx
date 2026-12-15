@@ -38,27 +38,27 @@ type CliSectionProps = {
   wslCapabilitiesLoading?: boolean
 }
 
-function getInstallDescription(platform: string, t: Translate): string {
+function getInstallDescription(platform: string, t: Translate = translate): string {
   if (platform === 'darwin') {
     return t(
-      'auto.components.settings.CliSection.installDescriptionDarwin',
+      'auto.components.settings.CliSection.installDescription.darwin',
       'Register `orca` in /usr/local/bin.'
     )
   }
   if (platform === 'linux') {
     return t(
-      'auto.components.settings.CliSection.installDescriptionLinux',
+      'auto.components.settings.CliSection.installDescription.linux',
       'Register `orca-ide` in ~/.local/bin.'
     )
   }
   if (platform === 'win32') {
     return t(
-      'auto.components.settings.CliSection.installDescriptionWin32',
+      'auto.components.settings.CliSection.installDescription.win32',
       'Register `orca` in your user PATH.'
     )
   }
   return t(
-    'auto.components.settings.CliSection.installDescriptionOther',
+    'auto.components.settings.CliSection.installDescription.unsupported',
     'CLI registration is not yet available on this platform.'
   )
 }

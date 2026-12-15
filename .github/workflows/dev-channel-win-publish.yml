@@ -122,6 +122,19 @@ jobs:
           GH_TOKEN: ${{ steps.app_token.outputs.token }}
           DEV_REPO: hanwha-cheoldong/${{ steps.vetted.outputs.repo_name }}
 
+      - name: Upload optional Bun AOT runtime assets
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ steps.app_token.outputs.token }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          assets=(staged-windows/orca-runtime-*)
+          if (( ${#assets[@]} > 0 )); then
+            gh release upload "$TAG" "${assets[@]}" --clobber --repo "stablyai/orca-$CHANNEL"
+          fi
+
       - name: Verify Windows update manifest published
         shell: bash
         env:

@@ -57,6 +57,7 @@ function agentNames(
 export function SkillDetailDialog({
   skill,
   agentByRootPath,
+  sourceLabels,
   shareable,
   deletable,
   deleteDisabledReason,
@@ -68,6 +69,8 @@ export function SkillDetailDialog({
 }: {
   skill: DiscoveredSkill | null
   agentByRootPath: ReadonlyMap<string, string>
+  /** English source label → UI-language label. */
+  sourceLabels: ReadonlyMap<string, string>
   shareable: boolean
   deletable: boolean
   /** Remote deletion is supported, so disabled actions need a specific cause. */
@@ -110,7 +113,7 @@ export function SkillDetailDialog({
           <DialogDescription className="text-xs">
             {sourceKindLabel(skill.sourceKind, t)}
             {' · '}
-            {skill.sourceLabel}
+            {sourceLabels.get(skill.sourceLabel) ?? skill.sourceLabel}
           </DialogDescription>
         </DialogHeader>
 

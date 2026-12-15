@@ -1,4 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
+import { setMainHttpClient } from '../network/http-client'
 
 vi.mock('./repository-ref', () => ({
   getGiteaRepoRef: vi.fn(async () => ({
@@ -16,7 +17,7 @@ import { getForgeProviderById } from '../source-control/forge-provider'
 
 afterEach(() => {
   setGiteaApiBaseUrlResolver(null)
-  vi.unstubAllGlobals()
+  setMainHttpClient(null)
   vi.unstubAllEnvs()
 })
 
@@ -28,19 +29,21 @@ function stubFetch(
 ): void {
   vi.stubEnv(tokenEnv, 'test-token')
   vi.stubEnv('ORCA_GITEA_API_BASE_URL', 'https://gitea.example')
-  vi.stubGlobal('fetch', async (_input: string | URL, init?: RequestInit) =>
-    init?.method === 'POST'
-      ? createResponse(init)
-      : Response.json([
-          {
-            number: 17,
-            title: 'A change',
-            state: 'open',
-            html_url: 'https://gitea.example/team/repo/pulls/17',
-            head: { ref: 'feature' }
-          }
-        ])
-  )
+  setMainHttpClient({
+    fetch: async (_input: string | URL, init?: RequestInit) =>
+      init?.method === 'POST'
+        ? createResponse(init)
+        : Response.json([
+            {
+              number: 17,
+              title: 'A change',
+              state: 'open',
+              html_url: 'https://gitea.example/team/repo/pulls/17',
+              head: { ref: 'feature' }
+            }
+          ]),
+    proxySession: () => null
+  })
 }
 
 it('reports the existing review when a successful create response is unreadable', async () => {
@@ -114,20 +117,23 @@ it('creates the PR on the repository host, not a Settings server on another host
   vi.stubEnv('ORCA_GITEA_API_BASE_URL', '')
   setGiteaApiBaseUrlResolver(() => 'https://settings.example')
   const requested: string[] = []
-  vi.stubGlobal('fetch', async (input: string | URL, init?: RequestInit) => {
-    requested.push(String(input))
-    return init?.method === 'POST'
-      ? Response.json(
-          {
-            number: 23,
-            title: 'A change',
-            state: 'open',
-            html_url: 'https://gitea.example/team/repo/pulls/23',
-            head: { ref: 'feature' }
-          },
-          { status: 201 }
-        )
-      : Response.json([])
+  setMainHttpClient({
+    fetch: async (input: string | URL, init?: RequestInit) => {
+      requested.push(String(input))
+      return init?.method === 'POST'
+        ? Response.json(
+            {
+              number: 23,
+              title: 'A change',
+              state: 'open',
+              html_url: 'https://gitea.example/team/repo/pulls/23',
+              head: { ref: 'feature' }
+            },
+            { status: 201 }
+          )
+        : Response.json([])
+    },
+    proxySession: () => null
   })
 
   expect(await createGiteaPullRequest('/repo', input, 'local')).toMatchObject({

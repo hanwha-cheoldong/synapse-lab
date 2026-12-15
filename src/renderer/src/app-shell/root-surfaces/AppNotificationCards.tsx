@@ -1,3 +1,9 @@
+import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
+import {
+  effectiveAgentCliUpdateMode,
+  agentCliPolicy
+} from '../../../../shared/updater/agent-cli-update-mode'
+import type { AppState } from '@/store/types'
 import { Suspense, type JSX } from 'react'
 import type { TopLevelView } from '../../../../shared/ui-chrome/ui-chrome-types'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
@@ -5,8 +11,10 @@ import { CodexSharedSettingsNoticeCard } from '../../components/terminal-pane/pr
 import { NotificationCardStack } from '../../components/notifications/NotificationCardStack'
 import { StarNagCard } from '../../components/star-nag/StarNagCard'
 import { WorkspaceCleanupRunCard } from '../../components/workspace-cleanup/removal/run/WorkspaceCleanupRunCard'
+import { isMainWindow } from '@/lib/workspace/ownership/window-ownership-client'
 import { OverlayBoundary } from './app-root-surface-boundaries'
 import { isSynapseCloudUiEnabled } from '../../../../shared/feature-gates/synapse-account-ui'
+import { useAppStore } from '../../store/index'
 
 const AgentCliUpdateCard = lazy(() =>
   import('../../components/agent-cli-update/AgentCliUpdateCard').then((module) => ({
@@ -30,8 +38,31 @@ const UnexpectedSignoutCard = lazy(() =>
   }))
 )
 
-// Temporarily disabled while fixing a bug where the card can stay stuck open.
-const AGENT_CLI_UPDATE_CARD_ENABLED = false
+// The CLI invitation is independent of the app updater's sidebar pill.
+function agentCliCardGate({ agentCliUpdates, settings, orcaProfileAuthStatus }: AppState) {
+  if (!agentCliUpdates.size) {
+    return null
+  }
+  const policy = agentCliPolicy(orcaProfileAuthStatus)
+  const mode = effectiveAgentCliUpdateMode(settings, policy)
+  if (mode === 'off' && agentCliUpdates.size === 1 && agentCliUpdates.has('')) {
+    return null
+  }
+  const local = agentCliUpdates.get('')
+  if (
+    local &&
+    settings &&
+    settings.agentCliUpdateMode === undefined &&
+    policy === 'member' &&
+    mode === 'remind' &&
+    !local.runs.claude &&
+    !isPairedWebClientWindow() &&
+    window.api?.agentCliAutoUpdate
+  ) {
+    return settings.agentCliAutoUpdatePromptSeen ? 'seen' : 'invite'
+  }
+  return 'standard'
+}
 const STAR_NAG_CARD_ENABLED = false
 
 /** The bottom-right notification stack and every card that shares it. */
@@ -46,30 +77,36 @@ export function AppNotificationCards({
   chatUiHereCornerCardOpen: boolean
   onChatUiHereCornerCardClose: () => void
 }): JSX.Element {
+  const mainWindow = isMainWindow()
+  // Keep the lazy card chunk unloaded until the main window has CLI update state.
+  const cliCard = useAppStore((s) => (mainWindow ? agentCliCardGate(s) : null))
+  const suppressStandardCliToast = useAppStore((s) => s.statusBarVisible)
+  const mountCliCard = cliCard !== null && (!suppressStandardCliToast || cliCard !== 'standard')
+
   return (
     <NotificationCardStack>
-      {chatUiHereCornerCardOpen ? (
+      {mainWindow && chatUiHereCornerCardOpen ? (
         <Suspense fallback={null}>
           <OverlayBoundary boundaryId="overlay.chat-ui-here-corner-card" resetKey={activeView}>
             <ChatUiHereCornerCard onClose={onChatUiHereCornerCardClose} />
           </OverlayBoundary>
         </Suspense>
       ) : null}
-      {AGENT_CLI_UPDATE_CARD_ENABLED ? (
+      {mountCliCard && cliCard ? (
         <Suspense fallback={null}>
           <OverlayBoundary boundaryId="overlay.agent-cli-update-card" resetKey={activeView}>
-            <AgentCliUpdateCard />
+            <AgentCliUpdateCard gate={cliCard} inviteOnly={suppressStandardCliToast} />
           </OverlayBoundary>
         </Suspense>
       ) : null}
-      {shouldMountUpdateCard ? (
+      {mainWindow && shouldMountUpdateCard ? (
         <Suspense fallback={null}>
           <OverlayBoundary boundaryId="overlay.update-card" resetKey={activeView}>
             <UpdateCard />
           </OverlayBoundary>
         </Suspense>
       ) : null}
-      {isSynapseCloudUiEnabled('unexpectedSignoutCard') ? (
+      {mainWindow && isSynapseCloudUiEnabled('unexpectedSignoutCard') ? (
         <Suspense fallback={null}>
           <OverlayBoundary boundaryId="overlay.unexpected-signout" resetKey={activeView}>
             <UnexpectedSignoutCard />
@@ -79,14 +116,16 @@ export function AppNotificationCards({
       <OverlayBoundary boundaryId="overlay.workspace-cleanup-run" resetKey={activeView}>
         <WorkspaceCleanupRunCard />
       </OverlayBoundary>
-      {STAR_NAG_CARD_ENABLED ? (
+      {mainWindow && STAR_NAG_CARD_ENABLED ? (
         <OverlayBoundary boundaryId="overlay.star-nag" resetKey={activeView}>
           <StarNagCard />
         </OverlayBoundary>
       ) : null}
-      <OverlayBoundary boundaryId="overlay.codex-shared-settings-notice" resetKey={activeView}>
-        <CodexSharedSettingsNoticeCard />
-      </OverlayBoundary>
+      {mainWindow ? (
+        <OverlayBoundary boundaryId="overlay.codex-shared-settings-notice" resetKey={activeView}>
+          <CodexSharedSettingsNoticeCard />
+        </OverlayBoundary>
+      ) : null}
     </NotificationCardStack>
   )
 }

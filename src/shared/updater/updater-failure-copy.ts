@@ -6,6 +6,16 @@ export const UPDATER_FAILURE_COPY = {
     'macOS is still preparing the update. If this persists, quit and reopen Synapse Lab.',
   automaticInstallCheckpointFailed:
     'Synapse Lab could not save the current window before restarting. Try installing the update again.',
+  restartToInstallFailedMac:
+    'Could not restart to install the update. Quit and reopen Synapse Lab, then try again.',
+  installerStartFailed: 'Could not start the update installer. Synapse Lab remains open.',
+  runningInstancesCheckFailed:
+    'Could not check for other running Synapse Lab instances. Synapse Lab remains open. Try again. If the check keeps failing, close the other Synapse Lab instances and background orca serve servers, then quit Synapse Lab to let the update install on exit. Reopen Synapse Lab afterwards.',
+  serveRestartPrepareFailed:
+    'Could not prepare the supervised server restart. Synapse Lab remains running.',
+  serveNotSupervised:
+    'This orca serve process was not started by an update-capable supervisor. Keep it running and update Synapse Lab through its service manager.',
+  serveUpdateIncomplete: 'The server update did not complete: {{reason}}',
   releaseNotReady: "A newer release isn't available for this device yet. Check again later.",
   updateServerUnreachable: "Couldn't reach the update server. Try again in a few minutes.",
   daemonProtocolDowngrade:

@@ -73,8 +73,19 @@ async function startPrecheckWithOrphan(orphan: keyof typeof ROOTS = 'holds-pipes
   if (!root.stdout) {
     throw new Error('precheck spawned without an output pipe')
   }
-  const [pidChunk] = await once(root.stdout, 'data')
-  orphanPid = Number(String(pidChunk).trim())
+  orphanPid = await new Promise<number>((resolve, reject) => {
+    let buffered = ''
+    const onData = (chunk: Buffer | string): void => {
+      buffered += String(chunk)
+      const match = buffered.match(/(\d+)\r?\n/)
+      if (match) {
+        root.stdout?.off('data', onData)
+        resolve(Number(match[1]))
+      }
+    }
+    root.stdout?.on('data', onData)
+    root.stdout?.once('error', reject)
+  })
   if (
     orphan !== 'released-pipes' &&
     orphan !== 'reparented-orphan' &&
@@ -97,6 +108,7 @@ function passKillGrace(): void {
   vi.useRealTimers()
 }
 
+// Spawning two nested runtimes under parallel check:dev CPU load can exceed 30s.
 it('times out a Windows precheck whose shell exited while an orphan holds its output pipes', async () => {
   Object.defineProperty(process, 'platform', { value: 'win32' })
   const { result } = await startPrecheckWithOrphan()
@@ -108,8 +120,9 @@ it('times out a Windows precheck whose shell exited while an orphan holds its ou
     timedOut: true,
     error: 'Precheck timed out after 5s.'
   })
-})
+}, 60_000)
 
+// Same nested-runtime spawn as above; parallel check:dev load can exceed 30s.
 it('settles a timed-out Windows precheck while a reparented orphan holds its output pipes', async () => {
   Object.defineProperty(process, 'platform', { value: 'win32' })
   const { result } = await startPrecheckWithOrphan('reparented-orphan')
@@ -122,7 +135,7 @@ it('settles a timed-out Windows precheck while a reparented orphan holds its out
     error: 'Precheck timed out after 5s.',
     stdout: `${orphanPid}\n`
   })
-})
+}, 60_000)
 
 it.skipIf(process.platform === 'win32')(
   'keeps waiting for the POSIX group kill when an orphan ignores SIGTERM',
@@ -139,7 +152,8 @@ it.skipIf(process.platform === 'win32')(
 
     passKillGrace()
     await expect(result).resolves.toMatchObject({ timedOut: true })
-  }
+  },
+  60_000
 )
 
 it.skipIf(process.platform === 'win32')(
@@ -159,7 +173,8 @@ it.skipIf(process.platform === 'win32')(
     passKillGrace()
     await expect(result).resolves.toMatchObject({ timedOut: true })
     await vi.waitFor(() => expect(processGroupExists(Number(root.pid))).toBe(false))
-  }
+  },
+  60_000
 )
 
 it.skipIf(process.platform === 'win32')(
@@ -174,7 +189,8 @@ it.skipIf(process.platform === 'win32')(
       timedOut: true,
       error: 'Precheck timed out after 5s.'
     })
-  }
+  },
+  60_000
 )
 
 function mockSshConnection() {

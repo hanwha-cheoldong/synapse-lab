@@ -5,6 +5,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { SearchableSetting } from '../../section-layout/SearchableSetting'
 import { RepositoryIssueCommandSetting } from './RepositoryIssueCommandSetting'
 import { useRepositoryIssueCommand } from './use-repository-issue-command'
+import { getRepositoryGitHooksSearchParts } from './repository-git-hooks-search-entries'
 
 /** The issue command needs a GitHub repo, so only Git projects mount its file inspection. */
 export function RepositoryIssueCommandRow({
@@ -19,6 +20,7 @@ export function RepositoryIssueCommandRow({
   forceVisible: boolean
 }): React.JSX.Element {
   const t = useTranslate()
+  const { githubIssueCommand } = getRepositoryGitHooksSearchParts(repo, t)
   const issueCommand = useRepositoryIssueCommand({
     repoId: repo.id,
     repoHostIdentity,
@@ -36,7 +38,7 @@ export function RepositoryIssueCommandRow({
       )}
       className="py-4"
       forceVisible={forceVisible}
-      keywords={['github issue command', 'issue command', 'workflow', 'agent', 'github']}
+      keywords={githubIssueCommand.keywords}
     >
       <RepositoryIssueCommandSetting {...issueCommand} sharedFileName={sharedFileName} />
     </SearchableSetting>

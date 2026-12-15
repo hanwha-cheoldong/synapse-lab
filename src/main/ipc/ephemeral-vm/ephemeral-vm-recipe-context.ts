@@ -1,14 +1,11 @@
 import type { Store } from '../../persistence/loading-store/store'
-import { loadHooks } from '../../workspace-hooks/hooks'
-import {
-  readWorkspaceRepoConfig,
-  unusableRepoConfigMessage
-} from '../../workspace-hooks/repo-config-read'
+import { loadHooksAsync } from '../../workspace-hooks/hooks'
+import { mapWithConcurrency } from '../../../shared/concurrency/map-with-concurrency'
+import type { OrcaHooks, OrcaVmRecipe } from '../../../shared/workspace-setup/orca-yaml-hook-types'
 import type { EphemeralVmRecipeDoctorResult } from '../../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipes'
 import { listEphemeralVmRuntimes } from '../../../shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtime-store'
 import type { EphemeralVmRuntimeRecord } from '../../../shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtimes'
 import { isFolderRepo, isGitRepoKind } from '../../../shared/repository/repo-kind'
-import type { OrcaVmRecipe } from '../../../shared/workspace-setup/orca-yaml-hook-types'
 import {
   EphemeralVmFailureError,
   ephemeralVmFailure,
@@ -19,7 +16,7 @@ export type EphemeralVmRecipeListResult = {
   status: 'ok' | 'error'
   repoPath: string | null
   recipes: OrcaVmRecipe[]
-  diagnostics: NonNullable<ReturnType<typeof loadHooks>>['environmentRecipeDiagnostics']
+  diagnostics: OrcaHooks['environmentRecipeDiagnostics']
   message?: string
   messageCode?: string
   messageParams?: Record<string, string | number>
@@ -30,7 +27,7 @@ export type EphemeralVmRecipeCatalogEntry = {
   repoName: string
   repoPath: string
   recipes: OrcaVmRecipe[]
-  diagnostics: NonNullable<ReturnType<typeof loadHooks>>['environmentRecipeDiagnostics']
+  diagnostics: OrcaHooks['environmentRecipeDiagnostics']
 }
 
 export type RecipeRepoResult =
@@ -41,6 +38,8 @@ export type RecipeRepoResult =
       failure: EphemeralVmFailure
       doctor: (recipeId: string) => EphemeralVmRecipeDoctorResult
     }
+
+const RECIPE_CATALOG_READ_CONCURRENCY = 8
 
 export async function listRecipes(
   store: Store,
@@ -54,15 +53,7 @@ export async function listRecipes(
   if (repo.connectionId) {
     return failedRecipeList(repo.path, ephemeralVmFailure('remoteRepoUnsupported'))
   }
-  const config = await readWorkspaceRepoConfig(repo.path)
-  const hooks = config?.hooks
-  const unusableConfig = unusableRepoConfigMessage(repo.path, config)
-  if (unusableConfig) {
-    return {
-      ...failedRecipeList(repo.path, { error: unusableConfig }),
-      recipes: combineEphemeralVmRecipes([], pluginRecipes)
-    }
-  }
+  const hooks = await loadHooksAsync(repo.path)
   return {
     status: 'ok',
     repoPath: repo.path,
@@ -71,15 +62,18 @@ export async function listRecipes(
   }
 }
 
-export function listRecipeCatalog(
+export async function listRecipeCatalog(
   store: Store,
   pluginRecipes: readonly OrcaVmRecipe[] = []
-): EphemeralVmRecipeCatalogEntry[] {
-  return store
+): Promise<EphemeralVmRecipeCatalogEntry[]> {
+  const localGitRepos = store
     .getRepos()
     .filter((repo) => isGitRepoKind(repo) && !isFolderRepo(repo) && !repo.connectionId)
-    .map((repo) => {
-      const hooks = loadHooks(repo.path)
+  const entries = await mapWithConcurrency(
+    localGitRepos,
+    RECIPE_CATALOG_READ_CONCURRENCY,
+    async (repo) => {
+      const hooks = await loadHooksAsync(repo.path)
       return {
         repoId: repo.id,
         repoName: repo.displayName,
@@ -87,8 +81,9 @@ export function listRecipeCatalog(
         recipes: combineEphemeralVmRecipes(hooks?.environmentRecipes ?? [], pluginRecipes),
         diagnostics: hooks?.environmentRecipeDiagnostics ?? []
       }
-    })
-    .filter((entry) => entry.recipes.length > 0 || entry.diagnostics.length > 0)
+    }
+  )
+  return entries.filter((entry) => entry.recipes.length > 0 || entry.diagnostics.length > 0)
 }
 
 export function getRecipeRepo(store: Store, repoId: string): RecipeRepoResult {
@@ -102,15 +97,15 @@ export function getRecipeRepo(store: Store, repoId: string): RecipeRepoResult {
   return { ok: true, repo }
 }
 
-export function getRuntimeRecipeContext(
+export async function getRuntimeRecipeContext(
   store: Store,
   userDataPath: string,
   runtimeId: string
-): {
+): Promise<{
   runtime: EphemeralVmRuntimeRecord
   repoPath: string
   recipe: OrcaVmRecipe
-} {
+}> {
   const runtime = listEphemeralVmRuntimes(userDataPath).find((entry) => entry.id === runtimeId)
   if (!runtime) {
     throw new EphemeralVmFailureError(ephemeralVmFailure('runtimeNotFound', { runtimeId }))
@@ -122,7 +117,7 @@ export function getRuntimeRecipeContext(
     // holds the same recipe, so a different checkout later placed there can't run its scripts.
     const fallback = runtime.recipe && runtime.repoPath ? runtime.recipe : null
     if (fallback && runtime.repoPath) {
-      const sameRecipe = (loadHooks(runtime.repoPath)?.environmentRecipes ?? []).find(
+      const sameRecipe = ((await loadHooksAsync(runtime.repoPath))?.environmentRecipes ?? []).find(
         (entry) => entry.id === fallback.id && entry.create === fallback.create
       )
       if (sameRecipe) {
@@ -134,7 +129,7 @@ export function getRuntimeRecipeContext(
       repo ? repo.failure : ephemeralVmFailure('runtimeRepoMissing', { runtimeId })
     )
   }
-  const repoRecipe = (loadHooks(repo.repo.path)?.environmentRecipes ?? []).find(
+  const repoRecipe = ((await loadHooksAsync(repo.repo.path))?.environmentRecipes ?? []).find(
     (entry) => entry.id === runtime.recipeId
   )
   // Legacy runtimes lack snapshots; never substitute a newer same-ID plugin recipe for their repo-owned recipe.
@@ -158,15 +153,16 @@ export function getRuntimeRecipeContext(
   return { runtime, repoPath: repo.repo.path, recipe }
 }
 
-export function resolveRecipeForRepo(
+export async function resolveRecipeForRepo(
   repoPath: string,
   recipeId: string,
   pluginRecipes: readonly OrcaVmRecipe[] = []
-): OrcaVmRecipe | null {
+): Promise<OrcaVmRecipe | null> {
   return (
-    combineEphemeralVmRecipes(loadHooks(repoPath)?.environmentRecipes ?? [], pluginRecipes).find(
-      (recipe) => recipe.id === recipeId
-    ) ?? null
+    combineEphemeralVmRecipes(
+      (await loadHooksAsync(repoPath))?.environmentRecipes ?? [],
+      pluginRecipes
+    ).find((recipe) => recipe.id === recipeId) ?? null
   )
 }
 

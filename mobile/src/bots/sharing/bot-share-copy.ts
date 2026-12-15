@@ -56,9 +56,9 @@ function copyFor(code: BotShareErrorCode): string {
         'This CoBot is too large to share. Leave out some memory or skills, then try again.'
       )
     case BOT_SHARE_ERRORS.signIn:
-      return translate('bots.share.signIn', 'Sign in to Orca to share.')
+      return translate('bots.share.signIn', 'Sign in to Synapse Lab to share.')
     case BOT_SHARE_ERRORS.reconnect:
-      return translate('bots.share.reconnect', 'Sign in to Orca again to share.')
+      return translate('bots.share.reconnect', 'Sign in to Synapse Lab again to share.')
   }
 }
 
