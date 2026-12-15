@@ -1506,7 +1506,12 @@
       "inlineBlameKeywordBlame": "blame",
       "inlineBlameKeywordGit": "git",
       "inlineBlameKeywordAuthor": "Autor",
-      "inlineBlameKeywordAnnotation": "Anmerkung"
+      "inlineBlameKeywordAnnotation": "Anmerkung",
+      "account": {
+        "title": "Konto",
+        "signedInUser": "Angemeldeter Benutzer",
+        "logOut": "Abmelden"
+      }
     },
     "openInApp": {
       "preset": {
@@ -31555,6 +31560,27 @@
     "usage": {
       "toast": {},
       "disclaimer": {}
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Bei Synapse Lab anmelden",
+      "subtitle": "Geben Sie Ihre ID und Ihr Passwort ein, um fortzufahren.",
+      "usernameLabel": "ID",
+      "usernamePlaceholder": "ID eingeben",
+      "usernameRequired": "Bitte geben Sie Ihre ID ein.",
+      "passwordLabel": "Passwort",
+      "passwordPlaceholder": "Passwort eingeben",
+      "passwordRequired": "Bitte geben Sie Ihr Passwort ein.",
+      "submit": "Anmelden",
+      "signUpPlaceholder": "Registrieren",
+      "forgotPasswordPlaceholder": "Passwort vergessen?"
+    },
+    "logout": {
+      "confirmTitle": "Von Synapse Lab abmelden?",
+      "confirmDescription": "Sie kehren zum Anmeldebildschirm zurück. Ihre lokalen Projekte und Arbeitsbereiche bleiben erhalten.",
+      "confirmCancel": "Abbrechen",
+      "confirmAction": "Abmelden"
     }
   }
 }

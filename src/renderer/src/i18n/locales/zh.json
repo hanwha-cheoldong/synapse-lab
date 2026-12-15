@@ -1027,7 +1027,12 @@
       "inlineBlameKeywordBlame": "追溯",
       "inlineBlameKeywordGit": "git",
       "inlineBlameKeywordAuthor": "作者",
-      "inlineBlameKeywordAnnotation": "批注"
+      "inlineBlameKeywordAnnotation": "批注",
+      "account": {
+        "title": "账号",
+        "signedInUser": "当前登录用户",
+        "logOut": "退出登录"
+      }
     },
     "openInApp": {
       "preset": {
@@ -31602,6 +31607,27 @@
     "usage": {
       "toast": {},
       "disclaimer": {}
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "登录 Synapse Lab",
+      "subtitle": "请输入您的账号和密码以继续。",
+      "usernameLabel": "账号",
+      "usernamePlaceholder": "请输入账号",
+      "usernameRequired": "请输入您的账号。",
+      "passwordLabel": "密码",
+      "passwordPlaceholder": "请输入密码",
+      "passwordRequired": "请输入您的密码。",
+      "submit": "登录",
+      "signUpPlaceholder": "注册",
+      "forgotPasswordPlaceholder": "忘记密码？"
+    },
+    "logout": {
+      "confirmTitle": "确定要退出 Synapse Lab 吗？",
+      "confirmDescription": "您将返回登录界面。您的本地项目和工作区将保持不变。",
+      "confirmCancel": "取消",
+      "confirmAction": "退出登录"
     }
   }
 }

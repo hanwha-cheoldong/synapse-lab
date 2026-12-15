@@ -2185,7 +2185,12 @@
       "inlineBlameKeywordBlame": "blame",
       "inlineBlameKeywordGit": "git",
       "inlineBlameKeywordAuthor": "автор",
-      "inlineBlameKeywordAnnotation": "аннотация"
+      "inlineBlameKeywordAnnotation": "аннотация",
+      "account": {
+        "title": "Аккаунт",
+        "signedInUser": "Текущий пользователь",
+        "logOut": "Выйти"
+      }
     },
     "openInApp": {
       "preset": {
@@ -33418,6 +33423,27 @@
     "usage": {
       "toast": {},
       "disclaimer": {}
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Вход в Synapse Lab",
+      "subtitle": "Введите логин и пароль для продолжения.",
+      "usernameLabel": "Логин",
+      "usernamePlaceholder": "Введите логин",
+      "usernameRequired": "Пожалуйста, введите логин.",
+      "passwordLabel": "Пароль",
+      "passwordPlaceholder": "Введите пароль",
+      "passwordRequired": "Пожалуйста, введите пароль.",
+      "submit": "Войти",
+      "signUpPlaceholder": "Регистрация",
+      "forgotPasswordPlaceholder": "Забыли пароль?"
+    },
+    "logout": {
+      "confirmTitle": "Выйти из Synapse Lab?",
+      "confirmDescription": "Вы вернетесь на экран входа. Ваши локальные проекты и рабочие области останутся без изменений.",
+      "confirmCancel": "Отмена",
+      "confirmAction": "Выйти"
     }
   }
 }

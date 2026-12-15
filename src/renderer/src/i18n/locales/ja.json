@@ -796,7 +796,12 @@
       "inlineBlameKeywordBlame": "blame",
       "inlineBlameKeywordGit": "git",
       "inlineBlameKeywordAuthor": "作成者",
-      "inlineBlameKeywordAnnotation": "注釈"
+      "inlineBlameKeywordAnnotation": "注釈",
+      "account": {
+        "title": "アカウント",
+        "signedInUser": "サインイン中のユーザー",
+        "logOut": "ログアウト"
+      }
     },
     "openInApp": {
       "preset": {
@@ -31133,6 +31138,27 @@
     "usage": {
       "toast": {},
       "disclaimer": {}
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Synapse Lab にサインイン",
+      "subtitle": "続行するには ID とパスワードを入力してください。",
+      "usernameLabel": "ID",
+      "usernamePlaceholder": "ID を入力",
+      "usernameRequired": "ID を入力してください。",
+      "passwordLabel": "パスワード",
+      "passwordPlaceholder": "パスワードを入力",
+      "passwordRequired": "パスワードを入力してください。",
+      "submit": "サインイン",
+      "signUpPlaceholder": "新規登録",
+      "forgotPasswordPlaceholder": "パスワードをお忘れですか？"
+    },
+    "logout": {
+      "confirmTitle": "Synapse Lab からログアウトしますか？",
+      "confirmDescription": "サインイン画面に戻ります。ローカルのプロジェクトとワークスペースはそのまま保持されます。",
+      "confirmCancel": "キャンセル",
+      "confirmAction": "ログアウト"
     }
   }
 }

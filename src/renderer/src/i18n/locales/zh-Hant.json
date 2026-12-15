@@ -2237,7 +2237,12 @@
       "inlineBlameKeywordBlame": "追溯",
       "inlineBlameKeywordGit": "git",
       "inlineBlameKeywordAuthor": "作者",
-      "inlineBlameKeywordAnnotation": "註解"
+      "inlineBlameKeywordAnnotation": "註解",
+      "account": {
+        "title": "帳號",
+        "signedInUser": "目前登入使用者",
+        "logOut": "登出"
+      }
     },
     "openInApp": {
       "preset": {
@@ -31104,6 +31109,27 @@
     "usage": {
       "toast": {},
       "disclaimer": {}
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "登入 Synapse Lab",
+      "subtitle": "請輸入您的帳號和密碼以繼續。",
+      "usernameLabel": "帳號",
+      "usernamePlaceholder": "請輸入帳號",
+      "usernameRequired": "請輸入您的帳號。",
+      "passwordLabel": "密碼",
+      "passwordPlaceholder": "請輸入密碼",
+      "passwordRequired": "請輸入您的密碼。",
+      "submit": "登入",
+      "signUpPlaceholder": "註冊",
+      "forgotPasswordPlaceholder": "忘記密碼？"
+    },
+    "logout": {
+      "confirmTitle": "確定要登出 Synapse Lab 嗎？",
+      "confirmDescription": "您將返回登入畫面。您的本機專案和工作區將保持不變。",
+      "confirmCancel": "取消",
+      "confirmAction": "登出"
     }
   }
 }

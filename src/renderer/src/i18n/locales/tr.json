@@ -1785,7 +1785,12 @@
       "inlineBlameKeywordBlame": "blame",
       "inlineBlameKeywordGit": "git",
       "inlineBlameKeywordAuthor": "yazar",
-      "inlineBlameKeywordAnnotation": "açıklama"
+      "inlineBlameKeywordAnnotation": "açıklama",
+      "account": {
+        "title": "Hesap",
+        "signedInUser": "Oturum açan kullanıcı",
+        "logOut": "Çıkış yap"
+      }
     },
     "updateDelay": {
       "keywordDelay": "gecikme",
@@ -31975,6 +31980,27 @@
     "usage": {
       "toast": {},
       "disclaimer": {}
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Synapse Lab’a giriş yap",
+      "subtitle": "Devam etmek için kimliğinizi ve parolanızı girin.",
+      "usernameLabel": "Kimlik",
+      "usernamePlaceholder": "Kimliğinizi girin",
+      "usernameRequired": "Lütfen kimliğinizi girin.",
+      "passwordLabel": "Parola",
+      "passwordPlaceholder": "Parolanızı girin",
+      "passwordRequired": "Lütfen parolanızı girin.",
+      "submit": "Giriş yap",
+      "signUpPlaceholder": "Kayıt ol",
+      "forgotPasswordPlaceholder": "Parolayı mı unuttunuz?"
+    },
+    "logout": {
+      "confirmTitle": "Synapse Lab oturumu kapatılsın mı?",
+      "confirmDescription": "Giriş ekranına döneceksiniz. Yerel projeleriniz ve çalışma alanlarınız korunacaktır.",
+      "confirmCancel": "İptal",
+      "confirmAction": "Çıkış yap"
     }
   }
 }
