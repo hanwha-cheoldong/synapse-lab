@@ -122,6 +122,7 @@ it('times out a Windows precheck whose shell exited while an orphan holds its ou
   })
 }, 60_000)
 
+// Same nested-runtime spawn as above; parallel check:dev load can exceed 30s.
 it('settles a timed-out Windows precheck while a reparented orphan holds its output pipes', async () => {
   Object.defineProperty(process, 'platform', { value: 'win32' })
   const { result } = await startPrecheckWithOrphan('reparented-orphan')
