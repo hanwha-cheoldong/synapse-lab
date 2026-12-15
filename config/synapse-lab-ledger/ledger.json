@@ -579,6 +579,22 @@
         }
       ],
       "tests": ["src/main/bots/bot-preamble.test.ts"]
+    },
+    {
+      "id": "C10",
+      "area": "C",
+      "title": "개발 봇 기획 봇 연락 시 --chat 지정",
+      "issues": [275],
+      "prs": [],
+      "files": ["src/shared/bots/planning-bot-chat-routing-rules.ts"],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/shared/bots/planning-bot-chat-routing-rules.ts",
+          "text": "add `--to bot:<planning bot> --chat <id>` to `orca orchestration send`"
+        }
+      ],
+      "tests": ["src/main/bots/bot-template-soul-extras.test.ts"]
     }
   ]
 }
