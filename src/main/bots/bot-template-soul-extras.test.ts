@@ -74,6 +74,18 @@ describe('bot template owner-question relay rules', () => {
     }
   )
 
+  it.each(DEV_TEMPLATE_IDS)(
+    '%s SOUL routes planning-bot questions and reports to the handoff chat',
+    (templateId) => {
+      const soul = templateProposalSoul('Test Bot', { purpose: 'Test purpose' }, templateId)
+      expect(soul).toContain(
+        'add `--to bot:<planning bot> --chat <id>` to `orca orchestration send`'
+      )
+      expect(soul).toContain('the chat ID written in the handoff message I received')
+      expect(soul).toContain('If the handoff has no chat ID, ask the planning bot for it first')
+    }
+  )
+
   it('product-planning SOUL includes the 2-reply owner-question relay rule and no-invention guard', () => {
     const soul = templateProposalSoul('제품 기획', { purpose: 'Test purpose' }, 'product-planning')
     expect(soul).toBeDefined()
