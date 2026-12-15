@@ -1414,7 +1414,12 @@
       "inlineBlameKeywordBlame": "blame",
       "inlineBlameKeywordGit": "git",
       "inlineBlameKeywordAuthor": "autor",
-      "inlineBlameKeywordAnnotation": "anotación"
+      "inlineBlameKeywordAnnotation": "anotación",
+      "account": {
+        "title": "Cuenta",
+        "signedInUser": "Usuario conectado",
+        "logOut": "Cerrar sesión"
+      }
     },
     "openInApp": {
       "preset": {
@@ -32070,6 +32075,27 @@
     "usage": {
       "toast": {},
       "disclaimer": {}
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Iniciar sesión en Synapse Lab",
+      "subtitle": "Ingresa tu ID y contraseña para continuar.",
+      "usernameLabel": "ID",
+      "usernamePlaceholder": "Ingresa tu ID",
+      "usernameRequired": "Por favor, ingresa tu ID.",
+      "passwordLabel": "Contraseña",
+      "passwordPlaceholder": "Ingresa tu contraseña",
+      "passwordRequired": "Por favor, ingresa tu contraseña.",
+      "submit": "Iniciar sesión",
+      "signUpPlaceholder": "Registrarse",
+      "forgotPasswordPlaceholder": "¿Olvidaste tu contraseña?"
+    },
+    "logout": {
+      "confirmTitle": "¿Cerrar sesión en Synapse Lab?",
+      "confirmDescription": "Volverás a la pantalla de inicio de sesión. Tus proyectos y espacios de trabajo locales permanecerán intactos.",
+      "confirmCancel": "Cancelar",
+      "confirmAction": "Cerrar sesión"
     }
   }
 }

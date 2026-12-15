@@ -13,6 +13,7 @@
 2 src/main/agent-launch/trust/agent-trust-path-canonicalization.ts # moved out of agent-trust-presets.ts (its count dropped by 2) so the Codex trust worker shares it
 11 src/main/agent-launch/trust/agent-trust-presets.ts
 1 src/main/ai-vault-search/worker/session-search-worker-client.ts
+5 src/main/auth/desktop-login-store.ts # login/logout and first-read of a tiny session file; sync API gates window creation
 4 src/main/ai-vault/parse-cache/session-parse-cache-legacy-json.ts
 2 src/main/ai-vault/parse-cache/session-parse-cache-version-files.ts # once per scanner-child database open: list and stat the few cache files; not Electron main
 2 src/main/ai-vault/scan-service/session-scanner-service-entry-path.ts

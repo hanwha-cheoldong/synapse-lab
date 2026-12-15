@@ -248,6 +248,44 @@
       ]
     },
     {
+      "id": "A11",
+      "area": "A",
+      "title": "첫 구동 로그인 화면 (앱 래핑 게이트)",
+      "issues": [265],
+      "prs": [],
+      "files": [
+        "src/main/auth/desktop-login-store.ts",
+        "src/main/ipc/desktop-login.ts",
+        "src/renderer/src/components/auth/DesktopLoginGate.tsx",
+        "src/renderer/src/components/settings/general/GeneralAccountSection.tsx",
+        "src/renderer/src/main.tsx"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/main/auth/desktop-login-store.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/auth/DesktopLoginGate.tsx"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/main.tsx",
+          "text": "<DesktopLoginGate>"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/settings/general/GeneralPane.tsx",
+          "text": "<GeneralAccountSection />"
+        }
+      ],
+      "tests": [
+        "src/main/auth/desktop-login-store.test.ts",
+        "src/renderer/src/components/auth/DesktopLoginGate.test.tsx"
+      ]
+    },
+    {
       "id": "B1",
       "area": "B",
       "title": "아이콘·로고 교체",

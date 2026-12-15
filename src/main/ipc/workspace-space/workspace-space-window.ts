@@ -1,6 +1,7 @@
 import { BrowserWindow, ipcMain } from 'electron'
 import type { IpcHandleRegistrar } from '../lazy-ipc-handle-group'
 import { getTrustedUIRendererWebContents, isTrustedUIRenderer } from '../ui'
+import { isDesktopLoginAuthenticated } from '../../auth/desktop-login-store'
 import {
   createOrFocusWorkspaceSpaceWindow,
   getWorkspaceSpaceWindow,
@@ -35,7 +36,7 @@ export function registerWorkspaceSpaceWindowHandlers(
   }
 
   ipc.handle('workspaceSpace:openWindow', (event): void => {
-    if (isTrustedUIRenderer(event.sender)) {
+    if (isTrustedUIRenderer(event.sender) && isDesktopLoginAuthenticated()) {
       createOrFocusWorkspaceSpaceWindow(nativeSettings, () => keybindings?.getOverrides())
     }
   })

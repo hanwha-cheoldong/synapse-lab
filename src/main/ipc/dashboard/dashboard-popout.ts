@@ -14,6 +14,7 @@ import {
 import { safelyRevealWindow } from '../../window/activation/focus-existing-window'
 import { isBackgroundLaunch } from '../../window/activation/foreground-activation-policy'
 import { getTrustedUIRendererWindow, isTrustedUIRenderer, sendToTrustedUIRenderer } from '../ui'
+import { isDesktopLoginAuthenticated } from '../../auth/desktop-login-store'
 import {
   admitDashboardSnapshot,
   isDashboardPaneKey,
@@ -58,7 +59,11 @@ export function registerDashboardPopoutHandlers(
   })
 
   ipc.handle('dashboardPopout:open', (event): void => {
-    if (!isTrustedUIRenderer(event.sender) || !isDashboardEnabled(store)) {
+    if (
+      !isTrustedUIRenderer(event.sender) ||
+      !isDashboardEnabled(store) ||
+      !isDesktopLoginAuthenticated()
+    ) {
       return
     }
     createOrFocusDashboardPopout(nativeSettings, {

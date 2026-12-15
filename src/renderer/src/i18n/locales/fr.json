@@ -1830,7 +1830,12 @@
       "inlineBlameKeywordBlame": "blame",
       "inlineBlameKeywordGit": "git",
       "inlineBlameKeywordAuthor": "auteur",
-      "inlineBlameKeywordAnnotation": "annotation"
+      "inlineBlameKeywordAnnotation": "annotation",
+      "account": {
+        "title": "Compte",
+        "signedInUser": "Utilisateur connecté",
+        "logOut": "Se déconnecter"
+      }
     },
     "openInApp": {
       "preset": {
@@ -32062,6 +32067,27 @@
     "usage": {
       "toast": {},
       "disclaimer": {}
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Se connecter à Synapse Lab",
+      "subtitle": "Saisissez votre identifiant et votre mot de passe pour continuer.",
+      "usernameLabel": "Identifiant",
+      "usernamePlaceholder": "Saisissez votre identifiant",
+      "usernameRequired": "Veuillez saisir votre identifiant.",
+      "passwordLabel": "Mot de passe",
+      "passwordPlaceholder": "Saisissez votre mot de passe",
+      "passwordRequired": "Veuillez saisir votre mot de passe.",
+      "submit": "Se connecter",
+      "signUpPlaceholder": "Créer un compte",
+      "forgotPasswordPlaceholder": "Mot de passe oublié ?"
+    },
+    "logout": {
+      "confirmTitle": "Se déconnecter de Synapse Lab ?",
+      "confirmDescription": "Vous reviendrez à l’écran de connexion. Vos projets et espaces de travail locaux resteront intacts.",
+      "confirmCancel": "Annuler",
+      "confirmAction": "Se déconnecter"
     }
   }
 }
