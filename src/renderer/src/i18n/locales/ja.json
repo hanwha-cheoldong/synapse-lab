@@ -901,7 +901,12 @@
         "keywordSsh": "ssh"
       },
       "diffEncodingKeywordGbk": "GBK",
-      "diffEncodingKeywordGb18030": "GB18030"
+      "diffEncodingKeywordGb18030": "GB18030",
+      "account": {
+        "title": "アカウント",
+        "signedInUser": "サインイン中のユーザー",
+        "logOut": "ログアウト"
+      }
     },
     "openInApp": {
       "preset": {
@@ -35132,6 +35137,25 @@
       "orcaFailedTryAgain": "Synapse Lab サインインに失敗しました。Synapse Lab に戻って再試行してください。",
       "checkInOrca": "サインインが完了したか確認するため、Synapse Lab に戻ってください。",
       "finishingInOrca": "Synapse Lab で完了処理中"
+    },
+    "login": {
+      "title": "Synapse Lab にサインイン",
+      "subtitle": "続行するには ID とパスワードを入力してください。",
+      "usernameLabel": "ID",
+      "usernamePlaceholder": "ID を入力",
+      "usernameRequired": "ID を入力してください。",
+      "passwordLabel": "パスワード",
+      "passwordPlaceholder": "パスワードを入力",
+      "passwordRequired": "パスワードを入力してください。",
+      "submit": "サインイン",
+      "signUpPlaceholder": "新規登録",
+      "forgotPasswordPlaceholder": "パスワードをお忘れですか？"
+    },
+    "logout": {
+      "confirmTitle": "Synapse Lab からログアウトしますか？",
+      "confirmDescription": "サインイン画面に戻ります。ローカルのプロジェクトとワークスペースはそのまま保持されます。",
+      "confirmCancel": "キャンセル",
+      "confirmAction": "ログアウト"
     }
   },
   "connectors": {

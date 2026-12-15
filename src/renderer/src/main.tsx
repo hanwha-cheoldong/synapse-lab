@@ -6,6 +6,7 @@ import './assets/renderer.css'
 import { StrictMode } from 'react'
 import { useTranslation } from 'react-i18next'
 import App from './App'
+import { DesktopLoginGate } from './components/auth/DesktopLoginGate'
 import { RecoverableRenderErrorBoundary } from './components/error-boundaries/RecoverableRenderErrorBoundary'
 import { installRendererCrashDiagnostics } from './diagnostics/crash-reporting/crash-diagnostics'
 import { recordRendererCrashBreadcrumb } from './diagnostics/crash-reporting/crash-breadcrumb-recorder'
@@ -82,7 +83,9 @@ function RendererRoot(): React.JSX.Element {
         'The app shell could not finish rendering. Retry to remount it, or relaunch Orca if the error persists.'
       )}
     >
-      <App />
+      <DesktopLoginGate>
+        <App />
+      </DesktopLoginGate>
       <SkillWarningPreviewLauncher />
     </RecoverableRenderErrorBoundary>
   )

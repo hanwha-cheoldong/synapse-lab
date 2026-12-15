@@ -2225,7 +2225,12 @@
         "keywordSsh": "ssh"
       },
       "diffEncodingKeywordGbk": "GBK",
-      "diffEncodingKeywordGb18030": "GB18030"
+      "diffEncodingKeywordGb18030": "GB18030",
+      "account": {
+        "title": "Compte",
+        "signedInUser": "Utilisateur connecté",
+        "logOut": "Se déconnecter"
+      }
     },
     "openInApp": {
       "preset": {
@@ -32167,7 +32172,9 @@
       "waitingForUntil": "Attend {{label}} · jusqu’à {{time}}",
       "connecting": "Connexion…",
       "share": "Partager…",
-      "permissionNeeded": "Autorisation requise"
+      "permissionNeeded": "Autorisation requise",
+      "agentBadge": "Agent : {{agent}}",
+      "unknownAgent": "Agent inconnu"
     },
     "items": {
       "chatDeletedFallback": "Le chat d’origine a été supprimé. Ouvre Home Chat à la place.",
@@ -35750,6 +35757,25 @@
       "orcaFailedTryAgain": "La connexion à Synapse Lab a échoué. Revenez dans Synapse Lab et réessayez.",
       "checkInOrca": "Revenez dans Synapse Lab pour vérifier si la connexion a réussi.",
       "finishingInOrca": "Finalisation dans Synapse Lab"
+    },
+    "login": {
+      "title": "Se connecter à Synapse Lab",
+      "subtitle": "Saisissez votre identifiant et votre mot de passe pour continuer.",
+      "usernameLabel": "Identifiant",
+      "usernamePlaceholder": "Saisissez votre identifiant",
+      "usernameRequired": "Veuillez saisir votre identifiant.",
+      "passwordLabel": "Mot de passe",
+      "passwordPlaceholder": "Saisissez votre mot de passe",
+      "passwordRequired": "Veuillez saisir votre mot de passe.",
+      "submit": "Se connecter",
+      "signUpPlaceholder": "Créer un compte",
+      "forgotPasswordPlaceholder": "Mot de passe oublié ?"
+    },
+    "logout": {
+      "confirmTitle": "Se déconnecter de Synapse Lab ?",
+      "confirmDescription": "Vous reviendrez à l’écran de connexion. Vos projets et espaces de travail locaux resteront intacts.",
+      "confirmCancel": "Annuler",
+      "confirmAction": "Se déconnecter"
     }
   },
   "connectors": {

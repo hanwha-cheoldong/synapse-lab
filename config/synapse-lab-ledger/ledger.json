@@ -249,6 +249,76 @@
       ]
     },
     {
+      "id": "A11",
+      "area": "A",
+      "title": "첫 구동 로그인 화면 (앱 래핑 게이트)",
+      "issues": [265],
+      "prs": [],
+      "files": [
+        "src/main/auth/desktop-login-store.ts",
+        "src/main/ipc/desktop-login.ts",
+        "src/renderer/src/components/auth/DesktopLoginGate.tsx",
+        "src/renderer/src/components/settings/general/GeneralAccountSection.tsx",
+        "src/renderer/src/main.tsx"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/main/auth/desktop-login-store.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/auth/DesktopLoginGate.tsx"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/main.tsx",
+          "text": "<DesktopLoginGate>"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/settings/general/GeneralPane.tsx",
+          "text": "<GeneralAccountSection />"
+        }
+      ],
+      "tests": [
+        "src/main/auth/desktop-login-store.test.ts",
+        "src/renderer/src/components/auth/DesktopLoginGate.test.tsx"
+      ]
+    },
+    {
+      "id": "A12",
+      "area": "A",
+      "title": "봇 목록 AI 에이전트 아이콘 배지",
+      "issues": [267],
+      "prs": [],
+      "files": [
+        "src/renderer/src/components/bots/BotAgentBadge.tsx",
+        "src/renderer/src/components/bots/BotRow.tsx"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/bots/BotAgentBadge.tsx"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/bots/BotRow.tsx",
+          "text": "<BotAgentBadge"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/ko.json",
+          "path": "bots.row.agentBadge",
+          "value": "에이전트: {{agent}}"
+        }
+      ],
+      "tests": [
+        "src/renderer/src/components/bots/BotAgentBadge.test.tsx",
+        "src/renderer/src/components/bots/BotRow.test.tsx"
+      ]
+    },
+    {
       "id": "B1",
       "area": "B",
       "title": "아이콘·로고 교체",
@@ -510,6 +580,22 @@
         }
       ],
       "tests": ["src/main/bots/bot-preamble.test.ts"]
+    },
+    {
+      "id": "C10",
+      "area": "C",
+      "title": "개발 봇 기획 봇 연락 시 --chat 지정",
+      "issues": [275],
+      "prs": [],
+      "files": ["src/shared/bots/planning-bot-chat-routing-rules.ts"],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/shared/bots/planning-bot-chat-routing-rules.ts",
+          "text": "add `--to bot:<planning bot> --chat <id>` to `orca orchestration send`"
+        }
+      ],
+      "tests": ["src/main/bots/bot-template-soul-extras.test.ts"]
     }
   ]
 }

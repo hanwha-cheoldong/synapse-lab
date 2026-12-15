@@ -1883,7 +1883,12 @@
         "keywordSsh": "ssh"
       },
       "diffEncodingKeywordGbk": "GBK",
-      "diffEncodingKeywordGb18030": "GB18030"
+      "diffEncodingKeywordGb18030": "GB18030",
+      "account": {
+        "title": "Konto",
+        "signedInUser": "Angemeldeter Benutzer",
+        "logOut": "Abmelden"
+      }
     },
     "openInApp": {
       "preset": {
@@ -31575,7 +31580,9 @@
       "waitingForUntil": "Wartet auf {{label}} · bis {{time}}",
       "connecting": "Verbindung wird hergestellt…",
       "share": "Teilen…",
-      "permissionNeeded": "Berechtigung erforderlich"
+      "permissionNeeded": "Berechtigung erforderlich",
+      "agentBadge": "Agent: {{agent}}",
+      "unknownAgent": "Unbekannter Agent"
     },
     "items": {
       "view": {
@@ -35129,6 +35136,25 @@
       "orcaFailedTryAgain": "Synapse Lab-Anmeldung fehlgeschlagen. Kehre zu Synapse Lab zurück und versuche es erneut.",
       "checkInOrca": "Kehre zu Synapse Lab zurück, um zu prüfen, ob die Anmeldung abgeschlossen wurde.",
       "finishingInOrca": "Wird in Synapse Lab abgeschlossen"
+    },
+    "login": {
+      "title": "Bei Synapse Lab anmelden",
+      "subtitle": "Geben Sie Ihre ID und Ihr Passwort ein, um fortzufahren.",
+      "usernameLabel": "ID",
+      "usernamePlaceholder": "ID eingeben",
+      "usernameRequired": "Bitte geben Sie Ihre ID ein.",
+      "passwordLabel": "Passwort",
+      "passwordPlaceholder": "Passwort eingeben",
+      "passwordRequired": "Bitte geben Sie Ihr Passwort ein.",
+      "submit": "Anmelden",
+      "signUpPlaceholder": "Registrieren",
+      "forgotPasswordPlaceholder": "Passwort vergessen?"
+    },
+    "logout": {
+      "confirmTitle": "Von Synapse Lab abmelden?",
+      "confirmDescription": "Sie kehren zum Anmeldebildschirm zurück. Ihre lokalen Projekte und Arbeitsbereiche bleiben erhalten.",
+      "confirmCancel": "Abbrechen",
+      "confirmAction": "Abmelden"
     }
   },
   "connectors": {

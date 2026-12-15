@@ -3107,7 +3107,12 @@
         "keywordSsh": "ssh"
       },
       "diffEncodingKeywordGbk": "GBK",
-      "diffEncodingKeywordGb18030": "GB18030"
+      "diffEncodingKeywordGb18030": "GB18030",
+      "account": {
+        "title": "Conta",
+        "signedInUser": "Usuário conectado",
+        "logOut": "Sair"
+      }
     },
     "openInApp": {
       "preset": {
@@ -32102,7 +32107,9 @@
       "settings": "Configurações do CoBot…",
       "connecting": "Conectando…",
       "share": "Compartilhar…",
-      "permissionNeeded": "Permissão necessária"
+      "permissionNeeded": "Permissão necessária",
+      "agentBadge": "Agente: {{agent}}",
+      "unknownAgent": "Agente desconhecido"
     },
     "items": {
       "view": {
@@ -35752,6 +35759,25 @@
       "orcaFailedTryAgain": "Falha no login do Synapse Lab. Volte ao Synapse Lab e tente novamente.",
       "checkInOrca": "Volte ao Synapse Lab para verificar se o login foi concluído.",
       "finishingInOrca": "Concluindo no Synapse Lab"
+    },
+    "login": {
+      "title": "Entrar no Synapse Lab",
+      "subtitle": "Digite seu ID e senha para continuar.",
+      "usernameLabel": "ID",
+      "usernamePlaceholder": "Digite seu ID",
+      "usernameRequired": "Por favor, digite seu ID.",
+      "passwordLabel": "Senha",
+      "passwordPlaceholder": "Digite sua senha",
+      "passwordRequired": "Por favor, digite sua senha.",
+      "submit": "Entrar",
+      "signUpPlaceholder": "Cadastrar-se",
+      "forgotPasswordPlaceholder": "Esqueceu a senha?"
+    },
+    "logout": {
+      "confirmTitle": "Sair do Synapse Lab?",
+      "confirmDescription": "Você retornará à tela de login. Seus projetos e espaços de trabalho locais permanecerão intactos.",
+      "confirmCancel": "Cancelar",
+      "confirmAction": "Sair"
     }
   },
   "connectors": {

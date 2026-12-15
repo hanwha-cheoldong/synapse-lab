@@ -2537,7 +2537,12 @@
         "keywordSsh": "ssh"
       },
       "diffEncodingKeywordGbk": "GBK",
-      "diffEncodingKeywordGb18030": "GB18030"
+      "diffEncodingKeywordGb18030": "GB18030",
+      "account": {
+        "title": "Аккаунт",
+        "signedInUser": "Текущий пользователь",
+        "logOut": "Выйти"
+      }
     },
     "openInApp": {
       "preset": {
@@ -32317,7 +32322,9 @@
       "settings": "Настройки CoBot…",
       "connecting": "Подключение…",
       "share": "Поделиться…",
-      "permissionNeeded": "Нужно разрешение"
+      "permissionNeeded": "Нужно разрешение",
+      "agentBadge": "Агент: {{agent}}",
+      "unknownAgent": "Неизвестный агент"
     },
     "items": {
       "view": {
@@ -36428,6 +36435,25 @@
       "orcaFailedTryAgain": "Ошибка входа в Synapse Lab. Вернитесь в Synapse Lab и попробуйте снова.",
       "checkInOrca": "Вернитесь в Synapse Lab, чтобы проверить, завершился ли вход.",
       "finishingInOrca": "Завершение в Synapse Lab"
+    },
+    "login": {
+      "title": "Вход в Synapse Lab",
+      "subtitle": "Введите логин и пароль для продолжения.",
+      "usernameLabel": "Логин",
+      "usernamePlaceholder": "Введите логин",
+      "usernameRequired": "Пожалуйста, введите логин.",
+      "passwordLabel": "Пароль",
+      "passwordPlaceholder": "Введите пароль",
+      "passwordRequired": "Пожалуйста, введите пароль.",
+      "submit": "Войти",
+      "signUpPlaceholder": "Регистрация",
+      "forgotPasswordPlaceholder": "Забыли пароль?"
+    },
+    "logout": {
+      "confirmTitle": "Выйти из Synapse Lab?",
+      "confirmDescription": "Вы вернетесь на экран входа. Ваши локальные проекты и рабочие области останутся без изменений.",
+      "confirmCancel": "Отмена",
+      "confirmAction": "Выйти"
     }
   },
   "connectors": {

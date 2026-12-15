@@ -2203,7 +2203,12 @@
         "keywordSsh": "ssh"
       },
       "diffEncodingKeywordGbk": "GBK",
-      "diffEncodingKeywordGb18030": "GB18030"
+      "diffEncodingKeywordGb18030": "GB18030",
+      "account": {
+        "title": "Hesap",
+        "signedInUser": "Oturum açan kullanıcı",
+        "logOut": "Çıkış yap"
+      }
     },
     "updateDelay": {
       "keywordDelay": "gecikme",
@@ -31122,7 +31127,9 @@
       "delete": "CoBot’u sil",
       "settings": "CoBot ayarları…",
       "share": "Paylaş…",
-      "permissionNeeded": "İzin gerekiyor"
+      "permissionNeeded": "İzin gerekiyor",
+      "agentBadge": "Ajan: {{agent}}",
+      "unknownAgent": "Bilinmeyen ajan"
     },
     "items": {
       "view": {
@@ -35132,6 +35139,25 @@
       "orcaFailedTryAgain": "Synapse Lab oturum açma işlemi başarısız oldu. Synapse Lab’ya dönüp yeniden deneyin.",
       "checkInOrca": "Oturum açma işleminin tamamlanıp tamamlanmadığını kontrol etmek için Synapse Lab’ya dönün.",
       "finishingInOrca": "Synapse Lab’da tamamlanıyor"
+    },
+    "login": {
+      "title": "Synapse Lab’a giriş yap",
+      "subtitle": "Devam etmek için kimliğinizi ve parolanızı girin.",
+      "usernameLabel": "Kimlik",
+      "usernamePlaceholder": "Kimliğinizi girin",
+      "usernameRequired": "Lütfen kimliğinizi girin.",
+      "passwordLabel": "Parola",
+      "passwordPlaceholder": "Parolanızı girin",
+      "passwordRequired": "Lütfen parolanızı girin.",
+      "submit": "Giriş yap",
+      "signUpPlaceholder": "Kayıt ol",
+      "forgotPasswordPlaceholder": "Parolayı mı unuttunuz?"
+    },
+    "logout": {
+      "confirmTitle": "Synapse Lab oturumu kapatılsın mı?",
+      "confirmDescription": "Giriş ekranına döneceksiniz. Yerel projeleriniz ve çalışma alanlarınız korunacaktır.",
+      "confirmCancel": "İptal",
+      "confirmAction": "Çıkış yap"
     }
   },
   "connectors": {

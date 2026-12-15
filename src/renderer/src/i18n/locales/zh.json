@@ -1158,7 +1158,12 @@
         "keywordSsh": "ssh"
       },
       "diffEncodingKeywordGbk": "GBK",
-      "diffEncodingKeywordGb18030": "GB18030"
+      "diffEncodingKeywordGb18030": "GB18030",
+      "account": {
+        "title": "账号",
+        "signedInUser": "当前登录用户",
+        "logOut": "退出登录"
+      }
     },
     "openInApp": {
       "preset": {
@@ -31385,7 +31390,9 @@
       "delete": "删除 CoBot",
       "settings": "CoBot 设置…",
       "share": "共享…",
-      "permissionNeeded": "需要权限"
+      "permissionNeeded": "需要权限",
+      "agentBadge": "代理: {{agent}}",
+      "unknownAgent": "未知代理"
     },
     "panel": {
       "needYou_other": "{{count}} 个需要你",
@@ -35128,6 +35135,25 @@
       "orcaFailedTryAgain": "Synapse Lab 登录失败。请返回 Synapse Lab 重试。",
       "checkInOrca": "返回 Synapse Lab 查看登录是否完成。",
       "finishingInOrca": "正在 Synapse Lab 中完成"
+    },
+    "login": {
+      "title": "登录 Synapse Lab",
+      "subtitle": "请输入您的账号和密码以继续。",
+      "usernameLabel": "账号",
+      "usernamePlaceholder": "请输入账号",
+      "usernameRequired": "请输入您的账号。",
+      "passwordLabel": "密码",
+      "passwordPlaceholder": "请输入密码",
+      "passwordRequired": "请输入您的密码。",
+      "submit": "登录",
+      "signUpPlaceholder": "注册",
+      "forgotPasswordPlaceholder": "忘记密码？"
+    },
+    "logout": {
+      "confirmTitle": "确定要退出 Synapse Lab 吗？",
+      "confirmDescription": "您将返回登录界面。您的本地项目和工作区将保持不变。",
+      "confirmCancel": "取消",
+      "confirmAction": "退出登录"
     }
   },
   "connectors": {

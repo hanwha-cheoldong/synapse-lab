@@ -4,6 +4,7 @@ import { isFullTrustUIRenderer } from '../ui'
 import { createOrFocusWorkspaceSpaceWindow } from '../../window/workspace-space-window'
 import { appWindowOfKind, mainWindow, senderIs } from '../../window/app-window-registry'
 import { sendToMainWindow } from '../../window/app-window-routing'
+import { isDesktopLoginAuthenticated } from '../../auth/desktop-login-store'
 import { safelyRevealWindow } from '../../window/activation/focus-existing-window'
 import { isBackgroundLaunch } from '../../window/activation/foreground-activation-policy'
 import { normalizeExecutionHostId } from '../../../shared/execution-host/execution-host'
@@ -33,7 +34,7 @@ export function registerWorkspaceSpaceWindowHandlers(
   }
 
   ipc.handle('workspaceSpace:openWindow', (event): void => {
-    if (isFullTrustUIRenderer(event.sender)) {
+    if (isFullTrustUIRenderer(event.sender) && isDesktopLoginAuthenticated()) {
       createOrFocusWorkspaceSpaceWindow(nativeSettings, () => keybindings?.getOverrides())
     }
   })

@@ -97,8 +97,9 @@ export async function measureBotFixedContext(
   // Estimate skill index footprint from loaded own, linked-project, and global/plugin skills.
   const ownList = sources.ownSkills?.skills ?? []
   const projectList = sources.projectSkills.flatMap((p) => (p.status === 'local' ? p.skills : []))
-  const globalSkills = sources.globalSkills?.skills ?? []
-  const globalPlugins = sources.globalSkills?.plugins ?? []
+  const isClaude = bot.agent === 'claude'
+  const globalSkills = isClaude ? (sources.globalSkills?.skills ?? []) : []
+  const globalPlugins = isClaude ? (sources.globalSkills?.plugins ?? []) : []
 
   const allowedSkillSet = new Set(bot.allowedGlobalSkills ?? [])
   const allowedPluginSet = new Set(bot.allowedPlugins ?? [])

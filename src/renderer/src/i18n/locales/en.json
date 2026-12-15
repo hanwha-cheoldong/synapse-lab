@@ -2006,6 +2006,11 @@
         "keywordRunOn": "run on",
         "keywordSsh": "ssh",
         "keywordServer": "server"
+      },
+      "account": {
+        "title": "Account",
+        "signedInUser": "Signed-in user",
+        "logOut": "Log out"
       }
     },
     "openInApp": {
@@ -30604,7 +30609,9 @@
       "disconnected": "Disconnected",
       "connecting": "Connecting…",
       "runsOn": "Runs on {{host}}",
-      "permissionNeeded": "Permission needed"
+      "permissionNeeded": "Permission needed",
+      "agentBadge": "Agent: {{agent}}",
+      "unknownAgent": "Unknown agent"
     },
     "new": {
       "agentClaude": "Claude Code",
@@ -35637,6 +35644,25 @@
       "orcaFailedTryAgain": "Synapse Lab sign-in failed. Return to Synapse Lab and try again.",
       "checkInOrca": "Return to Synapse Lab to check whether sign-in completed.",
       "finishingInOrca": "Finishing in Synapse Lab"
+    },
+    "login": {
+      "title": "Sign in to Synapse Lab",
+      "subtitle": "Enter your ID and password to continue.",
+      "usernameLabel": "ID",
+      "usernamePlaceholder": "Enter your ID",
+      "usernameRequired": "Please enter your ID.",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "passwordRequired": "Please enter your password.",
+      "submit": "Sign in",
+      "signUpPlaceholder": "Sign up",
+      "forgotPasswordPlaceholder": "Forgot password?"
+    },
+    "logout": {
+      "confirmTitle": "Log out of Synapse Lab?",
+      "confirmDescription": "You will return to the sign-in screen. Your local projects and workspaces will remain intact.",
+      "confirmCancel": "Cancel",
+      "confirmAction": "Log out"
     }
   },
   "connectors": {

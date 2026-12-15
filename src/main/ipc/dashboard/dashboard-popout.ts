@@ -15,6 +15,7 @@ import { mainProcessState as state } from '../../startup/main-process-state'
 import { workspaceIdentityFor } from '../../runtime/window-ownership/workspace-identity-resolution'
 import { selectWorkspace } from '../../window/ownership/workspace-selection'
 import { isFullTrustUIRenderer } from '../ui'
+import { isDesktopLoginAuthenticated } from '../../auth/desktop-login-store'
 import {
   admitDashboardSnapshot,
   isDashboardPaneKey,
@@ -59,7 +60,11 @@ export function registerDashboardPopoutHandlers(
   })
 
   ipc.handle('dashboardPopout:open', (event): void => {
-    if (!isFullTrustUIRenderer(event.sender) || !isDashboardEnabled(store)) {
+    if (
+      !isFullTrustUIRenderer(event.sender) ||
+      !isDashboardEnabled(store) ||
+      !isDesktopLoginAuthenticated()
+    ) {
       return
     }
     createOrFocusDashboardPopout(nativeSettings, {

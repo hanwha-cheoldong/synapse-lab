@@ -294,3 +294,22 @@ export const skillsAndContext = defineFixture({
     </div>
   )
 })
+
+export const geminiSkills = defineFixture({
+  width: 720,
+  store: { repos: REPOS },
+  setup: () => stubRuntime(),
+  render: () => (
+    <div className="p-6">
+      <BotSkillsSection
+        bot={atlas({
+          agent: 'gemini',
+          isolateUserSkills: true,
+          allowedGlobalSkills: ['orca-cli', 'orchestration'],
+          allowedPlugins: []
+        })}
+        onChange={() => {}}
+      />
+    </div>
+  )
+})
