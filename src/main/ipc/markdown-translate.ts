@@ -2,7 +2,7 @@ import { ipcMain } from 'electron'
 import type { IpcHandleRegistrar } from './lazy-ipc-handle-group'
 import type { Store } from '../persistence/loading-store/store'
 import type { CommitMessageAgentEnvironmentResolvers } from '../text-generation/execution/commit-message-agent-environment'
-import { isTrustedUIRendererMainFrame } from './ui'
+import { isFullTrustUIRendererMainFrame } from './ui'
 import { isDesktopLoginAuthenticated } from '../auth/desktop-login-store'
 import { isTuiAgent } from '../../shared/agent-launch/catalog/tui-agent-config'
 import {
@@ -55,7 +55,7 @@ export function registerMarkdownTranslateHandlers(
     MARKDOWN_TRANSLATE_CHANNELS.run,
     async (event, raw: unknown): Promise<MarkdownTranslateOutcome> => {
       const request = readRequest(raw)
-      if (!request || !isTrustedUIRendererMainFrame(event) || !isDesktopLoginAuthenticated()) {
+      if (!request || !isFullTrustUIRendererMainFrame(event) || !isDesktopLoginAuthenticated()) {
         return {
           status: 'failed',
           reason: 'The translation request was rejected.',
@@ -106,7 +106,7 @@ export function registerMarkdownTranslateHandlers(
     }
   )
   ipc.handle(MARKDOWN_TRANSLATE_CHANNELS.cancel, (event, requestId: unknown) => {
-    if (isTrustedUIRendererMainFrame(event) && typeof requestId === 'string') {
+    if (isFullTrustUIRendererMainFrame(event) && typeof requestId === 'string') {
       cancelMarkdownTranslate(requestId)
     }
   })

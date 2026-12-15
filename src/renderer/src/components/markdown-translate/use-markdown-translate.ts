@@ -1,3 +1,4 @@
+import { appStoreActions } from '@/store/actions'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { toast } from 'sonner'
 import { useAppStore } from '@/store'
@@ -130,8 +131,8 @@ export function useMarkdownTranslate(file: OpenFile, readText: () => string | nu
   const fileKey = translateFileKey(file)
   const run = useMarkdownTranslateRun(fileKey)
   const settings = useAppStore((s) => s.settings)
-  const ensureNativeDetectedAgents = useAppStore((s) => s.ensureNativeDetectedAgents)
-  const updateSettings = useAppStore((s) => s.updateSettings)
+  const ensureNativeDetectedAgents = appStoreActions.ensureNativeDetectedAgents
+  const updateSettings = appStoreActions.updateSettings
   const loaded = readText() !== null
   const [installed, setInstalled] = useState<TuiAgent[] | null>(null)
 
