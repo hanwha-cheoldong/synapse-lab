@@ -29780,7 +29780,9 @@
       "settings": "Configurações do CoBot…",
       "connecting": "Conectando…",
       "share": "Compartilhar…",
-      "permissionNeeded": "Permissão necessária"
+      "permissionNeeded": "Permissão necessária",
+      "agentBadge": "Agente: {{agent}}",
+      "unknownAgent": "Agente desconhecido"
     },
     "items": {
       "view": {
