@@ -1,3 +1,4 @@
+import { readTranslateSourceText } from '../../markdown-translate/use-markdown-translate'
 import { Suspense, type JSX, type Ref } from 'react'
 import type { ArtifactRequestSource } from '@/components/artifacts/artifact-publish-flow'
 import { useAppStore } from '@/store/index'
@@ -138,6 +139,7 @@ export function EditorPanelShell({
           onToggleMarkdownFrontmatter={onToggleMarkdownFrontmatter}
           onExportMarkdownToPdf={onExportMarkdownToPdf}
           createArtifactRequest={createArtifactRequest}
+          readTranslateText={() => readTranslateSourceText(activeFile, editorDrafts, fileContents)}
           onReloadFromDisk={onReloadFromDisk}
         />
       )}

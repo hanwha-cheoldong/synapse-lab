@@ -29846,7 +29846,10 @@
       "importGhosttyConfig": "Import Ghostty Config",
       "importKittyConfig": "Import Kitty Config",
       "pickAppIcon": "Choose app icon",
-      "appIconImage": "App icon image"
+      "appIconImage": "App icon image",
+      "markdownTranslateTitle": "{{file}} translation · {{agent}}",
+      "markdownTranslateCopy": "Copy all",
+      "markdownTranslateCopied": "Copied"
     }
   },
   "taskProviders": {
@@ -35762,6 +35765,32 @@
       "hostStopped": "{{host}} is stopped. Start it on {{machine}} to use these forwards.",
       "hostAsleep": "{{host}} is asleep. These forwards work again once it's woken: open a terminal on it to wake it.",
       "hostNeedsUpdate": "{{host}} needs an update on {{machine}} before these forwards work."
+    }
+  },
+  "markdownTranslate": {
+    "button": "Translate",
+    "tooltip": "Translate to Korean in a new window",
+    "chooseAi": "Choose translation AI",
+    "useDefault": "Use default AI",
+    "cancel": "Cancel translation",
+    "progress": "{{done}}/{{total}}",
+    "blocked": {
+      "detecting": "Checking available AI…",
+      "noAgent": "No AI available for translation. Install and enable Claude or Antigravity.",
+      "noContent": "The document is not loaded yet."
+    },
+    "noContent": "The document is not loaded yet.",
+    "tooLarge": "The document is too large to translate.",
+    "unavailable": "No AI is available for translation.",
+    "failed": "Translation failed.",
+    "failedPart": "Translation failed at part {{index}} of {{total}}.",
+    "reason": {
+      "notLoggedIn": "The AI is not signed in. Sign in to it in a terminal, then try again.",
+      "timedOut": "The AI took too long to answer. Try again, or pick another AI.",
+      "notInstalled": "The AI could not be started. Check that it is installed.",
+      "tokensChanged": "The AI altered text that must stay as is (code, links). Try again.",
+      "tooLong": "The document is too long for this AI.",
+      "unknown": "The AI reported an error: {{detail}}"
     }
   }
 }
