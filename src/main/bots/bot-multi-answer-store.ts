@@ -1,8 +1,7 @@
 // Each multi-AI answer group on its host: its question, every AI's answer so far, and the owner's pick.
 // One file beside the profile, apart from the bot record, so streaming answers never rewrite a bot.
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
-import { dirname } from 'node:path'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import * as z from 'zod'
 import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
 import type { BotLookAroundStore } from './bot-look-around-store'
