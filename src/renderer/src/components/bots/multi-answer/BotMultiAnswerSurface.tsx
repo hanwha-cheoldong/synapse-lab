@@ -43,17 +43,22 @@ export function BotMultiAnswerSurface({
   const history = useCallback(() => buildAgentSessionHandoffContext(messages), [messages])
 
   const run = useCallback(
-    async (work: () => Promise<unknown>): Promise<void> => {
+    async (work: () => Promise<unknown>): Promise<boolean> => {
       setBusy(true)
-      await work().catch((error: unknown) => {
-        toast.error(
-          error instanceof Error && error.message
-            ? error.message
-            : t('bots.multiAnswer.failed', 'Could not do that. Try again.')
-        )
-      })
+      const ok = await work().then(
+        () => true,
+        (error: unknown) => {
+          toast.error(
+            error instanceof Error && error.message
+              ? error.message
+              : t('bots.multiAnswer.failed', 'Could not do that. Try again.')
+          )
+          return false
+        }
+      )
       setBusy(false)
       await refresh()
+      return ok
     },
     [refresh, t]
   )
@@ -61,8 +66,20 @@ export function BotMultiAnswerSurface({
   if (!bot || !state?.eligible) {
     return <>{children}</>
   }
-  const act = (action: 'stop' | 'retry' | 'pick', groupId: string, agent: string): Promise<void> =>
+  const act = (
+    action: 'stop' | 'retry' | 'pick',
+    groupId: string,
+    agent: string
+  ): Promise<boolean> =>
     run(() => actOnMultiAnswer(bot, action, { groupId, agent, history: history() }))
+  const send = async (question: string, agents: readonly string[]): Promise<void> => {
+    const ok = await run(() =>
+      startMultiAnswer(bot, { chatSessionId: sessionId, question, history: history(), agents })
+    )
+    if (ok) {
+      setAsking(false)
+    }
+  }
   const showInput = isHome && (asking || pending !== undefined)
   return (
     <>
@@ -87,17 +104,7 @@ export function BotMultiAnswerSurface({
           waitingForPick={pending !== undefined}
           busy={busy}
           onClose={() => setAsking(false)}
-          onSend={(question, agents) =>
-            void run(async () => {
-              await startMultiAnswer(bot, {
-                chatSessionId: sessionId,
-                question,
-                history: history(),
-                agents
-              })
-              setAsking(false)
-            })
-          }
+          onSend={(question, agents) => void send(question, agents)}
         />
       ) : (
         <>
