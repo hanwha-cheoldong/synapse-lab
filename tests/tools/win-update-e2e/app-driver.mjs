@@ -3,7 +3,7 @@
 
 import { _electron as electron } from '@stablyai/playwright-test'
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, realpathSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, realpathSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { seedFreshProfile } from './onboarding-profile.mjs'
 import { isPidAlive } from './daemon-processes.mjs'
@@ -48,6 +48,12 @@ export async function launchInstalledApp({
     throw new Error(`extraEnv.${restrictedExtraEnvKey} cannot override E2E home isolation`)
   }
   mkdirSync(userDataDir, { recursive: true })
+  // The desktop login gate holds every launch on the sign-in screen until userData has a session.
+  const loginSessionFile = path.join(userDataDir, 'synapse-login-session.json')
+  if (!existsSync(loginSessionFile)) {
+    const session = { authenticated: true, username: 'e2e', displayName: 'e2e', loggedInAt: null }
+    writeFileSync(loginSessionFile, `${JSON.stringify(session, null, 2)}\n`)
+  }
   if (seedProfile) {
     seedFreshProfile(userDataDir, seedProfile)
   }
