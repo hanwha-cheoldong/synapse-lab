@@ -13,7 +13,7 @@ import {
   splitBranchWorkType,
   type ConventionalBranchParts
 } from '../../../../shared/git/branches/conventional-branch-name'
-import { sanitizeWorktreeBranchName } from '../paths/worktree-logic'
+import { sanitizeWorktreeBranchSeed } from '../paths/worktree-name-sanitization'
 import {
   resolveBranchTicket,
   type BranchTicketSource
@@ -31,7 +31,7 @@ export function getConfiguredBranchPrefix(
 
 // The folder sanitizer calls a name of only unknown emoji `workspace`; for a branch it describes nothing.
 function branchSeedName(name: string, gitPlatform?: NodeJS.Platform): string {
-  const sanitized = sanitizeWorktreeBranchName(name, gitPlatform)
+  const sanitized = sanitizeWorktreeBranchSeed(name, gitPlatform)
   return sanitized === 'workspace' && containsEmoji(name) && !splitBranchWorkType(name).description
     ? ''
     : sanitized

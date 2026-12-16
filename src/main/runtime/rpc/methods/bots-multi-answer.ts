@@ -12,15 +12,35 @@ import {
 } from '../../../../shared/bots/bot-multi-answer'
 import type { OrcaRuntimeService } from '../../orca-runtime'
 import { BotMultiAnswerRunner, MultiAnswerRefusal } from '../../../bots/bot-multi-answer-runner'
+import {
+  createMultiAnswerStore,
+  type BotMultiAnswerStore
+} from '../../../bots/bot-multi-answer-store'
+import { getProfileUserDataPath } from '../../../orca-profiles/profile-storage-paths'
 import { hostBotAgentChoices } from './bots-agent-choices'
 import { defineMethod, InvalidArgumentError, type RpcContext } from '../core'
 
+const stores = new WeakMap<object, BotMultiAnswerStore>()
 const runners = new WeakMap<object, BotMultiAnswerRunner>()
+
+function storeOf(runtime: OrcaRuntimeService): BotMultiAnswerStore {
+  let store = stores.get(runtime)
+  if (!store) {
+    store = createMultiAnswerStore(runtime.lookAround, getProfileUserDataPath)
+    stores.set(runtime, store)
+  }
+  return store
+}
+
+async function readyRunnerOf(runtime: OrcaRuntimeService): Promise<BotMultiAnswerRunner> {
+  await storeOf(runtime).ready
+  return runnerOf(runtime)
+}
 
 function runnerOf(runtime: OrcaRuntimeService): BotMultiAnswerRunner {
   let runner = runners.get(runtime)
   if (!runner) {
-    runner = new BotMultiAnswerRunner(runtime, runtime.multiAnswer)
+    runner = new BotMultiAnswerRunner(runtime, storeOf(runtime))
     runners.set(runtime, runner)
   }
   return runner
@@ -47,6 +67,7 @@ async function guarded<T>(work: () => Promise<T> | T): Promise<T> {
 async function readState(botId: string, context: RpcContext): Promise<MultiAnswerState> {
   ownBot(context, botId)
   const { runtime } = context
+  await storeOf(runtime).ready
   runnerOf(runtime).settleOrphans(botId)
   const choices = await hostBotAgentChoices(runtime)
   return {
@@ -58,8 +79,8 @@ async function readState(botId: string, context: RpcContext): Promise<MultiAnswe
           ? { agent: entry.agent, selectable: false, reason: 'unavailable' as const }
           : { agent: entry.agent, selectable: true }
     ),
-    lastAgents: runtime.multiAnswer.lastAgentsOf(botId),
-    groups: runtime.multiAnswer.list(botId)
+    lastAgents: storeOf(runtime).lastAgentsOf(botId),
+    groups: storeOf(runtime).list(botId)
   }
 }
 
@@ -79,7 +100,9 @@ export const BOT_MULTI_ANSWER_METHODS = [
     handler: (params, context) =>
       guarded(async () => {
         ownBot(context, params.botId)
-        const group = await runnerOf(context.runtime).start({
+        const group = await (
+          await readyRunnerOf(context.runtime)
+        ).start({
           botId: params.botId,
           chatSessionId: params.chatSessionId,
           question: params.question,
@@ -94,9 +117,9 @@ export const BOT_MULTI_ANSWER_METHODS = [
     permission: 'workspace',
     share: 'not-shared',
     params: BotMultiAnswerAct,
-    handler: (params, context) => {
+    handler: async (params, context) => {
       ownBot(context, params.botId)
-      runnerOf(context.runtime).stop(params.groupId, params.agent)
+      ;(await readyRunnerOf(context.runtime)).stop(params.groupId, params.agent)
       return { stopped: true }
     }
   }),
@@ -108,7 +131,9 @@ export const BOT_MULTI_ANSWER_METHODS = [
     handler: (params, context) =>
       guarded(async () => {
         ownBot(context, params.botId)
-        await runnerOf(context.runtime).retry(params.groupId, params.agent, params.history ?? '')
+        await (
+          await readyRunnerOf(context.runtime)
+        ).retry(params.groupId, params.agent, params.history ?? '')
         return { retried: true }
       })
   }),
@@ -120,7 +145,9 @@ export const BOT_MULTI_ANSWER_METHODS = [
     handler: (params, context) =>
       guarded(async () => {
         ownBot(context, params.botId)
-        return { group: await runnerOf(context.runtime).pick(params.groupId, params.agent) }
+        return {
+          group: await (await readyRunnerOf(context.runtime)).pick(params.groupId, params.agent)
+        }
       })
   }),
   defineMethod({
@@ -128,9 +155,9 @@ export const BOT_MULTI_ANSWER_METHODS = [
     permission: 'workspace',
     share: 'not-shared',
     params: BotMultiAnswerCancel,
-    handler: (params, context) => {
+    handler: async (params, context) => {
       ownBot(context, params.botId)
-      runnerOf(context.runtime).cancel(params.groupId)
+      ;(await readyRunnerOf(context.runtime)).cancel(params.groupId)
       return { cancelled: true }
     }
   })

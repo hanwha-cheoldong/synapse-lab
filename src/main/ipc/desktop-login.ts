@@ -1,6 +1,7 @@
 import { app, ipcMain } from 'electron'
 import { DesktopLoginStore, setActiveDesktopLoginStore } from '../auth/desktop-login-store'
-import { isTrustedUIRenderer, sendToTrustedUIRenderer } from './ui'
+import { isFullTrustUIRenderer } from './ui'
+import { sendToAllFullWindows } from '../window/app-window-routing'
 import { closeWorkspaceSpaceWindow } from '../window/workspace-space-window'
 import { closeDashboardPopout } from '../window/dashboard-popout-window'
 import type { DesktopLoginResult, DesktopLoginSession } from '../../shared/auth/desktop-login-types'
@@ -15,11 +16,11 @@ export function registerDesktopLoginHandlers(
   }
 
   store.onChanged((session) => {
-    sendToTrustedUIRenderer('auth:changed', session)
+    sendToAllFullWindows('auth:changed', session)
   })
 
   ipcMain.handle('auth:getSession', (event): DesktopLoginSession => {
-    if (!isTrustedUIRenderer(event.sender)) {
+    if (!isFullTrustUIRenderer(event.sender)) {
       return { authenticated: false, username: null, displayName: null, loggedInAt: null }
     }
     return store.getSession()
@@ -28,7 +29,7 @@ export function registerDesktopLoginHandlers(
   ipcMain.handle(
     'auth:login',
     (event, username: unknown, password: unknown): DesktopLoginResult => {
-      if (!isTrustedUIRenderer(event.sender)) {
+      if (!isFullTrustUIRenderer(event.sender)) {
         return { ok: false, field: 'username', error: 'required' }
       }
       return store.login(
@@ -39,7 +40,7 @@ export function registerDesktopLoginHandlers(
   )
 
   ipcMain.handle('auth:logout', (event): DesktopLoginSession => {
-    if (!isTrustedUIRenderer(event.sender)) {
+    if (!isFullTrustUIRenderer(event.sender)) {
       return store.getSession()
     }
     const next = store.logout()

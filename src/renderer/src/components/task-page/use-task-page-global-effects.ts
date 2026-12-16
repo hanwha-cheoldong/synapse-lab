@@ -66,7 +66,7 @@ export function useTaskPageGlobalEffects(model: TaskPageJiraSummaryGenerationMod
       return
     }
     const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.key !== 'Escape') {
+      if (event.key !== 'Escape' || isImeOwnedKeyboardEvent(event)) {
         return
       }
       const target = event.target

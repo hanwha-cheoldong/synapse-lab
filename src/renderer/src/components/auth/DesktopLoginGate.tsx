@@ -13,6 +13,8 @@ import {
 import { applyDocumentTheme } from '@/app-shell/appearance/document-theme'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { useTranslate } from '@/i18n/use-translate'
+import { usePreAuthUiLanguage } from '@/i18n/pre-auth-ui-language'
+import { useLanguageReadiness } from '@/i18n/language-readiness'
 import type { DesktopLoginSession } from '../../../../shared/auth/desktop-login-types'
 
 type FieldError = 'username' | 'password' | null
@@ -34,6 +36,8 @@ export function DesktopLoginGate({ children }: { children: React.ReactNode }): R
   const [password, setPassword] = useState('')
   const [errorField, setErrorField] = useState<FieldError>(null)
   const [submitting, setSubmitting] = useState(false)
+  const [savedLanguage, setSavedLanguage] = useState<'pending' | 'none' | 'set'>('pending')
+  const languageReady = useLanguageReadiness((state) => state.ready)
 
   const usernameInputRef = useRef<HTMLInputElement | null>(null)
   const passwordInputRef = useRef<HTMLInputElement | null>(null)
@@ -86,20 +90,35 @@ export function DesktopLoginGate({ children }: { children: React.ReactNode }): R
     }
     const settingsApi = window.api?.settings
     if (!settingsApi) {
+      setSavedLanguage('none')
       return
     }
     let cancelled = false
     void settingsApi
       .get()
       .then((settings) => {
-        if (!cancelled && settings?.theme) {
+        if (cancelled) {
+          return
+        }
+        if (settings?.theme) {
           applyDocumentTheme(settings.theme, { disableTransitions: false })
         }
+        // Why: the app store hydrates only after login, so feed the saved language to I18nProvider directly.
+        if (settings?.uiLanguage) {
+          usePreAuthUiLanguage.setState({ uiLanguage: settings.uiLanguage })
+        }
+        setSavedLanguage(settings?.uiLanguage ? 'set' : 'none')
       })
-      .catch(() => {})
+      .catch(() => setSavedLanguage('none'))
     const offChanged = settingsApi.onChanged?.((updates) => {
-      if (!cancelled && updates.theme) {
+      if (cancelled) {
+        return
+      }
+      if (updates.theme) {
         applyDocumentTheme(updates.theme, { disableTransitions: false })
+      }
+      if (updates.uiLanguage) {
+        usePreAuthUiLanguage.setState({ uiLanguage: updates.uiLanguage })
       }
     })
     return () => {
@@ -118,7 +137,12 @@ export function DesktopLoginGate({ children }: { children: React.ReactNode }): R
     return <>{children}</>
   }
 
-  if (session === null) {
+  // Hold the blank shell until the saved language is applied so the form never flashes in English.
+  if (
+    session === null ||
+    savedLanguage === 'pending' ||
+    (savedLanguage === 'set' && !languageReady)
+  ) {
     return (
       <div
         aria-busy="true"

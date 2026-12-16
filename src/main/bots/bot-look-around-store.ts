@@ -133,6 +133,11 @@ export class BotLookAroundStore {
 
   private extraReadOnly: ((sessionId: string) => string | null) | null = null
 
+  /** Re-announces a change in sessions it holds to reads, as if one of its own runs changed. */
+  announce(sessions: ReadonlySet<string>): void {
+    this.onChange(sessions)
+  }
+
   /** Holds more sessions to a look's reads (multi-AI answers), so every read-only guard covers them. */
   adoptReadOnlySessions(owner: (sessionId: string) => string | null): void {
     this.extraReadOnly = owner

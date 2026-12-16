@@ -1,8 +1,10 @@
+import { readTranslateSourceText } from '../../markdown-translate/use-markdown-translate'
 import { Suspense, type JSX, type Ref } from 'react'
 import type { ArtifactRequestSource } from '@/components/artifacts/artifact-publish-flow'
 import { useAppStore } from '@/store/index'
 import { findFirstIndexedWorktree } from '@/lib/workspace/ownership/worktree-runtime-owner-index'
 import type { OpenFile } from '@/store/slices/editor/types/open-file'
+import { EditableMonacoProvider } from '../monaco/editable-monaco-context'
 import { EditorContent } from '../EditorContent'
 import { EditorPanelHeader } from './header/EditorPanelHeader'
 import { UntitledFileRenameDialog } from './untitled-rename/UntitledFileRenameDialog'
@@ -100,7 +102,7 @@ export function EditorPanelShell({
   onRenameConfirm,
   markdownAnnotationsEnabled
 }: EditorPanelShellProps): JSX.Element {
-  return (
+  const panel = (
     <div ref={panelRef} className="flex flex-col flex-1 min-w-0 min-h-0">
       {shouldShowEditorPanelHeader(activeFile, model.isCombinedDiff) && (
         <EditorPanelHeader
@@ -137,6 +139,7 @@ export function EditorPanelShell({
           onToggleMarkdownFrontmatter={onToggleMarkdownFrontmatter}
           onExportMarkdownToPdf={onExportMarkdownToPdf}
           createArtifactRequest={createArtifactRequest}
+          readTranslateText={() => readTranslateSourceText(activeFile, editorDrafts, fileContents)}
           onReloadFromDisk={onReloadFromDisk}
         />
       )}
@@ -195,6 +198,7 @@ export function EditorPanelShell({
       />
     </div>
   )
+  return <EditableMonacoProvider>{panel}</EditableMonacoProvider>
 }
 
 function EditorLoadingFallback(): JSX.Element {

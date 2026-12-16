@@ -12,7 +12,7 @@ import {
   writePassHash
 } from './check-changed-pass-cache.mjs'
 import {
-  importerPattern,
+  importerPatterns,
   isUnitTestFile,
   selectImportingTests
 } from './check-changed-direct-tests.mjs'
@@ -153,42 +153,42 @@ function selectDirectTests(root, related, mobileOnly) {
   if (sources.length === 0) {
     return { files: [...direct], error: null }
   }
-  const grep = spawnSync(
-    'git',
-    [
-      'grep',
-      '-l',
-      '-z',
-      '-E',
-      '-e',
-      importerPattern(sources),
-      '--',
-      ...(mobileOnly
-        ? [':(glob)mobile/**/*.test.*']
-        : [
-            '*.test.ts',
-            '*.test.tsx',
-            '*.test.mts',
-            '*.test.cts',
-            '*.test.js',
-            '*.test.mjs',
-            '*.test.cjs',
-            '*.test.jsx'
-          ])
-    ],
-    { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }
-  )
-  // Why: status 1 means no match; anything else is a grep failure, so fall back to the import graph.
-  if (grep.status !== 0 && grep.status !== 1) {
-    return {
-      files: null,
-      error: (grep.stderr || grep.error?.message || `git grep exited ${grep.status}`).trim()
+  const candidateFiles = new Set()
+  const pathspecs = mobileOnly
+    ? [':(glob)mobile/**/*.test.*']
+    : [
+        '*.test.ts',
+        '*.test.tsx',
+        '*.test.mts',
+        '*.test.cts',
+        '*.test.js',
+        '*.test.mjs',
+        '*.test.cjs',
+        '*.test.jsx'
+      ]
+  for (const pattern of importerPatterns(sources)) {
+    const grep = spawnSync('git', ['grep', '-l', '-z', '-E', '-e', pattern, '--', ...pathspecs], {
+      cwd: root,
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024
+    })
+    // Why: status 1 means no match; anything else is a grep failure, so fall back to the import graph.
+    if (grep.status !== 0 && grep.status !== 1) {
+      return {
+        files: null,
+        error: (grep.stderr || grep.error?.message || `git grep exited ${grep.status}`).trim()
+      }
+    }
+    for (const file of (grep.stdout ?? '').split('\0')) {
+      if (isUnitTestFile(file)) {
+        candidateFiles.add(file)
+      }
     }
   }
-  const candidates = (grep.stdout ?? '')
-    .split('\0')
-    .filter((file) => isUnitTestFile(file))
-    .map((file) => [file, readFileSync(path.join(root, file), 'utf8')])
+  const candidates = [...candidateFiles].map((file) => [
+    file,
+    readFileSync(path.join(root, file), 'utf8')
+  ])
   for (const file of selectImportingTests(sources, candidates)) {
     direct.add(file)
   }

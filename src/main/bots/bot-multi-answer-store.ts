@@ -1,10 +1,11 @@
 // Each multi-AI answer group on its host: its question, every AI's answer so far, and the owner's pick.
 // One file beside the profile, apart from the bot record, so streaming answers never rewrite a bot.
-import { readFileSync } from 'node:fs'
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import { dirname } from 'node:path'
 import { join } from 'node:path'
 import * as z from 'zod'
 import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
-import { writeFileAtomically } from '../filesystem/atomic-file-publication'
+import type { BotLookAroundStore } from './bot-look-around-store'
 import {
   MultiAnswerGroupSchema,
   type MultiAnswer,
@@ -23,23 +24,34 @@ const FileSchema = lazyZodSchema(() =>
 )
 
 export type MultiAnswerStoreIo = {
-  read: () => string | null
+  read: () => Promise<string | null>
   write: (text: string) => Promise<void>
 }
 
 export function multiAnswerFileIo(path: () => string): MultiAnswerStoreIo {
   return {
-    read: () => {
-      try {
-        return readFileSync(path(), 'utf8')
-      } catch {
-        return null
-      }
-    },
+    read: async () => readFile(path(), 'utf8').catch(() => null),
     write: async (text) => {
-      writeFileAtomically(path(), text, { mode: 0o600 })
+      const target = path()
+      const temp = `${target}.${process.pid}.tmp`
+      await mkdir(dirname(target), { recursive: true })
+      await writeFile(temp, text, { mode: 0o600 })
+      await rename(temp, target)
     }
   }
+}
+
+/** The host's store, its conversations held to reads and announced like a look's. */
+export function createMultiAnswerStore(
+  lookAround: BotLookAroundStore,
+  userDataPath: () => string
+): BotMultiAnswerStore {
+  const store = new BotMultiAnswerStore(
+    multiAnswerFileIo(() => multiAnswerStoreFile(userDataPath())),
+    (sessions) => lookAround.announce(sessions)
+  )
+  lookAround.adoptReadOnlySessions((sessionId) => store.botOfSession(sessionId))
+  return store
 }
 
 /** Groups kept per bot; the oldest finished ones go first. */
@@ -55,12 +67,17 @@ export class BotMultiAnswerStore {
   constructor(
     private readonly io: MultiAnswerStoreIo,
     private readonly onChange: (sessionIds: ReadonlySet<string>) => void = () => {}
-  ) {}
+  ) {
+    this.ready = this.load()
+  }
 
-  private all(): MultiAnswerGroup[] {
-    if (!this.groups) {
-      this.groups = []
-      const text = this.io.read()
+  /** Reads the saved record once; until it resolves the store looks empty. */
+  readonly ready: Promise<void>
+
+  private async load(): Promise<void> {
+    const loaded: MultiAnswerGroup[] = []
+    {
+      const text = await this.io.read()
       if (text) {
         try {
           const parsed = FileSchema.parse(JSON.parse(text))
@@ -68,7 +85,7 @@ export class BotMultiAnswerStore {
           for (const raw of parsed.groups) {
             const group = MultiAnswerGroupSchema.safeParse(raw)
             if (group.success) {
-              this.groups.push(group.data)
+              loaded.push(group.data)
             }
           }
         } catch (error) {
@@ -76,7 +93,13 @@ export class BotMultiAnswerStore {
         }
       }
     }
-    return this.groups
+    this.groups = [...loaded, ...(this.groups ?? [])]
+    this.readOnlyIds = null
+    this.onChange(new Set(this.groups.flatMap((group) => [...this.sessionIdsOf(group)])))
+  }
+
+  private all(): MultiAnswerGroup[] {
+    return (this.groups ??= [])
   }
 
   list(botId: string): MultiAnswerGroup[] {

@@ -4,6 +4,7 @@ import { BotMultiAnswerStore } from './bot-multi-answer-store'
 import type { MultiAnswerGroup } from '../../shared/bots/bot-multi-answer'
 
 const io = () => ({ read: () => null, write: async () => {} })
+const asyncIo = () => ({ read: async () => null, write: async () => {} })
 const answer = (agent: string, sessionId: string) => ({
   agent,
   sessionId,
@@ -23,7 +24,7 @@ const group: MultiAnswerGroup = {
 
 describe('multi-AI answer sessions are held to reads', () => {
   it('every look-around guard sees them until one is picked, and never the picked one after', () => {
-    const answers = new BotMultiAnswerStore(io())
+    const answers = new BotMultiAnswerStore(asyncIo())
     const look = new BotLookAroundStore(io(), () => {})
     look.adoptReadOnlySessions((id) => answers.botOfSession(id))
     answers.add(group)

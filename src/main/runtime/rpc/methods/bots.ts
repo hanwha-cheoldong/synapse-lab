@@ -1,4 +1,6 @@
 import { SHARE_BY_BOT, SHARE_SCOPED } from '../../../../shared/bots/bot-share-rpc-methods'
+import type { BotRosterEntry } from '../../../../shared/bot-roster'
+import { yieldToEventLoop } from '../../../../shared/concurrency/event-loop-yield'
 import {
   BotActivityRead,
   BotAvatarRead,
@@ -6,7 +8,6 @@ import {
   BotChatReset,
   BotDelete,
   BotRoster,
-  BotSessionStart,
   BotSkillProjectsScan,
   BotUpdate,
   type BotChatResetParams
@@ -16,17 +17,17 @@ import {
   BotSlackIconWanted
 } from '../../../../shared/rpc-contract/bot-avatar-params'
 import { readSharedBotActivity } from '../../../bots/bot-activity-host'
-import { runtimeBotChats, startBotSession, botOnAgent } from '../../../bots/bot-chat-session'
-import { showBotSessionTab } from '../../../bots/bot-session-tab-show'
+import { runtimeBotChats } from '../../../bots/bot-chat-session'
 import { readPairedBotRosters, withPairedBotRosters } from '../../../bots/paired-bot-rosters'
 import { connectedClientRosters } from '../../orchestration/federation/client-asks/client-ask-listeners'
 import { clientAskCallerBotId } from '../../orchestration/federation/client-asks/client-ask-root-session'
 import { botOfSession } from '../../../bots/bot-session-tabs'
-import { openEmptyBotChat, runtimeBotChatTreeHost } from '../../../bots/bot-chat-tree-host'
 import { BOT_CREATE_METHOD } from './bots-create'
 import { updateBot } from './bots-update'
-import { BOT_AGENT_CHOICES_METHOD, hostOffersNewChatAgent } from './bots-agent-choices'
-import { BOT_CHATS_METHODS, botChatsSummary, readBotChats } from './bots-chats'
+import { BOT_AGENT_CHOICES_METHOD } from './bots-agent-choices'
+import { BOT_SESSION_START_METHOD } from './bots-session-start'
+import { BOT_CHATS_METHODS, botChatsSummary, readBotChatsNow } from './bots-chats'
+import { BOT_ASKS_METHOD } from './bots-asks'
 import { BOT_CHAT_TREE_METHODS } from './bots-chat-tree'
 import { BOT_MEMORY_METHODS } from './bots-memory'
 import { BOT_KICKOFF_METHODS } from './bots-kickoff'
@@ -40,13 +41,12 @@ import { botOwnSkillsView } from '../../../bots/bot-own-skills'
 import { readBotGlobalSkillsView } from '../../../bots/bot-global-skills'
 import { measureBotFixedContext } from '../../../bots/bot-context-measurement'
 import { botHomeFolder } from '../../../bots/bot-home'
+import { itemsSeenForViewer, itemsViewerOf } from './bots-items-owner-person'
 import { listedBotsFacts, listedNeedsYouFacts, needsLegacyBotCounts } from './bots-list-facts'
 import { listingAfterTemplateNameMigration } from '../../../bots/bot-template-name-migration'
 import { normalizeBotSidebarView } from '../../../../shared/bots/bot-sidebar-view'
-import { OWNER_ACTS_FOR } from '../../../../shared/bots/bot-acts-for'
 import { orcaSignInServer } from '../../../bots/orca-sign-in-server'
-import { botShareScopeOf, emptyChatReusableBy } from '../../../bots/team-share/bot-share-chats'
-import { startBotShareSession } from '../../../bots/team-share/bot-share-session-start'
+import { botShareScopeOf } from '../../../bots/team-share/bot-share-chats'
 import { botShareScopedView } from '../../../bots/team-share/bot-share-scoped-view'
 
 /** New Home Chat: from Orca, a script, or the bot's own Home Chat, whatever started its turn. */
@@ -97,6 +97,7 @@ export const BOT_METHODS = [
           ...(await listedNeedsYouFacts(context.runtime, { legacy, teammate: scope }))
         }
       }
+      const viewer = itemsViewerOf(context)
       const webhooks = context.runtime.getWebhooks()
       const signInServer = orcaSignInServer(context.runtime)
       return {
@@ -104,6 +105,7 @@ export const BOT_METHODS = [
         // An empty map, not an absent one, says this host keeps item marks: clients tell it from an older host.
         bots: listing.bots.map((bot) => ({
           ...bot,
+          itemsSeen: itemsSeenForViewer(viewer, bot),
           itemActivityMarks: bot.itemActivityMarks ?? {}
         })),
         // The host's Bot options, so a phone lists its bots as this sidebar does.
@@ -143,21 +145,29 @@ export const BOT_METHODS = [
               return rosters
             })
           : null
-      const own = await Promise.all(
-        (await runtime.bots.roster()).map(async (rosterEntry) => {
-          const bot = records.find((record) => record.id === rosterEntry.id)
+      const roster = await runtime.bots.roster()
+      if (
+        !params.withoutChats &&
+        roster.some((rosterEntry) => records.some((record) => record.id === rosterEntry.id))
+      ) {
+        await runtime.ensureStructuredAgentSessionHost().catch(() => undefined)
+      }
+      const own: BotRosterEntry[] = []
+      for (const rosterEntry of roster) {
+        const bot = records.find((record) => record.id === rosterEntry.id)
+        let chats: BotRosterEntry['chats'] | null = null
+        if (bot && !params.withoutChats) {
+          await yieldToEventLoop()
           // Unreadable chats leave the list printing, without that line.
-          const chats =
-            bot && !params.withoutChats
-              ? await Promise.resolve()
-                  .then(() => readBotChats(runtime, bot, caller ? (sid ?? null) : null))
-                  .then(botChatsSummary)
-                  .catch(() => null)
-              : null
-          const entry = chats ? { ...rosterEntry, chats } : rosterEntry
-          return entry.id === caller?.id ? { ...entry, self: true as const } : entry
-        })
-      )
+          try {
+            chats = botChatsSummary(readBotChatsNow(runtime, bot, caller ? (sid ?? null) : null))
+          } catch {
+            chats = null
+          }
+        }
+        const entry = chats ? { ...rosterEntry, chats } : rosterEntry
+        own.push(entry.id === caller?.id ? { ...entry, self: true as const } : entry)
+      }
       const listed = paired ? withPairedBotRosters(own, await paired) : { bots: own }
       // Computers paired to this one, connected now, and the bots each lets this Orca's agents ask:
       // only for this host's own callers, so a paired computer reading it never lists itself.
@@ -169,6 +179,7 @@ export const BOT_METHODS = [
   BOT_CREATE_METHOD,
   BOT_AGENT_CHOICES_METHOD,
   ...BOT_CHATS_METHODS,
+  BOT_ASKS_METHOD,
   ...BOT_CHAT_TREE_METHODS,
   ...BOT_MEMORY_METHODS,
   defineMethod({
@@ -273,49 +284,5 @@ export const BOT_METHODS = [
     params: BotChatReset,
     handler: newHomeChat
   }),
-  defineMethod({
-    // A new conversation beside the Chat, started the way the bot's thread sessions are.
-    name: 'bots.session.start',
-    permission: 'workspace',
-    share: SHARE_BY_BOT,
-    params: BotSessionStart,
-    handler: async (params, context) => {
-      const { runtime } = context
-      runtime.bots.assertEnabled()
-      const bot = runtime.bots.list().find((entry) => entry.id === params.botId)
-      if (!bot) {
-        throw new Error('bot_not_found')
-      }
-      const onAgent = botOnAgent(bot, params.agent)
-      const share = botShareScopeOf(context)
-      if (share) {
-        // A teammate picks from the agents the owner's + menu offers, and no other.
-        if (
-          onAgent.agent !== bot.agent &&
-          !(await hostOffersNewChatAgent(runtime, onAgent.agent))
-        ) {
-          throw new Error('agent_not_offered')
-        }
-        return { sessionId: await startBotShareSession(runtime, onAgent, share, params.newChatId) }
-      }
-      // Like a blank page: an empty chat already open is the new chat, not one more.
-      const empty = await openEmptyBotChat(
-        runtimeBotChatTreeHost(runtime),
-        onAgent,
-        emptyChatReusableBy(runtime, null)
-      ).catch((error: unknown) => {
-        console.error('[bots] failed to look for an empty chat to reuse:', error)
-        return null
-      })
-      // The owner's own chat, as Home Chat is: recorded so a /clear never leaves it unattributed.
-      const actsFor = { actsFor: [...OWNER_ACTS_FOR] }
-      if (empty === null) {
-        return { sessionId: await startBotSession(runtime, onAgent, { actsFor }) }
-      }
-      await showBotSessionTab(runtime, onAgent, empty).catch((error: unknown) =>
-        console.error('[bots] reused chat tab was not opened:', error)
-      )
-      return { sessionId: empty }
-    }
-  })
+  BOT_SESSION_START_METHOD
 ]

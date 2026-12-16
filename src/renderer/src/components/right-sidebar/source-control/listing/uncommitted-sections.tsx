@@ -89,7 +89,8 @@ export function SourceControlUncommittedSections(props: {
   handleAddToGitignore: (relativePath: string, isDirectory: boolean) => Promise<void>
   handleUnstage: (path: string, oldPath?: string) => Promise<void>
   requestDiscardEntry: (entry: GitStatusEntry) => void
-  diffCommentCountByPath: Map<string, number>
+  getDiffCommentCount: (path: string) => number
+  workingTreeAbsentPaths: ReadonlySet<string>
 }): React.JSX.Element {
   const embedded = useSourceControlScope() !== null
   const t = useTranslate()
@@ -213,7 +214,8 @@ export function SourceControlUncommittedSections(props: {
                   handleAddToGitignore={props.handleAddToGitignore}
                   handleUnstage={props.handleUnstage}
                   requestDiscardEntry={props.requestDiscardEntry}
-                  diffCommentCountByPath={props.diffCommentCountByPath}
+                  getDiffCommentCount={props.getDiffCommentCount}
+                  workingTreeAbsentPaths={props.workingTreeAbsentPaths}
                 />
               </div>
             )}

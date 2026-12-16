@@ -1,3 +1,5 @@
+import { isMainWindow } from '@/lib/workspace/ownership/window-ownership-client'
+import { routeAppViewToMainWindow } from '@/lib/workspace/ownership/route-app-view-to-main-window'
 import type { UISlice, UISliceGet, UISliceSet } from './ui-slice-contract'
 import { rewindHistoryIndexPastView } from './workspace-navigation-history'
 import { isAutomationsHistoryEntry } from './automations-page-location'
@@ -8,6 +10,10 @@ import { isMobileUiEnabled } from '../../../../../shared/feature-gates/mobile-ui
 export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<UISlice> {
   return {
     openActivityPage: () => {
+      if (!isMainWindow()) {
+        routeAppViewToMainWindow({ view: 'activity' })
+        return
+      }
       set((state) => ({
         activeView: 'activity',
         previousViewBeforeActivity:
@@ -42,6 +48,10 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
     automationsPageFocusTitleOnOpen: false,
     setAutomationsPageFocusTitleOnOpen: (value) => set({ automationsPageFocusTitleOnOpen: value }),
     openAutomationsPage: () => {
+      if (!isMainWindow()) {
+        routeAppViewToMainWindow({ view: 'automations' })
+        return
+      }
       const state = get()
       // Why: an open page already recorded its sub-page; a second sentinel would be a dead Back step.
       if (
@@ -90,6 +100,10 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
         activeView: state.previousViewBeforeSpace
       })),
     openSkillsPage: () => {
+      if (!isMainWindow()) {
+        routeAppViewToMainWindow({ view: 'skills' })
+        return
+      }
       get().recordViewVisit('skills')
       set((state) => ({
         activeView: 'skills',
@@ -134,6 +148,10 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
       if (!isSynapseCloudUiEnabled('artifactSharing')) {
         return
       }
+      if (!isMainWindow()) {
+        routeAppViewToMainWindow({ view: 'artifacts' })
+        return
+      }
       get().recordViewVisit('artifacts')
       set((state) => ({
         activeView: 'artifacts',
@@ -150,6 +168,10 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
       if (!isMobileUiEnabled()) {
         return
       }
+      if (!isMainWindow()) {
+        routeAppViewToMainWindow({ view: 'mobile' })
+        return
+      }
       set((state) => ({
         activeView: 'mobile',
         previousViewBeforeMobile:
@@ -160,12 +182,17 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
       set((state) => ({
         activeView: state.previousViewBeforeMobile
       })),
-    openPluginsPage: () =>
+    openPluginsPage: () => {
+      if (!isMainWindow()) {
+        routeAppViewToMainWindow({ view: 'plugins' })
+        return
+      }
       set((state) => ({
         activeView: 'plugins',
         previousViewBeforePlugins:
           state.activeView === 'plugins' ? state.previousViewBeforePlugins : state.activeView
-      })),
+      }))
+    },
     closePluginsPage: () =>
       set((state) => ({
         activeView: state.previousViewBeforePlugins

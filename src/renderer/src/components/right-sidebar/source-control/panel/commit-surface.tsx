@@ -1,3 +1,4 @@
+import { useStore } from 'zustand'
 import { githubCreationImageUploadAddress } from '@/components/github/github-creation-image-upload-address'
 import { CreateHostedReviewComposer } from '../../hosted-review/creation/CreateHostedReviewComposer'
 import { CommitArea } from '../commit/commit-area'
@@ -21,7 +22,6 @@ export function SourceControlCommitSurface({
     branchName,
     commitError,
     commitFailureRecoveryPrompt,
-    commitMessage,
     createPrIntentNotice,
     directCreatePrAction,
     dropdownItems,
@@ -79,8 +79,10 @@ export function SourceControlCommitSurface({
     stackParentReview,
     stageCompletionSeq,
     unresolvedConflicts,
-    updateCommitDraft
+    updateCommitDraft,
+    operationView
   } = model
+  const commitMessage = useStore(operationView, (s) => s.draft)
 
   if (directCreatePrAction) {
     return (
