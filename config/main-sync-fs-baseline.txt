@@ -27,6 +27,7 @@
 1 src/main/automations/external-managers/external-manager-discovery.ts
 2 src/main/bots/bot-access-request-watch.ts
 1 src/main/bots/bot-look-around-store.ts
+1 src/main/bots/bot-multi-answer-store.ts
 3 src/main/bots/bot-tool-credentials.ts
 1 src/main/bots/bot-tool-secret-scrub.ts
 1 src/main/bots/bot-tools-claude-sign-in-folder.ts # claudeSignInFolder moved from bot-tools-host.ts

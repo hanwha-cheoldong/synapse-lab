@@ -33577,6 +33577,47 @@
         "reports": "Reports",
         "automations": "Automations to set up once my owner agrees"
       }
+    },
+    "multiAnswer": {
+      "turnOn": "Ask several AIs",
+      "turnOff": "Turn off asking several AIs",
+      "send": "Ask",
+      "placeholder": "Ask a question to several AIs at once",
+      "pickFirst": "Pick an answer to continue",
+      "needTwo": "Pick at least {{count}} AIs. To ask just one, turn this off and use the usual message box.",
+      "maxReason": "You can pick up to {{count}} AIs.",
+      "unsupportedReason": "Read-only can’t be guaranteed for this AI, so it can’t be used to compare.",
+      "unavailableReason": "This AI isn’t ready: it needs to be installed and signed in.",
+      "readOnlyNote": "While comparing, each AI only reads and searches. Nothing in your folder changes.",
+      "editNote": "You can keep going and make changes after you pick an answer.",
+      "cancel": "Cancel comparison",
+      "stop": "Stop",
+      "retry": "Try again",
+      "pick": "Continue with this answer",
+      "picked": "Continuing with this answer",
+      "defaultModel": "Default model",
+      "waiting": "Waiting for the first words…",
+      "blocked": "Read-only: {{count}} attempt to change something was blocked.",
+      "foldedSummary": "Compared {{count}} AIs · continued with {{agent}}",
+      "foldedAnswer": "Answer from {{agent}} (not used)",
+      "failed": "Could not do that. Try again.",
+      "reason": {
+        "notLoggedIn": "This AI is not signed in. Sign in from its CLI, then try again.",
+        "usageLimited": "This AI has run out of credit or hit its usage limit. Try again later or use another AI.",
+        "timedOut": "This AI took too long to answer, so it was stopped.",
+        "unavailable": "This AI could not be started. Check that it is installed and signed in.",
+        "unknown": "This AI failed with an unexpected error.",
+        "details": "Technical details"
+      },
+      "status": {
+        "running": "Answering",
+        "done": "Done",
+        "failed": "Failed",
+        "stopped": "Stopped",
+        "interrupted": "Interrupted",
+        "loginNeeded": "Sign-in needed",
+        "usageLimited": "Usage limit reached"
+      }
     }
   },
   "plugins": {

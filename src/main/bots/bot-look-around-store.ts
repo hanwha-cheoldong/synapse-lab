@@ -131,9 +131,16 @@ export class BotLookAroundStore {
     return this.all().get(botId) ?? EMPTY_BOT_LOOK
   }
 
+  private extraReadOnly: ((sessionId: string) => string | null) | null = null
+
+  /** Holds more sessions to a look's reads (multi-AI answers), so every read-only guard covers them. */
+  adoptReadOnlySessions(owner: (sessionId: string) => string | null): void {
+    this.extraReadOnly = owner
+  }
+
   /** The bot whose look-around run this session is; null for any other session. */
   botOfLook(sessionId: string): string | null {
-    return this.owners().look.get(sessionId) ?? null
+    return this.owners().look.get(sessionId) ?? this.extraReadOnly?.(sessionId) ?? null
   }
 
   /** The bot whose Tidy-up run this session is; null for any other session. */

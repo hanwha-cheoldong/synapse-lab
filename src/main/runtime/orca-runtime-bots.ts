@@ -14,6 +14,11 @@ import {
   lookAroundFileIo,
   lookAroundStoreFile
 } from '../bots/bot-look-around-store'
+import {
+  BotMultiAnswerStore,
+  multiAnswerFileIo,
+  multiAnswerStoreFile
+} from '../bots/bot-multi-answer-store'
 import { botsRootFolder, localBotHomeFilesystem } from '../bots/bot-home'
 import { journaledItemsNotice } from '../bots/bot-memory-journal-runtime'
 import { hostSalvageStore } from '../bots/bot-memory-salvage-store'
@@ -175,6 +180,19 @@ export abstract class OrcaRuntimeWithBots extends OrcaRuntimeWithBotTeamShare {
       this.botChangeNotices.changed({ kinds: ['lookAround', 'chats'] })
     }
   )
+
+  /** Each bot's multi-AI answer groups; their conversations only read, like a look's. */
+  readonly multiAnswer = new BotMultiAnswerStore(
+    multiAnswerFileIo(() => multiAnswerStoreFile(getProfileUserDataPath())),
+    (sessions) => {
+      this.botChatTreeIndex?.lookAroundChanged(sessions)
+      this.botChangeNotices.changed({ kinds: ['chats'] })
+    }
+  )
+
+  protected readonly multiAnswerHeldToReads = (() => {
+    this.lookAround.adoptReadOnlySessions((sessionId) => this.multiAnswer.botOfSession(sessionId))
+  })()
 
   /** Each pane's Dispatch, as worktree ps reads it, for bot Activity. */
   agentOrchestrationByPaneKey(): Record<string, AgentStatusOrchestrationContext> | undefined {

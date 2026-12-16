@@ -268,6 +268,12 @@ import {
   BotUpNextSeen
 } from './bots-look-around-params'
 import {
+  BotMultiAnswerAct,
+  BotMultiAnswerCancel,
+  BotMultiAnswerStart,
+  BotMultiAnswerState
+} from './bots-multi-answer-params'
+import {
   BotActivityRead,
   BotChat,
   BotChatAdoptContinuedHome,
@@ -1517,6 +1523,12 @@ export const RPC_PARAMS_BY_METHOD = {
   'bots.memory.forget': BotMemoryForget,
   'bots.memory.history': BotChat,
   'bots.memory.undo': BotMemoryUndo,
+  'bots.multiAnswer.cancel': BotMultiAnswerCancel,
+  'bots.multiAnswer.pick': BotMultiAnswerAct,
+  'bots.multiAnswer.retry': BotMultiAnswerAct,
+  'bots.multiAnswer.start': BotMultiAnswerStart,
+  'bots.multiAnswer.state': BotMultiAnswerState,
+  'bots.multiAnswer.stop': BotMultiAnswerAct,
   'bots.offer.abandon': BotRemoteOfferReservation,
   'bots.offer.answer': BotOfferAnswerParams,
   'bots.offer.create': BotRemoteOfferSubmit,
