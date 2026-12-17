@@ -1,3 +1,4 @@
+import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import type { TerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-types'
 import type { TerminalAgent } from '../../../../../shared/agent-status/identity/terminal-agent'
 import type { TabDragItemData } from '../../tab-group/drag/tab-drag-data'
@@ -50,6 +51,8 @@ export type SortableTabProps = {
   closable?: boolean
   /** False for a bot's side chats: only its Home holds the left. A pinned one can still be unpinned. */
   canPin?: boolean
+  /** The host owning this chat tab's chat, for Delete chat; hidden on a tab that cannot close (a live Home). */
+  chatHostId?: ExecutionHostId
   /** A bot's Home: marked so it reads as the one chat that stays first. */
   isBotHome?: boolean
   /** False for a bot's chats, which stay native chats. */
