@@ -47,7 +47,9 @@ jobs:
       orcad_browser: ${{ steps.readiness.outputs.reused != 'true' && steps.filter.outputs.orcad_browser }}
       cross-version-wire: ${{ steps.readiness.outputs.reused != 'true' && steps.filter.outputs.cross-version-wire }}
       managed_hook_node18: ${{ steps.readiness.outputs.reused != 'true' && steps.filter.outputs.managed_hook_node18 }}
-      package: ${{ steps.readiness.outputs.reused != 'true' && steps.filter.outputs.package }}
+      # Linux packaging is off in CI by owner decision; restore the expression below to re-enable it.
+      # package: ${{ steps.readiness.outputs.reused != 'true' && steps.filter.outputs.package }}
+      package: 'false'
       package_windows: ${{ steps.readiness.outputs.reused != 'true' && steps.filter.outputs.package_windows }}
       package_windows_tests: ${{ steps.readiness.outputs.reused != 'true' && steps.filter.outputs.package_windows_tests }}
       dependency_isolation: ${{ steps.readiness.outputs.reused != 'true' && steps.filter.outputs.dependency_isolation }}

@@ -198,3 +198,17 @@ describe('bot template owner-question relay rules', () => {
     }
   })
 })
+
+describe('screen text language rules', () => {
+  it.each(DEV_TEMPLATE_IDS)('%s SOUL requires English and Korean checks with screenshots', (id) => {
+    const soul = templateProposalSoul('Test Bot', { purpose: 'Test purpose' }, id)
+    expect(soul).toContain('support English and Korean by default')
+    expect(soul).toContain('never report done with a screenshot of only one language')
+  })
+
+  it('product-planning SOUL puts English and Korean screenshots in acceptance criteria', () => {
+    const soul = templateProposalSoul('Test Bot', { purpose: 'Test purpose' }, 'product-planning')
+    expect(soul).toContain('put English and Korean support in its default acceptance criteria')
+    expect(soul).toContain('screenshots showing the real screen in Korean and in English')
+  })
+})
