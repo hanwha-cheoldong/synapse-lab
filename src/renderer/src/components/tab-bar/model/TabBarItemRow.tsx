@@ -283,6 +283,7 @@ function TabBarItemRow({
         closable={!isBotChat}
         canPin={!ruledSideChat}
         isBotHome={ruledHome}
+        chatHostId={bot?.hostId ?? chatTab.executionHostId ?? LOCAL_EXECUTION_HOST_ID}
         canContinueInTerminal={bot === null}
         completionBot={bot}
         identityIcon={
