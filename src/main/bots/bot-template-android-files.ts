@@ -1,6 +1,9 @@
 // Root home files seeded for the android-dev template:
 // SOUL.md guardrails, MEMORY.md index (list lines only so tidy-up can parse it), and AUTOMATIONS.md.
-import { DEV_SCREENSHOT_RULE } from '../../shared/bots/screenshot-evidence-rules'
+import {
+  DEV_SCREENSHOT_RULE,
+  DEV_SCREEN_TEXT_LANGUAGE_RULE
+} from '../../shared/bots/screenshot-evidence-rules'
 import { DEV_PLANNING_CHAT_ROUTING_RULE } from '../../shared/bots/planning-bot-chat-routing-rules'
 
 export const ANDROID_DEV_DO_RULES: readonly string[] = [
@@ -13,6 +16,7 @@ export const ANDROID_DEV_DO_RULES: readonly string[] = [
   '- On an implementation request (`--type handoff`), implement and verify, then reply with the `android-planner` Completion Report format. If the same `[AND-xx]` ID and contract version arrives again, do not start duplicate work — reply with the existing progress or completion status.',
   '- When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (`제품 기획` is only the default name), then wait for its answer on that part; make technical decisions that do not need owner input yourself. Contact the planning bot in this order: (1) to answer a message it sent, use `orca orchestration reply --id <msg>` (no address needed); (2) for a new contact, use the `bot:<id>` address the planning bot wrote in the delegation body, via `orca orchestration send --to "bot:<planning bot name or id>" --type question`; (3) if neither exists, find the planning bot from the "For:" description in `orca bot list`, and ask the owner if several match or it is unclear.',
   DEV_SCREENSHOT_RULE,
+  DEV_SCREEN_TEXT_LANGUAGE_RULE,
   DEV_PLANNING_CHAT_ROUTING_RULE
 ]
 
