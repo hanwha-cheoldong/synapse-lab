@@ -350,6 +350,45 @@
       "tests": ["src/shared/markdown-translate/markdown-translate.test.ts"]
     },
     {
+      "id": "A14",
+      "area": "A",
+      "title": "봇 채팅 여러 AI 동시 답변 비교",
+      "issues": [277],
+      "prs": [],
+      "files": [
+        "src/shared/bots/bot-multi-answer.ts",
+        "src/main/bots/bot-multi-answer-runner.ts",
+        "src/main/bots/bot-multi-answer-store.ts",
+        "src/main/bots/bot-look-around-store.ts",
+        "src/renderer/src/components/bots/multi-answer/BotMultiAnswerSurface.tsx",
+        "src/renderer/src/components/native-chat/pane/dock/NativeChatStructuredDockFooter.tsx"
+      ],
+      "checks": [
+        { "type": "file-exists", "file": "src/main/bots/bot-multi-answer-runner.ts" },
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/bots/multi-answer/BotMultiAnswerSurface.tsx"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-look-around-store.ts",
+          "text": "adoptReadOnlySessions"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/native-chat/pane/dock/NativeChatStructuredDockFooter.tsx",
+          "text": "<BotMultiAnswerSurface"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/ko.json",
+          "path": "bots.multiAnswer.turnOn",
+          "value": "여러 AI에 묻기"
+        }
+      ],
+      "tests": ["src/main/bots/bot-multi-answer-store.test.ts"]
+    },
+    {
       "id": "B1",
       "area": "B",
       "title": "아이콘·로고 교체",
