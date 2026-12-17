@@ -17,6 +17,7 @@ import type { BotShareDevice } from '../../runtime/rpc/server/pairing/bot-share-
 import type * as BotToolsHost from '../bot-tools-host'
 import type * as BotToolsFile from '../bot-tools-file'
 import * as setupHomes from '../../composio/composio-setup-homes'
+import type * as ComposioKeyStore from '../../composio/composio-key-store'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -65,6 +66,10 @@ vi.mock('../bot-tools-host', async (importOriginal) => ({
 vi.mock('../bot-tools-file', async (importOriginal) => ({
   ...(await importOriginal<typeof BotToolsFile>()),
   readBotToolServers: vi.fn(async () => [])
+}))
+vi.mock('../../composio/composio-key-store', async (importOriginal) => ({
+  ...(await importOriginal<typeof ComposioKeyStore>()),
+  readComposioKey: vi.fn(async () => null)
 }))
 
 const AGENT: Bot = makeTestBot({
@@ -443,4 +448,27 @@ it('holds a teammate’s Slack member lookup to the shared agent’s own Slack w
       await refusalOf('bots.slack.members', { botId: AGENT.id, teamId, query: 'a' })
     ).toBeNull()
   }
+})
+
+it('refuses a teammate’s bots.update changes to Who can ask removals, mirrors, or connector bindings', async () => {
+  const updateSpy = vi.spyOn(runtime.bots, 'update')
+  const forbidden: Record<string, unknown>[] = [
+    { removeMember: { id: 'U1', source: 'slack' } },
+    { removeMembers: [{ id: 'U1', source: 'slack' }] },
+    { slackMirror: true },
+    { telegramMirror: true },
+    { slack: { appId: 'A1', teamId: 'T-OTHER' } },
+    { slackApps: [{ appId: 'A1', teamId: 'T-OTHER' }] },
+    { linear: { workspaceId: 'W-OTHER', workspaceName: 'Other' } },
+    { linearWorkspaces: [{ workspaceId: 'W-OTHER', workspaceName: 'Other' }] },
+    { github: { removedInstallationIds: [] } },
+    { discordServers: [{ guildId: '123456789012345678', guildName: 'Other' }] },
+    { larkApps: [{ appId: 'L1', region: 'lark' }] }
+  ]
+  for (const updates of forbidden) {
+    await expect(call(TEAMMATE, 'bots.update', { botId: AGENT.id, updates })).rejects.toThrow(
+      /Only (?:the|your) owner/
+    )
+  }
+  expect(updateSpy).not.toHaveBeenCalled()
 })

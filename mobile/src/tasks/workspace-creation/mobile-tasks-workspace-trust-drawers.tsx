@@ -142,7 +142,7 @@ export function renderMobileTasksSetupTrustDrawer(model: ConnectionPresentationM
           <View style={styles.setupPromptBox}>
             <View style={styles.detailSectionHeader}>
               <Text style={styles.detailSectionTitle}>
-                {setupSourceLabel(setupPrompt.source, setupPrompt.configFileName)}
+                {setupSourceLabel(setupPrompt.source, setupPrompt.configFileName, t)}
               </Text>
             </View>
             <Text style={styles.setupPromptCommand}>{setupPrompt.command}</Text>

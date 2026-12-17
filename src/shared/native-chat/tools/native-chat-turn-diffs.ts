@@ -54,7 +54,9 @@ export function nativeChatTurnDiffs(
   turnKeys: readonly (string | undefined)[],
   subagentSectionsOf?: ReadonlyMap<string, readonly string[]>,
   /** A turn only partly loaded, whose totals would read as the whole turn's. */
-  partialTurnKey?: string
+  partialTurnKey?: string,
+  /** One key per file however an edit spells its path (relative or absolute); the raw path without it. */
+  fileKey: (path: string) => string = (path) => path
 ): Map<string, NativeChatTurnDiff> {
   const turns = new Map<string, Map<string, NativeChatTurnDiffFile>>()
   let editOrder = 0
@@ -71,11 +73,12 @@ export function nativeChatTurnDiffs(
         turns.set(turnKey, files)
       }
       for (const [fileIndex, file] of edit.files.entries()) {
-        const previous = files.get(file.path)
-        const renamed =
-          file.oldPath && file.oldPath !== file.path ? files.get(file.oldPath) : undefined
+        const key = fileKey(file.path)
+        const oldKey = file.oldPath ? fileKey(file.oldPath) : key
+        const previous = files.get(key)
+        const renamed = oldKey !== key ? files.get(oldKey) : undefined
         if (renamed) {
-          files.delete(renamed.path)
+          files.delete(oldKey)
         }
         const target: NativeChatDiffTarget = {
           messageId: message.id,
@@ -107,7 +110,7 @@ export function nativeChatTurnDiffs(
         entry.deleted = file.changeKind === 'deleted'
         entry.target = target
         entry.edits.push({ call, result: edit.result, fileIndex, target, order: editOrder++ })
-        files.set(file.path, entry)
+        files.set(key, entry)
       }
     }
   }
@@ -129,57 +132,6 @@ export function nativeChatTurnDiffs(
 
 export const NATIVE_CHAT_TURN_DIFF_FILE_LIMIT = 20
 
-/** Hide files deleted during the turn or no longer present on disk; omit empty turns. */
-export function filterNativeChatTurnDiff(
-  diff: NativeChatTurnDiff,
-  isFileVisible?: (path: string) => boolean
-): NativeChatTurnDiff | undefined {
-  let kept: NativeChatTurnDiffFile[] | null = null
-  for (let index = 0; index < diff.files.length; index += 1) {
-    const file = diff.files[index]!
-    const visible = !file.deleted && (isFileVisible ? isFileVisible(file.path) : true)
-    if (visible) {
-      kept?.push(file)
-    } else if (kept === null) {
-      kept = diff.files.slice(0, index)
-    }
-  }
-  if (kept === null) {
-    return diff
-  }
-  if (kept.length === 0) {
-    return undefined
-  }
-  const hasFileTruncation = diff.files.some((file) => file.truncated)
-  return {
-    files: kept,
-    added: kept.reduce((sum, file) => sum + file.added, 0),
-    removed: kept.reduce((sum, file) => sum + file.removed, 0),
-    truncated: (diff.truncated && !hasFileTruncation) || kept.some((file) => file.truncated)
-  }
-}
-
-export function filterNativeChatTurnDiffs(
-  diffs: ReadonlyMap<string, NativeChatTurnDiff>,
-  isFileVisible?: (path: string) => boolean
-): ReadonlyMap<string, NativeChatTurnDiff> {
-  if (diffs.size === 0) {
-    return diffs
-  }
-  let changed = false
-  const filtered = new Map<string, NativeChatTurnDiff>()
-  for (const [key, diff] of diffs) {
-    const next = filterNativeChatTurnDiff(diff, isFileVisible)
-    if (next !== diff) {
-      changed = true
-    }
-    if (next) {
-      filtered.set(key, next)
-    }
-  }
-  return changed ? filtered : diffs
-}
-
 /** Compare recorded inputs so unrelated streaming turns do not repaint existing outcome cards. */
 export function sameNativeChatTurnDiff(
   left: NativeChatTurnDiff | undefined,
@@ -200,7 +152,6 @@ export function sameNativeChatTurnDiff(
           file.added === other.added &&
           file.removed === other.removed &&
           file.truncated === other.truncated &&
-          file.deleted === other.deleted &&
           file.edits.length === other.edits.length &&
           file.edits.every((edit, editIndex) => {
             const candidate = other.edits[editIndex]!

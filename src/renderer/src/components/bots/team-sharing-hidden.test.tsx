@@ -150,7 +150,8 @@ it('hides Ask before removing access in Settings › Bots until team sharing is 
       </ConfirmationDialogProvider>
     </TooltipProvider>
   )
-  expect(screen.getByText('Ask before a new Home Chat')).toBeTruthy()
+  expect(screen.getByText('Enable CoBots')).toBeTruthy()
+  expect(screen.queryByText('Ask before a new Home Chat')).toBeNull()
   expect(screen.queryByText('Ask before removing access')).toBeNull()
 
   const sharing = await act(async () => offerTeamSharing())
@@ -268,19 +269,19 @@ it('keeps server-to-client messaging switches visible whether team sharing is of
   // Gate unknown / off: server-to-client messaging switch stays visible and interactive.
   expect(screen.getByText('Messages from other computers')).toBeTruthy()
   expect(
-    screen.getByRole('switch', { name: 'Let agents on Studio Mac message CoBots here' })
+    screen.getByRole('switch', { name: 'Always allow agents on Studio Mac to message CoBots here' })
   ).toBeTruthy()
 
   // Gate on: still visible.
   const sharing = await act(async () => offerTeamSharing())
   stopSharing = sharing.stop
   expect(
-    screen.getByRole('switch', { name: 'Let agents on Studio Mac message CoBots here' })
+    screen.getByRole('switch', { name: 'Always allow agents on Studio Mac to message CoBots here' })
   ).toBeTruthy()
 
   // Gate off: still visible.
   act(() => sharing.publish({ hosts: [], sharing: false, requests: [] }))
   expect(
-    screen.getByRole('switch', { name: 'Let agents on Studio Mac message CoBots here' })
+    screen.getByRole('switch', { name: 'Always allow agents on Studio Mac to message CoBots here' })
   ).toBeTruthy()
 })

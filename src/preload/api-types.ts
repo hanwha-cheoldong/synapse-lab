@@ -21,6 +21,7 @@ import type {
   RateLimitsApi
 } from './api/agent-usage/agent-usage-api'
 import type { AiVaultApi } from './api/ai-vault/ai-vault-api'
+import type { DesktopLoginApi } from './api/auth/desktop-login-api'
 import type { AppApi, E2EApi, PlatformApi } from './api/app-api'
 import type { AutomationsApi } from './api/automations/automation-api'
 import type { BrowserApi } from './api/browser/browser-api'
@@ -67,6 +68,7 @@ import type { RuntimeApi } from './api/runtime/runtime-api'
 import type { WslMoveApi } from './api/wsl/wsl-move-bridge'
 import type { WslDriveProjectApi } from './api/wsl/wsl-drive-project-bridge'
 import type { WslDriveUncConversionApi } from './api/wsl/wsl-drive-unc-conversion-bridge'
+import type { agentCliAutoUpdateApi } from './api/preferences/settings-bridge'
 import type { KeybindingsApi, SettingsApi } from './api/preferences/settings-api'
 import type { ShellApi } from './api/terminal/shell-api'
 import type { BotChangesApi } from './api/bot-changes-api'
@@ -76,6 +78,7 @@ import type { SlackHandOffApi } from './api/slack-hand-off-api'
 import type { SharedBotHostsApi } from './api/shared-bot-hosts-api'
 import type { AvatarGenerationApi } from '../shared/avatar-generation/avatar-generation-contract'
 import type { SpeechApi } from './api/speech/speech-api'
+import type { MarkdownTranslateApi } from './api/markdown-translate/markdown-translate-api'
 import type { SshApi } from './api/ssh/ssh-api'
 import type { PlainSshTerminalApi } from './api/terminal/plain-ssh-terminal-bridge'
 import type { LegacyRelayBridgeApi } from './api/mobile/legacy-relay-bridge-api'
@@ -89,6 +92,7 @@ import type { UiCommandEventApi } from './api/window-ui/ui-command-event-api'
 import type { HistorySwipeUiApi } from './api/window-ui/ui-history-swipe-api'
 import type { StartupDraftUiApi } from './api/window-ui/ui-startup-draft-api'
 import type { UiWindowApi } from './api/window-ui/ui-window-api'
+import type { WindowOwnershipApi } from './api/window-ui/ownership-api'
 import type { BotLinkEventApi } from './api/bot-link-event-api'
 import type { UpdaterApi } from './api/updater/updater-api'
 import type { WorkspaceCleanupApi, WorkspaceSpaceApi } from './api/workspaces/workspace-cleanup-api'
@@ -140,6 +144,7 @@ export type PreloadApi = {
   telemetryGetConsentState: TelemetryApi['telemetryGetConsentState']
   telemetryAssignBrowserExtensionsBanner: TelemetryApi['telemetryAssignBrowserExtensionsBanner']
   telemetryAcknowledgeBanner: TelemetryApi['telemetryAcknowledgeBanner']
+  agentCliAutoUpdate: typeof agentCliAutoUpdateApi
   settings: SettingsApi
   agentAwake: AgentAwakeApi
   localhostWorktreeLabels: LocalhostWorktreeLabelsApi
@@ -154,6 +159,7 @@ export type PreloadApi = {
   preflight: PreflightApi
   notifications: NotificationsApi
   onboarding: OnboardingApi
+  auth: DesktopLoginApi
   dashboard: DashboardApi
   terminalPreview: TerminalPreviewApi
   macosTccPrompts: MacosTccPromptsApi
@@ -214,6 +220,8 @@ export type PreloadApi = {
   legacyRelayBridge?: LegacyRelayBridgeApi
   /** Desktop only: heavy background work paused after repeated crashes. */
   backgroundWorker?: BackgroundWorkerApi
+  /** Desktop only: multi-window workspace ownership snapshot and cross-window selection. */
+  ownership?: WindowOwnershipApi
   automations: AutomationsApi
   wsl: RuntimeApi['wsl']
   wslMove: WslMoveApi
@@ -225,6 +233,7 @@ export type PreloadApi = {
   agentStatus: AgentStatusApi
   mobile: MobileApi
   speech: SpeechApi
+  markdownTranslate: MarkdownTranslateApi
 }
 
 declare global {

@@ -7,6 +7,7 @@ import {
 import { OrcaRuntimeService } from '../../orca-runtime'
 import type { AgentPromptActivity } from './agent-prompt-submission-verification'
 import type { RuntimeAgentPromptWriteOptions } from './agent-prompt-write-options'
+import { buildWindowsAntigravityPromptFilePointer } from './windows-antigravity-prompt-file'
 
 const PTY_ID = 'pty_resubmit'
 const HANDLE = 'term_resubmit'
@@ -172,7 +173,10 @@ describe('resubmitHeldAgentPrompt single-miss resilience and renderGate ordering
     expect(runtime.renderGateCalls).toHaveLength(1)
     // renderGate must see the rewritten short pointer, not the original 4,500-char prompt.
     expect(runtime.renderGateCalls[0].prompt).not.toBe(largeDesktopPrompt)
-    expect(runtime.renderGateCalls[0].prompt?.length).toBeLessThan(300)
+    expect(runtime.renderGateCalls[0].prompt).toBe(
+      buildWindowsAntigravityPromptFilePointer(pathMatch![1])
+    )
+    expect(runtime.renderGateCalls[0].prompt?.length).toBeLessThan(500)
     expect(runtime.renderGateCalls[0].pasteIngestMs).toBeLessThan(20)
   })
 })

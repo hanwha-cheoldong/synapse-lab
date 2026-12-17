@@ -64,22 +64,30 @@ describe('Kimi expired-session shared usage copy', () => {
     [
       'host',
       null,
+      'Kimi session expired — run kimi on the computer running Synapse Lab, then retry usage.',
       'Kimi session expired — run kimi on the computer running Orca, then retry usage.'
     ],
     [
       'wsl',
       'Ubuntu-24.04',
+      'Kimi session expired — run kimi inside WSL (Ubuntu-24.04), then retry usage.',
       'Kimi session expired — run kimi inside WSL (Ubuntu-24.04), then retry usage.'
     ],
     [
       'wsl',
       'Ubuntu (Work)',
+      'Kimi session expired — run kimi inside WSL (Ubuntu (Work)), then retry usage.',
       'Kimi session expired — run kimi inside WSL (Ubuntu (Work)), then retry usage.'
     ],
-    ['wsl', null, 'Kimi session expired — run kimi in the default WSL distro, then retry usage.']
+    [
+      'wsl',
+      null,
+      'Kimi session expired — run kimi in the default WSL distro, then retry usage.',
+      'Kimi session expired — run kimi in the default WSL distro, then retry usage.'
+    ]
   ] as const)(
     '%s %s: getProviderUsageErrorMessage and formatKimiSessionExpired keep the location',
-    async (runtime, wslDistro, english) => {
+    async (runtime, wslDistro, english, fallbackEnglish) => {
       const home: KimiHomeResolution = { runtime, wslDistro, path: kimiHome }
       const result = await fetchKimiRateLimits({ home })
       expect(fetchMock).not.toHaveBeenCalled()
@@ -89,13 +97,15 @@ describe('Kimi expired-session shared usage copy', () => {
       const fallbackOnly = await translatorFor({})
       const en = await translatorFor(readCatalog('en'))
       const zh = await translatorFor(readCatalog('en'), 'zh')
-      for (const t of [fallbackOnly, en]) {
-        expect(getProviderUsageErrorMessage(result, t)).toBe(english)
-        expect(formatKimiSessionExpired(result, t)).toBe(english)
-      }
+      expect(getProviderUsageErrorMessage(result, fallbackOnly)).toBe(fallbackEnglish)
+      expect(formatKimiSessionExpired(result, fallbackOnly)).toBe(fallbackEnglish)
+      expect(getProviderUsageErrorMessage(result, en)).toBe(english)
+      expect(formatKimiSessionExpired(result, en)).toBe(english)
       const localized = getProviderUsageErrorMessage(result, zh)
       expect(localized).toBe(formatKimiSessionExpired(result, zh))
-      expect(localized).not.toMatch(/running Orca|inside WSL|default distro|retry usage/)
+      expect(localized).not.toMatch(
+        /running (?:Orca|Synapse Lab)|inside WSL|default distro|retry usage/
+      )
       if (wslDistro) {
         expect(localized).toContain(wslDistro)
       }

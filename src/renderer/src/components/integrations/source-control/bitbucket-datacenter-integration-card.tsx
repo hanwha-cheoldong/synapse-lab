@@ -4,7 +4,7 @@ import type { BitbucketDataCenterConnectionStatus } from '../../../../../shared/
 import { Button } from '@/components/ui/button'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { readIpcErrorMessage } from '@/runtime/errors/ipc-error'
-import { useAppStore } from '@/store/index'
+import { appStoreActions } from '@/store/actions'
 import { UnsealedCredentialNotice } from '../../provider-accounts/UnsealedCredentialNotice'
 import {
   IntegrationCardDetails,
@@ -29,7 +29,7 @@ async function disconnectBitbucketDataCenterServer(
 
 export function BitbucketDataCenterIntegrationCard(): React.JSX.Element {
   const t = useTranslate()
-  const refreshPreflightStatus = useAppStore((s) => s.refreshPreflightStatus)
+  const refreshPreflightStatus = appStoreActions.refreshPreflightStatus
   const mountedRef = useMountedRef()
   const subordinateRowClass = useIntegrationSubordinateRowClass('flex items-center gap-3')
   const [connection, setConnection] = useState<BitbucketDataCenterConnectionStatus | null>(null)

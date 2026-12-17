@@ -1,4 +1,3 @@
-import { useMemo } from 'react'
 import { ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
@@ -9,7 +8,6 @@ import { warmNativeChatDiffCard } from './native-chat-diff-card-body-preload'
 import { NativeChatFileCard, nativeChatFileType } from '../../files/NativeChatFileCard'
 import { useNativeChatChangedFileOpen } from '../../files/use-native-chat-changed-file-open'
 import { useNativeChatFileOpen } from '../../links/actions/native-chat-link-click-context'
-import { useNativeChatFileLinkExists } from '../../links/actions/use-native-chat-file-link-existence'
 import { getRelativePathInsideRoot } from '@/lib/path'
 import { NativeChatExpandable } from '../../messages/disclosure/NativeChatExpandable'
 import {
@@ -18,9 +16,7 @@ import {
 } from '../../messages/disclosure/NativeChatCardHideButton'
 import { useNativeChatDisclosure } from '../../messages/disclosure/native-chat-disclosure-store'
 import { nativeChatEditFileBaseName } from '../../../../../../shared/native-chat/tools/native-chat-edit-model'
-import { nativeChatLiteralFilePathLink } from '../../../../../../shared/native-chat/file-access/native-chat-file-link-existence'
 import {
-  filterNativeChatTurnDiff,
   nativeChatTurnDiffEditFile,
   NATIVE_CHAT_TURN_DIFF_FILE_LIMIT,
   type NativeChatTurnDiff,
@@ -51,7 +47,8 @@ function TurnDiffFileRow({ file }: { file: NativeChatTurnDiffFile }): React.JSX.
   const name = nativeChatEditFileBaseName(file.path)
   const disclosureKey = `turn-diff:${file.edits[0]?.target.messageId}:${file.path}`
   const { open, setOpen } = useNativeChatDisclosure(disclosureKey, false)
-  const openAction = useNativeChatChangedFileOpen(file.path, true)
+  // Deleted by this turn: nothing to open, though the chevron still shows what it removed.
+  const openAction = useNativeChatChangedFileOpen(file.path, !file.deleted)
   const worktreePath = useNativeChatFileOpen()?.worktreePath ?? null
   // Agents often name files absolutely; the chat's own directory is noise in a narrow row.
   const shownPath = getRelativePathInsideRoot(file.path, worktreePath) ?? file.path
@@ -66,7 +63,12 @@ function TurnDiffFileRow({ file }: { file: NativeChatTurnDiffFile }): React.JSX.
           meta={
             <>
               <DiffLineCounts added={file.added} removed={file.removed} />
-              <span>{`· ${nativeChatFileType(file.path)}`}</span>
+              <span>
+                {'· '}
+                {file.deleted
+                  ? t('components.native-chat.turnDiff.deleted', 'Deleted')
+                  : nativeChatFileType(file.path)}
+              </span>
             </>
           }
           action={openAction}
@@ -98,27 +100,15 @@ export function NativeChatTurnDiffRollup({
   diff
 }: {
   diff: NativeChatTurnDiff
-}): React.JSX.Element | null {
+}): React.JSX.Element {
   const t = useTranslate()
-  const fileExists = useNativeChatFileLinkExists(diff.files.length > 0, false)
-  const visibleDiff = useMemo(
-    () =>
-      filterNativeChatTurnDiff(
-        diff,
-        fileExists ? (path) => fileExists(nativeChatLiteralFilePathLink(path)) : undefined
-      ),
-    [diff, fileExists]
-  )
   const { open: showAll, setOpen: setShowAll } = useNativeChatDisclosure(
     `turn-diff-files:${diff.files[0]?.edits[0]?.target.messageId}`,
     false
   )
-  if (!visibleDiff) {
-    return null
-  }
   const { visible: files, hiddenCount: remaining } = visibleWithOverflow(
-    visibleDiff.files,
-    showAll ? visibleDiff.files.length : NATIVE_CHAT_TURN_DIFF_FILE_LIMIT
+    diff.files,
+    showAll ? diff.files.length : NATIVE_CHAT_TURN_DIFF_FILE_LIMIT
   )
   return (
     <div
@@ -127,12 +117,12 @@ export function NativeChatTurnDiffRollup({
       <div className="flex min-w-0 items-center gap-1.5 px-1 pb-1">
         <span className="min-w-0 truncate">
           {t('components.native-chat.turnDiff.changedFiles', '{{count}} changed files', {
-            count: visibleDiff.files.length,
+            count: diff.files.length,
             defaultValue_one: '{{count}} changed file'
           })}
         </span>
-        <DiffLineCounts added={visibleDiff.added} removed={visibleDiff.removed} />
-        {visibleDiff.truncated ? (
+        <DiffLineCounts added={diff.added} removed={diff.removed} />
+        {diff.truncated ? (
           <span>{t('components.native-chat.turnDiff.partial', 'Partial diff')}</span>
         ) : null}
         <NativeChatCardHideButton

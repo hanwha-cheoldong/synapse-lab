@@ -21,14 +21,41 @@ function escapeRegExp(text) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
-// One `git grep` pattern for specifiers ending in a changed module's name (`dir` or `dir/index`).
-export function importerPattern(files) {
+// Split `git grep -E` patterns into bounded chunks so huge merges stay under OS/regex limits.
+const MAX_IMPORTER_PATTERN_CHARS = 8_000
+
+function formatImporterPattern(names) {
+  return `['"/](${names.join('|')})(\\.[cm]?[jt]sx?)?['"]`
+}
+
+export function importerPatterns(files, maxPatternChars = MAX_IMPORTER_PATTERN_CHARS) {
   const names = new Set()
   for (const file of files) {
     names.add(escapeRegExp(path.posix.basename(moduleKey(file))))
     names.add(escapeRegExp(path.posix.basename(file).replace(SCRIPT_EXTENSION, '')))
   }
-  return `['"/](${[...names].join('|')})(\\.[cm]?[jt]sx?)?['"]`
+  const chunks = []
+  let current = []
+  let length = 0
+  for (const name of names) {
+    const added = (current.length > 0 ? 1 : 0) + name.length
+    if (current.length > 0 && length + added > maxPatternChars) {
+      chunks.push(formatImporterPattern(current))
+      current = []
+      length = 0
+    }
+    current.push(name)
+    length += added
+  }
+  if (current.length > 0) {
+    chunks.push(formatImporterPattern(current))
+  }
+  return chunks
+}
+
+export function importerPattern(files) {
+  const [single] = importerPatterns(files, Number.POSITIVE_INFINITY)
+  return single ?? formatImporterPattern([])
 }
 
 function resolveSpecifier(testFile, specifier) {

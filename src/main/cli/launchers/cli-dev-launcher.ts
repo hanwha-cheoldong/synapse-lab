@@ -35,11 +35,25 @@ export async function ensureDevLauncher(args: {
   const content =
     args.platform === 'win32'
       ? buildWindowsDevLauncher(args.execPath, args.cliEntryPath, args.userDataPath)
-      : buildUnixCliLauncher(args.execPath, args.cliEntryPath, args.userDataPath)
+      : buildUnixCliLauncher(
+          args.execPath,
+          args.cliEntryPath,
+          args.userDataPath,
+          'electron',
+          launcherPath
+        )
   await replaceDevLauncher(launcherPath, content)
   if (args.commandName === DEV_COMMAND_NAME && args.platform !== 'win32') {
-    // Why: dev PTYs prepend this dir to PATH, so keep a local `orca` alias without claiming the global command.
-    await replaceDevLauncher(join(dirname(launcherPath), 'orca'), content)
+    const aliasPath = join(dirname(launcherPath), 'orca')
+    // Why: dev PTYs prepend this dir to PATH, so keep a local `orca` alias with its own pinned ORCA_CLI_COMMAND.
+    const aliasContent = buildUnixCliLauncher(
+      args.execPath,
+      args.cliEntryPath,
+      args.userDataPath,
+      'electron',
+      aliasPath
+    )
+    await replaceDevLauncher(aliasPath, aliasContent)
   }
   return launcherPath
 }
@@ -79,7 +93,8 @@ export function buildUnixCliLauncher(
   execPathValue: string,
   cliEntryPath: string,
   userDataPath: string,
-  runtime: 'electron' | 'node' | 'bun-compiled' | 'bun-aot' = 'electron'
+  runtime: 'electron' | 'node' | 'bun-compiled' | 'bun-aot' = 'electron',
+  launcherPath?: string
 ): string {
   if (runtime === 'bun-aot') {
     return `#!/usr/bin/env sh
@@ -100,11 +115,15 @@ unset BUN_OPTIONS NODE_OPTIONS NODE_REPL_EXTERNAL_MODULE ELECTRON_RUN_AS_NODE
 exec ${quotePosixShellDoubleQuotedApostrophe(execPathValue)}${bunSecurityFlags} ${quotePosixShellDoubleQuotedApostrophe(cliEntryPath)} "$@"
 `
   }
+  const cliCommandLine = launcherPath
+    ? `\nexport ORCA_CLI_COMMAND=${quotePosixShellDoubleQuotedApostrophe(launcherPath)}`
+    : ''
   return `#!/usr/bin/env bash
 set -euo pipefail
 ELECTRON=${quotePosixShellDoubleQuotedApostrophe(execPathValue)}
 CLI=${quotePosixShellDoubleQuotedApostrophe(cliEntryPath)}
 export ORCA_USER_DATA_PATH=${quotePosixShellDoubleQuotedApostrophe(userDataPath)}
+export ORCA_DEV_CLI_INVOCATION=1${cliCommandLine}
 if [ -z "\${ORCA_APP_EXECUTABLE:-}" ]; then
   export ORCA_APP_EXECUTABLE="$ELECTRON"
   export ORCA_APP_EXECUTABLE_NEEDS_APP_ROOT=1

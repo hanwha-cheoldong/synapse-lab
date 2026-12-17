@@ -40,12 +40,9 @@ import { ANTIGRAVITY_TRANSCRIPT_IMPORT } from './antigravity-transcript-import'
 import { reconcileAntigravityTranscriptHistory } from './antigravity-transcript-reconcile'
 import { ANTIGRAVITY_ACCOUNT_TYPE_UNSUPPORTED } from '../../shared/agent-accounts/antigravity/antigravity-launch-messages'
 import { agentSessionSetupFor } from '../../shared/agent-session/lifecycle/launch/agent-session-setup-commands'
-import {
-  antigravityTakesSystemPrompt,
-  deliverAntigravityInstructions
-} from '../acp/launch/acp-instructions'
+import { deliverAntigravityInstructions } from '../acp/launch/acp-instructions'
 import { ACP_CHAT_COMMAND_IGNORING_TERMINAL } from '../../shared/agent-launch/catalog/acp-chat-command-display'
-import { CHAT_REPLY_LANGUAGE_INSTRUCTION } from '../../shared/agent-session/chat-reply-language-instruction'
+import { antigravitySynapseLabSessionMeta } from './antigravity-orca-host-prompt'
 import { scrubAgyOrcaHomeEnvironment } from './antigravity-agy-orca-home-environment'
 import { ANTIGRAVITY_LAUNCH_GATE } from './antigravity-chat-account'
 import { AGY_HOST_SELECTION } from './agy-account-selection'
@@ -116,9 +113,10 @@ const ANTIGRAVITY_AGY_LAUNCH_SPEC = {
   agent: 'antigravity',
   command: ACP_CHAT_COMMAND_IGNORING_TERMINAL.antigravity.command,
   ignoreAgentCommandSetting: true,
-  args: ({ fullAccess }) => [
+  args: ({ fullAccess, additionalDirs = [] }) => [
     ...ACP_CHAT_COMMAND_IGNORING_TERMINAL.antigravity.args,
-    ...(fullAccess ? [AGY_SKIP_PERMISSIONS_FLAG] : [])
+    ...(fullAccess ? [AGY_SKIP_PERMISSIONS_FLAG] : []),
+    ...additionalDirs.flatMap((dir) => ['--add-dir', dir])
   ],
   userLaunchArgs: (tokens, env, cwd) =>
     resolveAntigravityUserLaunchArgs(tokens, antigravityUserHome(env), process.platform, cwd),
@@ -201,11 +199,9 @@ const ANTIGRAVITY_AGY_LAUNCH_SPEC = {
     checkAutoOffered: true
   },
   instructions: deliverAntigravityInstructions,
+  // Sent on session/new only; acpSessionOpenFields drops resolved antigravity.systemPrompt on reopen (#53195).
   // Synapse Lab: every chat answers in Korean, as Claude and Codex chats do.
-  resolveSessionMeta: async ({ initialized }) =>
-    antigravityTakesSystemPrompt(initialized)
-      ? { antigravity: { systemPrompt: { append: CHAT_REPLY_LANGUAGE_INSTRUCTION } } }
-      : undefined,
+  resolveSessionMeta: async ({ initialized }) => antigravitySynapseLabSessionMeta(initialized),
   ownMcpServers: readAntigravityOwnHttpMcpServers,
   directBridgedMcp: true,
   // `agy` runs text after `/compact` as another turn, so leave compactionInstructions off.

@@ -4,7 +4,7 @@ import type {
   SetupTrustMismatch
 } from '../../../../shared/worktree/create-types'
 import type { WorkspaceHookOwner } from '../../../../shared/workspace-setup/hooks/workspace-hook-owner'
-import { loadHooks, runHook } from '../../../workspace-hooks/hooks'
+import { loadHooksAsync, runHook } from '../../../workspace-hooks/hooks'
 import { describeUnusableRepoConfig } from '../../../workspace-hooks/repo-config-read'
 import { PREFERRED_REPO_CONFIG_FILE_NAME } from '../../../../shared/workspace-setup/repo-config-file'
 import {
@@ -64,7 +64,7 @@ export async function prepareRuntimeLocalWorktreeSetup(args: {
       ? `${args.warning} Also ${unusableConfig}`
       : (unusableConfig ?? args.warning)
   let setup: CreateWorktreeResult['setup']
-  const yamlHooks = scopeHooksToRepoKind(repo, loadHooks(worktreePath))
+  const yamlHooks = scopeHooksToRepoKind(repo, await loadHooksAsync(worktreePath))
   // One parse feeds both the trust check and the runner, so approved bytes are the bytes that run.
   const hooks = getEffectiveHooksFromConfig(repo, yamlHooks)
   const effectiveDecision = resolveRuntimeSetupDecision(request)
@@ -130,7 +130,6 @@ export async function prepareRuntimeLocalWorktreeSetup(args: {
       didStartInProcessSetupHook = true
       void runHook('setup', worktreePath, repo, worktreePath, args.runtimeTarget, {
         identity: args.identity,
-        // The checked parse, not a second read that could select another file.
         hooks
       }).then((result) => {
         if (!result.success) {

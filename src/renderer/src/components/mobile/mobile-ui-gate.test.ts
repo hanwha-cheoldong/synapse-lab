@@ -15,7 +15,6 @@ const navOptions: SettingsNavigationBuildOptions = {
   isMac: true,
   isWindows: false,
   isLocalWindowsHost: false,
-  isWindowsTerminalHost: false,
   isWebClient: false,
   botsEnabled: true,
   hostQueuesMessages: false,

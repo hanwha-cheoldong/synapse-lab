@@ -1,18 +1,11 @@
-import { useContext, useMemo } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { ChevronRight } from 'lucide-react-native'
-import { nativeChatLiteralFilePathLink } from '../../../../../../src/shared/native-chat/file-access/native-chat-file-link-existence'
 import {
-  filterNativeChatTurnDiff,
   NATIVE_CHAT_TURN_DIFF_FILE_LIMIT,
   nativeChatTurnDiffEditFile,
   type NativeChatTurnDiff,
   type NativeChatTurnDiffFile
 } from '../../../../../../src/shared/native-chat/tools/native-chat-turn-diffs'
-import {
-  MobileMarkdownLinksContext,
-  useNativeChatFileLinkExistsFrom
-} from '../../../../components/markdown/links/mobile-markdown-links-context'
 import { MobileNativeChatDiffCard } from './MobileNativeChatDiffCard'
 import { useMobileNativeChatDisclosure } from '../viewport/mobile-native-chat-disclosure-store'
 import { useMobileTranslation } from '../../../../i18n/use-mobile-translation'
@@ -89,33 +82,16 @@ export function MobileNativeChatTurnDiffRollup({
 }: {
   diff: NativeChatTurnDiff
   fontScale: number
-}): React.JSX.Element | null {
+}): React.JSX.Element {
   const styles = useThemedStyles(stylesSheet)
   const colors = useMobileColors()
   const t = useMobileTranslation()
-  const links = useContext(MobileMarkdownLinksContext)
-  const fileExists = useNativeChatFileLinkExistsFrom(
-    links?.fileLinks ?? null,
-    diff.files.length > 0,
-    false
-  )
-  const visibleDiff = useMemo(
-    () =>
-      filterNativeChatTurnDiff(
-        diff,
-        fileExists ? (path) => fileExists(nativeChatLiteralFilePathLink(path)) : undefined
-      ),
-    [diff, fileExists]
-  )
   const turnKey = diff.files[0]?.edits[0]?.target.messageId
   const [open, setOpen] = useMobileNativeChatDisclosure(`turn-diff-open:${turnKey}`, false)
   const [showAll, setShowAll] = useMobileNativeChatDisclosure(`turn-diff-files:${turnKey}`, false)
-  if (!visibleDiff) {
-    return null
-  }
   const { visible: files, hiddenCount: remaining } = visibleWithOverflow(
-    visibleDiff.files,
-    showAll ? visibleDiff.files.length : NATIVE_CHAT_TURN_DIFF_FILE_LIMIT
+    diff.files,
+    showAll ? diff.files.length : NATIVE_CHAT_TURN_DIFF_FILE_LIMIT
   )
   const type = toolType(fontScale)
   return (
@@ -128,13 +104,13 @@ export function MobileNativeChatTurnDiffRollup({
       >
         <Text style={[styles.label, type.row]} numberOfLines={1}>
           {t('components.native-chat.turnDiff.changed', 'Changed {{count}} files', {
-            count: visibleDiff.files.length,
+            count: diff.files.length,
             defaultValue_one: 'Changed {{count}} file'
           })}
         </Text>
-        <Text style={[styles.added, type.meta]}>+{visibleDiff.added}</Text>
-        <Text style={[styles.removed, type.meta]}>−{visibleDiff.removed}</Text>
-        {visibleDiff.truncated ? (
+        <Text style={[styles.added, type.meta]}>+{diff.added}</Text>
+        <Text style={[styles.removed, type.meta]}>−{diff.removed}</Text>
+        {diff.truncated ? (
           <Text style={[styles.label, type.meta]} numberOfLines={1}>
             {t('components.native-chat.turnDiff.partial', 'Partial diff')}
           </Text>

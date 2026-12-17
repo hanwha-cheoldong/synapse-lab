@@ -17,7 +17,6 @@ export default function NativeChatView(props: NativeChatViewProps): React.JSX.El
         <NativeChatTabTranscriptScope
           tabId={props.tabId}
           isVisible={props.isVisible}
-          isFocusedGroup={props.isFocusedGroup}
           sessionId={props.sessionId}
           target={props.target}
         >
@@ -68,7 +67,6 @@ function NativeChatBridgeView({
           sessionId={resolution.sessionId}
           tabId={terminalTabId}
           isVisible={isVisible}
-          isFocusedGroup={isFocusedGroup}
         >
           <NativeChatResolvedView
             paneKey={resolution.paneKey}

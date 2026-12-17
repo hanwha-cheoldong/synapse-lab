@@ -1,22 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import type { NativeChatMessage } from '../../../../../../shared/native-chat/native-chat-types'
-import {
-  createNativeChatFileLinkChecker,
-  nativeChatLiteralFilePathLink
-} from '../../../../../../shared/native-chat/file-access/native-chat-file-link-existence'
-import {
-  filterNativeChatTurnDiffs,
-  nativeChatTurnDiffs
-} from '../../../../../../shared/native-chat/tools/native-chat-turn-diffs'
+import { nativeChatTurnDiffs } from '../../../../../../shared/native-chat/tools/native-chat-turn-diffs'
 
-function diff(id: string, patch: string, path = 'page.html'): NativeChatMessage {
+function diff(id: string, patch: string): NativeChatMessage {
   return {
     id,
     role: 'assistant',
     source: 'transcript',
     timestamp: 1,
     blocks: [
-      { type: 'tool-call', name: 'Diff', input: { path } },
+      { type: 'tool-call', name: 'Diff', input: { path: 'page.html' } },
       { type: 'tool-result', output: patch }
     ]
   }
@@ -67,62 +60,5 @@ describe('turn diff deleted state', () => {
     const turns = nativeChatTurnDiffs([removal, recreate], ['turn-1', 'turn-2'])
     expect(turns.get('turn-1')?.files[0]?.deleted).toBe(true)
     expect(turns.get('turn-2')?.files[0]?.deleted).toBe(false)
-  })
-})
-
-describe('filterNativeChatTurnDiffs', () => {
-  it('omits deleted and missing files, including /tmp paths, and drops empty turns', () => {
-    const tempWrite = diff('tmp', '@@ -0,0 +1,2 @@\n+line 1\n+line 2', '/tmp/sl-issue-body.md')
-    const keptEdit = diff('kept', '@@ -1 +1,2 @@\n-old\n+new\n+more', 'src/app.ts')
-    const raw = nativeChatTurnDiffs(
-      [tempWrite, keptEdit, removal, tempWrite],
-      ['turn-mixed', 'turn-mixed', 'turn-mixed', 'turn-temp-only']
-    )
-
-    const existing = new Set(['src/app.ts'])
-    const filtered = filterNativeChatTurnDiffs(raw, (path) => existing.has(path))
-
-    expect([...filtered.keys()]).toEqual(['turn-mixed'])
-    expect(filtered.get('turn-mixed')).toMatchObject({
-      added: 2,
-      removed: 1,
-      files: [{ path: 'src/app.ts', added: 2, removed: 1, deleted: false }]
-    })
-    expect(filterNativeChatTurnDiffs(filtered, (path) => existing.has(path))).toBe(filtered)
-  })
-
-  it('drops a visible file when it disappears on disk and existence rechecks', async () => {
-    const tempWrite = diff('tmp', '@@ -0,0 +1 @@\n+body', '/tmp/sl-issue-body.md')
-    const keptEdit = diff('kept', '@@ -1 +1 @@\n-old\n+new', 'src/app.ts')
-    const raw = nativeChatTurnDiffs([tempWrite, keptEdit], ['turn', 'turn'])
-
-    const disk = new Set(['src/app.ts'])
-    const existence = createNativeChatFileLinkChecker<string>({
-      lookup: (link) => ({ kind: 'ask', key: link.pathText, target: link.pathText }),
-      ask: (path) => Promise.resolve(disk.has(path))
-    })
-    const watcher = existence.watch()
-    const unsubscribe = watcher.subscribe(() => {})
-    const evaluate = () =>
-      filterNativeChatTurnDiffs(raw, (path) =>
-        watcher.getSnapshot().check(nativeChatLiteralFilePathLink(path))
-      )
-
-    // First lookup schedules host checks; once settled, only the existing file is visible.
-    expect(evaluate().size).toBe(0)
-    await Promise.resolve()
-    expect(
-      evaluate()
-        .get('turn')
-        ?.files.map((file) => file.path)
-    ).toEqual(['src/app.ts'])
-
-    // Later deletion followed by recheck hides the file and removes the now-empty turn.
-    disk.delete('src/app.ts')
-    existence.recheck()
-    await Promise.resolve()
-    expect(evaluate().size).toBe(0)
-
-    unsubscribe()
   })
 })

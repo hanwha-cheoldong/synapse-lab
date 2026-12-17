@@ -34,17 +34,17 @@
       "prs": [234],
       "files": [
         "src/renderer/src/components/native-chat/bot-items/NativeChatBotNeedsYouCard.tsx",
-        "src/renderer/src/components/native-chat/bot-items/bot-item-live-status.ts"
+        "src/renderer/src/components/native-chat/bot-items/bot-item-live-read.ts"
       ],
       "checks": [
         {
           "type": "file-exists",
-          "file": "src/renderer/src/components/native-chat/bot-items/bot-item-live-status.ts"
+          "file": "src/renderer/src/components/native-chat/bot-items/bot-item-live-read.ts"
         },
         {
           "type": "contains",
           "file": "src/renderer/src/components/native-chat/bot-items/NativeChatBotNeedsYouCard.tsx",
-          "text": "useBotItemLiveStatus"
+          "text": "useBotItemLiveRead"
         }
       ],
       "tests": []
@@ -217,18 +217,19 @@
       "prs": [75],
       "files": [
         "src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPickers.tsx",
+        "src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPopover.tsx",
         "mobile/src/session/native-chat/input/session-options/MobileNativeChatSessionOptionPickers.tsx",
         "src/shared/agent-session/view/structured-agent-session-composer.ts"
       ],
       "checks": [
         {
           "type": "contains",
-          "file": "src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPickers.tsx",
+          "file": "src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPopover.tsx",
           "text": "!props.isWorking"
         },
         {
           "type": "contains",
-          "file": "src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPickers.tsx",
+          "file": "src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPopover.tsx",
           "text": "modelLockedWhileWorking"
         },
         {
@@ -246,6 +247,107 @@
         "src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPickers.test.tsx",
         "src/shared/agent-session/view/structured-agent-session-composer.test.ts"
       ]
+    },
+    {
+      "id": "A11",
+      "area": "A",
+      "title": "첫 구동 로그인 화면 (앱 래핑 게이트)",
+      "issues": [265],
+      "prs": [],
+      "files": [
+        "src/main/auth/desktop-login-store.ts",
+        "src/main/ipc/desktop-login.ts",
+        "src/renderer/src/components/auth/DesktopLoginGate.tsx",
+        "src/renderer/src/components/settings/general/GeneralAccountSection.tsx",
+        "src/renderer/src/main.tsx"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/main/auth/desktop-login-store.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/auth/DesktopLoginGate.tsx"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/main.tsx",
+          "text": "<DesktopLoginGate>"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/settings/general/GeneralPane.tsx",
+          "text": "<GeneralAccountSection />"
+        }
+      ],
+      "tests": [
+        "src/main/auth/desktop-login-store.test.ts",
+        "src/renderer/src/components/auth/DesktopLoginGate.test.tsx"
+      ]
+    },
+    {
+      "id": "A12",
+      "area": "A",
+      "title": "봇 목록 AI 에이전트 아이콘 배지",
+      "issues": [267],
+      "prs": [],
+      "files": [
+        "src/renderer/src/components/bots/BotAgentBadge.tsx",
+        "src/renderer/src/components/bots/BotRow.tsx"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/bots/BotAgentBadge.tsx"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/bots/BotRow.tsx",
+          "text": "<BotAgentBadge"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/ko.json",
+          "path": "bots.row.agentBadge",
+          "value": "에이전트: {{agent}}"
+        }
+      ],
+      "tests": [
+        "src/renderer/src/components/bots/BotAgentBadge.test.tsx",
+        "src/renderer/src/components/bots/BotRow.test.tsx"
+      ]
+    },
+    {
+      "id": "A13",
+      "area": "A",
+      "title": "md 편집기 한글 번역 버튼 (결과는 별도 읽기 전용 창)",
+      "issues": [242],
+      "prs": [],
+      "files": [
+        "src/shared/markdown-translate/markdown-translate-protect.ts",
+        "src/main/markdown-translate/markdown-translate-service.ts",
+        "src/main/window/translation-result-window.ts",
+        "src/preload/translation-result.ts",
+        "src/renderer/src/components/markdown-translate/MarkdownTranslateHeaderControls.tsx",
+        "src/renderer/src/components/editor/panel/header/EditorPanelHeader.tsx"
+      ],
+      "checks": [
+        { "type": "file-exists", "file": "src/main/window/translation-result-window.ts" },
+        { "type": "file-exists", "file": "src/preload/translation-result.ts" },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/editor/panel/header/EditorPanelHeader.tsx",
+          "text": "<MarkdownTranslateHeaderControls"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/ko.json",
+          "path": "markdownTranslate.button",
+          "value": "번역"
+        }
+      ],
+      "tests": ["src/shared/markdown-translate/markdown-translate.test.ts"]
     },
     {
       "id": "B1",
@@ -509,6 +611,22 @@
         }
       ],
       "tests": ["src/main/bots/bot-preamble.test.ts"]
+    },
+    {
+      "id": "C10",
+      "area": "C",
+      "title": "개발 봇 기획 봇 연락 시 --chat 지정",
+      "issues": [275],
+      "prs": [],
+      "files": ["src/shared/bots/planning-bot-chat-routing-rules.ts"],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/shared/bots/planning-bot-chat-routing-rules.ts",
+          "text": "add `--to bot:<planning bot> --chat <id>` to `orca orchestration send`"
+        }
+      ],
+      "tests": ["src/main/bots/bot-template-soul-extras.test.ts"]
     }
   ]
 }

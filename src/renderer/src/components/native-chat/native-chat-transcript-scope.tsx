@@ -49,20 +49,18 @@ export function NativeChatTranscriptScope({
 export function NativeChatTabTranscriptScope({
   tabId,
   isVisible,
-  isFocusedGroup = true,
   sessionId,
   target,
   children
 }: {
   tabId: string
   isVisible: boolean
-  isFocusedGroup?: boolean
   sessionId: string | null
   target?: RuntimeClientTarget
   children: ReactNode
 }): React.JSX.Element {
   const visualOwner = useNativeChatTabVisualOwner(target ?? null, sessionId, tabId)
-  const existence = useNativeChatTabFileLinkExistence(tabId, isVisible, isFocusedGroup)
+  const existence = useNativeChatTabFileLinkExistence(tabId, isVisible)
   const image = useNativeChatTabMarkdownImageOwner(tabId, isVisible, sessionId)
   return (
     <NativeChatTranscriptScope value={{ visualOwner, image, existence }}>

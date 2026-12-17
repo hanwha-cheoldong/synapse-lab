@@ -17,6 +17,7 @@ import {
 } from './artifact-publish-flow'
 import { OrcaSignInButton, OrcaSignInWaitNotice } from '../orca-profiles/OrcaSignInProgress'
 import { isSynapseCloudUiEnabled } from '../../../../shared/feature-gates/synapse-account-ui'
+import { appStoreActions } from '@/store/actions'
 
 type PublishedLinkLookup = {
   key: string
@@ -79,8 +80,8 @@ function ArtifactPublishButtonInner({
   const popoverContentRef = useRef<HTMLDivElement>(null)
   const dismissedByExternalFocusRef = useRef(false)
   const authStatus = useAppStore((state) => state.orcaProfileAuthStatus)
-  const openSettingsPage = useAppStore((state) => state.openSettingsPage)
-  const openSettingsTarget = useAppStore((state) => state.openSettingsTarget)
+  const openSettingsPage = appStoreActions.openSettingsPage
+  const openSettingsTarget = appStoreActions.openSettingsTarget
   const settings = useAppStore((state) => state.settings)
   const signedIn = authStatus?.state === 'connected'
   const teamBlocked = useOrcaTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.artifactSharing)

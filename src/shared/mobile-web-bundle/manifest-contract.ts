@@ -12,7 +12,7 @@ export const MOBILE_WEB_PAGE_VERSION = 6
 export const MOBILE_WEB_BUNDLE_ENTRYPOINT = 'index.html'
 
 // Permanent host-memory ceilings, independent of per-phase build budgets in the build verifier.
-export const MOBILE_WEB_BUNDLE_MAX_ASSETS = 256
+export const MOBILE_WEB_BUNDLE_MAX_ASSETS = 272
 export const MOBILE_WEB_BUNDLE_MAX_TOTAL_BYTES = 32 * 1024 * 1024
 export const MOBILE_WEB_BUNDLE_MAX_ASSET_BYTES = 10 * 1024 * 1024
 export const MOBILE_WEB_BUNDLE_MAX_ROUTES = 64

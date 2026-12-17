@@ -81,6 +81,21 @@
     "lib": {
       "rateLimits": {
         "errors": {
+          "antigravityAgyReported": "Antigravity usage is not available. agy reported: {{detail}}",
+          "antigravityAgyReportedExit": "Antigravity usage is not available. agy reported (exit {{code}}): {{detail}}",
+          "antigravityCliStartFailed": "Antigravity usage is not available. The Antigravity CLI could not be started: {{error}}.",
+          "antigravityConflictingSystemProxy": "Antigravity usage is not available. The OS PAC proxy routes Antigravity’s quota and OAuth endpoints through different proxies, which `agy` cannot represent at once. Configure a single proxy under Settings → Advanced → Network.",
+          "antigravityNoQuotaReported": "Antigravity usage is not available. The Antigravity CLI did not report a quota.",
+          "antigravityNoQuotaReportedExit": "Antigravity usage is not available. The Antigravity CLI did not report a quota (exit {{code}}).",
+          "antigravityNotEntitled": "Antigravity usage is not available. This account is signed in but not entitled to Antigravity quota.",
+          "antigravityProxyAuthRequired": "Antigravity usage is not available. The network proxy requires authentication (HTTP 407). Configure proxy credentials under Settings → Advanced → Network.",
+          "antigravityQuotaUnreadable": "Antigravity usage is not available. The CLI could not read this account’s quota.",
+          "antigravityRateLimited": "Antigravity usage is not available right now. The Antigravity API is rate-limiting this account.",
+          "antigravityRefreshCancelled": "Antigravity usage refresh was cancelled.",
+          "antigravityServerError": "Antigravity usage is not available right now. The Antigravity API returned a server error.",
+          "antigravitySignedOut": "Antigravity usage is not available. Sign in with `agy` to report this account’s quota.",
+          "antigravityUnsupportedSystemProxy": "Antigravity usage is not available. The OS system proxy uses a protocol (SOCKS4/QUIC) that `agy` does not support. Configure an HTTP, HTTPS, or SOCKS5 proxy under Settings → Advanced → Network.",
+          "antigravityUsageCommandUnsupported": "Antigravity usage is not available. This version of the Antigravity CLI answers `/usage` as a prompt instead of a command, so Synapse Lab stopped asking rather than spend quota on it. Update `agy` and restart Synapse Lab.",
           "chatgptAuthRequired": "ChatGPT authentication required to read rate limits",
           "claudeKeychainUnavailable": "Claude Keychain credentials unavailable",
           "claudeOauthTokenUnavailable": "Claude OAuth access token unavailable",
@@ -100,6 +115,11 @@
           "codexResetUnknownOutcome": "Unknown Codex reset outcome",
           "codexSignInCheckTimeout": "Timed out while checking Codex sign-in status",
           "codexSignInStatusUnavailable": "Codex sign-in status is unavailable",
+          "codexTemporarilyRateLimited": "Codex usage is temporarily rate limited.",
+          "copilotCreditsNotReadYet": "Copilot CLI login found, but AI credits could not be read yet. Run a Copilot CLI command or sign in to the same account with `gh auth login`.",
+          "copilotNoLocalSignIn": "No GitHub Copilot CLI sign-in found on this computer — run `copilot login` in a terminal.",
+          "copilotNoWslSignIn": "No GitHub Copilot CLI sign-in found in WSL ({{distro}}) — run `copilot login` there.",
+          "copilotUnexpectedUsageResponse": "Unexpected response from GitHub Copilot usage API.",
           "couldNotParseUsageAnyWorkspace": "Could not parse usage data from any available workspace",
           "couldNotParseUsagePage": "Could not parse usage data from page",
           "failedToLoadUsage": "Failed to load usage data",
@@ -115,17 +135,21 @@
           "grokBillingConfigMissing": "Grok billing response did not include config",
           "grokBillingUsageMissing": "Grok billing response did not include credit usage",
           "grokBuild2UsageUnsupported": "Grok usage is not available yet for Grok Build 2.0 sign-ins",
+          "grokCapabilityCheckFailed": "Grok CLI capability check failed",
           "grokNotSignedIn": "Not signed in to Grok — run grok login",
+          "grokRefreshCancelled": "Grok usage refresh was cancelled.",
           "grokSignInExpired": "Grok sign-in expired — run grok on the computer running Synapse Lab; sign in if prompted. No chat message is needed.",
           "grokUsageFailedHttp": "Grok usage request failed (HTTP {{status}})",
           "grokUsageRequestFailed": "Grok usage request failed",
+          "grokUsageTimedOut": "Grok usage request timed out",
           "grokUsageUnauthorizedHttp": "Grok usage request unauthorized (HTTP {{status}})",
+          "grokUsageUnparseable": "Grok usage response could not be parsed",
           "kimiCredentialsInvalid": "Kimi credentials file is invalid",
           "kimiCredentialsMissingToken": "Kimi credentials file is missing an access token",
           "kimiCredentialsUnreadable": "Unable to read Kimi credentials",
           "kimiNotSignedIn": "Not signed in to Kimi Code",
           "kimiQuotaWindowsMissing": "Kimi usage response did not include quota windows",
-          "kimiSessionExpiredLocal": "Kimi session expired — run kimi on the computer running Orca, then retry usage.",
+          "kimiSessionExpiredLocal": "Kimi session expired — run kimi on the computer running Synapse Lab, then retry usage.",
           "kimiSessionExpiredWsl": "Kimi session expired — run kimi inside WSL ({{distro}}), then retry usage.",
           "kimiSessionExpiredWslDefault": "Kimi session expired — run kimi in the default WSL distro, then retry usage.",
           "kimiUsageFailedHttp": "Kimi usage request failed (HTTP {{status}})",
@@ -140,8 +164,21 @@
           "minimaxSessionExpired": "MiniMax session expired. Replace the MiniMax cookie in Settings.",
           "minimaxUnknownUsageError": "Unknown MiniMax usage error",
           "minimaxUsageFetchFailed": "MiniMax usage fetch failed ({{status}})",
+          "museAllowanceNotReported": "Muse usage is unavailable. Muse did not report a subscription allowance.",
+          "museApiKeySignIn": "Muse usage is unavailable. Muse is signed in with an API key, not a subscription.",
+          "museNoAllowance": "Muse usage is unavailable. This account has no Muse subscription allowance.",
           "noCredentials": "No credentials",
           "noSubscriptionApiKeyBilling": "No subscription plan — API key billing",
+          "opencodeConsoleSignInRejected": "OpenCode Console rejected the saved sign-in. Open OpenCode and run /connect, or add an OpenCode Go key in Settings.",
+          "opencodeCredentialDatabaseUnreadable": "Could not read OpenCode's credential database, so OPENCODE_API_KEY was not used; it may be a Zen key. Add your OpenCode Go key in Settings, or retry.",
+          "opencodeGoApiKeyRejected": "The OpenCode Go API key was rejected. Run /connect in OpenCode, or replace the key in Settings.",
+          "opencodeGoCancelled": "OpenCode Go usage request cancelled",
+          "opencodeGoFailedErrorName": "OpenCode Go usage request failed ({{errorName}})",
+          "opencodeGoFailedNetwork": "OpenCode Go usage request failed (network error)",
+          "opencodeGoFailedStatus": "OpenCode Go usage request failed ({{status}})",
+          "opencodeGoNoCredentials": "No OpenCode Go API key or session cookie configured",
+          "opencodeGoNoSubscription": "This OpenCode account has no OpenCode Go subscription. Subscribe at opencode.ai to see Go usage.",
+          "opencodeGoUnparseable": "Could not parse OpenCode Go usage response",
           "opencodeNoAuthCookie": "No auth cookie found — paste the full Cookie header from opencode.ai DevTools",
           "opencodeNoWorkspaceId": "No workspace ID found — set a Workspace ID override in settings",
           "opencodeNoWorkspaceIdShort": "No workspace ID found",
@@ -154,13 +191,13 @@
           "sessionCookieNotConfigured": "Session cookie not configured",
           "signInWithChatgpt": "Sign in with ChatGPT",
           "tokenRefreshFailed": "Token refresh failed",
-          "unknown": "Unknown error",
           "usagePageFetchFailed": "Usage page fetch failed ({{status}})",
           "waitingForClaudeSession": "Waiting for Claude session",
           "workspacesFetchFailed": "Workspaces fetch failed ({{status}})",
           "wslClaudeConfigUnavailable": "WSL Claude config unavailable for {{distro}}",
           "wslCodexHomeUnavailable": "WSL Codex home unavailable for {{distro}}",
-          "wslKimiHomeUnavailable": "WSL Kimi home unavailable for {{distro}}"
+          "wslKimiHomeUnavailable": "WSL Kimi home unavailable for {{distro}}",
+          "zcodeAccountChanged": "ZCode Coding Plan account changed during refresh"
         }
       }
     }
@@ -184,9 +221,21 @@
       "workspaceHostAmbiguous": "Its workspace spans more than one host, so it has no single owner."
     },
     "runFailures": {
+      "agentCommandMissing": "Automation agent did not start; this host could not run its command ({{missingCommandLine}}).",
+      "agentCouldNotConfirmPromptOpenChat": "{{agent}} could not confirm this run's prompt. Open the chat before running again.",
+      "agentCouldNotConfirmPromptOpenChatRunningItAgain": "{{agent}} could not confirm this run's prompt. Open the chat before running it again.",
+      "agentCouldNotConfirmPromptOpenRun": "{{agent}} could not confirm this run's prompt. Open the run before trying again.",
+      "agentDidNotComplete": "{{agent}} did not complete this run. Open the chat and try again.",
+      "agentDidNotReceiveQueuedPrompt": "{{agent}} did not receive this queued prompt. Open the chat before running again.",
+      "agentDidNotStartSlept": "{{agent}} did not start (the machine may have slept or startup timed out), so it never received this run's prompt. Run the automation again.",
       "agentInterrupted": "The agent was interrupted before it finished this run.",
+      "agentInterruptedOpenChat": "{{agent}} was Interrupted. Open the chat or run the automation again.",
       "agentNeverStarted": "Automation agent never started after the prompt was submitted.",
       "agentNoCompletion": "Automation agent did not report completion.",
+      "agentNoResultWithin6h": "{{agent}} did not report a result within 6 hours. Open the chat before running again.",
+      "agentResultNotRecorded": "Synapse Lab restarted before this run's result was recorded. Open {{agent}}'s chat to see how it ended.",
+      "agentStoppedReporting": "{{agent}} stopped reporting this run's result. Open the chat before running again.",
+      "agentUnconfirmedAfterRestart": "{{agent}} could not confirm this run after Synapse Lab restarted. Open its workspace before running again.",
       "automationChanged": "The automation changed before this run could launch.",
       "botFolderMissing": "The CoBot's folder is no longer available.",
       "botMissing": "The CoBot this automation runs as no longer exists.",
@@ -210,6 +259,7 @@
       "repoDetached": "Repository is no longer attached to the selected automation host.",
       "repoUnavailable": "Repository for the selected automation host is no longer available.",
       "runCancelled": "Cancelled before Synapse Lab saw it finish.",
+      "sessionBusy": "Session busy",
       "targetMissing": "The automation host is no longer registered, so this automation has nowhere to run.",
       "targetReplaced": "The automation host was removed and re-registered, so this automation must be re-adopted before it can run.",
       "targetSetupMismatch": "Automation run target no longer matches the selected project host setup.",
@@ -218,6 +268,7 @@
       "unevaluableSchedule": "Synapse Lab could not evaluate this automation and skipped the occurrence.",
       "watchTimedOut": "Synapse Lab stopped watching this run after 6h without a completion signal.",
       "workspaceHostAmbiguous": "The automation workspace spans more than one host, so Synapse Lab cannot tell which one to run it on.",
+      "wslBridgeOffline": "Projects in {{distro}} opened from Windows are offline. Move them to the {{distro}} host, or remove them from Synapse Lab.",
       "wslDistroStopped": "The WSL distro {{distro}} is stopped, so this scheduled run did not start it. Start the distro or use Run now; later runs go ahead while it runs.",
       "wslMoveInProgress": "This automation's project is moving to its WSL host, so Synapse Lab skipped this run. Runs resume when the move finishes.",
       "wslMoveOwnedByHost": "This automation's project now runs on its WSL host, which runs this automation there. Synapse Lab no longer runs this local copy."
@@ -418,7 +469,7 @@
       "groupReplierNotMember": "Choose a current room member in Room replies.",
       "groupRequestUnverifiable": "The original queued group request cannot be verified.",
       "groupTurnInactive": "This group request or member is no longer active.",
-      "itemsReadOnly": "This Orca is older than the one that last changed your items. Update Orca to edit them.",
+      "itemsReadOnly": "This Synapse Lab is older than the one that last changed your items. Update Synapse Lab to edit them.",
       "lookAsleep": "The last look was missed because this computer was asleep.",
       "lookCouldNotStart": "The last look couldn't start.",
       "lookInterrupted": "Synapse Lab stopped during the last look.",
@@ -476,9 +527,8 @@
     },
     "github": {
       "connect": {
-        "notInstalled": "The Synapse Lab app is not on any of your repositories yet.",
-        "readsOnly": "Synapse Lab only reads your GitHub username and id.",
-        "requested": "An owner of the organization has been asked to approve the Synapse Lab app."
+        "ipAllowList": "Your organization's IP allow list blocks Synapse Lab. In your GitHub organization settings, under IP allow list, turn on \"Enable IP allow list configuration for installed GitHub Apps\".",
+        "readsOnly": "Synapse Lab only reads your GitHub username and id."
       },
       "connection": {
         "removeNote": "People can no longer ask it on GitHub, and its GitHub people are cleared. The Synapse Lab app stays installed."
@@ -567,6 +617,7 @@
     "link": {
       "ambiguous": "This CoBot is on {{names}}. Open the chat in Synapse Lab on the one you want.",
       "ambiguousUnnamed": "This CoBot is on more than one computer. Open the chat in Synapse Lab on the one you want.",
+      "itemNotOwner": "This work is tracked in its owner’s Synapse Lab. Only the agent’s owner can open it.",
       "unreachable": "Couldn’t reach {{names}}. Make sure Synapse Lab is running on one, then try again.",
       "unreachableSingle": "Couldn’t reach {{name}}. Make sure Synapse Lab is running there, then try again.",
       "unreachableUnnamed": "Couldn’t reach your computer. Make sure Synapse Lab is running there, then try again.",
@@ -610,9 +661,11 @@
       "signedOut": "Signed out of Synapse Lab"
     },
     "share": {
-      "reconnect": "Sign in to Synapse Lab again to share.",
-      "signIn": "Sign in to Synapse Lab to share.",
-      "signInFor": "Signs {{host}} in to Synapse Lab."
+      "review": {
+        "files": "{{count}} files",
+        "files_one": "{{count}} file",
+        "files_other": "{{count}} files"
+      }
     },
     "skills": {
       "count_one": "{{count}} skill",
@@ -621,8 +674,7 @@
     },
     "slack": {
       "errors": {
-        "unknownBot": "Synapse Lab Cloud has not seen this CoBot yet. Try again in a minute.",
-        "unreachable": "Synapse Lab Cloud could not be reached. Check your connection and try again."
+        "unknownBot": "Synapse Lab Cloud has not seen this CoBot yet. Try again in a minute."
       },
       "postAs": {
         "linePlain": "When you reply to a Slack thread from Synapse Lab, it posts as {{name}}.",
@@ -688,6 +740,23 @@
     }
   },
   "chat": {
+    "approval": {
+      "allow": "Allow",
+      "allowForSession": "Allow for this session",
+      "allowToolCallTitle": "Allow this tool call?",
+      "applyFileChangesTitle": "Apply file changes?",
+      "approveActionTitle": "Approve this action?",
+      "approvePlan": "Approve plan",
+      "deny": "Deny",
+      "keepPlanning": "Keep planning",
+      "no": "No",
+      "planReviewTitle": "Review proposed plan",
+      "runCommandTitle": "Run a command?",
+      "stop": "Stop",
+      "title": "Allow {{value0}}?",
+      "writeAccess": "Write access: {{value0}}",
+      "yes": "Yes"
+    },
     "botCards": {
       "composio": {
         "browseOnComputer": "Browse more apps from the CoBot’s Tools in Synapse Lab on your computer.",
@@ -825,9 +894,6 @@
       "remote": "Synapse Lab on {{machine}} stopped while this response was in progress.",
       "update": "Synapse Lab on {{machine}} restarted for an update while this response was in progress."
     },
-    "permission": {
-      "newerVersionRequired": "This request needs a newer version of Synapse Lab."
-    },
     "queuedMessages": {
       "queuedCount_one": "{{count}} queued message",
       "queuedCount_other": "{{count}} queued messages"
@@ -843,6 +909,7 @@
       "unconfirmed": "Synapse Lab asked this agent to continue after the restart but couldn't confirm it did. Check its latest reply before sending another message."
     },
     "rewind": {
+      "fileRestoreFailed": "Synapse Lab could not restore the workspace files for this message. Nothing was changed.",
       "outcomeUnknown": "Synapse Lab couldn't confirm whether the conversation went back to an earlier message. It checks before your next message is sent.",
       "outcomeUnknownReturned": "Synapse Lab couldn't confirm whether the conversation went back to this message. Your message is back in the composer, and Synapse Lab checks the conversation before your next message is sent.",
       "refused": "Synapse Lab couldn't go back to this message. Check the conversation before continuing."
@@ -937,6 +1004,9 @@
       "available_one": "{{count}} reset available",
       "available_other": "{{count}} resets available"
     },
+    "desktopLinkPairing": {
+      "message": "This phone was paired with a link for another Synapse Lab app, so its chats are hidden. Pair again with the code in Settings → Mobile on your computer, or run orca pair --mobile on your server."
+    },
     "diffReviewBody": {
       "unchangedLines_one": "{{count}} unchanged line",
       "unchangedLines_other": "{{count}} unchanged lines"
@@ -944,7 +1014,7 @@
     "diffReviewDrawers": {
       "notes_one": "{{count}} note",
       "notes_other": "{{count}} notes",
-      "unsentNotes_one": "{{count}} unsent notes",
+      "unsentNotes_one": "{{count}} unsent note",
       "unsentNotes_other": "{{count}} unsent notes",
       "viewedFiles_one": "{{count}} file viewed",
       "viewedFiles_other": "{{count}} files viewed"
@@ -961,9 +1031,23 @@
       "connectHint": "Add your Jira site in Synapse Lab desktop under Settings → Integrations, then check again."
     },
     "native-chat": {
+      "botRequest": {
+        "asked": "Asked",
+        "handedTo": "Handed to"
+      },
       "connectorAsker": {
         "earlierMessages_one": "{{count}} earlier message in the thread",
         "earlierMessages_other": "{{count}} earlier messages in the thread"
+      },
+      "memoryUpdated": {
+        "summaryAdded_one": "{{count}} added",
+        "summaryAdded_other": "{{count}} added",
+        "summaryChanges_one": "{{count}} change",
+        "summaryChanges_other": "{{count}} changes",
+        "summaryNotesChanged_one": "{{count}} note changed",
+        "summaryNotesChanged_other": "{{count}} notes changed",
+        "summaryRemoved_one": "{{count}} removed",
+        "summaryRemoved_other": "{{count}} removed"
       },
       "turnDiff": {
         "changed_one": "Changed {{count}} file",
@@ -1005,6 +1089,18 @@
     }
   },
   "diagnostics": {
+    "analysis": {
+      "handshakeTimeout": "The endpoint opened, but the encrypted Synapse Lab handshake did not finish.",
+      "handshakeTimeoutNextStep": "Confirm the desktop is running a compatible Synapse Lab version and retry.",
+      "keepOpenRetryAuto": "Keep Synapse Lab open; recovery should retry automatically.",
+      "livenessTimeoutNextStep": "Synapse Lab closed the stale session and started recovery.",
+      "relayDialClosedNextStep": "Keep Synapse Lab open while Relay recovery retries.",
+      "relayHostOfflineNextStep": "Check the desktop is awake, Synapse Lab is running, and it is signed in to Orca Cloud.",
+      "relayRecoveryInProgress": "Relay recovery is in progress; keep Synapse Lab open while it retries.",
+      "relaySessionFailedNextStep": "Synapse Lab started Relay recovery; the event history includes the cell close reason.",
+      "relayUnavailableRetry": "Relay service was temporarily unavailable and asked Synapse Lab to retry in {{delay}}.",
+      "suspendedDialNextStep": "Synapse Lab is re-dialing to check the connection. Keep the app open while it retries."
+    },
     "connectionDiagnosticsView": {
       "sendReport": "Send report to Synapse Lab"
     },
@@ -1039,6 +1135,10 @@
     }
   },
   "files": {
+    "documentPreview": {
+      "attachmentNeedsUpdate": "Update Synapse Lab Mobile to open chat attachments in another app.",
+      "updateRequired": "Update Synapse Lab Mobile to open Office documents"
+    },
     "fileExplorerRowActions": {
       "shareHostOutdated": "Update Synapse Lab where this workspace runs to share files"
     },
@@ -1049,6 +1149,9 @@
       "lost_other": "{{count}} files weren't uploaded: the phone let go of them. Pick them again.",
       "uploaded_one": "Uploaded {{count}} file to {{folder}}",
       "uploaded_other": "Uploaded {{count}} files to {{folder}}"
+    },
+    "fileMediaPreview": {
+      "updateRequired": "Update Synapse Lab Mobile to play media in this workspace"
     },
     "pdfPreview": {
       "updateRequired": "Update Synapse Lab Mobile to open PDFs"
@@ -1078,6 +1181,10 @@
     "emptyState": {
       "openSettingsMobile": "Open Synapse Lab on your computer, then Settings → Mobile."
     },
+    "hostCard": {
+      "workspaceCount_one": "{{count}} workspace",
+      "workspaceCount_other": "{{count}} workspaces"
+    },
     "screen": {
       "sameNetworkOnly": "Connects on the same Wi-Fi or Tailscale. To connect from anywhere, sign in to Synapse Lab on your computer and pair again."
     },
@@ -1091,12 +1198,23 @@
       "updateStepsDesktop": "On the computer, open Synapse Lab and check for updates.",
       "updateStepsServer": "Update Synapse Lab on the server, then restart it."
     },
+    "removalRefusal": {
+      "useAppHostList": "Remove this host from the host list in the Synapse Lab app."
+    },
     "updateNotice": {
       "title": "Update Synapse Lab on {{host}}",
       "toast": "Needs a newer Synapse Lab on {{host}}"
     },
     "updates": {
       "alreadyCurrent": "Synapse Lab is up to date",
+      "failure": {
+        "installerStartFailed": "Could not start the update installer. Synapse Lab remains open.",
+        "restartToInstallFailedMac": "Could not restart to install the update. Quit and reopen Synapse Lab, then try again.",
+        "runningInstancesCheckFailed": "Could not check for other running Synapse Lab instances. Synapse Lab remains open. Try again. If the check keeps failing, close the other Synapse Lab instances and background orca serve servers, then quit Synapse Lab to let the update install on exit. Reopen Synapse Lab afterwards.",
+        "serveNotSupervised": "This orca serve process was not started by an update-capable supervisor. Keep it running and update Synapse Lab through its service manager.",
+        "serveRestartPrepareFailed": "Could not prepare the supervised server restart. Synapse Lab remains running.",
+        "serveUpdateIncomplete": "The server update did not complete: {{reason}}"
+      },
       "impactUnknown": "Couldn’t check what’s running there. Agents and terminals Synapse Lab runs itself will stop.",
       "orca": "Synapse Lab",
       "restartOrca": "Restart Synapse Lab",
@@ -1107,6 +1225,45 @@
       "updateAnywayUncounted": "Synapse Lab couldn’t count the terminals on this host. The update goes ahead only if no terminal daemon is running there, and any terminals Synapse Lab’s server runs itself will end.",
       "updateOrca": "Update Synapse Lab"
     }
+  },
+  "hostCopy": {
+    "antigravityIdentifyUnreachable": "Could not reach Google to identify the Antigravity account; nothing was saved.",
+    "antigravityKeychainDenied": "Synapse Lab was denied access to agy's login in the keychain. Allow it when asked to show or switch accounts.",
+    "antigravityKeychainUnanswered": "The keychain didn't answer. Unlock it and try again.",
+    "antigravityMultipleSignInRequests": "Antigravity started more than one Google sign-in request.",
+    "antigravitySigningInSelectLater": "Antigravity is signing in. Select an account after it finishes.",
+    "claudeUnrenderableContent": "Claude sent content Synapse Lab cannot display yet",
+    "commandNotStarted": "The command has not started yet.",
+    "desktopClientSteps": "In Google Cloud Console, open Credentials ({{page}}), choose Create credentials › OAuth client ID › Desktop app, then click Download JSON in the \"OAuth client created\" dialog.",
+    "gitAmInProgress": "Finish or abort the git am in progress before committing.",
+    "googleClientFileDamaged": "This Desktop app client file is damaged. {{steps}}",
+    "googleClientFileNoSecret": "This Desktop app client file has no client secret. Google includes it only in the file you download right after creating a client. {{steps}}",
+    "googleClientFileNotClient": "This isn't a Google client file. {{steps}}",
+    "googleClientFileNotJson": "This isn't a Google client file (it isn't JSON). {{steps}}",
+    "googleClientFileNotOAuth": "This isn't a Google OAuth client file. {{steps}}",
+    "googleClientFileSavedSignIn": "This is a saved Google sign-in, not a client file. Don't share it; Synapse Lab signs you in itself. {{steps}}",
+    "googleClientFileServiceAccount": "This is a service-account key, which can't sign a person in. Choose a Desktop app client instead. {{steps}}",
+    "googleClientFileTooLarge": "This file is too large to be a Google client file. {{steps}}",
+    "googleClientFileWebClient": "This is a Web app client. Choose a Desktop app client. {{steps}}",
+    "googleReadinessUnreachable": "Couldn't reach Google.",
+    "googleSignInCancelled": "The Google sign-in was cancelled.",
+    "googleSignInExpired": "The Google sign-in expired. Start again in Synapse Lab.",
+    "googleSignInFailed": "The Google sign-in failed. Start again in Synapse Lab.",
+    "googleSignInInvalidClient": "Google rejected this app’s client secret. Download the client file again and import it in Synapse Lab.",
+    "googleSignInInvalidGrant": "Google says this sign-in was already used or has expired. Start again in Synapse Lab.",
+    "googleSignInNetwork": "Synapse Lab couldn’t reach Google from this computer. Check your VPN, proxy or HTTPS inspection, then try again.",
+    "googleSignInNoAccount": "Google didn’t say which account signed in. Try again.",
+    "googleSignInNoRefreshToken": "Google didn’t return a lasting sign-in. Try again.",
+    "googleSignInNotStarted": "The Google sign-in did not start.",
+    "googleSignInPortUnavailable": "Synapse Lab couldn't open a local port for Google to return to.",
+    "googleSignInRefused": "Google didn’t finish the sign-in. Start again in Synapse Lab.",
+    "googleSignInSaveFailed": "Synapse Lab couldn’t save the Google account on this computer. Try again.",
+    "mcpServerRemoved": "Synapse Lab removed this server. Your next message restarts the chat without it.",
+    "noMergeInProgress": "There is no merge in progress.",
+    "orcaAccountOrgNotApproved": "This device is managed by your organization. Sign in with an account belonging to an approved organization.",
+    "orcaAccountOrgPolicyInvalid": "This device has an invalid organization policy ({{error}}). Contact your IT administrator.",
+    "piDialogTooLarge": "Pi requested a dialog that was too large or exceeded the open dialog limit, so Synapse Lab cancelled it.",
+    "transcriptUnavailable": "Transcript unavailable"
   },
   "hostMutation": {
     "renameUnconfirmed": "Not confirmed yet. Synapse Lab checks the name when {{host}} is back."
@@ -1150,6 +1307,12 @@
     "restarted_other": "Restarted {{count}} sessions",
     "workspacesCount_one": "{{count}} workspace",
     "workspacesCount_other": "{{count}} workspaces"
+  },
+  "mobileWebShell": {
+    "bridge": {
+      "envelopeUngranted": "this app version cannot send extra request fields; update the Synapse Lab app",
+      "requestOversized": "This action sends too much at once to reach Synapse Lab. Try it on fewer files."
+    }
   },
   "newWorkspace": {
     "createdSetupReview": {
@@ -1286,6 +1449,8 @@
       "agentSwitchFailed": "Couldn't switch agents, so this chat stays on {{agent}}.",
       "agentSwitchNoAccount": "Couldn't switch to {{targetAgent}}: it isn't signed in here. Sign in to {{targetAgent}}, then send this message again. This chat is still on {{agent}}.",
       "antigravityAccountTypeUnsupported": "Antigravity does not support the selected account type. Update Antigravity or change the account type in Settings.",
+      "antigravityApiKeyMissing": "No Gemini API key is saved for Antigravity, and GEMINI_API_KEY isn't set. Add a key under Settings → Accounts → Antigravity.",
+      "antigravityApiKeyUnreadable": "The Gemini API key saved for Antigravity can't be read on this computer. Save it again under Settings → Accounts → Antigravity.",
       "antigravityCloudProjectMissing": "Google Agent Platform needs a Google Cloud project. Run `gcloud config set project <id>` or enter one in Settings.",
       "autoPermissionUnavailable": "{{agent}} doesn't offer Approve for me on this computer or account. Choose another permission, then retry your message.",
       "botToolsGatewayOutdated": "{{agent}}'s gateway is still running an older copy of Synapse Lab's plugin, so this CoBot's tools can't act as the CoBot. Run `hermes gateway stop`, then start a new chat.",
@@ -1303,6 +1468,7 @@
       "hostRestarted": "Synapse Lab restarted before this message was sent.",
       "hostStopped": "{{agent}} never finished starting, so Synapse Lab stopped it.",
       "launchPreparationFailed": "Synapse Lab couldn't prepare {{agent}} to start on the computer running this chat.",
+      "mcpServerFailed": "The {{server}} MCP server failed to connect. Reconnect it or remove it.",
       "permissionCheckUnavailable": "{{agent}} couldn't check tool permissions. Some actions did not run. You can continue in this chat.",
       "pluginInputRequired": "{{agent}} stopped because the \"{{plugin}}\" plugin is waiting for input in a terminal pane. Disable the plugin for chat sessions, or run the task in a {{agent}} terminal.",
       "providerResponseFailed": "{{agent}} couldn't finish this response. Open Details for more information.",
@@ -1367,6 +1533,7 @@
       "outcomeUnknown": "Synapse Lab couldn't confirm what happened. Check the chat.",
       "recordFailed": "Synapse Lab couldn't save this to the chat's history.",
       "recordUnreadable": "Synapse Lab couldn't read this chat's saved state.",
+      "requestLimit": "Synapse Lab hit a request limit.",
       "savedByNewerOrca": "Chats were saved by a newer Synapse Lab.",
       "sendOutcomeLost": "Synapse Lab couldn't confirm your message reached the agent. Check the chat, then send it again if needed.",
       "unreachable": "Synapse Lab couldn't reach the agent.",
@@ -1485,6 +1652,11 @@
       "pushCommits_one": "Push {{count}} commit",
       "pushCommits_other": "Push {{count}} commits"
     },
+    "reviewErrors": {
+      "connectionChanged": "The Synapse Lab server connection changed. Try again.",
+      "desktopUpdateRequired": "Update Synapse Lab desktop to edit this item or load its repository options.",
+      "targetCheckTimedOut": "Timed out confirming the executing Synapse Lab server."
+    },
     "textGenerationFailure": {
       "kimiUnreadableOutput": "Kimi returned output Synapse Lab couldn't read. Try again.",
       "windowsBatchUnsafeArguments": "{{label}} runs through a Windows batch script that cannot take the multi-line prompt as an argument. Point Settings at the agent's executable, or use a custom command without {prompt} so Synapse Lab sends the prompt on stdin."
@@ -1511,7 +1683,8 @@
       "unsupportedLayout": "Synapse Lab doesn't support this GitHub Project layout yet."
     },
     "jiraConnect": {
-      "serverNeedsUpdate": "This server needs an Synapse Lab update first. Connect Jira in Synapse Lab desktop instead."
+      "serverNeedsUpdate": "This server needs an Synapse Lab update first. Connect Jira in Synapse Lab desktop instead.",
+      "updateHost": "Update Synapse Lab on this host to browse Jira on mobile."
     },
     "pickerProjection": {
       "repos_one": "{{count}} repo",
@@ -1533,19 +1706,31 @@
       "teams_one": "{{count}} team",
       "teams_other": "{{count}} teams"
     },
+    "repositories": {
+      "count_one": "{{count}} repository",
+      "count_other": "{{count}} repositories",
+      "partialLoadFailed_one": "{{failed}} of {{count}} repository failed to load.",
+      "partialLoadFailed_other": "{{failed}} of {{count}} repositories failed to load."
+    },
     "workspaceTrustDrawers": {
       "directories_one": "{{count}} directory",
       "directories_other": "{{count}} directories"
     }
   },
   "webShell": {
+    "iosTooOld": {
+      "cannotUpdate": "Synapse Lab needs iOS {{version}} or newer, which this device can’t install.",
+      "noUpdateOffered": "If no update is offered, Synapse Lab can’t run on this device.",
+      "update": "Synapse Lab needs iOS {{version}} or newer. Update it in Settings > General > Software Update."
+    },
     "pageRouteUnavailable": {
       "updateMessage": "This screen needs a newer Synapse Lab on your phone or on {{host}}.",
       "updateMessageNoHost": "This screen needs a newer Synapse Lab.",
       "updateTitle": "Update Synapse Lab"
     },
     "shellStateScreen": {
-      "isolationUnavailableAndroid": "Synapse Lab needs Android System WebView or Chrome 99 or newer. Update it from the Play Store, or pick a newer one in Developer options > WebView implementation."
+      "isolationUnavailableAndroid": "Synapse Lab needs Android System WebView or Chrome 99 or newer. Update it from the Play Store, or pick a newer one in Developer options > WebView implementation.",
+      "sameBuildFailed": "Your computer is still serving the same app build. Update Synapse Lab on your computer or check diagnostics."
     }
   },
   "worktree": {
