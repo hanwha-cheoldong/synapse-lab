@@ -3,6 +3,7 @@ import { ChevronDown, ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import {
+  multiAnswerHoldsComposer,
   multiAnswerPending,
   questionAsksForEdit,
   type MultiAnswerGroup
@@ -48,6 +49,14 @@ function OpenGroup({
             )}`
           : ''}
       </p>
+      {multiAnswerHoldsComposer(group) ? null : (
+        <p className="text-xs text-destructive" data-multi-answer-all-failed>
+          {t(
+            'bots.multiAnswer.allFailed',
+            'None of the answers could be used. Ask again, or close this comparison to chat as usual.'
+          )}
+        </p>
+      )}
       <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-2">
         {group.answers.map((answer) => (
           <BotMultiAnswerCard

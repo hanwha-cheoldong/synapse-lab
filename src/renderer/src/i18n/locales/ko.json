@@ -34825,6 +34825,7 @@
       "blocked": "읽기 전용이라 수정 시도 {{count}}건을 막았습니다.",
       "foldedSummary": "AI {{count}}개 비교 · {{agent}} 답으로 계속",
       "foldedAnswer": "{{agent}}의 답 (사용 안 함)",
+      "allFailed": "사용할 수 있는 답이 없습니다. 다시 묻거나, 이 비교를 닫고 평소처럼 채팅하세요.",
       "failed": "처리하지 못했습니다. 다시 시도해 주세요.",
       "reason": {
         "notLoggedIn": "이 AI는 로그인되어 있지 않습니다. 해당 CLI에서 로그인한 뒤 다시 시도해 주세요.",

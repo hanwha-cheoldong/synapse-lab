@@ -6,14 +6,14 @@ import { Badge } from '@/components/ui/badge'
 import { useTranslate } from '@/i18n/use-translate'
 import { NativeChatMarkdown } from '@/components/native-chat/markdown/NativeChatMarkdown'
 import type { MultiAnswer } from '../../../../../shared/bots/bot-multi-answer'
-import { classifyMultiAnswerFailure } from '../../../../../shared/bots/bot-multi-answer-failure'
+import { describeMultiAnswerFailure } from '../../../../../shared/bots/bot-multi-answer-failure'
 import { BotMultiAnswerAgentName } from './BotMultiAnswerAgentName'
 
 export function multiAnswerStatusKey(answer: MultiAnswer): string {
   if (answer.status !== 'failed') {
     return answer.status
   }
-  const code = classifyMultiAnswerFailure(answer)
+  const code = describeMultiAnswerFailure(answer).code
   return code === 'notLoggedIn'
     ? 'loginNeeded'
     : code === 'usageLimited'
@@ -86,8 +86,7 @@ export function BotMultiAnswerCard({
     ),
     unknown: t('bots.multiAnswer.reason.unknown', 'This AI failed with an unexpected error.')
   }
-  const failureReason =
-    answer.status === 'failed' ? reasons[classifyMultiAnswerFailure(answer)] : undefined
+  const failure = answer.status === 'failed' ? describeMultiAnswerFailure(answer) : undefined
   const canPick =
     canAct && onPick && (answer.status === 'done' || answer.status === 'stopped') && answer.text
   return (
@@ -96,9 +95,14 @@ export function BotMultiAnswerCard({
       data-multi-answer-status={answer.status}
       className="flex min-h-0 min-w-0 flex-col rounded-md border border-border bg-card"
     >
-      <div className="flex items-center gap-2 border-b border-border px-3 py-2 text-sm">
-        <BotMultiAnswerAgentName agent={answer.agent} />
-        <span className="min-w-0 truncate text-2xs text-muted-foreground">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-border px-3 py-2 text-sm">
+        <span className="shrink-0">
+          <BotMultiAnswerAgentName agent={answer.agent} />
+        </span>
+        <span
+          title={answer.model}
+          className="min-w-0 flex-1 basis-16 break-words text-2xs text-muted-foreground"
+        >
           {answer.model ?? t('bots.multiAnswer.defaultModel', 'Default model')}
         </span>
         <span className="ml-auto flex shrink-0 items-center gap-1.5">
@@ -110,22 +114,25 @@ export function BotMultiAnswerCard({
         </span>
       </div>
       <div className="scrollbar-sleek max-h-64 min-h-16 overflow-y-auto px-3 py-2 text-sm">
-        {answer.text ? (
+        {answer.text && (failure?.showText ?? true) ? (
           <NativeChatMarkdown content={answer.text} streaming={answer.status === 'running'} />
         ) : answer.status === 'running' ? (
           <span className="text-muted-foreground">
             {t('bots.multiAnswer.waiting', 'Waiting for the first words…')}
           </span>
         ) : null}
-        {failureReason ? (
-          <div className="flex flex-col gap-1.5" data-multi-answer-failure>
-            <p className="break-words text-destructive">{failureReason}</p>
-            {answer.error && answer.error !== answer.text ? (
+        {failure ? (
+          <div
+            className="flex flex-col gap-1.5 [&:not(:first-child)]:mt-2"
+            data-multi-answer-failure
+          >
+            <p className="break-words text-destructive">{reasons[failure.code]}</p>
+            {failure.detail ? (
               <details className="text-2xs text-muted-foreground">
                 <summary className="cursor-pointer select-none">
                   {t('bots.multiAnswer.reason.details', 'Technical details')}
                 </summary>
-                <p className="mt-1 break-words font-mono">{answer.error}</p>
+                <p className="mt-1 whitespace-pre-wrap break-words font-mono">{failure.detail}</p>
               </details>
             ) : null}
           </div>

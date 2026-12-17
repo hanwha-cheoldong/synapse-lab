@@ -63,6 +63,18 @@ export function multiAnswerPending(group: MultiAnswerGroup): boolean {
   return group.picked === undefined && group.cancelled !== true
 }
 
+/** Open and still useful: an answer is running or can be picked. When every answer failed, the chat is free again. */
+export function multiAnswerHoldsComposer(group: MultiAnswerGroup): boolean {
+  return (
+    multiAnswerPending(group) &&
+    group.answers.some(
+      (answer) =>
+        answer.status === 'running' ||
+        ((answer.status === 'done' || answer.status === 'stopped') && answer.text !== '')
+    )
+  )
+}
+
 /** A question that asks for changes, which a read-only answer can only describe. */
 export function questionAsksForEdit(question: string): boolean {
   return /(수정|고쳐|고치|바꿔|변경|만들어|작성해|삭제|지워|추가해|구현|리팩터|refactor|\b(edit|fix|write|create|modify|delete|remove|implement|rename|update|add)\b)/i.test(

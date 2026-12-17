@@ -35,3 +35,36 @@ export function classifyMultiAnswerFailure(failure: {
   }
   return 'unknown'
 }
+
+const SHORT_MESSAGE_CHARS = 300
+const SENTINELS = new Set(['failed', 'timeout', 'unavailable'])
+
+export type MultiAnswerFailureView = {
+  code: MultiAnswerFailureCode
+  /** The agent's own words, kept for the folded details only. */
+  detail: string | null
+  /** False when the answer text is only the agent's error message. */
+  showText: boolean
+}
+
+/** A failed answer's cause plus what to show: the CLI's error message must not pose as an answer. */
+export function describeMultiAnswerFailure(answer: {
+  error?: string
+  text: string
+  usageLimited?: boolean
+}): MultiAnswerFailureView {
+  const error = answer.error?.trim() ?? ''
+  const text = answer.text.trim()
+  const fromError = classifyMultiAnswerFailure({ error, usageLimited: answer.usageLimited })
+  const shortText = text !== '' && text.length <= SHORT_MESSAGE_CHARS
+  const fromText = shortText ? classifyMultiAnswerFailure({ error: text }) : 'unknown'
+  const textIsMessage = shortText && (text === error || fromText !== 'unknown')
+  const details = [error, textIsMessage ? text : ''].filter(
+    (part, index, all) => part !== '' && !SENTINELS.has(part) && all.indexOf(part) === index
+  )
+  return {
+    code: fromError !== 'unknown' ? fromError : textIsMessage ? fromText : 'unknown',
+    detail: details.length > 0 ? details.join('\n') : null,
+    showText: text !== '' && !textIsMessage
+  }
+}

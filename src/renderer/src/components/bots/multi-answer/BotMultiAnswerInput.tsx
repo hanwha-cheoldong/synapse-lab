@@ -60,6 +60,17 @@ export function BotMultiAnswerInput({
           'bots.multiAnswer.unavailableReason',
           'This AI isn’t ready: it needs to be installed and signed in.'
         )
+  const unselectableGroups = (['unsupported', 'unavailable'] as const)
+    .map(
+      (reason) =>
+        [
+          reason,
+          agents
+            .filter((entry) => !entry.selectable && (entry.reason ?? 'unavailable') === reason)
+            .map((entry) => multiAnswerAgentLabel(entry.agent))
+        ] as const
+    )
+    .filter(([, names]) => names.length > 0)
   return (
     <div
       data-multi-answer-input
@@ -116,13 +127,11 @@ export function BotMultiAnswerInput({
           <X className="size-4" />
         </Button>
       </div>
-      {agents
-        .filter((entry) => !entry.selectable)
-        .map((entry) => (
-          <p key={entry.agent} className="text-2xs text-muted-foreground">
-            {multiAnswerAgentLabel(entry.agent)}: {reasonOf(entry)}
-          </p>
-        ))}
+      {unselectableGroups.map(([reason, names]) => (
+        <p key={reason} className="text-2xs text-muted-foreground">
+          {names.join(', ')}: {reasonOf({ agent: '', selectable: false, reason })}
+        </p>
+      ))}
       <div className="flex items-end gap-2">
         <Textarea
           value={text}

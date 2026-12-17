@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { useBotChatOwner } from '../use-bot-chat-identity'
 import type { NativeChatStructuredViewProps } from '../../native-chat/native-chat-view-types'
-import { multiAnswerPending } from '../../../../../shared/bots/bot-multi-answer'
+import { multiAnswerHoldsComposer } from '../../../../../shared/bots/bot-multi-answer'
 import { buildAgentSessionHandoffContext } from '../../../../../shared/native-chat/transcript/agent-session-handoff-context'
 import type { NativeChatMessage } from '../../../../../shared/native-chat/native-chat-types'
 import { BotMultiAnswerGroupView } from './BotMultiAnswerGroupView'
@@ -39,7 +39,7 @@ export function BotMultiAnswerSurface({
       ),
     [state, sessionId]
   )
-  const pending = isHome ? groups.find(multiAnswerPending) : undefined
+  const pending = isHome ? groups.find(multiAnswerHoldsComposer) : undefined
   const history = useCallback(() => buildAgentSessionHandoffContext(messages), [messages])
 
   const run = useCallback(
@@ -84,7 +84,7 @@ export function BotMultiAnswerSurface({
   return (
     <>
       {groups.length > 0 ? (
-        <div className="scrollbar-sleek flex max-h-[55vh] flex-col gap-2 overflow-y-auto px-3 pb-2">
+        <div className="scrollbar-sleek flex max-h-[55vh] shrink-0 flex-col gap-2 overflow-y-auto px-3 pb-2">
           {groups.map((group) => (
             <BotMultiAnswerGroupView
               key={group.id}

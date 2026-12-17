@@ -34790,6 +34790,7 @@
       "blocked": "Read-only: {{count}} attempt to change something was blocked.",
       "foldedSummary": "Compared {{count}} AIs · continued with {{agent}}",
       "foldedAnswer": "Answer from {{agent}} (not used)",
+      "allFailed": "None of the answers could be used. Ask again, or close this comparison to chat as usual.",
       "failed": "Could not do that. Try again.",
       "reason": {
         "notLoggedIn": "This AI is not signed in. Sign in from its CLI, then try again.",

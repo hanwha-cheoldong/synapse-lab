@@ -10,6 +10,7 @@ import {
   MULTI_ANSWER_MIN_AGENTS,
   MULTI_ANSWER_QUESTION_MAX_CHARS,
   multiAnswerAgentSupported,
+  multiAnswerHoldsComposer,
   multiAnswerPending,
   multiAnswerPrompt,
   type MultiAnswer,
@@ -79,12 +80,14 @@ export class BotMultiAnswerRunner {
         throw new MultiAnswerRefusal('agent_unavailable')
       }
     }
-    if (
-      this.store
-        .list(bot.id)
-        .some((g) => g.chatSessionId === input.chatSessionId && multiAnswerPending(g))
-    ) {
+    const open = this.store
+      .list(bot.id)
+      .filter((g) => g.chatSessionId === input.chatSessionId && multiAnswerPending(g))
+    if (open.some(multiAnswerHoldsComposer)) {
       throw new MultiAnswerRefusal('pick_first')
+    }
+    for (const spent of open) {
+      this.cancel(spent.id)
     }
     const prompt = multiAnswerPrompt(input.history, question)
     const now = Date.now()

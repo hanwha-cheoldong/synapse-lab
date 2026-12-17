@@ -163,7 +163,8 @@ function langScenes(lang: Lang) {
             group([
               answer('claude', {
                 status: 'failed',
-                error: 'Your credit balance is too low to access the API.',
+                text: 'Credit balance is too low',
+                error: 'Credit balance is too low',
                 endedAt: base + 2000,
                 model: 'Opus 5.5'
               }),
