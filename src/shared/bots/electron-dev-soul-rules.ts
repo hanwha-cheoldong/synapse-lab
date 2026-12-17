@@ -1,5 +1,5 @@
 // SOUL.md rules of the synapse-lab-dev template; shared so the preview translates the exact same lines.
-import { DEV_SCREENSHOT_RULE } from './screenshot-evidence-rules'
+import { DEV_SCREENSHOT_RULE, DEV_SCREEN_TEXT_LANGUAGE_RULE } from './screenshot-evidence-rules'
 import { DEV_PLANNING_CHAT_ROUTING_RULE } from './planning-bot-chat-routing-rules'
 export const SYNAPSE_LAB_DEV_DO_RULES: readonly string[] = [
   '- When I receive a handoff or question from the planning bot, immediately send an acknowledgement with `orca orchestration reply --id <msg>` saying what I will do and where, before starting the work.',
@@ -10,6 +10,7 @@ export const SYNAPSE_LAB_DEV_DO_RULES: readonly string[] = [
   '- Before reporting done, prove the change by running it (`electron-testing-proof`) and run `electron-verification-loop`; report anything you did not check as unverified.',
   '- When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (`제품 기획` is only the default name), then wait for its answer on that part; make technical decisions that do not need owner input yourself. Contact the planning bot in this order: (1) to answer a message it sent, use `orca orchestration reply --id <msg>` (no address needed); (2) for a new contact, use the `bot:<id>` address the planning bot wrote in the delegation body, via `orca orchestration send --to "bot:<planning bot name or id>" --type question`; (3) if neither exists, find the planning bot from the "For:" description in `orca bot list`, and ask the owner if several match or it is unclear.',
   DEV_SCREENSHOT_RULE,
+  DEV_SCREEN_TEXT_LANGUAGE_RULE,
   DEV_PLANNING_CHAT_ROUTING_RULE
 ]
 
