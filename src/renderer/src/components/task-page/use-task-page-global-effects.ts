@@ -6,6 +6,7 @@ import { hasVisibleOverlay } from '@/lib/overlay-interaction/visible-overlay'
 import { isEditableTarget } from '@/lib/text-input/focus/editable-target'
 import { isImeOwnedKeyboardEvent } from '@/lib/text-input/ime/ime-composition-keyboard-event'
 import { useAppStore } from '@/store'
+import { claimHistoryNavigation } from '@/lib/workspace/history-navigation-source-dedupe'
 import { keybindingMatchesAction } from '../../../../shared/keybindings/matching'
 
 function isTextEntryTarget(target: HTMLElement): boolean {
@@ -127,7 +128,9 @@ export function useTaskPageGlobalEffects(model: TaskPageJiraSummaryGenerationMod
         return
       }
       handledMouseBack = true
-      closeTaskDetailPage()
+      if (claimHistoryNavigation('dom-input', 'back')) {
+        closeTaskDetailPage()
+      }
     }
 
     // Why: macOS mouse utilities (e.g. Logi Options+) remap side-buttons to browser.back chords, and some platforms emit BrowserBack.
@@ -150,7 +153,7 @@ export function useTaskPageGlobalEffects(model: TaskPageJiraSummaryGenerationMod
       }
       event.preventDefault()
       event.stopPropagation()
-      if (!event.repeat) {
+      if (!event.repeat && claimHistoryNavigation('dom-input', 'back')) {
         closeTaskDetailPage()
       }
     }

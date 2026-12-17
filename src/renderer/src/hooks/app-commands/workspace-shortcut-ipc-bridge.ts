@@ -6,6 +6,7 @@ import { getVisibleWorktreeShortcutTargets } from '@/components/sidebar/worktree
 import { activateAndRevealWorkspace } from '@/lib/workspace/activation/worktree-activation'
 import { isGitRepoKind } from '../../../../shared/repository/repo-kind'
 import { runBuiltInOrReplacement } from '@/lib/plugins/commands/plugin-command-replacements'
+import { claimHistoryNavigation } from '@/lib/workspace/history-navigation-source-dedupe'
 import { useAppStore } from '../../store/index'
 import { showWorkspaceListThen } from '../../components/app-rail/app-rail-navigation'
 import { toggleAgentDashboardFromShortcut } from './agent-dashboard-command'
@@ -115,6 +116,9 @@ export function registerWorkspaceShortcutIpcBridge(unsubs: (() => void)[]): void
       const store = useAppStore.getState()
       // Why: mirror titlebar button visibility so the chord also works from tasks and detail pages.
       if (!canNavigateWorktreeHistory(store)) {
+        return
+      }
+      if (!claimHistoryNavigation('window-swipe', direction)) {
         return
       }
       if (direction === 'back') {
