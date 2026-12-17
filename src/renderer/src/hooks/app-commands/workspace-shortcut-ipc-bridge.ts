@@ -7,6 +7,7 @@ import { activateAndRevealWorkspace } from '@/lib/workspace/activation/worktree-
 import { focusWindowByKey } from '@/lib/workspace/ownership/window-ownership-client'
 import { isGitRepoKind } from '../../../../shared/repository/repo-kind'
 import { runBuiltInOrReplacement } from '@/lib/plugins/commands/plugin-command-replacements'
+import { claimHistoryNavigation } from '@/lib/workspace/history-navigation-source-dedupe'
 import { useAppStore } from '../../store/index'
 import { showWorkspaceListThen } from '../../components/app-rail/app-rail-navigation'
 import { isWorkspaceBoardAvailable } from '../../../../shared/settings/workspace-board-availability'
@@ -124,6 +125,9 @@ export function registerWorkspaceShortcutIpcBridge(unsubs: (() => void)[]): void
       const store = useAppStore.getState()
       // Why: mirror the title-bar arrows and in-renderer shortcut availability across all platforms.
       if (selectWorktreeCreationSurfaceShown(store) || !canNavigateWorktreeHistory(store)) {
+        return
+      }
+      if (!claimHistoryNavigation('window-swipe', direction)) {
         return
       }
       if (direction === 'back') {
