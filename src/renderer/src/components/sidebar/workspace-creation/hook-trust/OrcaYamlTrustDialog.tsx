@@ -9,7 +9,8 @@ import {
   DialogTitle
 } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
-import { useAppStore } from '@/store'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
+import { parseExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 import type { OrcaHookTrustKind } from '../../../../../../shared/workspace-setup/hooks/orca-hook-trust-entries'
 import { Trans } from 'react-i18next'
 import { i18n } from '@/i18n/i18n'
@@ -31,8 +32,8 @@ type ScriptKind = OrcaHookTrustKind
 const OrcaYamlTrustDialog = React.memo(function OrcaYamlTrustDialog() {
   const t = useTranslate()
   useUiLanguageRevision()
-  const activeModal = useAppStore((s) => s.activeModal)
-  const modalData = useAppStore((s) => s.modalData)
+  const activeModal = useAppStoreKey('activeModal')
+  const modalData = useAppStoreKey('modalData')
   const closeModal = appStoreActions.closeModal
   const markOrcaHookScriptConfirmed = appStoreActions.markOrcaHookScriptConfirmed
   const markOrcaHookRepoAlwaysTrusted = appStoreActions.markOrcaHookRepoAlwaysTrusted
@@ -61,6 +62,11 @@ const OrcaYamlTrustDialog = React.memo(function OrcaYamlTrustDialog() {
   const repoWideTrust = modalData.repoWideTrust === true
   const automation = modalData.automation === true
   const sharedFolder = typeof modalData.sharedFolder === 'string' ? modalData.sharedFolder : ''
+  const executionHostName =
+    typeof modalData.executionHostName === 'string' ? modalData.executionHostName : ''
+  const hostId = parseExecutionHostId(
+    typeof modalData.hostId === 'string' ? modalData.hostId : undefined
+  )?.id
   const previouslyApproved = versionOnly && modalData.previouslyApproved === true
   const reviewCopy =
     modalData.skippedSetupReview === 'created-branch'
@@ -80,10 +86,10 @@ const OrcaYamlTrustDialog = React.memo(function OrcaYamlTrustDialog() {
     (decision: 'run' | 'trust' | 'skip') => {
       if (decision !== 'skip' && repoId) {
         if (versionOnly && contentHash) {
-          markOrcaHookScriptConfirmed(repoId, scriptKind, contentHash)
+          markOrcaHookScriptConfirmed(repoId, scriptKind, contentHash, hostId)
         }
         if (decision === 'trust') {
-          markOrcaHookRepoAlwaysTrusted(repoId)
+          markOrcaHookRepoAlwaysTrusted(repoId, hostId)
         }
       }
       onResolve?.(decision)
@@ -93,6 +99,7 @@ const OrcaYamlTrustDialog = React.memo(function OrcaYamlTrustDialog() {
       versionOnly,
       closeModal,
       contentHash,
+      hostId,
       markOrcaHookRepoAlwaysTrusted,
       markOrcaHookScriptConfirmed,
       onResolve,
@@ -127,12 +134,14 @@ const OrcaYamlTrustDialog = React.memo(function OrcaYamlTrustDialog() {
                   previouslyApproved,
                   sourceFileName,
                   t,
-                  Boolean(sharedFolder)
+                  Boolean(sharedFolder),
+                  Boolean(executionHostName)
                 )
               }
               components={{
                 code: <code />,
                 repo: <>{repoName}</>,
+                host: <bdi className="wrap-anywhere">{executionHostName}</bdi>,
                 folder: <code className="wrap-anywhere">{sharedFolder}</code>
               }}
             />
@@ -163,7 +172,7 @@ const OrcaYamlTrustDialog = React.memo(function OrcaYamlTrustDialog() {
           </p>
         )}
 
-        <DialogFooter>
+        <DialogFooter className="min-w-0 sm:flex-wrap">
           <Button variant="ghost" onClick={() => resolveAndClose('skip')}>
             {t('auto.components.sidebar.OrcaYamlTrustDialog.43b7bec4cd', "Don't run")}
           </Button>

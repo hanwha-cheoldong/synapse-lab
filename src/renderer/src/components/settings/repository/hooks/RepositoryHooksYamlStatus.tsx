@@ -28,12 +28,31 @@ const YAML_WARNING_CARD_STYLES = {
   titleClassName: 'text-amber-700 dark:text-amber-300'
 }
 
+export type YamlHooksState =
+  | 'checking'
+  | 'loaded'
+  | 'missing'
+  | 'invalid'
+  | 'update-available'
+  | 'error'
+
 function getYamlStateCopy(
-  yamlState: string,
+  yamlState: Extract<YamlHooksState, 'invalid' | 'update-available' | 'error'>,
   fileName: RepoConfigFileName,
   t: Translate = translate
 ): { heading: string; description: string } {
   switch (yamlState) {
+    case 'error':
+      return {
+        heading: t(
+          'worktree.archiveTrust.inspectionFailed',
+          "Couldn't load orca.yaml for approval."
+        ),
+        description: t(
+          'worktree.archiveTrust.inspectionFailedDescription',
+          'Check that the repository host is reachable and orca.yaml is valid, then try again.'
+        )
+      }
     case 'update-available':
       return {
         heading: t(
@@ -46,7 +65,7 @@ function getYamlStateCopy(
           'The file contains configuration keys that this version of Orca does not recognize. You may need to update Orca, or check the file for typos.'
         )
       }
-    default:
+    case 'invalid':
       return {
         heading: t(
           'auto.components.settings.RepositoryHooksSection.623e0c9f31',
@@ -220,7 +239,7 @@ export function RepositoryHooksYamlStatus({
   setupOnly?: boolean
   sharedFileName: RepoConfigFileName
   yamlPresentation?: HookYamlPresentation
-  yamlState: string
+  yamlState: YamlHooksState
   yamlHooks: OrcaHooks | null
   copiedTemplate: boolean
   onCopyTemplate: () => void
@@ -230,6 +249,13 @@ export function RepositoryHooksYamlStatus({
     template: setupOnly ? GROUP_SETUP_HOOKS_TEMPLATE : EXAMPLE_TEMPLATE,
     archive: !setupOnly,
     issueCommand: !setupOnly
+  }
+  if (yamlState === 'checking') {
+    return (
+      <p className="text-sm font-medium text-muted-foreground">
+        {t('auto.components.settings.RepositoryHooksSection.673a7fd10e', 'Checking...')}
+      </p>
+    )
   }
   if (yamlState === 'loaded' || yamlState === 'missing') {
     return (
@@ -298,14 +324,14 @@ export function RepositoryHooksYamlStatus({
             onCopyTemplate={onCopyTemplate}
           />
         </div>
-      ) : (
+      ) : yamlState === 'update-available' ? (
         <ExampleTemplateCard
           fileName={sharedFileName}
           template={presentation.template}
           copiedTemplate={copiedTemplate}
           onCopyTemplate={onCopyTemplate}
         />
-      )}
+      ) : null}
     </div>
   )
 }

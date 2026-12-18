@@ -40,6 +40,8 @@ async function confirmIssueCommandReadResult(
     undefined,
     undefined,
     context,
+    undefined,
+    undefined,
     getIssueCommandTrustSourceName(result)
   )
   return approval.decision

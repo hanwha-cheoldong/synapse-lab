@@ -394,6 +394,15 @@
     }
   },
   "chat": {
+    "botContext": {
+      "memory": "Hafıza bu sohbetin dışında değiştirildi",
+      "soul": "Botun güncellenen kişilik tanımı uygulandı"
+    },
+    "tidyUp": {
+      "tidiedMemory": "Hafıza toparlandı",
+      "changes_one": "{{count}} değişiklik",
+      "changes_other": "{{count}} değişiklik"
+    },
     "ask": {
       "send": "Gönder",
       "notNow": "Şimdi değil",
@@ -491,7 +500,9 @@
       "photosAccessDenied": "Ayarlar'da Synapse Lab'nın fotoğraf eklemesine izin verin",
       "imageTooLarge": "Bu görsel çok büyük",
       "previousImage": "Önceki görsel",
-      "nextImage": "Sonraki görsel"
+      "nextImage": "Sonraki görsel",
+      "imageLoading": "Görsel yükleniyor",
+      "imageLoadFailed": "Görsel yüklenemedi"
     },
     "nativeChatProse": {
       "attachedImage": "Ekli görsel",
@@ -507,7 +518,6 @@
       "durationSeconds": "{{seconds}} sn",
       "edited": "Düzenlendi",
       "editing": "Düzenleniyor",
-      "exitCode": "çıkış {{exitCode}}",
       "fetched": "Getirildi",
       "fetching": "Getiriliyor",
       "listed": "Listelendi",
@@ -531,7 +541,8 @@
       "triedSearchWeb": "Web'de aramayı denedi",
       "task": "Görev",
       "scheduling": "Planlanıyor",
-      "scheduled": "Planlandı"
+      "scheduled": "Planlandı",
+      "opensDetails": "Ayrıntıları açar"
     },
     "nativeChatUserMessageFold": {
       "loadFailed": "Tam mesajı yeniden yükle",
@@ -579,7 +590,8 @@
       "permissionOwnNextMessage": "{{agent}} ayarları sonraki mesajınızdan itibaren geçerli olur. Şimdi uygulamak için bu yanıtı durdurun.",
       "codexModelRerouted": "Codex model değiştirdi: {{from}} → {{to}}.",
       "verifyGoogleAccount": "Google hesabını doğrula",
-      "googleVerificationHelp": "Google doğrulama yardımı"
+      "googleVerificationHelp": "Google doğrulama yardımı",
+      "harnessSwitched": "{{from}} ajanından {{to}} ajanına geçildi"
     },
     "ciResultLine": {
       "failingLead": "CI başarısız:",
@@ -723,6 +735,7 @@
       "noEffortLevels": "Kullanılabilir çaba düzeyi yok",
       "toggleOption": "{{value0}} aç/kapat",
       "ultra": "Ultra",
+      "persistent": "Sürekli",
       "xhigh": "Ekstra yüksek",
       "xhighShort": "Çok yüksek",
       "ultracode": "Ultracode",
@@ -730,8 +743,7 @@
       "permissionAppliesNextMessageCompact": "{{saved}} · sonraki mesaj",
       "permissionAppliesNextMessageTiming": "Sonraki mesajda uygulanır · şu anda {{active}} kullanılıyor",
       "modelsLoading": "Modeller yükleniyor…",
-      "signInForModels": "Kullanabileceğiniz modelleri görmek için oturum açın.",
-      "persistent": "Sürekli"
+      "signInForModels": "Kullanabileceğiniz modelleri görmek için oturum açın."
     },
     "sessionOptionPickers": {
       "dispatchUnconfirmed": "Ajana gönderildi, onaylanmadı",
@@ -746,7 +758,9 @@
       "onAttach": "Sohbet bağlandığında uygulanır",
       "heldPickRefused": "{{picked}} bu sohbette kullanılamıyor. {{kept}} korundu.",
       "searchModels": "Modelleri ara",
-      "noModelsMatch": "“{{query}}” ile eşleşen model yok"
+      "noModelsMatch": "“{{query}}” ile eşleşen model yok",
+      "agent": "Ajan",
+      "agentLabel": "Ajan, {{value}}"
     },
     "sessionOptionRows": {
       "defaultMarker": "Varsayılan",
@@ -1091,7 +1105,7 @@
       "pasteHintCopyLink": "Tarayıcı otomatik olarak açılamadı. “Bağlantıyı kopyala” düğmesine dokunun, bağlantıyı tarayıcınızda açın, ardından son adresi buraya yapıştırın."
     },
     "restartNote": {
-      "continued": "Synapse Lab, yeniden başlatmanın ardından bu ajandan devam etmesini istedi. İsteminiz yeniden gönderilmedi.",
+      "continued": "Synapse Lab, yeniden başlatmanın ardından ajandan devam etmesini istedi.",
       "refused": "Synapse Lab yeniden başlatmanın ardından bu sohbeti sürdüremedi. Devam etmek için bir mesaj gönderin.",
       "unconfirmed": "Synapse Lab yeniden başlatmanın ardından ajandan devam etmesini istedi ancak devam ettiğini doğrulayamadı. Yeni bir mesaj göndermeden önce son yanıtını kontrol edin.",
       "notConnected": "Synapse Lab yeniden başlatmanın ardından bu sohbete yeniden bağlanamadığı için ajandan devam etmesini istemedi."
@@ -1468,7 +1482,9 @@
     },
     "eventRow": {
       "running": "Çalışıyor",
-      "failed": "Başarısız"
+      "failed": "Başarısız",
+      "failedValue": "başarısız",
+      "doneValue": "tamamlandı"
     },
     "workerApproval": {
       "allowFor": "{{worker}} için {{tool}} izni verilsin mi?",
@@ -1498,22 +1514,13 @@
     "pairedServerAsk": {
       "title": "{{from}}, bu bilgisayarda {{to}} ile iletişim kurmak istiyor",
       "once": "Bir kez izin ver",
+      "alwaysAllow": "Her zaman izin ver",
       "always": "{{server}} için her zaman izin ver",
       "deny": "Reddet",
       "thisServer": "bu sunucu",
       "onThisServer": "bu sunucu",
       "serverAccess": "{{server}} üzerindeki ajanların buradaki CoBot’lara mesaj göndermesine izin verilsin mi?",
-      "notNow": "Şimdi değil",
-      "alwaysAllow": "Her zaman izin ver"
-    },
-    "botContext": {
-      "memory": "Hafıza bu sohbetin dışında değiştirildi",
-      "soul": "Botun güncellenen kişilik tanımı uygulandı"
-    },
-    "tidyUp": {
-      "tidiedMemory": "Hafıza toparlandı",
-      "changes_one": "{{count}} değişiklik",
-      "changes_other": "{{count}} değişiklik"
+      "notNow": "Şimdi değil"
     },
     "tidyUpOff": {
       "turnedOff_one": "Hafıza toparlama kapatıldı: son {{count}} toparlama başarısız oldu. {{error}}",
@@ -1535,7 +1542,8 @@
       "openOnComputer": "Bu dosya türü telefonda önizlenemiyor. {{name}} dosyasını bilgisayarınızda açın.",
       "hostUpdateFeature": "Ek önizlemeleri için daha yeni bir sürüm gerekiyor.",
       "loading": "Ek yükleniyor…",
-      "markdownTruncated": "{{total}} öğeden ilk {{loaded}} tanesi gösteriliyor. Kalanını görmek için Kaynak sekmesine dokunun."
+      "markdownTruncated": "{{total}} öğeden ilk {{loaded}} tanesi gösteriliyor. Kalanını görmek için Kaynak sekmesine dokunun.",
+      "changed": "Ek yüklenirken değişti."
     },
     "agentSession": {
       "launchFailed": "{{agent}} sohbeti açılamadı.",
@@ -1583,6 +1591,57 @@
       "runCommandTitle": "Bir komut çalıştırılsın mı?",
       "approveActionTitle": "Bu işlem onaylansın mı?",
       "allowToolCallTitle": "Bu araç çağrısına izin verilsin mi?"
+    },
+    "harnessSwitch": {
+      "pendingNextTurn": "Sonraki mesajınızda {{agent}} ajanına geçilecek",
+      "queuedMessageSwitchesTo": "Sıradaki mesajla {{agent}} ajanına geçilir",
+      "currentAgent": "Mevcut",
+      "pillLabelWithModel": "Bir sonraki mesajınızda {{agent}} ajanına geçilir, {{model}}",
+      "hostOutdated": "Geçiş yapmak için {{host}} üzerinde daha yeni bir sürüm gerekiyor",
+      "hostUnsupported": "{{host}} üzerinde henüz ajan değiştirilemiyor",
+      "serverUnsupported": "Bu sunucuda henüz ajan değiştirilemiyor",
+      "hostUnreachable": "{{host}} sunucusuna ulaşılamıyor",
+      "loadFailed": "Ajanlar yüklenemedi"
+    },
+    "turnSummary": {
+      "fileEdited": "1 dosya düzenlendi",
+      "filesEdited": "{{value0}} dosya düzenlendi",
+      "fileRead": "1 dosya okundu",
+      "filesRead": "{{value0}} dosya okundu",
+      "search": "1 arama",
+      "searches": "{{value0}} arama",
+      "folderListed": "1 klasör listelendi",
+      "foldersListed": "{{value0}} klasör listelendi",
+      "command": "1 komut",
+      "commands": "{{value0}} komut",
+      "webSearch": "1 web araması",
+      "webSearches": "{{value0}} web araması",
+      "browserStep": "1 tarayıcı adımı",
+      "browserSteps": "{{value0}} tarayıcı adımı",
+      "integrationCall": "1 entegrasyon çağrısı",
+      "integrationCalls": "{{value0}} entegrasyon çağrısı",
+      "agent": "1 ajan",
+      "agents": "{{value0}} ajan",
+      "planUpdated": "plan güncellendi",
+      "tool": "1 araç",
+      "tools": "{{value0}} araç",
+      "failed": "{{value0}} başarısız"
+    },
+    "toolSheet": {
+      "failed": "Başarısız",
+      "done": "Tamamlandı",
+      "stopped": "Durduruldu",
+      "exitCode": "çıkış {{value0}}",
+      "copyFailed": "Kopyalanamadı",
+      "copyCommand": "Komutu kopyala",
+      "copyOutput": "Çıktıyı kopyala",
+      "command": "Komut",
+      "output": "Çıktı",
+      "openFile": "Dosyayı aç",
+      "copyAnswer": "Yanıtı kopyala",
+      "headOnly": "Yalnızca başlangıç gösteriliyor. Kalanını yüklemek için yeniden açın.",
+      "asked": "İstenen",
+      "answer": "Yanıt"
     }
   },
   "common": {
@@ -1636,7 +1695,8 @@
     },
     "agentSpinner": {
       "monitoring": "Arka plan görevleri izleniyor",
-      "unconfirmed": "Doğrulanamadı"
+      "unconfirmed": "Doğrulanamadı",
+      "sleeping": "Uyku modunda"
     },
     "agentStateDot": {
       "monitoring": "Arka plan görevleri izleniyor",
@@ -2103,6 +2163,23 @@
       "label": "Mermaid diyagramı"
     },
     "native-chat": {
+      "botFold": {
+        "count": "{{count}} güncelleme",
+        "memoryUpdated": "Bellek güncellendi",
+        "toolAdded": "Araç eklendi",
+        "importDone": "İçe aktarma tamamlandı",
+        "ran": "Çalıştırıldı",
+        "automationCreated": "Otomasyon oluşturuldu",
+        "automationUpdated": "Otomasyon güncellendi",
+        "waitOver": "Bekleme sona erdi"
+      },
+      "botRequest": {
+        "asked": "Soru yöneltilen:",
+        "handedTo": "Devredilen:"
+      },
+      "clientAsk": {
+        "pairedComputer": "Eşleştirilmiş bilgisayar"
+      },
       "slashCommandDescriptions": {
         "newChat": "Yeni bir sohbet başlat",
         "compactContext": "Sohbet bağlamını sıkıştır",
@@ -2110,7 +2187,17 @@
         "model": "Modeli seç",
         "effort": "Akıl yürütme düzeyini seç",
         "planSwitch": "Plan moduna geç",
-        "buildSwitch": "Build moduna geç"
+        "buildSwitch": "Build moduna geç",
+        "antigravityBoost": "Karmaşık görevler için Boost çoklu ajan orkestratörünü çağır",
+        "antigravityBrowser": "Web görevleri için bir tarayıcı ajanı çağır",
+        "antigravityCompact": "Sohbeti şimdi sıkıştır (bağlam penceresini boşaltmak için geçmişi özetle)",
+        "antigravityGoal": "Belirtilen hedef tamamen bitene kadar çalıştır",
+        "antigravityGrillMe": "Bir plan üzerinde uzlaşmak için bana sorular sor",
+        "antigravityLearn": "Yeniden kullanılabilir beceri veya kurallar çıkarmak için son başarıları ya da düzeltmeleri değerlendir",
+        "antigravityPlan": "Bir görevi yürütmeden önce dikkatlice planla",
+        "antigravitySchedule": "Bir talimatı yinelenen bir zamanlamayla veya tek seferlik zamanlayıcı olarak çalıştır",
+        "antigravityTeamwork": "Büyük projeleri otonom olarak üstlenmek için bir ajan ekibi çağır",
+        "antigravityUsage": "Oturum token kullanımını ve hesap kotasını göster"
       },
       "composer": {
         "clearDescription": "Konuşma bağlamını temizle",
@@ -2138,7 +2225,13 @@
         "permissionFromAgentSettings": "{{mode}}, {{agent}} ayarlarından",
         "mcpSkillConnecting": "Bağlanıyor… Hazır olduğunda becerileri görünür.",
         "mcpSkillNeedsSignIn": "Oturum açmanız gerekiyor. Becerilerini kullanmak için /mcp üzerinden oturum açın.",
-        "mcpSkillSignInNotShared": "Sohbet bu sunucudaki becerileri kontrol edemiyor: oturum bilgisi Claude Code'da."
+        "mcpSkillSignInNotShared": "Sohbet bu sunucudaki becerileri kontrol edemiyor: oturum bilgisi Claude Code'da.",
+        "commands": "Komutlar",
+        "skills": "Beceriler",
+        "agents": "Ajanlar",
+        "recent": "Son kullanılanlar",
+        "bots": "Botlar",
+        "files": "Dosyalar"
       },
       "goal": {
         "sentAsGoal": "Hedef olarak gönderildi"
@@ -2165,7 +2258,36 @@
       "slackMirror": {
         "retry": "Yeniden dene",
         "switch": "Bu sohbeti Slack’te paylaş",
-        "delete": "Slack’ten sil"
+        "delete": "Slack’ten sil",
+        "channel": "{{channel}} kanalındaki yazışmaya da gönderilir",
+        "detailChannel": "{{channel}} kanalındaki herkes mesajlarınızı ve {{bot}} botunun yanıtlarını görebilir. Araç çağrıları ve alt ajanlar Synapse Lab’da kalır.",
+        "detailExternal": "Çalışma alanınızın dışından katılanlar dâhil, {{channel}} kanalındaki herkes mesajlarınızı ve {{bot}} botunun yanıtlarını görebilir. Araç çağrıları ve alt ajanlar Synapse Lab’da kalır.",
+        "detailFallback": "Mesajlar adınız belirtilerek {{bot}} hesabından gönderilir. Kendi hesabınızdan göndermek için Slack’te ayarı güncelleyin.",
+        "detailOwnDm": "Mesajlarınız ve {{bot}} botunun yanıtları bu özel yazışmada görünür. Yazışmayı yalnızca siz görebilirsiniz. Araç çağrıları ve alt ajanlar Synapse Lab’da kalır.",
+        "detailRemoved": "{{bot}} kanaldan kaldırıldı.",
+        "detailRemovedFrom": "{{bot}}, {{channel}} kanalından kaldırıldı.",
+        "detailSomeonesDm": "Mesajlarınız ve {{bot}} botunun yanıtları, bu özel yazışmadaki kişi tarafından görülebilir. Araç çağrıları ve alt ajanlar Synapse Lab’da kalır.",
+        "detailTheirDm": "Mesajlarınız ve {{bot}} botunun yanıtları, {{name}} tarafından özel yazışmada görülebilir. Araç çağrıları ve alt ajanlar Synapse Lab’da kalır.",
+        "detailThread": "Kanaldaki herkes mesajlarınızı ve {{bot}} botunun yanıtlarını görebilir. Araç çağrıları ve alt ajanlar Synapse Lab’da kalır.",
+        "detailUnavailable": "Bu Slack yazışması silinmiş veya kanalı arşivlenmiş.",
+        "failed": "Slack’e gönderilmedi",
+        "failedEmpty": "Slack’e gönderilmedi · Gönderilecek içerik yok",
+        "failedFile": "Slack’e gönderilmedi · Dosya çok büyük",
+        "failedTooLong": "Slack’e gönderilmedi · Mesaj çok uzun",
+        "headingChannel": "{{channel}} kanalındaki Slack yazışması",
+        "headingDm": "Slack özel iletisi",
+        "headingThread": "Slack konuşma dizisi",
+        "off": "Yalnızca Synapse Lab’da",
+        "offNotInChannel": "Yalnızca Synapse Lab’da · Kanalda değil",
+        "offUnavailable": "Yalnızca Synapse Lab’da · Yazışmaya erişilemiyor",
+        "ownDm": "{{bot}} ile özel yazışmanıza da gönderilir",
+        "posting": "Slack’e gönderiliyor…",
+        "shortChannel": "{{channel}} ileti dizisi",
+        "shortDm": "Slack özel iletisi",
+        "shortThread": "Slack konuşma dizisi",
+        "someonesDm": "{{bot}} ile özel yazışmaya da gönderilir",
+        "theirDm": "{{name}} ile {{bot}} arasındaki özel yazışmaya da gönderilir",
+        "thread": "Slack yazışmasına da gönderilir"
       },
       "dismissDeliveryNotice": "Kapat",
       "typedBy": {
@@ -2181,15 +2303,23 @@
         "commandDescription": "Sohbeti son yanıtından dallandır"
       },
       "usage": {
-        "description": "Bu sohbette kullanılan Codex hesabının kullanım bilgilerini göster",
+        "description": "Bu sohbetin hesabını ve kullanımını göster",
         "sharedAccount": "Geçerli ortak hesap",
-        "failed": "Codex kullanım bilgileri yüklenemedi. Yeniden deneyin.",
+        "failed": "{{provider}} kullanımı yüklenemedi.",
         "codexVersion": "Bu Codex sürümü kullanım bilgilerini bildirmiyor. Codex’i güncelleyin.",
         "apiKeyAuth": "API anahtarıyla Codex kullanım bilgileri görüntülenemez. Kullanım bilgilerini görmek için Codex’te bir ChatGPT hesabıyla oturum açın.",
-        "title": "Codex kullanımı",
-        "loading": "Codex kullanım bilgileri yükleniyor…",
+        "title": "{{provider}} kullanımı",
+        "loading": "{{provider}} kullanımı yükleniyor…",
         "account": "Bu sohbetin kullandığı hesap",
-        "retry": "Yeniden dene"
+        "retry": "Tekrar dene",
+        "noQuota": "Bu hesap için kota bilgisi mevcut değil.",
+        "claudeAccount": "Claude hesabı",
+        "googleAccount": "Kayıtlı Google hesabı",
+        "customAuth": "API anahtarı veya özel uç nokta",
+        "geminiKey": "Gemini API anahtarı",
+        "signedOut": "Oturum açılmadı",
+        "unknown": "Hesap kullanılamıyor",
+        "payPerUse": "Kullandıkça öde"
       },
       "workerDock": {
         "coordinator": "Koordinatör bekleniyor",
@@ -2209,27 +2339,10 @@
         "workersRegion": "Alt ajanlar",
         "stopOnComputer": "Alt ajanları çalıştıkları bilgisayardan durdurun veya temizleyin"
       },
-      "botFold": {
-        "count": "{{count}} güncelleme",
-        "memoryUpdated": "Bellek güncellendi",
-        "toolAdded": "Araç eklendi",
-        "importDone": "İçe aktarma tamamlandı",
-        "ran": "Çalıştırıldı",
-        "automationCreated": "Otomasyon oluşturuldu",
-        "automationUpdated": "Otomasyon güncellendi",
-        "waitOver": "Bekleme sona erdi"
-      },
-      "botRequest": {
-        "asked": "Soru yöneltilen:",
-        "handedTo": "Devredilen:"
-      },
-      "clientAsk": {
-        "pairedComputer": "Eşleştirilmiş bilgisayar"
-      },
       "steer": {
         "notAnswered": "Yanıtlanmadı",
         "notAnsweredStop": "Durdurulmadan önce yanıtlanmadı",
-        "unread": "Yönlendir · okunması bekleniyor"
+        "unread": "Okunması bekleniyor"
       },
       "duration": {
         "hoursMinutesSeconds": "{{hours}} sa {{minutes}} dk {{seconds}} sn",
@@ -2252,6 +2365,15 @@
         "role": {
           "generalPurpose": "Genel amaçlı"
         }
+      },
+      "botContext": {
+        "soul": "Botun güncellenen kişilik tanımı uygulandı",
+        "memory": "Bellek bu sohbetin dışında düzenlendi"
+      },
+      "tidyUp": {
+        "changes_one": "{{count}} değişiklik",
+        "changes_other": "{{count}} değişiklik",
+        "tidiedMemory": "Bellek düzenlendi"
       }
     },
     "pullDownMenu": {
@@ -2555,6 +2677,7 @@
     "setup": {
       "alreadyActive": "Dikte şu anda bilgisayarda veya başka bir telefonda kullanılıyor. Aynı anda birden fazla cihazdan dikte etmek için bilgisayardaki Synapse Lab'yı güncelleyin.",
       "cloudModelNeedsKey": "OpenAI anahtarı gerekli",
+      "openAiCompatibleLabel": "OpenAI uyumlu",
       "inUseNeedsUpdate": "Dikte şu anda başka bir cihazda kullanılıyor. Her iki cihazdan da dikte etmek için {{update}}.",
       "deleteFailed": "Model silinemedi",
       "desktopUpdateRequired": "Mobil ses ayarlarını kullanmak için eşleştirilmiş bilgisayardaki Synapse Lab uygulamasını güncelleyin.",
@@ -2566,7 +2689,6 @@
       "sessionLimit": "Bu bilgisayarda çok fazla cihaz dikte ediyor. Biri bitince tekrar deneyin.",
       "sessionLost": "Diktenin bilgisayarla bağlantısı kesildi. Yeniden deneyin.",
       "updateFailed": "Dikte ayarları güncellenemedi",
-      "openAiCompatibleLabel": "OpenAI uyumlu",
       "connectionTooSlow": "Bağlantı sesli dikte için fazla yavaş. Bağlantı iyileştiğinde yeniden deneyin."
     },
     "controls": {
@@ -2721,7 +2843,8 @@
       "loading": "Medya yükleniyor…",
       "needsNewerOrca": "Medya önizlemesi daha yeni bir sürüm gerektirir.",
       "updateRequired": "Bu çalışma alanındaki medyaları oynatmak için Synapse Lab Mobile'ı güncelleyin",
-      "unsupportedCodec": "Bu medya dosyası oynatılamıyor. Codec'i bu cihazda desteklenmiyor olabilir."
+      "unsupportedCodec": "Bu medya dosyası oynatılamıyor. Codec'i bu cihazda desteklenmiyor olabilir.",
+      "changed": "Dosya indirme sırasında değişti. Önizlemeyi yeniden deneyin"
     },
     "fileMutationOwnership": {
       "sshOwnerChanged": "SSH bağlantısı doğrulanamadı. Sunucuya yeniden bağlanın ve tekrar deneyin."
@@ -2899,6 +3022,7 @@
     },
     "activeAgents": {
       "heading": "Etkin",
+      "nothingRunning": "Çalışan bir şey yok",
       "seeAll": "Tüm ajanları gör"
     },
     "bots": {
@@ -2970,7 +3094,8 @@
       "computerRemoved": "Bu sunucu bu telefondan kaldırıldı.",
       "couldNotLoad": "Sunucu yüklenemedi.",
       "couldNotSave": "Sunucu kaydedilemedi.",
-      "save": "Kaydet"
+      "save": "Kaydet",
+      "updateStepsServerOld": "Bu sunucu, makineler arası güncellemeleri desteklemeyen daha eski bir sürümde. Bir kez doğrudan sunucuda güncelleyin, ardından buradan güncelleyebilirsiniz."
     },
     "updates": {
       "cliFailedTitle": "{{product}} güncellenemedi",
@@ -3008,7 +3133,9 @@
       "failedGeneric": "Güncelleme tamamlanmadan durdu.",
       "failedManual": "Bu bilgisayarın elle güncellenmesi gerekiyor.",
       "failedPolicy": "Güncelleme politikanız bu güncellemeye izin vermiyor.",
+      "failedServerPolicy": "Bu sunucunun yönetici ilkesi bu güncellemeye izin vermiyor.",
       "failedVersionMismatch": "İndirilen güncelleme, yüklenmeden önce değişti. Yeniden denemeden önce tekrar kontrol edin.",
+      "failedRuntimeChanged": "Synapse Lab son kontrolden bu yana yeniden başlatıldı. Yeniden denemeden önce tekrar kontrol edin.",
       "failedGone": "Bilgisayar artık bu güncellemeyi sunmuyor.",
       "failedDownload": "İndirme kesintiye uğradı.",
       "failedTimeout": "Bilgisayar güncellemeyle ilgili yanıt vermeyi bıraktı.",
@@ -3029,8 +3156,6 @@
       "updateAnywayCounted": "Bu sunucuda terminaller çalışıyor. Güncelleme boyunca çalışmaya devam ederler ve Synapse Lab sunucusu yeniden başladığında bölmeleri yeniden bağlanır.",
       "serverUpdatedTo": "{{server}}, {{version}} sürümüne güncellendi",
       "updateComputerFirst": "Önce {{computer}} bilgisayarını güncelleyin",
-      "failedServerPolicy": "Bu sunucunun yönetici ilkesi bu güncellemeye izin vermiyor.",
-      "failedRuntimeChanged": "Synapse Lab son kontrolden bu yana yeniden başlatıldı. Yeniden denemeden önce tekrar kontrol edin.",
       "updateInstructions": "Güncelleme talimatları:",
       "failure": {
         "restartToInstallFailedMac": "Güncellemeyi yüklemek için yeniden başlatılamadı. Synapse Lab’dan çıkıp yeniden açın, ardından tekrar deneyin.",
@@ -3863,6 +3988,8 @@
       "agentCommandFailed": "Ayarlar → Ajanlar bölümündeki {{agent}} Komut ayarı {{agent}} uygulamasını başlatmadı: {{detail}}. Değiştirin veya sıfırlayın.",
       "antigravityAccountTypeUnsupported": "Antigravity seçilen hesap türünü desteklemiyor. Antigravity'yi güncelleyin veya Ayarlar bölümünde hesap türünü değiştirin.",
       "antigravityCloudProjectMissing": "Google Agent Platform için bir Google Cloud projesi gerekir. `gcloud config set project <id>` komutunu çalıştırın veya Ayarlar bölümünde bir proje girin.",
+      "antigravityApiKeyUnreadable": "Antigravity için kaydedilen Gemini API anahtarı bu bilgisayarda okunamıyor. Ayarlar → Hesaplar → Antigravity bölümünde anahtarı yeniden kaydedin.",
+      "antigravityApiKeyMissing": "Antigravity için kaydedilmiş bir Gemini API anahtarı yok ve GEMINI_API_KEY ayarlanmamış. Ayarlar → Hesaplar → Antigravity bölümünde bir anahtar ekleyin.",
       "agentCommandNotSignedIn": "Bu sohbetin çalıştığı bilgisayarda `{{loginCommand}}` komutuyla {{agent}} oturumu açın.",
       "agentNotSignedIn": "{{agent}} oturumu açın.",
       "agentStarting": "Ajan hâlâ başlatılıyor.",
@@ -3942,6 +4069,7 @@
       "notSignedIn": "{{agent}} oturumu açık değil.",
       "previousExitUnverifiable": "Önceki {{agent}} durdurulamadı.",
       "sessionBackendChanged": "Antigravity'de artık farklı şekilde oturum açıldığı için bu sohbet, önceki mesajlarını içeren yeni bir konuşmada devam ediyor.",
+      "sessionReplacedForMcpServers": "Kaydedilen konuşmadaki MCP sunucusu ayarları güncelliğini yitirmiş olabileceği için bu sohbet önceki mesajlarla birlikte yeni bir konuşmada devam ediyor.",
       "sessionRestoredWithHistory": "{{agent}} önceki oturumunu yeniden açamadı, bu nedenle bu sohbet önceki mesajlarını içeren yeni bir konuşmada devam ediyor.",
       "providerExitedAnswer": "{{agent}} durduğu için yanıtınız gönderilmedi. Devam etmek için bir mesaj gönderin.",
       "providerExitedRejection": "Bu mesaj gönderilmeden önce {{agent}} durdu.",
@@ -4002,8 +4130,6 @@
       "forkOriginalLatestOnlyNamed": "{{agent}} “{{detail}}” sohbetinde yalnızca son yanıtı dallandırabilir. O sohbeti açın ve son yanıt tamamlandıktan sonra onu dallandırın.",
       "antigravitySystemNotSignedIn": "Antigravity’de oturum açık değil. Bu sohbetin çalıştığı bilgisayarda `agy` komutuyla oturum açıp mesajınızı tekrar gönderin.",
       "unconfirmed": "Gönderilip gönderilmediği doğrulanamadı. Yeniden gönderilmedi.",
-      "antigravityApiKeyUnreadable": "Antigravity için kaydedilen Gemini API anahtarı bu bilgisayarda okunamıyor. Ayarlar → Hesaplar → Antigravity bölümünde anahtarı yeniden kaydedin.",
-      "antigravityApiKeyMissing": "Antigravity için kaydedilmiş bir Gemini API anahtarı yok ve GEMINI_API_KEY ayarlanmamış. Ayarlar → Hesaplar → Antigravity bölümünde bir anahtar ekleyin.",
       "agentSwitchUnavailable": "{{targetAgent}} bu sohbetin çalıştığı bilgisayarda kullanılamıyor; bu nedenle sohbet {{agent}} ile devam ediyor. {{targetAgent}} ajanını o bilgisayara yükleyin veya başka bir ajan seçin.",
       "agentSwitchNoAccount": "{{targetAgent}} ajanı burada oturum açmadığı için geçiş yapılamadı. {{targetAgent}} için oturum açın, ardından bu mesajı yeniden gönderin. Bu sohbet hâlâ {{agent}} ile devam ediyor.",
       "agentSwitchDropsApprovals": "{{targetAgent}} işlem yapmadan önce onay isteyemiyor; bu nedenle onay istenirken sohbet {{agent}} ile devam ediyor.",
@@ -4011,7 +4137,8 @@
       "mcpServerFailed": "{{server}} MCP sunucusuna bağlanılamadı. Yeniden bağlayın veya kaldırın.",
       "codexSystemHomeMissing": "Bu sohbet başlatılmaya çalışıldığında Codex'in System Default klasörü yoktu. Bu sohbeti çalıştıran bilgisayarda aynı HOME değerine sahip bir terminal açıp aynı desteklenen Codex kurulumuyla `cd \"$HOME\" && env -u CODEX_HOME -u CODEX_SQLITE_HOME codex app-server` komutunu çalıştırın. Codex ~/.codex klasörünü oluşturduktan sonra bu komutu durdurup sohbeti yeniden deneyin.",
       "conversationOpenElsewhere": "Bu konuşma başka bir Codex penceresinde, terminalde veya sohbette açık. Orada kapatıp yeniden deneyin.",
-      "permissionCheckUnavailable": "{{agent}} araç izinlerini kontrol edemedi. Bazı işlemler çalıştırılmadı. Bu sohbette devam edebilirsiniz."
+      "permissionCheckUnavailable": "{{agent}} araç izinlerini kontrol edemedi. Bazı işlemler çalıştırılmadı. Bu sohbette devam edebilirsiniz.",
+      "antigravityAuthUnreachable": "Antigravity, oturumunuzu doğrulamak için Google'a ulaşamadı."
     },
     "fileReader": {
       "copyReviewNotes": "İnceleme notlarını kopyala",
@@ -4121,6 +4248,7 @@
       "showMoreHint": "Mesajın tamamını gösterir"
     },
     "queuedMessageCardRow": {
+      "automation": "Otomasyon",
       "images_one": "{{count}} görsel",
       "images_other": "{{count}} görsel",
       "moreActions": "Diğer işlemler",
@@ -4130,7 +4258,6 @@
       "interrupt": "Kes ve gönder",
       "interruptHint": "Ajanın mevcut turunu durdur ve bu mesajı şimdi gönder",
       "sendNow": "Şimdi gönder",
-      "automation": "Otomasyon",
       "switchesTo": "{{agent}} ajanına geçer"
     },
     "queuedMessageComposer": {
@@ -4236,6 +4363,7 @@
       "renameChatFailed": "Sohbet yeniden adlandırılamadı. {{reason}}",
       "cli": "CLI",
       "cliOnly": "Yalnızca CLI",
+      "chatOnly": "Yalnızca sohbet",
       "saveChangesTo": "{{name}} üzerindeki değişiklikler kaydedilsin mi?",
       "saveChangesToNotes": "{{count}} nottaki değişiklikler kaydedilsin mi?",
       "editsOnPhone": "Düzenlemeleriniz yalnızca bu telefonda.",
@@ -4523,11 +4651,11 @@
       "waitForWorkerTask": "Bu görev bittikten sonra tekrar deneyin."
     },
     "workerAutoClose": {
+      "badge": "Çalışan",
+      "badgeTooltip": "Orkestrasyon çalışanı",
       "keepOpen": "Açık tut",
       "running": "Bitince 2 dk sonra kapanır",
-      "finished": "{{countdown}} sonra kapanır",
-      "badge": "Çalışan",
-      "badgeTooltip": "Orkestrasyon çalışanı"
+      "finished": "{{countdown}} sonra kapanır"
     },
     "terminalLayoutSheet": {
       "title": "Terminal düzeni",
@@ -4797,6 +4925,11 @@
         "remaining": "Kalan",
         "heading": "Kullanım yüzdeleri",
         "description": "Ana Sayfa ve Hesaplar’daki kullanım çubukları, her sınırın ne kadarının kullanıldığını veya kaldığını gösterir. Bu ayar telefona kaydedilir."
+      },
+      "files": {
+        "compactFolders": "Kompakt klasörler",
+        "heading": "Dosyalar",
+        "compactFoldersDescription": "İç içe klasörleri src/main/kotlin gibi tek satırda gösterir."
       }
     },
     "browserSettingsScreen": {
@@ -4821,6 +4954,13 @@
       "voice": "Ses",
       "chat": "Sohbet",
       "updateAvailable": "Güncelleme mevcut"
+    },
+    "defaultAgentView": {
+      "title": "Varsayılan ajan görünümü",
+      "chat": "Sohbet",
+      "tui": "TUI",
+      "chatDescription": "Biçimli mesajları ve kodu okuyun.",
+      "tuiDescription": "Ajanı terminalden yönetin."
     },
     "menuScreen": {
       "privacyPolicy": "Gizlilik politikası",
@@ -4952,7 +5092,26 @@
         "yesterday": "Dün",
         "undoAction": "Geri al",
         "nothingToUndo": "Geri alınacak bir şey kalmadı: O satırlar bu arada değişti.",
-        "empty": "Henüz değişiklik yok."
+        "empty": "Henüz değişiklik yok.",
+        "aChat": "Bir sohbet",
+        "added": "Eklendi: {{fact}}",
+        "addedMany": "{{count}} satır eklendi",
+        "bot": "Unutma işlemi · {{chat}} sohbetinden",
+        "changedMany": "{{count}} satır değiştirildi",
+        "chat": "“{{title}}” sohbeti",
+        "chatFrom": "{{chat}} · Kaynak: {{source}}",
+        "edited": "Düzenlendi: {{fact}}",
+        "forgot": "Unutuldu: {{fact}}",
+        "forgotMany": "{{count}} satır unutuldu",
+        "kept": "Synapse Lab · {{chat}} bunun üzerine yazdı",
+        "keptMany": "Başka sohbetlerin üzerine yazdığı {{count}} satır korundu",
+        "keptOne": "Başka bir sohbetin üzerine yazdığı satır korundu",
+        "owner": "Siz, Ayarlar üzerinden",
+        "secret": "{{author}} · Gizli bilgi içerdiği için geri alınamaz",
+        "tidied_one": "{{count}} satır düzenlendi",
+        "tidied_other": "{{count}} satır düzenlendi",
+        "tidyUp": "Temizlik · Geri al işlemi, MEMORY.md dosyasında bu temizlikle yapılan tüm değişiklikleri geri alır",
+        "undo": "Geri al"
       },
       "githubStatus": {
         "notInstalled": "Synapse Lab kurulu değil",
@@ -4969,13 +5128,6 @@
       "title": "Paylaşılan bağlantılar",
       "bots": "CoBot’lar",
       "description": "Yayımladığınız bağlantılar."
-    },
-    "defaultAgentView": {
-      "title": "Varsayılan ajan görünümü",
-      "chat": "Sohbet",
-      "tui": "TUI",
-      "chatDescription": "Biçimli mesajları ve kodu okuyun.",
-      "tuiDescription": "Ajanı terminalden yönetin."
     }
   },
   "sourceControl": {
@@ -5344,73 +5496,81 @@
       "syncStatus": "{{ahead}} ileride, {{behind}} geride"
     },
     "textGenerationFailure": {
-      "agentBinaryNotFound": "PATH içinde {{binary}} bulunamadı. Yapay zekâ destekli commit mesajlarını kullanmak için {{label}} aracını yükleyin.",
-      "agentCannotGenerateBranchName": "“{{agent}}” ajanı Kaynak Kontrolü AI branch adlarını desteklemiyor. Desteklenen ajanlar: {{agents}} veya Özel komut.",
-      "agentCannotGenerateChatName": "“{{agent}}” ajanı sohbet adlarını desteklemiyor. Desteklenen ajanlar: {{agents}} veya Özel komut.",
-      "agentCannotGenerateCommitMessage": "“{{agent}}” ajanı Kaynak Kontrolü AI commit mesajlarını desteklemiyor. Desteklenen ajanlar: {{agents}} veya Özel komut.",
-      "agentCannotGeneratePullRequest": "“{{agent}}” ajanı Kaynak Kontrolü AI pull request ayrıntılarını desteklemiyor. Desteklenen ajanlar: {{agents}} veya Özel komut.",
-      "agentCouldNotStart": "{{label}} başlatılamadı. Ayarlar bölümündeki ajan komutunu kontrol edip yeniden deneyin.",
-      "agentFailedToStart": "{{label}} başlatılamadı. Ayarlar bölümündeki ajan komutunu kontrol edip yeniden deneyin.",
-      "agentReportedError": "{{label}} bir hata bildirdi.",
+      "openCodeInvalidEvents": "OpenCode geçersiz JSON olayları döndürdü.",
       "antigravityInvalidEvents": "Antigravity geçersiz JSON olayları döndürdü.",
       "antigravityInvalidResult": "Antigravity geçersiz bir sonuç döndürdü.",
       "antigravityNoFinalResult": "Antigravity nihai bir sonuç döndürmedi.",
-      "chatNameAgentUnsupported": "Bu eylem için Ayarlar -> Sohbet -> Sohbet adları bölümünde desteklenen bir sohbet adı oluşturma ajanı seçin. Desteklenen ajanlar: {{agents}} veya Özel komut.",
-      "chatNameCustomCommandEmpty": "Özel komut boş. Ayarlar -> Sohbet -> Sohbet adları bölümünde bir komut ekleyin.",
-      "cliFailed": "{{label}} CLI komutu {{exitCode}} hata koduyla sonlandı.",
-      "cliFailedWithDetail": "{{label}} CLI komutu {{exitCode}} hata koduyla sonlandı: {{detail}}",
-      "cliTerminated": "{{label}} CLI komutu tamamlanmadan sonlandırıldı.",
-      "cliTerminatedWithDetail": "{{label}} CLI komutu tamamlanmadan sonlandırıldı: {{detail}}",
-      "commandTemplateEmptyBranchName": "Branch adları için komut şablonu boş.",
-      "commandTemplateEmptyChatName": "Sohbet adları için komut şablonu boş.",
-      "commandTemplateEmptyCommitMessage": "Commit mesajları için komut şablonu boş.",
-      "commandTemplateEmptyPullRequest": "Pull request ayrıntıları için komut şablonu boş.",
-      "commitMessageUnparseable": "Oluşturulan commit mesajı ayrıştırılamadı.",
-      "emptyCommitMessage": "{{label}} boş bir mesaj döndürdü.",
-      "emptyCommitMessageWithDetail": "{{label}} boş bir mesaj döndürdü. CLI çıktısı: {{detail}}",
-      "emptyJiraSummary": "{{label}} boş bir özet döndürdü.",
-      "emptyJiraSummaryWithDetail": "{{label}} boş bir özet döndürdü. CLI çıktısı: {{detail}}",
-      "emptyPullRequestDetails": "{{label}} pull request ayrıntıları için boş bir yanıt döndürdü.",
-      "emptyPullRequestDetailsWithDetail": "{{label}} pull request ayrıntıları için boş bir yanıt döndürdü. CLI çıktısı: {{detail}}",
-      "jiraAccountDisconnected": "Bu ana makinede seçili Jira hesabını yeniden bağlayın.",
-      "jiraDescriptionRequired": "Açıklama zorunludur.",
-      "jiraSummaryBusyInOtherDraft": "Başka bir taslakta zaten bir Jira başlığı oluşturuluyor.",
-      "jiraSummaryEmptyAfterSanitization": "Oluşturulan özet temizleme sonrasında boş kaldı.",
-      "kimiAgentChangeOnResume": "Kimi bir oturumu sürdürürken ajanı değiştiremez. Ajanı değiştiren ayarı kaldırın veya metin oluşturma tarifinde ya da CLI argümanlarında yeni bir oturum başlatın.",
+      "kimiUnreadableOutput": "Kimi, Synapse Lab'nın okuyamadığı bir çıktı döndürdü. Yeniden deneyin.",
+      "kimiSessionOccupied": "Bu oturum başka bir istemcide etkin olduğundan Kimi'de kullanılamadı. Oturumu orada durdurun veya o istemciden çıkın, ardından yeniden deneyin.",
+      "kimiInterrupted": "Kimi, metin oluşturmayı tamamlamadan kesintiye uğradı. Yeniden deneyin.",
+      "kimiFailed": "Kimi'de metin oluşturma tamamlanamadı. Yeniden denemeden önce hatayı kontrol etmek için çalıştırma sunucusunda Kimi'yi açın.",
       "kimiAgentOptionsConflict": "Kimi çakışan veya yinelenen ajan seçenekleri aldı. Metin oluşturma tarifinde veya CLI argümanlarında yalnızca tek bir --agent veya --agent-file seçeneği bırakıp yeniden deneyin.",
-      "kimiAuthFailed": "Kimi'de kimlik doğrulanamadı. Çalıştırma sunucusunda oturum açın veya sağlayıcı kimlik bilgilerini düzeltin, ardından yeniden deneyin.",
-      "kimiCancelled": "Kimi metin oluşturmayı tamamlamadan isteği iptal etti. Yeniden deneyin.",
-      "kimiConfigInvalid": "Kimi'nin yapılandırması geçersiz. Yeniden denemeden önce çalıştırma sunucusundaki model ve sağlayıcı yapılandırmasını kontrol edin.",
-      "kimiConflictingOptions": "Kimi çakışan seçenekler aldı: {{option}} ile {{otherOption}}. Yeniden denemeden önce metin oluşturma tarifini veya CLI argümanlarını düzeltin.",
-      "kimiConnectionFailed": "Kimi'nin sağlayıcısına bağlanılamadı. Çalıştırma sunucusundaki ağı kontrol edip yeniden deneyin.",
-      "kimiContextOverflow": "Kimi'nin bağlam sınırına ulaşıldı. İstemi kısaltın veya yeni bir oturum başlatın, ardından yeniden deneyin.",
-      "kimiContinueSessionConflict": "Kimi çakışan seçenekler aldı: --continue, --session. Yeniden denemeden önce metin oluşturma tarifini veya CLI argümanlarını düzeltin.",
+      "kimiOptionRejected": "Kimi bir seçeneği veya argümanı reddetti. Metin oluşturma tarifini veya CLI argümanlarını düzeltip yeniden deneyin.",
+      "kimiSessionNotFound": "Kimi'de istenen oturum bulunamadı. Mevcut bir oturumu kullanın veya yeni bir oturum başlatın.",
+      "kimiSessionOtherDirectory": "Bu Kimi oturumu başka bir dizine ait. Orada devam ettirin veya bu çalışma alanı için oluşturulmuş bir oturum kullanın.",
       "kimiCredentialVariableMissing": "Kimi için yapılandırılmış bir kimlik bilgisi ortam değişkeni eksik. Yeniden denemeden önce çalıştırma sunucusunda ayarlayın.",
       "kimiCredentialsRequired": "Kimi için sağlayıcı kimlik bilgileri gerekiyor. Çalıştırma sunucusunda Kimi'yi açın, bir sağlayıcı yapılandırın veya oturum açın, ardından yeniden deneyin.",
+      "kimiModelMissing": "Kimi için kullanılabilir bir model yapılandırılmamış. Çalıştırma sunucusunda Kimi'yi açıp bir model yapılandırın veya seçin, ardından yeniden deneyin.",
+      "kimiPromptHookBlocked": "Bir Kimi istem hook'u isteği engelledi veya tur başlatılamadı. Yeniden denemeden önce Kimi hook'larını ve yapılandırmasını gözden geçirin.",
+      "kimiCancelled": "Kimi metin oluşturmayı tamamlamadan isteği iptal etti. Yeniden deneyin.",
+      "kimiEmptyPrompt": "Kimi boş bir istem aldı. Metin oluşturma tarifindeki veya CLI argümanlarındaki bu girdiyi düzeltip yeniden deneyin.",
+      "kimiEmptyModel": "Kimi boş bir model değeri aldı. Metin oluşturma tarifindeki veya CLI argümanlarındaki bu girdiyi düzeltip yeniden deneyin.",
       "kimiEmptyAgent": "Kimi boş bir ajan değeri aldı. Metin oluşturma tarifindeki veya CLI argümanlarındaki bu girdiyi düzeltip yeniden deneyin.",
       "kimiEmptyAgentFilePath": "Kimi boş bir ajan dosyası yolu aldı. Metin oluşturma tarifindeki veya CLI argümanlarındaki bu girdiyi düzeltip yeniden deneyin.",
-      "kimiEmptyModel": "Kimi boş bir model değeri aldı. Metin oluşturma tarifindeki veya CLI argümanlarındaki bu girdiyi düzeltip yeniden deneyin.",
-      "kimiEmptyPrompt": "Kimi boş bir istem aldı. Metin oluşturma tarifindeki veya CLI argümanlarındaki bu girdiyi düzeltip yeniden deneyin.",
-      "kimiFailed": "Kimi'de metin oluşturma tamamlanamadı. Yeniden denemeden önce hatayı kontrol etmek için çalıştırma sunucusunda Kimi'yi açın.",
-      "kimiInterrupted": "Kimi, metin oluşturmayı tamamlamadan kesintiye uğradı. Yeniden deneyin.",
-      "kimiModelMissing": "Kimi için kullanılabilir bir model yapılandırılmamış. Çalıştırma sunucusunda Kimi'yi açıp bir model yapılandırın veya seçin, ardından yeniden deneyin.",
-      "kimiOptionRejected": "Kimi bir seçeneği veya argümanı reddetti. Metin oluşturma tarifini veya CLI argümanlarını düzeltip yeniden deneyin.",
       "kimiOutputFormatInvalid": "Kimi çıktı biçimi, istem modu ve desteklenen text veya stream-json değerlerinden birini gerektirir. Yeniden denemeden önce metin oluşturma tarifini veya CLI argümanlarını düzeltin.",
-      "kimiPromptHookBlocked": "Bir Kimi istem hook'u isteği engelledi veya tur başlatılamadı. Yeniden denemeden önce Kimi hook'larını ve yapılandırmasını gözden geçirin.",
-      "kimiProviderLimited": "Kimi sağlayıcı sınırına ulaştı veya sağlayıcı meşgul. Yeniden denemeden önce bekleyin veya istek sıklığını azaltın.",
-      "kimiResponseBlocked": "Kimi'nin yanıtı engellendiği için döndürülemedi. Yeniden denemeden önce istemi veya model yapılandırmasını gözden geçirin.",
       "kimiSessionIdRequired": "Kimi'nin istem modunda devam edebilmesi için bir oturum kimliği gerekiyor. Metin oluşturma tarifini veya CLI argümanlarını düzeltip yeniden deneyin.",
-      "kimiSessionNotFound": "Kimi'de istenen oturum bulunamadı. Mevcut bir oturumu kullanın veya yeni bir oturum başlatın.",
-      "kimiSessionOccupied": "Bu oturum başka bir istemcide etkin olduğundan Kimi'de kullanılamadı. Oturumu orada durdurun veya o istemciden çıkın, ardından yeniden deneyin.",
-      "kimiSessionOtherDirectory": "Bu Kimi oturumu başka bir dizine ait. Orada devam ettirin veya bu çalışma alanı için oluşturulmuş bir oturum kullanın.",
-      "kimiUnreadableOutput": "Kimi, Synapse Lab'nın okuyamadığı bir çıktı döndürdü. Yeniden deneyin.",
-      "noBranchChanges": "Özetlenecek branch değişikliği yok.",
-      "noModelForAgent": "{{label}} için kullanılabilir model yok.",
-      "noStagedChanges": "Özetlenecek stage'e eklenmiş değişiklik yok.",
-      "openCodeInvalidEvents": "OpenCode geçersiz JSON olayları döndürdü.",
+      "kimiConflictingOptions": "Kimi çakışan seçenekler aldı: {{option}} ile {{otherOption}}. Yeniden denemeden önce metin oluşturma tarifini veya CLI argümanlarını düzeltin.",
+      "kimiContinueSessionConflict": "Kimi çakışan seçenekler aldı: --continue, --session. Yeniden denemeden önce metin oluşturma tarifini veya CLI argümanlarını düzeltin.",
+      "kimiAgentChangeOnResume": "Kimi bir oturumu sürdürürken ajanı değiştiremez. Ajanı değiştiren ayarı kaldırın veya metin oluşturma tarifinde ya da CLI argümanlarında yeni bir oturum başlatın.",
+      "kimiResponseBlocked": "Kimi'nin yanıtı engellendiği için döndürülemedi. Yeniden denemeden önce istemi veya model yapılandırmasını gözden geçirin.",
+      "kimiAuthFailed": "Kimi'de kimlik doğrulanamadı. Çalıştırma sunucusunda oturum açın veya sağlayıcı kimlik bilgilerini düzeltin, ardından yeniden deneyin.",
+      "kimiConnectionFailed": "Kimi'nin sağlayıcısına bağlanılamadı. Çalıştırma sunucusundaki ağı kontrol edip yeniden deneyin.",
+      "kimiProviderLimited": "Kimi sağlayıcı sınırına ulaştı veya sağlayıcı meşgul. Yeniden denemeden önce bekleyin veya istek sıklığını azaltın.",
+      "kimiContextOverflow": "Kimi'nin bağlam sınırına ulaşıldı. İstemi kısaltın veya yeni bir oturum başlatın, ardından yeniden deneyin.",
+      "kimiConfigInvalid": "Kimi'nin yapılandırması geçersiz. Yeniden denemeden önce çalıştırma sunucusundaki model ve sağlayıcı yapılandırmasını kontrol edin.",
+      "promptTooLargeForWindows": "{{label}} istemi Windows komut satırı için çok büyük. Daha az değişikliği stage'e ekleyip yeniden deneyin.",
+      "promptTooLargeForArgument": "{{label}} istemi tek bir komut satırı argümanı olarak iletilemeyecek kadar büyük. Daha az değişikliği stage'e ekleyip yeniden deneyin.",
+      "agentCouldNotStart": "{{label}} başlatılamadı. Ayarlar bölümündeki ajan komutunu kontrol edip yeniden deneyin.",
+      "agentFailedToStart": "{{label}} başlatılamadı. Ayarlar bölümündeki ajan komutunu kontrol edip yeniden deneyin.",
+      "agentBinaryNotFound": "PATH içinde {{binary}} bulunamadı. Yapay zekâ destekli commit mesajlarını kullanmak için {{label}} aracını yükleyin.",
+      "timedOut": "Oluşturma işlemi {{seconds}} saniye sonra zaman aşımına uğradı.",
       "outputTooLarge": "{{label}} CLI komutu çok fazla çıktı üretti. Ajanın CLI yapılandırmasını kontrol edip yeniden deneyin.",
-      "planAgentUnsupported": "“{{agent}}” ajanı yapay zekâ destekli commit mesajlarını desteklemiyor.",
+      "windowsBatchUnsafeArguments": "{{label}}, çok satırlı istemi argüman olarak alamayan bir Windows toplu iş betiği üzerinden çalışır. Ayarlar bölümünde ajanın yürütülebilir dosyasını belirtin veya Synapse Lab'nın istemi stdin üzerinden göndermesi için {prompt} içermeyen özel bir komut kullanın.",
+      "cliTerminated": "{{label}} CLI komutu tamamlanmadan sonlandırıldı.",
+      "cliTerminatedWithDetail": "{{label}} CLI komutu tamamlanmadan sonlandırıldı: {{detail}}",
+      "cliFailed": "{{label}} CLI komutu {{exitCode}} hata koduyla sonlandı.",
+      "cliFailedWithDetail": "{{label}} CLI komutu {{exitCode}} hata koduyla sonlandı: {{detail}}",
+      "agentReportedError": "{{label}} bir hata bildirdi.",
+      "emptyCommitMessage": "{{label}} boş bir mesaj döndürdü.",
+      "emptyCommitMessageWithDetail": "{{label}} boş bir mesaj döndürdü. CLI çıktısı: {{detail}}",
+      "emptyPullRequestDetails": "{{label}} pull request ayrıntıları için boş bir yanıt döndürdü.",
+      "emptyPullRequestDetailsWithDetail": "{{label}} pull request ayrıntıları için boş bir yanıt döndürdü. CLI çıktısı: {{detail}}",
+      "emptyJiraSummary": "{{label}} boş bir özet döndürdü.",
+      "emptyJiraSummaryWithDetail": "{{label}} boş bir özet döndürdü. CLI çıktısı: {{detail}}",
+      "commitMessageUnparseable": "Oluşturulan commit mesajı ayrıştırılamadı.",
+      "pullRequestDetailsUnparseable": "Oluşturulan pull request ayrıntıları ayrıştırılamadı.",
+      "jiraSummaryEmptyAfterSanitization": "Oluşturulan özet temizleme sonrasında boş kaldı.",
+      "jiraDescriptionRequired": "Açıklama zorunludur.",
+      "jiraAccountDisconnected": "Bu ana makinede seçili Jira hesabını yeniden bağlayın.",
+      "jiraSummaryBusyInOtherDraft": "Başka bir taslakta zaten bir Jira başlığı oluşturuluyor.",
+      "stagedChangesReadFailed": "Stage'e eklenen değişiklikler okunamadı.",
+      "noStagedChanges": "Özetlenecek stage'e eklenmiş değişiklik yok.",
+      "noBranchChanges": "Özetlenecek branch değişikliği yok.",
+      "commandTemplateEmptyCommitMessage": "Commit mesajları için komut şablonu boş.",
+      "commandTemplateEmptyPullRequest": "Pull request ayrıntıları için komut şablonu boş.",
+      "commandTemplateEmptyBranchName": "Branch adları için komut şablonu boş.",
+      "commandTemplateEmptyChatName": "Sohbet adları için komut şablonu boş.",
+      "sourceControlAgentUnsupported": "Bu eylem için Ayarlar -> Git -> Kaynak Kontrolü AI bölümünde desteklenen bir ajan seçin. Desteklenen ajanlar: {{agents}} veya Özel komut.",
+      "chatNameAgentUnsupported": "Bu eylem için Ayarlar -> Sohbet -> Sohbet adları bölümünde desteklenen bir sohbet adı oluşturma ajanı seçin. Desteklenen ajanlar: {{agents}} veya Özel komut.",
+      "sourceControlCustomCommandEmpty": "Özel komut boş. Ayarlar -> Git -> Kaynak Kontrolü AI bölümünde bir komut ekleyin.",
+      "chatNameCustomCommandEmpty": "Özel komut boş. Ayarlar -> Sohbet -> Sohbet adları bölümünde bir komut ekleyin.",
+      "agentCannotGenerateCommitMessage": "“{{agent}}” ajanı Kaynak Kontrolü AI commit mesajlarını desteklemiyor. Desteklenen ajanlar: {{agents}} veya Özel komut.",
+      "agentCannotGeneratePullRequest": "“{{agent}}” ajanı Kaynak Kontrolü AI pull request ayrıntılarını desteklemiyor. Desteklenen ajanlar: {{agents}} veya Özel komut.",
+      "agentCannotGenerateBranchName": "“{{agent}}” ajanı Kaynak Kontrolü AI branch adlarını desteklemiyor. Desteklenen ajanlar: {{agents}} veya Özel komut.",
+      "agentCannotGenerateChatName": "“{{agent}}” ajanı sohbet adlarını desteklemiyor. Desteklenen ajanlar: {{agents}} veya Özel komut.",
+      "noModelForAgent": "{{label}} için kullanılabilir model yok.",
       "planCustomCommandEmpty": "Özel komut boş. Ayarlar → Git → Yapay Zekâ Destekli Commit Mesajları bölümünde bir komut ekleyin.",
+      "planAgentUnsupported": "“{{agent}}” ajanı yapay zekâ destekli commit mesajlarını desteklemiyor.",
       "planModelUnavailable": "“{{model}}” modeli {{label}} için kullanılamıyor.",
       "planModelWithoutThinking": "“{{model}}” modeli düşünme çabası düzeyini desteklemiyor.",
       "planThinkingLevelInvalid": "“{{level}}” düşünme düzeyi {{model}} için geçerli değil.",
@@ -5418,14 +5578,6 @@
       "claudeCliCannotRunToolFree": "Claude Code'un güncellenmesi gerekiyor.",
       "dictationCleanupAgentUnsupported": "Yapay zekâ ile düzeltme için Ayarlar -> Ses -> Düzeltme bölümünde desteklenen bir ajan seçin. Desteklenen ajanlar: {{agents}} veya Özel komut.",
       "agentCannotGenerateDictationCleanup": "“{{agent}}” ajanı dikte düzeltmesini desteklemiyor. Desteklenen ajanlar: {{agents}} veya Özel komut.",
-      "promptTooLargeForArgument": "{{label}} istemi tek bir komut satırı argümanı olarak iletilemeyecek kadar büyük. Daha az değişikliği stage'e ekleyip yeniden deneyin.",
-      "promptTooLargeForWindows": "{{label}} istemi Windows komut satırı için çok büyük. Daha az değişikliği stage'e ekleyip yeniden deneyin.",
-      "pullRequestDetailsUnparseable": "Oluşturulan pull request ayrıntıları ayrıştırılamadı.",
-      "sourceControlAgentUnsupported": "Bu eylem için Ayarlar -> Git -> Kaynak Kontrolü AI bölümünde desteklenen bir ajan seçin. Desteklenen ajanlar: {{agents}} veya Özel komut.",
-      "sourceControlCustomCommandEmpty": "Özel komut boş. Ayarlar -> Git -> Kaynak Kontrolü AI bölümünde bir komut ekleyin.",
-      "stagedChangesReadFailed": "Stage'e eklenen değişiklikler okunamadı.",
-      "timedOut": "Oluşturma işlemi {{seconds}} saniye sonra zaman aşımına uğradı.",
-      "windowsBatchUnsafeArguments": "{{label}}, çok satırlı istemi argüman olarak alamayan bir Windows toplu iş betiği üzerinden çalışır. Ayarlar bölümünde ajanın yürütülebilir dosyasını belirtin veya Synapse Lab'nın istemi stdin üzerinden göndermesi için {prompt} içermeyen özel bir komut kullanın.",
       "agentAccountPrepareFailed": "Commit mesajı oluşturmak için seçilen ajan hesabı hazırlanamadı.",
       "branchNameEmptyAfterSanitization": "Oluşturulan branch adı temizleme sonrasında boş kaldı.",
       "dictationReturnedNoText": "{{agent}} hiçbir metin döndürmedi."
@@ -6350,6 +6502,10 @@
       "update": "Synapse Lab için iOS {{version}} veya daha yeni bir sürüm gerekir. Ayarlar > Genel > Yazılım Güncelleme bölümünden güncelleyin.",
       "cannotUpdate": "Synapse Lab için iOS {{version}} veya daha yeni bir sürüm gerekir ancak bu cihaz bunu yükleyemez.",
       "noUpdateOffered": "Güncelleme sunulmuyorsa Synapse Lab bu cihazda çalışamaz."
+    },
+    "shellTooOld": {
+      "title": "Bu çalışma alanını açmak için Synapse Lab’yı güncelleyin",
+      "body": "Uygulamanın bu sürümü indirdiği çalışma alanını açamıyor."
     }
   },
   "workspace": {
@@ -6366,6 +6522,13 @@
     }
   },
   "worktree": {
+    "desktopWslHostNotice": {
+      "yourComputer": "bilgisayarınız",
+      "distroHost": "WSL dağıtımı {{distro}}",
+      "stopped": "Dağıtım durdurulduğu için {{host}} üzerindeki projeler kullanılamıyor. Dağıtımı başlatmak için {{computer}} üzerinde Synapse Lab’yı açın.",
+      "updateNeeded": "Synapse Lab sunucusunun güncellenmesi gerektiği için {{host}} üzerindeki projeler kullanılamıyor. Sunucuyu güncellemek için {{computer}} üzerinde Synapse Lab’yı açın.",
+      "notConnected": "{{computer}} bu ana makineye bağlı olmadığı için {{host}} üzerindeki projeler kullanılamıyor. Bağlanmak için {{computer}} üzerinde Synapse Lab’yı açın."
+    },
     "agentRowDisplay": {
       "blocked": "Engellendi",
       "days_one": "{{count}}g",
@@ -6413,13 +6576,6 @@
       "inProgress": "Devam ediyor",
       "inReview": "İncelemede",
       "done": "Tamamlandı"
-    },
-    "desktopWslHostNotice": {
-      "yourComputer": "bilgisayarınız",
-      "distroHost": "WSL dağıtımı {{distro}}",
-      "stopped": "Dağıtım durdurulduğu için {{host}} üzerindeki projeler kullanılamıyor. Dağıtımı başlatmak için {{computer}} üzerinde Synapse Lab’yı açın.",
-      "updateNeeded": "Synapse Lab sunucusunun güncellenmesi gerektiği için {{host}} üzerindeki projeler kullanılamıyor. Sunucuyu güncellemek için {{computer}} üzerinde Synapse Lab’yı açın.",
-      "notConnected": "{{computer}} bu ana makineye bağlı olmadığı için {{host}} üzerindeki projeler kullanılamıyor. Bağlanmak için {{computer}} üzerinde Synapse Lab’yı açın."
     }
   },
   "mobileWebShell": {
@@ -6581,6 +6737,7 @@
       "copyRunId": "Çalıştırma kimliğini kopyala",
       "copyFailed": "Kopyalanamadı",
       "searchRuns": "Çalıştırmalarda ara",
+      "searchAutomations": "Otomasyonlarda ara",
       "filter": "Filtre",
       "filterActive": "Filtre, {{count}} etkin",
       "reset": "Sıfırla",
@@ -6588,7 +6745,6 @@
       "noMatchingRuns": "Eşleşen çalıştırma yok",
       "needsNewerOrca": "Otomasyonları burada çalıştırmak için gerekli",
       "agentVerificationNeedsNewerOrca": "Bu projenin ajanlarını denetlemek daha yeni bir sürüm gerektirir.",
-      "searchAutomations": "Otomasyonlarda ara",
       "once": "Bir kez"
     },
     "orphanIssues": {
@@ -6625,6 +6781,7 @@
       "hooksReviewBlocked": "Ajan, yeni veya değiştirilmiş hook'ların incelenmesini bekliyor (\"Hooks need review\"). Bu çalıştırmayı açıp hook'lara güvenin veya onları kaldırın. Zamanlanmış çalıştırmalar devam eder ve incelenecek bir şey kalmadığında başarıyla tamamlanır.",
       "agentNeverStarted": "İstem gönderildikten sonra otomasyon ajanı hiç başlatılmadı.",
       "agentNoCompletion": "Otomasyon ajanı tamamlanma bildirimi göndermedi.",
+      "agentInterrupted": "Ajan bu çalıştırmayı tamamlayamadan kesintiye uğradı.",
       "watchTimedOut": "Synapse Lab, 6 saat boyunca tamamlanma sinyali gelmeyince bu çalıştırmayı izlemeyi durdurdu.",
       "projectSetupState": {
         "notSetUp": "Proje seçili otomasyon sunucusunda kurulu değil.",
@@ -6633,20 +6790,19 @@
         "unsupported": "Seçili otomasyon sunucusu bu projeyi desteklemiyor."
       },
       "wslDistroStopped": "WSL dağıtımı {{distro}} durdurulmuş, bu yüzden bu zamanlanmış çalıştırma onu başlatmadı. Dağıtımı başlatın veya Şimdi çalıştır'ı kullanın; dağıtım çalıştığı sürece sonraki çalıştırmalar devam eder.",
+      "wslBridgeOffline": "{{distro}} içinde Windows'tan açılan projeler çevrimdışı. Bunları {{distro}} ana bilgisayarına taşıyın veya Synapse Lab'dan kaldırın.",
       "botsOff": "CoBot’lar Ayarlar’da kapalı olduğu için Synapse Lab bu çalıştırmayı atladı.",
       "botsOffByTeam": "CoBot’lar ekibiniz tarafından kapatıldığı için Synapse Lab bu çalıştırmayı atladı.",
       "botMissing": "Bu otomasyonun adına çalıştığı CoBot artık yok.",
       "botFolderMissing": "CoBot’un klasörü artık kullanılamıyor.",
-      "runCancelled": "Synapse Lab bitişini görmeden önce iptal edildi.",
       "botPaused": "{{bot}} duraklatıldığı için Synapse Lab bu çalıştırmayı atladı.",
       "earlierRunQueued": "Önceki zamanlanmış bir çalıştırma hâlâ başlamayı beklediğinden Synapse Lab bunu atladı.",
+      "sessionBusy": "Oturum meşgul",
       "precheckDidNotExit": "Ön kontrol {{seconds}} sn içinde bitmedi.",
       "newWorkspaceDidNotStart": "Yeni çalışma alanı ve ajanı {{seconds}} sn içinde başlamadı.",
       "chatDidNotTakeRun": "Ajanın sohbeti bu çalıştırmayı {{seconds}} sn içinde almadı.",
       "terminalDidNotStart": "Ajanın terminali {{seconds}} sn içinde başlamadı.",
-      "agentInterrupted": "Ajan bu çalıştırmayı tamamlayamadan kesintiye uğradı.",
-      "wslBridgeOffline": "{{distro}} içinde Windows'tan açılan projeler çevrimdışı. Bunları {{distro}} ana bilgisayarına taşıyın veya Synapse Lab'dan kaldırın.",
-      "sessionBusy": "Oturum meşgul",
+      "runCancelled": "Synapse Lab bitişini görmeden önce iptal edildi.",
       "agentDidNotReceiveQueuedPrompt": "{{agent}} kuyruğa alınan bu istemi almadı. Tekrar çalıştırmadan önce sohbeti açın.",
       "agentCouldNotConfirmPromptOpenChatRunningItAgain": "{{agent}} bu çalıştırmanın istemini doğrulayamadı. Tekrar çalıştırmadan önce sohbeti açın.",
       "agentCouldNotConfirmPromptOpenChat": "{{agent}} bu çalıştırmanın istemini doğrulayamadı. Tekrar çalıştırmadan önce sohbeti açın.",
@@ -6981,6 +7137,8 @@
     "section": {
       "title": "CoBot’lar",
       "summary": "{{title}}: {{total}} CoBot; {{attention}} CoBot sizden işlem bekliyor, {{unread}} okunmamış, {{working}} CoBot çalışıyor",
+      "loadingStatus": "Botlar yükleniyor…",
+      "loadingShort": "Yükleniyor…",
       "newBot": "Yeni CoBot",
       "reorderTitle": "CoBot’ları yeniden sırala",
       "reorder": "Yeniden sırala…"
@@ -6988,6 +7146,12 @@
     "list": {
       "updateOrcaOn": "{{host}} üzerindeki Synapse Lab'yı güncelle",
       "cantReach": "{{host}} yanıt vermiyor. Yeniden bağlandığında CoBot’ları görünür.",
+      "waitingFor": "{{host}} bekleniyor…",
+      "notConnected": "{{host}} bağlı değil. Bilgisayarınızda kontrol edin.",
+      "checkOnComputer": "Bilgisayarınızda {{host}} durumunu kontrol edin.",
+      "wslStopped": "{{host}} durduruldu. Bilgisayarınızda başlatın.",
+      "wslUnavailable": "{{host}} bağlı değil. Bilgisayarınızda açın.",
+      "discoveryFailed": "Sunucular kontrol edilemedi. Yeniden denemek için aşağı çekin.",
       "noBotsYet": "Henüz CoBot yok.",
       "offline": "Çevrimdışı",
       "offEnd": "{{host}} üzerinde CoBot’lar kapalı.",
@@ -7695,7 +7859,8 @@
       "action": "Yeni Ana sohbet",
       "hint": "sıfırdan başlar",
       "title": "Yeni bir Ana sohbet başlatılsın mı?",
-      "description": "{{name}} ruhunu ve belleğini korur ama bu konuşmayı korumaz."
+      "description": "{{name}} ruhunu ve belleğini korur ama bu konuşmayı korumaz.",
+      "sheetLabel": "Ana sohbet"
     },
     "sideChatsWith": "{{name}} ile yan sohbetler",
     "newAgentChat": "Yeni {{agent}} sohbeti",
@@ -7823,7 +7988,12 @@
       "remoteOnComputer": "Başka bilgisayarlardaki CoBot’ları eklemek veya kaldırmak için {{host}} üzerinde Synapse Lab’yı açın.",
       "peerNeedsNewerOrca": "CoBot’larını bir gruba eklemek için daha yeni bir sürüm gerekiyor.",
       "stoppedBeforeReply": "Yanıt vermeden önce durduruldu",
-      "noReply": "Yanıt vermeden sona erdi"
+      "noReply": "Yanıt vermeden sona erdi",
+      "continuedInNextMessage": "Sonraki mesajınızla devam etti",
+      "allBotsCount": "Tüm botlar · {{count}}",
+      "correctMention": "Bahsi düzelt",
+      "mentionedCount": "{{count}} bottan bahsedildi",
+      "unavailableBot": "Bot kullanılamıyor"
     },
     "templates": {
       "title": "CoBot şablonları",
@@ -8280,7 +8450,8 @@
         "clearAll": "Filtreleri temizle",
         "needsYou": "Yalnızca sizi bekleyenler",
         "label": "Öğeleri filtrele",
-        "clear": "Filtreyi temizle"
+        "clear": "Filtreyi temizle",
+        "owner": "Sahip"
       },
       "tab": "Öğeler",
       "activity": {
@@ -8316,7 +8487,9 @@
         "startedAfterActor": "başlattı:",
         "answeredSummary": "{{summary}} · {{count}} soru",
         "expandAnsweredAsk": "Yanıtlanan soruyu göster: {{summary}}",
-        "expandPreviousAsk": "Önceki soruyu göster: {{summary}}"
+        "expandPreviousAsk": "Önceki soruyu göster: {{summary}}",
+        "anotherAgent": "Başka bir ajan",
+        "you": "Siz"
       },
       "comment": {
         "replyingTo": "Şunu yanıtlıyor:",
@@ -8518,7 +8691,11 @@
         "until": "Şu zamana kadar ertelendi: {{when}}",
         "pickTitle": "Şu zamana kadar ertele",
         "pickDay": "Hangi güne kadar ertelensin?",
-        "pickHour": "Saat kaçta?"
+        "pickHour": "Saat kaçta?",
+        "later": "Bugün ilerleyen saatlerde",
+        "monday": "Pazartesi",
+        "week": "Bir hafta sonra",
+        "inHours": "{{count}} saat sonra"
       },
       "readFailedTitle": "Öğeler yüklenemedi",
       "ask": {
@@ -8790,11 +8967,13 @@
     },
     "agentSwitch": {
       "title": "{{name}}, {{agent}} ajanına geçirilsin mi?",
-      "kept": "Korunanlar: ruh, bellek, otomasyonlar, bağlayıcılar",
-      "notKept": "Korunmayan: mevcut konuşma",
-      "threads": "Zaten çalışan Slack ileti dizileri bitene kadar {{agent}} üzerinde kalır",
       "action": "{{agent}} ajanına geç",
-      "description": "{{name}} CoBot’unun Ana sohbeti {{agent}} ile yeniden başlar. Mevcut konuşma geçmişte kalır."
+      "changesHeading": "Değişiklikler",
+      "homeChatContinuesOn": "Ana sohbet {{agent}} ile devam eder",
+      "newChatsUse": "Yeni sohbetler ve otomasyonlar {{agent}} kullanır",
+      "staysSameHeading": "Aynı kalır",
+      "keptItems": "Ana sohbet geçmişi, bellek, beceriler ve araçlar",
+      "otherChatsKeep": "Diğer sohbetler kendi ajanını korur"
     },
     "tools": {
       "add": "Araç ekle",
@@ -9017,7 +9196,8 @@
       "needsYouCount": "{{count}} sizi bekliyor",
       "open": "Aç",
       "delete": "Sohbeti sil",
-      "noMessages": "Henüz mesaj yok"
+      "noMessages": "Henüz mesaj yok",
+      "kindConnector": "{{source}} sohbeti"
     },
     "panel": {
       "backTo": "{{name}} ekranına dön",
@@ -9097,6 +9277,7 @@
       "groupNameTaken": "{{name}} zaten bu grupta. Bahsetmelerin karışmaması için üyelerin farklı adları olmalı.",
       "groupPostFromHost": "Başka bilgisayarlarda CoBot’ları olan bir gruba göndermek için {{host}} kullanın.",
       "groupPeerTooOld": "CoBot’larını bir gruba eklemek için {{host}} üzerindeki Synapse Lab'yı güncelleyin.",
+      "groupRelayedWslHost": "Başka bir bilgisayarın WSL ana bilgisayarındaki botlar yalnızca aynı ana bilgisayardaki botlarla bir grupta olabilir.",
       "attachmentUnreadable": "{{name}} okunamıyor.",
       "attachmentTooLarge": "{{name}}, {{maxMb}} MB'tan büyük.",
       "attachmentUploading": "{{name}} hâlâ yükleniyor.",
@@ -9370,7 +9551,10 @@
         "moved": "Bu bağlantı başka bir yerde güncellendi. Güncel hâlini görmek için “CoBot’u paylaş”ı yeniden açın.",
         "unavailable": "Synapse Lab Cloud henüz CoBot paylaşımını desteklemiyor.",
         "avatarRefused": "Synapse Lab Cloud CoBot’un görselini kabul etmedi. Başka bir görsel seçip yeniden deneyin.",
-        "tooLarge": "Bu CoBot paylaşılamayacak kadar büyük. Bazı bellek dosyalarını veya becerileri paylaşım dışında bırakıp yeniden deneyin."
+        "tooLarge": "Bu CoBot paylaşılamayacak kadar büyük. Bazı bellek dosyalarını veya becerileri paylaşım dışında bırakıp yeniden deneyin.",
+        "unreachable": "Orca Cloud'a ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin.",
+        "newerSchema": "Bu paylaşılan botu açmak için Synapse Lab'yı güncelleyin.",
+        "packageInvalid": "Bu paylaşılan bot açılamadı. Paylaşan kişiden yeni bir bağlantı isteyin."
       },
       "reconnect": "Paylaşmak için Synapse Lab’da yeniden oturum açın.",
       "flag": {
@@ -9559,7 +9743,6 @@
   },
   "agents": {
     "list": {
-      "idleCount": "{{count}} boşta",
       "offlineTitle": "{{desktop}} çevrimdışı",
       "offlineMessage": "Bu ajanı açmak için bilgisayarı yeniden bağlayın.",
       "actions": "{{title}} için işlemler",
@@ -9574,7 +9757,17 @@
       "pairComputer": "Ajanlarını burada görmek için bir bilgisayar eşleştirin.",
       "noComputerTitle": "Bağlı bilgisayar yok",
       "noComputerBody": "Bir bilgisayar bağlandığında ajanları burada görünür.",
-      "loading": "Ajanlar yükleniyor…"
+      "loading": "Ajanlar yükleniyor…",
+      "showMore": "{{shown}} tane daha göster",
+      "remaining": "{{left}} kaldı",
+      "showMoreWorkspaces_one": "{{count}} çalışma alanı daha göster",
+      "showMoreWorkspaces_other": "{{count}} çalışma alanı daha göster",
+      "showMoreProjects_one": "{{count}} proje daha göster",
+      "showMoreProjects_other": "{{count}} proje daha göster",
+      "showMoreAgents_one": "{{count}} ajan daha göster",
+      "showMoreAgents_other": "{{count}} ajan daha göster",
+      "showMoreComputers_one": "{{count}} bilgisayar daha göster",
+      "showMoreComputers_other": "{{count}} bilgisayar daha göster"
     },
     "actions": {
       "offlineHint": "Ajanın çalıştığı bilgisayar çevrimdışı.",
@@ -9615,7 +9808,11 @@
       "offlineSeenJustNow": "Çevrimdışı · az önce görüldü",
       "seenAgo": "{{ago}} önce görüldü",
       "seenJustNow": "Az önce görüldü",
-      "clear": "Temizle"
+      "clear": "Temizle",
+      "idle": "Boşta",
+      "results": "Sonuçlar",
+      "needYouCount_one": "{{count}} sizi bekliyor",
+      "needYouCount_other": "{{count}} sizi bekliyor"
     },
     "swipe": {
       "read": "Okundu",
@@ -9726,6 +9923,7 @@
     "allWorkspaces": "Tüm çalışma alanları",
     "includingLater": "Sonradan eklenenler dahil",
     "appliesToNewNote": "Değişiklikler yeni oturumlarda geçerli olur.",
+    "workspacesBotsHint": "Botlar için ayrıca her botun Araçlar ayarlarında “{{setting}}” açık olmalıdır.",
     "allAgents": "Tüm ajanlar",
     "agentsOf": "{{on}}/{{total}}",
     "workspacesAll": "Tümü",
@@ -9756,7 +9954,6 @@
     "commandFailed": "Komut bulunamadı",
     "cantReach": "{{host}} adresine ulaşılamıyor",
     "credentials": "Kimlik bilgileri",
-    "workspacesBotsHint": "Botlar için ayrıca her botun Araçlar ayarlarında “{{setting}}” açık olmalıdır.",
     "unreadableCommand": "Kayıtlı ortam değerleri açılamıyor. Aşağıya yeniden girin."
   },
   "hostFolders": {

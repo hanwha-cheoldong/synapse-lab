@@ -1,6 +1,7 @@
 import React from 'react'
 import { Loader2, LogIn, LogOut, Settings } from 'lucide-react'
 import { useAppStore } from '@/store/index'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { useOptionalShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
@@ -45,11 +46,17 @@ export function AppRailAccountMenuContent({
   const t = useTranslate()
   const accountUiEnabled = isSynapseCloudUiEnabled('accountRailMenu')
   const visibleAccount = accountUiEnabled ? account : null
-  const canSignIn = useAppStore(
-    (s) => accountUiEnabled && s.orcaProfileAuthStatus?.configured === true
+  const canSignIn = useAppStoreKey(
+    'orcaProfileAuthStatus',
+    (orcaProfileAuthStatus) => accountUiEnabled && orcaProfileAuthStatus?.configured === true
   )
-  const reconnect = useAppStore((s) => s.orcaProfileAuthStatus?.state === 'reconnect-required')
-  const signingIn = useAppStore((s) => Boolean(s.orcaProfileSignInProgress))
+  const reconnect = useAppStoreKey(
+    'orcaProfileAuthStatus',
+    (orcaProfileAuthStatus) => orcaProfileAuthStatus?.state === 'reconnect-required'
+  )
+  const signingIn = useAppStoreKey('orcaProfileSignInProgress', (orcaProfileSignInProgress) =>
+    Boolean(orcaProfileSignInProgress)
+  )
   const settingsShortcut = useOptionalShortcutLabel('app.settings')
 
   return (

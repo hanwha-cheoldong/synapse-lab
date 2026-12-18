@@ -1,5 +1,5 @@
 import React, { useState, useSyncExternalStore } from 'react'
-import { useAppStore } from '@/store'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { appStoreActions } from '@/store/actions'
 import { Button } from '@/components/ui/button'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
@@ -69,7 +69,7 @@ export function MobileBotsSetupAction(props: Props): React.JSX.Element {
 
 function MobileBotsForm({ done, onSkip }: Props): React.JSX.Element {
   const t = useTranslate()
-  const setup = useAppStore((state) => state.mobileBotSetup)
+  const setup = useAppStoreKey('mobileBotSetup')
   const setSetup = appStoreActions.setMobileBotSetup
   const hostChoice = useBotCreateHost(true, undefined, setup?.selection?.hostId)
   const { hostId, blocked, sleeping, waking } = hostChoice.host

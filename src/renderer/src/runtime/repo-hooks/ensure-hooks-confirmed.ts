@@ -1,7 +1,15 @@
 import { findHookRepo, hookRepoOwnerHostId } from './hook-owner-resolution'
 import { projectGroupHookTrustKey } from '../../../../shared/workspace-setup/hooks/workspace-hook-owner'
 import type { AppState } from '@/store/types'
-import type { OrcaHooks } from '../../../../shared/workspace-setup/orca-yaml-hook-types'
+import type {
+  OrcaHooks,
+  PersistedTrustedOrcaHooks
+} from '../../../../shared/workspace-setup/orca-yaml-hook-types'
+import {
+  isPairedRuntimeHostId,
+  readPairedHostOrcaHookTrust,
+  reposForPairedHookTrustHost
+} from './remote-orca-hook-trust'
 import { resolveHookCommandSourcePolicy } from '../../../../shared/workspace-setup/hooks/hook-command-source-policy'
 import { getSetupTrustContent } from '../../../../shared/workspace-setup/hooks/orca-hook-setup-config'
 import { hashOrcaHookScript } from './orca-hook-trust'
@@ -71,6 +79,8 @@ export function confirmCreatedWorktreeSetupContent(
       undefined,
       review,
       context,
+      undefined,
+      undefined,
       reportedRepoConfigFileName(configFileName)
     )
     // Repo-wide trust approves any content, but the host runs only content it can match.
@@ -97,13 +107,35 @@ export function reviewOrcaYamlApproval(
     const state = getState()
     let resolvedHostId: ExecutionHostId
     let scriptContent: string
+    let pairedTrust: PersistedTrustedOrcaHooks | undefined
     try {
       resolvedHostId = hookRepoOwnerHostId(state, repoId, hostId, runtimeOwnerEnvironmentId)
       if (!findHookRepo(state, repoId, resolvedHostId)) {
         return skipHookApproval('inspection-failed')
       }
+      if (isPairedRuntimeHostId(resolvedHostId)) {
+        const remoteTrust = await raceHookTrustAbort(
+          readPairedHostOrcaHookTrust(resolvedHostId, { signal }),
+          signal
+        )
+        if (remoteTrust === HOOK_TRUST_ABORTED || signal?.aborted) {
+          return skipHookApproval('cancelled')
+        }
+        pairedTrust = remoteTrust ?? {}
+      }
       const trustKind: OrcaHookTrustKind = review === 'settings' ? 'archive' : scriptKind
-      if (isDesktopHookRepoTrusted(state, repoId, 'workspace', trustKind, resolvedHostId)) {
+      const trustRepos = pairedTrust
+        ? [...reposForPairedHookTrustHost(state.repos, resolvedHostId)]
+        : state.repos
+      if (
+        isDesktopHookRepoTrusted(
+          pairedTrust ? { ...state, repos: trustRepos, trustedOrcaHooks: pairedTrust } : state,
+          repoId,
+          'workspace',
+          trustKind,
+          resolvedHostId
+        )
+      ) {
         return RUN_ANY
       }
       const group = state.projectGroups.find((entry) => projectGroupHookTrustKey(entry) === repoId)
@@ -140,7 +172,10 @@ export function reviewOrcaYamlApproval(
           resolvedHostId,
           undefined,
           signal,
-          review
+          review,
+          'workspace',
+          resolvedHostId,
+          pairedTrust
         )
   })
 }
@@ -169,15 +204,15 @@ export async function ensureHooksApproved(
 
     let scriptContent = ''
     let sourceFileName: string
+    let inspectedHostId: ExecutionHostId
     try {
       if (scriptKind === 'issueCommand') {
         // Repo-provided commands need trust; untracked user overrides do not. Pass hostId to disambiguate same-ID repos, as checkRuntimeHooks does.
         // A launch is a user act: it may start the repo's stopped WSL distro.
-        const result = await readRuntimeIssueCommand(
-          hookRepoOwnerHostId(state, repoId, hostId, runtimeOwnerEnvironmentId),
-          repoId,
-          { wakeWslDistro: true }
-        )
+        inspectedHostId = hookRepoOwnerHostId(state, repoId, hostId, runtimeOwnerEnvironmentId)
+        const result = await readRuntimeIssueCommand(inspectedHostId, repoId, {
+          wakeWslDistro: true
+        })
         if (isUserOwnedIssueCommand(result)) {
           return RUN_ANY
         }
@@ -204,13 +239,13 @@ export async function ensureHooksApproved(
         const group = state.projectGroups.find(
           (entry) => projectGroupHookTrustKey(entry) === repoId
         )
+        inspectedHostId = group
+          ? getRepoExecutionHostId(group)
+          : hookRepoOwnerHostId(state, repoId, hostId, runtimeOwnerEnvironmentId)
+        const options = scriptKind === 'setup' && createSource ? { createSource } : {}
         const result = group
-          ? await checkRuntimeGroupHooks(getRepoExecutionHostId(group), group.id)
-          : await checkRuntimeHooks(
-              hookRepoOwnerHostId(state, repoId, hostId, runtimeOwnerEnvironmentId),
-              repoId,
-              scriptKind === 'setup' && createSource ? { createSource } : {}
-            )
+          ? await checkRuntimeGroupHooks(inspectedHostId, group.id)
+          : await checkRuntimeHooks(inspectedHostId, repoId, options)
         if (result.status === 'error') {
           return skipHookApproval('inspection-failed')
         }
@@ -239,6 +274,8 @@ export async function ensureHooksApproved(
       signal,
       undefined,
       context,
+      inspectedHostId,
+      undefined,
       sourceFileName
     )
   })

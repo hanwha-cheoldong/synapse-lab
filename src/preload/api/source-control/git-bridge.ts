@@ -18,10 +18,12 @@ import type {
   ContinueRebaseResult,
   GitStagingArea,
   RebaseFromBaseResult,
+  GitPullResult,
   GitUpstreamStatus
 } from '../../../shared/git/status/git-status-types'
 import type { ConflictResolution } from '../../../shared/source-control/listing/source-control-entry-actions'
 import type { GitPushTarget } from '../../../shared/worktree/types'
+import type { GitUpstreamDivergedProbeMode } from '../../../shared/git/remotes/git-upstream-status'
 import type { WorktreeAtRiskLocalFiles } from '../../../shared/worktree/removal/at-risk-local-files'
 import type { GitStageWorktreeScope } from '../../../shared/git/paths/git-stage-worktree-scope'
 import type {
@@ -108,8 +110,10 @@ export const gitApi = {
     worktreePath: string
     connectionId?: string
     pushTarget?: GitPushTarget
+    divergedProbeMode?: GitUpstreamDivergedProbeMode
   }): Promise<GitUpstreamStatus> => ipcRenderer.invoke('git:upstreamStatus', args),
-  fetch: (args: WorktreePushTargetArgs): Promise<void> => ipcRenderer.invoke('git:fetch', args),
+  fetch: (args: WorktreePushTargetArgs & { forSync?: boolean }): Promise<void> =>
+    ipcRenderer.invoke('git:fetch', args),
   syncFork: (
     args: WorktreeArgs & { expectedUpstream: GitForkSyncExpectedUpstream }
   ): Promise<GitForkSyncResult> => ipcRenderer.invoke('git:syncFork', args),
@@ -121,8 +125,9 @@ export const gitApi = {
       pushTarget?: unknown
     }
   ): Promise<void> => ipcRenderer.invoke('git:push', args),
-  pull: (args: WorktreePushTargetArgs): Promise<void> => ipcRenderer.invoke('git:pull', args),
-  fastForward: (args: WorktreePushTargetArgs): Promise<void> =>
+  pull: (args: WorktreePushTargetArgs & { afterFetch?: boolean }): Promise<GitPullResult> =>
+    ipcRenderer.invoke('git:pull', args),
+  fastForward: (args: WorktreePushTargetArgs): Promise<GitPullResult> =>
     ipcRenderer.invoke('git:fastForward', args),
   rebaseFromBase: (args: {
     worktreePath: string

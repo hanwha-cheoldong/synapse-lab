@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
-import { useAppStore } from '@/store'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { SettingsRow } from '../form-controls/SettingsFormControls'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
@@ -12,7 +12,7 @@ import type { DesktopLoginSession } from '../../../../../shared/auth/desktop-log
 
 export function GeneralAccountSection(): React.JSX.Element | null {
   const t = useTranslate()
-  const query = useAppStore((state) => state.settingsSearchQuery)
+  const query = useAppStoreKey('settingsSearchQuery')
   const authApi = typeof window !== 'undefined' ? window.api?.auth : undefined
   const [session, setSession] = useState<DesktopLoginSession | null>(null)
   const [confirmOpen, setConfirmOpen] = useState(false)

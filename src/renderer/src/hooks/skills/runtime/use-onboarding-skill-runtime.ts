@@ -13,7 +13,7 @@ import { bundledSkillTargetKey } from '@/lib/skills/runtime/bundled-skill-target
 import { resolveOnboardingSkillScope } from '@/lib/skills/runtime/onboarding-skill-scope'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { readHostStructuredAgents } from '@/runtime/native-chat/agent-catalogs/host-structured-agents'
-import { useAppStore } from '@/store/index'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useActiveProjectSkillRuntime } from './useActiveProjectSkillRuntime'
 
 const LOCAL_RUNTIME = { kind: 'local' } as const
@@ -22,12 +22,12 @@ const HOST_DISCOVERY = { runtime: 'host' } as const
 /** Onboarding's chat choice runs on this computer, independently of the selected project's terminal runtime. */
 export function useOnboardingSkillRuntime() {
   const project = useActiveProjectSkillRuntime()
-  const selected = useAppStore((state) => state.settings?.defaultTuiAgent)
+  const selected = useAppStoreKey('settings', (settings) => settings?.defaultTuiAgent)
   const selectedAgent = selected && selected !== 'blank' ? selected : undefined
-  const chatRequested = useAppStore((state) =>
+  const chatRequested = useAppStoreKey('settings', (settings) =>
     selectedAgent
-      ? nativeChatPreferenceFor(state.settings, selectedAgent)
-      : normalizeAgentDefaultSurface(state.settings?.agentDefaultSurface) === 'chat'
+      ? nativeChatPreferenceFor(settings, selectedAgent)
+      : normalizeAgentDefaultSurface(settings?.agentDefaultSurface) === 'chat'
   )
   const hostAgentsVersion = useHostStructuredAgentsVersion()
   const desktopChatRequested = chatRequested && !isWebClientLocation()

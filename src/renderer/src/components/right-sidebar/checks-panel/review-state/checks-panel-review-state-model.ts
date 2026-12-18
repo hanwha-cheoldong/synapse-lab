@@ -13,6 +13,9 @@ export type ChecksPanelWorkflowAction =
   | 'push_and_create'
   | 'publish_branch'
   | 'sync_branch'
+  // Diverged twins: Pull primary with Force Push as the outline alternative.
+  | 'pull_branch'
+  | 'force_push_branch'
   | 'authenticate'
   | null
 
@@ -67,6 +70,9 @@ export type ChecksPanelReviewStateInput = {
   hasCurrentBranch: boolean
   /** True while the initial eligibility/existing-review check for this context has not settled yet. */
   isCheckingExistingReview?: boolean
+  requiresForcePushWithLease?: boolean
+  /** Upstream holds another version of a local commit; force_push only after Orca's own rebase. */
+  divergedTwins?: { action: 'pull' | 'force_push'; upstream: string }
 }
 
 export const HARD_REFRESH_ERROR_TYPES = new Set<PRRefreshErrorType>([

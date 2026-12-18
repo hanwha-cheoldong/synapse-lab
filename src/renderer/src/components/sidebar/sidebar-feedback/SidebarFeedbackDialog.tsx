@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/dialog'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useAppStore } from '@/store/index'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useTranslate } from '@/i18n/use-translate'
 import {
   extractImageFilesFromDataTransfer,
@@ -54,10 +55,9 @@ export function SidebarFeedbackDialog({
 }: SidebarFeedbackDialogProps): React.JSX.Element {
   const t = useTranslate()
   // Store drafts survive sidebar collapse, which unmounts this dialog.
-  const feedback = useAppStore((s) => s.feedbackDraft.feedback)
-  const submitAnonymously = useAppStore((s) => s.feedbackDraft.submitAnonymously)
-  const setFeedbackDraft = appStoreActions.setFeedbackDraft
-  const clearFeedbackDraft = appStoreActions.clearFeedbackDraft
+  const feedback = useAppStoreKey('feedbackDraft', (s) => s.feedback)
+  const submitAnonymously = useAppStoreKey('feedbackDraft', (s) => s.submitAnonymously)
+  const { setFeedbackDraft, clearFeedbackDraft } = appStoreActions
   const [updatePromptOpen, setUpdatePromptOpen] = useState(false)
   const mountedRef = useMountedRef()
   const feedbackTextareaRef = useRef<HTMLTextAreaElement>(null)
