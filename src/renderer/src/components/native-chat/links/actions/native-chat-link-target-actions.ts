@@ -41,7 +41,8 @@ export function resolveNativeChatHttpLinkRouting(
 /** How a chat file link opens; an underlined link must answer every open, so a miss says why. */
 export function nativeChatFileOpenDeps(
   target: NativeChatResolvedFileLink,
-  context: NativeChatFileLinkContext
+  context: NativeChatFileLinkContext,
+  onMissing?: () => void
 ): TerminalFileLinkActionDeps {
   return {
     worktreeId: context.worktreeId,
@@ -49,7 +50,10 @@ export function nativeChatFileOpenDeps(
     runtimeEnvironmentId: context.runtimeEnvironmentId,
     hostFileOnly: true,
     sourceTabId: context.sourceTabId,
-    onOpenFailure: (failure) => showFileLinkOpenFailureToast(target.absolutePath, failure),
+    onOpenFailure: (failure) =>
+      onMissing && failure.verdict === 'missing'
+        ? onMissing()
+        : showFileLinkOpenFailureToast(target.absolutePath, failure),
     ...(context.openInOwnerWindow ? { openInOwnerWindow: context.openInOwnerWindow } : {})
   }
 }

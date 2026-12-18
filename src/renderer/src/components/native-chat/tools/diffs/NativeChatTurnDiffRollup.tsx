@@ -47,8 +47,9 @@ function TurnDiffFileRow({ file }: { file: NativeChatTurnDiffFile }): React.JSX.
   const name = nativeChatEditFileBaseName(file.path)
   const disclosureKey = `turn-diff:${file.edits[0]?.target.messageId}:${file.path}`
   const { open, setOpen } = useNativeChatDisclosure(disclosureKey, false)
-  // Deleted by this turn: nothing to open, though the chevron still shows what it removed.
-  const openAction = useNativeChatChangedFileOpen(file.path, !file.deleted)
+  // Deleted by this turn or since (a shell `rm` leaves no edit record): nothing to open, though the chevron still shows what changed.
+  const { action: openAction, gone } = useNativeChatChangedFileOpen(file.path, !file.deleted)
+  const deleted = file.deleted || gone
   const worktreePath = useNativeChatFileOpen()?.worktreePath ?? null
   // Agents often name files absolutely; the chat's own directory is noise in a narrow row.
   const shownPath = getRelativePathInsideRoot(file.path, worktreePath) ?? file.path
@@ -65,7 +66,7 @@ function TurnDiffFileRow({ file }: { file: NativeChatTurnDiffFile }): React.JSX.
               <DiffLineCounts added={file.added} removed={file.removed} />
               <span>
                 {'· '}
-                {file.deleted
+                {deleted
                   ? t('components.native-chat.turnDiff.deleted', 'Deleted')
                   : nativeChatFileType(file.path)}
               </span>
