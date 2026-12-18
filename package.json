@@ -29,6 +29,8 @@
     "check:changed": "node config/scripts/preflight/changed-checks/check-changed.mjs",
     "check:local": "node config/scripts/preflight/changed-checks/check-changed.mjs --base=HEAD",
     "check:dev": "node config/scripts/preflight/changed-checks/check-changed.mjs --base=origin/merge",
+    "merge:audit-korean": "node config/scripts/merge-upstream/audit-korean-english.mjs --check",
+    "merge:restore-korean": "node config/scripts/merge-upstream/restore-upstream-korean.mjs",
     "check:code-quality:changed": "node config/scripts/preflight/changed-checks/check-changed-code-quality.mjs",
     "lint:js-plugins": "oxlint --config config/oxlint-js-plugins.json src config tests mobile native .github",
     "lint:ast-grep": "ast-grep scan --config config/sgconfig.yml --min-severity warning src config tests mobile",
