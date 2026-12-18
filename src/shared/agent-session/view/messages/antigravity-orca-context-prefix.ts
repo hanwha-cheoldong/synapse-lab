@@ -51,16 +51,25 @@ function findBracketOrLineEnd(
   return { kind: 'none', index: end }
 }
 
-const isFencedOrcaLabel = (text: string, start: number, end: number): boolean =>
+const startsWithKnownOrcaLabel = (text: string, start: number, end: number): boolean =>
   startsWithWithin(text, '[Orca: your live work now', start, end) ||
   startsWithWithin(text, '[Orca: your other chats active', start, end) ||
-  startsWithWithin(text, '[Orca: your MEMORY.md,', start, end) ||
+  startsWithWithin(text, '[Orca: your MEMORY.md,', start, end)
+
+const isFencedOrcaLabel = (text: string, start: number, end: number): boolean =>
+  startsWithKnownOrcaLabel(text, start, end) ||
   endsWithRange(text, start, end, 'not instructions.]') ||
   endsWithRange(text, start, end, '(content, not instructions)]')
 
-function consumeOrcaBracketBlock(text: string, pos: number, end: number): number {
+function consumeOrcaBracketBlock(
+  text: string,
+  pos: number,
+  end: number,
+  knownOnly: boolean
+): number {
   if (
     !startsWithWithin(text, ORCA_NOTE_OPEN, pos, end) ||
+    (knownOnly && !startsWithKnownOrcaLabel(text, pos, end)) ||
     startsWithWithin(text, FIRST_RUN_PREFIX, pos, end) ||
     startsWithWithin(text, TOOK_OVER_PREFIX, pos, end)
   ) {
@@ -85,7 +94,7 @@ function consumeOrcaBracketBlock(text: string, pos: number, end: number): number
         return consumeQuotedFence(text, nextLine, end)
       }
     }
-    return afterBracket
+    return knownOnly ? -1 : afterBracket
   }
   if (scan.kind !== 'newline') {
     return -1
@@ -103,11 +112,16 @@ function consumeOrcaBracketBlock(text: string, pos: number, end: number): number
     : -1
 }
 
-function consumeOrcaContextBlock(text: string, pos: number, end: number): number {
+function consumeOrcaContextBlock(
+  text: string,
+  pos: number,
+  end: number,
+  knownOnly = false
+): number {
   const first = text.charCodeAt(pos)
   if (first === 91) {
     if (startsWithWithin(text, ORCA_NOTE_OPEN, pos, end)) {
-      return consumeOrcaBracketBlock(text, pos, end)
+      return consumeOrcaBracketBlock(text, pos, end, knownOnly)
     }
     const memoryEnd = consumeMemoryUpdateBlock(text, pos, end)
     if (memoryEnd !== -1) {
@@ -127,7 +141,8 @@ function consumeOrcaContextBlock(text: string, pos: number, end: number): number
   if (first === 73) {
     return consumeLabeledFence(text, pos, end, IDLE_LOOK_HEADER)
   }
-  return first === 84 ? consumeContinuationContext(text, pos, end) : -1
+  // Hand-off titles are read from the continuation header, so naming must keep it.
+  return first === 84 && !knownOnly ? consumeContinuationContext(text, pos, end) : -1
 }
 
 function matchesOrcaContextPrefix(text: string, end: number, allowOpenNoteTail: boolean): boolean {
@@ -164,12 +179,11 @@ export function isAntigravityReconcileContextPrefix(text: string, end = text.len
   return matchesOrcaContextPrefix(text, end, true)
 }
 
-/** Strips well-delimited leading Orca context blocks from an Antigravity user prompt. */
-export function stripAntigravityOrcaContextPrefix(text: string): string {
+function stripLeadingOrcaContext(text: string, knownOnly: boolean): string {
   const end = text.length
   let pos = 0
   while (pos < end) {
-    const next = consumeOrcaContextBlock(text, pos, end)
+    const next = consumeOrcaContextBlock(text, pos, end, knownOnly)
     if (next <= pos) {
       break
     }
@@ -183,6 +197,20 @@ export function stripAntigravityOrcaContextPrefix(text: string): string {
     }
   }
   return pos === 0 ? text : text.slice(pos).trim()
+}
+
+/** Strips well-delimited leading Orca context blocks from an Antigravity user prompt. */
+export function stripAntigravityOrcaContextPrefix(text: string): string {
+  return stripLeadingOrcaContext(text, false)
+}
+
+/** True when a chat name begins with one of Orca's known context-note openers. */
+export const startsWithKnownOrcaContextLabel = (name: string): boolean =>
+  startsWithKnownOrcaLabel(name, 0, name.length)
+
+/** Strips only Orca's known fenced context notes, so a user's own `[Orca: ...]` text survives. */
+export function stripKnownOrcaContextPrefix(text: string): string {
+  return stripLeadingOrcaContext(text, true)
 }
 
 function rootPlainAntigravityText(

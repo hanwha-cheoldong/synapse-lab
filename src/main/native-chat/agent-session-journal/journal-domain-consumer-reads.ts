@@ -240,35 +240,33 @@ function namingPrompt(scope: JournalSqlScope, floor: number, hostStartedAt?: num
       INDEXED BY journal_items_root_position WHERE session_id=? AND epoch=? AND hidden=0 AND root=1
       AND kind='message' AND message_role='user' AND command_entry=0 AND sequence>?
       AND (sequence,sequence_index,ordinal)>(?,?,?) ORDER BY sequence,sequence_index,ordinal LIMIT ?`)
-      .all(...scope.prefix, floor, ...after, hostStartedAt === undefined ? 128 : 2)
+      .all(...scope.prefix, floor, ...after, hostStartedAt === undefined ? 128 : 8)
     const items = rows.map((row) =>
       scope.decode<AgentJournalRenderItem>(scope.examined(row).payload_json)
     )
     if (hostStartedAt !== undefined) {
-      if (items.length !== 1) {
-        return ''
-      }
-      const first = items[0]
-      const alias = scope.db
-        .prepare(`SELECT item_id FROM journal_item_aliases
-        WHERE session_id=? AND epoch=? AND provider_item_id=?`)
-        .get(...scope.prefix, first.itemId)
-      const input = journalDomainInputForItem(
-        scope,
-        alias ? String(scope.examined(alias).item_id) : first.itemId
-      )
-      const send =
-        input &&
-        (input.providerItemId === first.itemId ||
-          agentJournalSubmissionKey(input.clientMessageId) === first.itemId)
-          ? input
-          : undefined
+      const sends = items.flatMap((item) => {
+        const alias = scope.db
+          .prepare(`SELECT item_id FROM journal_item_aliases
+          WHERE session_id=? AND epoch=? AND provider_item_id=?`)
+          .get(...scope.prefix, item.itemId)
+        const input = journalDomainInputForItem(
+          scope,
+          alias ? String(scope.examined(alias).item_id) : item.itemId
+        )
+        return input &&
+          (input.providerItemId === item.itemId ||
+            agentJournalSubmissionKey(input.clientMessageId) === item.itemId) &&
+          (floor === 0 || (input.acceptedSequence ?? 0) > floor)
+          ? [input]
+          : []
+      })
       return firstStructuredChatNamingPrompt(
         {
           sessionId: scope.sessionId,
           cursor: journalDomainContextHead(scope.db, scope),
           items,
-          submissions: send && (floor === 0 || (send.acceptedSequence ?? 0) > floor) ? [send] : []
+          submissions: sends
         },
         hostStartedAt
       )
