@@ -18,6 +18,8 @@
       }
     },
     "automaticSwitchReason": {
+      "allCoolingDownModel": "All saved {{agent}} accounts are out of {{model}} usage. This chat will continue once one resets.",
+      "allCoolingDownUnnamedModel": "All saved {{agent}} accounts are out of this model's usage. This chat will continue once one resets.",
       "notSignedIn": "{{agent}} is out of usage. Your other accounts need signing in again before Synapse Lab can switch."
     },
     "claude": {
@@ -38,7 +40,8 @@
       }
     },
     "rename": {
-      "unsupportedHost": "Update Synapse Lab on {{host}} to change this setting there."
+      "unsupportedHost": "Update Synapse Lab on {{host}} to change this setting there.",
+      "unsupportedHostNoName": "Update Synapse Lab on the remote server to change this setting there."
     },
     "usageRead": {
       "failed": "Synapse Lab couldn't read this account's usage"
@@ -90,6 +93,7 @@
     "toastUpdating_one": "Updating {{current}} of {{count}} CLI",
     "toastUpdating_other": "Updating {{current}} of {{count}} CLIs",
     "unreadAfterUpdate": "Synapse Lab could not read the version of {{location}} after the update.",
+    "unwritableInstall": "Synapse Lab can't update {{agent}}: it's installed in {{directory}}, which this account can't write to. Update it with the tool that installed it.",
     "updateAllCount_one": "Update all ({{count}})",
     "updateAllCount_other": "Update all ({{count}})"
   },
@@ -196,8 +200,6 @@
         "73e1ad4282": "Synapse Lab uses the GitHub CLI (gh) to show pull requests, issues, and checks."
       },
       "LinuxPackageInstallRecoveryCard": {
-        "82c6dbea00": "Copy the command, quit Synapse Lab, and run it in a system terminal on the computer where Synapse Lab is installed. Reopen Synapse Lab after it finishes.",
-        "a7ac6ec78b": "Synapse Lab downloaded the system package. Quit Synapse Lab before finishing the update from a terminal.",
         "aa57fa4f80": "Command copied. Quit Synapse Lab, run it in a system terminal to install {{value0}}, then reopen Synapse Lab.",
         "b7e7c5bc95": "Synapse Lab checks the downloaded file against the release metadata at the moment it builds this command. The system package itself is not signature-checked, and Synapse Lab cannot vouch for the file after that point."
       },
@@ -216,6 +218,8 @@
         "activitySubagentCount_other": "{{count}} subagents running"
       },
       "NativeChatResumeToast": {
+        "didntResumeOn_one": "{{count}} agent didn’t resume on {{machine}}.",
+        "didntResumeOn_other": "{{count}} agents didn’t resume on {{machine}}.",
         "failedSome_one": "Resume failed: {{count}}/{{total}}",
         "failedSome_other": "Resume failed: {{count}}/{{total}}",
         "groupNeedsYou_one": "Needs you · {{count}}",
@@ -481,13 +485,6 @@
                     },
                     "logins": {
                       "body": "Bring your existing logins into Synapse Lab to stay signed in immediately."
-                    }
-                  },
-                  "workspace": {
-                    "creation": {
-                      "project": {
-                        "body": "Synapse Lab isolates each task in its own worktree, branched off your base."
-                      }
                     }
                   }
                 }
@@ -1294,18 +1291,8 @@
         }
       },
       "settings": {
-        "AccountsPane": {
-          "3fe7862418": "No managed Claude accounts for {{value0}}. Synapse Lab will use that environment's system default Claude login until you add one here.",
-          "b4c9450319": "No managed Codex accounts for {{value0}}. Synapse Lab will use that environment's system default Codex login until you add one here.",
-          "opencodeGo": {
-            "apiKey": {
-              "description": "Optional override. Synapse Lab otherwise uses the key OpenCode saved when you ran /connect, then OPENCODE_API_KEY."
-            }
-          }
-        },
         "AdvancedNetworkSettingsSection": {
-          "823e0f15b1": "Proxy URL for Synapse Lab network requests and local terminal children.",
-          "nodeDistMirrorDescription": "Optional. A copy of nodejs.org/dist that Synapse Lab uses first when it installs Node on SSH and WSL servers. Each file is still checked against the release Synapse Lab expects."
+          "823e0f15b1": "Proxy URL for Synapse Lab network requests and local terminal children."
         },
         "AdvancedPane": {
           "87a2cb2ac8": "Synapse Lab applies this networking mode at startup."
@@ -1317,28 +1304,16 @@
         "AgentsPane": {
           "codexSessionSourceTooltip": "While history is shared across accounts, Synapse Lab copies this Codex home's conversations into ~/.codex so /resume lists them. Turns added in this folder after a conversation is copied don't reach the copy."
         },
-        "AutoRenameBranchFromWorkSetting": {
-          "12ea4a408d": "When an agent starts working in a new workspace, Synapse Lab renames its auto-generated branch (e.g.",
-          "commandTemplateDescription": "Use <basePrompt>{basePrompt}</basePrompt> to include Synapse Lab's <promptLink>built-in branch-name prompt</promptLink>. You can also reference <firstPrompt>{firstPrompt}</firstPrompt> and <assistantMessage>{assistantMessage}</assistantMessage>. Synapse Lab generates only the final segment, like <example>fix-login-flow</example>; your branch prefix setting still applies.",
-          "d9b65054ef": ") to a short name summarizing the task. Only branches Synapse Lab named itself are renamed, and never after they have been pushed."
-        },
         "BrowserLinkRoutingModifierSetting": {
-          "descriptionOrca": "Links open in your system browser. When enabled, {{chord}}+click opens one in Synapse Lab's built-in browser instead.",
-          "descriptionSystem": "Links open in Synapse Lab, so {{chord}}+click sends one to your system browser instead.",
+          "descriptionOrca": "Use {{chord}}+click to open a link in Synapse Lab instead of your system browser.",
           "titleOrca": "Hold Shift to open in Synapse Lab"
         },
         "BrowserLinkRoutingSetting": {
-          "description": "Open http(s) links from anywhere in Synapse Lab in its built-in browser. Sign-in pages and {{shortcut}} always use your system browser.",
-          "descriptionBase": "Open http(s) links from anywhere in Synapse Lab in its built-in browser. Sign-in pages still open in your system browser."
-        },
-        "BrowserLocalhostWorktreeLabelsSetting": {
-          "1db3c8b983": "Open workspace ports as worktree-specific Synapse Lab localhost URLs so browser tabs are easier to tell apart."
+          "description": "Open web links in Synapse Lab. Sign-in pages and {{shortcut}} use your system browser.",
+          "descriptionBase": "Open web links in Synapse Lab. Sign-in pages still use your system browser."
         },
         "BrowserPane": {
           "c0f85056d9": "Browser profiles on this Synapse Lab server."
-        },
-        "BrowserUseComputerUseNotice": {
-          "79209b37b9": "If cookie import is not the right fit, Computer Use can control local apps and may use existing logged-in browser sessions where applicable. Install the Synapse Lab Computer Use skill; macOS also requires privacy permissions."
         },
         "BrowserUsePane": {
           "68ea76eb71": "Install the Browser Use skill so agents can operate Synapse Lab's browser."
@@ -1355,9 +1330,6 @@
           "e8012c03a1": "Enables agents to use Synapse Lab workspace, terminal, and progress commands.",
           "installFailureUnknownReason": "Synapse Lab could not finish CLI registration and reported no reason."
         },
-        "CommitMessageAiPane": {
-          "3f1b26cc91": "to pass the command input as an argument; otherwise Synapse Lab pipes it on stdin."
-        },
         "ComputerUsePane": {
           "07bbe4c4cb": "Screenshots",
           "0c9a33f468": "Capture app windows so agents can inspect visual state.",
@@ -1366,11 +1338,7 @@
           "93255aaf18": "Synapse Lab Computer Use skill"
         },
         "DeveloperPermissionsPane": {
-          "6326a4c5cc": "Use these controls when a CLI, local app, or automation tool needs macOS privacy access. Synapse Lab does not ask at startup.",
           "6f011b9bf6": "Terminal tools inherit Synapse Lab's macOS privacy envelope.",
-          "7ca17b62c8": "macOS names Synapse Lab when the agents it runs read other apps' data, because Synapse Lab is the responsible process for terminal commands. Grant this to Synapse Lab to reduce those prompts. Then quit and reopen Synapse Lab.",
-          "connectionTestDescription": "Enter a service on another device on your local network. Synapse Lab tests the same network path used by terminal tools.",
-          "f903bf20b5": "Allows terminals and development tools to connect to services on your local network. macOS does not report this permission's current status to Synapse Lab.",
           "localNetworkPromptGuidance": "If prompted, choose Allow. If no prompt appears, open System Settings and enable Synapse Lab under Privacy & Security → Local Network."
         },
         "EphemeralVmRuntimesSection": {
@@ -1380,16 +1348,9 @@
           "whatScaffold": "Writes the recipe & scripts for your provider — connected over an Synapse Lab server or SSH."
         },
         "ExperimentalPane": {
-          "agentHibernation": {
-            "copy": "Stops idle background agent terminals after the configured idle window and resumes supported sessions when you open them again. Agent sleep preserves launch options for agents started by Synapse Lab. Manually started agents may resume with your current Synapse Lab defaults. Experimental while we tune the safety model.",
-            "idleMinutesDescription": "How many idle minutes a completed background agent must wait before Synapse Lab can sleep it."
-          },
           "nativeChat": {
-            "resumeCopy": "When Synapse Lab quits or installs an update, chats that were working are automatically resumed when Synapse Lab is reopened."
+            "resumeCopy": "Resume chats that were working when Synapse Lab quit or updated."
           }
-        },
-        "FloatingWorkspacePane": {
-          "81afb79785": "New floating terminal tabs start here. Markdown notes are saved in Synapse Lab's app-owned floating workspace."
         },
         "GeneralEditorSettingsSection": {
           "1bec6d8318": "How long Synapse Lab waits after your last edit before saving automatically.",
@@ -1403,18 +1364,9 @@
           "ceb579abaf": "Check for app updates and install a newer Synapse Lab version.",
           "externallyManagedVersionAvailable": "Version {{version}} is available. Update Synapse Lab through your system package manager — Synapse Lab cannot install this release itself."
         },
-        "GeneralWorkspaceSettingsSection": {
-          "externalWorktreesDescription": "Choose which worktrees created outside Synapse Lab appear by default on this host."
-        },
         "GitPane": {
-          "jiraIssueKeyCasingDescription": "Casing of the Jira issue key in the workspace and branch names Synapse Lab suggests for new Jira-linked workspaces, such as PROJ-123-fix-login instead of proj-123-fix-login. Existing workspaces and names you type are never changed.",
           "prAutoRefreshDescription": "How often Synapse Lab checks GitHub for pull request and CI changes.",
-          "prAutoRefreshUnsupportedHost": "Update Synapse Lab on {{host}} to change this",
-          "refreshLocalBaseDescription": "When you create a workspace, Synapse Lab refreshes the remote base and safely fast-forwards your matching local branch, such as <mainBranch>main</mainBranch> or <masterBranch>master</masterBranch>. This keeps commands like <diffCommand>git diff main...HEAD</diffCommand> from comparing against stale history. Synapse Lab skips the update if that branch has uncommitted changes or local-only commits."
-        },
-        "IntegrationsPane": {
-          "1683acbac4": "Connect the source hosts Synapse Lab can use for pull requests, merge requests, checks, and review status.",
-          "3ba07f933b": "Connect issue trackers Synapse Lab can use to browse tasks and start workspaces with linked context."
+          "prAutoRefreshUnsupportedHost": "Update Synapse Lab on {{host}} to change this"
         },
         "KeybindingsFileActions": {
           "ad58206841": "Edit file in Synapse Lab",
@@ -1422,9 +1374,6 @@
         },
         "LinearAgentSkillGuide": {
           "setupConnectBody": "Personal API key so Synapse Lab can list issues and open linked workspaces."
-        },
-        "LinearAgentSkillPane": {
-          "description": "How Linear works in Synapse Lab: browse issues, start linked workspaces, and let agents update tickets with /orca-linear."
         },
         "McpConfigSection": {
           "detectedServers_one": "{{detected}} detected · {{count}} server",
@@ -1451,10 +1400,7 @@
         "MobilePane": {
           "1592afcc7a": "No devices paired yet. Scan the QR code with the Synapse Lab mobile app.",
           "310924ad2c": "Scan this code with the Synapse Lab mobile app. Each code creates a unique device token.",
-          "5e2c7a1f84": "While you're using a terminal on your phone, Synapse Lab shrinks it to fit your phone screen. When you close the app or switch away, this controls whether it stays at phone size (so interactive CLI tools don't reflow) or resizes back to your desktop. You can always use Restore or Restore all on the banner to resize manually.",
           "dd3cd78d04": "Scan with Synapse Lab Mobile",
-          "legacyEncryption": "Uses older encryption. Update the Synapse Lab app on this device.",
-          "olderPairingMethod": "Uses an older pairing method. Update the Synapse Lab app on this phone.",
           "pairingQrError": "This pairing code couldn’t be rendered as a QR code. Copy it into Synapse Lab Mobile instead."
         },
         "MobileRelayBetaNotice": {
@@ -1472,8 +1418,7 @@
           "4676a95bc3": "Check your desktop notification settings for Synapse Lab."
         },
         "OrchestrationPane": {
-          "9bedd2a6e5": "Enables agents to hand off context and coordinate work through Synapse Lab.",
-          "workerAutoReleaseDescription": "Synapse Lab closes an orchestration worker's terminal or chat 2 minutes after it finishes, unless you choose Keep open. If it starts working again, the 2 minutes start over when it finishes."
+          "9bedd2a6e5": "Enables agents to hand off context and coordinate work through Synapse Lab."
         },
         "OrchestrationSetupCard": {
           "e7d2a5146c": "Enables agents to hand off context and coordinate work through Synapse Lab."
@@ -1534,6 +1479,9 @@
           "theme": "This theme is from {{value0}}, not Synapse Lab. Only install plugins from authors you trust.",
           "translations": "This translation is from {{value0}}, not Synapse Lab. Translations can change any text in Synapse Lab, so only install them from authors you trust."
         },
+        "PluginManager": {
+          "shownOf": "{{value0}} of {{value1}}"
+        },
         "PluginManagerRows": {
           "bundledWithOrca": "Bundled with Synapse Lab",
           "needsOrca": "Needs Synapse Lab {{value0}}"
@@ -1590,9 +1538,6 @@
           "63d03261d1": "ORCA_TELEMETRY_DISABLED=1 is set — creating and sending diagnostic files is disabled.",
           "d37e92a06b": "ORCA_DIAGNOSTICS_DISABLED=1 is set — app diagnostics are off."
         },
-        "PrivacyPane": {
-          "8bfdd23a88": "Help us figure out what to build next. Synapse Lab sends anonymous counts of which features you use and where things break."
-        },
         "ProjectWindowsRuntimeSetting": {
           "activeTaskPlural": "{{count}} active tasks",
           "activeTaskSingular": "{{count}} active task",
@@ -1616,21 +1561,10 @@
           "offlineHelp": "Synapse Lab couldn’t reach this server."
         },
         "RemoteServerUpdateStatus": {
-          "headlessServeHelp": "Remote updates are off: this server runs orca serve without an update supervisor, so it cannot restart itself into a new version. Update Synapse Lab on the server, then restart its service.",
-          "legacyHelp": "Remote updates are unavailable for this server. Update Synapse Lab on the server host.",
-          "managedOverSshRowMenuHelp": "This desktop updates this server over SSH. In Remote Synapse Lab Servers, choose Update Synapse Lab on this host in its ⋯ menu.",
-          "nodeServerHelp": "Remote updates are off: this server runs Synapse Lab without its built-in updater, as Synapse Lab’s Node server (orcad) does. Install the newer Synapse Lab release on the server, then restart orca serve.",
-          "pinnedUpdateUnsupportedHelp": "Remote updates are off: this server is too old to enforce your team’s update policy. Update Synapse Lab on the server manually once to enable automatic updates.",
-          "systemPackageHelp": "Remote updates are off: Synapse Lab on this server was installed by a system package or another installer that has to update it. Update it the way it was installed, for example with apt or dnf for a .deb or .rpm.",
-          "updaterNotStartedHelp": "Remote updates are off: Synapse Lab on this server has not started its updater. Restart Synapse Lab there and check again, or update it on the server.",
-          "updatesDisabledByPolicyHelp": "Remote updates are off: your team disabled Synapse Lab updates."
+          "managedOverSshRowMenuHelp": "This desktop updates this server over SSH. In Remote Synapse Lab Servers, choose Update Synapse Lab on this host in its ⋯ menu."
         },
         "RepositoryForkSyncSection": {
-          "blockedFallback": "Synapse Lab could not fast-forward this fork safely.",
-          "longDescription": "When this fork is behind upstream, Synapse Lab can safely fast-forward its default branch. Synapse Lab skips the update if the branch has local-only commits or conflicts."
-        },
-        "RepositoryGitHubAccountSection": {
-          "longDescription": "Synapse Lab injects a short-lived token from the selected keyring login into each gh call for this project. Project View stays on the ambient login."
+          "blockedFallback": "Synapse Lab could not fast-forward this fork safely."
         },
         "RepositoryHooksSection": {
           "0cc712b823": "The core configuration file exists in the repo root, but Synapse Lab could not parse the supported hook definitions yet.",
@@ -1691,27 +1625,17 @@
         "Settings": {
           "01f9d36292": "Configure mobile emulator support for Synapse Lab and coding agents.",
           "022effa46f": "Remote Synapse Lab servers",
-          "084d8fac5b": "Privacy & Security",
-          "21f09426ea": "Optional. Synapse Lab works with your existing provider logins; add accounts only if you want Synapse Lab to help switch between them.",
-          "23931df7e8": "Remote Hosts",
-          "23c6874fdf": "AI Capabilities",
           "475980f53d": "Coordinate multiple coding agents through Synapse Lab.",
           "6855b0f77d": "Finish the core workflows that make Synapse Lab useful for parallel agent work.",
           "7686cb5c36": "Connect to a saved Synapse Lab server.",
           "8acf3f22e0": "Synapse Lab stats plus Claude, Codex, OpenCode, Muse token analytics and Grok subscription usage.",
-          "9abb9be3bc": "Set Up",
-          "e1578cd4bc": "Workflows",
           "linearDescription": "How Linear works in Synapse Lab, setup checklist, agent skill, and example prompts."
         },
         "ShortcutTerminalPolicyControl": {
-          "0f55c6f15c": "Choose whether Synapse Lab or the focused terminal wins when shortcuts overlap.",
           "63308571d8": "Synapse Lab first"
         },
         "ShortcutsPane": {
           "2a0e8aeccf": "Synapse Lab first"
-        },
-        "SourceControlAiActionRecipeDefaults": {
-          "bf84dea6af": "Use variables only when you want Synapse Lab to inject context. Leave the agent as default to follow your normal agent preference."
         },
         "SshPane": {
           "syncedServerPlural": "Synced {{count}} servers",
@@ -1720,9 +1644,6 @@
         "SshPaneToolbar": {
           "hostCount_one": "{{count}} host",
           "hostCount_other": "{{count}} hosts"
-        },
-        "SshRestoreRemovedHosts": {
-          "description": "Hosts from ~/.ssh/config that you removed in Synapse Lab come back in Settings and in every host picker."
         },
         "SshTargetCard": {
           "orcaServer": "Synapse Lab server"
@@ -1739,9 +1660,6 @@
         "StatusBarUsageFormatSetting": {
           "previewBuiltin": "Leave empty to use Synapse Lab’s built-in format."
         },
-        "TaskSourceLinearSetup": {
-          "connectDescription": "Add a Personal API key so Synapse Lab can browse issues and open workspaces with ticket context."
-        },
         "TasksPane": {
           "connectCodeHostDescription": "Install and authenticate the CLI under Integrations so Synapse Lab can load issues.",
           "connectionCheckUnavailable": "Synapse Lab couldn't check this connection. Try again, or open Integrations for setup details."
@@ -1750,7 +1668,6 @@
           "d455f2ef4f": "Default cursor appearance for Synapse Lab terminal panes."
         },
         "TerminalPane": {
-          "59573d0b33": "Enter a shell name on PATH or an executable path. Synapse Lab starts it as a login shell.",
           "69724e8f0c": "Choose what Synapse Lab opens for new local terminal panes."
         },
         "TerminalTccAttributionNotice": {
@@ -1781,23 +1698,19 @@
           "claudeCliNotFound": "Claude Code CLI not found. Install Claude Code and make sure `{{command}}` is on your {{pathVariable}} (restart Synapse Lab if you just installed it), then try again."
         },
         "agent-awake-copy": {
-          "lidNoteDefault": "Synapse Lab also asks this device to stay awake when the lid is closed, subject to its power policy.",
-          "modeDescriptionDefault": "Choose On, Agent, or Off. Agent mode stays awake while agents are working. Synapse Lab also asks this device to stay awake when the lid is closed, subject to its power policy.",
-          "modeDescriptionMac": "Choose On, Agent, or Off. Agent mode prevents idle sleep while agents work, so long runs finish with the lid open. Closing the lid still puts this Mac to sleep.",
-          "modeDescriptionWindows": "Choose On, Agent, or Off. Agent mode stays awake while agents are working; lid-close behavior follows this device's power settings.",
+          "lidNoteDefault": "Synapse Lab requests that this device stay awake with the lid closed if power settings allow.",
+          "modeDescriptionDefault": "Agent mode prevents sleep while agents work, even with the lid closed if power settings allow.",
+          "modeDescriptionMac": "Agent mode prevents idle sleep while agents work. Keep the lid open.",
+          "modeDescriptionWindows": "Agent mode prevents sleep while agents work. Power settings control what happens when you close the lid.",
           "modeTitle": "Keep computer awake"
         },
         "agent-generated-tab-title-copy": {
-          "19ad21615a": "Auto-generate tab titles",
-          "b036c7a409": "Derive short stable tab names from the first known agent prompt. Manual renames always win."
+          "19ad21615a": "Name tabs automatically",
+          "b036c7a409": "Titles come from the first agent prompt unless you rename the tab."
         },
         "agent-status-hooks-copy": {
           "7707c15abb": "Agent status hooks",
-          "a68a642835": "Shows working, waiting, and done states in Synapse Lab. Turn off to remove Synapse Lab-managed hooks and stop reinstalling them."
-        },
-        "agent-workspace-trust-copy": {
-          "description": "Agents Synapse Lab starts can skip their \"Do you trust this folder?\" prompt, so the project's agent hooks and settings run right away. You can turn this off for one repository in that repository's settings. Turn this off to let agents always ask. An agent that asks while running without you watching, such as an orchestration worker, an automation or an agent started from your phone, waits until you answer in its terminal. Folders already trusted stay trusted.",
-          "title": "Trust the folder when Synapse Lab starts an agent"
+          "a68a642835": "Show when agents are working, waiting or done. Turning this off removes Synapse Lab’s hooks."
         },
         "appearance": {
           "search": {
@@ -1805,7 +1718,7 @@
             "07c7c38fac": "Choose the font used by the Synapse Lab interface.",
             "18b4c4c30b": "Show Synapse Lab in the titlebar.",
             "1b404ee6ad": "Show Synapse Lab Mobile button",
-            "4d5b9427b5": "When enabled, closing the window keeps Synapse Lab running in the system tray instead of quitting. On Linux, if a system tray host cannot be confirmed, the window is minimized instead.",
+            "4d5b9427b5": "Close the window to keep Synapse Lab running in the tray. On Linux without a detected tray, Synapse Lab minimizes.",
             "682293cadf": "Show the Synapse Lab Mobile button at the top of the left sidebar."
           }
         },
@@ -1817,14 +1730,9 @@
           "signInDescription": "Use your Synapse Lab account to upload artifacts and manage their public links."
         },
         "automations": {
-          "howItWorksDescription": "Schedule agent work once, then let Synapse Lab create each run and keep its results together.",
           "runStepTitle": "Synapse Lab starts each run"
         },
         "browser": {
-          "search": {
-            "060ac1fcba": "Import cookies from Chrome, Edge, or other browsers to use existing logins inside Synapse Lab.",
-            "4e0fdf0a3f": "Open workspace ports as worktree-specific Synapse Lab localhost URLs so browser tabs are easier to tell apart."
-          },
           "use": {
             "search": {
               "a7e82445fa": "Install the Browser Use skill so agents can operate Synapse Lab's browser."
@@ -1838,7 +1746,8 @@
           "attentionUnwritable": "Needs attention · Synapse Lab can't write to {{folder}}"
         },
         "claudeSubagentNavigation": {
-          "description": "Open Claude subagents from the sidebar. Adds a shortcut to Claude’s keybindings.json and loads an Synapse Lab mod in new Synapse Lab panes. Requires Claude 2.1.300+ and status hooks. Turning off removes Synapse Lab’s shortcut; shortcuts you delete stay deleted."
+          "description": "Open subagents from the sidebar with Synapse Lab’s Claude CLI plugin.",
+          "helpTooltip": "Synapse Lab loads a local plugin in new Claude CLI terminals and adds a shortcut. Requires Claude 2.1.300+ and Agent status hooks. Deleted shortcuts stay deleted."
         },
         "computerUseSummary": {
           "checkingDescription": "Synapse Lab is checking macOS privacy permissions for the Computer Use helper.",
@@ -1848,13 +1757,6 @@
         "deltaMove": {
           "description": "An older version of Synapse Lab changed this host after its projects moved to Synapse Lab on the host. This adds what it created to the server; it never merges over what the server already has."
         },
-        "experimental": {
-          "search": {
-            "agentHibernation": {
-              "description": "Stops idle background agent terminals after the configured idle window and resumes supported sessions when opened again. Agent sleep preserves launch options for agents started by Synapse Lab; manually started agents may resume with current Synapse Lab defaults."
-            }
-          }
-        },
         "general": {
           "search": {
             "244e3fb4c8": "Install the Synapse Lab skill so agents know to use the Synapse Lab CLI.",
@@ -1862,13 +1764,8 @@
             "36a72f0d9e": "Star Synapse Lab on GitHub",
             "8ea61ad55c": "How long Synapse Lab waits after your last edit before saving automatically.",
             "ca529079bf": "Register or remove the Synapse Lab CLI command.",
+            "d0bc793689": "Where Synapse Lab creates workspace folders.",
             "externalWorktreesDescription": "Choose whether worktrees created outside Synapse Lab appear by default."
-          }
-        },
-        "git": {
-          "search": {
-            "0e993bf00f": "When you create a workspace, Synapse Lab refreshes the remote base and safely fast-forwards your matching local branch, such as main or master. This keeps commands like git diff main...HEAD from comparing against stale history. Synapse Lab skips the update if that branch has uncommitted changes or local-only commits.",
-            "jiraIssueKeyCasingDescription": "Casing of the Jira issue key in the workspace and branch names Synapse Lab suggests for new Jira-linked workspaces, such as PROJ-123-fix-login instead of proj-123-fix-login. Existing workspaces and names you type are never changed."
           }
         },
         "keepServer": {
@@ -1893,9 +1790,7 @@
             "unverifiable": "Not done: Synapse Lab couldn’t confirm what is running on this server. Try again when the host is reachable.",
             "wslMoveRunning": "Not done: a project is moving onto this server. Synapse Lab updates it once the move finishes."
           },
-          "reassurance": "Runs on each host, reached over your own SSH connection. Your code and files stay where they are. Only Synapse Lab’s list of projects, tabs and terminals moves to the host.",
           "row": {
-            "forceUpdate": "Terminals are running on this host. They keep running through the update, and their panes reconnect when Synapse Lab’s server restarts.",
             "forceUpdateUncounted": "Synapse Lab couldn’t count the terminals on this host. The update goes ahead only if no terminal daemon is running there, and any terminals Synapse Lab’s server runs itself will end.",
             "orcaVersion": "Synapse Lab on this host: {{version}}",
             "stopOrcaDescription": "Stops Synapse Lab on the SSH host and removes it from this list.",
@@ -1939,8 +1834,7 @@
         "notifications": {
           "search": {
             "0534c76311": "Master switch for Synapse Lab desktop notifications.",
-            "7247b97a31": "Avoid notifying when Synapse Lab is focused on the active worktree.",
-            "c718793e95": "Choose the built-in, system, or local audio file Synapse Lab plays for desktop notifications."
+            "7247b97a31": "Avoid notifying when Synapse Lab is focused on the active worktree."
           }
         },
         "orcaAccount": {
@@ -1951,7 +1845,6 @@
           "reportingDisclosure": "The Devices view shows your Synapse Lab version, release channel, device name, platform, update status, required plugins Synapse Lab couldn’t install, and when the device last reported.",
           "searchDescription": "Sign in or out of the account used by Artifacts and Synapse Lab Relay.",
           "signIn": "Sign in to Synapse Lab",
-          "signedOut": "Sign in to extend Synapse Lab with cloud features, including Artifacts and Synapse Lab Relay.",
           "title": "Synapse Lab Account",
           "unavailable": "Synapse Lab sign-in is unavailable in this build."
         },
@@ -1971,7 +1864,7 @@
         },
         "plugins": {
           "search": {
-            "description": "Install and manage Synapse Lab plugins (Alpha)."
+            "description": "Install and manage Synapse Lab plugins."
           }
         },
         "privacy": {
@@ -1996,7 +1889,6 @@
         },
         "restartServer": {
           "action": "Restart Synapse Lab’s server…",
-          "description": "Synapse Lab restarts its server on this host from your current connection. It restarts only when no terminals are running on the host, because terminals that are still open stay cut off. Close them first.",
           "keptChatsRunning": "This host still has kept chats. Close them and any running terminals, then restart Synapse Lab’s server.",
           "terminalsRunning_one": "{{count}} terminal is still running on this host. Close it, then restart Synapse Lab’s server.",
           "terminalsRunning_other": "{{count}} terminals are still running on this host. Close them, then restart Synapse Lab’s server.",
@@ -2022,18 +1914,13 @@
           "settingUpInBackground": "Setting up Synapse Lab on {{name}} in the background. It appears in the list when it’s ready.",
           "sharedLinks_one": "Shared · {{count}} link",
           "sharedLinks_other": "Shared · {{count}} links",
-          "sshDialogDescription": "Use this when the server isn’t reachable directly. Synapse Lab opens a tunnel through an SSH host.",
           "unreachableHint": "Check that Synapse Lab is running on the server and that this computer can reach its address.",
           "unreachableLead": "Synapse Lab couldn’t reach this server.",
           "updatesCount_one": "{{count}} update",
           "updatesCount_other": "{{count}} updates"
         },
-        "settingOwnership": {
-          "terminalQuickCommandHostCollections": "Commands are saved on the selected Synapse Lab host, then scoped globally or to a project setup. Commands from this device also remain available in remote workspaces."
-        },
         "shareSkills": {
           "allowAgentPublishing": "Allow agents and the Synapse Lab CLI to publish skill links",
-          "linkDescription": "Shared bundles are not searchable or listed in Synapse Lab. The link is the credential, so send it only to people you trust.",
           "revokeFailed": "Synapse Lab could not revoke this link.",
           "signIn": "Sign in to Synapse Lab",
           "signInDescription": "Use your Synapse Lab account to publish bundles and manage their links. Recipients do not need an account.",
@@ -2041,7 +1928,7 @@
         },
         "shortcuts": {
           "search": {
-            "ebd7d81e1d": "Choose whether Synapse Lab or the focused terminal wins when shortcuts overlap."
+            "ebd7d81e1d": "Choose who handles a shortcut when both Synapse Lab and the terminal use it."
           }
         },
         "source": {
@@ -2159,7 +2046,6 @@
           }
         },
         "usageCredentialHost": {
-          "cookieNeedsDesktop": "{{host}} has no Synapse Lab desktop app to send a session cookie from. Save an API key instead.",
           "outdated": "Update Synapse Lab on {{host}} to save this key there.",
           "outdatedNoName": "Update Synapse Lab on the remote server to save this key there.",
           "sealedElsewhereForgettable": "Saved by another Synapse Lab app on {{host}}, which this one cannot read. Change it in that app, or forget it here.",
@@ -2174,12 +2060,9 @@
           "over_limit_other": "Importing these themes would exceed the {{value0}} custom terminal theme limit. Deselect {{value1}} new themes and try again."
         },
         "wslHosts": {
-          "connectOnLaunchHelp": "When on, Synapse Lab connects this host at launch if its distro is already running. Synapse Lab never starts a stopped distro for this.",
-          "description": "Synapse Lab runs a server inside each distro. To start a stopped distro, click Start, open a terminal, or connect it here.",
           "restartAsWslHost": {
             "description": "Ends every terminal and agent on {{host}}, including ones an SSH host opened, then restarts Synapse Lab’s server as a WSL host."
           },
-          "settingDescription": "Synapse Lab runs its server inside each WSL 2 distro you add, so git, files and terminals there run natively in Linux. Turn off to stop adding hosts and moving projects; saved hosts keep serving their projects.",
           "stoppedServer": "Synapse Lab’s server on this host stopped and couldn’t restart. Update to repair it; open terminals keep running.",
           "stoppedServerConfirm": "Synapse Lab’s server on this host isn’t running, so nothing runs inside it. Updating starts the new server, and terminals in the kept terminal daemon keep running.",
           "stoppedServerRetry": "Synapse Lab’s server on this host stopped and couldn’t restart. Try the update again.",
@@ -2195,7 +2078,6 @@
       },
       "shared": {
         "MacFolderAccessFixDialog": {
-          "lead": "macOS is blocking Synapse Lab’s terminal service from this folder.",
           "stepAllow": "Allow Synapse Lab under Files and Folders",
           "stepAllowDenied": "Synapse Lab is already allowed, but macOS isn’t applying it to the terminal service. Reset asks macOS for the permission again. Click Allow when it prompts.",
           "stepReallow": "Re-allow Synapse Lab for your {{folder}}",
@@ -2412,6 +2294,17 @@
         },
         "WorktreeVisibilitySourceList": {
           "rootHelp": "Synapse Lab will recognize worktrees beneath this folder."
+        },
+        "add": {
+          "repo": {
+            "local": {
+              "start": {
+                "actions": {
+                  "serverSshManagedServerGuidance": "Not available through another server. Connect to that host's managed Synapse Lab server directly, or open a folder on this server."
+                }
+              }
+            }
+          }
         },
         "delete": {
           "worktree": {
@@ -2863,6 +2756,7 @@
             "serverRestartingBody": "Synapse Lab reconnects when the server is back, and terminals resume then.",
             "sessionEndedBody": "{{server}} closed this terminal's stream. Synapse Lab is reattaching it automatically.",
             "streamStalledBody": "{{server}} stopped sending this terminal's output. Synapse Lab is reattaching it automatically.",
+            "terminalNotFoundBody": "Synapse Lab reattaches it when it comes back. Reconnect to try now.",
             "waitingBody": "Synapse Lab reattaches this terminal when the server offers it again or the connection changes. Reconnect to try now."
           },
           "legacyRelayBridge": {
@@ -2968,7 +2862,7 @@
         "cd50cec5d7": "Coordinate multiple coding agents through Synapse Lab.",
         "de0c2907a1": "Remote Synapse Lab Servers",
         "linearDescription": "How Linear works in Synapse Lab, setup checklist, agent skill, and example prompts.",
-        "pluginsDescription": "Install and manage Synapse Lab plugins (Alpha)."
+        "pluginsDescription": "Install and manage Synapse Lab plugins."
       }
     },
     "lib": {
@@ -3043,7 +2937,8 @@
         }
       },
       "claudeAgentRowView": {
-        "subagentNavigationSetup": "Enable Claude subagent navigation in Settings → Agents, then launch Claude 2.1.300+ in Synapse Lab. Check that keybindings.json still binds Ctrl+Alt+G, H, or V to command:orca-agent-view."
+        "subagentNavigationPolicyBlocked": "Your organization’s Claude policy blocks plugins, so Synapse Lab can’t open subagents from the sidebar.",
+        "subagentNavigationSetup": "Enable Claude CLI subagent shortcuts in Settings → Agents, then launch Claude 2.1.300+ in Synapse Lab. Check that keybindings.json still binds Ctrl+Alt+G, H, or V to command:orca-agent-view."
       },
       "cli": {
         "detail": {
@@ -3510,13 +3405,18 @@
       "confirm": "Give access",
       "confirmApproveMany": "They can approve its prompts",
       "confirmApproveOne": "{{person}} can approve its prompts",
+      "confirmApproveOnlyInvited": "Only you and invited people can approve its prompts",
+      "confirmApproveOnlyOne": "Only you and {{person}} can approve its prompts",
+      "confirmApproveOwnerOnly": "Only you can approve its prompts",
       "confirmComputer": "Run commands and change files",
       "confirmGitHub": "Comment and push on GitHub as you",
       "confirmGoogle": "Use your Google account",
+      "confirmGroupScopeMany": "Everyone in {{groups}} can ask by @mentioning {{name}} in those groups, not in DMs.",
+      "confirmGroupScopeOne": "Everyone in {{groups}} can ask by @mentioning {{name}} in that group, not in DMs.",
       "confirmLinear": "Update Linear issues as you",
       "confirmMaySkipApprovals": "May act without asking first",
       "confirmNoApprovals": "Acts without asking first",
-      "confirmRoleWarning": "Anyone with {{roles}} in {{server}} — including people added later — can ask {{name}} and use its tools. Approvals still require you.",
+      "confirmRoleScope": "Anyone with {{roles}} in {{server}} — including people added later — can ask {{name}}.",
       "confirmWarning": "They’ll act as you on {{computer}}.",
       "controlBrief": "They can act as you here.",
       "controlBriefIfAdded": "Anyone you add can act as you here.",
@@ -3544,6 +3444,8 @@
       "fixOnlyMeFailed": "Couldn’t remove {{names}}. Try again.",
       "here": "here",
       "newBot": "New CoBot…",
+      "onlyYouApprove": "If it asks, only you can approve.",
+      "peopleOrOwnerApprove": "If it asks, only you and invited people can approve.",
       "permissionFellBack": "{{agent}} has no {{mode}} mode, so {{name}} uses Ask for approval.",
       "place": "{{connector}} ({{workspace}})",
       "reachComputer": "Your files, commands and accounts on {{computer}}",
@@ -3573,6 +3475,9 @@
       "thisComputer": "this computer",
       "thisServer": "this server",
       "titleMany": "Give {{count}} people access to {{name}}?",
+      "titleManyGroups": "Give {{count}} groups access to {{name}}?",
+      "titleManyRoles": "Give {{count}} roles access to {{name}}?",
+      "titleMixed": "Give access to {{name}}?",
       "titleOne": "Give {{person}} access to {{name}}?",
       "trust": "Add only people you’d trust at your keyboard.",
       "undo": "Undo",
@@ -3701,14 +3606,14 @@
       "signInChanged": "This computer’s Synapse Lab sign-in changed. Sign in again to reconnect."
     },
     "deepLink": {
-      "itemNotOwner": "This work is tracked in its owner's Synapse Lab. Only the agent's owner can open it.",
-      "updateNeeded": "Update Synapse Lab on {{hosts}} to open this CoBot here."
+      "itemNotOwner": "This work is tracked in its owner's Synapse Lab. Only the agent's owner can open it."
     },
     "discord": {
       "connection": {
         "notInstalled": "Synapse Lab is not installed in {{server}}."
       },
       "errors": {
+        "capacityReached": "Synapse Lab can't be added to more Discord servers right now. Try again later.",
         "notAllowed": "Discord isn’t enabled for this Synapse Lab account yet.",
         "notInstalled": "Synapse Lab isn’t installed in that Discord server.",
         "wrongAccount": "This sign-in was started from another Synapse Lab account. Link Discord again from this one."
@@ -3759,6 +3664,7 @@
       "groupNeedsLocalBot": "This group needs at least one CoBot on this computer.",
       "groupPeerTooOld": "Update Synapse Lab on {{host}} to add its CoBots to a group.",
       "groupPostFromHost": "To post in a group with CoBots on other computers, use {{host}}.",
+      "groupRelayedWslHost": "CoBots on another computer's WSL host can only be in a group with CoBots on that same host.",
       "groupRemoteUnreachable": "Couldn't reach {{host}}. {{detail}}",
       "groupRemoteUnreachableRetry": "Couldn't reach {{host}}. {{detail}} Post again to retry.",
       "groupReplierGone": "Choose a current member in Room replies.",
@@ -4024,6 +3930,7 @@
       "askedYou": "{{bot}} asked you",
       "couldNotFinish": "{{bot}} couldn't finish",
       "folderMissing": "\"{{automation}}\" couldn't start because the CoBot's folder is missing.",
+      "notDelivered": "\"{{automation}}\" couldn't deliver its result.",
       "sessionRefused": "\"{{automation}}\" couldn't start.",
       "skillRenameFailed": "Renaming skills didn’t finish ({{error}}). Some files or automations may already use the new names while folders keep the old ones. Fix the cause, then restart the app to finish.",
       "skillRenameLinkedFile": "{{where}} is a link, so it keeps the old skill names ({{skills}}). Edit the file it points to, then restart the app.",
@@ -4043,7 +3950,6 @@
       "activeFilters_other": "CoBot options ({{count}} filters active)"
     },
     "page": {
-      "serverDownBody": "Check that Synapse Lab is running on {{host}}, then reconnect.",
       "serverReconnectingBody": "The connection to the server dropped. Synapse Lab is retrying automatically."
     },
     "palette": {
@@ -4086,6 +3992,7 @@
     "share": {
       "error": {
         "avatarRefused": "Synapse Lab Cloud refused the CoBot's picture. Pick another picture, then try again.",
+        "newerSchema": "Update Synapse Lab to open this shared bot.",
         "unavailable": "Synapse Lab Cloud doesn't accept CoBot shares yet."
       },
       "openFailed": "Synapse Lab could not open this file.",
@@ -4282,8 +4189,20 @@
       "selectedElements_one": "1 element selected",
       "selectedElements_other": "{{count}} elements selected"
     },
+    "guestRecovery": {
+      "keychainUnavailable": "Set up and unlock your system keychain, then restart Synapse Lab from a signed-in desktop session.",
+      "keyringUnavailable": "Unlock your keyring and restart Synapse Lab with --password-store=gnome-libsecret for GNOME Keyring or --password-store=kwallet6 for KWallet."
+    },
     "import": {
       "historyPermissionDenied": "macOS denied access to {{browser}} history. Grant Full Disk Access to Synapse Lab in System Settings.",
+      "result": {
+        "cookiesCount_one": "{{count}} cookie imported",
+        "cookiesCount_other": "{{count}} cookies imported",
+        "historyCount_one": "{{count}} page imported",
+        "historyCount_other": "{{count}} pages imported",
+        "passwordsCount_one": "{{count}} password added",
+        "passwordsCount_other": "{{count}} passwords added"
+      },
       "sites": {
         "cookieCount_one": "{{count}} cookie",
         "cookieCount_other": "{{count}} cookies",
@@ -4341,7 +4260,8 @@
   },
   "browserExtensions": {
     "install": {
-      "description": "It runs in Synapse Lab browser tabs."
+      "batchTitle_one": "Add {{count}} extension?",
+      "batchTitle_other": "Add {{count}} extensions?"
     },
     "permission": {
       "manyOtherSites_one": "Read and change your data on {{hosts}} and {{count}} other site",
@@ -4389,12 +4309,15 @@
         "commentBodyRequired": "Comment body is required",
         "discussionIdRequired": "Discussion id is required",
         "issuePermissionDenied": "You don't have permission to edit this issue. Check your GitLab token scopes.",
+        "issueSearchUpdateRequired": "Searching issues requires a newer Synapse Lab server. Update the server and try again.",
         "jobLogFailed": "Failed to load the job log: {{detail}}",
         "jobLogPermissionDenied": "You don't have permission to read this job's log. Check your GitLab token scopes.",
         "jobProjectNotFound": "Could not find this job's GitLab project.",
         "mergeRequestTitleUnreadable": "Could not read the current merge request title",
+        "mrInvolvementUpdateRequired": "Filtering merge requests by you requires a newer Synapse Lab server. Update the server and try again.",
         "projectUnresolved": "Could not resolve GitLab project for this repository",
         "rateLimited": "GitLab rate limit hit. Try again in a few minutes.",
+        "readyForReviewUpdateRequired": "Marking a merge request ready requires a newer Synapse Lab server. Update the server and try again.",
         "readyTitleConflict": "Cannot update the title while marking a merge request ready",
         "unexpectedResponse": "Unexpected response from GitLab"
       },
@@ -4437,6 +4360,9 @@
       "deliveryUnconfirmed": "Synapse Lab could not confirm {{agent}} received the session context. Check the new session, and paste it yourself if its input is empty."
     },
     "integrations": {
+      "bitbucket": {
+        "updateHostToChange": "Update Synapse Lab on {{host}} to change its Bitbucket credentials from here."
+      },
       "jira": {
         "updateHostToChange": "Update Synapse Lab on {{host}} to change its Jira access from here."
       },
@@ -4515,9 +4441,7 @@
         "cleared": "Arrived before the chat was cleared. It won't go to {{name}}.",
         "notRead": "{{name}} hasn't read this yet. It goes with your next message.",
         "openRun": "Open run",
-        "read": "{{name}} read this with your next message.",
-        "sentWithMany": "Sent with {{count}} automation results",
-        "sentWithOne": "Sent with 1 automation result"
+        "read": "{{name}} read this with your next message."
       },
       "automationRun": {
         "accessibleName": "Automation run. {{label}}: {{name}}. {{reason}}.",
@@ -4795,6 +4719,7 @@
         "antigravityAccountTypeUnsupported": "Antigravity does not support the selected account type. Update Antigravity or change the account type in Settings.",
         "antigravityApiKeyMissing": "No Gemini API key is saved for Antigravity, and GEMINI_API_KEY isn't set. Add a key under Settings → Accounts → Antigravity.",
         "antigravityApiKeyUnreadable": "The Gemini API key saved for Antigravity can't be read on this computer. Save it again under Settings → Accounts → Antigravity.",
+        "antigravityAuthUnreachable": "Antigravity couldn't reach Google to verify your sign-in.",
         "antigravityCloudProjectMissing": "Google Agent Platform needs a Google Cloud project. Run `gcloud config set project <id>` or enter one in Settings.",
         "antigravityNotSignedIn": "Antigravity isn't signed in. Sign in under Settings → Accounts → Antigravity. Then send your message again.",
         "antigravitySystemNotSignedIn": "Antigravity isn't signed in. Sign in by running `agy` on the computer running this chat, then send your message again.",
@@ -4908,6 +4833,7 @@
         "sendToTryAgain": "Send your message to try again.",
         "sessionBackendChanged": "Antigravity is signed in differently now, so this chat continues in a new conversation that includes its earlier messages.",
         "sessionNotRestored": "{{agent}} couldn't reopen its earlier session, so this chat continues in a new one. {{agent}} doesn't remember the earlier messages.",
+        "sessionReplacedForMcpServers": "This chat's saved conversation may have an outdated MCP server setup, so it continues in a new conversation with its earlier messages.",
         "sessionRestoredWithHistory": "{{agent}} couldn't reopen its earlier session, so this chat continues in a new conversation that includes its earlier messages.",
         "signInFirst": "Sign in first.",
         "signInThenRunCommand": "Sign in, then run /{{command}} again.",
@@ -4944,7 +4870,8 @@
         "pauseUnconfirmed": "Codex stopped running, but its goal pause was not confirmed. Check the goal before continuing.",
         "settingsRejected": "Codex could not apply the selected model and effort. This goal change was not sent. Check the selection and try again.",
         "settingsUnconfirmed": "Codex did not confirm the selected model and effort. This goal change was not sent. Check the chat and try again.",
-        "stopUnconfirmed": "Codex could not confirm Stop. Check the chat before continuing."
+        "stopUnconfirmed": "Codex could not confirm Stop. Check the chat before continuing.",
+        "workloadUnconfirmed": "Codex accepted Stop. Synapse Lab could not verify that all background work ended. Check for running commands before continuing."
       },
       "hostOutage": {
         "startFailed": "Couldn’t start {{distro}}. Check it in Settings → Remote Synapse Lab Servers.",
@@ -5019,7 +4946,7 @@
         "plan": "Plan",
         "restartContinueRefused": "Synapse Lab couldn't continue this chat after the restart. Send a message to continue it.",
         "restartContinueUnconfirmed": "Synapse Lab asked this agent to continue after the restart but couldn't confirm it did. Check its latest reply before sending another message.",
-        "restartContinued": "Synapse Lab asked this agent to continue after a restart. Your own prompt was not re-sent.",
+        "restartContinued": "Synapse Lab asked the agent to continue after the restart.",
         "restartNotConnected": "Synapse Lab couldn't reconnect this chat after the restart, so it didn't ask the agent to continue.",
         "stoppedBeforeStart": "Stopped manually"
       },
@@ -5182,7 +5109,8 @@
       },
       "textAttachmentPreview": {
         "hostUpdate": "This host cannot open text attachments yet. Update Synapse Lab on that host, then retry.",
-        "openInOrcaBrowser": "Open in Synapse Lab browser"
+        "openInOrcaBrowser": "Open in Synapse Lab browser",
+        "stagedReadFailed": "Synapse Lab can't read this file. It may have been moved or changed. Attach it again."
       },
       "tidyUp": {
         "changes_one": "{{count}} change",
@@ -5266,6 +5194,10 @@
       "usageLimitAutoContinue": {
         "scheduled": "Synapse Lab will continue this chat at {{time}}."
       },
+      "visualImageNotAnImage": "Not an image file",
+      "visualImageNotFound": "Image not found",
+      "visualImageTooLarge": "Image too large",
+      "visualImageUnavailable": "Image unavailable",
       "workerDock": {
         "backgroundCommandCount_one": "{{count}} background command",
         "backgroundCommandCount_other": "{{count}} background commands",
@@ -5423,8 +5355,8 @@
         "updateHostToChange": "Update Synapse Lab on {{host}} to change this setting there."
       },
       "nativeChat": {
-        "linkPreviewsCopy": "Hovering a web link shows a preview card. Synapse Lab fetches the page to build it, so the site can see the request.",
-        "usageLimitContinueCopy": "Synapse Lab sends \"Continue where you left off. Retry with the same models you were using, including for subagents.\" when the limit resets. Applies to all chats with a known reset time.",
+        "linkPreviewsCopy": "Hover to preview a link. The site can see Synapse Lab’s request.",
+        "usageLimitContinueCopy": "When the limit resets at a known time, Synapse Lab asks the agent to resume with the same models, including for subagents.",
         "usageLimitContinueUnsupported": "Update Synapse Lab on {{host}} to change this setting there."
       },
       "notifications": {
@@ -5443,15 +5375,10 @@
       },
       "terminal": {
         "claudeCodeThemeSync": {
-          "description": "Claude Code on this computer uses your terminal colors and follows theme changes live, including outside Synapse Lab. Turning this off restores your previous Claude Code theme. Picking a theme in Claude Code stops the sync."
+          "description": "Sync Claude Code colors across this computer, even outside Synapse Lab. Turn off to restore the previous theme. Choosing a theme in Claude Code stops syncing."
         }
       },
       "voice": {
-        "cleanup": {
-          "consent": {
-            "description": "After each dictation, Synapse Lab sends the text to {{agent}} to tidy it before it lands."
-          }
-        },
         "vocabulary": {
           "repoSaveFailed": "Couldn't save the repo's terms. The host running this repo may need an Synapse Lab update."
         }
@@ -5471,7 +5398,6 @@
           "description_one": "This change makes 1 more workspace match right now. It'll be deleted a few seconds after you apply it.",
           "description_other": "This change makes {{count}} more workspaces match right now. They'll be deleted a few seconds after you apply it."
         },
-        "description": "Remove workspaces you're done with. Before removing anything, Synapse Lab checks again for unsaved work.",
         "disableIgnoredFiles": {
           "matches_one": "Without pinning, {{count}} additional workspace will be deleted a few seconds after you turn off protection.",
           "matches_other": "Without pinning, {{count}} additional workspaces will be deleted a few seconds after you turn off protection."
@@ -5815,6 +5741,7 @@
     "googleSignInSaveFailed": "Synapse Lab couldn’t save the Google account on this computer. Try again.",
     "mcpServerRemoved": "Synapse Lab removed this server. Your next message restarts the chat without it.",
     "noMergeInProgress": "There is no merge in progress.",
+    "orcaAccountCertificateFailed": "Synapse Lab couldn’t verify the sign-in server’s certificate ({{code}}). Check your network or proxy settings.",
     "orcaAccountOrgNotApproved": "This device is managed by your organization. Sign in with an account belonging to an approved organization.",
     "orcaAccountOrgPolicyInvalid": "This device has an invalid organization policy ({{error}}). Contact your IT administrator.",
     "piDialogTooLarge": "Pi requested a dialog that was too large or exceeded the open dialog limit, so Synapse Lab cancelled it.",
@@ -5898,6 +5825,12 @@
     "dialog": {
       "dashboardTitle": "Synapse Lab Agent Dashboard",
       "spaceTitle": "Synapse Lab Space Beta"
+    }
+  },
+  "newWorkspace": {
+    "memberBaseBranches": {
+      "selected_one": "{{count}} of {{total}}",
+      "selected_other": "{{count}} of {{total}}"
     }
   },
   "notifications": {
@@ -6026,6 +5959,8 @@
       "repairCommand": "Stop Synapse Lab, then run `{{command}}` to repair only the damaged parts and keep everything else. Synapse Lab keeps a copy of the damaged file.",
       "revisionConflict": "The active profile changed while Synapse Lab was starting. Close other Synapse Lab processes using this profile, then restart Synapse Lab.",
       "sqliteUnreadable": "Synapse Lab cannot safely open the active profile because its SQLite state is unreadable.",
+      "walDirectorySettings": "Set {{cliSetting}} for the Synapse Lab CLI or {{serverSetting}} when starting orcad directly.",
+      "walSharedMemoryUnavailable": "Synapse Lab could not use SQLite WAL shared memory in {{directory}}.",
       "writerUnavailable": "Synapse Lab could not start profile persistence. Restart Synapse Lab; if the problem continues, repair or reinstall this build."
     },
     "startupRecovery": {
@@ -6042,6 +5977,9 @@
   },
   "projectBoard": {
     "noColumnField": "This board view has no single-select or iteration field to group by, so Synapse Lab is listing items instead."
+  },
+  "projectSetup": {
+    "folderLinkUpdateRequired": "Update Synapse Lab on this host to link folder projects."
   },
   "projectViews": {
     "authHelp": {
@@ -6171,7 +6109,6 @@
   },
   "sessionHistory": {
     "settings": {
-      "description": "Search everything your agents have said and done, on this computer and on any paired Synapse Lab server.",
       "remoteServers": "Synapse Lab remote servers",
       "serverTooOld": "Needs a newer version of Synapse Lab.",
       "webUnsupported": "Turn on session search from the Synapse Lab desktop app on that computer."
@@ -6205,15 +6142,11 @@
       "codexHistorySharing": {
         "unsupported": "Update Synapse Lab on {{host}} to change this setting there."
       },
-      "codexTerminalServerIsolation": {
-        "description": "Keeps Synapse Lab's status and closing tabs working correctly. Turn off to use Codex's shared server and its agents overview. Applies to new terminals."
-      },
       "defaultSurfaceKeptChat_one": "{{agents}} stays as a chat, as you set.",
       "defaultSurfaceKeptChat_other": "{{agents}} stay as chats, as you set.",
       "defaultSurfaceKeptTerminal_one": "{{agents}} stays in the terminal, as you set.",
       "defaultSurfaceKeptTerminal_other": "{{agents}} stay in the terminal, as you set.",
       "modelListFallback": "Built-in list. Synapse Lab could not get a model list from this host.",
-      "permissionArgsTerminalOnly": "These arguments may control {{agent}}’s terminal permissions, so Synapse Lab adds no flag. Chats use the Permissions choice above.",
       "permissionOverrideMore_one": "and {{count}} more",
       "permissionOverrideMore_other": "and {{count}} more",
       "permissionOverridesFollow_one": "{{count}} agent now follows {{mode}}",
@@ -6226,15 +6159,12 @@
       "language": {
         "description": "Choose the language used by the Synapse Lab interface."
       },
-      "menuBarIcon": {
-        "description": "Keep an Synapse Lab shortcut and activity indicator in the macOS menu bar."
-      },
       "statusBar": {
-        "sshToggleDescription": "Show configured SSH and remote Synapse Lab hosts when any are available."
+        "sshToggleDescription": "Connection status for SSH and remote Synapse Lab hosts."
+      },
+      "tilingWindowMode": {
+        "description": "Hide minimize and maximize controls and move tabs to the top. Use your window manager to move or resize Synapse Lab."
       }
-    },
-    "automaticUpdates": {
-      "description": "Choose whether Synapse Lab stays off, checks in the background, or installs eligible updates automatically."
     },
     "bots": {
       "connectorRequests": "{{count}} requests",
@@ -6312,7 +6242,6 @@
         "copied": "Password copied. Synapse Lab clears it from the clipboard in 2 minutes.",
         "deleteConfirmDescription": "Synapse Lab won’t fill it anymore. This can’t be undone.",
         "description": "Saved logins for Synapse Lab’s browser: add, import, edit and delete them.",
-        "empty": "Synapse Lab offers to save a login after you sign in. You can also bring them from another browser or a CSV file.",
         "form": {
           "description": "Synapse Lab fills it when you pick it under a sign-in field on this site."
         },
@@ -6323,17 +6252,12 @@
         "neverHeading_one": "Never saved for {{count}} site",
         "neverHeading_other": "Never saved for {{count}} sites",
         "offerToSaveDescription": "After you sign in to a site in Synapse Lab’s browser, offer to save the login.",
-        "profileDescription": "Saved logins for the {{profile}} profile. Synapse Lab fills one only when you pick it under a sign-in field.",
         "reauthUnavailable": "Touch ID can’t be used right now, so Synapse Lab won’t show, copy or fill a password that needs it."
       },
       "userAgent": {
         "optionCleanTooltip": "Removes Synapse Lab and Electron tokens to match imported Chrome sessions.",
         "remoteUnsupported": "Manage browser identity on the remote host with the Synapse Lab CLI."
       }
-    },
-    "browserUse": {
-      "importIntoRepo": "Bring your existing logins into Synapse Lab so agents can reach authenticated pages. Imports into {{profile}}, the profile this repo's new tabs use.",
-      "importIntoWorkspace": "Bring your existing logins into Synapse Lab so agents can reach authenticated pages. Imports into {{profile}}, the profile this workspace's new tabs use."
     },
     "deleteAccount": {
       "confirmEmailLabel": "Type <email>{{email}}</email> to confirm",
@@ -6416,7 +6340,6 @@
         "copied_other": "Copied {{count}} servers from {{host}}"
       },
       "fileAgent": {
-        "line": "Synapse Lab will keep your MCP servers in {{agent}}’s settings file ({{file}}). Your own entries stay as they are.",
         "title": "Let Synapse Lab edit {{agent}}’s MCP file?"
       },
       "found": {
@@ -6432,11 +6355,9 @@
         "summary_other": "Found {{count}} servers in {{agents}}"
       },
       "move": {
-        "allLine": "Synapse Lab moves servers one at a time, stopping if one fails. For each server it reaches, it uses a new or existing entry on this host’s MCP server list and tries to remove eligible copies from the settings for {{agents}}. Before removing entries from a settings file, Synapse Lab backs up that file.",
         "allTitle": "Move {{count}} servers to Synapse Lab?",
         "allTitle_one": "Move {{count}} server to Synapse Lab?",
         "allTitle_other": "Move {{count}} servers to Synapse Lab?",
-        "line": "Synapse Lab uses a new or existing entry on this host’s MCP server list. It tries to remove eligible copies from the settings for {{agents}}. Before removing entries from a settings file, Synapse Lab backs up that file.",
         "title": "Move {{name}} to Synapse Lab?"
       },
       "signedInToast": "Signed in to {{name}}",
@@ -6478,9 +6399,6 @@
         "staleTerminals_other": "{{count}} agent terminals use an older MCP setup"
       }
     },
-    "navigation": {
-      "preferences": "Preferences"
-    },
     "network": {
       "proxyUrlErrors": {
         "invalid": "Enter a valid proxy URL.",
@@ -6488,6 +6406,35 @@
         "tooLong": "Proxy URL is too long.",
         "unsupportedProtocol": "Use an http, https, socks, socks4, or socks5 proxy URL."
       }
+    },
+    "pages": {
+      "agents": "Agents",
+      "appearance": "Appearance",
+      "automations": "Automations",
+      "bots": "Bots",
+      "browserComputerUse": "Browser & computer use",
+      "chatVoice": "Chat & voice",
+      "general": "General",
+      "gitReview": "Git & review",
+      "groups": {
+        "agents": "Agents",
+        "app": "App",
+        "connections": "Connections",
+        "workspace": "Workspace"
+      },
+      "integrations": "Integrations",
+      "keyboardShortcuts": "Keyboard shortcuts",
+      "mobile": "Mobile",
+      "notifications": "Notifications",
+      "orchestration": "Orchestration",
+      "plugins": "Plugins",
+      "privacySecurity": "Privacy & security",
+      "remoteHosts": "Remote hosts",
+      "sharing": "Sharing",
+      "skillsMcp": "Skills & MCP",
+      "terminal": "Terminal",
+      "usageAccounts": "Usage & accounts",
+      "workspacesInput": "Workspaces & input"
     },
     "pairedServerAccess": {
       "updateServer": "Update Synapse Lab on {{server}}"
@@ -6595,7 +6542,8 @@
     "uninstall": {
       "agentStatusOff": "Agent status is off. Synapse Lab won't add hooks again unless you turn it on in Settings → Agents.",
       "detail": {
-        "hooksStillPresent": "Synapse Lab hooks are still in this file."
+        "hooksStillPresent": "Synapse Lab hooks are still in this file.",
+        "unverifiedDaemon": "Synapse Lab could not verify the process ID. Stop the terminal background process manually."
       },
       "finishFailed": "Synapse Lab could not do that.",
       "hookTargets": {
@@ -6626,9 +6574,6 @@
         "stillInUse": "Some Synapse Lab files are still in use, so they stay for now."
       },
       "title": "Uninstall Synapse Lab"
-    },
-    "updateDelay": {
-      "description": "Wait this many days after a release is published before Synapse Lab offers it."
     },
     "windowMaterial": {
       "restartDescription": "Restart Synapse Lab to apply the window material change."
@@ -6784,6 +6729,13 @@
       "deleteUntrackedFilesDescription_other": "This will permanently delete these {{count}} untracked files. This cannot be undone.",
       "unstagedFilesIncludingUntrackedDescription_one": "This will revert unstaged changes and permanently delete any untracked files among {{count}} file. This cannot be undone.",
       "unstagedFilesIncludingUntrackedDescription_other": "This will revert unstaged changes and permanently delete any untracked files among these {{count}} files. This cannot be undone."
+    },
+    "multiRepo": {
+      "selectedCount_one": "1 file selected",
+      "selectedCount_other": "{{count}} files selected",
+      "stagedCount_one": "{{count}} staged only",
+      "stagedCount_other": "{{count}} staged only",
+      "upgradeActions": "Update Synapse Lab on the host to commit and push safely."
     },
     "textGeneration": {
       "errors": {
@@ -6959,6 +6911,18 @@
       "title": "Match Claude Code to your Synapse Lab theme?"
     },
     "codexRestart": {
+      "bulkDeferredRemoteNote_one": "{{count}} remote session will restart when opened.",
+      "bulkDeferredRemoteNote_other": "{{count}} remote sessions will restart when opened.",
+      "bulkQueuedRemote_one": "Queued {{count}} remote Codex session to restart on {{account}} when opened.",
+      "bulkQueuedRemote_other": "Queued {{count}} remote Codex sessions to restart on {{account}} when opened.",
+      "bulkRestarting_one": "Restarting {{count}} Codex session on {{account}}.",
+      "bulkRestarting_other": "Restarting {{count}} Codex sessions on {{account}}.",
+      "confirmFreshSessions_one": "{{count}} starts a new chat",
+      "confirmFreshSessions_other": "{{count}} start a new chat",
+      "confirmTitle_one": "Restart {{count}} Codex session?",
+      "confirmTitle_other": "Restart {{count}} Codex sessions?",
+      "confirmWorkspaces_one": "{{count}} workspace",
+      "confirmWorkspaces_other": "{{count}} workspaces",
       "sharedWindowsHistory": "Synapse Lab can’t safely restart Codex with shared history on Windows. Try Restart again, or open a new Codex pane on the selected account."
     },
     "codexSharedServerBanner": {
@@ -7146,6 +7110,8 @@
       },
       "notCheckedCount_one": "{{count}} not checked",
       "notCheckedCount_other": "{{count}} not checked",
+      "taskBatchDescription": "Removes these workspaces from Synapse Lab and deletes their Git worktrees, including ignored files. Original repositories and linked folders are kept.",
+      "taskUnavailable": "Synapse Lab couldn’t check every repository. Restore missing checkouts to their original paths and try again.",
       "workspaceCount_one": "{{count}} workspace",
       "workspaceCount_other": "{{count}} workspaces"
     },

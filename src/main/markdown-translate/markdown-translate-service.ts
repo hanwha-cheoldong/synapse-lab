@@ -44,6 +44,7 @@ import {
   type CommitMessageAgentEnvironmentResolvers
 } from '../text-generation/execution/commit-message-agent-environment'
 import { cancelLocalGeneration } from '../text-generation/execution/source-control-generation-lanes'
+// oxlint-disable-next-line no-restricted-imports -- policy filter over the whole catalog; the renderer sends the installed pick
 import { TUI_AGENT_AUTO_PICK_ORDER } from '../../shared/agent-launch/catalog/tui-agent-selection'
 
 export type MarkdownTranslateDeps = {

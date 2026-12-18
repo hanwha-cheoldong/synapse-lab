@@ -1,7 +1,6 @@
 import { getStoredRepoExecutionHostId } from '../../../workspaces/execution-host/repo-execution-host'
 import type { BranchPrefixStrategy } from '../../../../shared/ui-chrome/ui-chrome-types'
 import type { Repo } from '../../../../shared/repository/repo-types'
-import { getPRForBranch } from '../../../github/client/lookup/get-pr-for-branch'
 import type { GitAdmissionTier } from '../../../../shared/rpc-contract/source-control/git-admission-tier-params'
 import { gitExecFileAsync } from '../../../git/command-runner/git-exec-file'
 import {
@@ -22,13 +21,12 @@ import {
   explicitBranchNameError
 } from '../../../ipc/worktrees/creation/worktree-branch-name'
 import type { ConventionalBranchParts } from '../../../../shared/git/branches/conventional-branch-name'
-import { getHostedReviewForBranch } from '../../../source-control/hosted-review'
 import {
   getSelectedReviewBranch,
   getSelectedReviewLookupHints,
   type SelectedReviewBranchInput
 } from '../../integrations/reviews/selected-review-branch'
-import { hasLocalGitOptions, normalizeLocalBranchName } from '../catalog/runtime-worktree-selection'
+import { normalizeLocalBranchName } from '../catalog/runtime-worktree-selection'
 import type { HostedReviewExecutionOptions } from '../../../source-control/hosted-review-git-options'
 
 export async function resolveCreateBranchName(
@@ -205,18 +203,6 @@ export async function resolveCandidateBranchConflict(args: {
   return { ...resolved, checkoutExistingBranch }
 }
 
-export function getLocalGitHubPrForBranch(
-  repoPath: string,
-  branchName: string,
-  gitOptions: { wslDistro?: string }
-): ReturnType<typeof getPRForBranch> {
-  return hasLocalGitOptions(gitOptions)
-    ? getPRForBranch(repoPath, branchName, null, null, null, {
-        localGitExecOptions: gitOptions
-      })
-    : getPRForBranch(repoPath, branchName)
-}
-
 export async function getSelectedHostedReviewForBranch(
   repo: Pick<Repo, 'path' | 'connectionId' | 'executionHostId'>,
   branchName: string,
@@ -227,6 +213,7 @@ export async function getSelectedHostedReviewForBranch(
   if (!selectedReview) {
     return null
   }
+  const { getHostedReviewForBranch } = await import('../../../source-control/hosted-review')
   const review = await getHostedReviewForBranch({
     repoPath: repo.path,
     executionHostId: getStoredRepoExecutionHostId(repo),

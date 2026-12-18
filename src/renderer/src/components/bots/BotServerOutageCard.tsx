@@ -36,7 +36,7 @@ export function BotServerOutageCard({
           stopped
             ? t(
                 'bots.page.serverDownBody',
-                'Check that Orca is running on {{host}}, then reconnect.',
+                'Check that Synapse Lab is running on {{host}}, then reconnect.',
                 {
                   host
                 }

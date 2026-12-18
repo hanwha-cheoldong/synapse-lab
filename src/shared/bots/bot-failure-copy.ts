@@ -87,6 +87,8 @@ export const BOT_FAILURE_COPY = {
   // Sent only by hosts from before phones and paired windows could post to such groups.
   groupPostFromHost: 'To post in a group with CoBots on other computers, use {{host}}.',
   groupPeerTooOld: 'Update Synapse Lab on {{host}} to add its CoBots to a group.',
+  groupRelayedWslHost:
+    "CoBots on another computer's WSL host can only be in a group with CoBots on that same host.",
   groupMentionAmbiguous: 'Correct the ambiguous CoBot mention before sending.',
   groupMentionUnavailable: 'Correct the unavailable or ambiguous CoBot mention before sending.',
   groupReplierNotMember: 'Choose a current room member in Room replies.',

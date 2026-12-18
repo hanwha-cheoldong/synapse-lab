@@ -59,6 +59,21 @@ function copyFor(code: BotShareErrorCode): string {
       return translate('bots.share.signIn', 'Sign in to Synapse Lab to share.')
     case BOT_SHARE_ERRORS.reconnect:
       return translate('bots.share.reconnect', 'Sign in to Synapse Lab again to share.')
+    case BOT_SHARE_ERRORS.unreachable:
+      return translate(
+        'bots.share.error.unreachable',
+        "Couldn't reach Orca Cloud. Check your connection and try again."
+      )
+    case BOT_SHARE_ERRORS.newerSchema:
+      return translate(
+        'bots.share.error.newerSchema',
+        'Update Synapse Lab to open this shared CoBot.'
+      )
+    case BOT_SHARE_ERRORS.packageInvalid:
+      return translate(
+        'bots.share.error.packageInvalid',
+        "This shared CoBot couldn't be opened. Ask the person who shared it for a new link."
+      )
   }
 }
 

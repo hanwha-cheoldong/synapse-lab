@@ -38,11 +38,11 @@
     },
     "usage": {
       "percentLeft": "{{value}}% 남음",
-      "noBalanceReported": "잔액 정보가 없습니다",
-      "insufficientBalance": "API 호출에 필요한 잔액이 부족합니다",
-      "currencyBalance": "잔액 ({{currency}})",
       "balance": "잔액",
-      "balanceBreakdown": "충전액 {{toppedUp}} · 지급액 {{granted}}"
+      "balanceBreakdown": "충전액 {{toppedUp}} · 지급액 {{granted}}",
+      "currencyBalance": "잔액 ({{currency}})",
+      "insufficientBalance": "API 호출에 필요한 잔액이 부족합니다",
+      "noBalanceReported": "잔액 정보가 없습니다"
     },
     "hostSignIn": {
       "errors": {
@@ -178,8 +178,8 @@
       "connecting": "연결 중…",
       "pairButton": "페어링",
       "pairingFailed": "페어링 실패: {{error}}",
-      "addressLabel": "Address",
-      "keyFingerprintLabel": "Key fingerprint"
+      "addressLabel": "주소",
+      "keyFingerprintLabel": "키 지문"
     },
     "pairScan": {
       "connecting": "연결 중…",
@@ -394,6 +394,15 @@
     }
   },
   "chat": {
+    "botContext": {
+      "memory": "이 채팅 밖에서 편집된 메모리",
+      "soul": "업데이트된 소울 적용됨"
+    },
+    "tidyUp": {
+      "tidiedMemory": "메모리 정리됨",
+      "changes_one": "변경 {{count}}개",
+      "changes_other": "변경 {{count}}개"
+    },
     "botCards": {
       "request": {
         "notSentTo": "전달되지 않은 대상",
@@ -449,8 +458,8 @@
         "checkFailed": "{{computer}} 확인 실패",
         "agentOff": "{{computer}}의 에이전트 설정에서 꺼져 있음",
         "cantRunOn": "{{computer}}에서 실행할 수 없음",
-        "respondOnDesktop": "Open this chat on desktop to respond.",
-        "updateAndRespondOnDesktop": "Update the proposing server and open this chat on desktop."
+        "respondOnDesktop": "응답하려면 데스크톱에서 이 채팅을 여세요.",
+        "updateAndRespondOnDesktop": "제안한 서버를 업데이트하고 데스크톱에서 이 채팅을 여세요."
       },
       "toolAdded": {
         "added": "추가됨",
@@ -726,13 +735,17 @@
     "pairedServerAsk": {
       "title": "{{from}}이(가) 이 컴퓨터의 {{to}}에게 메시지를 보내려고 합니다",
       "once": "한 번 허용",
+      "alwaysAllow": "항상 허용",
       "always": "{{server}}에서 오는 메시지 항상 허용",
       "deny": "거부",
       "thisServer": "이 서버",
       "onThisServer": "이 서버",
       "serverAccess": "{{server}}의 에이전트가 여기 있는 코봇에게 메시지를 보내도록 허용할까요?",
-      "notNow": "나중에",
-      "alwaysAllow": "항상 허용"
+      "notNow": "나중에"
+    },
+    "tidyUpOff": {
+      "turnedOff_one": "정리가 꺼졌습니다: 최근 정리 {{count}}회가 실패했습니다. {{error}}",
+      "turnedOff_other": "정리가 꺼졌습니다: 최근 정리 {{count}}회가 실패했습니다. {{error}}"
     },
     "ask": {
       "answerPlaceholder": "답변을 입력하세요",
@@ -748,7 +761,7 @@
       "chooseThis": "이 옵션 선택",
       "viewPreview": "보기",
       "recommended": "추천",
-      "attach": "Attach files"
+      "attach": "파일 첨부"
     },
     "askRow": {
       "asked": "질문:",
@@ -769,8 +782,8 @@
       "sendSteerQueued": "다음 항목 지금 보내기",
       "sendQueueHint": "현재 턴이 끝난 뒤 실행됩니다",
       "sendSteerHint": "에이전트가 지금 하고 있는 작업에 들어갑니다",
-      "promptSuggestionHint": "Swipe right to accept suggestion",
-      "acceptPromptSuggestion": "Accept suggestion"
+      "promptSuggestionHint": "오른쪽으로 스와이프하여 제안 수락",
+      "acceptPromptSuggestion": "제안 수락"
     },
     "contextUsage": {
       "title": "컨텍스트",
@@ -831,13 +844,15 @@
       "photosAccessDenied": "설정에서 Synapse Lab의 사진 추가를 허용하세요",
       "imageTooLarge": "이미지가 너무 큽니다",
       "previousImage": "이전 이미지",
-      "nextImage": "다음 이미지"
+      "nextImage": "다음 이미지",
+      "imageLoading": "이미지 불러오는 중",
+      "imageLoadFailed": "이미지를 불러올 수 없습니다"
     },
     "nativeChatProse": {
       "attachedImage": "첨부 이미지",
       "openImageHint": "이미지를 원본 크기로 엽니다.",
-      "pastedImage": "Pasted image",
-      "imageCount": "{{count}} images"
+      "pastedImage": "붙여넣은 이미지",
+      "imageCount": "이미지 {{count}}개"
     },
     "nativeChatToolLine": {
       "added": "추가",
@@ -847,7 +862,6 @@
       "durationSeconds": "{{seconds}}초",
       "edited": "수정",
       "editing": "수정 중",
-      "exitCode": "종료 코드 {{exitCode}}",
       "fetched": "가져옴",
       "fetching": "가져오는 중",
       "listed": "목록 표시",
@@ -869,9 +883,10 @@
       "triedRead": "읽기 시도",
       "triedSearch": "검색 시도",
       "triedSearchWeb": "웹 검색 시도",
-      "task": "Task",
-      "scheduling": "Scheduling",
-      "scheduled": "Scheduled"
+      "task": "작업",
+      "scheduling": "예약 중",
+      "scheduled": "예약됨",
+      "opensDetails": "세부 정보 열기"
     },
     "nativeChatUserMessageFold": {
       "loadFailed": "전체 메시지 다시 불러오기",
@@ -913,13 +928,14 @@
       "compactionTokensBefore": "{{before}} 토큰에서",
       "compactionTokensAfter": "현재 {{after}} 토큰",
       "idleCompaction": "유휴 중 컨텍스트 압축됨",
-      "permissionNextMessage": "{{mode}} applies from your next message. Stop this reply to apply it now.",
-      "permissionOwnNextMessage": "{{agent}} settings apply from your next message. Stop this reply to apply them now.",
-      "verifyGoogleAccount": "Verify Google account",
-      "googleVerificationHelp": "Google verification help",
-      "codexModelRerouted": "Codex switched models: {{from}} → {{to}}.",
       "automaticSwitchMoved": "{{account}}(으)로 이동됨",
-      "automaticSwitchOnwardMoved": "{{from}}에 로그인되어 있지 않습니다. {{to}}(으)로 전환됨"
+      "automaticSwitchOnwardMoved": "{{from}}에 로그인되어 있지 않습니다. {{to}}(으)로 전환됨",
+      "permissionNextMessage": "{{mode}}은(는) 다음 메시지부터 적용됩니다. 지금 적용하려면 이 응답을 중지하세요.",
+      "permissionOwnNextMessage": "{{agent}} 설정은 다음 메시지부터 적용됩니다. 지금 적용하려면 이 응답을 중지하세요.",
+      "codexModelRerouted": "Codex가 모델을 전환했습니다: {{from}} → {{to}}.",
+      "verifyGoogleAccount": "Google 계정 인증",
+      "googleVerificationHelp": "Google 인증 도움말",
+      "harnessSwitched": "{{from}}에서 {{to}}(으)로 전환됨"
     },
     "ciResultLine": {
       "failingLead": "CI 실패:",
@@ -958,11 +974,11 @@
       "newerVersionRequired": "이 요청에는 최신 버전의 Synapse Lab이 필요합니다.",
       "planFile": "계획 파일: {{filePath}}",
       "reason": "이유: ",
-      "denyAndSend": "Deny and send",
-      "sendAndKeepPlanning": "Send and keep planning",
-      "declineWords": "Or tell {{agent}} what to do instead…",
-      "declineWordsPlan": "Or tell {{agent}} what to change…",
-      "declineWordsHint": "Your note goes with {{option}}",
+      "denyAndSend": "거부하고 보내기",
+      "sendAndKeepPlanning": "보내고 계속 계획하기",
+      "declineWords": "대신 {{agent}}에게 알리기…",
+      "declineWordsPlan": "또는 {{agent}}에게 변경할 내용을 알리기…",
+      "declineWordsHint": "메모가 {{option}}과(와) 함께 전송됩니다",
       "runCommandTitle": "이 명령을 실행할까요?",
       "allowForSession": "세션 동안 허용",
       "denyAndStop": "거부하고 중지",
@@ -988,22 +1004,24 @@
     },
     "queuedMessages": {
       "deleteAll": "모두 삭제",
+      "sendAll": "모두 보내기",
+      "resumeSending": "대기 중인 메시지 전송 재개",
+      "resume": "재개",
+      "pausedState": "일시 중지됨",
+      "queuedState": "대기 중",
       "editMessage": "메시지 편집",
       "deleteMessage": "메시지 삭제",
       "queuedCount_one": "대기 중인 메시지 {{count}}개",
       "queuedCount_other": "대기 중인 메시지 {{count}}개",
       "foldNeedsAttention": "{{more}}, 확인이 필요한 메시지가 있습니다",
-      "pausedState": "일시 중지됨",
-      "queuedState": "대기 중",
-      "resume": "재개",
-      "resumeSending": "대기 중인 메시지 전송 재개",
-      "sendAll": "모두 보내기",
       "alreadySent": "이 메시지는 이미 전송되었습니다.",
       "alreadySentInComposer": "이미 전송됨 — 입력한 텍스트는 입력창에 그대로 남아 있습니다.",
       "cannotEdit": "이 메시지는 편집할 수 없습니다.",
       "editInChatBox": "편집 내용이 채팅 입력창에 있습니다.",
       "queueChangedMove": "대기열이 변경되었습니다. 메시지를 다시 이동해 보세요.",
       "reconnectToEdit": "편집하려면 다시 연결하세요.",
+      "couldNotSend": "보내지 못함",
+      "couldNotSendRetryAfterTurn": "보내지 못함 · 이번 턴이 끝난 뒤 다시 시도",
       "sendFailedWaitForAgent": "전송하지 못했습니다 — 에이전트가 완료되면 보내기를 탭하여 다시 시도하세요",
       "stoppedBeforeSent": "전송되기 전에 중지됨"
     },
@@ -1029,7 +1047,7 @@
       "answeredCount_one": "<answer>질문 {{count}}개</answer>에 답변했습니다",
       "answeredCount_other": "<answer>질문 {{count}}개</answer>에 답변했습니다",
       "answeredCount": "<answer>질문 {{count}}개</answer>에 답변했습니다",
-      "attachedFiles": "Attached: {{names}}"
+      "attachedFiles": "첨부됨: {{names}}"
     },
     "approvalRecord": {
       "cancelled": "<tool>{{tool}}</tool> 요청 취소됨",
@@ -1069,6 +1087,7 @@
       "noEffortLevels": "사용 가능한 추론 수준 없음",
       "toggleOption": "{{value0}} 전환",
       "ultra": "울트라",
+      "persistent": "지속",
       "xhigh": "매우 높음",
       "xhighShort": "매우 높음",
       "ultracode": "Ultracode",
@@ -1076,8 +1095,7 @@
       "permissionAppliesNextMessageCompact": "{{saved}} · 다음 메시지부터",
       "permissionAppliesNextMessageTiming": "다음 메시지부터 적용 · 현재 {{active}} 사용 중",
       "modelsLoading": "모델 로드 중…",
-      "signInForModels": "사용할 수 있는 모델을 보려면 로그인하세요.",
-      "persistent": "지속"
+      "signInForModels": "사용할 수 있는 모델을 보려면 로그인하세요."
     },
     "sessionOptionPickers": {
       "dispatchUnconfirmed": "에이전트에 전송됨 — 확인되지 않음",
@@ -1092,7 +1110,9 @@
       "permissionsLabel": "권한, {{value}}",
       "settingsLocked": "이번 턴이 끝나면 모델 설정을 변경할 수 있습니다.",
       "workingAnnouncement": "에이전트가 작업 중입니다. 이번 턴이 끝나면 모델 설정을 변경할 수 있습니다.",
-      "title": "채팅 옵션"
+      "title": "채팅 옵션",
+      "agent": "에이전트",
+      "agentLabel": "에이전트, {{value}}"
     },
     "sessionOptionRows": {
       "defaultMarker": "기본값",
@@ -1149,10 +1169,10 @@
       "title": "작업",
       "unchanged": "작업 변경 없음",
       "updated": "{{task}} 업데이트됨",
-      "skipped": "Skipped",
-      "failed": "Failed",
-      "skippedTask": "Skipped {{task}}",
-      "failedTask": "Failed {{task}}"
+      "skipped": "건너뜀",
+      "failed": "실패",
+      "skippedTask": "건너뛴 작업: {{task}}",
+      "failedTask": "실패한 작업: {{task}}"
     },
     "toolActivity": {
       "count_one": "도구 호출 {{count}}회",
@@ -1373,22 +1393,22 @@
       "outcomeUnknownReturned": "Synapse Lab이 대화가 이 메시지로 돌아갔는지 확인하지 못했습니다. 메시지가 입력창으로 돌아왔으며, Synapse Lab은 다음 메시지가 전송되기 전에 대화를 확인합니다.",
       "timeout": "이 메시지로 돌아간 후 채팅이 업데이트되지 않았습니다. 최신 내용을 보려면 다시 여세요.",
       "pending": "대화가 이전 메시지로 돌아갈 때까지 기다리세요.",
-      "checkpointUnavailable": "The file snapshot for this message is no longer available. Nothing was changed.",
-      "workspaceBusy": "Another chat is active in this workspace. Stop it first to rewind files, or keep file changes.",
-      "gitIndexLocked": "Git is busy in this workspace (.git/index.lock is held). Wait for the other Git operation to finish and try again.",
-      "fileRestoreFailed": "Orca could not restore the workspace files for this message. Nothing was changed.",
+      "checkpointUnavailable": "이 메시지의 파일 스냅샷을 더 이상 사용할 수 없습니다. 변경된 사항은 없습니다.",
+      "workspaceBusy": "이 워크스페이스에서 다른 채팅이 실행 중입니다. 파일을 되돌리려면 먼저 해당 채팅을 중지하거나 파일 변경 사항을 유지하세요.",
+      "gitIndexLocked": "이 워크스페이스에서 Git이 작업 중입니다(.git/index.lock 잠김). 다른 Git 작업이 완료될 때까지 기다린 후 다시 시도하세요.",
+      "fileRestoreFailed": "Synapse Lab이 이 메시지의 워크스페이스 파일을 복원하지 못했습니다. 변경된 사항은 없습니다.",
       "unavailableNonGit": "이 폴더는 Git 저장소가 아닙니다.",
-      "unavailableWorkspaceBusy": "Another chat is active in this workspace. Stop it first to rewind files.",
-      "unavailableCaptureFailed": "The file snapshot for this message could not be saved.",
-      "unavailableNoCheckpoint": "No file snapshot was saved for this message.",
-      "unavailableExpired": "The file snapshot for this message is no longer available.",
-      "confirmationBase": "Discard this message and everything after it. The message returns to the composer so you can edit and resend it.",
-      "confirmWithFiles": "Rewind chat & files",
-      "restoreFilesLabel": "Also rewind workspace files",
+      "unavailableWorkspaceBusy": "이 워크스페이스에서 다른 채팅이 실행 중입니다. 파일을 되돌리려면 먼저 해당 채팅을 중지하세요.",
+      "unavailableCaptureFailed": "이 메시지의 파일 스냅샷을 저장하지 못했습니다.",
+      "unavailableNoCheckpoint": "이 메시지에 저장된 파일 스냅샷이 없습니다.",
+      "unavailableExpired": "이 메시지의 파일 스냅샷을 더 이상 사용할 수 없습니다.",
+      "confirmationBase": "이 메시지와 이후의 모든 내용을 버립니다. 메시지가 입력창으로 돌아와 편집한 뒤 다시 보낼 수 있습니다.",
+      "confirmWithFiles": "채팅 및 파일 되감기",
+      "restoreFilesLabel": "워크스페이스 파일도 함께 되감기",
       "restoreFilesDescription": "이 턴 이후 에이전트와 사용자가 직접 수정한 파일 변경을 모두 되돌립니다.",
-      "checkingSnapshot": "Checking file snapshot...",
-      "filesRestoreFailedAfterRewind": "Chat was rewound, but workspace files could not be restored. File changes on disk were kept.",
-      "filesRestorePartialAfterRewind": "Chat was rewound, but workspace file restore and rollback did not finish cleanly. A backup of your previous files was kept on disk."
+      "checkingSnapshot": "파일 스냅샷 확인 중...",
+      "filesRestoreFailedAfterRewind": "채팅은 되돌렸지만 워크스페이스 파일을 복원하지 못했습니다. 디스크의 파일 변경 사항은 유지되었습니다.",
+      "filesRestorePartialAfterRewind": "채팅은 되돌렸지만 워크스페이스 파일 복원 및 롤백이 완전히 끝나지 않았습니다. 이전 파일의 백업이 디스크에 보관되었습니다."
     },
     "urlRequest": {
       "title": "로그인 요청됨",
@@ -1413,7 +1433,9 @@
     },
     "eventRow": {
       "running": "실행 중",
-      "failed": "실패"
+      "failed": "실패",
+      "failedValue": "실패",
+      "doneValue": "완료"
     },
     "workerApproval": {
       "allowFor": "{{worker}}에게 {{tool}}을(를) 허용할까요?",
@@ -1502,36 +1524,24 @@
       "needsNewerOrca": "여기에서 MCP 서버를 관리하려면 {{host}}의 Synapse Lab을 업데이트하세요.",
       "pasteHintCopyLink": "브라우저를 자동으로 열 수 없습니다. “링크 복사”를 탭하고 브라우저에서 연 다음, 최종 주소를 여기에 다시 붙여넣으세요."
     },
-    "botContext": {
-      "memory": "Memory edited outside this chat",
-      "soul": "Updated soul applied"
-    },
-    "tidyUp": {
-      "tidiedMemory": "Tidied memory",
-      "changes_one": "{{count}} change",
-      "changes_other": "{{count}} changes"
-    },
     "lookAroundOff": {
-      "turnedOff_one": "Look around turned off: the last {{count}} look failed. Turn it back on in Settings.",
-      "turnedOff_other": "Look around turned off: the last {{count}} looks failed. Turn it back on in Settings."
+      "turnedOff_one": "주변 둘러보기가 꺼졌습니다: 최근 {{count}}회 확인에 실패했습니다. 설정에서 다시 켜세요.",
+      "turnedOff_other": "주변 둘러보기가 꺼졌습니다: 최근 {{count}}회 확인에 실패했습니다. 설정에서 다시 켜세요."
     },
     "sharedHeld": {
-      "waiting": "Waiting for {{owner}}’s computer",
-      "notSent": "Not sent",
-      "notHeld": "Couldn’t send it again",
-      "waitingShort": "Waiting",
-      "sendAgain": "Send again"
-    },
-    "tidyUpOff": {
-      "turnedOff_one": "Tidy-up turned off: the last {{count}} tidy-up failed. {{error}}",
-      "turnedOff_other": "Tidy-up turned off: the last {{count}} tidy-ups failed. {{error}}"
+      "waiting": "{{owner}}의 컴퓨터 대기 중",
+      "notSent": "전송되지 않음",
+      "notHeld": "다시 보낼 수 없음",
+      "waitingShort": "대기 중",
+      "sendAgain": "다시 보내기"
     },
     "attachmentPreview": {
-      "tooLarge": "This file is too large to preview.",
-      "openOnComputer": "This file type can't be previewed on the phone. Open {{name}} on your computer.",
-      "hostUpdateFeature": "Attachment previews need a newer version.",
-      "loading": "Loading attachment…",
-      "markdownTruncated": "Showing first {{loaded}} of {{total}}. Tap Source for the rest."
+      "tooLarge": "이 파일은 너무 커서 미리 볼 수 없습니다.",
+      "openOnComputer": "이 파일 형식은 휴대폰에서 미리 볼 수 없습니다. 컴퓨터에서 {{name}}을(를) 여세요.",
+      "hostUpdateFeature": "첨부 파일 미리 보기를 사용하려면 더 최신 버전이 필요합니다.",
+      "loading": "첨부 파일 불러오는 중…",
+      "markdownTruncated": "전체 {{total}} 중 처음 {{loaded}}을(를) 표시 중입니다. 나머지를 보려면 소스를 탭하세요.",
+      "changed": "불러오는 중에 첨부 파일이 변경되었습니다."
     },
     "agentSession": {
       "launchFailed": "{{agent}} 채팅을 열 수 없습니다.",
@@ -1579,6 +1589,57 @@
       "runCommandTitle": "명령을 실행할까요?",
       "approveActionTitle": "이 작업을 승인할까요?",
       "allowToolCallTitle": "이 도구 호출을 허용할까요?"
+    },
+    "harnessSwitch": {
+      "pendingNextTurn": "다음 메시지부터 {{agent}}(으)로 전환됩니다",
+      "queuedMessageSwitchesTo": "대기열의 메시지가 {{agent}}(으)로 전환됩니다",
+      "currentAgent": "현재",
+      "pillLabelWithModel": "다음 메시지에서 {{agent}}(으)로 전환됩니다, {{model}}",
+      "hostOutdated": "전환하려면 {{host}}에 더 최신 버전이 필요합니다",
+      "hostUnsupported": "{{host}}에서는 아직 에이전트를 전환할 수 없음",
+      "serverUnsupported": "이 서버에서는 아직 에이전트를 전환할 수 없음",
+      "hostUnreachable": "{{host}}에 연결할 수 없습니다",
+      "loadFailed": "에이전트를 불러올 수 없습니다"
+    },
+    "turnSummary": {
+      "fileEdited": "파일 1개 수정됨",
+      "filesEdited": "파일 {{value0}}개 수정됨",
+      "fileRead": "파일 1개 읽음",
+      "filesRead": "파일 {{value0}}개 읽음",
+      "search": "검색 1회",
+      "searches": "검색 {{value0}}회",
+      "folderListed": "폴더 1개 나열됨",
+      "foldersListed": "폴더 {{value0}}개 나열됨",
+      "command": "명령 1개",
+      "commands": "명령 {{value0}}개",
+      "webSearch": "웹 검색 1회",
+      "webSearches": "웹 검색 {{value0}}회",
+      "browserStep": "브라우저 단계 1개",
+      "browserSteps": "브라우저 단계 {{value0}}개",
+      "integrationCall": "통합 호출 1개",
+      "integrationCalls": "통합 호출 {{value0}}개",
+      "agent": "에이전트 1개",
+      "agents": "에이전트 {{value0}}개",
+      "planUpdated": "계획 업데이트됨",
+      "tool": "도구 1개",
+      "tools": "도구 {{value0}}개",
+      "failed": "{{value0}}개 실패"
+    },
+    "toolSheet": {
+      "failed": "실패",
+      "done": "완료",
+      "stopped": "중지됨",
+      "exitCode": "종료 코드 {{value0}}",
+      "copyFailed": "복사 실패",
+      "copyCommand": "명령 복사",
+      "copyOutput": "출력 복사",
+      "command": "명령",
+      "output": "출력",
+      "openFile": "파일 열기",
+      "copyAnswer": "답변 복사",
+      "headOnly": "앞부분만 표시하고 있습니다. 나머지를 불러오려면 다시 여세요.",
+      "asked": "요청",
+      "answer": "답변"
     }
   },
   "common": {
@@ -1619,7 +1680,7 @@
     "unknown": "알 수 없음",
     "waitingForHost": "호스트 대기 중…",
     "connectingToHost": "호스트에 연결 중…",
-    "loading": "Loading…"
+    "loading": "불러오는 중…"
   },
   "components": {
     "accountsSnapshot": {
@@ -1632,7 +1693,8 @@
     },
     "agentSpinner": {
       "monitoring": "백그라운드 작업 모니터링 중",
-      "unconfirmed": "확인하지 못함"
+      "unconfirmed": "확인하지 못함",
+      "sleeping": "절전 중"
     },
     "agentStateDot": {
       "monitoring": "백그라운드 작업 모니터링 중",
@@ -2118,6 +2180,42 @@
       "viewedFile": "{{path}} 확인함"
     },
     "native-chat": {
+      "botFold": {
+        "count": "업데이트 {{count}}개",
+        "memoryUpdated": "메모리 업데이트됨",
+        "toolAdded": "도구 추가됨",
+        "importDone": "가져오기 완료",
+        "ran": "실행됨",
+        "automationCreated": "자동화 생성됨",
+        "automationUpdated": "자동화 업데이트됨",
+        "waitOver": "대기 종료"
+      },
+      "botRequest": {
+        "asked": "질문 대상",
+        "handedTo": "인계 대상"
+      },
+      "clientAsk": {
+        "pairedComputer": "페어링된 컴퓨터"
+      },
+      "slashCommandDescriptions": {
+        "newChat": "새 채팅 시작",
+        "compactContext": "대화 컨텍스트 압축",
+        "mcpManage": "MCP 서버 관리",
+        "model": "모델 선택",
+        "effort": "추론 수준 선택",
+        "planSwitch": "계획 모드로 전환",
+        "buildSwitch": "빌드 모드로 전환",
+        "antigravityBoost": "복잡한 작업을 위해 Boost 멀티 에이전트 오케스트레이터 호출",
+        "antigravityBrowser": "웹 작업을 위해 브라우저 에이전트 호출",
+        "antigravityCompact": "지금 대화 압축(기록을 요약해 컨텍스트 창 확보)",
+        "antigravityGoal": "지정한 목표가 완전히 끝날 때까지 실행",
+        "antigravityGrillMe": "질문을 통해 계획 조율",
+        "antigravityLearn": "최근 성공이나 수정 사항을 돌아보고 재사용 가능한 스킬이나 규칙으로 정리",
+        "antigravityPlan": "작업을 실행하기 전에 신중하게 계획 수립",
+        "antigravitySchedule": "반복 일정 또는 일회성 타이머로 지시 실행",
+        "antigravityTeamwork": "에이전트 팀을 호출해 대규모 프로젝트를 자율적으로 처리",
+        "antigravityUsage": "세션 토큰 사용량과 계정 할당량 표시"
+      },
       "turnDiff": {
         "changed_one": "변경된 파일 {{count}}개",
         "changed_other": "변경된 파일 {{count}}개",
@@ -2125,6 +2223,7 @@
         "showMoreFiles": "{{count}}개 더 보기"
       },
       "composer": {
+        "clearDescription": "대화 컨텍스트 지우기",
         "planMode": "계획",
         "exitPlanMode": "계획 모드 종료",
         "pastedTextLabel": "붙여넣은 텍스트",
@@ -2147,15 +2246,49 @@
         "permissionFullAccessDescription": "편집이나 명령 전에 묻지 않습니다",
         "permissionAgentSettings": "{{agent}} 설정",
         "permissionFromAgentSettings": "{{mode}}, {{agent}} 설정에서",
-        "clearDescription": "대화 컨텍스트 지우기",
-        "mcpSkillConnecting": "Connecting… its skills appear once it’s ready.",
-        "mcpSkillNeedsSignIn": "Needs sign-in. Sign in from /mcp to use its skills.",
-        "mcpSkillSignInNotShared": "Chat can’t check this server for skills: Claude Code holds its sign-in."
+        "mcpSkillConnecting": "연결 중… 준비되면 스킬이 표시됩니다.",
+        "mcpSkillNeedsSignIn": "로그인이 필요합니다. 스킬을 사용하려면 /mcp에서 로그인하세요.",
+        "mcpSkillSignInNotShared": "채팅에서 이 서버의 스킬을 확인할 수 없습니다. Claude Code가 로그인 정보를 보유하고 있습니다.",
+        "commands": "명령",
+        "skills": "스킬",
+        "agents": "에이전트",
+        "recent": "최근",
+        "bots": "봇",
+        "files": "파일"
       },
       "slackMirror": {
         "retry": "다시 시도",
         "switch": "이 채팅을 Slack에 게시",
-        "delete": "Slack에서 삭제"
+        "delete": "Slack에서 삭제",
+        "channel": "{{channel}} 스레드에도 게시",
+        "detailChannel": "내 메시지와 {{bot}}의 답변입니다. {{channel}}의 모든 사람이 볼 수 있습니다. 도구 호출과 워커는 Synapse Lab에만 남습니다.",
+        "detailExternal": "내 메시지와 {{bot}}의 답변입니다. 워크스페이스 밖의 사람을 포함해 {{channel}}의 모든 사람이 볼 수 있습니다. 도구 호출과 워커는 Synapse Lab에만 남습니다.",
+        "detailFallback": "{{bot}}(으)로 사용자 이름과 함께 게시됩니다. 사용자 이름으로 게시하려면 Slack에서 업데이트하세요.",
+        "detailOwnDm": "내 메시지와 {{bot}}의 답변입니다. 이 DM은 나만 볼 수 있습니다. 도구 호출과 워커는 Synapse Lab에만 남습니다.",
+        "detailRemoved": "{{bot}}이(가) 채널에서 제거되었습니다.",
+        "detailRemovedFrom": "{{bot}}이(가) {{channel}}에서 제거되었습니다.",
+        "detailSomeonesDm": "내 메시지와 {{bot}}의 답변입니다. 이 DM의 상대방이 볼 수 있습니다. 도구 호출과 워커는 Synapse Lab에만 남습니다.",
+        "detailTheirDm": "내 메시지와 {{bot}}의 답변입니다. {{name}}이(가) 자신의 DM에서 볼 수 있습니다. 도구 호출과 워커는 Synapse Lab에만 남습니다.",
+        "detailThread": "내 메시지와 {{bot}}의 답변입니다. 채널의 모든 사람이 볼 수 있습니다. 도구 호출과 워커는 Synapse Lab에만 남습니다.",
+        "detailUnavailable": "이 Slack 스레드가 삭제되었거나 채널이 보관되었습니다.",
+        "failed": "Slack에 게시되지 않음",
+        "failedEmpty": "Slack에 게시하지 못함 · 게시할 내용 없음",
+        "failedFile": "Slack에 게시하지 못함 · 파일이 너무 큼",
+        "failedTooLong": "Slack에 게시하지 못함 · 메시지가 너무 김",
+        "headingChannel": "{{channel}}의 Slack 스레드",
+        "headingDm": "Slack DM",
+        "headingThread": "Slack 스레드",
+        "off": "Synapse Lab에만 표시",
+        "offNotInChannel": "Synapse Lab에만 표시 · 채널에 없음",
+        "offUnavailable": "Synapse Lab에만 표시 · 스레드를 사용할 수 없음",
+        "ownDm": "{{bot}}과(와)의 내 DM에도 게시",
+        "posting": "Slack에 게시하는 중…",
+        "shortChannel": "{{channel}} 스레드",
+        "shortDm": "Slack DM",
+        "shortThread": "Slack 스레드",
+        "someonesDm": "{{bot}}과(와)의 DM에도 게시",
+        "theirDm": "{{name}}과(와) {{bot}}의 DM에도 게시",
+        "thread": "Slack 스레드에도 게시"
       },
       "dismissDeliveryNotice": "닫기",
       "goal": {
@@ -2187,15 +2320,23 @@
         "commandDescription": "가장 최근 응답에서 이 채팅 분기"
       },
       "usage": {
-        "description": "이 채팅의 Codex 계정 사용량 표시",
+        "description": "이 채팅의 계정 및 사용량 보기",
         "sharedAccount": "현재 공유 계정",
-        "failed": "Codex 사용량을 불러오지 못했습니다. 다시 시도하세요.",
+        "failed": "{{provider}} 사용량을 불러올 수 없습니다.",
         "codexVersion": "이 Codex 버전은 사용량을 보고하지 않습니다. Codex를 업데이트하세요.",
         "apiKeyAuth": "API 키로는 Codex 사용량을 볼 수 없습니다. 사용량을 보려면 ChatGPT 계정으로 Codex에 로그인하세요.",
-        "title": "Codex 사용량",
-        "loading": "Codex 사용량을 불러오는 중…",
+        "title": "{{provider}} 사용량",
+        "loading": "{{provider}} 사용량 불러오는 중…",
         "account": "이 채팅이 사용하는 계정",
-        "retry": "다시 시도"
+        "retry": "다시 시도",
+        "noQuota": "이 계정의 할당량을 확인할 수 없습니다.",
+        "claudeAccount": "Claude 계정",
+        "googleAccount": "저장된 Google 계정",
+        "customAuth": "API 키 또는 사용자 지정 엔드포인트",
+        "geminiKey": "Gemini API 키",
+        "signedOut": "로그인하지 않음",
+        "unknown": "계정을 확인할 수 없음",
+        "payPerUse": "종량제"
       },
       "workerDock": {
         "coordinator": "코디네이터 대기 중",
@@ -2215,36 +2356,10 @@
         "workersRegion": "워커",
         "stopOnComputer": "워커는 실행 중인 컴퓨터에서 중지하거나 지우세요"
       },
-      "slashCommandDescriptions": {
-        "newChat": "새 채팅 시작",
-        "compactContext": "대화 컨텍스트 압축",
-        "mcpManage": "MCP 서버 관리",
-        "model": "모델 선택",
-        "effort": "추론 수준 선택",
-        "planSwitch": "계획 모드로 전환",
-        "buildSwitch": "빌드 모드로 전환"
-      },
       "steer": {
-        "unread": "Steer · waiting to be read",
-        "notAnswered": "Not answered",
-        "notAnsweredStop": "Not answered before Stop"
-      },
-      "botFold": {
-        "count": "업데이트 {{count}}개",
-        "memoryUpdated": "메모리 업데이트됨",
-        "toolAdded": "도구 추가됨",
-        "importDone": "가져오기 완료",
-        "ran": "실행됨",
-        "automationCreated": "자동화 생성됨",
-        "automationUpdated": "자동화 업데이트됨",
-        "waitOver": "대기 종료"
-      },
-      "botRequest": {
-        "asked": "질문 대상",
-        "handedTo": "인계 대상"
-      },
-      "clientAsk": {
-        "pairedComputer": "페어링된 컴퓨터"
+        "notAnswered": "응답 없음",
+        "notAnsweredStop": "중지 전 응답 없음",
+        "unread": "읽기 대기 중"
       },
       "duration": {
         "hoursMinutesSeconds": "{{hours}}시간 {{minutes}}분 {{seconds}}초",
@@ -2267,6 +2382,15 @@
         "role": {
           "generalPurpose": "범용"
         }
+      },
+      "botContext": {
+        "soul": "업데이트된 소울 적용됨",
+        "memory": "이 채팅 밖에서 편집된 메모리"
+      },
+      "tidyUp": {
+        "changes_one": "변경 {{count}}개",
+        "changes_other": "변경 {{count}}개",
+        "tidiedMemory": "메모리 정리됨"
       }
     },
     "hostOfflineBanner": {
@@ -2295,16 +2419,16 @@
       "title": "이 휴대폰에서는 채팅이 숨겨져 있습니다"
     },
     "terminalToolbarSettings": {
-      "toolbar": "Toolbar",
-      "footer": "Swipe an item left to remove it. Mic and keyboard stay at the end.",
-      "footerEditing": "Mic and keyboard stay at the end.",
-      "addToToolbar": "Add to toolbar",
+      "toolbar": "도구 모음",
+      "footer": "항목을 왼쪽으로 스와이프하여 제거하세요. 마이크와 키보드는 끝에 유지됩니다.",
+      "footerEditing": "마이크와 키보드는 끝에 유지됩니다.",
+      "addToToolbar": "도구 모음에 추가",
       "ctrl": "Ctrl",
       "alt": "Alt",
-      "dpad": "D-pad",
-      "shortcuts": "Shortcuts",
-      "paste": "Paste",
-      "history": "History"
+      "dpad": "방향 패드",
+      "shortcuts": "단축키",
+      "paste": "붙여넣기",
+      "history": "기록"
     }
   },
   "connection": {
@@ -2551,6 +2675,7 @@
     "setup": {
       "alreadyActive": "컴퓨터나 다른 휴대폰에서 이미 받아쓰기를 사용 중입니다. 여러 기기에서 동시에 받아쓰려면 컴퓨터의 Synapse Lab을 업데이트하세요.",
       "cloudModelNeedsKey": "OpenAI 키 필요",
+      "openAiCompatibleLabel": "OpenAI 호환",
       "inUseNeedsUpdate": "다른 기기에서 이미 받아쓰기를 사용 중입니다. 두 기기에서 모두 받아쓰려면 {{update}}.",
       "deleteFailed": "모델을 삭제하지 못했습니다.",
       "desktopUpdateRequired": "모바일 음성 설정을 사용하려면 페어링된 데스크톱의 Synapse Lab 앱을 업데이트하세요.",
@@ -2562,7 +2687,6 @@
       "sessionLimit": "이 컴퓨터에서 받아쓰기 중인 기기가 너무 많습니다. 하나가 끝나면 다시 시도하세요.",
       "sessionLost": "받아쓰기 중 컴퓨터와의 연결이 끊어졌습니다. 다시 시도하세요.",
       "updateFailed": "받아쓰기 설정을 업데이트하지 못했습니다.",
-      "openAiCompatibleLabel": "OpenAI 호환",
       "connectionTooSlow": "음성 받아쓰기를 사용하기에는 연결이 너무 느립니다. 연결이 개선되면 다시 시도하세요."
     },
     "controls": {
@@ -2716,8 +2840,9 @@
       "loadFailed": "미디어를 불러올 수 없습니다.",
       "loading": "미디어 로드 중…",
       "needsNewerOrca": "미디어를 미리 보려면 더 최신 버전이 필요합니다.",
-      "updateRequired": "Update Orca Mobile to play media in this workspace",
-      "unsupportedCodec": "Unable to play this media file. Its codec may not be supported on this device."
+      "updateRequired": "이 워크스페이스에서 미디어를 재생하려면 Synapse Lab 모바일을 업데이트하세요",
+      "unsupportedCodec": "이 미디어 파일을 재생할 수 없습니다. 이 기기에서 지원되지 않는 코덱일 수 있습니다.",
+      "changed": "다운로드 중에 파일이 변경되었습니다. 미리 보기를 다시 시도하세요"
     },
     "fileMutationOwnership": {
       "sshOwnerChanged": "SSH 연결을 확인하지 못했습니다. 호스트에 다시 연결한 후 다시 시도하세요."
@@ -2797,7 +2922,7 @@
       "needsNewerOrca": "Office 문서를 열려면 더 최신 버전이 필요합니다.",
       "noViewer": "이 휴대폰에 이 문서를 열 수 있는 앱이 없습니다.",
       "tooLarge": "256MB보다 큰 파일은 휴대폰에서 열 수 없습니다",
-      "attachmentNeedsUpdate": "Update Orca Mobile to open chat attachments in another app."
+      "attachmentNeedsUpdate": "다른 앱에서 채팅 첨부 파일을 열려면 Synapse Lab 모바일을 업데이트하세요."
     },
     "unsavedEditsOffer": {
       "changedSince": "{{time}} 편집 이후 데스크톱에서 변경됨",
@@ -2811,11 +2936,11 @@
       "saveFirst": "먼저 변경 사항을 저장하세요"
     },
     "markdownFileLink": {
-      "openFailed": "Couldn't open {{path}}",
-      "timedOut": "Timed out opening {{path}}",
-      "timedOutHost": "Timed out waiting for the host",
-      "notFound": "File not found on host: {{path}}",
-      "directory": "Cannot open directory: {{path}}"
+      "openFailed": "{{path}}을(를) 열 수 없습니다",
+      "timedOut": "{{path}} 열기 시간이 초과되었습니다",
+      "timedOutHost": "호스트 응답 대기 시간이 초과되었습니다",
+      "notFound": "호스트에서 파일을 찾을 수 없음: {{path}}",
+      "directory": "폴더를 열 수 없음: {{path}}"
     },
     "mediaPreview": {
       "noPlayableMedia": "이 파일에는 재생할 수 있는 미디어가 없습니다",
@@ -2835,10 +2960,10 @@
         "access_other": "접근 요청 {{count}}건",
         "workers_other": "워커 {{count}}개",
         "items_other": "항목 {{count}}개",
-        "questions_one": "{{count}} question",
-        "access_one": "{{count}} access request",
-        "workers_one": "{{count}} worker",
-        "items_one": "{{count}} item"
+        "questions_one": "질문 {{count}}개",
+        "access_one": "접근 요청 {{count}}건",
+        "workers_one": "워커 {{count}}개",
+        "items_one": "항목 {{count}}개"
       },
       "pairComputer": "컴퓨터를 페어링하면 여기에 해당 컴퓨터의 코봇이 표시됩니다.",
       "needsNewerOrca": "코봇을 사용하려면 더 최신 버전이 필요합니다.",
@@ -2925,6 +3050,7 @@
     },
     "activeAgents": {
       "heading": "활성",
+      "nothingRunning": "실행 중인 항목 없음",
       "seeAll": "모든 에이전트 보기"
     },
     "hostCard": {
@@ -2966,7 +3092,8 @@
       "couldNotSave": "이 컴퓨터를 저장하지 못했습니다.",
       "save": "저장",
       "removeComputer": "컴퓨터 제거",
-      "updateStepsDesktop": "컴퓨터에서 Synapse Lab을 열고 업데이트를 확인하세요."
+      "updateStepsDesktop": "컴퓨터에서 Synapse Lab을 열고 업데이트를 확인하세요.",
+      "updateStepsServerOld": "이 서버는 다른 기기에서의 업데이트를 지원하지 않는 구버전을 실행 중입니다. 서버에서 직접 한 번 업데이트하면 이후에는 여기에서 업데이트할 수 있습니다."
     },
     "updates": {
       "cliFailedTitle": "{{product}} 업데이트 실패",
@@ -3004,7 +3131,9 @@
       "failedGeneric": "업데이트가 완료되기 전에 중단되었습니다.",
       "failedManual": "이 컴퓨터는 직접 업데이트해야 합니다.",
       "failedPolicy": "업데이트 정책에서 이 업데이트를 허용하지 않습니다.",
+      "failedServerPolicy": "이 서버의 관리자가 설정한 정책에서 이 업데이트를 허용하지 않습니다.",
       "failedVersionMismatch": "다운로드한 업데이트가 설치 전에 변경되었습니다. 재시도하기 전에 다시 확인하세요.",
+      "failedRuntimeChanged": "확인한 이후 Synapse Lab가 다시 시작되었습니다. 재시도하기 전에 다시 확인하세요.",
       "failedGone": "컴퓨터에서 더 이상 이 업데이트를 제공하지 않습니다.",
       "failedDownload": "다운로드가 중단되었습니다.",
       "failedTimeout": "컴퓨터가 더 이상 업데이트 요청에 응답하지 않습니다.",
@@ -3025,9 +3154,7 @@
       "updateAnywayCounted": "이 호스트에서 터미널이 실행 중입니다. 터미널은 업데이트 중에도 계속 실행되고, Synapse Lab 서버가 다시 시작되면 해당 창이 다시 연결됩니다.",
       "serverUpdatedTo": "{{server}}: {{version}}(으)로 업데이트됨",
       "updateComputerFirst": "{{computer}}을(를) 먼저 업데이트하세요",
-      "failedServerPolicy": "This server’s administrator policy does not allow this update.",
-      "updateInstructions": "Update instructions:",
-      "failedRuntimeChanged": "확인한 이후 Synapse Lab가 다시 시작되었습니다. 재시도하기 전에 다시 확인하세요.",
+      "updateInstructions": "업데이트 안내:",
       "failure": {
         "restartToInstallFailedMac": "업데이트를 설치하기 위해 다시 시작하지 못했습니다. Synapse Lab를 종료한 뒤 다시 열고 다시 시도하세요.",
         "installerStartFailed": "업데이트 설치 프로그램을 시작하지 못했습니다. Synapse Lab는 열려 있는 상태로 유지됩니다.",
@@ -3871,6 +3998,8 @@
       "agentCommandFailed": "설정 → 에이전트에서 {{agent}}의 명령이 {{agent}}을(를) 시작하지 못했습니다: {{detail}}. 명령을 변경하거나 초기화하세요.",
       "antigravityAccountTypeUnsupported": "Antigravity는 선택한 계정 유형을 지원하지 않습니다. Antigravity를 업데이트하거나 설정에서 계정 유형을 변경하세요.",
       "antigravityCloudProjectMissing": "Google Agent Platform에는 Google Cloud 프로젝트가 필요합니다. `gcloud config set project <id>`를 실행하거나 설정에서 프로젝트를 입력하세요.",
+      "antigravityApiKeyUnreadable": "Antigravity용으로 저장된 Gemini API 키를 이 컴퓨터에서 읽을 수 없습니다. 설정 → 계정 → Antigravity에서 다시 저장하세요.",
+      "antigravityApiKeyMissing": "Antigravity용으로 저장된 Gemini API 키가 없고 GEMINI_API_KEY도 설정되어 있지 않습니다. 설정 → 계정 → Antigravity에서 키를 추가하세요.",
       "agentCommandNotSignedIn": "이 채팅을 실행하는 컴퓨터에서 `{{loginCommand}}`으로 {{agent}}에 로그인하세요.",
       "agentNotSignedIn": "{{agent}}에 로그인하세요.",
       "agentStarting": "에이전트가 아직 시작 중입니다.",
@@ -3950,6 +4079,7 @@
       "notSignedIn": "{{agent}}에 로그인되어 있지 않습니다.",
       "previousExitUnverifiable": "이전에 실행된 {{agent}}을(를) 중지하지 못했습니다.",
       "sessionBackendChanged": "Antigravity에 이전과 다르게 로그인되어 있어 이 채팅은 이전 메시지가 포함된 새 대화에서 이어집니다.",
+      "sessionReplacedForMcpServers": "저장된 대화의 MCP 서버 설정이 오래되었을 수 있어 이 채팅은 이전 메시지를 포함한 새 대화에서 계속됩니다.",
       "sessionRestoredWithHistory": "{{agent}}에서 이전 세션을 다시 열지 못해 이 채팅은 이전 메시지를 포함한 새 대화에서 계속됩니다.",
       "providerExitedAnswer": "{{agent}}이(가) 중지되어 답변이 전송되지 않았습니다. 계속하려면 메시지를 보내세요.",
       "providerExitedRejection": "이 메시지가 전송되기 전에 {{agent}}이(가) 중지되었습니다.",
@@ -4010,16 +4140,15 @@
       "forkOriginalLatestOnlyNamed": "{{agent}}은(는) \"{{detail}}\"의 최신 응답에서만 분기할 수 있습니다. 해당 채팅을 열고 최신 응답이 끝난 뒤 분기하세요.",
       "antigravitySystemNotSignedIn": "Antigravity에 로그인되어 있지 않습니다. 이 채팅을 실행 중인 컴퓨터에서 `agy`를 실행해 로그인한 뒤 메시지를 다시 보내세요.",
       "unconfirmed": "전송되었는지 확인할 수 없습니다. 다시 보내지는 않았습니다.",
-      "codexSystemHomeMissing": "이 채팅을 시작할 때 Codex의 시스템 기본 폴더가 없었습니다. 이 채팅을 실행하는 컴퓨터에서 이 채팅과 같은 HOME을 쓰는 터미널을 열고, 지원되는 같은 Codex 설치본으로 `cd \"$HOME\" && env -u CODEX_HOME -u CODEX_SQLITE_HOME codex app-server`를 실행하세요. Codex가 ~/.codex를 만들면 명령을 중지하고 채팅을 다시 시도하세요.",
       "agentSwitchUnavailable": "이 채팅을 실행 중인 컴퓨터에서 {{targetAgent}}을(를) 사용할 수 없어 {{agent}}에 머뭅니다. 그곳에 {{targetAgent}}을(를) 설치하거나 다른 에이전트를 선택하세요.",
-      "agentSwitchNoAccount": "Couldn't switch to {{targetAgent}}: it isn't signed in here. Sign in to {{targetAgent}}, then send this message again. This chat is still on {{agent}}.",
-      "agentSwitchDropsApprovals": "{{targetAgent}} can't ask before it acts, so this chat stays on {{agent}} while it asks for approval.",
+      "agentSwitchNoAccount": "{{targetAgent}}(으)로 전환하지 못했습니다. 여기에서 로그인되어 있지 않습니다. {{targetAgent}}에 로그인한 다음 이 메시지를 다시 보내세요. 이 채팅은 계속 {{agent}}을(를) 사용합니다.",
+      "agentSwitchDropsApprovals": "{{targetAgent}}은(는) 작업 전에 승인을 요청할 수 없으므로, 승인을 요청하는 동안 이 채팅은 계속 {{agent}}을(를) 사용합니다.",
       "agentSwitchFailed": "에이전트를 전환하지 못해 이 채팅은 {{agent}}에 머뭅니다.",
+      "mcpServerFailed": "{{server}} MCP 서버에 연결하지 못했습니다. 다시 연결하거나 제거하세요.",
+      "codexSystemHomeMissing": "이 채팅을 시작할 때 Codex의 시스템 기본 폴더가 없었습니다. 이 채팅을 실행하는 컴퓨터에서 이 채팅과 같은 HOME을 쓰는 터미널을 열고, 지원되는 같은 Codex 설치본으로 `cd \"$HOME\" && env -u CODEX_HOME -u CODEX_SQLITE_HOME codex app-server`를 실행하세요. Codex가 ~/.codex를 만들면 명령을 중지하고 채팅을 다시 시도하세요.",
       "conversationOpenElsewhere": "다른 Codex 창, 터미널 또는 채팅에서 이 대화가 열려 있습니다. 그쪽에서 닫은 뒤 다시 시도하세요.",
-      "permissionCheckUnavailable": "{{agent}} couldn't check tool permissions. Some actions did not run. You can continue in this chat.",
-      "antigravityApiKeyUnreadable": "Antigravity용으로 저장된 Gemini API 키를 이 컴퓨터에서 읽을 수 없습니다. 설정 → 계정 → Antigravity에서 다시 저장하세요.",
-      "antigravityApiKeyMissing": "Antigravity용으로 저장된 Gemini API 키가 없고 GEMINI_API_KEY도 설정되어 있지 않습니다. 설정 → 계정 → Antigravity에서 키를 추가하세요.",
-      "mcpServerFailed": "{{server}} MCP 서버에 연결하지 못했습니다. 다시 연결하거나 제거하세요."
+      "permissionCheckUnavailable": "{{agent}}이(가) 도구 권한을 확인하지 못했습니다. 일부 작업이 실행되지 않았습니다. 이 채팅에서 계속할 수 있습니다.",
+      "antigravityAuthUnreachable": "Antigravity가 Google에 연결하지 못해 로그인을 확인할 수 없습니다."
     },
     "fileReader": {
       "copyReviewNotes": "리뷰 메모 복사",
@@ -4129,6 +4258,7 @@
       "showMoreHint": "메시지 전체를 표시합니다."
     },
     "queuedMessageCardRow": {
+      "automation": "자동화",
       "images_one": "이미지 {{count}}개",
       "images_other": "이미지 {{count}}개",
       "moreActions": "추가 작업",
@@ -4138,8 +4268,7 @@
       "interrupt": "중단하고 보내기",
       "interruptHint": "에이전트의 현재 턴을 중지하고 이 메시지를 지금 보냅니다",
       "sendNow": "지금 보내기",
-      "switchesTo": "Switches to {{agent}}",
-      "automation": "자동화"
+      "switchesTo": "{{agent}}(으)로 전환"
     },
     "queuedMessageComposer": {
       "commandsNotAllowed": "대기 중인 메시지에는 명령어를 저장할 수 없습니다.",
@@ -4215,6 +4344,7 @@
       "chat": "채팅",
       "cli": "CLI",
       "cliOnly": "CLI 전용",
+      "chatOnly": "채팅 전용",
       "saveChangesTo": "{{name}}의 변경 사항을 저장할까요?",
       "saveChangesToNotes": "노트 {{count}}개의 변경 사항을 저장할까요?",
       "editsOnPhone": "편집한 내용은 이 휴대폰에만 있습니다.",
@@ -4437,6 +4567,8 @@
       "fallback": "워크트리"
     },
     "writeNotice": {
+      "workerTaskOpen": "이 채팅에 아직 열려 있는 워커 작업이 있습니다.",
+      "waitForWorkerTask": "해당 작업이 끝난 후 다시 시도하세요.",
       "agentRefused": "에이전트가 이를 거부했습니다.",
       "agentStarting": "에이전트가 아직 시작 중입니다.",
       "agentStillWorking": "에이전트가 아직 작업 중입니다.",
@@ -4520,16 +4652,14 @@
       "waitMoment": "잠시 기다리세요.",
       "mailOwnerUnconfirmed": "Orca가 이 메시지가 여전히 이 채팅을 대상으로 하는지 확인할 수 없습니다.",
       "pickDropsApprovals": "해당 에이전트는 실행 전에 승인을 요청할 수 없고 이 채팅은 승인을 요구하므로, 채팅은 기존 에이전트를 유지합니다.",
-      "pickUnavailable": "이 채팅을 실행 중인 컴퓨터에서 해당 에이전트를 사용할 수 없어 기존 에이전트에 머뭅니다. 그곳에 설치하거나 다른 에이전트를 선택하세요.",
-      "workerTaskOpen": "이 채팅에 아직 열려 있는 워커 작업이 있습니다.",
-      "waitForWorkerTask": "해당 작업이 끝난 후 다시 시도하세요."
+      "pickUnavailable": "이 채팅을 실행 중인 컴퓨터에서 해당 에이전트를 사용할 수 없어 기존 에이전트에 머뭅니다. 그곳에 설치하거나 다른 에이전트를 선택하세요."
     },
     "workerAutoClose": {
+      "badge": "워커",
+      "badgeTooltip": "오케스트레이션 워커",
       "keepOpen": "열어 두기",
       "running": "완료 2분 후 닫힘",
-      "finished": "{{countdown}} 후 닫힘",
-      "badge": "워커",
-      "badgeTooltip": "오케스트레이션 워커"
+      "finished": "{{countdown}} 후 닫힘"
     },
     "terminalLayoutSheet": {
       "title": "터미널 레이아웃",
@@ -4695,41 +4825,41 @@
       "unconfirmed": "Synapse Lab이 채팅이 열렸는지 확인하지 못했습니다. 다시 시도하기 전에 탭을 확인하세요."
     },
     "textSizeSheet": {
-      "chatTitle": "Chat text",
-      "size": "Size",
-      "moreChat": "More text settings"
+      "chatTitle": "채팅 텍스트",
+      "size": "크기",
+      "moreChat": "추가 텍스트 설정"
     },
     "terminalToolbar": {
-      "directionPad": "D-pad",
-      "moveDirectionPad": "Move D-pad",
-      "unlockDirectionPad": "Unlock D-pad position",
-      "lockDirectionPad": "Lock D-pad position",
-      "shortcuts": "Shortcuts",
-      "history": "History",
-      "modifierHint": "Double tap to lock. Long press for shortcuts.",
-      "showKeyboard": "Show keyboard",
-      "interrupt": "Interrupt",
-      "clearScreen": "Clear screen",
-      "searchHistory": "Search history",
-      "endInput": "End input",
-      "suspend": "Suspend",
-      "deleteWord": "Delete word"
+      "directionPad": "방향 패드",
+      "moveDirectionPad": "방향 패드 이동",
+      "unlockDirectionPad": "방향 패드 위치 잠금 해제",
+      "lockDirectionPad": "방향 패드 위치 잠금",
+      "shortcuts": "단축키",
+      "history": "기록",
+      "modifierHint": "두 번 탭하여 잠금. 길게 눌러 단축키 표시.",
+      "showKeyboard": "키보드 표시",
+      "interrupt": "중단",
+      "clearScreen": "화면 지우기",
+      "searchHistory": "기록 검색",
+      "endInput": "입력 종료",
+      "suspend": "일시 중단",
+      "deleteWord": "단어 삭제"
     },
     "terminalHistory": {
-      "title": "History",
+      "title": "기록",
       "subtitle": "항목을 탭하면 터미널로 바로 보냅니다.",
-      "clear": "Clear history",
-      "emptyTitle": "No history yet",
-      "emptyMessage": "Dictation and sent chat messages will appear here.",
-      "dictation": "Dictation",
-      "chat": "Chat",
-      "delete": "Delete",
-      "deleteEntry": "Delete entry",
-      "multilineConfirmTitle": "Send multiline entry?",
+      "clear": "기록 지우기",
+      "emptyTitle": "아직 기록 없음",
+      "emptyMessage": "받아쓰기와 보낸 채팅 메시지가 여기에 표시됩니다.",
+      "dictation": "받아쓰기",
+      "chat": "채팅",
+      "delete": "삭제",
+      "deleteEntry": "항목 삭제",
+      "multilineConfirmTitle": "여러 줄 항목을 보낼까요?",
       "multilineConfirmMessage": "이 터미널은 줄바꿈을 Enter로 처리해 각 줄을 별도 명령으로 실행할 수 있습니다.",
-      "multilineTrailingBreak": "Ends with a line break, which may press Enter.",
-      "multilineConfirmAction": "Send anyway",
-      "unbracketedBlocked": "Not sent — review multiline entry before sending"
+      "multilineTrailingBreak": "줄 바꿈으로 끝나므로 Enter가 입력될 수 있습니다.",
+      "multilineConfirmAction": "그대로 보내기",
+      "unbracketedBlocked": "전송되지 않음 — 보내기 전에 여러 줄 항목을 검토하세요"
     },
     "agentLaunch": {
       "reservationTaken": "에이전트를 시작할 수 없습니다. 다시 시도하세요.",
@@ -4792,6 +4922,11 @@
         "heading": "사용량 백분율",
         "description": "홈과 계정의 사용량 막대에 각 한도의 사용량 또는 남은 양이 표시됩니다. 이 설정은 이 휴대폰에 저장됩니다."
       },
+      "files": {
+        "compactFolders": "폴더 압축 표시",
+        "heading": "파일",
+        "compactFoldersDescription": "중첩된 폴더를 src/main/kotlin처럼 한 줄로 표시합니다."
+      },
       "theme": {
         "dark": "다크",
         "description": "시스템을 선택하면 이 기기의 라이트 또는 다크 모드 설정을 따릅니다.",
@@ -4823,6 +4958,13 @@
       "terminal": "터미널",
       "troubleshooting": "문제 해결",
       "voice": "음성"
+    },
+    "defaultAgentView": {
+      "title": "기본 에이전트 보기",
+      "chat": "채팅 UI",
+      "tui": "TUI",
+      "chatDescription": "서식이 적용된 메시지와 코드를 읽습니다.",
+      "tuiDescription": "터미널에서 에이전트를 제어합니다."
     },
     "menuScreen": {
       "privacyPolicy": "개인정보 처리방침",
@@ -4956,7 +5098,26 @@
         "yesterday": "어제",
         "undoAction": "실행 취소",
         "nothingToUndo": "실행 취소할 내용이 없습니다. 그 뒤로 해당 줄이 변경되었습니다.",
-        "empty": "아직 변경 사항이 없습니다."
+        "empty": "아직 변경 사항이 없습니다.",
+        "aChat": "채팅",
+        "added": "추가: {{fact}}",
+        "addedMany": "{{count}}줄 추가",
+        "bot": "{{chat}}에서 잊음",
+        "changedMany": "{{count}}줄 변경",
+        "chat": "채팅 “{{title}}”",
+        "chatFrom": "{{chat}} · 출처: {{source}}",
+        "edited": "편집: {{fact}}",
+        "forgot": "잊음: {{fact}}",
+        "forgotMany": "{{count}}줄 잊음",
+        "kept": "Synapse Lab · {{chat}}에서 덮어씀",
+        "keptMany": "다른 채팅이 덮어쓴 {{count}}줄 유지",
+        "keptOne": "다른 채팅이 덮어쓴 줄 유지",
+        "owner": "나(설정에서)",
+        "secret": "{{author}} · 실행 취소할 수 없음: 비밀 정보 포함",
+        "tidied_other": "{{count}}줄 정리",
+        "tidied_one": "{{count}}줄 정리",
+        "tidyUp": "정리 · 실행 취소하면 MEMORY.md 변경 사항을 모두 되돌립니다",
+        "undo": "실행 취소"
       },
       "githubStatus": {
         "notInstalled": "Synapse Lab이 설치되지 않음",
@@ -4971,13 +5132,6 @@
       "title": "공유 링크",
       "bots": "코봇",
       "description": "게시한 링크입니다."
-    },
-    "defaultAgentView": {
-      "title": "기본 에이전트 보기",
-      "chat": "채팅 UI",
-      "tui": "TUI",
-      "chatDescription": "서식이 적용된 메시지와 코드를 읽습니다.",
-      "tuiDescription": "터미널에서 에이전트를 제어합니다."
     }
   },
   "sourceControl": {
@@ -5362,73 +5516,81 @@
       "syncStatus": "{{ahead}}개 앞섬, {{behind}}개 뒤처짐"
     },
     "textGenerationFailure": {
-      "agentBinaryNotFound": "PATH에서 {{binary}}을(를) 찾을 수 없습니다. AI 커밋 메시지를 사용하려면 {{label}}을(를) 설치하세요.",
-      "agentCannotGenerateBranchName": "\"{{agent}}\" 에이전트는 소스 제어 AI의 브랜치 이름을 지원하지 않습니다. 지원되는 에이전트: {{agents}} 또는 사용자 지정 명령.",
-      "agentCannotGenerateChatName": "\"{{agent}}\" 에이전트는 채팅 이름을 지원하지 않습니다. 지원되는 에이전트: {{agents}} 또는 사용자 지정 명령.",
-      "agentCannotGenerateCommitMessage": "\"{{agent}}\" 에이전트는 소스 제어 AI의 커밋 메시지를 지원하지 않습니다. 지원되는 에이전트: {{agents}} 또는 사용자 지정 명령.",
-      "agentCannotGeneratePullRequest": "\"{{agent}}\" 에이전트는 소스 제어 AI의 PR 세부 정보를 지원하지 않습니다. 지원되는 에이전트: {{agents}} 또는 사용자 지정 명령.",
-      "agentCouldNotStart": "{{label}}을(를) 시작할 수 없습니다. 설정에서 에이전트 명령을 확인하고 다시 시도하세요.",
-      "agentFailedToStart": "{{label}} 시작에 실패했습니다. 설정에서 에이전트 명령을 확인하고 다시 시도하세요.",
-      "agentReportedError": "{{label}}에서 오류를 보고했습니다.",
+      "openCodeInvalidEvents": "OpenCode가 잘못된 JSON 이벤트를 반환했습니다.",
       "antigravityInvalidEvents": "Antigravity가 잘못된 JSON 이벤트를 반환했습니다.",
       "antigravityInvalidResult": "Antigravity가 잘못된 결과를 반환했습니다.",
       "antigravityNoFinalResult": "Antigravity가 최종 결과를 반환하지 않았습니다.",
-      "chatNameAgentUnsupported": "설정 -> 채팅 -> 채팅 이름에서 이 작업에 사용할 수 있는 채팅 이름 생성 에이전트를 선택하세요. 지원되는 에이전트: {{agents}} 또는 사용자 지정 명령.",
-      "chatNameCustomCommandEmpty": "사용자 지정 명령이 비어 있습니다. 설정 -> 채팅 -> 채팅 이름에서 추가하세요.",
-      "cliFailed": "{{label}} CLI 명령이 코드 {{exitCode}}로 실패했습니다.",
-      "cliFailedWithDetail": "{{label}} CLI 명령이 코드 {{exitCode}}로 실패했습니다: {{detail}}",
-      "cliTerminated": "{{label}} CLI 명령이 종료되기 전에 중단되었습니다.",
-      "cliTerminatedWithDetail": "{{label}} CLI 명령이 종료되기 전에 중단되었습니다: {{detail}}",
-      "commandTemplateEmptyBranchName": "브랜치 이름용 명령 템플릿이 비어 있습니다.",
-      "commandTemplateEmptyChatName": "채팅 이름용 명령 템플릿이 비어 있습니다.",
-      "commandTemplateEmptyCommitMessage": "커밋 메시지용 명령 템플릿이 비어 있습니다.",
-      "commandTemplateEmptyPullRequest": "PR 세부 정보용 명령 템플릿이 비어 있습니다.",
-      "commitMessageUnparseable": "생성된 커밋 메시지를 구문 분석할 수 없습니다.",
-      "emptyCommitMessage": "{{label}}에서 빈 메시지를 반환했습니다.",
-      "emptyCommitMessageWithDetail": "{{label}}에서 빈 메시지를 반환했습니다. CLI 출력: {{detail}}",
-      "emptyJiraSummary": "{{label}}에서 빈 요약을 반환했습니다.",
-      "emptyJiraSummaryWithDetail": "{{label}}에서 빈 요약을 반환했습니다. CLI 출력: {{detail}}",
-      "emptyPullRequestDetails": "{{label}}에서 빈 세부 정보를 반환했습니다.",
-      "emptyPullRequestDetailsWithDetail": "{{label}}에서 빈 세부 정보를 반환했습니다. CLI 출력: {{detail}}",
-      "jiraAccountDisconnected": "이 호스트에서 선택한 Jira 계정을 다시 연결하세요.",
-      "jiraDescriptionRequired": "설명은 필수입니다.",
-      "jiraSummaryBusyInOtherDraft": "다른 초안에서 이미 Jira 제목을 생성하고 있습니다.",
-      "jiraSummaryEmptyAfterSanitization": "생성된 요약이 정제 후 비어 있습니다.",
-      "kimiAgentChangeOnResume": "Kimi는 세션을 재개할 때 에이전트를 변경할 수 없습니다. 텍스트 생성 레시피 또는 CLI 인수에서 에이전트 재정의를 제거하거나 새 세션을 시작하세요.",
+      "kimiUnreadableOutput": "Kimi가 Synapse Lab에서 읽을 수 없는 출력을 반환했습니다. 다시 시도하세요.",
+      "kimiSessionOccupied": "다른 클라이언트에서 활성 상태인 세션이므로 Kimi가 이 세션을 사용할 수 없습니다. 해당 클라이언트에서 세션을 중지하거나 클라이언트를 종료한 후 다시 시도하세요.",
+      "kimiInterrupted": "Kimi가 텍스트 생성을 마치기 전에 중단되었습니다. 다시 시도하세요.",
+      "kimiFailed": "Kimi가 텍스트 생성을 완료하지 못했습니다. 다시 시도하기 전에 실행 호스트에서 Kimi를 열어 오류를 확인하세요.",
       "kimiAgentOptionsConflict": "Kimi가 충돌하거나 중복된 에이전트 옵션을 받았습니다. 텍스트 생성 레시피 또는 CLI 인수에 --agent 또는 --agent-file 옵션을 하나만 남긴 후 다시 시도하세요.",
-      "kimiAuthFailed": "Kimi가 인증하지 못했습니다. 실행 호스트에서 로그인하거나 공급자 자격 증명을 수정한 후 다시 시도하세요.",
-      "kimiCancelled": "Kimi가 텍스트 생성을 마치기 전에 요청을 취소했습니다. 다시 시도하세요.",
-      "kimiConfigInvalid": "Kimi의 구성이 잘못되었습니다. 다시 시도하기 전에 실행 호스트의 모델 및 공급자 구성을 확인하세요.",
-      "kimiConflictingOptions": "Kimi가 충돌하는 옵션을 받았습니다: {{option}} 및 {{otherOption}}. 다시 시도하기 전에 텍스트 생성 레시피 또는 CLI 인수를 수정하세요.",
-      "kimiConnectionFailed": "Kimi가 공급자에 연결하지 못했습니다. 실행 호스트의 네트워크를 확인한 후 다시 시도하세요.",
-      "kimiContextOverflow": "Kimi의 컨텍스트 한도에 도달했습니다. 프롬프트를 줄이거나 새 세션을 시작한 후 다시 시도하세요.",
-      "kimiContinueSessionConflict": "Kimi가 충돌하는 옵션을 받았습니다: --continue, --session. 다시 시도하기 전에 텍스트 생성 레시피 또는 CLI 인수를 수정하세요.",
+      "kimiOptionRejected": "Kimi가 옵션 또는 인수를 거부했습니다. 텍스트 생성 레시피 또는 CLI 인수를 수정한 후 다시 시도하세요.",
+      "kimiSessionNotFound": "Kimi가 요청한 세션을 찾지 못했습니다. 기존 세션을 사용하거나 새 세션을 시작하세요.",
+      "kimiSessionOtherDirectory": "이 Kimi 세션은 다른 디렉터리에 속합니다. 해당 디렉터리에서 재개하거나 이 워크스페이스용으로 만든 세션을 사용하세요.",
       "kimiCredentialVariableMissing": "Kimi에 자격 증명용으로 지정된 환경 변수가 없습니다. 다시 시도하기 전에 실행 호스트에서 설정하세요.",
       "kimiCredentialsRequired": "Kimi에 공급자 자격 증명이 필요합니다. 실행 호스트에서 Kimi를 열어 공급자를 구성하거나 로그인한 후 다시 시도하세요.",
+      "kimiModelMissing": "Kimi에 사용 가능한 모델이 구성되어 있지 않습니다. 실행 호스트에서 Kimi를 열어 모델을 구성하거나 선택한 후 다시 시도하세요.",
+      "kimiPromptHookBlocked": "Kimi 프롬프트 훅이 요청을 차단했거나 턴을 시작할 수 없습니다. 다시 시도하기 전에 Kimi 훅과 구성을 검토하세요.",
+      "kimiCancelled": "Kimi가 텍스트 생성을 마치기 전에 요청을 취소했습니다. 다시 시도하세요.",
+      "kimiEmptyPrompt": "Kimi가 빈 프롬프트를 받았습니다. 텍스트 생성 레시피 또는 CLI 인수에서 해당 입력을 수정한 후 다시 시도하세요.",
+      "kimiEmptyModel": "Kimi가 빈 모델 값을 받았습니다. 텍스트 생성 레시피 또는 CLI 인수에서 해당 입력을 수정한 후 다시 시도하세요.",
       "kimiEmptyAgent": "Kimi가 빈 에이전트 값을 받았습니다. 텍스트 생성 레시피 또는 CLI 인수에서 해당 입력을 수정한 후 다시 시도하세요.",
       "kimiEmptyAgentFilePath": "Kimi가 빈 에이전트 파일 경로를 받았습니다. 텍스트 생성 레시피 또는 CLI 인수에서 해당 입력을 수정한 후 다시 시도하세요.",
-      "kimiEmptyModel": "Kimi가 빈 모델 값을 받았습니다. 텍스트 생성 레시피 또는 CLI 인수에서 해당 입력을 수정한 후 다시 시도하세요.",
-      "kimiEmptyPrompt": "Kimi가 빈 프롬프트를 받았습니다. 텍스트 생성 레시피 또는 CLI 인수에서 해당 입력을 수정한 후 다시 시도하세요.",
-      "kimiFailed": "Kimi가 텍스트 생성을 완료하지 못했습니다. 다시 시도하기 전에 실행 호스트에서 Kimi를 열어 오류를 확인하세요.",
-      "kimiInterrupted": "Kimi가 텍스트 생성을 마치기 전에 중단되었습니다. 다시 시도하세요.",
-      "kimiModelMissing": "Kimi에 사용 가능한 모델이 구성되어 있지 않습니다. 실행 호스트에서 Kimi를 열어 모델을 구성하거나 선택한 후 다시 시도하세요.",
-      "kimiOptionRejected": "Kimi가 옵션 또는 인수를 거부했습니다. 텍스트 생성 레시피 또는 CLI 인수를 수정한 후 다시 시도하세요.",
       "kimiOutputFormatInvalid": "Kimi 출력 형식에는 프롬프트 모드와 지원되는 text 또는 stream-json 값이 필요합니다. 다시 시도하기 전에 텍스트 생성 레시피 또는 CLI 인수를 수정하세요.",
-      "kimiPromptHookBlocked": "Kimi 프롬프트 훅이 요청을 차단했거나 턴을 시작할 수 없습니다. 다시 시도하기 전에 Kimi 훅과 구성을 검토하세요.",
-      "kimiProviderLimited": "Kimi가 공급자 한도에 도달했거나 공급자가 혼잡한 상태입니다. 잠시 기다린 후 다시 시도하거나 요청 빈도를 줄이세요.",
-      "kimiResponseBlocked": "응답이 차단되어 Kimi가 응답을 반환하지 못했습니다. 다시 시도하기 전에 프롬프트 또는 모델 구성을 수정하세요.",
       "kimiSessionIdRequired": "Kimi가 프롬프트 모드에서 재개하려면 세션 ID가 필요합니다. 텍스트 생성 레시피 또는 CLI 인수를 수정한 후 다시 시도하세요.",
-      "kimiSessionNotFound": "Kimi가 요청한 세션을 찾지 못했습니다. 기존 세션을 사용하거나 새 세션을 시작하세요.",
-      "kimiSessionOccupied": "다른 클라이언트에서 활성 상태인 세션이므로 Kimi가 이 세션을 사용할 수 없습니다. 해당 클라이언트에서 세션을 중지하거나 클라이언트를 종료한 후 다시 시도하세요.",
-      "kimiSessionOtherDirectory": "이 Kimi 세션은 다른 디렉터리에 속합니다. 해당 디렉터리에서 재개하거나 이 워크스페이스용으로 만든 세션을 사용하세요.",
-      "kimiUnreadableOutput": "Kimi가 Synapse Lab에서 읽을 수 없는 출력을 반환했습니다. 다시 시도하세요.",
-      "noBranchChanges": "요약할 브랜치 변경 사항이 없습니다.",
-      "noModelForAgent": "{{label}}에서 사용할 수 있는 모델이 없습니다.",
-      "noStagedChanges": "요약할 스테이징된 변경 사항이 없습니다.",
-      "openCodeInvalidEvents": "OpenCode가 잘못된 JSON 이벤트를 반환했습니다.",
+      "kimiConflictingOptions": "Kimi가 충돌하는 옵션을 받았습니다: {{option}} 및 {{otherOption}}. 다시 시도하기 전에 텍스트 생성 레시피 또는 CLI 인수를 수정하세요.",
+      "kimiContinueSessionConflict": "Kimi가 충돌하는 옵션을 받았습니다: --continue, --session. 다시 시도하기 전에 텍스트 생성 레시피 또는 CLI 인수를 수정하세요.",
+      "kimiAgentChangeOnResume": "Kimi는 세션을 재개할 때 에이전트를 변경할 수 없습니다. 텍스트 생성 레시피 또는 CLI 인수에서 에이전트 재정의를 제거하거나 새 세션을 시작하세요.",
+      "kimiResponseBlocked": "응답이 차단되어 Kimi가 응답을 반환하지 못했습니다. 다시 시도하기 전에 프롬프트 또는 모델 구성을 수정하세요.",
+      "kimiAuthFailed": "Kimi가 인증하지 못했습니다. 실행 호스트에서 로그인하거나 공급자 자격 증명을 수정한 후 다시 시도하세요.",
+      "kimiConnectionFailed": "Kimi가 공급자에 연결하지 못했습니다. 실행 호스트의 네트워크를 확인한 후 다시 시도하세요.",
+      "kimiProviderLimited": "Kimi가 공급자 한도에 도달했거나 공급자가 혼잡한 상태입니다. 잠시 기다린 후 다시 시도하거나 요청 빈도를 줄이세요.",
+      "kimiContextOverflow": "Kimi의 컨텍스트 한도에 도달했습니다. 프롬프트를 줄이거나 새 세션을 시작한 후 다시 시도하세요.",
+      "kimiConfigInvalid": "Kimi의 구성이 잘못되었습니다. 다시 시도하기 전에 실행 호스트의 모델 및 공급자 구성을 확인하세요.",
+      "promptTooLargeForWindows": "{{label}} 프롬프트가 Windows 명령줄에서 사용하기에 너무 큽니다. 스테이징할 변경 사항을 줄이고 다시 시도하세요.",
+      "promptTooLargeForArgument": "{{label}} 프롬프트가 너무 커서 단일 명령줄 인수로 전달할 수 없습니다. 스테이징할 변경 사항을 줄이고 다시 시도하세요.",
+      "agentCouldNotStart": "{{label}}을(를) 시작할 수 없습니다. 설정에서 에이전트 명령을 확인하고 다시 시도하세요.",
+      "agentFailedToStart": "{{label}} 시작에 실패했습니다. 설정에서 에이전트 명령을 확인하고 다시 시도하세요.",
+      "agentBinaryNotFound": "PATH에서 {{binary}}을(를) 찾을 수 없습니다. AI 커밋 메시지를 사용하려면 {{label}}을(를) 설치하세요.",
+      "timedOut": "생성 제한 시간({{seconds}}초)을 초과했습니다.",
       "outputTooLarge": "{{label}} CLI 명령의 출력이 너무 많습니다. 에이전트 CLI 설정을 확인하고 다시 시도하세요.",
-      "planAgentUnsupported": "\"{{agent}}\" 에이전트는 AI 커밋 메시지를 지원하지 않습니다.",
+      "windowsBatchUnsafeArguments": "{{label}}은(는) 여러 줄 프롬프트를 인수로 받을 수 없는 Windows 배치 스크립트를 통해 실행됩니다. 설정에서 에이전트 실행 파일을 지정하거나, Synapse Lab이 프롬프트를 stdin으로 보내도록 {prompt}가 없는 사용자 지정 명령을 사용하세요.",
+      "cliTerminated": "{{label}} CLI 명령이 종료되기 전에 중단되었습니다.",
+      "cliTerminatedWithDetail": "{{label}} CLI 명령이 종료되기 전에 중단되었습니다: {{detail}}",
+      "cliFailed": "{{label}} CLI 명령이 코드 {{exitCode}}로 실패했습니다.",
+      "cliFailedWithDetail": "{{label}} CLI 명령이 코드 {{exitCode}}로 실패했습니다: {{detail}}",
+      "agentReportedError": "{{label}}에서 오류를 보고했습니다.",
+      "emptyCommitMessage": "{{label}}에서 빈 메시지를 반환했습니다.",
+      "emptyCommitMessageWithDetail": "{{label}}에서 빈 메시지를 반환했습니다. CLI 출력: {{detail}}",
+      "emptyPullRequestDetails": "{{label}}에서 빈 세부 정보를 반환했습니다.",
+      "emptyPullRequestDetailsWithDetail": "{{label}}에서 빈 세부 정보를 반환했습니다. CLI 출력: {{detail}}",
+      "emptyJiraSummary": "{{label}}에서 빈 요약을 반환했습니다.",
+      "emptyJiraSummaryWithDetail": "{{label}}에서 빈 요약을 반환했습니다. CLI 출력: {{detail}}",
+      "commitMessageUnparseable": "생성된 커밋 메시지를 구문 분석할 수 없습니다.",
+      "pullRequestDetailsUnparseable": "생성된 PR 세부 정보를 구문 분석할 수 없습니다.",
+      "jiraSummaryEmptyAfterSanitization": "생성된 요약이 정제 후 비어 있습니다.",
+      "jiraDescriptionRequired": "설명은 필수입니다.",
+      "jiraAccountDisconnected": "이 호스트에서 선택한 Jira 계정을 다시 연결하세요.",
+      "jiraSummaryBusyInOtherDraft": "다른 초안에서 이미 Jira 제목을 생성하고 있습니다.",
+      "stagedChangesReadFailed": "스테이징된 변경 사항을 읽을 수 없습니다.",
+      "noStagedChanges": "요약할 스테이징된 변경 사항이 없습니다.",
+      "noBranchChanges": "요약할 브랜치 변경 사항이 없습니다.",
+      "commandTemplateEmptyCommitMessage": "커밋 메시지용 명령 템플릿이 비어 있습니다.",
+      "commandTemplateEmptyPullRequest": "PR 세부 정보용 명령 템플릿이 비어 있습니다.",
+      "commandTemplateEmptyBranchName": "브랜치 이름용 명령 템플릿이 비어 있습니다.",
+      "commandTemplateEmptyChatName": "채팅 이름용 명령 템플릿이 비어 있습니다.",
+      "sourceControlAgentUnsupported": "설정 -> Git -> 소스 제어 AI에서 이 작업에 사용할 수 있는 에이전트를 선택하세요. 지원되는 에이전트: {{agents}} 또는 사용자 지정 명령.",
+      "chatNameAgentUnsupported": "설정 -> 채팅 -> 채팅 이름에서 이 작업에 사용할 수 있는 채팅 이름 생성 에이전트를 선택하세요. 지원되는 에이전트: {{agents}} 또는 사용자 지정 명령.",
+      "sourceControlCustomCommandEmpty": "사용자 지정 명령이 비어 있습니다. 설정 -> Git -> 소스 제어 AI에서 추가하세요.",
+      "chatNameCustomCommandEmpty": "사용자 지정 명령이 비어 있습니다. 설정 -> 채팅 -> 채팅 이름에서 추가하세요.",
+      "agentCannotGenerateCommitMessage": "\"{{agent}}\" 에이전트는 소스 제어 AI의 커밋 메시지를 지원하지 않습니다. 지원되는 에이전트: {{agents}} 또는 사용자 지정 명령.",
+      "agentCannotGeneratePullRequest": "\"{{agent}}\" 에이전트는 소스 제어 AI의 PR 세부 정보를 지원하지 않습니다. 지원되는 에이전트: {{agents}} 또는 사용자 지정 명령.",
+      "agentCannotGenerateBranchName": "\"{{agent}}\" 에이전트는 소스 제어 AI의 브랜치 이름을 지원하지 않습니다. 지원되는 에이전트: {{agents}} 또는 사용자 지정 명령.",
+      "agentCannotGenerateChatName": "\"{{agent}}\" 에이전트는 채팅 이름을 지원하지 않습니다. 지원되는 에이전트: {{agents}} 또는 사용자 지정 명령.",
+      "noModelForAgent": "{{label}}에서 사용할 수 있는 모델이 없습니다.",
       "planCustomCommandEmpty": "사용자 지정 명령이 비어 있습니다. 설정 → Git → AI 커밋 메시지에서 추가하세요.",
+      "planAgentUnsupported": "\"{{agent}}\" 에이전트는 AI 커밋 메시지를 지원하지 않습니다.",
       "planModelUnavailable": "\"{{model}}\" 모델은 {{label}}에서 사용할 수 없습니다.",
       "planModelWithoutThinking": "\"{{model}}\" 모델은 사고 강도 설정을 지원하지 않습니다.",
       "planThinkingLevelInvalid": "{{model}}에서는 사고 강도 \"{{level}}\" 설정을 사용할 수 없습니다.",
@@ -5436,14 +5598,6 @@
       "claudeCliCannotRunToolFree": "Claude Code를 업데이트해야 합니다.",
       "dictationCleanupAgentUnsupported": "설정 -> 음성 -> 정리에서 AI 정리를 지원하는 에이전트를 선택하세요. 지원되는 에이전트: {{agents}} 또는 사용자 지정 명령.",
       "agentCannotGenerateDictationCleanup": "\"{{agent}}\" 에이전트는 받아쓰기 정리를 지원하지 않습니다. 지원되는 에이전트: {{agents}} 또는 사용자 지정 명령.",
-      "promptTooLargeForArgument": "{{label}} 프롬프트가 너무 커서 단일 명령줄 인수로 전달할 수 없습니다. 스테이징할 변경 사항을 줄이고 다시 시도하세요.",
-      "promptTooLargeForWindows": "{{label}} 프롬프트가 Windows 명령줄에서 사용하기에 너무 큽니다. 스테이징할 변경 사항을 줄이고 다시 시도하세요.",
-      "pullRequestDetailsUnparseable": "생성된 PR 세부 정보를 구문 분석할 수 없습니다.",
-      "sourceControlAgentUnsupported": "설정 -> Git -> 소스 제어 AI에서 이 작업에 사용할 수 있는 에이전트를 선택하세요. 지원되는 에이전트: {{agents}} 또는 사용자 지정 명령.",
-      "sourceControlCustomCommandEmpty": "사용자 지정 명령이 비어 있습니다. 설정 -> Git -> 소스 제어 AI에서 추가하세요.",
-      "stagedChangesReadFailed": "스테이징된 변경 사항을 읽을 수 없습니다.",
-      "timedOut": "생성 제한 시간({{seconds}}초)을 초과했습니다.",
-      "windowsBatchUnsafeArguments": "{{label}}은(는) 여러 줄 프롬프트를 인수로 받을 수 없는 Windows 배치 스크립트를 통해 실행됩니다. 설정에서 에이전트 실행 파일을 지정하거나, Synapse Lab이 프롬프트를 stdin으로 보내도록 {prompt}가 없는 사용자 지정 명령을 사용하세요.",
       "agentAccountPrepareFailed": "커밋 메시지 생성을 위해 선택한 에이전트 계정을 준비하지 못했습니다.",
       "branchNameEmptyAfterSanitization": "생성된 브랜치 이름이 정리 후 비어 있습니다.",
       "dictationReturnedNoText": "{{agent}}가 텍스트를 반환하지 않았습니다."
@@ -5591,13 +5745,13 @@
       "teams": "팀",
       "site": "사이트",
       "backToFilter": "필터로 돌아가기",
-      "which": "범위",
-      "show": "표시",
-      "whichAfterSearch": "범위(변경하려면 검색어를 지우세요)",
       "gitlabInbox": "수신함 소스",
       "gitlabInboxDefault": "기본 체크아웃",
       "gitlabInboxScope": "선택한 계정의 모든 할 일",
-      "gitlabInboxUnavailable": "사용할 수 없음"
+      "gitlabInboxUnavailable": "사용할 수 없음",
+      "which": "범위",
+      "show": "표시",
+      "whichAfterSearch": "범위(변경하려면 검색어를 지우세요)"
     },
     "itemComments": {
       "noComments": "아직 댓글이 없습니다",
@@ -6352,6 +6506,10 @@
       "update": "Orca를 사용하려면 iOS {{version}} 이상이 필요합니다. 설정 > 일반 > 소프트웨어 업데이트에서 업데이트하세요.",
       "cannotUpdate": "Orca를 사용하려면 iOS {{version}} 이상이 필요하지만 이 기기에는 설치할 수 없습니다.",
       "noUpdateOffered": "업데이트가 표시되지 않으면 이 기기에서는 Orca를 실행할 수 없습니다."
+    },
+    "shellTooOld": {
+      "title": "이 워크스페이스를 열려면 Synapse Lab를 업데이트하세요",
+      "body": "이 버전의 앱으로는 다운로드한 워크스페이스를 열 수 없습니다."
     }
   },
   "workspace": {
@@ -6368,6 +6526,13 @@
     }
   },
   "worktree": {
+    "desktopWslHostNotice": {
+      "yourComputer": "내 컴퓨터",
+      "distroHost": "WSL 배포판 {{distro}}",
+      "stopped": "배포판이 중지되어 {{host}}의 프로젝트를 사용할 수 없습니다. {{computer}}에서 Synapse Lab을 열어 배포판을 시작하세요.",
+      "updateNeeded": "Synapse Lab 서버를 업데이트해야 하므로 {{host}}의 프로젝트를 사용할 수 없습니다. {{computer}}에서 Synapse Lab을 열어 서버를 업데이트하세요.",
+      "notConnected": "{{computer}}에서 {{host}}에 연결되어 있지 않아 프로젝트를 사용할 수 없습니다. {{computer}}에서 Synapse Lab을 열어 연결하세요."
+    },
     "agentRowDisplay": {
       "blocked": "차단됨",
       "days_one": "{{count}}일",
@@ -6415,13 +6580,6 @@
       "inProgress": "진행 중",
       "inReview": "리뷰 중",
       "done": "완료"
-    },
-    "desktopWslHostNotice": {
-      "yourComputer": "your computer",
-      "distroHost": "WSL distro {{distro}}",
-      "stopped": "Projects on {{host}} aren’t available: the distro is stopped. Open Synapse Lab on {{computer}} to start it.",
-      "updateNeeded": "Projects on {{host}} aren’t available: its Synapse Lab server needs an update. Open Synapse Lab on {{computer}} to update it.",
-      "notConnected": "Projects on {{host}} aren’t available: {{computer}} isn’t connected to it. Open Synapse Lab on {{computer}} to connect it."
     }
   },
   "mobileWebShell": {
@@ -6583,6 +6741,7 @@
       "copyRunId": "실행 ID 복사",
       "copyFailed": "복사하지 못함",
       "searchRuns": "실행 검색",
+      "searchAutomations": "자동화 검색",
       "filter": "필터",
       "filterActive": "필터, {{count}}개 적용 중",
       "reset": "재설정",
@@ -6590,7 +6749,6 @@
       "noMatchingRuns": "일치하는 실행이 없습니다",
       "needsNewerOrca": "여기에서 자동화를 실행하려면 필요합니다",
       "agentVerificationNeedsNewerOrca": "이 프로젝트의 에이전트를 확인하려면 더 최신 버전이 필요합니다.",
-      "searchAutomations": "자동화 검색",
       "once": "한 번"
     },
     "orphanIssues": {
@@ -6636,19 +6794,19 @@
         "unsupported": "선택한 자동화 호스트가 이 프로젝트를 지원하지 않습니다."
       },
       "wslDistroStopped": "WSL 배포판 {{distro}}이(가) 중지되어 있어 이 예약 실행에서 시작하지 않았습니다. 배포판을 시작하거나 지금 실행을 사용하세요. 실행 중인 동안에는 이후 실행이 진행됩니다.",
+      "wslBridgeOffline": "Windows에서 연 {{distro}}의 프로젝트는 오프라인입니다. {{distro}} 호스트로 옮기거나 Synapse Lab에서 제거하세요.",
       "botsOff": "설정에서 코봇이 꺼져 있어 Synapse Lab이 이 실행을 건너뛰었습니다.",
       "botsOffByTeam": "팀에서 코봇을 꺼 두어 Synapse Lab이 이 실행을 건너뛰었습니다.",
       "botMissing": "이 자동화를 실행하는 코봇이 더 이상 존재하지 않습니다.",
       "botFolderMissing": "코봇의 폴더를 더 이상 사용할 수 없습니다.",
       "botPaused": "{{bot}}이(가) 일시 중지되어 Orca가 이 실행을 건너뛰었습니다.",
       "earlierRunQueued": "이전 예약 실행이 아직 시작을 기다리고 있어 Orca가 이 실행을 건너뛰었습니다.",
+      "sessionBusy": "세션 사용 중",
       "precheckDidNotExit": "사전 검사가 {{seconds}}초 안에 끝나지 않았습니다.",
       "newWorkspaceDidNotStart": "새 워크스페이스와 에이전트가 {{seconds}}초 안에 시작되지 않았습니다.",
       "chatDidNotTakeRun": "에이전트의 채팅이 {{seconds}}초 안에 이 실행을 받지 않았습니다.",
       "terminalDidNotStart": "에이전트의 터미널이 {{seconds}}초 안에 시작되지 않았습니다.",
       "runCancelled": "Orca가 완료를 확인하기 전에 취소되었습니다.",
-      "wslBridgeOffline": "Windows에서 연 {{distro}}의 프로젝트는 오프라인입니다. {{distro}} 호스트로 옮기거나 Synapse Lab에서 제거하세요.",
-      "sessionBusy": "세션 사용 중",
       "agentDidNotReceiveQueuedPrompt": "{{agent}}이(가) 대기열의 프롬프트를 받지 못했습니다. 다시 실행하기 전에 채팅을 열어 확인하세요.",
       "agentCouldNotConfirmPromptOpenChatRunningItAgain": "{{agent}}이(가) 이번 실행의 프롬프트를 확인하지 못했습니다. 다시 실행하기 전에 채팅을 열어 확인하세요.",
       "agentCouldNotConfirmPromptOpenChat": "{{agent}}이(가) 이번 실행의 프롬프트를 확인하지 못했습니다. 다시 실행하기 전에 채팅을 열어 확인하세요.",
@@ -6836,7 +6994,7 @@
             "8418ec448d": "{{value0}} 사용량을 새로고침할 수 없습니다. 에이전트 세션은 여전히 로그인되어 있을 수 있습니다.",
             "deepseek": {
               "expired": {
-                "apiKey": "DeepSeek API key was rejected. Replace it in Settings."
+                "apiKey": "DeepSeek API 키가 거부되었습니다. 설정에서 교체하세요."
               }
             }
           },
@@ -6881,6 +7039,10 @@
           "grokBillingUsageMissing": "Grok 결제 응답에 크레딧 사용량이 없습니다",
           "grokUsageUnauthorizedHttp": "Grok 사용량 요청이 승인되지 않았습니다 (HTTP {{status}})",
           "grokUsageFailedHttp": "Grok 사용량 요청에 실패했습니다 (HTTP {{status}})",
+          "geminiOauthDisabled": "설정에서 Gemini CLI OAuth가 비활성화되어 있습니다",
+          "geminiCredentialsNotFound": "Gemini CLI 자격 증명을 찾을 수 없습니다",
+          "geminiProjectIdNotFound": "Gemini 프로젝트 ID를 찾을 수 없습니다",
+          "tokenRefreshFailed": "토큰 새로고침에 실패했습니다",
           "codexNotSignedIn": "Codex에 로그인하지 않았습니다",
           "codexHomeUnavailable": "Codex 홈을 사용할 수 없습니다",
           "wslCodexHomeUnavailable": "{{distro}}의 WSL Codex 홈을 사용할 수 없습니다",
@@ -6899,6 +7061,9 @@
           "ptyUsageTimeout": "PTY 시간 초과 — /usage 패널이 표시되지 않았습니다",
           "cliExitedBeforeUsage": "/usage가 표시되기 전에 CLI가 종료되었습니다",
           "cliExitedBeforeStatus": "상태를 받기 전에 CLI가 종료되었습니다",
+          "quotaFetchFailed": "할당량을 가져오지 못했습니다 ({{status}})",
+          "geminiProjectIdLoadFailed": "Gemini 프로젝트 ID를 불러오지 못했습니다 (HTTP {{status}})",
+          "geminiProjectIdMissingInResponse": "API 응답에서 Gemini 프로젝트 ID를 찾을 수 없습니다",
           "minimaxUsageFetchFailed": "MiniMax 사용량을 가져오지 못했습니다 ({{status}})",
           "minimaxReturnedError": "MiniMax가 오류를 반환했습니다",
           "minimaxInvalidUsageResponse": "MiniMax 사용량 응답이 올바르지 않습니다",
@@ -6923,13 +7088,6 @@
           "noSubscriptionApiKeyBilling": "구독 플랜 없음 — API 키 과금",
           "claudeWaitingCredentialRotate": "실행 중인 Claude 터미널이 자격 증명을 교체할 때까지 Claude 사용량 새로고침이 대기 중입니다.",
           "unknown": "알 수 없는 오류",
-          "geminiOauthDisabled": "Gemini CLI OAuth is disabled in settings",
-          "geminiCredentialsNotFound": "Gemini CLI credentials not found",
-          "geminiProjectIdNotFound": "Gemini project ID not found",
-          "tokenRefreshFailed": "Token refresh failed",
-          "quotaFetchFailed": "Quota fetch failed ({{status}})",
-          "geminiProjectIdLoadFailed": "Failed to load Gemini project ID (HTTP {{status}})",
-          "geminiProjectIdMissingInResponse": "Gemini project ID not found in API response",
           "codexTemporarilyRateLimited": "Codex 사용량이 일시적으로 요청 제한에 걸렸습니다.",
           "copilotNoLocalSignIn": "이 컴퓨터에서 GitHub Copilot CLI 로그인을 찾을 수 없습니다 — 터미널에서 `copilot login`을 실행하세요.",
           "copilotNoWslSignIn": "WSL({{distro}})에서 GitHub Copilot CLI 로그인을 찾을 수 없습니다 — 해당 환경에서 `copilot login`을 실행하세요.",
@@ -6981,7 +7139,6 @@
   },
   "agents": {
     "list": {
-      "idleCount": "{{count}}개 유휴",
       "offlineTitle": "{{desktop}}이(가) 오프라인입니다",
       "offlineMessage": "이 에이전트를 열려면 데스크톱을 다시 연결하세요.",
       "actions": "{{title}} 관련 작업",
@@ -6996,7 +7153,17 @@
       "pairComputer": "여기에서 에이전트를 보려면 컴퓨터를 페어링하세요.",
       "noComputerTitle": "연결된 컴퓨터 없음",
       "noComputerBody": "컴퓨터가 연결되면 에이전트가 여기에 표시됩니다.",
-      "loading": "에이전트 불러오는 중…"
+      "loading": "에이전트 불러오는 중…",
+      "showMore": "{{shown}}개 더 보기",
+      "remaining": "{{left}}개 남음",
+      "showMoreWorkspaces_one": "워크스페이스 {{count}}개 더 보기",
+      "showMoreWorkspaces_other": "워크스페이스 {{count}}개 더 보기",
+      "showMoreProjects_one": "프로젝트 {{count}}개 더 보기",
+      "showMoreProjects_other": "프로젝트 {{count}}개 더 보기",
+      "showMoreAgents_one": "에이전트 {{count}}개 더 보기",
+      "showMoreAgents_other": "에이전트 {{count}}개 더 보기",
+      "showMoreComputers_one": "컴퓨터 {{count}}대 더 보기",
+      "showMoreComputers_other": "컴퓨터 {{count}}대 더 보기"
     },
     "actions": {
       "offlineHint": "이 에이전트의 데스크톱이 오프라인입니다.",
@@ -7037,7 +7204,11 @@
       "offlineSeenJustNow": "오프라인 · 방금 확인",
       "seenAgo": "{{ago}} 전 확인",
       "seenJustNow": "방금 확인",
-      "clear": "지우기"
+      "clear": "지우기",
+      "idle": "유휴",
+      "results": "결과",
+      "needYouCount_one": "{{count}}개 확인 필요",
+      "needYouCount_other": "{{count}}개 확인 필요"
     },
     "swipe": {
       "read": "읽음",
@@ -7068,16 +7239,22 @@
     "list": {
       "updateOrcaOn": "{{host}}의 Synapse Lab 업데이트",
       "cantReach": "{{host}}에 연결할 수 없습니다. 다시 연결되면 코봇이 표시됩니다.",
+      "waitingFor": "{{host}} 연결 대기 중…",
+      "notConnected": "{{host}}이(가) 연결되어 있지 않습니다. 컴퓨터에서 확인하세요.",
+      "checkOnComputer": "컴퓨터에서 {{host}}을(를) 확인하세요.",
+      "wslStopped": "{{host}}이(가) 중지되었습니다. 컴퓨터에서 시작하세요.",
+      "wslUnavailable": "{{host}}이(가) 연결되어 있지 않습니다. 컴퓨터에서 여세요.",
+      "discoveryFailed": "서버를 확인하지 못했습니다. 당겨서 다시 시도하세요.",
       "noBotsYet": "아직 코봇이 없습니다.",
       "offline": "오프라인",
       "offEnd": "{{host}}에서 코봇이 꺼져 있습니다.",
-      "readFailed": "{{host}}의 코봇을 불러오지 못했습니다.",
+      "readFailed": "{{host}}의 코봇을 불러오지 못했습니다. 당겨서 다시 시도하세요.",
       "updateToSee": "코봇을 보려면 {{host}}의 Orca를 업데이트하세요.",
       "showMore": "{{count}}개 더 보기",
       "showMoreBots_one": "코봇 {{count}}개 더 보기",
       "showMoreBots_other": "코봇 {{count}}개 더 보기",
       "paused": "일시 중지됨",
-      "pausedSummary": "{{title}}, 봇 {{count}}개, {{attention}}개 확인 필요"
+      "pausedSummary": "{{title}}, 코봇 {{count}}개, {{attention}}개 확인 필요"
     },
     "chat": {
       "nothingToReport": "보고할 내용 없음",
@@ -7099,7 +7276,7 @@
         "signedOut": "{{service}}을(를) 연결하려면 {{host}}에서 Orca Cloud에 로그인하세요.",
         "accountChanged": "{{host}}의 Synapse Lab 로그인이 변경되었습니다. 다시 시작하세요.",
         "notRouted": "{{host}}에서는 {{service}} 페이지를 Synapse Lab 브라우저에서 열어야 합니다. {{host}}을(를) 다시 연결한 다음 다시 시작하세요.",
-        "updateMobile": "Update Synapse Lab Mobile to connect {{service}} from this phone."
+        "updateMobile": "이 휴대폰에서 {{service}}을(를) 연결하려면 Synapse Lab 모바일을 업데이트하세요."
       }
     },
     "cloudSignIn": {
@@ -7647,7 +7824,8 @@
       "action": "새 홈 채팅",
       "hint": "새로 시작",
       "title": "새 홈 채팅을 시작할까요?",
-      "description": "{{name}}은(는) 소울과 메모리는 유지하지만 이 대화는 유지하지 않습니다."
+      "description": "{{name}}은(는) 소울과 메모리는 유지하지만 이 대화는 유지하지 않습니다.",
+      "sheetLabel": "홈 채팅"
     },
     "sideChatsWith": "{{name}}과(와) 사이드 채팅",
     "newAgentChat": "새 {{agent}} 채팅",
@@ -7701,6 +7879,8 @@
     "section": {
       "title": "코봇",
       "summary": "{{title}}, 코봇 {{total}}개, 확인 필요 {{attention}}개, 읽지 않음 {{unread}}개, 작업 중 {{working}}개",
+      "loadingStatus": "봇 불러오는 중…",
+      "loadingShort": "불러오는 중…",
       "newBot": "새 코봇",
       "reorderTitle": "코봇 순서 변경",
       "reorder": "순서 변경…"
@@ -7709,6 +7889,7 @@
       "manageMembers": "멤버 관리",
       "newGroup": "새 그룹",
       "cancel": "취소",
+      "back": "뒤로",
       "group": "그룹",
       "groupActions": "그룹 작업",
       "pendingRequests": "대기 중인 요청",
@@ -7795,10 +7976,14 @@
       "peerReadReplyFrom": "{{reader}}이(가) {{peer}}의 답장을 읽음",
       "stopValue": "{{value0}} 중지",
       "peerNeedsNewerOrca": "해당 코봇을 그룹에 추가하려면 더 최신 버전이 필요합니다.",
-      "back": "뒤로",
       "memberAgents_one": "에이전트 {{count}}개",
-      "stoppedBeforeReply": "Stopped before replying",
-      "noReply": "Ended without a reply"
+      "stoppedBeforeReply": "응답하기 전에 중단됨",
+      "noReply": "응답 없이 종료됨",
+      "continuedInNextMessage": "다음 메시지에서 이어서 답변함",
+      "allBotsCount": "모든 코봇 · {{count}}",
+      "correctMention": "멘션 수정",
+      "mentionedCount": "멘션된 봇 {{count}}개",
+      "unavailableBot": "사용할 수 없는 코봇"
     },
     "templates": {
       "title": "코봇 템플릿",
@@ -8300,10 +8485,10 @@
       "undoStale": "그 뒤로 더 새로운 정리가 실행되었습니다. 실행 취소하기 전에 검토하세요.",
       "backToTidyUp": "메모리 관리로 돌아가기",
       "undoNoteShort": "MEMORY.md를 이 정리 전 상태로 되돌립니다.",
-      "merged_one": "Merged {{count}} repeated line",
-      "filed_one": "Filed {{count}} line into memory/{{topic}}.md",
-      "moved_one": "Moved {{count}} old line to the archive",
-      "readChats_one": "read {{count}} chat",
+      "merged_one": "중복된 {{count}}줄 병합됨",
+      "filed_one": "{{count}}줄을 memory/{{topic}}.md에 정리함",
+      "moved_one": "오래된 {{count}}줄을 아카이브로 이동함",
+      "readChats_one": "채팅 {{count}}개 읽음",
       "everyDay": "매일",
       "everySevenDays": "7일마다",
       "everyDayAfter": "매일 {{time}} 이후",
@@ -8377,7 +8562,8 @@
         "needsYou": "확인 필요 항목만",
         "label": "항목 필터",
         "clear": "필터 지우기",
-        "clearAll": "필터 지우기"
+        "clearAll": "필터 지우기",
+        "owner": "소유자"
       },
       "tab": "항목",
       "field": {
@@ -8419,10 +8605,12 @@
         "discard": "버리기",
         "mayHaveArrived": "전달되었을 수 있습니다.",
         "replyingTo": "답장 대상: {{question}}. 질문으로 이동",
-        "startedAfterActor": "started:",
+        "startedAfterActor": "시작함:",
         "answeredSummary": "{{summary}} · 질문 {{count}}개",
         "expandAnsweredAsk": "답변한 질문 표시: {{summary}}",
-        "expandPreviousAsk": "이전 질문 표시: {{summary}}"
+        "expandPreviousAsk": "이전 질문 표시: {{summary}}",
+        "anotherAgent": "다른 에이전트",
+        "you": "나"
       },
       "comment": {
         "offline": "{{host}}이(가) 오프라인입니다. 작성한 댓글은 유지되며, 다시 연결되면 댓글을 남길 수 있습니다.",
@@ -8555,7 +8743,11 @@
         "until": "{{when}}에 다시 알림",
         "pickTitle": "다시 알림 시간",
         "pickDay": "어느 날에 다시 알릴까요?",
-        "pickHour": "몇 시에 다시 알릴까요?"
+        "pickHour": "몇 시에 다시 알릴까요?",
+        "later": "오늘 중",
+        "monday": "월요일",
+        "week": "일주일 후",
+        "inHours": "{{count}}시간 후"
       },
       "readFailedTitle": "항목을 불러오지 못함",
       "readFailedClosedPage": "닫힌 항목을 더 읽지 못했습니다.",
@@ -8569,7 +8761,7 @@
         "heldTextLimit": "답변은 댓글 하나로 보내지며, 최대 {{max}}자까지 담을 수 있습니다. 답변을 줄이고 다시 시도하세요.",
         "sending": "보내는 중…"
       },
-      "commentTextLimit": "A comment takes up to {{max}} characters. Shorten it and try again."
+      "commentTextLimit": "댓글은 최대 {{max}}자까지 입력할 수 있습니다. 내용을 줄인 후 다시 시도하세요."
     },
     "needs": {
       "permission": "권한 필요",
@@ -9030,11 +9222,13 @@
     },
     "agentSwitch": {
       "title": "{{name}}을(를) {{agent}}(으)로 전환할까요?",
-      "kept": "유지됨: 소울, 메모리, 자동화, 커넥터",
-      "notKept": "유지되지 않음: 현재 대화",
-      "threads": "이미 실행 중인 Slack 스레드는 끝날 때까지 {{agent}}에 남습니다",
       "action": "{{agent}}(으)로 전환",
-      "description": "{{name}}의 홈 채팅이 {{agent}}에서 새로 시작됩니다. 현재 대화는 기록에 남습니다."
+      "changesHeading": "변경되는 항목",
+      "homeChatContinuesOn": "홈 채팅은 {{agent}}에서 계속됩니다",
+      "newChatsUse": "새 채팅 및 자동화는 {{agent}}을(를) 사용합니다",
+      "staysSameHeading": "유지되는 항목",
+      "keptItems": "홈 채팅 기록, 메모리, 스킬 및 도구",
+      "otherChatsKeep": "다른 채팅은 기존 에이전트를 유지합니다"
     },
     "tools": {
       "add": "도구 추가",
@@ -9150,7 +9344,7 @@
       "valueSaved": "저장됨",
       "hostMcpServers": "내 MCP 서버",
       "signInNeedsNewerOrca": "앱에 로그인하려면 더 최신 버전이 필요합니다.",
-      "lostLogin": "Saved sign-in or key is missing"
+      "lostLogin": "저장된 로그인 정보 또는 키가 없습니다"
     },
     "handToBot": {
       "title": "{{name}}을(를) 코봇에게 넘기기",
@@ -9302,7 +9496,8 @@
       "needsYouCount": "확인 필요 {{count}}개",
       "open": "열기",
       "delete": "채팅 삭제",
-      "noMessages": "아직 메시지가 없습니다"
+      "noMessages": "아직 메시지가 없습니다",
+      "kindConnector": "{{source}} 채팅"
     },
     "panel": {
       "needYou_one": "확인 필요 {{count}}개",
@@ -9381,6 +9576,7 @@
       "groupNameTaken": "{{name}}은(는) 이미 이 그룹에 있습니다. 멘션이 헷갈리지 않도록 멤버 이름은 서로 달라야 합니다.",
       "groupPostFromHost": "다른 컴퓨터의 코봇이 있는 그룹에 게시하려면 {{host}}을(를) 사용하세요.",
       "groupPeerTooOld": "그룹에 코봇을 추가하려면 {{host}}의 Synapse Lab을 업데이트하세요.",
+      "groupRelayedWslHost": "다른 컴퓨터의 WSL 호스트에 있는 코봇은 같은 호스트의 코봇과만 그룹을 만들 수 있습니다.",
       "attachmentUnreadable": "{{name}}을(를) 읽을 수 없습니다.",
       "attachmentTooLarge": "{{name}}이(가) {{maxMb}}MB를 넘습니다.",
       "attachmentUploading": "{{name}}을(를) 아직 업로드하는 중입니다.",
@@ -9654,7 +9850,10 @@
         "moved": "이 링크가 다른 곳에서 업데이트되었습니다. 확인하려면 코봇 공유를 다시 여세요.",
         "unavailable": "Synapse Lab Cloud는 아직 코봇 공유를 지원하지 않습니다.",
         "avatarRefused": "Synapse Lab Cloud가 코봇 사진을 거부했습니다. 다른 사진을 선택한 다음 다시 시도하세요.",
-        "tooLarge": "이 코봇은 너무 커서 공유할 수 없습니다. 메모리나 스킬 일부를 제외한 다음 다시 시도하세요."
+        "tooLarge": "이 코봇은 너무 커서 공유할 수 없습니다. 메모리나 스킬 일부를 제외한 다음 다시 시도하세요.",
+        "unreachable": "Orca Cloud에 연결할 수 없습니다. 연결 상태를 확인한 후 다시 시도하세요.",
+        "newerSchema": "이 공유된 코봇을 열려면 Synapse Lab을 업데이트하세요.",
+        "packageInvalid": "이 공유된 코봇을 열 수 없습니다. 공유한 사람에게 새 링크를 요청하세요."
       },
       "reconnect": "공유하려면 Synapse Lab에 다시 로그인하세요.",
       "flag": {
@@ -9680,11 +9879,11 @@
       "overLimitNotShared": "스킬 한도 초과 · 공유되지 않음",
       "linkNoLongerAvailable": "이 공유 링크는 더 이상 사용할 수 없습니다.",
       "sameLinkShort": "이미 만들어진 사본은 그대로 유지됩니다.",
-      "shareCopy": "Send a copy…",
-      "sharedBy": "Shared by {{name}}",
-      "requestFailed": "Couldn’t answer the request. Try again.",
-      "accept": "Accept",
-      "decline": "Decline"
+      "shareCopy": "사본 보내기…",
+      "sharedBy": "{{name}}님이 공유함",
+      "requestFailed": "요청에 응답하지 못했습니다. 다시 시도하세요.",
+      "accept": "수락",
+      "decline": "거절"
     },
     "settingsPage": {
       "off": "꺼짐",
@@ -9746,17 +9945,17 @@
       "agentAskedUnavailableOn": "{{bot}}에서 {{agent}} 사용을 요청했지만 {{computer}}에서는 실행할 수 없습니다."
     },
     "shared": {
-      "chatOf": "{{name}} · Shared by {{owner}}",
-      "offline": "{{owner}}’s computer is offline. Messages wait and send when it’s back.",
+      "chatOf": "{{name}} · {{owner}}님이 공유함",
+      "offline": "{{owner}}의 컴퓨터가 오프라인입니다. 메시지는 대기하다가 다시 연결되면 전송됩니다.",
       "back": "Back to 코봇",
-      "removedTitle": "You no longer have access to {{name}}",
+      "removedTitle": "더 이상 {{name}}에 액세스할 수 없습니다",
       "removedTitleUnnamed": "You no longer have access to this 코봇",
-      "removedBody": "{{owner}} stopped sharing it with you.",
+      "removedBody": "{{owner}}님이 공유를 중지했습니다.",
       "backToBots": "Back to 코봇",
-      "newChat": "New chat",
-      "yourChats": "Your chats",
+      "newChat": "새 채팅",
+      "yourChats": "내 채팅",
       "backLabel": "코봇",
-      "reconnecting": "Reconnecting to {{owner}}’s computer…"
+      "reconnecting": "{{owner}}의 컴퓨터에 다시 연결 중…"
     },
     "newAgentChatUnavailable": "사용할 수 없음",
     "sharedAgents": {
@@ -9865,6 +10064,7 @@
     "allWorkspaces": "모든 워크스페이스",
     "includingLater": "나중에 추가되는 워크스페이스 포함",
     "appliesToNewNote": "변경 사항은 새 세션부터 적용됩니다.",
+    "workspacesBotsHint": "봇은 각 봇의 도구 설정에서 “{{setting}}”도 켜야 합니다.",
     "allAgents": "모든 에이전트",
     "agentsOf": "{{total}}개 중 {{on}}개",
     "workspacesAll": "전체",
@@ -9895,13 +10095,12 @@
     "cantReach": "{{host}}에 연결할 수 없음",
     "credentials": "자격 증명",
     "unreadableCommand": "저장된 환경 변수 값을 읽을 수 없습니다. 아래에 다시 입력하세요.",
-    "headerTokenPlaceholder": "Paste token ({{prefix}} added)",
-    "appliesBusy_one": "Applies to new sessions · {{count}} busy session",
-    "restartSkippedOnly_one": "Couldn’t restart {{count}} session (busy or closed)",
-    "restartedWithSkipped_one": "Restarted {{count}} session · {{skipped}} skipped",
-    "restarted_one": "Restarted {{count}} session",
-    "workspacesCount_one": "{{count}} workspace",
-    "workspacesBotsHint": "봇은 각 봇의 도구 설정에서 “{{setting}}”도 켜야 합니다."
+    "headerTokenPlaceholder": "토큰 붙여넣기 ({{prefix}} 추가됨)",
+    "appliesBusy_one": "새 세션부터 적용됨 · 작업 중인 세션 {{count}}개",
+    "restartSkippedOnly_one": "세션 {{count}}개를 다시 시작하지 못했습니다(작업 중이거나 닫힘)",
+    "restartedWithSkipped_one": "세션 {{count}}개 다시 시작됨 · {{skipped}}개 건너뜀",
+    "restarted_one": "세션 {{count}}개를 다시 시작했습니다",
+    "workspacesCount_one": "워크스페이스 {{count}}개"
   },
   "hostFolders": {
     "chooseFolderTitle": "폴더 선택",
@@ -9958,24 +10157,24 @@
   "nativeChat": {
     "hiddenCharacters": {
       "kind": {
-        "tag": "Unicode tags",
-        "zeroWidth": "zero-width characters",
-        "direction": "text direction controls",
-        "variationSelector": "stray variation selectors",
-        "control": "control characters",
-        "other": "other invisible characters"
+        "tag": "유니코드 태그",
+        "zeroWidth": "너비가 0인 문자",
+        "direction": "텍스트 방향 제어 문자",
+        "variationSelector": "불필요한 변형 선택자",
+        "control": "제어 문자",
+        "other": "기타 보이지 않는 문자"
       },
-      "removedOne": "1 hidden character removed ({{kinds}}). Hidden characters can carry instructions you can't see.",
-      "removedMany": "{{count}} hidden characters removed ({{kinds}}). Hidden characters can carry instructions you can't see.",
+      "removedOne": "보이지 않는 문자 1개를 제거했습니다({{kinds}}). 이런 문자에는 화면에 표시되지 않는 지시가 담길 수 있습니다.",
+      "removedMany": "보이지 않는 문자 {{count}}개를 제거했습니다({{kinds}}). 이런 문자에는 화면에 표시되지 않는 지시가 담길 수 있습니다.",
       "listSeparator": ", "
     }
   },
   "markdown": {
     "remoteImage": {
-      "load": "Load image",
-      "openInBrowser": "Open in browser",
-      "copied": "Copied URL",
-      "copyUrl": "Copy image URL"
+      "load": "이미지 불러오기",
+      "openInBrowser": "브라우저에서 열기",
+      "copied": "URL 복사됨",
+      "copyUrl": "이미지 URL 복사"
     }
   },
   "hosts": {
@@ -10032,5 +10231,27 @@
     "claudeUnrenderableContent": "Claude가 Synapse Lab에서 아직 표시할 수 없는 콘텐츠를 보냈습니다",
     "commandNotStarted": "명령이 아직 시작되지 않았습니다.",
     "piDialogTooLarge": "Pi가 너무 크거나 열 수 있는 대화상자 제한을 초과하는 대화상자를 요청해 Synapse Lab가 취소했습니다."
+  },
+  "workspaceRepos": {
+    "defaults": "프로젝트 기본값",
+    "load": "저장소를 불러올 수 없습니다. 생성 시 프로젝트 기본값이 사용됩니다.",
+    "retry": "다시 시도",
+    "title": "저장소",
+    "baseLabel": "기준",
+    "base": "{{repo}}의 기준 브랜치",
+    "default": "기본 브랜치"
+  },
+  "taskReview": {
+    "repos": "저장소",
+    "conflict": "충돌",
+    "new": "추적되지 않음",
+    "both": "스테이징 + 미스테이징",
+    "staged": "스테이징됨",
+    "modified": "스테이징 안 됨",
+    "noDiff": "텍스트 미리보기 없음",
+    "retry": "다시 시도",
+    "summary": "저장소 {{repos}} · 변경 사항 {{files}}",
+    "unavailable": "사용 가능한 체크아웃 없음",
+    "clean": "변경 없음"
   }
 }

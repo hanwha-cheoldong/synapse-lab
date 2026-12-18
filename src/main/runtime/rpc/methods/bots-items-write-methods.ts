@@ -9,6 +9,7 @@ import {
 } from '../../../../shared/rpc-contract/bots-items-params'
 
 import { botItemAskAdvice } from '../../../../shared/bots/bot-item-ask-advice'
+import { botItemAskNote } from './bots-items-ask-note'
 import {
   dispatchStarterBotId,
   linksOutsideLinkedChains
@@ -34,6 +35,7 @@ import { runtimeChatHost } from '../../../external-conversations/external-conver
 import { getStructuredAgentSessionHost } from '../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import { closingChatActsFor } from './bots-items-close-acts-for'
 import { checkBotItemCloseGuard } from './bots-items-close-guard'
+import { shouldSuppressSlackOriginAsk } from './orchestration/messaging/bot-turn-origin'
 import {
   parseWritableItemLink,
   resolveItem,
@@ -102,6 +104,23 @@ const SET = defineMethod({
     const chatQuestion = awaited
       ? { chatQuestion: { sessionId: writer.sessionId, itemId: awaited } }
       : {}
+    let suppressSlackOriginCard: true | undefined
+    if (status === 'needs_you' && (ask !== undefined || Boolean(comment?.trim()))) {
+      const slackOrigin = await store.itemSlackOrigin(item.uid)
+      if (
+        slackOrigin &&
+        writer.actor.chatId === item.chatId &&
+        (await shouldSuppressSlackOriginAsk(
+          context.runtime,
+          context.runtime.getOrchestrationDb(),
+          writer.sessionId,
+          writer.actor.chatId,
+          slackOrigin
+        ))
+      ) {
+        suppressSlackOriginCard = true
+      }
+    }
     const changes = {
       ...(closing ? { closedFor: await closingChatActsFor(context, writer, item.uid) } : {}),
       expectedVersion,
@@ -117,7 +136,8 @@ const SET = defineMethod({
       ask,
       images,
       ...asked,
-      ...chatQuestion
+      ...chatQuestion,
+      ...(suppressSlackOriginCard ? { suppressSlackOriginCard } : {})
     }
     const defined = Object.fromEntries(
       Object.entries(changes).filter(([, value]) => value !== undefined)
@@ -132,17 +152,7 @@ const SET = defineMethod({
     // A tip back to the bot when its ask may be hard to read; the ask is already posted as written.
     const advice =
       status === 'needs_you' && result.eventId !== null ? botItemAskAdvice({ comment, ask }) : null
-    const askNote =
-      status === 'needs_you' &&
-      result.eventId !== null &&
-      advice?.codes[0] !== 'prose_choices' &&
-      advice?.codes[0] !== 'no_question'
-        ? !ask
-          ? "Note: --status needs-you was set without --ask or --option. If you are asking your owner for a decision, re-run with --ask '<question?>' --option '<choice> | <detail>' [--recommended <n>] so quick-reply buttons appear."
-          : ask.questions.some((question) => question.options.length === 0)
-            ? "Note: --ask was set without --option. If your owner should choose from options, re-run with --option '<choice> | <detail>' [--recommended <n>] so quick-reply buttons appear."
-            : undefined
-        : undefined
+    const askNote = botItemAskNote(status === 'needs_you' && result.eventId !== null, advice, ask)
     return {
       ...result,
       ...(advice ? { advice } : {}),

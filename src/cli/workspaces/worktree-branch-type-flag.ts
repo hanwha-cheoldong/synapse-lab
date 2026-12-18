@@ -34,7 +34,13 @@ export function getBranchTypeFlag(
 }
 
 /** An older host drops the field silently, so refuse before anything is created. */
-export async function assertBranchTypeSupported(client: RuntimeClient): Promise<void> {
+export async function assertBranchTypeSupported(
+  client: RuntimeClient,
+  branchType: BranchWorkType | undefined
+): Promise<void> {
+  if (!branchType) {
+    return
+  }
   const status = await client.call<RuntimeStatus>('status.get')
   if (!status.result.capabilities?.includes(WORKTREE_CREATE_BRANCH_TYPE_RUNTIME_CAPABILITY)) {
     throw new RuntimeClientError(

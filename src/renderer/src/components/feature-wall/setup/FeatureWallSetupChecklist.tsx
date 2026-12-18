@@ -37,17 +37,15 @@ import { onboardingChatPermissionSetting } from '../../onboarding/use-onboarding
 import { savedYoloPermissions } from '../../onboarding/use-onboarding-yolo-permissions'
 import { applyAllAgentsPermission } from '../../../../../shared/agent-launch/permissions/tui-agent-permission-choice'
 import { NotificationStep } from '../../onboarding/NotificationStep'
-import { useAppStore } from '@/store/index'
+import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
-import {
-  getProviderRuntimeContextKey,
-  useProviderRuntimeSessionGeneration
-} from '@/runtime/hosts/observations/provider-runtime-context'
-import { recomputeOn } from '@/lib/recompute-on'
+import { useEnvironmentRuntimeContextKey } from '@/runtime/hosts/observations/provider-runtime-context'
+import { defaultScopeHost } from '@/runtime/hosts/selection/default-creation-host'
 import { useTranslate } from '@/i18n/use-translate'
 
 import { getLocalizedFeatureWallSetupChecklistCopy } from './feature-wall-setup-checklist-localized-copy'
 import { appStoreActions } from '@/store/actions'
+import type { SettingsHostScope } from '../../settings/host-scope/settings-host-scope'
 
 type FeatureWallSetupChecklistLayout = 'modal' | 'embedded'
 
@@ -59,6 +57,8 @@ type FeatureWallSetupChecklistProps = {
   onBrowserUseSkillInstalledChange: (installed: boolean) => void
   /** Modal keeps a compact rail; embedded (settings pane) gets more column breathing room. */
   layout?: FeatureWallSetupChecklistLayout
+  /** Settings > Setup guide passes the page header's Host menu scope; Getting started owns its own. */
+  hostScope?: SettingsHostScope
 }
 
 function SelectedStepAction(props: FeatureWallSetupChecklistProps): React.JSX.Element | null {
@@ -83,7 +83,7 @@ function SelectedStepAction(props: FeatureWallSetupChecklistProps): React.JSX.El
     return <BrowserAction done={activeDone} />
   }
   if (activeStep.id === 'task-sources') {
-    return <TaskSourcesAction />
+    return <TaskSourcesAction hostScope={props.hostScope} />
   }
   if (activeStep.id === 'agent-capabilities') {
     return (
@@ -131,10 +131,13 @@ function SelectedStepVisual(props: { stepId: FeatureWallSetupStepId }): React.JS
 }
 
 function DefaultAgentAction(): React.JSX.Element {
-  const settings = useAppStore((s) => s.settings)
+  const settings = useAppStoreKey('settings')
   const updateSettings = appStoreActions.updateSettings
-  const detectedAgentIds = useAppStore((s) => s.detectedAgentIds)
-  const isDetectingAgents = useAppStore((s) => s.isDetectingAgents || s.isRefreshingAgents)
+  const detectedAgentIds = useAppStoreKey('detectedAgentIds')
+  const isDetectingAgents = useAppStoreFields(
+    ['isDetectingAgents', 'isRefreshingAgents'],
+    (s) => s.isDetectingAgents || s.isRefreshingAgents
+  )
   const { chatAgents, chatDetected, refreshDetectedAgents } = useChatAgentDetection()
   const selectedAgent =
     settings?.defaultTuiAgent && settings.defaultTuiAgent !== 'blank'
@@ -190,7 +193,7 @@ function DefaultAgentAction(): React.JSX.Element {
 }
 
 function NotificationAction(): React.JSX.Element {
-  const settings = useAppStore((s) => s.settings)
+  const settings = useAppStoreKey('settings')
   const updateSettings = appStoreActions.updateSettings
   return (
     <div className="max-w-3xl">
@@ -199,14 +202,14 @@ function NotificationAction(): React.JSX.Element {
   )
 }
 
-function TaskSourcesAction(): React.JSX.Element {
+function TaskSourcesAction({ hostScope }: { hostScope?: SettingsHostScope }): React.JSX.Element {
   const refreshPreflightStatus = appStoreActions.refreshPreflightStatus
   const checkJiraConnection = appStoreActions.checkJiraConnection
   const checkLinearConnection = appStoreActions.checkLinearConnection
-  const settings = useAppStore((s) => s.settings)
-  const providerRuntimeSessionGeneration = useProviderRuntimeSessionGeneration()
-  const providerRuntimeContextKey = recomputeOn([providerRuntimeSessionGeneration], () =>
-    getProviderRuntimeContextKey(settings)
+  const settings = useAppStoreKey('settings')
+  const defaultHost = defaultScopeHost(settings)
+  const providerRuntimeContextKey = useEnvironmentRuntimeContextKey(
+    defaultHost.kind === 'environment' ? defaultHost.environmentId : null
   )
 
   useEffect(() => {
@@ -222,7 +225,7 @@ function TaskSourcesAction(): React.JSX.Element {
 
   return (
     <div className="space-y-5">
-      <ConnectIntegrationsList />
+      <ConnectIntegrationsList hostScope={hostScope} defaultHost={defaultHost} />
     </div>
   )
 }

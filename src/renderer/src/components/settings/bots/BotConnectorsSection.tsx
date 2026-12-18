@@ -123,7 +123,7 @@ function NoConnectors({ bot, onAdd }: { bot: Bot; onAdd: (() => void) | null }):
         {isSynapseCloudUiEnabled('botCloudConnectors')
           ? t(
               'bots.connectors.emptyNote',
-              'Let people reach {{name}} in Slack, GitHub and Linear, and let it work in your Google and other apps.',
+              'Reach {{name}} in Slack, GitHub and Linear. Connect Google and other apps it can use.',
               { name: bot.name }
             )
           : t(

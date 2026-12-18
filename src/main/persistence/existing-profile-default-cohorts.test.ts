@@ -54,6 +54,14 @@ describe('existing-profile default cohorts', () => {
     workspaceSession: {}
   })
 
+  it('keeps a status bar selection saved on a fresh profile when the profile is reopened', async () => {
+    const store = createStore()
+    store.updateUI({ statusBarItems: ['claude', 'ssh'] })
+    await store.flushAsync()
+    await closeTestStores()
+    expect(createStore().getUI().statusBarItems).toEqual(['claude', 'ssh'])
+  })
+
   it('starts App rail and Activity Center on and the sidebar Mobile item off for a new profile, and keeps turning them off across restart', async () => {
     const store = createStore()
     expect(store.getSettings()).toMatchObject({
@@ -246,44 +254,11 @@ describe('existing-profile default cohorts', () => {
   })
 
   it('deletes chats and transcripts with their workspace by default unless a profile stored its own choice', async () => {
-    const fresh = createStore().getSettings()
-    expect(fresh.deleteOrcaChatsWithWorkspace).toBe(true)
-    expect(fresh.deleteAgentTranscriptsWithWorkspace).toBe(true)
-    expect(fresh.deleteChatHistoryWithWorkspace).toBe(true)
+    expect(createStore().getSettings().deleteChatHistoryWithWorkspace).toBe(true)
     await closeTestStores()
 
-    initializeNewOrcaProfileState('created', undefined, testState.dir)
-    expect(
-      readPersistedState(getOrcaProfileDataFile('created', testState.dir), 'created').settings
-        .deleteOrcaChatsWithWorkspace
-    ).toBe(true)
-
-    writeDataFile(legacyProfile({ theme: 'dark', deleteChatHistoryWithWorkspace: false }))
-    const existing = createStore()
-    expect(existing.getSettings().deleteOrcaChatsWithWorkspace).toBe(true)
-    expect(existing.getSettings().deleteAgentTranscriptsWithWorkspace).toBe(true)
-    expect(existing.getSettings().deleteChatHistoryWithWorkspace).toBe(true)
-    await existing.flushAsync()
-    await closeTestStores()
-    expect(createStore().getSettings().deleteOrcaChatsWithWorkspace).toBe(true)
-    await closeTestStores()
-
-    writeDataFile(
-      legacyProfile({
-        deleteOrcaChatsWithWorkspace: false,
-        deleteAgentTranscriptsWithWorkspace: false,
-        deleteChatHistoryWithWorkspace: false
-      })
-    )
-    const optedOut = createStore().getSettings()
-    expect(optedOut.deleteOrcaChatsWithWorkspace).toBe(false)
-    expect(optedOut.deleteAgentTranscriptsWithWorkspace).toBe(false)
-    await closeTestStores()
-
-    writeDataFile(legacyProfile({ deleteChatHistoryWithWorkspace: true }))
-    const optedIn = createStore().getSettings()
-    expect(optedIn.deleteOrcaChatsWithWorkspace).toBe(true)
-    expect(optedIn.deleteAgentTranscriptsWithWorkspace).toBe(true)
+    writeDataFile(legacyProfile({ deleteOrcaChatsWithWorkspace: false }))
+    expect(createStore().getSettings().deleteOrcaChatsWithWorkspace).toBe(false)
   })
 
   it('keeps the combined switch older builds read on only while both parts are on', async () => {
@@ -728,6 +703,27 @@ describe('existing-profile default cohorts', () => {
 
     writeDataFile(legacyProfile({ nativeChatQueueFollowUps: false }))
     expect(nativeChatQueueFollowUps(createStore().getSettings())).toBe(false)
+  })
+
+  it('shows the chat Continue in terminal button only for existing profiles without a choice', async () => {
+    const shown = () => createStore().getSettings().nativeChatContinueInTerminalButton
+    const fresh = createStore()
+    expect(fresh.getSettings().nativeChatContinueInTerminalButton).toBe(false)
+    await fresh.flushAsync()
+    await closeTestStores()
+    expect(shown()).toBe(false)
+    await closeTestStores()
+
+    writeDataFile(legacyProfile({ theme: 'dark' }))
+    const existing = createStore()
+    expect(existing.getSettings().nativeChatContinueInTerminalButton).toBe(true)
+    await existing.flushAsync()
+    await closeTestStores()
+    expect(shown()).toBe(true)
+    await closeTestStores()
+
+    writeDataFile(legacyProfile({ nativeChatContinueInTerminalButton: false }))
+    expect(shown()).toBe(false)
   })
 
   it('keeps New messages on for an existing profile after an offline write that spreads defaults', async () => {

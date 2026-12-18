@@ -95,12 +95,9 @@ async function readManifestDir(
   installedPublisher?: string,
   installedContentHash?: string
 ): Promise<DiscoveredPlugin> {
-  let rawText: string
-  let manifestFileName: string = PLUGIN_MANIFEST_FILENAMES[0]
+  let manifestFile: Awaited<ReturnType<typeof readPluginManifestFile>>
   try {
-    const manifestFile = await readPluginManifestFile(rootDir)
-    rawText = manifestFile.text
-    manifestFileName = manifestFile.fileName
+    manifestFile = await readPluginManifestFile(rootDir)
   } catch (error) {
     return {
       rootDir,
@@ -113,11 +110,11 @@ async function readManifestDir(
   }
   let raw: unknown
   try {
-    raw = JSON.parse(rawText)
+    raw = JSON.parse(manifestFile.text)
   } catch (error) {
     return {
       rootDir,
-      error: `invalid JSON in ${manifestFileName}: ${error instanceof Error ? error.message : String(error)}`,
+      error: `invalid JSON in ${manifestFile.fileName}: ${error instanceof Error ? error.message : String(error)}`,
       isDev
     }
   }
@@ -273,6 +270,7 @@ export async function discoverPlugins(options: {
   devPluginPaths: readonly string[]
   hostVersion: string
   requiredPluginKeys?: readonly string[] | undefined
+  persistLockfileRecovery?: boolean
 }): Promise<DiscoveredPlugin[]> {
   const discovered: DiscoveredPlugin[] = []
   let entries: Dirent[] = []
@@ -290,7 +288,9 @@ export async function discoverPlugins(options: {
   )
   const requiredKeys = new Set(options.requiredPluginKeys ?? getRequiredTeamPlugins())
   if (requiredKeys.size > 0) {
-    const lock = await readPluginLockfile(options.pluginsDir)
+    const lock = await readPluginLockfile(options.pluginsDir, {
+      persistRecovery: options.persistLockfileRecovery
+    })
     for (const plugin of discovered) {
       if (!isInvalidDiscoveredPlugin(plugin) && requiredKeys.has(plugin.pluginKey)) {
         const entry = lock.plugins[plugin.pluginKey]

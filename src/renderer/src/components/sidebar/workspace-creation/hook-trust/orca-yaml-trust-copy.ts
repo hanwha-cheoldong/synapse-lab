@@ -1,6 +1,9 @@
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { OrcaHookTrustKind as ScriptKind } from '../../../../../../shared/workspace-setup/hooks/orca-hook-trust-entries'
+import { getScriptHeading } from './orca-yaml-script-heading'
+
+export { getScriptHeading }
 
 type SkippedSetupReviewCopy = {
   title: string
@@ -162,13 +165,14 @@ export function getTitle(
   }
 }
 
-// Templates embed the file the content came from, a <repo/> slot and a <folder/> slot filled by the component.
+// Templates embed the file the content came from, <repo/>, <host/> and <folder/> slots filled by the component.
 export function getDescription(
   kind: ScriptKind,
   previouslyApproved: boolean,
   fileName: string,
   t: Translate = translate,
-  sharedFolder = false
+  sharedFolder = false,
+  onHost = false
 ): string {
   const file = { fileName }
   if (kind === 'archive' && sharedFolder) {
@@ -229,6 +233,13 @@ export function getDescription(
   }
   switch (kind) {
     case 'setup':
+      if (onHost) {
+        return t(
+          'auto.components.sidebar.OrcaYamlTrustDialog.setupRunOnHostBody',
+          "This repository's <code>{{fileName}}</code> runs on <host/> when this workspace is created. Only run if you trust <repo/>.",
+          file
+        )
+      }
       return t(
         'auto.components.sidebar.OrcaYamlTrustDialog.setupRunBody',
         "This repository's <code>{{fileName}}</code> runs on your machine when this workspace is created. Only run if you trust <repo/>.",
@@ -250,12 +261,26 @@ export function getDescription(
         "This repository's <code>orca.yaml</code> defines commands that run on your machine. Only run if you trust <repo/>."
       )
     case 'archive':
+      if (onHost) {
+        return t(
+          'auto.components.sidebar.OrcaYamlTrustDialog.archiveRunOnHostBody',
+          "This repository's <code>{{fileName}}</code> runs on <host/> when this workspace is removed. Only run if you trust <repo/>.",
+          file
+        )
+      }
       return t(
         'auto.components.sidebar.OrcaYamlTrustDialog.archiveRunBody',
         "This repository's <code>{{fileName}}</code> runs on your machine when this workspace is removed. Only run if you trust <repo/>.",
         file
       )
     case 'issueCommand':
+      if (onHost) {
+        return t(
+          'auto.components.sidebar.OrcaYamlTrustDialog.issueCommandRunOnHostBody',
+          "This repository's <code>{{fileName}}</code> runs on <host/> when this workspace launches with a linked issue. Only run if you trust <repo/>.",
+          file
+        )
+      }
       return t(
         'auto.components.sidebar.OrcaYamlTrustDialog.issueCommandRunBody',
         "This repository's <code>{{fileName}}</code> runs on your machine when this workspace launches with a linked issue. Only run if you trust <repo/>.",
@@ -267,45 +292,5 @@ export function getDescription(
         "This repository's <code>{{fileName}}</code> runs on your machine before provisioning a VM. Only run if you trust <repo/>.",
         file
       )
-  }
-}
-
-export function getScriptHeading(
-  kind: ScriptKind,
-  previouslyApproved: boolean,
-  t: Translate = translate
-): string {
-  switch (kind) {
-    case 'setup':
-      return previouslyApproved
-        ? t('auto.components.sidebar.OrcaYamlTrustDialog.newSetupScript', 'New setup script')
-        : t('auto.components.sidebar.OrcaYamlTrustDialog.setupScript', 'Setup script')
-    case 'initialize':
-      return previouslyApproved
-        ? t(
-            'auto.components.sidebar.OrcaYamlTrustDialog.newInitializeScript',
-            'New initialize script'
-          )
-        : t('auto.components.sidebar.OrcaYamlTrustDialog.initializeScript', 'Initialize script')
-    case 'refresh':
-      return previouslyApproved
-        ? t('auto.components.sidebar.OrcaYamlTrustDialog.newRefreshScript', 'New refresh script')
-        : t('auto.components.sidebar.OrcaYamlTrustDialog.refreshScript', 'Refresh script')
-    case 'commands':
-      return previouslyApproved
-        ? t('auto.components.sidebar.OrcaYamlTrustDialog.newCommands', 'New project commands')
-        : t('auto.components.sidebar.OrcaYamlTrustDialog.commands', 'Project commands')
-    case 'archive':
-      return previouslyApproved
-        ? t('auto.components.sidebar.OrcaYamlTrustDialog.newArchiveScript', 'New archive script')
-        : t('auto.components.sidebar.OrcaYamlTrustDialog.archiveScript', 'Archive script')
-    case 'issueCommand':
-      return previouslyApproved
-        ? t('auto.components.sidebar.OrcaYamlTrustDialog.newIssueCommand', 'New issue command')
-        : t('auto.components.sidebar.OrcaYamlTrustDialog.issueCommand', 'Issue command')
-    case 'vmRecipe':
-      return previouslyApproved
-        ? t('auto.components.sidebar.OrcaYamlTrustDialog.newVmRecipe', 'New VM recipe')
-        : t('auto.components.sidebar.OrcaYamlTrustDialog.vmRecipe', 'VM recipe')
   }
 }

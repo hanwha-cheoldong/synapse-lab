@@ -394,6 +394,15 @@
     }
   },
   "chat": {
+    "botContext": {
+      "memory": "記憶已在此聊天之外被編輯",
+      "soul": "已套用更新後的靈魂"
+    },
+    "tidyUp": {
+      "tidiedMemory": "已整理記憶",
+      "changes_one": "{{count}} 項變更",
+      "changes_other": "{{count}} 項變更"
+    },
     "ask": {
       "send": "傳送",
       "notNow": "暫時不要",
@@ -491,7 +500,9 @@
       "photosAccessDenied": "請在「設定」中允許 Synapse Lab 加入照片",
       "imageTooLarge": "影像過大",
       "previousImage": "上一張圖片",
-      "nextImage": "下一張圖片"
+      "nextImage": "下一張圖片",
+      "imageLoading": "正在載入圖片",
+      "imageLoadFailed": "無法載入圖片"
     },
     "nativeChatProse": {
       "attachedImage": "附加的圖片",
@@ -507,7 +518,6 @@
       "durationSeconds": "{{seconds}} 秒",
       "edited": "編輯了",
       "editing": "正在編輯",
-      "exitCode": "結束碼 {{exitCode}}",
       "fetched": "取得了",
       "fetching": "正在取得",
       "listed": "列出了",
@@ -531,7 +541,8 @@
       "triedSearchWeb": "嘗試搜尋網頁",
       "task": "任務",
       "scheduling": "正在排程",
-      "scheduled": "已排程"
+      "scheduled": "已排程",
+      "opensDetails": "開啟詳情"
     },
     "nativeChatUserMessageFold": {
       "loadFailed": "重試載入完整訊息",
@@ -579,7 +590,8 @@
       "permissionOwnNextMessage": "{{agent}} 設定將從你的下一則訊息開始套用。停止目前回覆即可立即套用。",
       "codexModelRerouted": "Codex 已切換模型：{{from}} → {{to}}。",
       "verifyGoogleAccount": "驗證 Google 帳戶",
-      "googleVerificationHelp": "Google 驗證說明"
+      "googleVerificationHelp": "Google 驗證說明",
+      "harnessSwitched": "已從 {{from}} 切換為 {{to}}"
     },
     "ciResultLine": {
       "failingLead": "CI 失敗於",
@@ -601,7 +613,7 @@
       "explanation": "繼續後，代理程式會先檢查其上一步是否已完成。"
     },
     "restartNote": {
-      "continued": "Synapse Lab 在重新啟動後已請此代理程式繼續。你自己的提示詞未重新傳送。",
+      "continued": "Synapse Lab 在重新啟動後已請代理程式繼續。",
       "refused": "Synapse Lab 在重新啟動後無法繼續此聊天。請傳送訊息以繼續。",
       "unconfirmed": "Synapse Lab 在重新啟動後已請此代理程式繼續，但無法確認它是否照做。傳送其他訊息前，請先查看它的最新回覆。",
       "notConnected": "Synapse Lab 在重新啟動後無法重新連線到此聊天，因此未請代理程式繼續。"
@@ -735,9 +747,9 @@
       "noEffortLevels": "沒有可用的推理強度選項",
       "toggleOption": "切換{{value0}}",
       "ultra": "極致",
+      "persistent": "持續",
       "xhigh": "極高",
-      "xhighShort": "極高",
-      "persistent": "持續"
+      "xhighShort": "極高"
     },
     "sessionOptionPickers": {
       "dispatchUnconfirmed": "已傳送給代理程式 — 尚未確認",
@@ -752,7 +764,9 @@
       "permissionsLabel": "權限，{{value}}",
       "settingsLocked": "本回合結束後即可變更模型設定。",
       "workingAnnouncement": "代理程式正在執行。本回合結束後即可變更模型設定。",
-      "title": "聊天選項"
+      "title": "聊天選項",
+      "agent": "代理",
+      "agentLabel": "代理，{{value}}"
     },
     "sessionOptionRows": {
       "defaultMarker": "預設",
@@ -1402,7 +1416,9 @@
     },
     "eventRow": {
       "running": "執行中",
-      "failed": "失敗"
+      "failed": "失敗",
+      "failedValue": "失敗",
+      "doneValue": "完成"
     },
     "workerApproval": {
       "allowFor": "要允許 {{worker}} 使用 {{tool}} 嗎？",
@@ -1436,13 +1452,17 @@
     "pairedServerAsk": {
       "title": "{{from}} 想傳訊息給這台電腦上的 {{to}}",
       "once": "允許一次",
+      "alwaysAllow": "一律允許",
       "always": "一律允許 {{server}}",
       "deny": "拒絕",
       "thisServer": "此伺服器",
       "onThisServer": "此伺服器",
       "serverAccess": "允許 {{server}} 上的代理傳送訊息給這裡的CoBot嗎？",
-      "notNow": "稍後再說",
-      "alwaysAllow": "一律允許"
+      "notNow": "稍後再說"
+    },
+    "tidyUpOff": {
+      "turnedOff_one": "整理已關閉：最近 {{count}} 次整理失敗。{{error}}",
+      "turnedOff_other": "整理已關閉：最近 {{count}} 次整理失敗。{{error}}"
     },
     "mcp": {
       "status": {
@@ -1502,19 +1522,6 @@
       "needsNewerOrca": "請更新 {{host}} 上的 Synapse Lab，才能在此管理 MCP 伺服器。",
       "pasteHintCopyLink": "瀏覽器無法自動開啟。請點選「複製連結」，在瀏覽器中開啟，然後將最終網址貼回這裡。"
     },
-    "botContext": {
-      "memory": "記憶已在此聊天之外被編輯",
-      "soul": "已套用更新後的靈魂"
-    },
-    "tidyUp": {
-      "tidiedMemory": "已整理記憶",
-      "changes_one": "{{count}} 項變更",
-      "changes_other": "{{count}} 項變更"
-    },
-    "tidyUpOff": {
-      "turnedOff_one": "整理已關閉：最近 {{count}} 次整理失敗。{{error}}",
-      "turnedOff_other": "整理已關閉：最近 {{count}} 次整理失敗。{{error}}"
-    },
     "lookAroundOff": {
       "turnedOff_one": "已關閉「四處檢視」：最近 {{count}} 次檢視皆失敗。請在「設定」中重新開啟。",
       "turnedOff_other": "已關閉「四處檢視」：最近 {{count}} 次檢視皆失敗。請在「設定」中重新開啟。"
@@ -1531,7 +1538,8 @@
       "openOnComputer": "手機無法預覽此檔案類型。請在電腦上開啟 {{name}}。",
       "hostUpdateFeature": "預覽附件需要更新的版本。",
       "loading": "正在載入附件…",
-      "markdownTruncated": "顯示前 {{loaded}} / {{total}}。點選「原始碼」以檢視其餘內容。"
+      "markdownTruncated": "顯示前 {{loaded}} / {{total}}。點選「原始碼」以檢視其餘內容。",
+      "changed": "附件在載入期間已變更。"
     },
     "agentSession": {
       "launchFailed": "無法開啟 {{agent}} 聊天。",
@@ -1579,6 +1587,57 @@
       "runCommandTitle": "要執行命令嗎？",
       "approveActionTitle": "要核准此動作嗎？",
       "allowToolCallTitle": "要允許此工具呼叫嗎？"
+    },
+    "harnessSwitch": {
+      "pendingNextTurn": "下一則訊息將使用 {{agent}}",
+      "queuedMessageSwitchesTo": "佇列中的訊息會切換至 {{agent}}",
+      "currentAgent": "目前",
+      "pillLabelWithModel": "下一則訊息將切換至 {{agent}}，{{model}}",
+      "hostOutdated": "需要更新 {{host}} 上的 Synapse Lab 才能切換",
+      "hostUnsupported": "{{host}} 目前尚無法切換代理程式",
+      "serverUnsupported": "此伺服器目前尚無法切換代理程式",
+      "hostUnreachable": "無法連線至 {{host}}",
+      "loadFailed": "無法載入代理"
+    },
+    "turnSummary": {
+      "fileEdited": "已編輯 1 個檔案",
+      "filesEdited": "已編輯 {{value0}} 個檔案",
+      "fileRead": "已讀取 1 個檔案",
+      "filesRead": "已讀取 {{value0}} 個檔案",
+      "search": "1 次搜尋",
+      "searches": "{{value0}} 次搜尋",
+      "folderListed": "已列出 1 個資料夾",
+      "foldersListed": "已列出 {{value0}} 個資料夾",
+      "command": "1 個命令",
+      "commands": "{{value0}} 個命令",
+      "webSearch": "1 次網路搜尋",
+      "webSearches": "{{value0}} 次網路搜尋",
+      "browserStep": "1 步瀏覽器操作",
+      "browserSteps": "{{value0}} 步瀏覽器操作",
+      "integrationCall": "1 次整合呼叫",
+      "integrationCalls": "{{value0}} 次整合呼叫",
+      "agent": "1 個代理程式",
+      "agents": "{{value0}} 個代理程式",
+      "planUpdated": "已更新計畫",
+      "tool": "1 個工具",
+      "tools": "{{value0}} 個工具",
+      "failed": "{{value0}} 項失敗"
+    },
+    "toolSheet": {
+      "failed": "失敗",
+      "done": "已完成",
+      "stopped": "已停止",
+      "exitCode": "結束碼 {{value0}}",
+      "copyFailed": "複製失敗",
+      "copyCommand": "複製命令",
+      "copyOutput": "複製輸出",
+      "command": "命令",
+      "output": "輸出",
+      "openFile": "開啟檔案",
+      "copyAnswer": "複製回答",
+      "headOnly": "僅顯示開頭部分。重新開啟以載入其餘內容。",
+      "asked": "要求",
+      "answer": "回答"
     }
   },
   "common": {
@@ -1632,7 +1691,8 @@
     },
     "agentSpinner": {
       "monitoring": "監控背景任務",
-      "unconfirmed": "無法確認"
+      "unconfirmed": "無法確認",
+      "sleeping": "休眠中"
     },
     "agentStateDot": {
       "monitoring": "監控背景任務",
@@ -2123,6 +2183,23 @@
       "viewedFile": "{{path}} 已檢視"
     },
     "native-chat": {
+      "botFold": {
+        "count": "{{count}} 則更新",
+        "memoryUpdated": "記憶已更新",
+        "toolAdded": "已新增工具",
+        "importDone": "匯入完成",
+        "ran": "已執行",
+        "automationCreated": "已建立自動化",
+        "automationUpdated": "已更新自動化",
+        "waitOver": "等待結束"
+      },
+      "botRequest": {
+        "asked": "已詢問",
+        "handedTo": "已交給"
+      },
+      "clientAsk": {
+        "pairedComputer": "已配對的電腦"
+      },
       "turnDiff": {
         "changed_one": "{{count}} 個已變更的檔案",
         "changed_other": "{{count}} 個已變更的檔案",
@@ -2155,7 +2232,13 @@
         "clearDescription": "清除對話上下文",
         "mcpSkillConnecting": "連線中…就緒後將會顯示其技能。",
         "mcpSkillNeedsSignIn": "需要登入。請從 /mcp 登入以使用其技能。",
-        "mcpSkillSignInNotShared": "聊天無法檢查此伺服器的技能：其登入狀態由 Claude Code 保管。"
+        "mcpSkillSignInNotShared": "聊天無法檢查此伺服器的技能：其登入狀態由 Claude Code 保管。",
+        "commands": "命令",
+        "skills": "技能",
+        "agents": "代理程式",
+        "recent": "最近",
+        "bots": "機器人",
+        "files": "檔案"
       },
       "goal": {
         "sentAsGoal": "作為目標傳送"
@@ -2186,15 +2269,23 @@
         "commandDescription": "從最新回覆建立此聊天的分支"
       },
       "usage": {
-        "description": "顯示此聊天所用 Codex 帳戶的用量",
+        "description": "顯示此聊天的帳戶和用量",
         "sharedAccount": "目前共用的帳戶",
-        "failed": "無法載入 Codex 用量。請再試一次。",
+        "failed": "無法載入 {{provider}} 用量。",
         "codexVersion": "此版本的 Codex 不會回報用量。請更新 Codex。",
         "apiKeyAuth": "使用 API 金鑰時無法查看 Codex 用量。請使用 ChatGPT 帳戶登入 Codex 以查看用量。",
-        "title": "Codex 用量",
-        "loading": "正在載入 Codex 用量…",
+        "title": "{{provider}} 用量",
+        "loading": "正在載入 {{provider}} 用量…",
         "account": "此聊天使用的帳戶",
-        "retry": "重試"
+        "retry": "再試一次",
+        "noQuota": "無法取得此帳戶的配額。",
+        "claudeAccount": "Claude 帳戶",
+        "googleAccount": "已儲存的 Google 帳戶",
+        "customAuth": "API 金鑰或自訂端點",
+        "geminiKey": "Gemini API 金鑰",
+        "signedOut": "未登入",
+        "unknown": "帳戶無法使用",
+        "payPerUse": "按用量付費"
       },
       "workerDock": {
         "coordinator": "等待協調者",
@@ -2217,26 +2308,38 @@
       "slackMirror": {
         "retry": "重試",
         "switch": "將此聊天張貼到 Slack",
-        "delete": "從 Slack 刪除"
+        "delete": "從 Slack 刪除",
+        "channel": "同時張貼到 {{channel}} 討論串",
+        "detailChannel": "你的訊息與 {{bot}} 的回覆。{{channel}} 中的所有人都看得到。工具呼叫與工作者會留在 Synapse Lab 中。",
+        "detailExternal": "你的訊息與 {{bot}} 的回覆。{{channel}} 中的所有人都看得到，包括你工作區以外的人。工具呼叫與工作者會留在 Synapse Lab 中。",
+        "detailFallback": "以 {{bot}} 的身分並附上你的名字張貼。請在 Slack 中更新，才能以你的名字張貼。",
+        "detailOwnDm": "你的訊息與 {{bot}} 的回覆。只有你看得到此私訊。工具呼叫與工作者會留在 Synapse Lab 中。",
+        "detailRemoved": "{{bot}} 已從頻道中移除。",
+        "detailRemovedFrom": "{{bot}} 已從 {{channel}} 中移除。",
+        "detailSomeonesDm": "你的訊息與 {{bot}} 的回覆。此私訊中的對方會看到。工具呼叫與工作者會留在 Synapse Lab 中。",
+        "detailTheirDm": "你的訊息與 {{bot}} 的回覆。{{name}} 會在自己的私訊中看到。工具呼叫與工作者會留在 Synapse Lab 中。",
+        "detailThread": "你的訊息與 {{bot}} 的回覆。頻道中的所有人都看得到。工具呼叫與工作者會留在 Synapse Lab 中。",
+        "detailUnavailable": "此 Slack 討論串已被刪除，或其頻道已封存。",
+        "failed": "未張貼到 Slack",
+        "failedEmpty": "未張貼到 Slack · 沒有可張貼的內容",
+        "failedFile": "未張貼到 Slack · 檔案過大",
+        "failedTooLong": "未張貼到 Slack · 訊息過長",
+        "headingChannel": "{{channel}} 中的 Slack 討論串",
+        "headingDm": "Slack 私訊",
+        "headingThread": "Slack 討論串",
+        "off": "僅限 Synapse Lab",
+        "offNotInChannel": "僅限 Synapse Lab · 不在頻道中",
+        "offUnavailable": "僅限 Synapse Lab · 討論串無法使用",
+        "ownDm": "同時張貼到你與 {{bot}} 的私訊",
+        "posting": "正在張貼到 Slack…",
+        "shortChannel": "{{channel}} 討論串",
+        "shortDm": "Slack 私訊",
+        "shortThread": "Slack 討論串",
+        "someonesDm": "同時張貼到與 {{bot}} 的私訊",
+        "theirDm": "同時張貼到 {{name}} 與 {{bot}} 的私訊",
+        "thread": "同時張貼到 Slack 討論串"
       },
       "dismissDeliveryNotice": "關閉",
-      "botFold": {
-        "count": "{{count}} 則更新",
-        "memoryUpdated": "記憶已更新",
-        "toolAdded": "已新增工具",
-        "importDone": "匯入完成",
-        "ran": "已執行",
-        "automationCreated": "已建立自動化",
-        "automationUpdated": "已更新自動化",
-        "waitOver": "等待結束"
-      },
-      "botRequest": {
-        "asked": "已詢問",
-        "handedTo": "已交給"
-      },
-      "clientAsk": {
-        "pairedComputer": "已配對的電腦"
-      },
       "slashCommandDescriptions": {
         "compactContext": "壓縮對話上下文",
         "effort": "選擇推理強度",
@@ -2244,12 +2347,22 @@
         "model": "選擇模型",
         "newChat": "開始新聊天",
         "planSwitch": "切換至計畫模式",
-        "buildSwitch": "切換至建置模式"
+        "buildSwitch": "切換至建置模式",
+        "antigravityBoost": "呼叫 Boost 多代理程式編排器處理複雜任務",
+        "antigravityBrowser": "呼叫瀏覽器代理程式執行網頁任務",
+        "antigravityCompact": "立即壓縮對話（摘要歷史記錄以釋放上下文視窗）",
+        "antigravityGoal": "持續執行直至指定目標完全達成",
+        "antigravityGrillMe": "透過提問與我確認計畫",
+        "antigravityLearn": "回顧近期的成功或修正以整理成可重複使用的技能或規則",
+        "antigravityPlan": "執行任務前先仔細規劃",
+        "antigravitySchedule": "依定期排程或一次性計時器執行指令",
+        "antigravityTeamwork": "呼叫多代理程式團隊自主處理大型專案",
+        "antigravityUsage": "顯示工作階段 token 用量與帳戶配額"
       },
       "steer": {
         "notAnswered": "尚未回覆",
         "notAnsweredStop": "停止前未回覆",
-        "unread": "引導 · 等待讀取"
+        "unread": "等待讀取"
       },
       "duration": {
         "seconds": "{{seconds}} 秒",
@@ -2272,6 +2385,15 @@
         "role": {
           "generalPurpose": "一般用途"
         }
+      },
+      "botContext": {
+        "soul": "已套用更新後的靈魂",
+        "memory": "記憶已在此聊天之外被編輯"
+      },
+      "tidyUp": {
+        "changes_one": "{{count}} 項變更",
+        "changes_other": "{{count}} 項變更",
+        "tidiedMemory": "已整理記憶"
       }
     },
     "hostOfflineBanner": {
@@ -2551,6 +2673,7 @@
     "setup": {
       "alreadyActive": "電腦或另一支手機正在使用聽寫功能。請更新電腦上的 Synapse Lab，以便在多台裝置上同時聽寫。",
       "cloudModelNeedsKey": "需要 OpenAI 金鑰",
+      "openAiCompatibleLabel": "OpenAI 相容",
       "inUseNeedsUpdate": "另一台裝置已在使用聽寫功能。若要在兩台裝置上都能聽寫，{{update}}。",
       "deleteFailed": "無法刪除模型",
       "desktopUpdateRequired": "請更新已配對電腦上的 Synapse Lab 桌面版，以使用行動版語音設定。",
@@ -2562,7 +2685,6 @@
       "sessionLimit": "這台電腦上正在聽寫的裝置過多。請等其中一台結束後再試。",
       "sessionLost": "聽寫功能與電腦的連線已中斷。請再試一次。",
       "updateFailed": "無法更新聽寫設定",
-      "openAiCompatibleLabel": "OpenAI 相容",
       "connectionTooSlow": "連線速度過慢，無法進行語音聽寫。請在連線改善後重試。"
     },
     "controls": {
@@ -2717,7 +2839,8 @@
       "loading": "正在載入媒體…",
       "needsNewerOrca": "預覽媒體需要更新的版本。",
       "updateRequired": "請更新 Synapse Lab Mobile 以播放此工作區中的媒體",
-      "unsupportedCodec": "無法播放此媒體檔案。此裝置可能不支援檔案使用的編解碼器。"
+      "unsupportedCodec": "無法播放此媒體檔案。此裝置可能不支援檔案使用的編解碼器。",
+      "changed": "檔案在下載期間已變更。請重試預覽"
     },
     "fileMutationOwnership": {
       "sshOwnerChanged": "無法驗證 SSH 連線。請重新連線至主機後再試一次。"
@@ -2895,6 +3018,7 @@
     },
     "activeAgents": {
       "heading": "進行中",
+      "nothingRunning": "沒有正在執行的項目",
       "seeAll": "查看所有代理程式"
     },
     "bots": {
@@ -2966,7 +3090,8 @@
       "couldNotSave": "無法儲存這台電腦的資料。",
       "save": "儲存",
       "removeComputer": "移除電腦",
-      "updateStepsDesktop": "請在電腦上開啟 Synapse Lab 並檢查更新。"
+      "updateStepsDesktop": "請在電腦上開啟 Synapse Lab 並檢查更新。",
+      "updateStepsServerOld": "此伺服器使用的是較舊版本，不支援跨機器更新。請在伺服器本機更新一次，之後即可從這裡更新。"
     },
     "updates": {
       "cliFailedTitle": "{{product}} 更新失敗",
@@ -3004,7 +3129,9 @@
       "failedGeneric": "更新在完成前已停止。",
       "failedManual": "這台電腦必須手動更新。",
       "failedPolicy": "你的更新政策不允許此更新。",
+      "failedServerPolicy": "此伺服器管理員的原則不允許這次更新。",
       "failedVersionMismatch": "已下載的更新在安裝前有所變更。請先重新檢查再重試。",
+      "failedRuntimeChanged": "Synapse Lab 自上次檢查以來已重新啟動。請先重新檢查再重試。",
       "failedGone": "電腦已不再提供此更新。",
       "failedDownload": "下載已中斷。",
       "failedTimeout": "電腦已停止回報更新狀態。",
@@ -3024,8 +3151,6 @@
       "updateAnywayCounted": "此主機上有終端機正在執行。更新期間會持續執行，Synapse Lab 伺服器重新啟動後，終端機窗格會重新連線。",
       "serverUpdatedTo": "{{server}} 已更新至 {{version}}",
       "updateComputerFirst": "請先更新 {{computer}}",
-      "failedServerPolicy": "此伺服器管理員的原則不允許這次更新。",
-      "failedRuntimeChanged": "Synapse Lab 自上次檢查以來已重新啟動。請先重新檢查再重試。",
       "terminals_one": "{{count}} 個終端機",
       "updateInstructions": "更新說明：",
       "failure": {
@@ -3871,6 +3996,8 @@
       "agentCommandFailed": "{{agent}} 在「設定 → 代理程式」中的命令未能啟動 {{agent}}：{{detail}}。請修改或重設。",
       "antigravityAccountTypeUnsupported": "Antigravity 不支援所選的帳戶類型。請更新 Antigravity，或在「設定」中變更帳戶類型。",
       "antigravityCloudProjectMissing": "Google Agent Platform 需要 Google Cloud 專案。請執行 `gcloud config set project <id>`，或在「設定」中輸入專案。",
+      "antigravityApiKeyUnreadable": "無法在這台電腦上讀取為 Antigravity 儲存的 Gemini API 金鑰。請在「設定 → 帳戶 → Antigravity」中重新儲存。",
+      "antigravityApiKeyMissing": "尚未為 Antigravity 儲存 Gemini API 金鑰，也未設定 GEMINI_API_KEY。請在「設定 → 帳戶 → Antigravity」中新增金鑰。",
       "agentCommandNotSignedIn": "請在執行此聊天的電腦上使用 `{{loginCommand}}` 登入 {{agent}}。",
       "agentNotSignedIn": "請登入 {{agent}}。",
       "agentStarting": "代理程式仍在啟動。",
@@ -3952,6 +4079,7 @@
       "notSignedIn": "{{agent}} 尚未登入。",
       "previousExitUnverifiable": "無法停止之前的 {{agent}}。",
       "sessionBackendChanged": "Antigravity 現在的登入方式不同，因此此聊天會在包含先前訊息的新對話中繼續。",
+      "sessionReplacedForMcpServers": "此聊天儲存的對話可能使用了過時的 MCP 伺服器設定，因此聊天會在新對話中繼續，並保留先前的訊息。",
       "sessionRestoredWithHistory": "{{agent}} 無法重新開啟先前的工作階段，因此此聊天會在包含先前訊息的新對話中繼續。",
       "providerExitedAnswer": "{{agent}} 已停止，因此你的回答未傳送。傳送訊息以繼續。",
       "providerExitedRejection": "{{agent}} 在傳送此訊息前已停止。",
@@ -4004,8 +4132,6 @@
       "waitForStart": "請等待代理程式完成啟動。",
       "writeFailed": "Synapse Lab 無法將此訊息交給代理程式，因此訊息未傳送。",
       "pluginInputRequired": "{{agent}} 已停止，因為「{{plugin}}」外掛正在終端機窗格中等待輸入。請在聊天工作階段中停用此外掛，或在 {{agent}} 終端機中執行任務。",
-      "antigravityApiKeyUnreadable": "無法在這台電腦上讀取為 Antigravity 儲存的 Gemini API 金鑰。請在「設定 → 帳戶 → Antigravity」中重新儲存。",
-      "antigravityApiKeyMissing": "尚未為 Antigravity 儲存 Gemini API 金鑰，也未設定 GEMINI_API_KEY。請在「設定 → 帳戶 → Antigravity」中新增金鑰。",
       "agentSwitchUnavailable": "執行此聊天的電腦無法使用 {{targetAgent}}，因此聊天會維持使用 {{agent}}。請在該電腦安裝 {{targetAgent}} 或選擇其他代理程式。",
       "agentSwitchNoAccount": "無法切換至 {{targetAgent}}：此處尚未登入。請登入 {{targetAgent}} 後重新傳送此訊息。此聊天仍使用 {{agent}}。",
       "agentSwitchDropsApprovals": "{{targetAgent}} 無法在執行前請求核准，因此此聊天在需要核准時會維持使用 {{agent}}。",
@@ -4013,7 +4139,8 @@
       "mcpServerFailed": "{{server}} MCP 伺服器連線失敗。請重新連線或將其移除。",
       "codexSystemHomeMissing": "此聊天嘗試啟動時，找不到 Codex 的「系統預設」資料夾。請在執行此聊天的電腦上，開啟與此聊天使用相同 HOME 的終端機，並使用此聊天所用且受支援的 Codex 執行 `cd \"$HOME\" && env -u CODEX_HOME -u CODEX_SQLITE_HOME codex app-server`。待 Codex 建立 ~/.codex 後，停止該指令，再重試此聊天。",
       "conversationOpenElsewhere": "另一個 Codex 視窗、終端機或聊天已開啟此對話。請先在該處關閉，然後再試一次。",
-      "permissionCheckUnavailable": "{{agent}} 無法檢查工具權限。部分操作未執行。你可以繼續在此聊天中對話。"
+      "permissionCheckUnavailable": "{{agent}} 無法檢查工具權限。部分操作未執行。你可以繼續在此聊天中對話。",
+      "antigravityAuthUnreachable": "Antigravity 無法連線至 Google 以驗證你的登入狀態。"
     },
     "fileReader": {
       "copyReviewNotes": "複製審查備註",
@@ -4123,6 +4250,7 @@
       "showMoreHint": "顯示完整訊息"
     },
     "queuedMessageCardRow": {
+      "automation": "自動化",
       "images_one": "{{count}} 張圖片",
       "images_other": "{{count}} 張圖片",
       "moreActions": "更多操作",
@@ -4132,7 +4260,6 @@
       "interrupt": "中斷並傳送",
       "interruptHint": "停止代理程式目前的回合，並立即傳送這則訊息",
       "sendNow": "立即傳送",
-      "automation": "自動化",
       "switchesTo": "會切換至 {{agent}}"
     },
     "queuedMessageComposer": {
@@ -4208,6 +4335,7 @@
       "chat": "聊天",
       "cli": "CLI",
       "cliOnly": "僅限 CLI",
+      "chatOnly": "僅限聊天",
       "saveChangesTo": "要儲存對 {{name}} 的變更嗎？",
       "saveChangesToNotes": "要儲存對 {{count}} 則筆記的變更嗎？",
       "editsOnPhone": "你的編輯內容只存在這支手機上。",
@@ -4519,11 +4647,11 @@
       "waitForWorkerTask": "請在該任務結束後再試一次。"
     },
     "workerAutoClose": {
-      "keepOpen": "保持開啟",
-      "running": "完成後2分鐘關閉",
-      "finished": "{{countdown}}後關閉",
       "badge": "工作者",
-      "badgeTooltip": "編排工作者"
+      "badgeTooltip": "編排工作者",
+      "keepOpen": "保持開啟",
+      "running": "完成後 2 分鐘關閉",
+      "finished": "{{countdown}} 後關閉"
     },
     "terminalLayoutSheet": {
       "title": "終端機版面配置",
@@ -4793,7 +4921,12 @@
         "light": "淺色",
         "system": "系統"
       },
-      "title": "外觀"
+      "title": "外觀",
+      "files": {
+        "compactFolders": "合併顯示資料夾",
+        "heading": "檔案",
+        "compactFoldersDescription": "將巢狀資料夾顯示在同一列，例如 src/main/kotlin。"
+      }
     },
     "browserSettingsScreen": {
       "askEachTime": "每次詢問",
@@ -4817,6 +4950,13 @@
       "terminal": "終端機",
       "troubleshooting": "疑難排解",
       "voice": "語音"
+    },
+    "defaultAgentView": {
+      "title": "代理程式預設檢視",
+      "chat": "聊天介面",
+      "tui": "TUI",
+      "chatDescription": "閱讀排版清晰的訊息和程式碼。",
+      "tuiDescription": "在終端機中操控代理程式。"
     },
     "menuScreen": {
       "privacyPolicy": "隱私權政策",
@@ -4950,7 +5090,26 @@
         "yesterday": "昨天",
         "undoAction": "復原",
         "nothingToUndo": "沒有可復原的內容：這幾行的內容後來又變更了。",
-        "empty": "還沒有更改。"
+        "empty": "還沒有更改。",
+        "aChat": "一則聊天",
+        "added": "已新增：{{fact}}",
+        "addedMany": "已新增 {{count}} 行",
+        "bot": "忘記 · 來自 {{chat}}",
+        "changedMany": "已變更 {{count}} 行",
+        "chat": "聊天「{{title}}」",
+        "chatFrom": "{{chat}} · 來自 {{source}}",
+        "edited": "已編輯：{{fact}}",
+        "forgot": "已忘記：{{fact}}",
+        "forgotMany": "已忘記 {{count}} 行",
+        "kept": "Synapse Lab · {{chat}} 已覆寫",
+        "keptMany": "保留了其他聊天覆寫的 {{count}} 行",
+        "keptOne": "保留了另一個聊天覆寫的一行",
+        "owner": "你，在設定中",
+        "secret": "{{author}} · 無法復原：其中包含機密",
+        "tidied_other": "已整理 {{count}} 行",
+        "tidied_one": "已整理 {{count}} 行",
+        "tidyUp": "整理 · 復原會還原它對 MEMORY.md 的所有變更",
+        "undo": "復原"
       },
       "githubStatus": {
         "notInstalled": "未安裝 Synapse Lab",
@@ -4965,13 +5124,6 @@
       "bots": "機器人",
       "title": "共用連結",
       "description": "你發布的連結。"
-    },
-    "defaultAgentView": {
-      "title": "代理程式預設檢視",
-      "chat": "聊天介面",
-      "tui": "TUI",
-      "chatDescription": "閱讀排版清晰的訊息和程式碼。",
-      "tuiDescription": "在終端機中操控代理程式。"
     }
   },
   "sourceControl": {
@@ -6346,6 +6498,10 @@
       "update": "Synapse Lab 需要 iOS {{version}} 以上版本。請在「設定」>「一般」>「軟體更新」中更新。",
       "cannotUpdate": "Synapse Lab 需要 iOS {{version}} 以上版本，但此裝置無法安裝。",
       "noUpdateOffered": "如果沒有顯示可用的更新，Synapse Lab 將無法在此裝置上執行。"
+    },
+    "shellTooOld": {
+      "title": "更新 Synapse Lab 以開啟此工作區",
+      "body": "此版本的應用程式無法開啟它下載的工作區。"
     }
   },
   "workspace": {
@@ -6362,6 +6518,13 @@
     }
   },
   "worktree": {
+    "desktopWslHostNotice": {
+      "yourComputer": "你的電腦",
+      "distroHost": "WSL 發行版 {{distro}}",
+      "stopped": "發行版已停止，無法使用 {{host}} 上的專案。請在 {{computer}} 上開啟 Synapse Lab 並啟動該發行版。",
+      "updateNeeded": "Synapse Lab 伺服器需要更新，無法使用 {{host}} 上的專案。請在 {{computer}} 上開啟 Synapse Lab 並更新伺服器。",
+      "notConnected": "{{computer}} 尚未連線到主機，無法使用 {{host}} 上的專案。請在 {{computer}} 上開啟 Synapse Lab 並連線。"
+    },
     "agentRowDisplay": {
       "blocked": "已阻塞",
       "days_one": "{{count}} 天",
@@ -6409,13 +6572,6 @@
       "inProgress": "進行中",
       "inReview": "審查中",
       "done": "已完成"
-    },
-    "desktopWslHostNotice": {
-      "yourComputer": "你的電腦",
-      "distroHost": "WSL 發行版 {{distro}}",
-      "stopped": "發行版已停止，無法使用 {{host}} 上的專案。請在 {{computer}} 上開啟 Synapse Lab 並啟動該發行版。",
-      "updateNeeded": "Synapse Lab 伺服器需要更新，無法使用 {{host}} 上的專案。請在 {{computer}} 上開啟 Synapse Lab 並更新伺服器。",
-      "notConnected": "{{computer}} 尚未連線到主機，無法使用 {{host}} 上的專案。請在 {{computer}} 上開啟 Synapse Lab 並連線。"
     }
   },
   "mobileWebShell": {
@@ -6575,6 +6731,7 @@
       "copyRunId": "複製執行 ID",
       "copyFailed": "無法複製",
       "searchRuns": "搜尋執行記錄",
+      "searchAutomations": "搜尋自動化",
       "filter": "篩選",
       "filterActive": "篩選，已套用 {{count}} 項",
       "reset": "重設",
@@ -6582,7 +6739,6 @@
       "noMatchingRuns": "沒有符合的執行",
       "needsNewerOrca": "需要更新才能在這裡執行自動化",
       "agentVerificationNeedsNewerOrca": "檢查此專案的代理程式需要更新的版本。",
-      "searchAutomations": "搜尋自動化",
       "once": "一次",
       "catchUpHours_one": "{{count}} 小時內",
       "catchUpMinutes_one": "{{count}} 分鐘內"
@@ -6630,19 +6786,19 @@
         "unsupported": "所選自動化主機不支援此專案。"
       },
       "wslDistroStopped": "WSL 發行版 {{distro}} 已停止，因此這次排程執行沒有啟動它。請啟動該發行版或使用「立即執行」；它執行期間，之後的排程會照常進行。",
+      "wslBridgeOffline": "從 Windows 開啟的 {{distro}} 專案已離線。請將它們移到 {{distro}} 主機，或從 Synapse Lab 中移除。",
       "botsOff": "設定中已關閉CoBot，因此 Synapse Lab 略過了這次執行。",
       "botsOffByTeam": "你的團隊已關閉CoBot，因此 Synapse Lab 略過了這次執行。",
       "botMissing": "執行這個自動化的CoBot已不存在。",
       "botFolderMissing": "CoBot的資料夾已無法使用。",
       "botPaused": "{{bot}} 已暫停，因此 Synapse Lab 略過了這次執行。",
       "earlierRunQueued": "先前的排程執行仍在等待啟動，因此 Synapse Lab 略過了這次執行。",
+      "sessionBusy": "工作階段忙碌中",
       "precheckDidNotExit": "預檢未在 {{seconds}} 秒內結束。",
       "newWorkspaceDidNotStart": "新工作區及其代理程式未在 {{seconds}} 秒內啟動。",
       "chatDidNotTakeRun": "代理程式的聊天未在 {{seconds}} 秒內接收此執行。",
       "terminalDidNotStart": "代理程式的終端機未在 {{seconds}} 秒內啟動。",
       "runCancelled": "在 Synapse Lab 確認其完成之前已取消。",
-      "wslBridgeOffline": "從 Windows 開啟的 {{distro}} 專案已離線。請將它們移到 {{distro}} 主機，或從 Synapse Lab 中移除。",
-      "sessionBusy": "工作階段忙碌中",
       "agentDidNotReceiveQueuedPrompt": "{{agent}} 未收到這則排入佇列的提示詞。請先開啟聊天，再重新執行。",
       "agentCouldNotConfirmPromptOpenChatRunningItAgain": "{{agent}} 無法確認此次執行的提示詞。請先開啟聊天，再重新執行。",
       "agentCouldNotConfirmPromptOpenChat": "{{agent}} 無法確認此次執行的提示詞。請先開啟聊天，再重新執行。",
@@ -6975,7 +7131,6 @@
   },
   "agents": {
     "list": {
-      "idleCount": "{{count}} 個閒置",
       "offlineTitle": "{{desktop}} 已離線",
       "offlineMessage": "請重新連線該電腦，以開啟此代理程式。",
       "actions": "{{title}} 的操作",
@@ -6990,7 +7145,17 @@
       "pairComputer": "請先配對電腦，才能在這裡查看其代理程式。",
       "noComputerTitle": "沒有已連線的電腦",
       "noComputerBody": "電腦連線後，代理程式就會顯示在這裡。",
-      "loading": "正在載入代理程式…"
+      "loading": "正在載入代理程式…",
+      "showMore": "再顯示 {{shown}} 筆",
+      "remaining": "剩餘 {{left}} 筆",
+      "showMoreWorkspaces_one": "再顯示 {{count}} 個工作區",
+      "showMoreWorkspaces_other": "再顯示 {{count}} 個工作區",
+      "showMoreProjects_one": "再顯示 {{count}} 個專案",
+      "showMoreProjects_other": "再顯示 {{count}} 個專案",
+      "showMoreAgents_one": "再顯示 {{count}} 個代理程式",
+      "showMoreAgents_other": "再顯示 {{count}} 個代理程式",
+      "showMoreComputers_one": "再顯示 {{count}} 台電腦",
+      "showMoreComputers_other": "再顯示 {{count}} 台電腦"
     },
     "actions": {
       "offlineHint": "所在電腦已離線。",
@@ -7031,7 +7196,11 @@
       "offlineSeenJustNow": "離線 · 上次確認：剛剛",
       "seenAgo": "上次確認：{{ago}}前",
       "seenJustNow": "上次確認：剛剛",
-      "clear": "清除"
+      "clear": "清除",
+      "idle": "閒置",
+      "results": "結果",
+      "needYouCount_one": "{{count}} 個需要你",
+      "needYouCount_other": "{{count}} 個需要你"
     },
     "swipe": {
       "read": "已讀",
@@ -7054,6 +7223,11 @@
     }
   },
   "bots": {
+    "sharedAgents": {
+      "ownerOffline": "{{ownerName}} 的電腦已離線",
+      "unshared": "此代理程式已不再分享。",
+      "notSent": "未傳送，請再試一次。"
+    },
     "link": {
       "updateOrca": "更新 Synapse Lab",
       "openRequestFailed": "無法開啟請求",
@@ -7167,7 +7341,8 @@
       "action": "新的主聊天",
       "hint": "重新開始",
       "title": "要開始新的主聊天嗎？",
-      "description": "{{name}} 會保留靈魂和記憶，但不會保留這段對話。"
+      "description": "{{name}} 會保留靈魂和記憶，但不會保留這段對話。",
+      "sheetLabel": "主聊天"
     },
     "sideChatsWith": "與 {{name}} 的旁聊",
     "newAgentChat": "新的 {{agent}} 聊天",
@@ -7222,6 +7397,8 @@
     "section": {
       "title": "機器人",
       "summary": "{{title}}，共 {{total}} 個CoBot，{{attention}} 個需要你，{{unread}} 個未讀，{{working}} 個執行中",
+      "loadingStatus": "正在載入機器人…",
+      "loadingShort": "載入中…",
       "newBot": "新CoBot",
       "reorderTitle": "重新排序CoBot",
       "reorder": "重新排序…"
@@ -7319,7 +7496,12 @@
       "moreCount_one": "另外 {{count}} 個",
       "membersHere_one": "{{names}} 在這裡。",
       "stoppedBeforeReply": "回覆前已停止",
-      "noReply": "已結束，未回覆"
+      "noReply": "已結束，未回覆",
+      "continuedInNextMessage": "已在你的下一則訊息中繼續",
+      "allBotsCount": "所有機器人 · {{count}}",
+      "correctMention": "更正提及對象",
+      "mentionedCount": "已提及 {{count}} 個",
+      "unavailableBot": "無法使用的機器人"
     },
     "templates": {
       "title": "CoBot範本",
@@ -7338,15 +7520,6 @@
       "search": "搜尋範本",
       "noMatch": "沒有符合「{{query}}」的範本",
       "allCategories": "全部",
-      "backToTemplates": "返回範本",
-      "category": {
-        "coding": "程式開發",
-        "releases": "發布與 CI",
-        "support": "支援與分流",
-        "planning": "規劃與文件",
-        "ops": "維運",
-        "personal": "個人助理"
-      },
       "pr-review": {
         "name": "PR 審查",
         "line": "審查交由你審查的 PR，列出有風險的變更。",
@@ -7724,6 +7897,15 @@
             "action": "會議準備筆記"
           }
         }
+      },
+      "backToTemplates": "返回範本",
+      "category": {
+        "coding": "程式開發",
+        "releases": "發布與 CI",
+        "support": "支援與分流",
+        "planning": "規劃與文件",
+        "ops": "維運",
+        "personal": "個人助理"
       }
     },
     "tidyUp": {
@@ -7774,6 +7956,12 @@
     "list": {
       "updateOrcaOn": "更新 {{host}} 上的 Synapse Lab",
       "cantReach": "無法連線至 {{host}}。恢復連線後會顯示其CoBot。",
+      "waitingFor": "正在等待 {{host}}…",
+      "notConnected": "{{host}} 未連線。請在電腦上檢查。",
+      "checkOnComputer": "請在電腦上檢查 {{host}}。",
+      "wslStopped": "{{host}} 已停止。請在電腦上啟動。",
+      "wslUnavailable": "{{host}} 未連線。請在電腦上開啟。",
+      "discoveryFailed": "無法檢查伺服器。下拉即可重試。",
       "noBotsYet": "還沒有CoBot。",
       "offline": "離線",
       "offEnd": "{{host}} 已關閉CoBot功能。",
@@ -7847,7 +8035,8 @@
         "needsYou": "只看需要你",
         "label": "篩選項目",
         "clear": "清除篩選",
-        "clearAll": "清除篩選"
+        "clearAll": "清除篩選",
+        "owner": "擁有者"
       },
       "tab": "項目",
       "field": {
@@ -7892,7 +8081,9 @@
         "startedAfterActor": "啟動了：",
         "answeredSummary": "{{summary}} · {{count}} 個問題",
         "expandAnsweredAsk": "顯示已回答的問題：{{summary}}",
-        "expandPreviousAsk": "顯示先前的問題：{{summary}}"
+        "expandPreviousAsk": "顯示先前的問題：{{summary}}",
+        "anotherAgent": "另一個代理程式",
+        "you": "你"
       },
       "comment": {
         "offline": "{{host}} 已離線。你的留言會保留，恢復連線後即可再次留言。",
@@ -8013,7 +8204,11 @@
         "until": "已推遲到 {{when}}",
         "pickTitle": "推遲到",
         "pickDay": "要推遲到哪一天？",
-        "pickHour": "要在幾點？"
+        "pickHour": "要在幾點？",
+        "later": "今天稍後",
+        "monday": "週一",
+        "week": "一週後",
+        "inHours": "{{count}} 小時後"
       },
       "readFailedTitle": "無法載入項目",
       "readFailedClosedPage": "無法讀取更多已關閉的項目。",
@@ -8165,6 +8360,37 @@
       "every2h": "每 2 小時一次，上午 8 點至晚上 8 點",
       "twiceDaily": "每天兩次，上午 8 點和下午 1 點",
       "mornings": "每天上午 8 點"
+    },
+    "templateSkills": {
+      "nameWithFolder": "{{name}}（{{folder}}）",
+      "prReviewChecklist": "PR 審查清單",
+      "bugReproduction": "重現錯誤",
+      "ciFailureTriage": "CI 失敗分流",
+      "releaseReadiness": "發布準備",
+      "releaseNotesStyle": "版本說明格式",
+      "dependencyUpgrade": "相依套件升級",
+      "securityChecklist": "安全檢查清單",
+      "issueTriage": "議題分流",
+      "feedbackThemes": "意見回饋主題",
+      "statusBrief": "進度摘要",
+      "specFormat": "規格格式",
+      "incidentTimeline": "事件時間軸",
+      "workspaceHygiene": "工作區維護",
+      "lines": {
+        "pr-review-checklist": "查看差異，找出行為變更、缺少的測試和有風險的修改，並註明每個發現的出處。",
+        "bug-reproduction": "先記下能重現錯誤的確切步驟，再找出原因。",
+        "ci-failure-triage": "分辨不穩定的檢查、實際故障和基礎設施故障，並找出問題始於哪次提交。",
+        "release-readiness": "什麼會阻礙發布，以及如何列出：檢查、審查和未解決的阻礙。",
+        "release-notes-style": "為使用者撰寫說明，分為新增、修正、變更。不列重構和內部代號。",
+        "dependency-upgrade": "每次升級一組，閱讀變更記錄並執行測試。每組各開一個 PR。",
+        "security-checklist": "檢查變更中的機密資訊、注入問題、身分驗證檢查和不安全的預設值。",
+        "issue-triage": "加上標籤、找出重複議題，並在一則留言中詢問缺少的重現細節。",
+        "feedback-themes": "依主題整理意見，附上數量、簡短引文和現有議題的連結。",
+        "status-brief": "用不到十行簡述有哪些變更、哪些事項受阻、哪些需要做決定。",
+        "spec-format": "一頁規格：問題、決定、範圍、待釐清事項。",
+        "incident-timeline": "按時間記錄進展，再草擬不究責的報告。",
+        "workspace-hygiene": "如何判斷工作區已完成或已擱置，以及移除前要確認什麼。"
+      }
     },
     "waits": {
       "cancel": "取消",
@@ -8405,11 +8631,13 @@
     },
     "agentSwitch": {
       "title": "要將 {{name}} 切換到 {{agent}} 嗎？",
-      "kept": "保留：靈魂、記憶、自動化、連接器",
-      "notKept": "不保留：目前的對話",
-      "threads": "已在進行的 Slack 討論串會繼續使用 {{agent}}，直到結束",
       "action": "切換到 {{agent}}",
-      "description": "{{name}} 的主聊天將在 {{agent}} 上重新開始。目前的對話會保留在歷史記錄中。"
+      "changesHeading": "變更內容",
+      "homeChatContinuesOn": "主聊天將繼續使用 {{agent}}",
+      "newChatsUse": "新聊天和自動化將使用 {{agent}}",
+      "staysSameHeading": "保持不變",
+      "keptItems": "主聊天紀錄、記憶、技能和工具",
+      "otherChatsKeep": "其他聊天保留各自原有的代理程式"
     },
     "tools": {
       "add": "新增工具",
@@ -8783,6 +9011,7 @@
       "open": "開啟",
       "delete": "刪除聊天",
       "noMessages": "尚無訊息",
+      "kindConnector": "{{source}} 聊天",
       "showMoreWorkers_one": "再顯示 {{count}} 個工作者",
       "moreMatches_one": "還有 {{count}} 個符合項目。請輸入更完整的名稱來縮小搜尋範圍。"
     },
@@ -8864,6 +9093,7 @@
       "groupNameTaken": "{{name}} 已在這個群組中。成員需要不同的名稱，提及才不會混淆。",
       "groupPostFromHost": "要在包含其他電腦上CoBot的群組中發文，請使用 {{host}}。",
       "groupPeerTooOld": "請更新 {{host}} 上的 Synapse Lab，才能把它的CoBot加入群組。",
+      "groupRelayedWslHost": "另一台電腦的 WSL 主機上的機器人只能與同一主機上的機器人組成群組。",
       "attachmentUnreadable": "無法讀取 {{name}}。",
       "attachmentTooLarge": "{{name}} 超過 {{maxMb}} MB。",
       "attachmentUploading": "{{name}} 仍在上傳。",
@@ -9176,7 +9406,10 @@
         "moved": "此連結已在其他地方更新。請重新開啟「分享CoBot」檢視。",
         "unavailable": "Synapse Lab Cloud 暫不支援分享CoBot。",
         "avatarRefused": "Synapse Lab Cloud 拒絕了此CoBot的頭像。請換一張圖片後重試。",
-        "tooLarge": "此CoBot太大，無法分享。請去掉部分記憶或技能後重試。"
+        "tooLarge": "此CoBot太大，無法分享。請去掉部分記憶或技能後重試。",
+        "unreachable": "無法連線到 Orca Cloud。請檢查網路連線，然後重試。",
+        "newerSchema": "請更新 Synapse Lab 以開啟這個分享的機器人。",
+        "packageInvalid": "無法開啟這個分享的機器人。請向分享者索取新連結。"
       },
       "reconnect": "請重新登入 Synapse Lab 以分享。",
       "flag": {
@@ -9560,42 +9793,6 @@
       "agentAsked": "{{bot}} 要求使用 {{agent}}。",
       "agentAskedUnavailableOn": "{{bot}} 要求使用 {{agent}}，但 {{computer}} 無法執行它。"
     },
-    "sharedAgents": {
-      "ownerOffline": "{{ownerName}} 的電腦已離線",
-      "unshared": "此代理程式已不再分享。",
-      "notSent": "未傳送，請再試一次。"
-    },
-    "templateSkills": {
-      "nameWithFolder": "{{name}}（{{folder}}）",
-      "prReviewChecklist": "PR 審查清單",
-      "bugReproduction": "重現錯誤",
-      "ciFailureTriage": "CI 失敗分流",
-      "releaseReadiness": "發布準備",
-      "releaseNotesStyle": "版本說明格式",
-      "dependencyUpgrade": "相依套件升級",
-      "securityChecklist": "安全檢查清單",
-      "issueTriage": "議題分流",
-      "feedbackThemes": "意見回饋主題",
-      "statusBrief": "進度摘要",
-      "specFormat": "規格格式",
-      "incidentTimeline": "事件時間軸",
-      "workspaceHygiene": "工作區維護",
-      "lines": {
-        "pr-review-checklist": "查看差異，找出行為變更、缺少的測試和有風險的修改，並註明每個發現的出處。",
-        "bug-reproduction": "先記下能重現錯誤的確切步驟，再找出原因。",
-        "ci-failure-triage": "分辨不穩定的檢查、實際故障和基礎設施故障，並找出問題始於哪次提交。",
-        "release-readiness": "什麼會阻礙發布，以及如何列出：檢查、審查和未解決的阻礙。",
-        "release-notes-style": "為使用者撰寫說明，分為新增、修正、變更。不列重構和內部代號。",
-        "dependency-upgrade": "每次升級一組，閱讀變更記錄並執行測試。每組各開一個 PR。",
-        "security-checklist": "檢查變更中的機密資訊、注入問題、身分驗證檢查和不安全的預設值。",
-        "issue-triage": "加上標籤、找出重複議題，並在一則留言中詢問缺少的重現細節。",
-        "feedback-themes": "依主題整理意見，附上數量、簡短引文和現有議題的連結。",
-        "status-brief": "用不到十行簡述有哪些變更、哪些事項受阻、哪些需要做決定。",
-        "spec-format": "一頁規格：問題、決定、範圍、待釐清事項。",
-        "incident-timeline": "按時間記錄進展，再草擬不究責的報告。",
-        "workspace-hygiene": "如何判斷工作區已完成或已擱置，以及移除前要確認什麼。"
-      }
-    },
     "shared": {
       "chatOf": "{{name}} · 由 {{owner}} 分享",
       "offline": "{{owner}} 的電腦已離線。訊息會先等待，待電腦恢復連線後傳送。",
@@ -9717,6 +9914,7 @@
     "allWorkspaces": "所有工作區",
     "includingLater": "包含之後新增的工作區",
     "appliesToNewNote": "變更會套用至新的工作階段。",
+    "workspacesBotsHint": "機器人還需在各自的工具設定中開啟「{{setting}}」。",
     "allAgents": "所有代理程式",
     "agentsOf": "{{on}}/{{total}} 個",
     "workspacesAll": "全部",
@@ -9748,7 +9946,6 @@
     "cantReach": "無法連線至 {{host}}",
     "credentials": "憑證",
     "unreadableCommand": "無法讀取已儲存的環境變數值。請在下方重新輸入。",
-    "workspacesBotsHint": "機器人還需在各自的工具設定中開啟「{{setting}}」。",
     "appliesBusy_one": "適用於新的工作階段 · {{count}} 個忙碌中的工作階段",
     "restartSkippedOnly_one": "無法重新啟動 {{count}} 個工作階段（忙碌中或已關閉）",
     "restartedWithSkipped_one": "已重新啟動 {{count}} 個工作階段 · 已略過 {{skipped}} 個",
@@ -9884,5 +10081,27 @@
     "claudeUnrenderableContent": "Claude 傳送了 Synapse Lab 目前還無法顯示的內容",
     "commandNotStarted": "命令尚未開始執行。",
     "piDialogTooLarge": "Pi 要求的對話方塊過大，或超過可同時開啟的對話方塊上限，因此 Synapse Lab 已將其取消。"
+  },
+  "workspaceRepos": {
+    "defaults": "專案預設值",
+    "load": "無法載入存放庫。建立時會使用專案預設值。",
+    "retry": "重試",
+    "title": "存放庫",
+    "baseLabel": "基礎分支",
+    "base": "{{repo}} 的基礎分支",
+    "default": "預設分支"
+  },
+  "taskReview": {
+    "repos": "存放庫",
+    "conflict": "衝突",
+    "new": "未追蹤",
+    "both": "部分已暫存",
+    "staged": "已暫存",
+    "modified": "未暫存",
+    "noDiff": "沒有可用的文字預覽",
+    "retry": "重試",
+    "summary": "{{repos}} 個存放庫 · {{files}} 項變更",
+    "unavailable": "沒有已檢出的存放庫",
+    "clean": "沒有變更"
   }
 }
