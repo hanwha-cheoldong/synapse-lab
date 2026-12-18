@@ -137,6 +137,11 @@ export function DesktopLoginGate({ children }: { children: React.ReactNode }): R
     return <>{children}</>
   }
 
+  // Signed-in sessions skip the language wait: its settings read is cancelled once auth resolves.
+  if (session?.authenticated) {
+    return <>{children}</>
+  }
+
   // Hold the blank shell until the saved language is applied so the form never flashes in English.
   if (
     session === null ||
@@ -153,10 +158,6 @@ export function DesktopLoginGate({ children }: { children: React.ReactNode }): R
         {hasCustomTitleBar && <WindowControls closeOnly={false} />}
       </div>
     )
-  }
-
-  if (session.authenticated) {
-    return <>{children}</>
   }
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>): Promise<void> => {

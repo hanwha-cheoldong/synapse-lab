@@ -131,8 +131,8 @@ function renderAndSearch(query: string): HTMLElement {
       </TooltipProvider>
     </ConfirmationDialogContext.Provider>
   )
-  fireEvent.click(screen.getByRole('button', { name: 'Search bots' }))
-  const input = screen.getByRole('searchbox', { name: 'Search bots' })
+  fireEvent.click(screen.getByRole('button', { name: 'Search CoBots' }))
+  const input = screen.getByRole('searchbox', { name: 'Search CoBots' })
   fireEvent.change(input, { target: { value: query } })
   return input
 }
@@ -172,23 +172,23 @@ describe('Bots sidebar search mode right-click context menu', () => {
     fireEvent.contextMenu(row)
     for (const name of [
       'Rename',
-      'Bot settings…',
+      'CoBot settings…',
       'Share…',
-      'Pause bot',
+      'Pause CoBot',
       'Copy Path',
       'Mark Unread',
       'Mute Notifications',
-      'Delete bot'
+      'Delete CoBot'
     ]) {
       expect(screen.getByRole('menuitem', { name })).toBeTruthy()
     }
 
     fireEvent.click(screen.getByRole('menuitem', { name: 'Copy Path' }))
     expect(clipboardWrites).toEqual(['/bots/vp-marketing'])
-    expect(screen.getByRole('searchbox', { name: 'Search bots' })).toBeTruthy()
+    expect(screen.getByRole('searchbox', { name: 'Search CoBots' })).toBeTruthy()
 
     fireEvent.contextMenu(row)
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Pause bot' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Pause CoBot' }))
     expect(rpcCalls).toContain('bots.update')
 
     fireEvent.contextMenu(row)
@@ -247,7 +247,7 @@ describe('Bots sidebar search mode right-click context menu', () => {
     fireEvent.contextMenu(searchRow('local/vp-marketing'))
     fireEvent.click(screen.getByRole('menuitem', { name: 'Rename' }))
 
-    expect(screen.queryByRole('searchbox', { name: 'Search bots' })).toBeNull()
+    expect(screen.queryByRole('searchbox', { name: 'Search CoBots' })).toBeNull()
     expect(await screen.findByRole('textbox', { name: 'Rename workspace' })).toBeTruthy()
   })
 
@@ -271,7 +271,7 @@ describe('Bots sidebar search mode right-click context menu', () => {
     fireEvent.contextMenu(first)
     fireEvent.keyDown(screen.getByRole('menu'), { key: 'Escape' })
     expect(screen.queryByRole('menu')).toBeNull()
-    expect(screen.getByRole('searchbox', { name: 'Search bots' })).toBeTruthy()
+    expect(screen.getByRole('searchbox', { name: 'Search CoBots' })).toBeTruthy()
   })
 
   it('enforces shared-bot and offline-host restrictions in the search result context menu', async () => {
@@ -286,8 +286,8 @@ describe('Bots sidebar search mode right-click context menu', () => {
     expect(
       screen.getByRole('menuitem', { name: 'Mark Unread' }).getAttribute('aria-disabled')
     ).toBe('true')
-    expect(screen.queryByRole('menuitem', { name: 'Bot settings…' })).toBeNull()
-    expect(screen.queryByRole('menuitem', { name: 'Delete bot' })).toBeNull()
+    expect(screen.queryByRole('menuitem', { name: 'CoBot settings…' })).toBeNull()
+    expect(screen.queryByRole('menuitem', { name: 'Delete CoBot' })).toBeNull()
 
     cleanup()
     sharedHosts.clear()
@@ -297,12 +297,12 @@ describe('Bots sidebar search mode right-click context menu', () => {
     expect(screen.getByRole('menuitem', { name: 'Rename' }).getAttribute('aria-disabled')).toBe(
       'true'
     )
-    expect(screen.getByRole('menuitem', { name: 'Pause bot' }).getAttribute('aria-disabled')).toBe(
-      'true'
-    )
-    expect(screen.getByRole('menuitem', { name: 'Delete bot' }).getAttribute('aria-disabled')).toBe(
-      'true'
-    )
+    expect(
+      screen.getByRole('menuitem', { name: 'Pause CoBot' }).getAttribute('aria-disabled')
+    ).toBe('true')
+    expect(
+      screen.getByRole('menuitem', { name: 'Delete CoBot' }).getAttribute('aria-disabled')
+    ).toBe('true')
     expect(screen.getByRole('menuitem', { name: 'Copy Path' }).getAttribute('aria-disabled')).toBe(
       null
     )
@@ -332,7 +332,7 @@ describe('Bots sidebar search mode right-click context menu', () => {
 
     fireEvent.contextMenu(groupRow)
     fireEvent.click(screen.getByRole('menuitem', { name: 'Rename' }))
-    expect(screen.queryByRole('searchbox', { name: 'Search bots' })).toBeNull()
+    expect(screen.queryByRole('searchbox', { name: 'Search CoBots' })).toBeNull()
     expect(await screen.findByRole('textbox', { name: 'Rename workspace' })).toBeTruthy()
   })
 })

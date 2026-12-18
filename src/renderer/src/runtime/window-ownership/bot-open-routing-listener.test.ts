@@ -152,7 +152,7 @@ it('refuses a confined file outside the resolved home', async () => {
   const open = vi.spyOn(routing, 'openDetectedFilePath')
   await receive({ path: '/elsewhere/notes.md' })
   expect(open).not.toHaveBeenCalled()
-  expect(toast.error).toHaveBeenCalledWith(expect.stringContaining("isn't in this bot's folder"))
+  expect(toast.error).toHaveBeenCalledWith(expect.stringContaining("isn't in this CoBot's folder"))
 })
 
 it.each([true, false])('loads a missing paired home once (found: %s)', async (found) => {
