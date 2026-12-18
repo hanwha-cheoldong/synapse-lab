@@ -830,3 +830,5 @@ test.describe('paired current desktop on released server: end-to-end journey', (
     }
   })
 })
+
+// ci-probe: trigger changed-e2e on develop baseline

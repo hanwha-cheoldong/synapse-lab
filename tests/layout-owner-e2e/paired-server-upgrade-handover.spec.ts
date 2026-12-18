@@ -572,3 +572,5 @@ test.describe('paired-server upgrade handover and offline relaunch', () => {
     }
   })
 })
+
+// ci-probe: trigger changed-e2e on develop baseline
