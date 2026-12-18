@@ -16,6 +16,10 @@ import {
   conversationNameSeed
 } from '../../shared/source-control/ai/generation/conversation-name-generation'
 import { hasStructuredChatPromptText } from '../../shared/agent-session/requests/structured-agent-session-first-prompt'
+import {
+  hasStaleGuidanceName,
+  retitleStaleGuidanceChatNames
+} from './conversation-naming/structured-chat-stale-guidance-names'
 import { readAgentSessionContinuationSourceTitle } from '../../shared/agent-session/conversation-context/agent-session-continuation'
 import { ownRetainedString } from '../../shared/text/own-retained-string'
 import type { StructuredAgentSessionConversationNaming } from './agent-session-wire/host/structured-agent-session-host-types'
@@ -29,6 +33,8 @@ type NamingStore = NonNullable<ReturnType<StructuredChatNamingDeps['getStore']>>
 export function createStructuredChatNamingHandler(deps: StructuredChatNamingDeps) {
   const contextId = (chat: AgentSessionRecord) => chat.providerContextBoundary?.operationId ?? null
   const attempted = new Map<string, string | null>()
+  // Chats whose first message was only an Orca note retry when a later message arrives.
+  const awaitingPrompt = new Set<string>()
   const now = deps.now ?? Date.now
   const hostStartedAt = now()
   const logger = neverThrowingStructuredAgentSessionLogger(deps.logger)
@@ -175,7 +181,8 @@ export function createStructuredChatNamingHandler(deps: StructuredChatNamingDeps
       return null
     }
     const { record, automatic } = request
-    if (automatic && record.conversationName !== undefined) {
+    const staleGuidanceName = automatic && hasStaleGuidanceName(record)
+    if (automatic && record.conversationName !== undefined && !staleGuidanceName) {
       return null
     }
     const workerTask =
@@ -191,15 +198,19 @@ export function createStructuredChatNamingHandler(deps: StructuredChatNamingDeps
       : deps.readJournalFirstPrompt(record.sessionId))
     firstPrompt = ownRetainedString(clampConversationNameFirstPrompt(firstPrompt))
     if (!hasStructuredChatPromptText(firstPrompt) || !applicable(request)) {
+      if (automatic && record.conversationName === undefined) {
+        awaitingPrompt.add(record.sessionId)
+      }
       return null
     }
+    awaitingPrompt.delete(record.sessionId)
     if (!automatic) {
       return { ...request, firstPrompt }
     }
     const seeded = await store.compareAndSetConversationName(
       record.sessionId,
       readAgentSessionContinuationSourceTitle(firstPrompt) ?? conversationNameSeed(firstPrompt),
-      null,
+      staleGuidanceName ? (record.conversationName ?? null) : null,
       contextId(record)
     )
     if (!seeded?.conversationName) {
@@ -230,7 +241,11 @@ export function createStructuredChatNamingHandler(deps: StructuredChatNamingDeps
     }
     try {
       const record = deps.getStore()?.getRecord(summary.sessionId)
-      if (!record || attempted.get(summary.sessionId) === contextId(record)) {
+      if (
+        !record ||
+        (attempted.get(summary.sessionId) === contextId(record) &&
+          !awaitingPrompt.has(summary.sessionId))
+      ) {
         return
       }
       attempted.set(summary.sessionId, contextId(record))
@@ -239,6 +254,11 @@ export function createStructuredChatNamingHandler(deps: StructuredChatNamingDeps
       warn(summary.sessionId, error)
     }
   }
+  const retitleStaleGuidanceNames = () =>
+    retitleStaleGuidanceChatNames(deps, contextId, warn, (named) => {
+      providerNamer.clearAutomaticFallback(named.sessionId)
+      refresh(named.location.workspaceId, named.sessionId)
+    })
   const naming: StructuredAgentSessionConversationNaming = {
     publishName: refresh,
     activeSessionIds: work.activeSessionIds,
@@ -278,5 +298,5 @@ export function createStructuredChatNamingHandler(deps: StructuredChatNamingDeps
     },
     setProviderName: providerNamer.setProviderName
   }
-  return Object.assign(observe, naming)
+  return Object.assign(observe, naming, { retitleStaleGuidanceNames })
 }
