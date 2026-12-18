@@ -64,14 +64,12 @@ describe('getLinkedWorkItemWorkspaceName', () => {
   })
 
   it('falls back to the item identity when the title slugs to empty', () => {
-    expect(getLinkedWorkItemWorkspaceName({ type: 'pr', number: 11729, title: '测试' })).toEqual({
-      displayName: '测试',
+    expect(getLinkedWorkItemWorkspaceName({ type: 'pr', number: 11729, title: '!!!' })).toEqual({
+      displayName: '!!!',
       seedName: 'pr-11729'
     })
-    expect(
-      getLinkedWorkItemWorkspaceName({ type: 'issue', number: 18, title: 'Исправить баг' })
-    ).toEqual({
-      displayName: 'Исправить баг',
+    expect(getLinkedWorkItemWorkspaceName({ type: 'issue', number: 18, title: '???' })).toEqual({
+      displayName: '???',
       seedName: 'issue-18'
     })
   })
