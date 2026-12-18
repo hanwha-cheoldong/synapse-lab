@@ -1,3 +1,7 @@
+import {
+  PAIRED_DIAG_ENV,
+  waitForSessionReadyWithDiagnostics
+} from './paired-session-ready-diagnostic'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
 import os from 'node:os'
@@ -220,7 +224,8 @@ export async function launchPairedElectronClient(
       ...homeIsolation.env,
       NODE_ENV: 'development',
       ORCA_E2E_HEADLESS: '1',
-      ORCA_E2E_FORBID_LOCAL_SSH_CONNECT_PROBE: directSshProbePath
+      ORCA_E2E_FORBID_LOCAL_SSH_CONNECT_PROBE: directSshProbePath,
+      ...PAIRED_DIAG_ENV
     }
   })
 
@@ -238,11 +243,7 @@ export async function launchPairedElectronClient(
     await page.waitForLoadState('domcontentloaded')
     await installMainStartedPaneSpawnOracle(app)
     await page.waitForFunction(() => Boolean(window.__store), null, { timeout: 30_000 })
-    await page.waitForFunction(
-      () => window.__store?.getState().workspaceSessionReady === true,
-      null,
-      { timeout: 30_000 }
-    )
+    await waitForSessionReadyWithDiagnostics(page, name)
     const canaryBlocked = await page.evaluate(async (targetId) => {
       try {
         await window.api.ssh.connect({ targetId })
