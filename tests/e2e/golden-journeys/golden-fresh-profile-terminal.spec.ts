@@ -34,7 +34,7 @@ async function completeOnboarding(page: Page): Promise<void> {
   for (let step = 0; step < 6; step += 1) {
     const title = await heading.innerText()
     await footer.getByRole('button', { name: /^Continue\b/ }).click()
-    if (/Set up your starter bots/i.test(title)) {
+    if (/Set up your starter (co)?bots/i.test(title)) {
       break
     }
     await expect(heading).not.toHaveText(title)

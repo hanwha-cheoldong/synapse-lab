@@ -1,6 +1,7 @@
-import { mkdirSync, realpathSync } from 'node:fs'
+import { existsSync, mkdirSync, realpathSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import { DESKTOP_LOGIN_SESSION_FILE } from '../../../src/main/auth/desktop-login-store'
 
 const RESTRICTED_ENV_KEYS = new Set([
   'HOME',
@@ -86,6 +87,12 @@ export function createElectronHomeIsolation({
   if (process.platform === 'win32') {
     mkdirSync(path.join(isolatedHome, 'AppData', 'Roaming'), { recursive: true })
     mkdirSync(path.join(isolatedHome, 'AppData', 'Local'), { recursive: true })
+  }
+  // The desktop login gate holds every launch on the sign-in screen until userData has a session.
+  const loginSessionFile = path.join(userDataDir, DESKTOP_LOGIN_SESSION_FILE)
+  if (!existsSync(loginSessionFile)) {
+    const session = { authenticated: true, username: 'e2e', displayName: 'e2e', loggedInAt: null }
+    writeFileSync(loginSessionFile, `${JSON.stringify(session, null, 2)}\n`)
   }
   // Refuse real HOME before launch; userData isolation alone does not change app.getPath(home).
   if (areSameHomePath(isolatedHome, realHome)) {
