@@ -32,7 +32,8 @@ function testAuthConfig(apiUrl: string): OrcaCloudAuthConfig {
   if (!resolved.configured) {
     throw new Error('expected configured test auth config')
   }
-  return resolved.config
+  // This fork ships no default relay director, so the fake fetch needs an explicit allowed origin.
+  return { ...resolved.config, relayDirectorUrl: 'https://relay.test' }
 }
 
 function createFakeBrokerControlSocket(): WebSocket {
