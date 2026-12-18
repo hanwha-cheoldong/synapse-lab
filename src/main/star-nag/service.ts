@@ -1,5 +1,6 @@
 import { BrowserWindow, ipcMain } from 'electron'
 import { mainWindow } from '../window/app-window-registry'
+import { secondaryRunRecorder, watchSecondaryRunRecorder } from './secondary-run-recorder'
 import type { IpcHandleRegistrar } from '../ipc/lazy-ipc-handle-group'
 import { STAR_NAG_INITIAL_THRESHOLD } from '../../shared/feature-education/star-nag/star-nag-threshold'
 import { checkOrcaStarred } from '../github/client/fetch/orca-star'
@@ -25,6 +26,7 @@ const STAR_NAG_ENABLED = false
 
 export class StarNagService {
   private disposeStatsListener: (() => void) | null = null
+  private stopWatchingRecorder: (() => void) | null = null
   private promptVisible = false
   private evaluating = false
   private pendingForceShow = false
@@ -37,8 +39,14 @@ export class StarNagService {
   ) {
     this.agentValueMoment = new StarNagAgentValueMoment({
       store,
+      onRunLimitReached: () => this.stopRecorder(),
       isEvaluating: () => this.evaluating,
-      setEvaluating: (value) => this.setEvaluating(value),
+      setEvaluating: (value) => {
+        this.evaluating = value
+        if (!value) {
+          this.flushPendingForceShow()
+        }
+      },
       isPromptVisible: () => this.promptVisible,
       isCooldownActive: (deferredUntil) => this.isCooldownActive(deferredUntil),
       markCompleted: () => this.markCompleted(),
@@ -57,7 +65,13 @@ export class StarNagService {
     })
   }
 
+  private stopRecorder(): void {
+    this.stopWatchingRecorder?.()
+    this.stopWatchingRecorder = null
+  }
+
   stop(): void {
+    this.stopRecorder()
     this.disposeStatsListener?.()
     this.disposeStatsListener = null
   }
@@ -70,8 +84,23 @@ export class StarNagService {
     ipc.handle('star-nag:openWeb', () => this.openWeb())
     ipc.handle('star-nag:starOrca', () => this.starOrcaFromNag())
     ipc.handle('star-nag:forceShow', () => this.forceShow())
-    ipc.handle('star-nag:agentValueMoment', () => this.prepareAgentValueMoment())
-    ipc.handle('star-nag:showAgentValueMoment', () => this.showPreparedAgentValueMoment())
+    ipc.handle('star-nag:watchRecorder', (event) => {
+      if (!this.agentValueMoment.needsMoreRuns()) {
+        return
+      }
+      this.stopWatchingRecorder ??= watchSecondaryRunRecorder(() => this.stopRecorder())
+      if (secondaryRunRecorder()?.webContentsId === event.sender.id) {
+        event.sender.send('star-nag:recorderChanged', true)
+      }
+    })
+    ipc.handle('star-nag:agentValueMoment', (event, count: number = 1) =>
+      this.prepareAgentValueMoment(event.sender.id, count)
+    )
+    ipc.handle('star-nag:showAgentValueMoment', (event) => {
+      if (event.sender.id === mainWindow()?.webContents.id) {
+        this.showPreparedAgentValueMoment()
+      }
+    })
   }
 
   private handleAgentSpawned(total: number): void {
@@ -92,7 +121,7 @@ export class StarNagService {
     if (!STAR_NAG_ENABLED || this.promptVisible || this.evaluating) {
       return false
     }
-    this.setEvaluating(true)
+    this.evaluating = true
     try {
       // Skip externally starred users; unknown gh state must retain browser fallback rather than a broken direct action.
       const starred = await checkOrcaStarred()
@@ -114,13 +143,9 @@ export class StarNagService {
       }
       return this.broadcastShow(source, 'gh')
     } finally {
-      this.setEvaluating(false)
+      this.evaluating = false
       this.flushPendingForceShow()
     }
-  }
-
-  private setEvaluating(value: boolean): void {
-    this.evaluating = value
   }
 
   private flushPendingForceShow(): void {
@@ -148,9 +173,9 @@ export class StarNagService {
     return true
   }
 
-  private broadcastHide(excludeWebContentsId?: number): void {
+  private broadcastHide(): void {
     for (const win of BrowserWindow.getAllWindows()) {
-      if (!win.isDestroyed() && win.webContents.id !== excludeWebContentsId) {
+      if (!win.isDestroyed()) {
         win.webContents.send('star-nag:hide')
       }
     }
@@ -174,11 +199,21 @@ export class StarNagService {
     })
   }
 
-  private async prepareAgentValueMoment(): Promise<AgentValueMomentPreparation> {
-    if (!STAR_NAG_ENABLED) {
+  private async prepareAgentValueMoment(
+    senderId: number,
+    count: number
+  ): Promise<AgentValueMomentPreparation> {
+    if (!STAR_NAG_ENABLED || !Number.isSafeInteger(count) || count < 1) {
       return { status: 'skipped' }
     }
-    return this.agentValueMoment.prepare()
+    const primary = mainWindow()
+    if (primary?.webContents.id === senderId) {
+      return this.agentValueMoment.prepare(count)
+    }
+    if (secondaryRunRecorder()?.webContentsId === senderId) {
+      this.agentValueMoment.recordWithoutPrompt(count)
+    }
+    return { status: 'skipped' }
   }
 
   private showPreparedAgentValueMoment(): void {
@@ -189,10 +224,10 @@ export class StarNagService {
     this.agentValueMoment.showPrepared()
   }
 
-  private clearPrompt(excludeWebContentsId?: number): void {
+  private clearPrompt(): void {
     this.promptVisible = false
     this.promptSession = null
-    this.broadcastHide(excludeWebContentsId)
+    this.broadcastHide()
   }
 
   /** Keep legacy threshold fields coherent for old builds/dashboards while applying cross-version dismissal cooldown. */
@@ -269,11 +304,12 @@ export class StarNagService {
     return starred
   }
 
-  private markCompleted(excludeWebContentsId?: number): void {
+  private markCompleted(): void {
     this.store.updateUI({ starNagCompleted: true, starNagDeferredUntil: null })
     this.pendingForceShow = false
+    this.stopRecorder()
     this.agentValueMoment.clear()
-    this.clearPrompt(excludeWebContentsId)
+    this.clearPrompt()
   }
 
   private isCooldownActive(deferredUntil: number | null | undefined): boolean {

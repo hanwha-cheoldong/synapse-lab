@@ -30,7 +30,7 @@ import type { SettingsNavigationBuildOptions } from './settings-navigation-build
 import { isSynapseCloudUiEnabled } from '../../../../../shared/feature-gates/synapse-account-ui'
 
 export function buildWorkflowSettingsSections(
-  { isWebClient, botsEnabled, floatingWorkspaceInSettings }: SettingsNavigationBuildOptions,
+  { isWebClient, floatingWorkspaceInSettings }: SettingsNavigationBuildOptions,
   terminalPaneSearchEntries: SettingsNavSection['searchEntries'],
   t: Translate = translate
 ): SettingsNavSection[] {
@@ -81,7 +81,8 @@ export function buildWorkflowSettingsSections(
         ]
       : []),
     // Bots run on this computer, so their links are managed here, beside skill links.
-    ...(isSynapseCloudUiEnabled('botSharing') && botsEnabled && !isWebClient
+    // Skill links show without bots; the pane explains bot links when bots are off.
+    ...(isSynapseCloudUiEnabled('botSharing') && !isWebClient
       ? [
           {
             id: 'shared-links',
@@ -107,7 +108,7 @@ export function buildWorkflowSettingsSections(
       title: t('sessionHistory.settings.title', 'Agent Session Search'),
       description: t(
         'sessionHistory.settings.description',
-        'Search everything your agents have said and done, on this computer and on any paired Orca server.'
+        'Search agent conversations and actions here and on paired servers.'
       ),
       icon: History,
       searchEntries: [

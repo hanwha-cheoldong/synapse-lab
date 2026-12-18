@@ -1,7 +1,7 @@
 import { appStoreActions } from '@/store/actions'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { toast } from 'sonner'
-import { useAppStore } from '@/store'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { createNonSecureContextUuid } from '../../../../shared/identifiers/non-secure-context-uuid'
 import { useTranslate } from '@/i18n/use-translate'
 import type { OpenFile } from '@/store/slices/editor/types/open-file'
@@ -130,7 +130,7 @@ export function useMarkdownTranslate(file: OpenFile, readText: () => string | nu
   const t = useTranslate()
   const fileKey = translateFileKey(file)
   const run = useMarkdownTranslateRun(fileKey)
-  const settings = useAppStore((s) => s.settings)
+  const settings = useAppStoreKey('settings')
   const ensureNativeDetectedAgents = appStoreActions.ensureNativeDetectedAgents
   const updateSettings = appStoreActions.updateSettings
   const loaded = readText() !== null

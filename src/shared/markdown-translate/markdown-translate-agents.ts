@@ -1,8 +1,5 @@
 import type { TuiAgent } from '../agent-launch/catalog/tui-agent'
-import {
-  TUI_AGENT_AUTO_PICK_ORDER,
-  isTuiAgentEnabled
-} from '../agent-launch/catalog/tui-agent-selection'
+import { listedAgentIds } from '../agent-launch/picker/agent-launch-picker-listing'
 import { getCommitMessageAgentSpec } from '../source-control/ai/generation/commit-message-agent-spec'
 
 // Only these text-task runners can switch every tool off; the rest keep read tools, which a document could abuse.
@@ -19,11 +16,7 @@ export function listTranslateAgents(
   installed: readonly TuiAgent[],
   disabled?: Iterable<unknown> | null
 ): TuiAgent[] {
-  const disabledList = disabled ? [...disabled] : []
-  return TUI_AGENT_AUTO_PICK_ORDER.filter(
-    (agent) =>
-      installed.includes(agent) && isTranslateAgent(agent) && isTuiAgentEnabled(agent, disabledList)
-  )
+  return listedAgentIds({ detected: installed, disabled }).filter(isTranslateAgent)
 }
 
 /** The remembered pick if still usable, else the active default AI, else the first usable one. */

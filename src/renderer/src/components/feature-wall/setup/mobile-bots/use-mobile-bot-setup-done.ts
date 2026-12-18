@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { readHostBots, subscribeToBotCatalog, useBotsEnabled } from '@/lib/bot-catalog'
-import { useAppStore } from '@/store'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { isMobileBotSetupDone } from '../../../../../../shared/bots/mobile-bot-setup'
 import {
   isUnusableMobileBot,
@@ -13,7 +13,7 @@ const subscribeToNothing = (): (() => void) => () => {}
 /** Whether the checklist's mobile bot step is done, from the live bot lists. A boolean, so its readers
  *  render again only when it flips. */
 export function useMobileBotSetupDone(enabled: boolean): boolean {
-  const setup = useAppStore((state) => state.mobileBotSetup)
+  const setup = useAppStoreKey('mobileBotSetup')
   const botsEnabled = useBotsEnabled()
   const active = enabled && botsEnabled
   const read = (): boolean => {

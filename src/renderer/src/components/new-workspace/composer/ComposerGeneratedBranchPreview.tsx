@@ -14,7 +14,7 @@ import {
 import { useTranslate } from '@/i18n/use-translate'
 import { useRuntimeEnvironmentCapability } from '@/runtime/rpc/compatibility/use-runtime-environment-capability'
 import { runtimeRpcTargetForAuthorityKey } from '@/runtime/rpc/targets/runtime-client-target'
-import { useAppStore } from '@/store/index'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import {
   BRANCH_WORK_TYPES,
   parseBranchWorkType,
@@ -77,9 +77,10 @@ export function ComposerGeneratedBranchPreview({
     environmentId,
     WORKTREE_CREATE_BRANCH_TYPE_RUNTIME_CAPABILITY
   )
-  const settings = useAppStore((state) => state.settings)
-  const localGitUsername = useAppStore(
-    (state) => state.repos.find((repo) => repo.id === repoId)?.gitUsername
+  const settings = useAppStoreKey('settings')
+  const localGitUsername = useAppStoreKey(
+    'repos',
+    (repos) => repos.find((repo) => repo.id === repoId)?.gitUsername
   )
   const hostLabel = useSettingsHostLabel(target)
   const hostArgs = {

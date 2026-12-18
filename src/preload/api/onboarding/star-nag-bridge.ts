@@ -1,12 +1,17 @@
 import { ipcRenderer } from 'electron'
+import { subscribeToIpc } from '../subscribe-to-ipc'
 import type { PreloadApi } from '../../api-types'
+import type { StarNagAgentValueMomentResult } from './onboarding-api'
 
 export const starNagApi = {
   onShow: (callback: (payload?: { mode?: 'gh' | 'web' }) => void): (() => void) => {
     const listener = (_event: Electron.IpcRendererEvent, payload?: { mode?: 'gh' | 'web' }): void =>
       callback(payload)
-    ipcRenderer.on('star-nag:show', listener)
-    return () => ipcRenderer.removeListener('star-nag:show', listener)
+    return subscribeToIpc('star-nag:show', listener)
+  },
+  onHide: (callback: () => void): (() => void) => {
+    const listener = (): void => callback()
+    return subscribeToIpc('star-nag:hide', listener)
   },
   dismiss: (): Promise<void> => ipcRenderer.invoke('star-nag:dismiss'),
   later: (): Promise<void> => ipcRenderer.invoke('star-nag:later'),
@@ -15,7 +20,14 @@ export const starNagApi = {
   openWeb: (): Promise<void> => ipcRenderer.invoke('star-nag:openWeb'),
   starOrca: (): Promise<boolean> => ipcRenderer.invoke('star-nag:starOrca'),
   forceShow: (): Promise<void> => ipcRenderer.invoke('star-nag:forceShow'),
-  agentValueMoment: (): Promise<{ status: 'ready'; mode: 'gh' | 'web' } | { status: 'skipped' }> =>
-    ipcRenderer.invoke('star-nag:agentValueMoment'),
+  onRecorderChanged: (callback: (enabled: boolean) => void): (() => void) => {
+    const unsubscribe = subscribeToIpc('star-nag:recorderChanged', (_event, enabled: boolean) =>
+      callback(enabled)
+    )
+    void ipcRenderer.invoke('star-nag:watchRecorder').catch(console.error)
+    return unsubscribe
+  },
+  agentValueMoment: (count: number): Promise<StarNagAgentValueMomentResult> =>
+    ipcRenderer.invoke('star-nag:agentValueMoment', count),
   showAgentValueMoment: (): Promise<void> => ipcRenderer.invoke('star-nag:showAgentValueMoment')
 } satisfies PreloadApi['starNag']

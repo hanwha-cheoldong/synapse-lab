@@ -3,6 +3,7 @@ import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'
 import type { AppState } from '@/store/types'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
+import type { PersistedTrustedOrcaHooks } from '../../../../shared/workspace-setup/orca-yaml-hook-types'
 import {
   canUseRepoWideTrust,
   isOrcaHookContentApproved,
@@ -12,7 +13,8 @@ import {
 } from '../../../../shared/workspace-setup/hooks/orca-hook-trust-entries'
 import { MODAL_DISMISSED_KEY } from '@/store/slices/ui/modal-slot-dismissal'
 import { hashOrcaHookScript } from './orca-hook-trust'
-import { findHookRepo } from './hook-owner-resolution'
+import { findHookRepo, hookExecutionHostLabel } from './hook-owner-resolution'
+import { reposForPairedHookTrustHost } from './remote-orca-hook-trust'
 
 export const HOOK_SKIPPED_WARNING_TOAST_MS = 15_000
 
@@ -146,15 +148,29 @@ export async function confirmScriptContent(
   signal?: AbortSignal,
   skippedSetupReview?: SkippedSetupReview,
   context: HookTrustContext = 'workspace',
+  inspectedHostId: ExecutionHostId | undefined = hostId,
+  effectiveTrustedOrcaHooks?: PersistedTrustedOrcaHooks,
   /** The file scriptContent was read from, named in the prompt. */
   sourceFileName: string = LEGACY_REPO_CONFIG_FILE_NAME
 ): Promise<HookTrustApproval> {
   if (isCancelled() || signal?.aborted) {
     return skipHookApproval('cancelled')
   }
+  const trustedOrcaHooks = effectiveTrustedOrcaHooks ?? state.trustedOrcaHooks
+  const trustRepos = effectiveTrustedOrcaHooks
+    ? [...reposForPairedHookTrustHost(state.repos, inspectedHostId)]
+    : state.repos
   const trustCheckKind: OrcaHookTrustKind =
     skippedSetupReview === 'settings' ? 'archive' : scriptKind
-  if (isDesktopHookRepoTrusted(state, repoId, context, trustCheckKind, hostId)) {
+  if (
+    isDesktopHookRepoTrusted(
+      { ...state, repos: trustRepos, trustedOrcaHooks },
+      repoId,
+      context,
+      trustCheckKind,
+      hostId
+    )
+  ) {
     return RUN_ANY
   }
 
@@ -164,20 +180,24 @@ export async function confirmScriptContent(
     return skipHookApproval('cancelled')
   }
   const approved: HookTrustApproval = { decision: 'run', approvedContentHash: contentHash }
-  const existingHash = state.trustedOrcaHooks[repoId]?.[scriptKind]?.contentHash
+  const existingHash = trustedOrcaHooks[repoId]?.[scriptKind]?.contentHash
   const sharedFolder = sharedArchiveFolder(state, repoId, scriptKind, hostId)
   // A folder archive's own approval of this content still counts, as on the phone.
   if (
     !scriptContent ||
     (skippedSetupReview !== 'settings' &&
       (versionOnly || sharedFolder !== null) &&
-      isOrcaHookContentApproved(state.trustedOrcaHooks, repoId, scriptKind, contentHash))
+      isOrcaHookContentApproved(trustedOrcaHooks, repoId, scriptKind, contentHash))
   ) {
     return approved
   }
 
   const repo = findHookRepo(state, repoId, hostId)
   const repoName = repo?.displayName ?? 'this repository'
+  const executionHostName =
+    context === 'vm' || scriptKind === 'vmRecipe'
+      ? null
+      : hookExecutionHostLabel(state, repo, inspectedHostId)
   const previouslyApproved = versionOnly && Boolean(existingHash)
 
   let cancelledByAbort = false
@@ -212,6 +232,8 @@ export async function confirmScriptContent(
       versionOnly,
       repoWideTrust: !isOrcaHookRepoIdOnSeveralHosts(state.repos, repoId),
       automation: context === 'automation',
+      ...(executionHostName ? { executionHostName } : {}),
+      ...(inspectedHostId ? { hostId: inspectedHostId } : {}),
       ...(sharedFolder ? { sharedFolder } : {}),
       ...(skippedSetupReview ? { skippedSetupReview } : {}),
       onResolve: settle,

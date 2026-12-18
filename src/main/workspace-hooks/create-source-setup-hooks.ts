@@ -151,32 +151,30 @@ async function readRepoConfigAtRef(
   repo: Repo,
   ref: string,
   gitOptions: LocalGitExecOptions
-): Promise<{ hooks: OrcaHooks | null }> {
+): Promise<{ hooks: OrcaHooks | null } | undefined> {
   const { stdout: listing } = await gitExecFileAsync(
-    ['ls-tree', ref, '--', ...REPO_CONFIG_FILE_NAMES],
+    ['ls-tree', '--end-of-options', ref, '--', ...REPO_CONFIG_FILE_NAMES],
     { cwd: repo.path, ...gitOptions }
   )
   // `<mode> <type> <sha>\t<path>` per entry.
-  const modes = new Map(
+  const entries = new Map(
     listing
       .split('\n')
       .filter(Boolean)
-      .map((line) => [
-        line.slice(line.indexOf('\t') + 1).trimEnd(),
-        line.slice(0, line.indexOf(' '))
-      ])
+      .map((line) => [line.slice(line.indexOf('\t') + 1).trimEnd(), line])
   )
-  const fileName = selectRepoConfigFileName((candidate) => modes.has(candidate))
+  const fileName = selectRepoConfigFileName((candidate) => entries.has(candidate))
   if (!fileName) {
     return { hooks: null }
   }
   // A symlink's blob is its target path and the checkout follows it. Read that same file from the
   // project checkout: selecting again there could land on the other name.
-  if (!modes.get(fileName)?.startsWith('100')) {
+  const blob = /^100\d{3}\s+blob\s+([0-9a-f]{40,64})\t/.exec(entries.get(fileName) ?? '')
+  if (!blob) {
     return { hooks: scopeHooksToRepoKind(repo, await readNamedRepoConfig(repo.path, fileName)) }
   }
   try {
-    const { stdout } = await gitExecFileAsync(['show', `${ref}:${fileName}`], {
+    const { stdout } = await gitExecFileAsync(['cat-file', 'blob', '--', blob[1]], {
       cwd: repo.path,
       ...gitOptions
     })

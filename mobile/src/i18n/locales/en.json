@@ -33,6 +33,11 @@
         "remaining": "Remaining",
         "heading": "Usage percentages",
         "description": "Usage bars on Home and Accounts show how much of each limit is used or left. Saved on this phone."
+      },
+      "files": {
+        "compactFolders": "Compact folders",
+        "heading": "Files",
+        "compactFoldersDescription": "Show nested folders in one row, like src/main/kotlin."
       }
     },
     "aboutScreen": {
@@ -81,6 +86,13 @@
       "about": "About",
       "chat": "Chat",
       "updateAvailable": "Update available"
+    },
+    "defaultAgentView": {
+      "title": "Default agent view",
+      "chat": "Chat UI",
+      "tui": "TUI",
+      "chatDescription": "Read formatted messages and code.",
+      "tuiDescription": "Control the agent in the terminal."
     },
     "nativeChatText": {
       "heading": "Text",
@@ -212,7 +224,26 @@
         "yesterday": "Yesterday",
         "undoAction": "Undo",
         "nothingToUndo": "Nothing left to undo: those lines changed since.",
-        "empty": "No changes yet."
+        "empty": "No changes yet.",
+        "tidied_one": "Tidied {{count}} line",
+        "tidied_other": "Tidied {{count}} lines",
+        "keptOne": "Kept a line another chat wrote over",
+        "keptMany": "Kept {{count}} lines other chats wrote over",
+        "added": "Added: {{fact}}",
+        "edited": "Edited: {{fact}}",
+        "forgot": "Forgot: {{fact}}",
+        "addedMany": "Added {{count}} lines",
+        "forgotMany": "Forgot {{count}} lines",
+        "changedMany": "Changed {{count}} lines",
+        "secret": "{{author}} · Can’t be undone: it held a secret",
+        "chat": "Chat “{{title}}”",
+        "aChat": "A chat",
+        "chatFrom": "{{chat}} · from {{source}}",
+        "kept": "Synapse Lab · {{chat}} wrote over it",
+        "owner": "You, in Settings",
+        "bot": "Forget, from {{chat}}",
+        "undo": "Undo",
+        "tidyUp": "Tidy-up · Undo puts back all of its MEMORY.md changes"
       },
       "githubStatus": {
         "notInstalled": "Synapse Lab not installed",
@@ -229,13 +260,6 @@
       "title": "Shared links",
       "bots": "CoBots",
       "description": "Links you’ve published."
-    },
-    "defaultAgentView": {
-      "title": "Default agent view",
-      "chat": "Chat UI",
-      "tui": "TUI",
-      "chatDescription": "Read formatted messages and code.",
-      "tuiDescription": "Control the agent in the terminal."
     }
   },
   "common": {
@@ -287,6 +311,7 @@
       "updateStepsServiceManager": "Update it with its package manager or service manager.",
       "updateStepsSourceCheckout": "Update it from its source checkout.",
       "updateStepsServer": "Update Synapse Lab on the server, then restart it.",
+      "updateStepsServerOld": "This server is on an older version that doesn't support cross-machine updates. Update it once on the server itself, then you can update it from here.",
       "orcaVersion": "Synapse Lab version",
       "computerNotFound": "This computer isn’t on this phone.",
       "computerRemoved": "This computer was removed.",
@@ -335,6 +360,7 @@
       "failedPolicy": "This update is not allowed by your update policy.",
       "failedServerPolicy": "This server’s administrator policy does not allow this update.",
       "failedVersionMismatch": "The downloaded update changed before installation. Check again before retrying.",
+      "failedRuntimeChanged": "Synapse Lab restarted since it was checked. Check again before retrying.",
       "failedGone": "The computer no longer offers this update.",
       "failedDownload": "The download was interrupted.",
       "failedTimeout": "The computer stopped answering about the update.",
@@ -356,7 +382,6 @@
       "sshTerminal": "SSH terminal",
       "updateComputerFirst": "Update {{computer}} first",
       "updateInstructions": "Update instructions:",
-      "failedRuntimeChanged": "Synapse Lab restarted since it was checked. Check again before retrying.",
       "failure": {
         "restartToInstallFailedMac": "Could not restart to install the update. Quit and reopen Synapse Lab, then try again.",
         "installerStartFailed": "Could not start the update installer. Synapse Lab remains open.",
@@ -866,8 +891,8 @@
       "deleteFailed": "Failed to delete model",
       "updateFailed": "Failed to update dictation settings",
       "cloudModelNeedsKey": "Needs an OpenAI key",
-      "inUseNeedsUpdate": "Dictation is already in use on another device. {{update}} to dictate from both.",
       "openAiCompatibleLabel": "OpenAI-compatible",
+      "inUseNeedsUpdate": "Dictation is already in use on another device. {{update}} to dictate from both.",
       "connectionTooSlow": "Connection is too slow for voice dictation. Try again when the connection improves."
     },
     "controls": {
@@ -1000,6 +1025,7 @@
     },
     "activeAgents": {
       "heading": "Active",
+      "nothingRunning": "Nothing running",
       "seeAll": "See all agents"
     },
     "bots": {
@@ -1266,6 +1292,10 @@
       "update": "Synapse Lab needs iOS {{version}} or newer. Update it in Settings > General > Software Update.",
       "cannotUpdate": "Synapse Lab needs iOS {{version}} or newer, which this device can’t install.",
       "noUpdateOffered": "If no update is offered, Synapse Lab can’t run on this device."
+    },
+    "shellTooOld": {
+      "title": "Update Synapse Lab to open this workspace",
+      "body": "This version of the app cannot open the workspace it downloaded."
     }
   },
   "navigation": {
@@ -1436,7 +1466,8 @@
     },
     "agentSpinner": {
       "monitoring": "Monitoring background tasks",
-      "unconfirmed": "Couldn’t confirm"
+      "unconfirmed": "Couldn’t confirm",
+      "sleeping": "Sleeping"
     },
     "agentStateDot": {
       "monitoring": "Monitoring background tasks",
@@ -1930,6 +1961,23 @@
       "viewedFile": "{{path}} viewed"
     },
     "native-chat": {
+      "botFold": {
+        "count": "{{count}} updates",
+        "memoryUpdated": "Memory updated",
+        "toolAdded": "Tool added",
+        "importDone": "Import finished",
+        "ran": "Ran",
+        "automationCreated": "Automation created",
+        "automationUpdated": "Automation updated",
+        "waitOver": "Wait over"
+      },
+      "botRequest": {
+        "asked": "Asked",
+        "handedTo": "Handed to"
+      },
+      "clientAsk": {
+        "pairedComputer": "Paired computer"
+      },
       "turnDiff": {
         "partial": "Partial diff",
         "changed_one": "Changed {{count}} file",
@@ -1937,6 +1985,12 @@
         "showMoreFiles": "Show {{count}} more"
       },
       "composer": {
+        "commands": "Commands",
+        "skills": "Skills",
+        "agents": "Agents",
+        "recent": "Recent",
+        "bots": "Bots",
+        "files": "Files",
         "planMode": "Plan",
         "exitPlanMode": "Exit plan mode",
         "pastedTextLabel": "Pasted text",
@@ -1983,7 +2037,36 @@
       "slackMirror": {
         "retry": "Retry",
         "switch": "Post this chat to Slack",
-        "delete": "Delete from Slack"
+        "delete": "Delete from Slack",
+        "channel": "Also posts to {{channel}} thread",
+        "detailChannel": "Your messages and {{bot}}'s replies. Everyone in {{channel}} can see them. Tool calls and workers stay in Synapse Lab.",
+        "detailExternal": "Your messages and {{bot}}'s replies. Everyone in {{channel}} can see them, including people outside your workspace. Tool calls and workers stay in Synapse Lab.",
+        "detailFallback": "Posts as {{bot}} with your name. Update in Slack to post under your name.",
+        "detailOwnDm": "Your messages and {{bot}}'s replies. Only you see this DM. Tool calls and workers stay in Synapse Lab.",
+        "detailRemoved": "{{bot}} was removed from the channel.",
+        "detailRemovedFrom": "{{bot}} was removed from {{channel}}.",
+        "detailSomeonesDm": "Your messages and {{bot}}'s replies. The person in this DM sees them. Tool calls and workers stay in Synapse Lab.",
+        "detailTheirDm": "Your messages and {{bot}}'s replies. {{name}} sees them in their DM. Tool calls and workers stay in Synapse Lab.",
+        "detailThread": "Your messages and {{bot}}'s replies. Everyone in the channel can see them. Tool calls and workers stay in Synapse Lab.",
+        "detailUnavailable": "This Slack thread was deleted or its channel archived.",
+        "failed": "Not posted to Slack",
+        "failedEmpty": "Not posted to Slack · nothing to post",
+        "failedFile": "Not posted to Slack · file too large",
+        "failedTooLong": "Not posted to Slack · message too long",
+        "headingChannel": "Slack thread in {{channel}}",
+        "headingDm": "Slack DM",
+        "headingThread": "Slack thread",
+        "off": "Only in Synapse Lab",
+        "offNotInChannel": "Only in Synapse Lab · not in channel",
+        "offUnavailable": "Only in Synapse Lab · thread unavailable",
+        "ownDm": "Also posts to your DM with {{bot}}",
+        "posting": "Posting to Slack…",
+        "shortChannel": "{{channel}} thread",
+        "shortDm": "Slack DM",
+        "shortThread": "Slack thread",
+        "someonesDm": "Also posts to a DM with {{bot}}",
+        "theirDm": "Also posts to {{name}}'s DM with {{bot}}",
+        "thread": "Also posts to the Slack thread"
       },
       "dismissDeliveryNotice": "Dismiss",
       "typedBy": {
@@ -1999,15 +2082,23 @@
         "commandDescription": "Fork this chat from its latest response"
       },
       "usage": {
-        "description": "Show usage for this chat’s Codex account",
+        "description": "Show account and usage for this chat",
         "sharedAccount": "Current shared account",
-        "failed": "Codex usage couldn’t be loaded. Try again.",
+        "failed": "{{provider}} usage couldn't be loaded.",
         "codexVersion": "This Codex version doesn’t report usage. Update Codex.",
         "apiKeyAuth": "Codex usage isn’t available with an API key. Sign in to Codex with a ChatGPT account to view usage.",
-        "title": "Codex usage",
-        "loading": "Loading Codex usage…",
+        "title": "{{provider}} usage",
+        "loading": "Loading {{provider}} usage…",
         "account": "Account used by this chat",
-        "retry": "Retry"
+        "retry": "Try again",
+        "noQuota": "Quota isn't available for this account.",
+        "claudeAccount": "Claude account",
+        "googleAccount": "Saved Google account",
+        "customAuth": "API key or custom endpoint",
+        "geminiKey": "Gemini API key",
+        "signedOut": "Not signed in",
+        "unknown": "Account unavailable",
+        "payPerUse": "Pay per use"
       },
       "workerDock": {
         "coordinator": "Waiting on coordinator",
@@ -2034,29 +2125,22 @@
         "model": "Choose the model",
         "effort": "Choose reasoning effort",
         "planSwitch": "Switch to Plan mode",
-        "buildSwitch": "Switch to Build mode"
+        "buildSwitch": "Switch to Build mode",
+        "antigravityBoost": "Invoke the Boost multi-agent orchestrator for complex tasks.",
+        "antigravityBrowser": "Invoke a browser agent for web tasks.",
+        "antigravityCompact": "Compact the conversation now (summarize history to free up the context window).",
+        "antigravityGoal": "Run until the specified goal is completely finished.",
+        "antigravityGrillMe": "Interview me to align on a plan.",
+        "antigravityLearn": "Reflect on recent successes or corrections to capture reusable skills or rules.",
+        "antigravityPlan": "Plan carefully before executing a task.",
+        "antigravitySchedule": "Run an instruction on a recurring schedule or as a one-time timer.",
+        "antigravityTeamwork": "Invoke a team of agents to autonomously tackle large projects.",
+        "antigravityUsage": "Show session token usage and account quota"
       },
       "steer": {
-        "unread": "Steer · waiting to be read",
         "notAnswered": "Not answered",
-        "notAnsweredStop": "Not answered before Stop"
-      },
-      "botFold": {
-        "count": "{{count}} updates",
-        "memoryUpdated": "Memory updated",
-        "toolAdded": "Tool added",
-        "importDone": "Import finished",
-        "ran": "Ran",
-        "automationCreated": "Automation created",
-        "automationUpdated": "Automation updated",
-        "waitOver": "Wait over"
-      },
-      "botRequest": {
-        "asked": "Asked",
-        "handedTo": "Handed to"
-      },
-      "clientAsk": {
-        "pairedComputer": "Paired computer"
+        "notAnsweredStop": "Not answered before Stop",
+        "unread": "Waiting to be read"
       },
       "memoryUpdated": {
         "title": "Memory updated",
@@ -2079,6 +2163,15 @@
         "role": {
           "generalPurpose": "General purpose"
         }
+      },
+      "botContext": {
+        "soul": "Updated soul applied",
+        "memory": "Memory edited outside this chat"
+      },
+      "tidyUp": {
+        "changes_one": "{{count}} change",
+        "changes_other": "{{count}} changes",
+        "tidiedMemory": "Tidied memory"
       }
     },
     "hostOfflineBanner": {
@@ -2654,7 +2747,8 @@
       "loading": "Loading media...",
       "needsNewerOrca": "Previewing media needs a newer version.",
       "updateRequired": "Update Synapse Lab Mobile to play media in this workspace",
-      "unsupportedCodec": "Unable to play this media file. Its codec may not be supported on this device."
+      "unsupportedCodec": "Unable to play this media file. Its codec may not be supported on this device.",
+      "changed": "File changed during download. Retry the preview"
     },
     "filePreviewBody": {
       "emptyFile": "Empty file",
@@ -2863,6 +2957,7 @@
       "showMoreHint": "Shows the whole message"
     },
     "queuedMessageCardRow": {
+      "automation": "Automation",
       "images_one": "{{count}} image",
       "images_other": "{{count}} images",
       "sendAgainHint": "Send this message again",
@@ -2872,8 +2967,7 @@
       "moreActions": "More actions",
       "you": "You",
       "sendNow": "Send now",
-      "switchesTo": "Switches to {{agent}}",
-      "automation": "Automation"
+      "switchesTo": "Switches to {{agent}}"
     },
     "queuedMessageComposer": {
       "commandsNotAllowed": "Commands can't be saved in a queued message.",
@@ -2967,6 +3061,7 @@
       "chat": "Chat",
       "cli": "CLI",
       "cliOnly": "CLI only",
+      "chatOnly": "Chat only",
       "saveChangesTo": "Save changes to {{name}}?",
       "saveChangesToNotes": "Save changes to {{count}} notes?",
       "editsOnPhone": "Your edits are only on this phone.",
@@ -3451,6 +3546,7 @@
       "usageLimitSendAfterReset": "Send a message once it resets to continue.",
       "previousExitUnverifiable": "Couldn't stop {{agent}} from before.",
       "sessionBackendChanged": "Antigravity is signed in differently now, so this chat continues in a new conversation that includes its earlier messages.",
+      "sessionReplacedForMcpServers": "This chat's saved conversation may have an outdated MCP server setup, so it continues in a new conversation with its earlier messages.",
       "sessionRestoredWithHistory": "{{agent}} couldn't reopen its earlier session, so this chat continues in a new conversation that includes its earlier messages.",
       "sessionNotRestored": "{{agent}} couldn't reopen its earlier session, so this chat continues in a new one. {{agent}} doesn't remember the earlier messages.",
       "agentSwitchUnavailable": "{{targetAgent}} isn't available on the computer running this chat, so this chat stays on {{agent}}. Install {{targetAgent}} there or pick another agent.",
@@ -3504,6 +3600,7 @@
       "sendAgainToTryOnceMore": "Send your message again to try once more.",
       "couldNotStart": "{{agent}} couldn't start.",
       "couldNotRestart": "{{agent}} couldn't restart.",
+      "mcpServerFailed": "The {{server}} MCP server failed to connect. Reconnect it or remove it.",
       "cliTooOld": "{{agent}} {{installedVersion}} is too old for chats. Update to {{minimumVersion}} or newer.",
       "startTimedOut": "{{agent}} took too long to start (no response to {{method}} after {{seconds}}s).",
       "startTimedOutKeepsHappening": "If this keeps happening, the computer running this chat may be overloaded.",
@@ -3522,8 +3619,11 @@
       "codexManagedNotSignedIn": "This Codex account isn't signed in. Sign in again in Codex Accounts settings.",
       "antigravityNotSignedIn": "Antigravity isn't signed in. Sign in under Settings → Accounts → Antigravity. Then send your message again.",
       "antigravitySystemNotSignedIn": "Antigravity isn't signed in. Sign in by running `agy` on the computer running this chat, then send your message again.",
+      "antigravityAuthUnreachable": "Antigravity couldn't reach Google to verify your sign-in.",
       "antigravityAccountTypeUnsupported": "Antigravity does not support the selected account type. Update Antigravity or change the account type in Settings.",
       "antigravityCloudProjectMissing": "Google Agent Platform needs a Google Cloud project. Run `gcloud config set project <id>` or enter one in Settings.",
+      "antigravityApiKeyUnreadable": "The Gemini API key saved for Antigravity can't be read on this computer. Save it again under Settings → Accounts → Antigravity.",
+      "antigravityApiKeyMissing": "No Gemini API key is saved for Antigravity, and GEMINI_API_KEY isn't set. Add a key under Settings → Accounts → Antigravity.",
       "agentCommandNotSignedIn": "Sign in to {{agent}} with `{{loginCommand}}` on the computer running this chat.",
       "interactiveAgentNotSignedIn": "Sign in to {{agent}} by running `{{loginCommand}}` and using `{{slashCommand}}` on the computer running this chat.",
       "agentNotSignedIn": "Sign in to {{agent}}.",
@@ -3556,10 +3656,7 @@
       "chooseClaudeAccountThenRunCommand": "Choose or add one in Claude Accounts settings, then run /{{command}} again.",
       "chooseClaudeAccountThenSend": "Choose or add one in Claude Accounts settings, then send your message again.",
       "unconfirmed": "Couldn't confirm whether this was sent. It hasn't been resent.",
-      "permissionCheckUnavailable": "{{agent}} couldn't check tool permissions. Some actions did not run. You can continue in this chat.",
-      "mcpServerFailed": "The {{server}} MCP server failed to connect. Reconnect it or remove it.",
-      "antigravityApiKeyUnreadable": "The Gemini API key saved for Antigravity can't be read on this computer. Save it again under Settings → Accounts → Antigravity.",
-      "antigravityApiKeyMissing": "No Gemini API key is saved for Antigravity, and GEMINI_API_KEY isn't set. Add a key under Settings → Accounts → Antigravity."
+      "permissionCheckUnavailable": "{{agent}} couldn't check tool permissions. Some actions did not run. You can continue in this chat."
     },
     "writeNotice": {
       "notDoneReadHistory": "This chat's history couldn't be loaded.",
@@ -3612,6 +3709,8 @@
       "answerFirst": "Answer the question or approval first.",
       "backgroundTasksRunning": "Background tasks are still running.",
       "waitForBackgroundTasks": "Wait for the background tasks to finish.",
+      "workerTaskOpen": "This chat still has an open worker task.",
+      "waitForWorkerTask": "Try again after that task ends.",
       "messagesUnsettled": "A message you sent earlier isn't confirmed yet.",
       "settleEarlierMessage": "Wait for your earlier message to go through, or retry it.",
       "agentStillWorking": "The agent is still working.",
@@ -3645,16 +3744,14 @@
       "chatNotFound": "Synapse Lab can't find this chat.",
       "startNewChat": "Start a new chat to continue.",
       "tryAgain": "Try again.",
-      "requestLimit": "Synapse Lab hit a request limit.",
-      "workerTaskOpen": "This chat still has an open worker task.",
-      "waitForWorkerTask": "Try again after that task ends."
+      "requestLimit": "Synapse Lab hit a request limit."
     },
     "workerAutoClose": {
+      "badge": "Worker",
+      "badgeTooltip": "Orchestration worker",
       "keepOpen": "Keep open",
       "running": "Closes 2m after finishing",
-      "finished": "Closes in {{countdown}}",
-      "badge": "Worker",
-      "badgeTooltip": "Orchestration worker"
+      "finished": "Closes in {{countdown}}"
     },
     "terminalMoreKeys": {
       "sendKey": "Send {{label}}",
@@ -3968,10 +4065,10 @@
       "terminalExplanation": "Answer this OMP question in the terminal.",
       "answerInTerminal": "Answer in terminal",
       "asks": "{{name}} asks",
+      "collapse": "Collapse",
       "queue": "{{position}} of {{total}}",
       "queueLabel": "{{position}} of {{total}} waiting",
-      "stop": "Stop",
-      "collapse": "Collapse"
+      "stop": "Stop"
     },
     "promptStrip": {
       "expand": "Expand"
@@ -3994,6 +4091,8 @@
       "editInChatBox": "Your edit is in the chat box.",
       "queueChangedMove": "This queue changed. Try moving the message again.",
       "reconnectToEdit": "Reconnect to edit.",
+      "couldNotSend": "Couldn't send",
+      "couldNotSendRetryAfterTurn": "Couldn't send · retry after this turn",
       "sendFailedWaitForAgent": "Couldn't send — tap Send to retry once the agent finishes",
       "stoppedBeforeSent": "Stopped before it was sent"
     },
@@ -4017,15 +4116,17 @@
       "onAttach": "Applies when the chat attaches",
       "heldPickRefused": "{{picked}} isn't available in this chat. Kept {{kept}}.",
       "searchModels": "Search models",
-      "noModelsMatch": "No models match “{{query}}”"
+      "noModelsMatch": "No models match “{{query}}”",
+      "agent": "Agent",
+      "agentLabel": "Agent, {{value}}"
     },
     "sessionOptionRows": {
       "defaultMarker": "Default",
       "notReportedMarker": "Not reported",
       "moreModels": "More models",
       "fewerModels": "Fewer models",
-      "permissionModesNeedNewerOrca": "Every chat here uses the same permissions. Choosing a mode per chat needs a newer version.",
-      "legacyTag": "Legacy"
+      "legacyTag": "Legacy",
+      "permissionModesNeedNewerOrca": "Every chat here uses the same permissions. Choosing a mode per chat needs a newer version."
     },
     "stopButton": {
       "stoppingState": "Stopping…",
@@ -4072,6 +4173,7 @@
       "xhigh": "Extra high",
       "max": "Max",
       "ultra": "Ultra",
+      "persistent": "Persistent",
       "minimalShort": "Min",
       "mediumShort": "Med",
       "xhighShort": "XHigh",
@@ -4086,8 +4188,7 @@
       "permissionAppliesNextMessageCompact": "{{saved}} · next message",
       "permissionAppliesNextMessageTiming": "Applies next message · running {{active}}",
       "modelsLoading": "Loading models…",
-      "signInForModels": "Sign in to see the models you can use.",
-      "persistent": "Persistent"
+      "signInForModels": "Sign in to see the models you can use."
     },
     "streamFrame": {
       "streamFailed": "Transcript stream failed",
@@ -4139,6 +4240,8 @@
       "compaction": "Context compacted",
       "idleCompaction": "Context compacted while idle",
       "contextCleared": "Context cleared",
+      "automaticSwitchMoved": "Moved to {{account}}",
+      "automaticSwitchOnwardMoved": "{{from}} isn't signed in. Switched to {{to}}",
       "plan": "Plan",
       "botCreated": "CoBot created",
       "permissionDenied": "{{agent}} denied permission. View details.",
@@ -4164,8 +4267,7 @@
       "compactionTokens": "{{before}} → {{after}} tokens",
       "compactionTokensBefore": "from {{before}} tokens",
       "compactionTokensAfter": "now {{after}} tokens",
-      "automaticSwitchMoved": "Moved to {{account}}",
-      "automaticSwitchOnwardMoved": "{{from}} isn't signed in. Switched to {{to}}"
+      "harnessSwitched": "Switched from {{from}} to {{to}}"
     },
     "lookAroundOff": {
       "turnedOff_one": "Look around turned off: the last {{count}} look failed. Turn it back on in Settings.",
@@ -4187,7 +4289,6 @@
       "durationMinutes": "{{minutes}}m {{seconds}}s",
       "durationHours": "{{hours}}h {{minutes}}m {{seconds}}s",
       "result": "Result",
-      "exitCode": "exit {{exitCode}}",
       "running": "Running",
       "ran": "Ran",
       "reading": "Reading",
@@ -4214,7 +4315,8 @@
       "triedSearchWeb": "Tried to search the web",
       "task": "Task",
       "scheduling": "Scheduling",
-      "scheduled": "Scheduled"
+      "scheduled": "Scheduled",
+      "opensDetails": "Opens its details"
     },
     "nativeChatUserMessageFold": {
       "showLess": "Show less",
@@ -4251,7 +4353,7 @@
       "explanation": "Continue, and the agent first checks whether its last step finished."
     },
     "restartNote": {
-      "continued": "Synapse Lab asked this agent to continue after a restart. Your own prompt was not re-sent.",
+      "continued": "Synapse Lab asked the agent to continue after the restart.",
       "refused": "Synapse Lab couldn't continue this chat after the restart. Send a message to continue it.",
       "unconfirmed": "Synapse Lab asked this agent to continue after the restart but couldn't confirm it did. Check its latest reply before sending another message.",
       "notConnected": "Synapse Lab couldn't reconnect this chat after the restart, so it didn't ask the agent to continue."
@@ -4362,7 +4464,9 @@
       "photosAccessDenied": "Allow Synapse Lab to add photos in Settings",
       "imageTooLarge": "This image is too large",
       "previousImage": "Previous image",
-      "nextImage": "Next image"
+      "nextImage": "Next image",
+      "imageLoading": "Loading image",
+      "imageLoadFailed": "Couldn't load image"
     },
     "nativeChatVisual": {
       "defaultTitle": "Visualization",
@@ -4960,7 +5064,9 @@
     },
     "eventRow": {
       "running": "Running",
-      "failed": "Failed"
+      "failed": "Failed",
+      "failedValue": "failed",
+      "doneValue": "done"
     },
     "workerApproval": {
       "allowFor": "Allow {{tool}} for {{worker}}?",
@@ -4994,13 +5100,13 @@
     "pairedServerAsk": {
       "title": "{{from}} wants to message {{to}} on this computer",
       "once": "Allow once",
+      "alwaysAllow": "Always allow",
       "always": "Always allow {{server}}",
       "deny": "Deny",
       "thisServer": "this server",
       "onThisServer": "this server",
       "serverAccess": "Let agents on {{server}} message CoBots here?",
-      "notNow": "Not now",
-      "alwaysAllow": "Always allow"
+      "notNow": "Not now"
     },
     "sharedHeld": {
       "waiting": "Waiting for {{owner}}’s computer",
@@ -5018,7 +5124,8 @@
       "openOnComputer": "This file type can't be previewed on the phone. Open {{name}} on your computer.",
       "hostUpdateFeature": "Attachment previews need a newer version.",
       "loading": "Loading attachment…",
-      "markdownTruncated": "Showing first {{loaded}} of {{total}}. Tap Source for the rest."
+      "markdownTruncated": "Showing first {{loaded}} of {{total}}. Tap Source for the rest.",
+      "changed": "Attachment changed while it was loading."
     },
     "agentSession": {
       "launchFailed": "Could not open {{agent}} chat.",
@@ -5066,6 +5173,57 @@
       "runCommandTitle": "Run a command?",
       "approveActionTitle": "Approve this action?",
       "allowToolCallTitle": "Allow this tool call?"
+    },
+    "harnessSwitch": {
+      "pendingNextTurn": "Switches to {{agent}} for your next message",
+      "queuedMessageSwitchesTo": "Queued message switches to {{agent}}",
+      "currentAgent": "Current",
+      "pillLabelWithModel": "Switches to {{agent}} for your next message, {{model}}",
+      "hostOutdated": "Switching needs a newer version on {{host}}",
+      "hostUnsupported": "{{host}} can't switch agents yet",
+      "serverUnsupported": "This server can't switch agents yet",
+      "hostUnreachable": "Can't reach {{host}}",
+      "loadFailed": "Couldn't load agents"
+    },
+    "turnSummary": {
+      "fileEdited": "1 file edited",
+      "filesEdited": "{{value0}} files edited",
+      "fileRead": "1 file read",
+      "filesRead": "{{value0}} files read",
+      "search": "1 search",
+      "searches": "{{value0}} searches",
+      "folderListed": "1 folder listed",
+      "foldersListed": "{{value0}} folders listed",
+      "command": "1 command",
+      "commands": "{{value0}} commands",
+      "webSearch": "1 web search",
+      "webSearches": "{{value0}} web searches",
+      "browserStep": "1 browser step",
+      "browserSteps": "{{value0}} browser steps",
+      "integrationCall": "1 integration call",
+      "integrationCalls": "{{value0}} integration calls",
+      "agent": "1 agent",
+      "agents": "{{value0}} agents",
+      "planUpdated": "plan updated",
+      "tool": "1 tool",
+      "tools": "{{value0}} tools",
+      "failed": "{{value0}} failed"
+    },
+    "toolSheet": {
+      "failed": "Failed",
+      "done": "Done",
+      "stopped": "Stopped",
+      "exitCode": "exit {{value0}}",
+      "copyFailed": "Copy failed",
+      "copyCommand": "Copy command",
+      "copyOutput": "Copy output",
+      "command": "Command",
+      "output": "Output",
+      "openFile": "Open file",
+      "copyAnswer": "Copy answer",
+      "headOnly": "Showing the start only. Reopen to load the rest.",
+      "asked": "Asked",
+      "answer": "Answer"
     }
   },
   "sourceControl": {
@@ -6199,13 +6357,13 @@
       "teams": "Teams",
       "site": "Site",
       "backToFilter": "Back to Filter",
-      "which": "Which",
-      "show": "Show",
-      "whichAfterSearch": "Which (clear the search to change)",
       "gitlabInbox": "Inbox source",
       "gitlabInboxDefault": "Default checkout",
       "gitlabInboxScope": "All todos for the selected account",
-      "gitlabInboxUnavailable": "Unavailable"
+      "gitlabInboxUnavailable": "Unavailable",
+      "which": "Which",
+      "show": "Show",
+      "whichAfterSearch": "Which (clear the search to change)"
     },
     "itemComments": {
       "noComments": "No comments yet",
@@ -6433,6 +6591,11 @@
     }
   },
   "bots": {
+    "sharedAgents": {
+      "ownerOffline": "{{ownerName}}’s computer is offline",
+      "unshared": "This agent is no longer shared.",
+      "notSent": "Not sent; try again."
+    },
     "link": {
       "updateOrca": "Update Synapse Lab",
       "openRequestFailed": "Couldn’t open request",
@@ -6602,6 +6765,7 @@
     "chatStartFailed": "Couldn’t start the chat",
     "newHomeChat": {
       "action": "New Home Chat",
+      "sheetLabel": "Home chat",
       "hint": "starts fresh",
       "title": "Start a new Home Chat?",
       "description": "{{name}} keeps its soul and memory, but not this conversation."
@@ -6686,6 +6850,8 @@
     "section": {
       "title": "CoBots",
       "summary": "{{title}}, {{total}} CoBots, {{attention}} need you, {{unread}} unread, {{working}} working",
+      "loadingStatus": "Loading bots…",
+      "loadingShort": "Loading…",
       "newBot": "New CoBot",
       "reorderTitle": "Reorder CoBots",
       "reorder": "Reorder…"
@@ -6783,7 +6949,12 @@
       "stopValue": "Stop {{value0}}",
       "peerNeedsNewerOrca": "Adding its CoBots to a group needs a newer version.",
       "stoppedBeforeReply": "Stopped before replying",
-      "noReply": "Ended without a reply"
+      "noReply": "Ended without a reply",
+      "continuedInNextMessage": "Continued with your next message",
+      "correctMention": "Correct mention",
+      "unavailableBot": "Unavailable CoBot",
+      "allBotsCount": "All CoBots · {{count}}",
+      "mentionedCount": "{{count}} mentioned"
     },
     "templates": {
       "title": "CoBot templates",
@@ -7319,16 +7490,22 @@
     "list": {
       "updateOrcaOn": "Update Synapse Lab on {{host}}",
       "cantReach": "Can’t reach {{host}}. Its CoBots show when it’s back.",
+      "waitingFor": "Waiting for {{host}}…",
+      "notConnected": "{{host}} isn’t connected. Check it on your computer.",
+      "checkOnComputer": "Check {{host}} on your computer.",
+      "wslStopped": "{{host}} is stopped. Start it on your computer.",
+      "wslUnavailable": "{{host}} isn’t connected. Open it on your computer.",
+      "discoveryFailed": "Couldn’t check servers. Pull to retry.",
       "noBotsYet": "No CoBots yet.",
       "offline": "Offline",
       "offEnd": "CoBots are off on {{host}}.",
-      "readFailed": "Couldn’t load the CoBots on {{host}}.",
+      "readFailed": "Couldn’t load CoBots on {{host}}. Pull to retry.",
       "updateToSee": "Update Synapse Lab on {{host}} to see its CoBots.",
       "showMore": "Show {{count}} more",
       "showMoreBots_one": "Show {{count}} more CoBot",
       "showMoreBots_other": "Show {{count}} more CoBots",
       "paused": "Paused",
-      "pausedSummary": "{{title}}, {{count}} bots, {{attention}} need you"
+      "pausedSummary": "{{title}}, {{count}} CoBots, {{attention}} need you"
     },
     "chats": {
       "replying": "Replying…",
@@ -7379,7 +7556,8 @@
       "needsYouCount": "{{count}} needs you",
       "open": "Open",
       "delete": "Delete chat",
-      "noMessages": "No messages yet"
+      "noMessages": "No messages yet",
+      "kindConnector": "{{source}} chat"
     },
     "row": {
       "replyingIn": "Replying in {{place}}",
@@ -7465,7 +7643,8 @@
         "needsYou": "Needs you only",
         "label": "Filter items",
         "clear": "Clear filter",
-        "clearAll": "Clear filters"
+        "clearAll": "Clear filters",
+        "owner": "Owner"
       },
       "tab": "Items",
       "field": {
@@ -7499,6 +7678,9 @@
         "workerFailed": "Worker stopped:",
         "workerFinished": "Worker finished:",
         "noComments": "No comments yet.",
+        "answeredSummary": "{{summary}} · {{count}} questions",
+        "expandAnsweredAsk": "Show answered question: {{summary}}",
+        "expandPreviousAsk": "Show previous question: {{summary}}",
         "snoozed": "snoozed this until {{when}}",
         "snoozedBare": "snoozed this",
         "unsnoozed": "unsnoozed this",
@@ -7508,9 +7690,8 @@
         "discard": "Discard",
         "mayHaveArrived": "May have arrived.",
         "replyingTo": "Replying to: {{question}}. Go to the question",
-        "answeredSummary": "{{summary}} · {{count}} questions",
-        "expandAnsweredAsk": "Show answered question: {{summary}}",
-        "expandPreviousAsk": "Show previous question: {{summary}}"
+        "you": "You",
+        "anotherAgent": "Another agent"
       },
       "comment": {
         "offline": "{{host}} is offline. Your comment is kept; Comment works again when it’s back.",
@@ -7557,13 +7738,13 @@
         "links": "Links",
         "activity": "Activity",
         "showEarlier": "Show earlier",
+        "showEarlierCount": "Show {{count}} earlier",
         "showLess": "Show less",
         "showMore": "Show more",
         "placeOf": "{{index}} of {{total}}",
         "previous": "Previous item",
         "next": "Next item",
-        "numberLabel": "Item {{number}}",
-        "showEarlierCount": "Show {{count}} earlier"
+        "numberLabel": "Item {{number}}"
       },
       "readFailedShort": "Couldn’t load items.",
       "lastRead": "Showing the last items read.",
@@ -7643,7 +7824,11 @@
         "until": "Snoozed until {{when}}",
         "pickTitle": "Snooze until",
         "pickDay": "Snooze until which day?",
-        "pickHour": "At what time?"
+        "pickHour": "At what time?",
+        "later": "Later today",
+        "monday": "Monday",
+        "week": "In a week",
+        "inHours": "In {{count}} hours"
       },
       "readFailedTitle": "Couldn’t load items",
       "ask": {
@@ -7670,13 +7855,13 @@
       "pairedAsk": "{{from}} wants to message {{name}}",
       "connectorFix": "Sign in or fix it",
       "questions": "{{count}} questions",
+      "questionWithCount": "{{question}} · {{count}} questions",
       "signInApps": "Sign in to {{count}} apps",
       "listSeparator": ", ",
       "sent": "Sent “{{answer}}”",
       "answer": "Answer…",
       "changed": "It changed before your answer went. Check it again.",
-      "alreadySent": "It was already sent.",
-      "questionWithCount": "{{question}} · {{count}} questions"
+      "alreadySent": "It was already sent."
     },
     "chat": {
       "nothingToReport": "Nothing to report",
@@ -8133,11 +8318,13 @@
     },
     "agentSwitch": {
       "title": "Switch {{name}} to {{agent}}?",
-      "description": "{{name}}’s Home Chat starts fresh on {{agent}}. The current conversation stays in history.",
-      "kept": "Kept: soul, memory, automations, connectors",
-      "notKept": "Not kept: the current conversation",
-      "threads": "Slack threads already running stay on {{agent}} until they finish",
-      "action": "Switch to {{agent}}"
+      "action": "Switch to {{agent}}",
+      "changesHeading": "Changes",
+      "homeChatContinuesOn": "Home Chat continues on {{agent}}",
+      "newChatsUse": "New chats and automations use {{agent}}",
+      "staysSameHeading": "Stays the same",
+      "keptItems": "Home Chat history, memory, skills and tools",
+      "otherChatsKeep": "Other chats keep their agent"
     },
     "tools": {
       "add": "Add a tool",
@@ -8648,13 +8835,13 @@
         "createBot": "Create CoBot…",
         "contact": "Let it contact {{host}}",
         "files": "{{count}} files",
+        "files_one": "{{count}} file",
+        "files_other": "{{count}} files",
         "flagLine": "{{flag}}, line {{line}}",
         "off": "Off",
         "suggested": "Suggested · {{when}}",
         "memoryIndex": "Its memory index, with the shared notes",
-        "flagIn": "{{flag}} in {{where}}",
-        "files_one": "{{count}} file",
-        "files_other": "{{count}} files"
+        "flagIn": "{{flag}} in {{where}}"
       },
       "lines": "{{count}} lines",
       "backToSharing": "Back to Sharing",
@@ -8679,7 +8866,10 @@
         "moved": "This link was updated somewhere else. Open Share CoBot again to see it.",
         "unavailable": "Orca Cloud doesn’t accept CoBot shares yet.",
         "avatarRefused": "Orca Cloud refused the CoBot’s picture. Pick another picture, then try again.",
-        "tooLarge": "This CoBot is too large to share. Leave out some memory or skills, then try again."
+        "tooLarge": "This CoBot is too large to share. Leave out some memory or skills, then try again.",
+        "unreachable": "Couldn't reach Orca Cloud. Check your connection and try again.",
+        "newerSchema": "Update Synapse Lab to open this shared CoBot.",
+        "packageInvalid": "This shared CoBot couldn't be opened. Ask the person who shared it for a new link."
       },
       "reconnect": "Sign in to Synapse Lab again to share.",
       "flag": {
@@ -9093,6 +9283,7 @@
       "groupNameTaken": "{{name}} is already in this group. Members need different names so mentions stay unambiguous.",
       "groupPostFromHost": "To post in a group with CoBots on other computers, use {{host}}.",
       "groupPeerTooOld": "Update Synapse Lab on {{host}} to add its CoBots to a group.",
+      "groupRelayedWslHost": "CoBots on another computer's WSL host can only be in a group with CoBots on that same host.",
       "attachmentUnreadable": "{{name}} can't be read.",
       "attachmentTooLarge": "{{name}} is over {{maxMb}} MB.",
       "attachmentUploading": "{{name}} is still uploading.",
@@ -9143,11 +9334,6 @@
     },
     "memoryHistory": {
       "tidyUp": "Tidy-up"
-    },
-    "sharedAgents": {
-      "ownerOffline": "{{ownerName}}’s computer is offline",
-      "unshared": "This agent is no longer shared.",
-      "notSent": "Not sent; try again."
     },
     "newAgentChatUnavailable": "Unavailable"
   },
@@ -9269,6 +9455,7 @@
       "keepEditing": "Keep editing",
       "on": "On",
       "repeats": "Repeats",
+      "once": "Once",
       "moreActions": "More actions",
       "noRunsYet": "No runs yet",
       "nextRunToday": "Next run today at {{time}}",
@@ -9310,15 +9497,14 @@
       "copyRunId": "Copy run ID",
       "copyFailed": "Couldn’t copy",
       "searchRuns": "Search runs",
+      "searchAutomations": "Search automations",
       "filter": "Filter",
       "filterActive": "Filter, {{count}} active",
       "reset": "Reset",
       "done": "Done",
       "noMatchingRuns": "No matching runs",
       "needsNewerOrca": "Needed to run automations here",
-      "agentVerificationNeedsNewerOrca": "Checking this project’s agents needs a newer version.",
-      "once": "Once",
-      "searchAutomations": "Search automations"
+      "agentVerificationNeedsNewerOrca": "Checking this project’s agents needs a newer version."
     },
     "orphanIssues": {
       "hostReselection": "Edit this automation and reselect its host before running it.",
@@ -9363,19 +9549,19 @@
         "unsupported": "The selected automation host does not support this project."
       },
       "wslDistroStopped": "The WSL distro {{distro}} is stopped, so this scheduled run did not start it. Start the distro or use Run now; later runs go ahead while it runs.",
+      "wslBridgeOffline": "Projects in {{distro}} opened from Windows are offline. Move them to the {{distro}} host, or remove them from Synapse Lab.",
       "botsOff": "CoBots are turned off in Settings, so Synapse Lab skipped this run.",
       "botsOffByTeam": "CoBots are turned off by your team, so Synapse Lab skipped this run.",
       "botMissing": "The CoBot this automation runs as no longer exists.",
       "botFolderMissing": "The CoBot's folder is no longer available.",
       "botPaused": "{{bot}} is paused, so Synapse Lab skipped this run.",
       "earlierRunQueued": "An earlier scheduled run was still waiting to start, so Synapse Lab skipped this one.",
+      "sessionBusy": "Session busy",
       "precheckDidNotExit": "Precheck did not exit within {{seconds}} s.",
       "newWorkspaceDidNotStart": "The new workspace and its agent did not start within {{seconds}} s.",
       "chatDidNotTakeRun": "The agent's chat did not take this run within {{seconds}} s.",
       "terminalDidNotStart": "The agent's terminal did not start within {{seconds}} s.",
       "runCancelled": "Cancelled before Synapse Lab saw it finish.",
-      "wslBridgeOffline": "Projects in {{distro}} opened from Windows are offline. Move them to the {{distro}} host, or remove them from Synapse Lab.",
-      "sessionBusy": "Session busy",
       "agentDidNotReceiveQueuedPrompt": "{{agent}} did not receive this queued prompt. Open the chat before running again.",
       "agentCouldNotConfirmPromptOpenChatRunningItAgain": "{{agent}} could not confirm this run's prompt. Open the chat before running it again.",
       "agentCouldNotConfirmPromptOpenChat": "{{agent}} could not confirm this run's prompt. Open the chat before running again.",
@@ -9714,7 +9900,6 @@
   },
   "agents": {
     "list": {
-      "idleCount": "{{count}} idle",
       "offlineTitle": "{{desktop}} is offline",
       "offlineMessage": "Reconnect it to open this agent.",
       "actions": "Actions for {{title}}",
@@ -9729,7 +9914,17 @@
       "pairComputer": "Pair a computer to see its agents here.",
       "noComputerTitle": "No computer connected",
       "noComputerBody": "Agents show up here once a computer connects.",
-      "loading": "Loading agents…"
+      "loading": "Loading agents…",
+      "showMore": "Show {{shown}} more",
+      "remaining": "{{left}} remaining",
+      "showMoreWorkspaces_one": "Show {{count}} more workspace",
+      "showMoreWorkspaces_other": "Show {{count}} more workspaces",
+      "showMoreProjects_one": "Show {{count}} more project",
+      "showMoreProjects_other": "Show {{count}} more projects",
+      "showMoreAgents_one": "Show {{count}} more agent",
+      "showMoreAgents_other": "Show {{count}} more agents",
+      "showMoreComputers_one": "Show {{count}} more computer",
+      "showMoreComputers_other": "Show {{count}} more computers"
     },
     "actions": {
       "offlineHint": "Its desktop is offline.",
@@ -9770,7 +9965,11 @@
       "offlineSeenJustNow": "Offline · seen just now",
       "seenAgo": "Seen {{ago}} ago",
       "seenJustNow": "Seen just now",
-      "clear": "Clear"
+      "clear": "Clear",
+      "idle": "Idle",
+      "results": "Results",
+      "needYouCount_one": "{{count}} needs you",
+      "needYouCount_other": "{{count}} need you"
     },
     "swipe": {
       "read": "Read",
@@ -9877,6 +10076,7 @@
     "allWorkspaces": "All workspaces",
     "includingLater": "Including ones added later",
     "appliesToNewNote": "Changes apply to new sessions.",
+    "workspacesBotsHint": "Bots also need “{{setting}}” on in each bot’s Tools settings.",
     "allAgents": "All agents",
     "agentsOf": "{{on}} of {{total}}",
     "workspacesAll": "All",
@@ -9927,8 +10127,7 @@
     "restarted_other": "Restarted {{count}} sessions",
     "workspacesCount_one": "{{count}} workspace",
     "workspacesCount_other": "{{count}} workspaces",
-    "unreadableHttp": "Saved sign-in or key can’t be opened. Sign in again, or re-enter its headers below.",
-    "workspacesBotsHint": "Bots also need “{{setting}}” on in each bot’s Tools settings."
+    "unreadableHttp": "Saved sign-in or key can’t be opened. Sign in again, or re-enter its headers below."
   },
   "hostFolders": {
     "chooseFolderTitle": "Choose a folder",
@@ -10045,5 +10244,27 @@
     "claudeUnrenderableContent": "Claude sent content Synapse Lab cannot display yet",
     "commandNotStarted": "The command has not started yet.",
     "piDialogTooLarge": "Pi requested a dialog that was too large or exceeded the open dialog limit, so Synapse Lab cancelled it."
+  },
+  "workspaceRepos": {
+    "defaults": "Project defaults",
+    "load": "Could not load repos. Creating uses project defaults.",
+    "retry": "Retry",
+    "title": "Repos",
+    "baseLabel": "Base",
+    "base": "Base branch for {{repo}}",
+    "default": "Default branch"
+  },
+  "taskReview": {
+    "repos": "Repos",
+    "conflict": "Conflict",
+    "new": "Untracked",
+    "both": "Staged + unstaged",
+    "staged": "Staged",
+    "modified": "Unstaged",
+    "noDiff": "No text preview available",
+    "retry": "Retry",
+    "summary": "Repos {{repos}} · Changes {{files}}",
+    "unavailable": "No checkouts available",
+    "clean": "Clean"
   }
 }

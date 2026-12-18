@@ -184,6 +184,9 @@ jobs:
       fail-fast: false
       matrix:
         os: ${{ fromJSON(needs.changes.outputs.runners || '["ubuntu-22.04","ubuntu-24.04-arm","macos-15","windows-2022","windows-11-arm"]') }}
+        # No Linux build ships (2026-12-17 owner decision), so non-template runs drop the Linux lanes
+        # instead of showing them SKIPPED. Template qualification keeps all 5 lanes; revert if orcad runs on Linux servers.
+        exclude: ${{ fromJSON(inputs.build_template && '[]' || '[{"os":"ubuntu-22.04"},{"os":"ubuntu-24.04-arm"}]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     env:

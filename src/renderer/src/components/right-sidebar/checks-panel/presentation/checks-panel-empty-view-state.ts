@@ -5,7 +5,8 @@ import type { HostedReviewCreationBlockedReason } from '../../../../../../shared
 import type { PRRefreshErrorType } from '../../../../../../shared/github/pull-requests/refresh/pull-request-refresh-types'
 import type {
   ChecksPanelRefreshInput,
-  ChecksPanelReviewState
+  ChecksPanelReviewState,
+  ChecksPanelReviewStateInput
 } from '../review-state/checks-panel-review-state-model'
 import { getChecksPanelReviewState } from './checks-panel-empty-state'
 
@@ -95,6 +96,8 @@ export function resolveChecksPanelEmptyViewState(
     checksPanelHasHardRefreshError: boolean
     hardRefreshError: { errorType: PRRefreshErrorType } | null
     prRefreshState: ChecksPanelRefreshInput | undefined
+    requiresForcePushWithLease?: boolean
+    divergedTwins?: ChecksPanelReviewStateInput['divergedTwins']
   },
   t: Translate = translate
 ): {
@@ -148,6 +151,8 @@ export function resolveChecksPanelEmptyViewState(
       gitStatusPhase,
       hasUpstream: input.hasUpstream,
       hasCurrentBranch: Boolean(input.branch),
+      requiresForcePushWithLease: input.requiresForcePushWithLease,
+      divergedTwins: input.divergedTwins,
       isCheckingExistingReview
     },
     t

@@ -53,7 +53,8 @@ export function nativeChatFileOpenDeps(
     onOpenFailure: (failure) =>
       onMissing && failure.verdict === 'missing'
         ? onMissing()
-        : showFileLinkOpenFailureToast(target.absolutePath, failure)
+        : showFileLinkOpenFailureToast(target.absolutePath, failure),
+    ...(context.openInOwnerWindow ? { openInOwnerWindow: context.openInOwnerWindow } : {})
   }
 }
 

@@ -401,6 +401,16 @@
     }
   },
   "chat": {
+    "botContext": {
+      "memory": "Memória editada fora deste chat",
+      "soul": "Alma atualizada aplicada"
+    },
+    "tidyUp": {
+      "tidiedMemory": "Memória organizada",
+      "changes_one": "{{count}} mudança",
+      "changes_many": "{{count}} mudanças",
+      "changes_other": "{{count}} mudanças"
+    },
     "ask": {
       "send": "Enviar",
       "notNow": "Agora não",
@@ -498,7 +508,9 @@
       "photosAccessDenied": "Permita que o Synapse Lab adicione fotos em Ajustes",
       "imageTooLarge": "Esta imagem é grande demais",
       "previousImage": "Imagem anterior",
-      "nextImage": "Próxima imagem"
+      "nextImage": "Próxima imagem",
+      "imageLoading": "Carregando imagem",
+      "imageLoadFailed": "Não foi possível carregar a imagem"
     },
     "nativeChatProse": {
       "attachedImage": "Imagem anexada",
@@ -514,7 +526,6 @@
       "durationSeconds": "{{seconds}}s",
       "edited": "Editou",
       "editing": "Editando",
-      "exitCode": "saída {{exitCode}}",
       "fetched": "Obteve",
       "fetching": "Obtendo",
       "listed": "Listou",
@@ -538,7 +549,8 @@
       "triedSearchWeb": "Tentou buscar na web",
       "task": "Tarefa",
       "scheduling": "Agendando",
-      "scheduled": "Agendado"
+      "scheduled": "Agendado",
+      "opensDetails": "Abre os detalhes"
     },
     "nativeChatUserMessageFold": {
       "loadFailed": "Tentar carregar mensagem completa",
@@ -586,7 +598,8 @@
       "permissionOwnNextMessage": "As configurações de {{agent}} se aplicam a partir da sua próxima mensagem. Interrompa esta resposta para aplicá-las agora.",
       "codexModelRerouted": "O Codex trocou de modelo: {{from}} → {{to}}.",
       "verifyGoogleAccount": "Verificar conta do Google",
-      "googleVerificationHelp": "Ajuda com a verificação do Google"
+      "googleVerificationHelp": "Ajuda com a verificação do Google",
+      "harnessSwitched": "Mudou de {{from}} para {{to}}"
     },
     "ciResultLine": {
       "failingLead": "CI falhando em",
@@ -608,7 +621,7 @@
       "explanation": "Ao continuar, o agente verifica primeiro se a última etapa foi concluída."
     },
     "restartNote": {
-      "continued": "O Synapse Lab pediu a este agente que continuasse após uma reinicialização. Seu próprio prompt não foi reenviado.",
+      "continued": "O Synapse Lab pediu ao agente que continuasse após a reinicialização.",
       "refused": "O Synapse Lab não conseguiu continuar este chat após a reinicialização. Envie uma mensagem para continuar.",
       "unconfirmed": "O Synapse Lab pediu a este agente que continuasse após a reinicialização, mas não conseguiu confirmar que ele continuou. Confira a última resposta dele antes de enviar outra mensagem.",
       "notConnected": "O Synapse Lab não conseguiu reconectar este chat após a reinicialização, por isso não pediu ao agente que continuasse."
@@ -743,10 +756,10 @@
       "noEffortLevels": "Nenhum nível de esforço disponível",
       "toggleOption": "Alternar {{value0}}",
       "ultra": "Ultra",
+      "persistent": "Persistente",
       "xhigh": "Extra alto",
       "xhighShort": "Extra alto",
-      "ultracode": "Ultracode",
-      "persistent": "Persistente"
+      "ultracode": "Ultracode"
     },
     "sessionOptionPickers": {
       "dispatchUnconfirmed": "Enviado ao agente — não confirmado",
@@ -761,7 +774,9 @@
       "onAttach": "Aplica-se quando o chat se conectar",
       "heldPickRefused": "{{picked}} não está disponível neste chat. {{kept}} foi mantido.",
       "searchModels": "Buscar modelos",
-      "noModelsMatch": "Nenhum modelo corresponde a “{{query}}”"
+      "noModelsMatch": "Nenhum modelo corresponde a “{{query}}”",
+      "agent": "Agente",
+      "agentLabel": "Agente, {{value}}"
     },
     "sessionOptionRows": {
       "defaultMarker": "Padrão",
@@ -1447,7 +1462,9 @@
     },
     "eventRow": {
       "running": "Em execução",
-      "failed": "Falhou"
+      "failed": "Falhou",
+      "failedValue": "falhou",
+      "doneValue": "concluído"
     },
     "workerApproval": {
       "allowFor": "Permitir {{tool}} para {{worker}}?",
@@ -1481,13 +1498,18 @@
     "pairedServerAsk": {
       "title": "{{from}} quer enviar uma mensagem para {{to}} neste computador",
       "once": "Permitir uma vez",
+      "alwaysAllow": "Sempre permitir",
       "always": "Sempre permitir {{server}}",
       "deny": "Negar",
       "thisServer": "este servidor",
       "onThisServer": "este servidor",
       "serverAccess": "Permitir que agentes em {{server}} enviem mensagens para os CoBots daqui?",
-      "notNow": "Agora não",
-      "alwaysAllow": "Sempre permitir"
+      "notNow": "Agora não"
+    },
+    "tidyUpOff": {
+      "turnedOff_one": "Arrumação desativada: {{count}} arrumação falhou. {{error}}",
+      "turnedOff_many": "Arrumação desativada: as últimas {{count}} arrumações falharam. {{error}}",
+      "turnedOff_other": "Arrumação desativada: as últimas {{count}} arrumações falharam. {{error}}"
     },
     "mcp": {
       "status": {
@@ -1549,21 +1571,6 @@
       "needsNewerOrca": "Atualize o Synapse Lab em {{host}} para gerenciar os servidores MCP aqui.",
       "pasteHintCopyLink": "Não foi possível abrir o navegador automaticamente. Toque em “Copiar link”, abra-o no navegador e cole o endereço final aqui."
     },
-    "botContext": {
-      "memory": "Memória editada fora deste chat",
-      "soul": "Alma atualizada aplicada"
-    },
-    "tidyUp": {
-      "tidiedMemory": "Memória organizada",
-      "changes_one": "{{count}} mudança",
-      "changes_many": "{{count}} mudanças",
-      "changes_other": "{{count}} mudanças"
-    },
-    "tidyUpOff": {
-      "turnedOff_one": "Arrumação desativada: {{count}} arrumação falhou. {{error}}",
-      "turnedOff_many": "Arrumação desativada: as últimas {{count}} arrumações falharam. {{error}}",
-      "turnedOff_other": "Arrumação desativada: as últimas {{count}} arrumações falharam. {{error}}"
-    },
     "lookAroundOff": {
       "turnedOff_one": "Olhar ao redor desativado: a última {{count}} verificação falhou. Ative novamente em Configurações.",
       "turnedOff_other": "Olhar ao redor desativado: as últimas {{count}} verificações falharam. Ative novamente em Configurações.",
@@ -1581,7 +1588,8 @@
       "openOnComputer": "Este tipo de arquivo não pode ser pré-visualizado no telefone. Abra {{name}} no seu computador.",
       "hostUpdateFeature": "A pré-visualização de anexos precisa de uma versão mais recente.",
       "loading": "Carregando anexo…",
-      "markdownTruncated": "Exibindo os primeiros {{loaded}} de {{total}}. Toque em Código-fonte para ver o restante."
+      "markdownTruncated": "Exibindo os primeiros {{loaded}} de {{total}}. Toque em Código-fonte para ver o restante.",
+      "changed": "O anexo foi alterado enquanto era carregado."
     },
     "agentSession": {
       "launchFailed": "Não foi possível abrir o chat de {{agent}}.",
@@ -1629,6 +1637,57 @@
       "runCommandTitle": "Executar um comando?",
       "approveActionTitle": "Aprovar esta ação?",
       "allowToolCallTitle": "Permitir esta chamada de ferramenta?"
+    },
+    "harnessSwitch": {
+      "pendingNextTurn": "Muda para {{agent}} na sua próxima mensagem",
+      "queuedMessageSwitchesTo": "A mensagem na fila muda para {{agent}}",
+      "currentAgent": "Atual",
+      "pillLabelWithModel": "Muda para {{agent}} na sua próxima mensagem, {{model}}",
+      "hostOutdated": "Trocar de agente requer uma versão mais recente em {{host}}",
+      "hostUnsupported": "{{host}} ainda não pode trocar de agente",
+      "serverUnsupported": "Este servidor ainda não pode trocar de agente",
+      "hostUnreachable": "Não é possível alcançar {{host}}",
+      "loadFailed": "Não foi possível carregar os agentes"
+    },
+    "turnSummary": {
+      "fileEdited": "1 arquivo editado",
+      "filesEdited": "{{value0}} arquivos editados",
+      "fileRead": "1 arquivo lido",
+      "filesRead": "{{value0}} arquivos lidos",
+      "search": "1 busca",
+      "searches": "{{value0}} buscas",
+      "folderListed": "1 pasta listada",
+      "foldersListed": "{{value0}} pastas listadas",
+      "command": "1 comando",
+      "commands": "{{value0}} comandos",
+      "webSearch": "1 busca na web",
+      "webSearches": "{{value0}} buscas na web",
+      "browserStep": "1 etapa do navegador",
+      "browserSteps": "{{value0}} etapas do navegador",
+      "integrationCall": "1 chamada de integração",
+      "integrationCalls": "{{value0}} chamadas de integração",
+      "agent": "1 agente",
+      "agents": "{{value0}} agentes",
+      "planUpdated": "plano atualizado",
+      "tool": "1 ferramenta",
+      "tools": "{{value0}} ferramentas",
+      "failed": "{{value0}} com falha"
+    },
+    "toolSheet": {
+      "failed": "Falhou",
+      "done": "Concluído",
+      "stopped": "Parado",
+      "exitCode": "saída {{value0}}",
+      "copyFailed": "Falha ao copiar",
+      "copyCommand": "Copiar comando",
+      "copyOutput": "Copiar saída",
+      "command": "Comando",
+      "output": "Saída",
+      "openFile": "Abrir arquivo",
+      "copyAnswer": "Copiar resposta",
+      "headOnly": "Mostrando apenas o início. Reabra para carregar o restante.",
+      "asked": "Pergunta",
+      "answer": "Resposta"
     }
   },
   "common": {
@@ -1682,7 +1741,8 @@
     },
     "agentSpinner": {
       "monitoring": "Monitorando tarefas em segundo plano",
-      "unconfirmed": "Não foi possível confirmar"
+      "unconfirmed": "Não foi possível confirmar",
+      "sleeping": "Suspenso"
     },
     "agentStateDot": {
       "monitoring": "Monitorando tarefas em segundo plano",
@@ -2157,6 +2217,23 @@
       "label": "Diagrama Mermaid"
     },
     "native-chat": {
+      "botFold": {
+        "count": "{{count}} atualizações",
+        "memoryUpdated": "Memória atualizada",
+        "toolAdded": "Ferramenta adicionada",
+        "importDone": "Importação concluída",
+        "ran": "Executado",
+        "automationCreated": "Automação criada",
+        "automationUpdated": "Automação atualizada",
+        "waitOver": "Espera concluída"
+      },
+      "botRequest": {
+        "asked": "Perguntado",
+        "handedTo": "Passado para"
+      },
+      "clientAsk": {
+        "pairedComputer": "Computador pareado"
+      },
       "slashCommandDescriptions": {
         "newChat": "Iniciar um novo chat",
         "compactContext": "Compactar o contexto da conversa",
@@ -2164,7 +2241,17 @@
         "model": "Escolher o modelo",
         "effort": "Escolher o esforço de raciocínio",
         "planSwitch": "Mudar para o modo Plan",
-        "buildSwitch": "Mudar para o modo Build"
+        "buildSwitch": "Mudar para o modo Build",
+        "antigravityBoost": "Acionar o orquestrador multiagente Boost para tarefas complexas",
+        "antigravityBrowser": "Acionar um agente de navegador para tarefas na web",
+        "antigravityCompact": "Compactar a conversa agora (resumir o histórico para liberar a janela de contexto)",
+        "antigravityGoal": "Executar até concluir totalmente o objetivo especificado",
+        "antigravityGrillMe": "Fazer perguntas para alinhar um plano",
+        "antigravityLearn": "Analisar acertos ou correções recentes para registrar skills ou regras reutilizáveis",
+        "antigravityPlan": "Planejar com cuidado antes de executar uma tarefa",
+        "antigravitySchedule": "Executar uma instrução em um agendamento recorrente ou como temporizador único",
+        "antigravityTeamwork": "Acionar uma equipe de agentes para conduzir projetos grandes com autonomia",
+        "antigravityUsage": "Mostrar o uso de tokens da sessão e a cota da conta"
       },
       "composer": {
         "clearDescription": "Limpar contexto da conversa",
@@ -2192,7 +2279,13 @@
         "permissionFromAgentSettings": "{{mode}}, conforme as configurações do {{agent}}",
         "mcpSkillConnecting": "Conectando… as skills aparecem assim que estiver pronto.",
         "mcpSkillNeedsSignIn": "Requer login. Faça login em /mcp para usar suas skills.",
-        "mcpSkillSignInNotShared": "O chat não pode verificar skills neste servidor: o Claude Code mantém o login dele."
+        "mcpSkillSignInNotShared": "O chat não pode verificar skills neste servidor: o Claude Code mantém o login dele.",
+        "commands": "Comandos",
+        "skills": "Skills",
+        "agents": "Agentes",
+        "recent": "Recentes",
+        "bots": "Bots",
+        "files": "Arquivos"
       },
       "turnDiff": {
         "partial": "Diff parcial",
@@ -2221,7 +2314,36 @@
       "slackMirror": {
         "retry": "Tentar novamente",
         "switch": "Publicar este chat no Slack",
-        "delete": "Excluir do Slack"
+        "delete": "Excluir do Slack",
+        "channel": "Também publica na thread de {{channel}}",
+        "detailChannel": "Suas mensagens e as respostas de {{bot}}. Todos em {{channel}} podem vê-las. Chamadas de ferramentas e workers ficam no Synapse Lab.",
+        "detailExternal": "Suas mensagens e as respostas de {{bot}}. Todos em {{channel}} podem vê-las, inclusive pessoas de fora do seu workspace. Chamadas de ferramentas e workers ficam no Synapse Lab.",
+        "detailFallback": "Publica como {{bot}} com o seu nome. Atualize no Slack para publicar como você.",
+        "detailOwnDm": "Suas mensagens e as respostas de {{bot}}. Somente você vê esta DM. Chamadas de ferramentas e workers ficam no Synapse Lab.",
+        "detailRemoved": "{{bot}} foi removido do canal.",
+        "detailRemovedFrom": "{{bot}} foi removido de {{channel}}.",
+        "detailSomeonesDm": "Suas mensagens e as respostas de {{bot}}. A pessoa desta DM as vê. Chamadas de ferramentas e workers ficam no Synapse Lab.",
+        "detailTheirDm": "Suas mensagens e as respostas de {{bot}}. {{name}} as vê na própria DM. Chamadas de ferramentas e workers ficam no Synapse Lab.",
+        "detailThread": "Suas mensagens e as respostas de {{bot}}. Todos no canal podem vê-las. Chamadas de ferramentas e workers ficam no Synapse Lab.",
+        "detailUnavailable": "Esta thread do Slack foi excluída ou o canal dela foi arquivado.",
+        "failed": "Não publicado no Slack",
+        "failedEmpty": "Não publicado no Slack · nada para publicar",
+        "failedFile": "Não publicado no Slack · arquivo grande demais",
+        "failedTooLong": "Não publicado no Slack · mensagem longa demais",
+        "headingChannel": "Thread do Slack em {{channel}}",
+        "headingDm": "DM do Slack",
+        "headingThread": "Thread do Slack",
+        "off": "Somente no Synapse Lab",
+        "offNotInChannel": "Somente no Synapse Lab · fora do canal",
+        "offUnavailable": "Somente no Synapse Lab · thread indisponível",
+        "ownDm": "Também publica na sua DM com {{bot}}",
+        "posting": "Publicando no Slack…",
+        "shortChannel": "Thread de {{channel}}",
+        "shortDm": "DM do Slack",
+        "shortThread": "Thread do Slack",
+        "someonesDm": "Também publica em uma DM com {{bot}}",
+        "theirDm": "Também publica na DM de {{name}} com {{bot}}",
+        "thread": "Também publica na thread do Slack"
       },
       "dismissDeliveryNotice": "Dispensar",
       "typedBy": {
@@ -2237,15 +2359,23 @@
         "commandDescription": "Criar uma ramificação deste chat a partir da resposta mais recente"
       },
       "usage": {
-        "description": "Mostrar o uso da conta Codex deste chat",
+        "description": "Mostrar a conta e o uso deste chat",
         "sharedAccount": "Conta compartilhada atual",
-        "failed": "O uso do Codex não pôde ser carregado. Tente novamente.",
+        "failed": "Não foi possível carregar o uso de {{provider}}.",
         "codexVersion": "Esta versão do Codex não informa o uso. Atualize o Codex.",
         "apiKeyAuth": "O uso do Codex não está disponível com uma chave de API. Faça login no Codex com uma conta ChatGPT para visualizar o uso.",
-        "title": "Uso do Codex",
-        "loading": "Carregando uso do Codex…",
+        "title": "Uso de {{provider}}",
+        "loading": "Carregando o uso de {{provider}}…",
         "account": "Conta usada por este chat",
-        "retry": "Tentar novamente"
+        "retry": "Tentar novamente",
+        "noQuota": "A cota não está disponível para esta conta.",
+        "claudeAccount": "Conta do Claude",
+        "googleAccount": "Conta do Google salva",
+        "customAuth": "Chave de API ou endpoint personalizado",
+        "geminiKey": "Chave de API do Gemini",
+        "signedOut": "Sem sessão iniciada",
+        "unknown": "Conta indisponível",
+        "payPerUse": "Pagamento por uso"
       },
       "workerDock": {
         "coordinator": "Aguardando o coordenador",
@@ -2267,27 +2397,10 @@
         "workersRegion": "Workers",
         "stopOnComputer": "Pare ou limpe os workers no computador em que são executados"
       },
-      "botFold": {
-        "count": "{{count}} atualizações",
-        "memoryUpdated": "Memória atualizada",
-        "toolAdded": "Ferramenta adicionada",
-        "importDone": "Importação concluída",
-        "ran": "Executado",
-        "automationCreated": "Automação criada",
-        "automationUpdated": "Automação atualizada",
-        "waitOver": "Espera concluída"
-      },
-      "botRequest": {
-        "asked": "Perguntado",
-        "handedTo": "Passado para"
-      },
-      "clientAsk": {
-        "pairedComputer": "Computador pareado"
-      },
       "steer": {
         "notAnswered": "Não respondida",
         "notAnsweredStop": "Não respondida antes de Parar",
-        "unread": "Orientar · aguardando leitura"
+        "unread": "Aguardando leitura"
       },
       "duration": {
         "hoursMinutesSeconds": "{{hours}}h {{minutes}}m {{seconds}}s",
@@ -2314,6 +2427,16 @@
         "role": {
           "generalPurpose": "Uso geral"
         }
+      },
+      "botContext": {
+        "soul": "Alma atualizada aplicada",
+        "memory": "Memória editada fora deste chat"
+      },
+      "tidyUp": {
+        "changes_one": "{{count}} mudança",
+        "changes_other": "{{count}} mudanças",
+        "tidiedMemory": "Memória organizada",
+        "changes_many": "{{count}} mudanças"
       }
     },
     "hostOfflineBanner": {
@@ -2620,6 +2743,7 @@
     "setup": {
       "alreadyActive": "O ditado já está em uso no computador ou em outro celular. Atualize o Synapse Lab no computador para ditar em vários dispositivos ao mesmo tempo.",
       "cloudModelNeedsKey": "Requer uma chave da OpenAI",
+      "openAiCompatibleLabel": "Compatível com OpenAI",
       "inUseNeedsUpdate": "O ditado já está em uso em outro dispositivo. Para ditar nos dois, atualize o Synapse Lab ({{update}}).",
       "deleteFailed": "Falha ao excluir o modelo",
       "desktopUpdateRequired": "Atualize o app Synapse Lab no desktop pareado para usar as configurações de voz do celular.",
@@ -2631,7 +2755,6 @@
       "sessionLimit": "Há dispositivos demais ditando neste computador. Tente de novo quando um deles terminar.",
       "sessionLost": "O ditado perdeu a conexão com o computador. Tente novamente.",
       "updateFailed": "Falha ao atualizar as configurações de ditado",
-      "openAiCompatibleLabel": "Compatível com OpenAI",
       "connectionTooSlow": "A conexão está lenta demais para ditado por voz. Tente novamente quando a conexão melhorar."
     },
     "controls": {
@@ -2791,7 +2914,8 @@
       "loading": "Carregando mídia…",
       "needsNewerOrca": "A pré-visualização de mídia requer uma versão mais recente.",
       "updateRequired": "Atualize o Synapse Lab Mobile para reproduzir mídia neste espaço de trabalho",
-      "unsupportedCodec": "Não foi possível reproduzir este arquivo de mídia. O codec pode não ser compatível com este dispositivo."
+      "unsupportedCodec": "Não foi possível reproduzir este arquivo de mídia. O codec pode não ser compatível com este dispositivo.",
+      "changed": "O arquivo foi alterado durante o download. Tente a pré-visualização novamente"
     },
     "fileMutationOwnership": {
       "sshOwnerChanged": "Não foi possível verificar a conexão SSH. Reconecte o host e tente novamente."
@@ -2963,6 +3087,7 @@
     },
     "activeAgents": {
       "heading": "Ativos",
+      "nothingRunning": "Nada em execução",
       "seeAll": "Ver todos os agentes"
     },
     "bots": {
@@ -3045,7 +3170,8 @@
       "computerRemoved": "Este host foi removido deste celular.",
       "couldNotLoad": "Falha ao carregar o host.",
       "couldNotSave": "Falha ao salvar o host.",
-      "save": "Salvar"
+      "save": "Salvar",
+      "updateStepsServerOld": "Este servidor está em uma versão mais antiga que não oferece suporte a atualizações entre máquinas. Atualize-o uma vez no próprio servidor e depois você poderá atualizá-lo daqui."
     },
     "updates": {
       "cliFailedTitle": "Falha ao atualizar {{product}}",
@@ -3083,7 +3209,9 @@
       "failedGeneric": "A atualização parou antes de terminar.",
       "failedManual": "Este computador precisa ser atualizado manualmente.",
       "failedPolicy": "Esta atualização não é permitida pela sua política de atualização.",
+      "failedServerPolicy": "A política do administrador deste servidor não permite esta atualização.",
       "failedVersionMismatch": "A atualização baixada mudou antes da instalação. Verifique novamente antes de tentar outra vez.",
+      "failedRuntimeChanged": "O Synapse Lab reiniciou desde a última verificação. Verifique novamente antes de tentar outra vez.",
       "failedGone": "O computador não oferece mais esta atualização.",
       "failedDownload": "O download foi interrompido.",
       "failedTimeout": "O computador parou de responder sobre a atualização.",
@@ -3105,8 +3233,6 @@
       "updateAnywayCounted": "Há terminais em execução neste host. Eles continuam em execução durante a atualização, e seus painéis se reconectam quando o servidor do Synapse Lab reiniciar.",
       "serverUpdatedTo": "{{server}} atualizado para {{version}}",
       "updateComputerFirst": "Atualize {{computer}} primeiro",
-      "failedServerPolicy": "A política do administrador deste servidor não permite esta atualização.",
-      "failedRuntimeChanged": "O Synapse Lab reiniciou desde a última verificação. Verifique novamente antes de tentar outra vez.",
       "updateInstructions": "Instruções de atualização:",
       "failure": {
         "restartToInstallFailedMac": "Não foi possível reiniciar para instalar a atualização. Encerre e reabra o Synapse Lab e tente novamente.",
@@ -3997,6 +4123,8 @@
       "agentCommandFailed": "O Comando do {{agent}} em Configurações → Agentes não iniciou o {{agent}}: {{detail}}. Altere ou redefina o comando.",
       "antigravityAccountTypeUnsupported": "O Antigravity não oferece suporte ao tipo de conta selecionado. Atualize o Antigravity ou altere o tipo de conta em Configurações.",
       "antigravityCloudProjectMissing": "O Google Agent Platform precisa de um projeto do Google Cloud. Execute `gcloud config set project <id>` ou informe um projeto em Configurações.",
+      "antigravityApiKeyUnreadable": "Não é possível ler neste computador a chave de API do Gemini salva para o Antigravity. Salve-a novamente em Configurações → Contas → Antigravity.",
+      "antigravityApiKeyMissing": "Não há uma chave de API do Gemini salva para o Antigravity e GEMINI_API_KEY não está definida. Adicione uma chave em Configurações → Contas → Antigravity.",
       "agentCommandNotSignedIn": "Entre na conta de {{agent}} com `{{loginCommand}}` no computador que executa este chat.",
       "agentNotSignedIn": "Entre na conta de {{agent}}.",
       "agentStarting": "O agente ainda está iniciando.",
@@ -4077,6 +4205,7 @@
       "notSignedIn": "{{agent}} não está conectado à conta.",
       "previousExitUnverifiable": "Não foi possível parar a instância anterior de {{agent}}.",
       "sessionBackendChanged": "O login do Antigravity agora é diferente, então este chat continua em uma nova conversa que inclui as mensagens anteriores.",
+      "sessionReplacedForMcpServers": "A configuração dos servidores MCP da conversa salva pode estar desatualizada, por isso este chat continua em uma nova conversa com as mensagens anteriores.",
       "sessionRestoredWithHistory": "{{agent}} não conseguiu reabrir a sessão anterior, então este chat continua em uma nova conversa que inclui as mensagens anteriores.",
       "providerExitedAnswer": "{{agent}} parou, por isso sua resposta não foi enviada. Envie uma mensagem para continuar.",
       "providerExitedRejection": "{{agent}} parou antes de esta mensagem ser enviada.",
@@ -4130,8 +4259,6 @@
       "writeFailed": "O Synapse Lab não conseguiu repassar esta mensagem ao agente, por isso ela não foi enviada.",
       "pluginInputRequired": "{{agent}} parou porque o plugin \"{{plugin}}\" está aguardando uma entrada em um painel de terminal. Desative o plugin para sessões de chat ou execute a tarefa em um terminal {{agent}}.",
       "unconfirmed": "Não foi possível confirmar se isto foi enviado. Não foi reenviado.",
-      "antigravityApiKeyUnreadable": "Não é possível ler neste computador a chave de API do Gemini salva para o Antigravity. Salve-a novamente em Configurações → Contas → Antigravity.",
-      "antigravityApiKeyMissing": "Não há uma chave de API do Gemini salva para o Antigravity e GEMINI_API_KEY não está definida. Adicione uma chave em Configurações → Contas → Antigravity.",
       "agentSwitchUnavailable": "{{targetAgent}} não está disponível no computador que executa este chat, então este chat continua com {{agent}}. Instale {{targetAgent}} lá ou escolha outro agente.",
       "agentSwitchNoAccount": "Não foi possível trocar para {{targetAgent}}: ele não está conectado aqui. Entre em {{targetAgent}} e envie esta mensagem novamente. Este chat continua com {{agent}}.",
       "agentSwitchDropsApprovals": "{{targetAgent}} não pode pedir aprovação antes de agir, então este chat continua com {{agent}} enquanto ele solicita aprovação.",
@@ -4139,7 +4266,8 @@
       "mcpServerFailed": "O servidor MCP {{server}} falhou ao conectar. Reconecte-o ou remova-o.",
       "codexSystemHomeMissing": "A pasta padrão do sistema do Codex estava ausente quando este chat tentou iniciar. No computador que executa este chat, use um terminal com o mesmo HOME deste chat e execute `cd \"$HOME\" && env -u CODEX_HOME -u CODEX_SQLITE_HOME codex app-server` com a mesma instalação compatível do Codex. Quando o Codex tiver criado ~/.codex, pare esse comando e tente o chat novamente.",
       "conversationOpenElsewhere": "Outra janela, terminal ou chat do Codex está com esta conversa aberta. Feche-a lá e tente novamente.",
-      "permissionCheckUnavailable": "{{agent}} não conseguiu verificar as permissões de ferramentas. Algumas ações não foram executadas. Você pode continuar neste chat."
+      "permissionCheckUnavailable": "{{agent}} não conseguiu verificar as permissões de ferramentas. Algumas ações não foram executadas. Você pode continuar neste chat.",
+      "antigravityAuthUnreachable": "O Antigravity não conseguiu acessar o Google para verificar seu login."
     },
     "fileReader": {
       "copyReviewNotes": "Copiar notas de revisão",
@@ -4251,6 +4379,7 @@
     },
     "queuedMessageCardRow": {
       "images_many": "{{count}} imagens",
+      "automation": "Automação",
       "images_one": "{{count}} imagem",
       "images_other": "{{count}} imagens",
       "moreActions": "Mais ações",
@@ -4260,7 +4389,6 @@
       "interrupt": "Interromper e enviar",
       "interruptHint": "Parar o turno atual do agente e enviar esta mensagem agora",
       "sendNow": "Enviar agora",
-      "automation": "Automação",
       "switchesTo": "Muda para {{agent}}"
     },
     "queuedMessageComposer": {
@@ -4336,6 +4464,7 @@
       "chat": "Chat",
       "cli": "CLI",
       "cliOnly": "Somente CLI",
+      "chatOnly": "Somente chat",
       "saveChangesTo": "Salvar alterações em {{name}}?",
       "saveChangesToNotes": "Salvar alterações em {{count}} notas?",
       "editsOnPhone": "Suas edições estão somente neste celular.",
@@ -4647,11 +4776,11 @@
       "waitForWorkerTask": "Tente novamente após a conclusão dessa tarefa."
     },
     "workerAutoClose": {
+      "badge": "Worker",
+      "badgeTooltip": "Worker de orquestração",
       "keepOpen": "Manter aberto",
       "running": "Fecha 2 min após o fim",
-      "finished": "Fecha em {{countdown}}",
-      "badge": "Worker",
-      "badgeTooltip": "Worker de orquestração"
+      "finished": "Fecha em {{countdown}}"
     },
     "terminalLayoutSheet": {
       "title": "Layout do terminal",
@@ -4921,6 +5050,11 @@
         "heading": "PORCENTAGENS DE USO",
         "description": "As barras de uso no Início e em Contas mostram quanto de cada limite foi usado ou ainda resta. Salvo neste celular."
       },
+      "files": {
+        "compactFolders": "Pastas compactas",
+        "heading": "Arquivos",
+        "compactFoldersDescription": "Mostra pastas aninhadas em uma só linha, como src/main/kotlin."
+      },
       "theme": {
         "dark": "Escuro",
         "description": "A opção Sistema segue a configuração de tema claro ou escuro deste dispositivo.",
@@ -4952,6 +5086,13 @@
       "terminal": "Terminal",
       "troubleshooting": "Solução de problemas",
       "voice": "Voz"
+    },
+    "defaultAgentView": {
+      "title": "Visualização padrão do agente",
+      "chat": "Chat",
+      "tui": "TUI",
+      "chatDescription": "Leia mensagens e código formatados.",
+      "tuiDescription": "Controle o agente pelo terminal."
     },
     "menuScreen": {
       "privacyPolicy": "Política de privacidade",
@@ -5086,7 +5227,27 @@
         "yesterday": "Ontem",
         "undoAction": "Desfazer",
         "nothingToUndo": "Nada para desfazer: essas linhas mudaram desde então.",
-        "empty": "Nenhuma mudança ainda."
+        "empty": "Nenhuma mudança ainda.",
+        "aChat": "Um chat",
+        "added": "Adicionado: {{fact}}",
+        "addedMany": "Adicionou {{count}} linhas",
+        "bot": "Esquecer, de {{chat}}",
+        "changedMany": "Alterou {{count}} linhas",
+        "chat": "Chat “{{title}}”",
+        "chatFrom": "{{chat}} · de {{source}}",
+        "edited": "Editado: {{fact}}",
+        "forgot": "Esqueceu: {{fact}}",
+        "forgotMany": "Esqueceu {{count}} linhas",
+        "kept": "Synapse Lab · {{chat}} sobrescreveu esta linha",
+        "keptMany": "Manteve {{count}} linhas que outros chats sobrescreveram",
+        "keptOne": "Manteve uma linha que outro chat sobrescreveu",
+        "owner": "Você, em Configurações",
+        "secret": "{{author}} · Não pode ser desfeito: continha um segredo",
+        "tidied_one": "Arrumou {{count}} linha",
+        "tidied_other": "Arrumou {{count}} linhas",
+        "tidied_many": "Arrumou {{count}} linhas",
+        "tidyUp": "Arrumação · Desfazer restaura todas as alterações dela no MEMORY.md",
+        "undo": "Desfazer"
       },
       "githubStatus": {
         "notInstalled": "Synapse Lab não instalado",
@@ -5101,13 +5262,6 @@
       "title": "Links compartilhados",
       "bots": "CoBots",
       "description": "Links que você publicou."
-    },
-    "defaultAgentView": {
-      "title": "Visualização padrão do agente",
-      "chat": "Chat",
-      "tui": "TUI",
-      "chatDescription": "Leia mensagens e código formatados.",
-      "tuiDescription": "Controle o agente pelo terminal."
     }
   },
   "sourceControl": {
@@ -5509,73 +5663,81 @@
       "syncStatus": "{{ahead}} à frente, {{behind}} atrás"
     },
     "textGenerationFailure": {
-      "agentBinaryNotFound": "{{binary}} não foi encontrado no PATH. Instale {{label}} para usar mensagens de commit com IA.",
-      "agentCannotGenerateBranchName": "O agente \"{{agent}}\" não suporta nomes de branches da IA de Controle de Versão. Agentes suportados: {{agents}}, ou Comando personalizado.",
-      "agentCannotGenerateChatName": "O agente \"{{agent}}\" não suporta nomes dos chats. Agentes suportados: {{agents}}, ou Comando personalizado.",
-      "agentCannotGenerateCommitMessage": "O agente \"{{agent}}\" não suporta mensagens de commit da IA de Controle de Versão. Agentes suportados: {{agents}}, ou Comando personalizado.",
-      "agentCannotGeneratePullRequest": "O agente \"{{agent}}\" não suporta detalhes de pull requests da IA de Controle de Versão. Agentes suportados: {{agents}}, ou Comando personalizado.",
-      "agentCouldNotStart": "Não foi possível iniciar {{label}}. Verifique o comando do agente em Configurações e tente novamente.",
-      "agentFailedToStart": "Falha ao iniciar {{label}}. Verifique o comando do agente em Configurações e tente novamente.",
-      "agentReportedError": "{{label}} relatou um erro.",
+      "openCodeInvalidEvents": "OpenCode retornou eventos JSON inválidos.",
       "antigravityInvalidEvents": "Antigravity retornou eventos JSON inválidos.",
       "antigravityInvalidResult": "Antigravity retornou um resultado inválido.",
       "antigravityNoFinalResult": "Antigravity não retornou nenhum resultado final.",
-      "chatNameAgentUnsupported": "Escolha um agente compatível para gerar nomes dos chats nesta ação em Configurações -> Chat -> Nomes dos chats. Agentes suportados: {{agents}}, ou Comando personalizado.",
-      "chatNameCustomCommandEmpty": "O comando personalizado está vazio. Adicione um em Configurações -> Chat -> Nomes dos chats.",
-      "cliFailed": "O comando CLI de {{label}} falhou com o código {{exitCode}}.",
-      "cliFailedWithDetail": "O comando CLI de {{label}} falhou com o código {{exitCode}}: {{detail}}",
-      "cliTerminated": "O comando CLI de {{label}} foi interrompido antes de terminar.",
-      "cliTerminatedWithDetail": "O comando CLI de {{label}} foi interrompido antes de terminar: {{detail}}",
-      "commandTemplateEmptyBranchName": "O modelo de comando para nomes de branches está vazio.",
-      "commandTemplateEmptyChatName": "O modelo de comando para nomes dos chats está vazio.",
-      "commandTemplateEmptyCommitMessage": "O modelo de comando para mensagens de commit está vazio.",
-      "commandTemplateEmptyPullRequest": "O modelo de comando para detalhes de pull requests está vazio.",
-      "commitMessageUnparseable": "Não foi possível interpretar a mensagem de commit gerada.",
-      "emptyCommitMessage": "{{label}} retornou uma mensagem vazia.",
-      "emptyCommitMessageWithDetail": "{{label}} retornou uma mensagem vazia. Saída da CLI: {{detail}}",
-      "emptyJiraSummary": "{{label}} retornou um resumo vazio.",
-      "emptyJiraSummaryWithDetail": "{{label}} retornou um resumo vazio. Saída da CLI: {{detail}}",
-      "emptyPullRequestDetails": "{{label}} retornou detalhes vazios.",
-      "emptyPullRequestDetailsWithDetail": "{{label}} retornou detalhes vazios. Saída da CLI: {{detail}}",
-      "jiraAccountDisconnected": "Reconecte a conta do Jira selecionada neste host.",
-      "jiraDescriptionRequired": "A descrição é obrigatória.",
-      "jiraSummaryBusyInOtherDraft": "Um título do Jira já está sendo gerado em outro rascunho.",
-      "jiraSummaryEmptyAfterSanitization": "O resumo gerado ficou vazio após a limpeza.",
-      "kimiAgentChangeOnResume": "Kimi não pode mudar o agente ao retomar uma sessão. Remova a substituição do agente ou inicie uma nova sessão na receita de geração de texto ou nos argumentos da CLI.",
+      "kimiUnreadableOutput": "Kimi retornou uma saída que o Synapse Lab não conseguiu ler. Tente novamente.",
+      "kimiSessionOccupied": "Kimi não pôde usar esta sessão porque ela está ativa em outro cliente. Pare a sessão nesse cliente ou saia dele e tente novamente.",
+      "kimiInterrupted": "Kimi foi interrompido antes de concluir a geração de texto. Tente novamente.",
+      "kimiFailed": "Kimi não conseguiu concluir a geração de texto. Abra o Kimi no host de execução para verificar a falha antes de tentar novamente.",
       "kimiAgentOptionsConflict": "Kimi recebeu opções de agente conflitantes ou repetidas. Mantenha apenas uma opção --agent ou --agent-file na receita de geração de texto ou nos argumentos da CLI e tente novamente.",
-      "kimiAuthFailed": "Kimi não conseguiu se autenticar. Entre ou corrija as credenciais do provedor no host de execução e tente novamente.",
-      "kimiCancelled": "Kimi cancelou a solicitação antes de concluir a geração de texto. Tente novamente.",
-      "kimiConfigInvalid": "A configuração do Kimi é inválida. Verifique a configuração do modelo e do provedor no host de execução antes de tentar novamente.",
-      "kimiConflictingOptions": "Kimi recebeu opções conflitantes: {{option}} com {{otherOption}}. Corrija a receita de geração de texto ou os argumentos da CLI antes de tentar novamente.",
-      "kimiConnectionFailed": "Kimi não conseguiu se conectar ao provedor. Verifique a rede no host de execução e tente novamente.",
-      "kimiContextOverflow": "Kimi esgotou o contexto. Encurte o prompt ou inicie uma nova sessão e tente novamente.",
-      "kimiContinueSessionConflict": "Kimi recebeu opções conflitantes: --continue, --session. Corrija a receita de geração de texto ou os argumentos da CLI antes de tentar novamente.",
+      "kimiOptionRejected": "Kimi rejeitou uma opção ou um argumento. Corrija a receita de geração de texto ou os argumentos da CLI e tente novamente.",
+      "kimiSessionNotFound": "Kimi não encontrou a sessão solicitada. Use uma sessão existente ou inicie uma nova.",
+      "kimiSessionOtherDirectory": "Esta sessão do Kimi pertence a outro diretório. Retome-a lá ou use uma sessão criada para este espaço de trabalho.",
       "kimiCredentialVariableMissing": "Uma variável de ambiente de credenciais configurada para o Kimi está ausente. Defina-a no host de execução antes de tentar novamente.",
       "kimiCredentialsRequired": "Kimi precisa de credenciais do provedor. Abra o Kimi no host de execução para configurar um provedor ou entrar e tente novamente.",
+      "kimiModelMissing": "O Kimi não tem nenhum modelo utilizável configurado. Abra o Kimi no host de execução para configurar ou selecionar um modelo e tente novamente.",
+      "kimiPromptHookBlocked": "Um hook de prompt do Kimi bloqueou a solicitação ou o turno não pôde ser iniciado. Revise os hooks e a configuração do Kimi antes de tentar novamente.",
+      "kimiCancelled": "Kimi cancelou a solicitação antes de concluir a geração de texto. Tente novamente.",
+      "kimiEmptyPrompt": "Kimi recebeu um prompt vazio. Corrija essa entrada na receita de geração de texto ou nos argumentos da CLI e tente novamente.",
+      "kimiEmptyModel": "Kimi recebeu um valor de modelo vazio. Corrija essa entrada na receita de geração de texto ou nos argumentos da CLI e tente novamente.",
       "kimiEmptyAgent": "Kimi recebeu um valor de agente vazio. Corrija essa entrada na receita de geração de texto ou nos argumentos da CLI e tente novamente.",
       "kimiEmptyAgentFilePath": "Kimi recebeu um caminho de arquivo de agente vazio. Corrija essa entrada na receita de geração de texto ou nos argumentos da CLI e tente novamente.",
-      "kimiEmptyModel": "Kimi recebeu um valor de modelo vazio. Corrija essa entrada na receita de geração de texto ou nos argumentos da CLI e tente novamente.",
-      "kimiEmptyPrompt": "Kimi recebeu um prompt vazio. Corrija essa entrada na receita de geração de texto ou nos argumentos da CLI e tente novamente.",
-      "kimiFailed": "Kimi não conseguiu concluir a geração de texto. Abra o Kimi no host de execução para verificar a falha antes de tentar novamente.",
-      "kimiInterrupted": "Kimi foi interrompido antes de concluir a geração de texto. Tente novamente.",
-      "kimiModelMissing": "O Kimi não tem nenhum modelo utilizável configurado. Abra o Kimi no host de execução para configurar ou selecionar um modelo e tente novamente.",
-      "kimiOptionRejected": "Kimi rejeitou uma opção ou um argumento. Corrija a receita de geração de texto ou os argumentos da CLI e tente novamente.",
       "kimiOutputFormatInvalid": "O formato de saída do Kimi exige o modo prompt e um valor compatível: text ou stream-json. Corrija a receita de geração de texto ou os argumentos da CLI antes de tentar novamente.",
-      "kimiPromptHookBlocked": "Um hook de prompt do Kimi bloqueou a solicitação ou o turno não pôde ser iniciado. Revise os hooks e a configuração do Kimi antes de tentar novamente.",
-      "kimiProviderLimited": "Kimi atingiu um limite do provedor ou o provedor está ocupado. Aguarde antes de tentar novamente ou reduza a frequência das solicitações.",
-      "kimiResponseBlocked": "Kimi não conseguiu retornar uma resposta porque ela foi bloqueada. Revise o prompt ou a configuração do modelo antes de tentar novamente.",
       "kimiSessionIdRequired": "Kimi precisa de um ID de sessão para retomar no modo prompt. Corrija a receita de geração de texto ou os argumentos da CLI e tente novamente.",
-      "kimiSessionNotFound": "Kimi não encontrou a sessão solicitada. Use uma sessão existente ou inicie uma nova.",
-      "kimiSessionOccupied": "Kimi não pôde usar esta sessão porque ela está ativa em outro cliente. Pare a sessão nesse cliente ou saia dele e tente novamente.",
-      "kimiSessionOtherDirectory": "Esta sessão do Kimi pertence a outro diretório. Retome-a lá ou use uma sessão criada para este espaço de trabalho.",
-      "kimiUnreadableOutput": "Kimi retornou uma saída que o Synapse Lab não conseguiu ler. Tente novamente.",
-      "noBranchChanges": "Não há alterações na branch para resumir.",
-      "noModelForAgent": "Nenhum modelo está disponível para {{label}}.",
-      "noStagedChanges": "Não há alterações no stage para resumir.",
-      "openCodeInvalidEvents": "OpenCode retornou eventos JSON inválidos.",
+      "kimiConflictingOptions": "Kimi recebeu opções conflitantes: {{option}} com {{otherOption}}. Corrija a receita de geração de texto ou os argumentos da CLI antes de tentar novamente.",
+      "kimiContinueSessionConflict": "Kimi recebeu opções conflitantes: --continue, --session. Corrija a receita de geração de texto ou os argumentos da CLI antes de tentar novamente.",
+      "kimiAgentChangeOnResume": "Kimi não pode mudar o agente ao retomar uma sessão. Remova a substituição do agente ou inicie uma nova sessão na receita de geração de texto ou nos argumentos da CLI.",
+      "kimiResponseBlocked": "Kimi não conseguiu retornar uma resposta porque ela foi bloqueada. Revise o prompt ou a configuração do modelo antes de tentar novamente.",
+      "kimiAuthFailed": "Kimi não conseguiu se autenticar. Entre ou corrija as credenciais do provedor no host de execução e tente novamente.",
+      "kimiConnectionFailed": "Kimi não conseguiu se conectar ao provedor. Verifique a rede no host de execução e tente novamente.",
+      "kimiProviderLimited": "Kimi atingiu um limite do provedor ou o provedor está ocupado. Aguarde antes de tentar novamente ou reduza a frequência das solicitações.",
+      "kimiContextOverflow": "Kimi esgotou o contexto. Encurte o prompt ou inicie uma nova sessão e tente novamente.",
+      "kimiConfigInvalid": "A configuração do Kimi é inválida. Verifique a configuração do modelo e do provedor no host de execução antes de tentar novamente.",
+      "promptTooLargeForWindows": "O prompt de {{label}} é grande demais para a linha de comando do Windows. Adicione menos alterações ao stage e tente novamente.",
+      "promptTooLargeForArgument": "O prompt de {{label}} é grande demais para ser passado como um único argumento de linha de comando. Adicione menos alterações ao stage e tente novamente.",
+      "agentCouldNotStart": "Não foi possível iniciar {{label}}. Verifique o comando do agente em Configurações e tente novamente.",
+      "agentFailedToStart": "Falha ao iniciar {{label}}. Verifique o comando do agente em Configurações e tente novamente.",
+      "agentBinaryNotFound": "{{binary}} não foi encontrado no PATH. Instale {{label}} para usar mensagens de commit com IA.",
+      "timedOut": "A geração excedeu o tempo limite de {{seconds}} s.",
       "outputTooLarge": "O comando CLI de {{label}} gerou saída demais. Verifique a configuração da CLI do agente e tente novamente.",
-      "planAgentUnsupported": "O agente \"{{agent}}\" não suporta mensagens de commit com IA.",
+      "windowsBatchUnsafeArguments": "{{label}} é executado por um script em lote do Windows que não aceita o prompt de várias linhas como argumento. Em Configurações, indique o executável do agente ou use um comando personalizado sem {prompt} para que o Synapse Lab envie o prompt pelo stdin.",
+      "cliTerminated": "O comando CLI de {{label}} foi interrompido antes de terminar.",
+      "cliTerminatedWithDetail": "O comando CLI de {{label}} foi interrompido antes de terminar: {{detail}}",
+      "cliFailed": "O comando CLI de {{label}} falhou com o código {{exitCode}}.",
+      "cliFailedWithDetail": "O comando CLI de {{label}} falhou com o código {{exitCode}}: {{detail}}",
+      "agentReportedError": "{{label}} relatou um erro.",
+      "emptyCommitMessage": "{{label}} retornou uma mensagem vazia.",
+      "emptyCommitMessageWithDetail": "{{label}} retornou uma mensagem vazia. Saída da CLI: {{detail}}",
+      "emptyPullRequestDetails": "{{label}} retornou detalhes vazios.",
+      "emptyPullRequestDetailsWithDetail": "{{label}} retornou detalhes vazios. Saída da CLI: {{detail}}",
+      "emptyJiraSummary": "{{label}} retornou um resumo vazio.",
+      "emptyJiraSummaryWithDetail": "{{label}} retornou um resumo vazio. Saída da CLI: {{detail}}",
+      "commitMessageUnparseable": "Não foi possível interpretar a mensagem de commit gerada.",
+      "pullRequestDetailsUnparseable": "Não foi possível interpretar os detalhes gerados do pull request.",
+      "jiraSummaryEmptyAfterSanitization": "O resumo gerado ficou vazio após a limpeza.",
+      "jiraDescriptionRequired": "A descrição é obrigatória.",
+      "jiraAccountDisconnected": "Reconecte a conta do Jira selecionada neste host.",
+      "jiraSummaryBusyInOtherDraft": "Um título do Jira já está sendo gerado em outro rascunho.",
+      "stagedChangesReadFailed": "Não foi possível ler as alterações no stage.",
+      "noStagedChanges": "Não há alterações no stage para resumir.",
+      "noBranchChanges": "Não há alterações na branch para resumir.",
+      "commandTemplateEmptyCommitMessage": "O modelo de comando para mensagens de commit está vazio.",
+      "commandTemplateEmptyPullRequest": "O modelo de comando para detalhes de pull requests está vazio.",
+      "commandTemplateEmptyBranchName": "O modelo de comando para nomes de branches está vazio.",
+      "commandTemplateEmptyChatName": "O modelo de comando para nomes dos chats está vazio.",
+      "sourceControlAgentUnsupported": "Escolha um agente compatível com a IA de Controle de Versão para esta ação em Configurações -> Git -> IA de Controle de Versão. Agentes suportados: {{agents}}, ou Comando personalizado.",
+      "chatNameAgentUnsupported": "Escolha um agente compatível para gerar nomes dos chats nesta ação em Configurações -> Chat -> Nomes dos chats. Agentes suportados: {{agents}}, ou Comando personalizado.",
+      "sourceControlCustomCommandEmpty": "O comando personalizado está vazio. Adicione um em Configurações -> Git -> IA de Controle de Versão.",
+      "chatNameCustomCommandEmpty": "O comando personalizado está vazio. Adicione um em Configurações -> Chat -> Nomes dos chats.",
+      "agentCannotGenerateCommitMessage": "O agente \"{{agent}}\" não suporta mensagens de commit da IA de Controle de Versão. Agentes suportados: {{agents}}, ou Comando personalizado.",
+      "agentCannotGeneratePullRequest": "O agente \"{{agent}}\" não suporta detalhes de pull requests da IA de Controle de Versão. Agentes suportados: {{agents}}, ou Comando personalizado.",
+      "agentCannotGenerateBranchName": "O agente \"{{agent}}\" não suporta nomes de branches da IA de Controle de Versão. Agentes suportados: {{agents}}, ou Comando personalizado.",
+      "agentCannotGenerateChatName": "O agente \"{{agent}}\" não suporta nomes dos chats. Agentes suportados: {{agents}}, ou Comando personalizado.",
+      "noModelForAgent": "Nenhum modelo está disponível para {{label}}.",
       "planCustomCommandEmpty": "O comando personalizado está vazio. Adicione um em Configurações → Git → Mensagens de commit com IA.",
+      "planAgentUnsupported": "O agente \"{{agent}}\" não suporta mensagens de commit com IA.",
       "planModelUnavailable": "O modelo \"{{model}}\" não está disponível para {{label}}.",
       "planModelWithoutThinking": "O modelo \"{{model}}\" não suporta um nível de esforço de raciocínio.",
       "planThinkingLevelInvalid": "O nível de raciocínio \"{{level}}\" não é válido para {{model}}.",
@@ -5583,14 +5745,6 @@
       "claudeCliCannotRunToolFree": "O Claude Code precisa de uma atualização.",
       "dictationCleanupAgentUnsupported": "Escolha um agente compatível com a revisão por IA em Configurações -> Voz -> Revisão. Agentes compatíveis: {{agents}}, ou Comando personalizado.",
       "agentCannotGenerateDictationCleanup": "O agente \"{{agent}}\" não é compatível com a revisão do ditado. Agentes compatíveis: {{agents}}, ou Comando personalizado.",
-      "promptTooLargeForArgument": "O prompt de {{label}} é grande demais para ser passado como um único argumento de linha de comando. Adicione menos alterações ao stage e tente novamente.",
-      "promptTooLargeForWindows": "O prompt de {{label}} é grande demais para a linha de comando do Windows. Adicione menos alterações ao stage e tente novamente.",
-      "pullRequestDetailsUnparseable": "Não foi possível interpretar os detalhes gerados do pull request.",
-      "sourceControlAgentUnsupported": "Escolha um agente compatível com a IA de Controle de Versão para esta ação em Configurações -> Git -> IA de Controle de Versão. Agentes suportados: {{agents}}, ou Comando personalizado.",
-      "sourceControlCustomCommandEmpty": "O comando personalizado está vazio. Adicione um em Configurações -> Git -> IA de Controle de Versão.",
-      "stagedChangesReadFailed": "Não foi possível ler as alterações no stage.",
-      "timedOut": "A geração excedeu o tempo limite de {{seconds}} s.",
-      "windowsBatchUnsafeArguments": "{{label}} é executado por um script em lote do Windows que não aceita o prompt de várias linhas como argumento. Em Configurações, indique o executável do agente ou use um comando personalizado sem {prompt} para que o Synapse Lab envie o prompt pelo stdin.",
       "agentAccountPrepareFailed": "Falha ao preparar a conta de agente selecionada para gerar a mensagem de commit.",
       "branchNameEmptyAfterSanitization": "O nome da branch gerado ficou vazio após a sanitização.",
       "dictationReturnedNoText": "{{agent}} não retornou nenhum texto."
@@ -6514,6 +6668,10 @@
       "update": "O Synapse Lab precisa do iOS {{version}} ou mais recente. Atualize-o em Ajustes > Geral > Atualização de Software.",
       "cannotUpdate": "O Synapse Lab precisa do iOS {{version}} ou mais recente, que este dispositivo não pode instalar.",
       "noUpdateOffered": "Se nenhuma atualização for oferecida, o Synapse Lab não poderá ser executado neste dispositivo."
+    },
+    "shellTooOld": {
+      "title": "Atualize o Synapse Lab para abrir este espaço de trabalho",
+      "body": "Esta versão do app não consegue abrir o espaço de trabalho que baixou."
     }
   },
   "workspace": {
@@ -6530,6 +6688,13 @@
     }
   },
   "worktree": {
+    "desktopWslHostNotice": {
+      "yourComputer": "seu computador",
+      "distroHost": "WSL {{distro}}",
+      "stopped": "Os projetos em {{host}} não estão disponíveis porque a distribuição está parada. Abra o Synapse Lab em {{computer}} para iniciá-la.",
+      "updateNeeded": "Os projetos em {{host}} não estão disponíveis porque o servidor Synapse Lab precisa ser atualizado. Abra o Synapse Lab em {{computer}} para atualizá-lo.",
+      "notConnected": "Os projetos em {{host}} não estão disponíveis porque {{computer}} não está conectado a esse host. Abra o Synapse Lab em {{computer}} para se conectar."
+    },
     "agentRowDisplay": {
       "blocked": "Bloqueado",
       "days_many": "{{count}}d",
@@ -6580,13 +6745,6 @@
       "inProgress": "Em andamento",
       "inReview": "Em revisão",
       "done": "Concluído"
-    },
-    "desktopWslHostNotice": {
-      "yourComputer": "seu computador",
-      "distroHost": "WSL {{distro}}",
-      "stopped": "Os projetos em {{host}} não estão disponíveis porque a distribuição está parada. Abra o Synapse Lab em {{computer}} para iniciá-la.",
-      "updateNeeded": "Os projetos em {{host}} não estão disponíveis porque o servidor Synapse Lab precisa ser atualizado. Abra o Synapse Lab em {{computer}} para atualizá-lo.",
-      "notConnected": "Os projetos em {{host}} não estão disponíveis porque {{computer}} não está conectado a esse host. Abra o Synapse Lab em {{computer}} para se conectar."
     }
   },
   "mobileWebShell": {
@@ -6749,6 +6907,7 @@
       "copyRunId": "Copiar ID da execução",
       "copyFailed": "Não foi possível copiar",
       "searchRuns": "Buscar execuções",
+      "searchAutomations": "Buscar automações",
       "filter": "Filtro",
       "filterActive": "Filtro, ativos: {{count}}",
       "reset": "Redefinir",
@@ -6757,7 +6916,6 @@
       "needsNewerOrca": "Necessário para executar automações aqui",
       "chooseHost": "Automações em {{host}}, escolha outro host",
       "agentVerificationNeedsNewerOrca": "Verificar os agentes deste projeto requer uma versão mais recente.",
-      "searchAutomations": "Buscar automações",
       "once": "Uma vez"
     },
     "orphanIssues": {
@@ -6794,6 +6952,7 @@
       "hooksReviewBlocked": "O agente está aguardando alguém revisar os hooks novos ou alterados (“Hooks need review”). Abra esta execução e confie neles ou remova-os. As execuções agendadas continuam e serão bem-sucedidas assim que não houver mais nada para revisar.",
       "agentNeverStarted": "O agente da automação nunca foi iniciado após o envio do prompt.",
       "agentNoCompletion": "O agente da automação não informou a conclusão.",
+      "agentInterrupted": "O agente foi interrompido antes de terminar esta execução.",
       "watchTimedOut": "O Synapse Lab parou de monitorar esta execução após 6 horas sem um sinal de conclusão.",
       "projectSetupState": {
         "notSetUp": "O projeto não está configurado no host selecionado para a automação.",
@@ -6802,20 +6961,19 @@
         "unsupported": "O host selecionado para a automação não oferece suporte a este projeto."
       },
       "wslDistroStopped": "A distribuição WSL {{distro}} está parada, então esta execução agendada não a iniciou. Inicie a distribuição ou use Executar agora; as próximas execuções acontecem enquanto ela estiver em execução.",
-      "agentInterrupted": "O agente foi interrompido antes de terminar esta execução.",
+      "wslBridgeOffline": "Os projetos de {{distro}} abertos pelo Windows estão offline. Mova-os para o host {{distro}} ou remova-os do Synapse Lab.",
       "botsOff": "Os CoBots estão desativados nas Configurações, então o Synapse Lab pulou esta execução.",
       "botsOffByTeam": "Os CoBots foram desativados pela sua equipe, então o Synapse Lab ignorou esta execução.",
       "botMissing": "O CoBot com que esta automação é executada não existe mais.",
       "botFolderMissing": "A pasta do CoBot não está mais disponível.",
       "botPaused": "{{bot}} está pausado, então o Synapse Lab pulou esta execução.",
       "earlierRunQueued": "Uma execução agendada anterior ainda aguardava para iniciar, então o Synapse Lab pulou esta.",
+      "sessionBusy": "Sessão ocupada",
       "precheckDidNotExit": "A pré-verificação não terminou em {{seconds}} s.",
       "newWorkspaceDidNotStart": "O novo espaço de trabalho e seu agente não iniciaram em {{seconds}} s.",
       "chatDidNotTakeRun": "O chat do agente não recebeu esta execução em {{seconds}} s.",
       "terminalDidNotStart": "O terminal do agente não iniciou em {{seconds}} s.",
       "runCancelled": "Cancelada antes de o Synapse Lab ver a conclusão.",
-      "wslBridgeOffline": "Os projetos de {{distro}} abertos pelo Windows estão offline. Mova-os para o host {{distro}} ou remova-os do Synapse Lab.",
-      "sessionBusy": "Sessão ocupada",
       "agentDidNotReceiveQueuedPrompt": "{{agent}} não recebeu este prompt na fila. Abra o chat antes de executar novamente.",
       "agentCouldNotConfirmPromptOpenChatRunningItAgain": "{{agent}} não pôde confirmar o prompt desta execução. Abra o chat antes de executá-la novamente.",
       "agentCouldNotConfirmPromptOpenChat": "{{agent}} não pôde confirmar o prompt desta execução. Abra o chat antes de executar novamente.",
@@ -7048,6 +7206,10 @@
           "grokBillingUsageMissing": "A resposta de cobrança do Grok não incluiu o uso de créditos",
           "grokUsageUnauthorizedHttp": "Solicitação de uso do Grok não autorizada (HTTP {{status}})",
           "grokUsageFailedHttp": "Falha na solicitação de uso do Grok (HTTP {{status}})",
+          "geminiOauthDisabled": "O OAuth da Gemini CLI está desativado nas configurações",
+          "geminiCredentialsNotFound": "Credenciais da Gemini CLI não encontradas",
+          "geminiProjectIdNotFound": "ID do projeto Gemini não encontrado",
+          "tokenRefreshFailed": "Falha ao atualizar o token",
           "codexNotSignedIn": "Codex não conectado",
           "codexHomeUnavailable": "Diretório home do Codex indisponível",
           "wslCodexHomeUnavailable": "Diretório home do Codex no WSL indisponível para {{distro}}",
@@ -7066,6 +7228,9 @@
           "ptyUsageTimeout": "Tempo limite do PTY esgotado — o painel /usage não foi exibido",
           "cliExitedBeforeUsage": "A CLI foi encerrada antes de exibir /usage",
           "cliExitedBeforeStatus": "A CLI foi encerrada antes de o status ficar disponível",
+          "quotaFetchFailed": "Falha ao buscar cota ({{status}})",
+          "geminiProjectIdLoadFailed": "Falha ao carregar o ID do projeto Gemini (HTTP {{status}})",
+          "geminiProjectIdMissingInResponse": "ID do projeto Gemini não encontrado na resposta da API",
           "minimaxUsageFetchFailed": "Falha ao obter o uso do MiniMax ({{status}})",
           "minimaxReturnedError": "O MiniMax retornou um erro",
           "minimaxInvalidUsageResponse": "Resposta de uso do MiniMax inválida",
@@ -7090,13 +7255,6 @@
           "noSubscriptionApiKeyBilling": "Sem plano de assinatura — cobrança por chave de API",
           "claudeWaitingCredentialRotate": "A atualização do uso do Claude está aguardando o terminal ativo do Claude renovar as credenciais.",
           "unknown": "Erro desconhecido",
-          "geminiOauthDisabled": "O OAuth da Gemini CLI está desativado nas configurações",
-          "geminiCredentialsNotFound": "Credenciais da Gemini CLI não encontradas",
-          "geminiProjectIdNotFound": "ID do projeto Gemini não encontrado",
-          "tokenRefreshFailed": "Falha ao atualizar o token",
-          "quotaFetchFailed": "Falha ao buscar cota ({{status}})",
-          "geminiProjectIdLoadFailed": "Falha ao carregar o ID do projeto Gemini (HTTP {{status}})",
-          "geminiProjectIdMissingInResponse": "ID do projeto Gemini não encontrado na resposta da API",
           "codexTemporarilyRateLimited": "O uso do Codex está temporariamente limitado por taxa.",
           "copilotNoLocalSignIn": "Nenhum login do GitHub Copilot CLI foi encontrado neste computador — execute `copilot login` em um terminal.",
           "copilotNoWslSignIn": "Nenhum login do GitHub Copilot CLI foi encontrado no WSL ({{distro}}) — execute `copilot login` lá.",
@@ -7148,7 +7306,6 @@
   },
   "agents": {
     "list": {
-      "idleCount": "Ociosos: {{count}}",
       "offlineTitle": "{{desktop}} está offline",
       "offlineMessage": "Reconecte-o para abrir este agente.",
       "actions": "Ações para {{title}}",
@@ -7164,7 +7321,21 @@
       "pairComputer": "Pareie um computador para ver os agentes dele aqui.",
       "noComputerTitle": "Nenhum computador conectado",
       "noComputerBody": "Os agentes aparecem aqui assim que um computador se conecta.",
-      "loading": "Carregando agentes…"
+      "loading": "Carregando agentes…",
+      "showMore": "Mostrar mais {{shown}}",
+      "remaining": "{{left}} restantes",
+      "showMoreWorkspaces_one": "Mostrar mais {{count}} espaço de trabalho",
+      "showMoreWorkspaces_many": "Mostrar mais {{count}} espaços de trabalho",
+      "showMoreWorkspaces_other": "Mostrar mais {{count}} espaços de trabalho",
+      "showMoreProjects_one": "Mostrar mais {{count}} projeto",
+      "showMoreProjects_many": "Mostrar mais {{count}} projetos",
+      "showMoreProjects_other": "Mostrar mais {{count}} projetos",
+      "showMoreAgents_one": "Mostrar mais {{count}} agente",
+      "showMoreAgents_many": "Mostrar mais {{count}} agentes",
+      "showMoreAgents_other": "Mostrar mais {{count}} agentes",
+      "showMoreComputers_one": "Mostrar mais {{count}} computador",
+      "showMoreComputers_many": "Mostrar mais {{count}} computadores",
+      "showMoreComputers_other": "Mostrar mais {{count}} computadores"
     },
     "actions": {
       "offlineHint": "O desktop dele está offline.",
@@ -7205,7 +7376,12 @@
       "offlineSeenJustNow": "Offline · visto agora mesmo",
       "seenAgo": "Visto há {{ago}}",
       "seenJustNow": "Visto agora mesmo",
-      "clear": "Limpar"
+      "clear": "Limpar",
+      "idle": "Inativo",
+      "results": "Resultados",
+      "needYouCount_one": "{{count}} precisa de você",
+      "needYouCount_many": "{{count}} precisam de você",
+      "needYouCount_other": "{{count}} precisam de você"
     },
     "swipe": {
       "read": "Lido",
@@ -7343,7 +7519,8 @@
       "action": "Novo chat principal",
       "hint": "recomeça do zero",
       "title": "Iniciar um novo chat principal?",
-      "description": "{{name}} mantém a alma e a memória, mas não esta conversa."
+      "description": "{{name}} mantém a alma e a memória, mas não esta conversa.",
+      "sheetLabel": "Chat principal"
     },
     "sideChatsWith": "Chats paralelos com {{name}}",
     "newAgentChat": "Novo chat do {{agent}}",
@@ -7495,7 +7672,12 @@
       "stopValue": "Parar {{value0}}",
       "peerNeedsNewerOrca": "Adicionar os CoBots dele a um grupo requer uma versão mais recente.",
       "stoppedBeforeReply": "Interrompido antes de responder",
-      "noReply": "Encerrado sem resposta"
+      "noReply": "Encerrado sem resposta",
+      "continuedInNextMessage": "Continuou com a sua próxima mensagem",
+      "allBotsCount": "Todos os bots · {{count}}",
+      "correctMention": "Corrigir menção",
+      "mentionedCount": "{{count}} mencionados",
+      "unavailableBot": "Bot indisponível"
     },
     "templates": {
       "title": "Modelos de CoBots",
@@ -7514,15 +7696,6 @@
       "search": "Pesquisar modelos",
       "noMatch": "Nenhum modelo corresponde a “{{query}}”",
       "allCategories": "Todos",
-      "backToTemplates": "Voltar para modelos",
-      "category": {
-        "coding": "Programação",
-        "releases": "Lançamentos e CI",
-        "support": "Suporte e triagem",
-        "planning": "Planejamento e docs",
-        "ops": "Operações",
-        "personal": "Assistente pessoal"
-      },
       "pr-review": {
         "name": "Revisão de pull request",
         "line": "Revisa os pull requests em que pedem sua revisão e lista alterações arriscadas.",
@@ -7900,6 +8073,15 @@
             "action": "Nota de preparação"
           }
         }
+      },
+      "backToTemplates": "Voltar para modelos",
+      "category": {
+        "coding": "Programação",
+        "releases": "Lançamentos e CI",
+        "support": "Suporte e triagem",
+        "planning": "Planejamento e docs",
+        "ops": "Operações",
+        "personal": "Assistente pessoal"
       }
     },
     "tidyUp": {
@@ -8010,7 +8192,8 @@
         "needsYou": "Só o que precisa de você",
         "label": "Filtrar itens",
         "clear": "Limpar filtro",
-        "clearAll": "Limpar filtros"
+        "clearAll": "Limpar filtros",
+        "owner": "Proprietário"
       },
       "tab": "Itens",
       "field": {
@@ -8055,7 +8238,9 @@
         "startedAfterActor": "iniciou:",
         "answeredSummary": "{{summary}} · {{count}} perguntas",
         "expandAnsweredAsk": "Mostrar pergunta respondida: {{summary}}",
-        "expandPreviousAsk": "Mostrar pergunta anterior: {{summary}}"
+        "expandPreviousAsk": "Mostrar pergunta anterior: {{summary}}",
+        "anotherAgent": "Outro agente",
+        "you": "Você"
       },
       "comment": {
         "offline": "{{host}} está offline. Seu comentário fica guardado; Comentar volta a funcionar quando ele voltar.",
@@ -8157,7 +8342,11 @@
         "until": "Adiado até {{when}}",
         "pickTitle": "Adiar até",
         "pickDay": "Adiar até que dia?",
-        "pickHour": "A que horas?"
+        "pickHour": "A que horas?",
+        "later": "Mais tarde hoje",
+        "monday": "Segunda-feira",
+        "week": "Em uma semana",
+        "inHours": "Em {{count}} horas"
       },
       "readFailedTitle": "Não foi possível carregar os itens",
       "readFailedClosedPage": "Não foi possível ler mais itens fechados.",
@@ -8557,11 +8746,13 @@
     },
     "agentSwitch": {
       "title": "Mudar {{name}} para {{agent}}?",
-      "kept": "Mantidos: alma, memória, automações, conectores",
-      "notKept": "Não mantida: a conversa atual",
-      "threads": "Threads do Slack já em andamento continuam no {{agent}} até terminarem",
       "action": "Mudar para {{agent}}",
-      "description": "O chat principal de {{name}} recomeça do zero no {{agent}}. A conversa atual fica no histórico."
+      "changesHeading": "Alterações",
+      "homeChatContinuesOn": "O chat principal continua em {{agent}}",
+      "newChatsUse": "Novos chats e automações usam {{agent}}",
+      "staysSameHeading": "Permanece igual",
+      "keptItems": "Histórico do chat principal, memória, habilidades e ferramentas",
+      "otherChatsKeep": "Outros chats mantêm seu agente"
     },
     "tools": {
       "add": "Adicionar uma ferramenta",
@@ -8832,7 +9023,8 @@
       "needsYouCount": "{{count}} aguardando você",
       "open": "Abrir",
       "delete": "Excluir chat",
-      "noMessages": "Ainda não há mensagens"
+      "noMessages": "Ainda não há mensagens",
+      "kindConnector": "Chat do {{source}}"
     },
     "panel": {
       "needYou_many": "{{count}} precisam de você",
@@ -8913,6 +9105,7 @@
       "groupNameTaken": "{{name}} já está neste grupo. Os membros precisam de nomes diferentes para que as menções não fiquem ambíguas.",
       "groupPostFromHost": "Para publicar em um grupo com CoBots em outros computadores, use {{host}}.",
       "groupPeerTooOld": "Atualize o Synapse Lab em {{host}} para adicionar os CoBots dele a um grupo.",
+      "groupRelayedWslHost": "Bots no host WSL de outro computador só podem estar em um grupo com bots desse mesmo host.",
       "attachmentUnreadable": "Não é possível ler {{name}}.",
       "attachmentTooLarge": "{{name}} passa de {{maxMb}} MB.",
       "attachmentUploading": "{{name}} ainda está sendo enviado.",
@@ -9170,7 +9363,10 @@
         "moved": "Este link foi atualizado em outro lugar. Abra Compartilhar CoBot de novo para vê-lo.",
         "unavailable": "O Synapse Lab Cloud ainda não aceita compartilhamentos de CoBots.",
         "avatarRefused": "O Synapse Lab Cloud recusou a imagem do CoBot. Escolha outra imagem e tente novamente.",
-        "tooLarge": "Este CoBot é grande demais para compartilhar. Deixe de fora parte da memória ou das skills e tente novamente."
+        "tooLarge": "Este CoBot é grande demais para compartilhar. Deixe de fora parte da memória ou das skills e tente novamente.",
+        "unreachable": "Não foi possível acessar o Orca Cloud. Verifique sua conexão e tente novamente.",
+        "newerSchema": "Atualize o Synapse Lab para abrir este bot compartilhado.",
+        "packageInvalid": "Não foi possível abrir este bot compartilhado. Peça um novo link a quem compartilhou."
       },
       "reconnect": "Entre no Synapse Lab de novo para compartilhar.",
       "flag": {
@@ -9291,6 +9487,37 @@
       "every2h": "A cada 2 horas, das 8h às 20h",
       "twiceDaily": "Duas vezes ao dia, às 8h e às 13h",
       "mornings": "Toda manhã às 8h"
+    },
+    "templateSkills": {
+      "nameWithFolder": "{{name}} ({{folder}})",
+      "prReviewChecklist": "Checklist de revisão de pull request",
+      "bugReproduction": "Reprodução de bugs",
+      "ciFailureTriage": "Triagem de falhas de CI",
+      "releaseReadiness": "Prontidão para a versão",
+      "releaseNotesStyle": "Estilo das notas de versão",
+      "dependencyUpgrade": "Atualização de dependências",
+      "securityChecklist": "Checklist de segurança",
+      "issueTriage": "Triagem de issues",
+      "feedbackThemes": "Temas de feedback",
+      "statusBrief": "Resumo de status",
+      "specFormat": "Formato de especificação",
+      "incidentTimeline": "Linha do tempo do incidente",
+      "workspaceHygiene": "Manutenção de espaços de trabalho",
+      "lines": {
+        "pr-review-checklist": "Leia um diff procurando mudanças de comportamento, testes ausentes e edições arriscadas; cite cada conclusão.",
+        "bug-reproduction": "Anote os passos exatos que mostram o bug antes de procurar sua causa.",
+        "ci-failure-triage": "Distinga um check instável de uma falha real ou de infraestrutura quebrada, e encontre o commit que causou o problema.",
+        "release-readiness": "O que bloqueia uma versão e como listar isso: checks, revisões e bloqueios em aberto.",
+        "release-notes-style": "Notas para usuários: novidades, correções e alterações; deixe de fora refatorações e codinomes.",
+        "dependency-upgrade": "Atualize um grupo de cada vez, leia o changelog, execute os testes, um pull request para cada.",
+        "security-checklist": "Segredos, injeção, verificações de autenticação e padrões inseguros a procurar em uma alteração.",
+        "issue-triage": "Rotule, encontre duplicatas e peça os detalhes de reprodução que faltam em um só comentário.",
+        "feedback-themes": "Agrupe o feedback em temas, com contagens e citações curtas; vincule issues existentes.",
+        "status-brief": "Alterado, bloqueado, precisa de uma decisão: um briefing em menos de dez linhas.",
+        "spec-format": "Uma especificação de uma página: problema, decisão, escopo e perguntas em aberto.",
+        "incident-timeline": "Mantenha uma linha do tempo com horários e depois redija um relatório pós-incidente sem atribuição de culpa.",
+        "workspace-hygiene": "Quando um espaço de trabalho está concluído ou abandonado, e o que verificar antes de removê-lo."
+      }
     },
     "host": {
       "errors": {
@@ -9737,6 +9964,12 @@
     "list": {
       "updateOrcaOn": "Atualize o Synapse Lab em {{host}}",
       "cantReach": "Não foi possível acessar {{host}}. Os CoBots dele aparecem quando ele voltar.",
+      "waitingFor": "Aguardando {{host}}…",
+      "notConnected": "{{host}} não está conectado. Verifique no seu computador.",
+      "checkOnComputer": "Verifique {{host}} no seu computador.",
+      "wslStopped": "{{host}} está parado. Inicie-o no seu computador.",
+      "wslUnavailable": "{{host}} não está conectado. Abra-o no seu computador.",
+      "discoveryFailed": "Não foi possível verificar os servidores. Puxe para baixo para tentar novamente.",
       "noBotsYet": "Nenhum CoBot ainda.",
       "offline": "Offline",
       "offEnd": "Os CoBots estão desativados em {{host}}.",
@@ -9758,40 +9991,11 @@
     "section": {
       "title": "CoBots",
       "summary": "{{title}}, total de CoBots: {{total}}, pendências que exigem sua atenção: {{attention}}, CoBots não lidos: {{unread}}, CoBots em atividade: {{working}}",
+      "loadingStatus": "Carregando bots…",
+      "loadingShort": "Carregando…",
       "newBot": "Novo CoBot",
       "reorderTitle": "Reordenar CoBots",
       "reorder": "Reordenar…"
-    },
-    "templateSkills": {
-      "nameWithFolder": "{{name}} ({{folder}})",
-      "prReviewChecklist": "Checklist de revisão de pull request",
-      "bugReproduction": "Reprodução de bugs",
-      "ciFailureTriage": "Triagem de falhas de CI",
-      "releaseReadiness": "Prontidão para a versão",
-      "releaseNotesStyle": "Estilo das notas de versão",
-      "dependencyUpgrade": "Atualização de dependências",
-      "securityChecklist": "Checklist de segurança",
-      "issueTriage": "Triagem de issues",
-      "feedbackThemes": "Temas de feedback",
-      "statusBrief": "Resumo de status",
-      "specFormat": "Formato de especificação",
-      "incidentTimeline": "Linha do tempo do incidente",
-      "workspaceHygiene": "Manutenção de espaços de trabalho",
-      "lines": {
-        "pr-review-checklist": "Leia um diff procurando mudanças de comportamento, testes ausentes e edições arriscadas; cite cada conclusão.",
-        "bug-reproduction": "Anote os passos exatos que mostram o bug antes de procurar sua causa.",
-        "ci-failure-triage": "Distinga um check instável de uma falha real ou de infraestrutura quebrada, e encontre o commit que causou o problema.",
-        "release-readiness": "O que bloqueia uma versão e como listar isso: checks, revisões e bloqueios em aberto.",
-        "release-notes-style": "Notas para usuários: novidades, correções e alterações; deixe de fora refatorações e codinomes.",
-        "dependency-upgrade": "Atualize um grupo de cada vez, leia o changelog, execute os testes, um pull request para cada.",
-        "security-checklist": "Segredos, injeção, verificações de autenticação e padrões inseguros a procurar em uma alteração.",
-        "issue-triage": "Rotule, encontre duplicatas e peça os detalhes de reprodução que faltam em um só comentário.",
-        "feedback-themes": "Agrupe o feedback em temas, com contagens e citações curtas; vincule issues existentes.",
-        "status-brief": "Alterado, bloqueado, precisa de uma decisão: um briefing em menos de dez linhas.",
-        "spec-format": "Uma especificação de uma página: problema, decisão, escopo e perguntas em aberto.",
-        "incident-timeline": "Mantenha uma linha do tempo com horários e depois redija um relatório pós-incidente sem atribuição de culpa.",
-        "workspace-hygiene": "Quando um espaço de trabalho está concluído ou abandonado, e o que verificar antes de removê-lo."
-      }
     },
     "shared": {
       "chatOf": "{{name}} · Compartilhado por {{owner}}",
@@ -9929,6 +10133,7 @@
     "allWorkspaces": "Todos os espaços de trabalho",
     "includingLater": "Incluindo os adicionados depois",
     "appliesToNewNote": "As alterações valem para novas sessões.",
+    "workspacesBotsHint": "Para bots, ative também “{{setting}}” nas configurações de Ferramentas de cada bot.",
     "allAgents": "Todos os agentes",
     "agentsOf": "{{on}} de {{total}}",
     "workspacesAll": "Todos",
@@ -9959,8 +10164,7 @@
     "commandFailed": "Comando não encontrado",
     "cantReach": "Não foi possível acessar {{host}}",
     "credentials": "Credenciais",
-    "unreadableCommand": "Não é possível ler os valores salvos das variáveis de ambiente. Insira-os novamente abaixo.",
-    "workspacesBotsHint": "Para bots, ative também “{{setting}}” nas configurações de Ferramentas de cada bot."
+    "unreadableCommand": "Não é possível ler os valores salvos das variáveis de ambiente. Insira-os novamente abaixo."
   },
   "hostFolders": {
     "chooseFolderTitle": "Escolher uma pasta",

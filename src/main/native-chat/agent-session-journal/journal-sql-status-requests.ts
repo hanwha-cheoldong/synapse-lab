@@ -35,9 +35,9 @@ export type JournalRequestStatus = {
   quietAnswer?: true
 }
 
-function* newestCandidates(
-  ...populations: Iterable<JournalStatusItem>[]
-): Iterable<JournalStatusItem> {
+type Candidate = JournalStatusItem | Pick<JournalStatusItem, 'position'>
+
+function* newestCandidates(...populations: Iterable<Candidate>[]): Iterable<JournalStatusItem> {
   const iterators = populations.map((items) => items[Symbol.iterator]())
   const next = iterators.map((iterator) => iterator.next())
   for (;;) {
@@ -55,7 +55,10 @@ function* newestCandidates(
     if (winner === -1) {
       return
     }
-    yield next[winner]!.value!
+    const row = next[winner]!.value!
+    if ('item' in row) {
+      yield row
+    }
     next[winner] = iterators[winner]!.next()
   }
 }
@@ -75,18 +78,31 @@ export function readJournalSqlRequestStatus(
   if (!hasRequest) {
     return { hasRequest: false, latestPrompt: '', latestRequest: null }
   }
-  let prompt: JournalStatusItem['item'] | undefined
-  for (const { item } of selects({ kind: 'users' })) {
-    if (item.body.kind === 'message' && item.body.origin === 'restart-continuation') {
-      continue
+  const firstPrompt = selects({ kind: 'prompt' })[Symbol.iterator]().next().value
+  let prompt = firstPrompt?.item
+  if (prompt && antigravityUserDisplayText(prompt) === null) {
+    prompt = undefined
+    for (const row of selects({ kind: 'users', before: firstPrompt.position })) {
+      if (antigravityUserDisplayText(row.item) !== null) {
+        prompt = row.item
+        break
+      }
     }
-    if (antigravityUserDisplayText(item) === null) {
-      continue
-    }
-    prompt = item
-    break
   }
   const floor = selects({ kind: 'clear' })[Symbol.iterator]().next().value?.item.sequence ?? 0
+  function* users(unknown?: true): Iterable<Candidate> {
+    if (!firstPrompt || (floor && firstPrompt.position.sequence <= floor)) {
+      return
+    }
+    if (unknown) {
+      // No unknown prompt can be newer. Run that filter only when the merge reaches this position.
+      yield { position: firstPrompt.position }
+      yield* selects({ kind: 'users', unknown: true, floor })
+    } else {
+      yield firstPrompt
+      yield* selects({ kind: 'users', before: firstPrompt.position, floor })
+    }
+  }
   const bodyOf = (id: string) => {
     const item = state.displayed(id)
     return item && (!floor || item.sequence > floor) ? item.body : null
@@ -96,16 +112,17 @@ export function readJournalSqlRequestStatus(
   let latestTurnOrdinal: { itemId: string; ordinal: number } | undefined
   for (const { item, position } of newestCandidates(
     selects({ kind: 'turns', root: true, floor }),
-    selects({ kind: 'users', unknown: true, floor }),
+    users(true),
     state.failedItems(floor)
   )) {
-    const submission = order.inputForItem(item.itemId)
-    const current =
-      submission && (!floor || (submission.acceptedSequence ?? 0) > floor) ? submission : undefined
     const displayed = state.displayed(item.itemId)
     if (!displayed) {
       continue
     }
+    // A turn supplies its own verdict, regardless of any rejected submission.
+    const submission = displayed.body.kind === 'turn' ? undefined : order.inputForItem(item.itemId)
+    const current =
+      submission && (!floor || (submission.acceptedSequence ?? 0) > floor) ? submission : undefined
     const candidate = structuredAgentSessionRequestFromItem(
       displayed,
       current,
@@ -130,10 +147,7 @@ export function readJournalSqlRequestStatus(
   let assistant = ''
   let assistantRow: JournalStatusItem | undefined
   let blockingUser: JournalStatusItem | undefined
-  for (const row of newestCandidates(
-    selects({ kind: 'assistant-prose', floor }),
-    selects({ kind: 'users', floor })
-  )) {
+  for (const row of newestCandidates(selects({ kind: 'assistant-prose', floor }), users())) {
     const { item } = row
     if (
       isStructuredAgentSessionCommandRow(item, commands) ||

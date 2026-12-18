@@ -2,6 +2,10 @@ import { useLayoutEffect, useMemo, useRef } from 'react'
 import { useWorktreeGitOwnerTarget } from '../../source-control/sync/worktree-git-owner-target'
 import { useWorktreeGitCopyHostId } from '@/lib/workspace/ownership/worktree-git-copy'
 import { useAppStore } from '@/store/index'
+import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
+import { workspaceOwnerKeys } from '@/lib/workspace/ownership/worktree-runtime-owner-state'
+import { useStore } from 'zustand'
+import { getWorktreeOperationStore } from '../../source-control/panel/worktree-operation-store'
 import { readRuntimeStatuses } from '@/store/slices/runtime-status/views/runtime-status-owner'
 import type { AppState } from '@/store/types'
 import { resolveRepoWorktreeLaunchPlatform } from '@/runtime/hosts/platform/execution-host-facts'
@@ -38,7 +42,7 @@ export function useChecksPanelOwnerScope({
   // Quote for the workspace owner's OS, where the agent actually runs (#27971).
   const activeSourceControlLaunchPlatform =
     activeWorktree && repo ? readActiveSourceControlLaunchPlatform(repo, activeWorktree) : undefined
-  const runtimeEnvironmentId = useAppStore((s) =>
+  const runtimeEnvironmentId = useAppStoreFields(workspaceOwnerKeys, (s) =>
     runtimeEnvironmentIdOrLocalUnlessTwin(s, activeWorktreeId)
   )
   const ownerSettings = useMemo<AppState['settings']>(
@@ -53,6 +57,11 @@ export function useChecksPanelOwnerScope({
   // Route Git by workspace ownership rather than focused server.
   const ownerTarget = useWorktreeGitOwnerTarget(activeWorktreeId)
   const ownerCopyHostId = useWorktreeGitCopyHostId(activeWorktreeId)
+  // Read-only view of Source Control's record for this copy; Source Control owns marker retirement.
+  const orcaRebase = useStore(
+    getWorktreeOperationStore(activeWorktreeId, ownerCopyHostId, activeWorktree?.instanceId),
+    (s) => s.orcaRebase
+  )
   const repoConnectionId = repo?.connectionId?.trim() || null
   // Separate local host/WSL distros; remote IDs already scope SSH/runtime contexts.
   const localExecutionScope = useMemo<string | null>(() => {
@@ -62,8 +71,8 @@ export function useChecksPanelOwnerScope({
     const localRuntime = normalizeGlobalWindowsRuntimeDefault(settings?.localWindowsRuntimeDefault)
     return localRuntime.kind === 'wsl' ? `wsl:${localRuntime.distro ?? ''}` : 'host'
   }, [runtimeEnvironmentId, repoConnectionId, settings?.localWindowsRuntimeDefault])
-  const sshConnectionStatus = useAppStore((s) =>
-    repoConnectionId ? s.sshConnectionStates.get(repoConnectionId)?.status : undefined
+  const sshConnectionStatus = useAppStoreKey('sshConnectionStates', (sshConnectionStates) =>
+    repoConnectionId ? sshConnectionStates.get(repoConnectionId)?.status : undefined
   )
   const panelContextKey = buildChecksPanelGitStatusContextKey({
     repoId: repo?.id,
@@ -93,6 +102,7 @@ export function useChecksPanelOwnerScope({
     ownerSettings,
     ownerTarget,
     ownerCopyHostId,
+    orcaRebase,
     repoConnectionId,
     localExecutionScope,
     sshConnectionStatus,

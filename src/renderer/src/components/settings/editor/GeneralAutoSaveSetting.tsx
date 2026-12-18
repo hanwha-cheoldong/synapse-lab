@@ -29,7 +29,10 @@ export function getAutoSaveSearchEntry(t: Translate = translate) {
         undefined,
         t
       ),
-      t('auto.components.settings.GeneralEditorSettingsSection.a37865966c', 'Auto save files')
+      t(
+        'auto.components.settings.GeneralEditorSettingsSection.a37865966c',
+        'Save files automatically'
+      )
     ]
   }
 }

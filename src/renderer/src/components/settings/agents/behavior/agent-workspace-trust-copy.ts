@@ -2,25 +2,19 @@
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { searchKeywords } from '../../search/settings-search-keywords'
-import { isMobileUiEnabled } from '../../../../../../shared/feature-gates/mobile-ui'
 
 export function getAgentWorkspaceTrustTitle(t: Translate = translate): string {
   return t(
     'auto.components.settings.agent-workspace-trust-copy.title',
-    'Trust the folder when Orca starts an agent'
+    'Automatically trust folders for agents'
   )
 }
 
 export function getAgentWorkspaceTrustDescription(t: Translate = translate): string {
-  return isMobileUiEnabled()
-    ? t(
-        'auto.components.settings.agent-workspace-trust-copy.description',
-        'Agents Orca starts can skip their "Do you trust this folder?" prompt, so the project\'s agent hooks and settings run right away. You can turn this off for one repository in that repository\'s settings. Turn this off to let agents always ask. An agent that asks while running without you watching, such as an orchestration worker, an automation or an agent started from your phone, waits until you answer in its terminal. Folders already trusted stay trusted.'
-      )
-    : t(
-        'auto.components.settings.agent-workspace-trust-copy.descriptionDesktopOnly',
-        'Agents Synapse Lab starts can skip their "Do you trust this folder?" prompt, so the project\'s agent hooks and settings run right away. You can turn this off for one repository in that repository\'s settings. Turn this off to let agents always ask. An agent that asks while running without you watching, such as an orchestration worker or an automation, waits until you answer in its terminal. Folders already trusted stay trusted.'
-      )
+  return t(
+    'auto.components.settings.agent-workspace-trust-copy.description',
+    'Agents launched by Synapse Lab skip the trust prompt and load project hooks and settings immediately. Turn off here or per repository to allow prompts. Unattended runs may pause until you answer. Existing trust stays in place.'
+  )
 }
 
 export function getAgentWorkspaceTrustSearchKeywords(): string[] {

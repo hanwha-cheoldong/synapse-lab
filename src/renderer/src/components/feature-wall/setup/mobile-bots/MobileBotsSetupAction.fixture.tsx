@@ -1,6 +1,7 @@
 // The step against a simulated host: the component and the install run are real, bots.list and
 // bots.create answer from memory.
 import { useAppStore } from '@/store'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { i18n, loadRendererUiLanguage } from '@/i18n/i18n'
 import { unwrapRuntimeRpcResult } from '@/runtime/rpc/calls/runtime-rpc-result'
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
@@ -81,7 +82,7 @@ function simulateHost(initial: Bot[], fault?: Fault): void {
 
 function Step(): React.JSX.Element {
   const done = useMobileBotSetupDone(true)
-  const setup = useAppStore((state) => state.mobileBotSetup)
+  const setup = useAppStoreKey('mobileBotSetup')
   return (
     <div className="space-y-3 bg-background p-4">
       <p data-testid="fixture-done" className="font-mono text-xs text-muted-foreground">

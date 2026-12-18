@@ -29,8 +29,20 @@
       "needsWindow": "Couldn’t update. Open Synapse Lab on {{desktop}}."
     },
     "list": {
+      "showMoreAgents_one": "Show {{count}} more agent",
+      "showMoreAgents_other": "Show {{count}} more agents",
+      "showMoreComputers_one": "Show {{count}} more computer",
+      "showMoreComputers_other": "Show {{count}} more computers",
+      "showMoreProjects_one": "Show {{count}} more project",
+      "showMoreProjects_other": "Show {{count}} more projects",
+      "showMoreWorkspaces_one": "Show {{count}} more workspace",
+      "showMoreWorkspaces_other": "Show {{count}} more workspaces",
       "workers_one": "{{count}} worker",
       "workers_other": "{{count}} workers"
+    },
+    "sections": {
+      "needYouCount_one": "{{count}} needs you",
+      "needYouCount_other": "{{count}} need you"
     }
   },
   "app": {
@@ -463,6 +475,7 @@
       "groupNeedsLocalBot": "This group needs at least one CoBot on this computer.",
       "groupPeerTooOld": "Update Synapse Lab on {{host}} to add its CoBots to a group.",
       "groupPostFromHost": "To post in a group with CoBots on other computers, use {{host}}.",
+      "groupRelayedWslHost": "CoBots on another computer's WSL host can only be in a group with CoBots on that same host.",
       "groupRemoteUnreachable": "Couldn't reach {{host}}. {{detail}}",
       "groupRemoteUnreachableRetry": "Couldn't reach {{host}}. {{detail}} Post again to retry.",
       "groupReplierGone": "Choose a current member in Room replies.",
@@ -885,9 +898,6 @@
       "permissionNextMessage": "{{mode}} applies from your next message. Stop this reply to apply it now.",
       "permissionOwnNextMessage": "{{agent}} settings apply from your next message. Stop this reply to apply them now."
     },
-    "offlineQueue": {
-      "closed": "Not sent before Synapse Lab closed"
-    },
     "orcaStop": {
       "crash": "Synapse Lab on {{machine}} stopped unexpectedly while this response was in progress.",
       "quit": "Synapse Lab on {{machine}} was closed while this response was in progress.",
@@ -903,7 +913,7 @@
       "answeredCount_other": "You answered <answer>{{count}} questions</answer>"
     },
     "restartNote": {
-      "continued": "Synapse Lab asked this agent to continue after a restart. Your own prompt was not re-sent.",
+      "continued": "Synapse Lab asked the agent to continue after the restart.",
       "notConnected": "Synapse Lab couldn't reconnect this chat after the restart, so it didn't ask the agent to continue.",
       "refused": "Synapse Lab couldn't continue this chat after the restart. Send a message to continue it.",
       "unconfirmed": "Synapse Lab asked this agent to continue after the restart but couldn't confirm it did. Check its latest reply before sending another message."
@@ -1031,6 +1041,10 @@
       "connectHint": "Add your Jira site in Synapse Lab desktop under Settings → Integrations, then check again."
     },
     "native-chat": {
+      "botContext": {
+        "memory": "Memory edited outside this chat",
+        "soul": "Updated soul applied"
+      },
       "botRequest": {
         "asked": "Asked",
         "handedTo": "Handed to"
@@ -1048,6 +1062,41 @@
         "summaryNotesChanged_other": "{{count}} notes changed",
         "summaryRemoved_one": "{{count}} removed",
         "summaryRemoved_other": "{{count}} removed"
+      },
+      "slackMirror": {
+        "channel": "Also posts to {{channel}} thread",
+        "detailChannel": "Your messages and {{bot}}'s replies. Everyone in {{channel}} can see them. Tool calls and workers stay in Synapse Lab.",
+        "detailExternal": "Your messages and {{bot}}'s replies. Everyone in {{channel}} can see them, including people outside your workspace. Tool calls and workers stay in Synapse Lab.",
+        "detailFallback": "Posts as {{bot}} with your name. Update in Slack to post under your name.",
+        "detailOwnDm": "Your messages and {{bot}}'s replies. Only you see this DM. Tool calls and workers stay in Synapse Lab.",
+        "detailRemoved": "{{bot}} was removed from the channel.",
+        "detailRemovedFrom": "{{bot}} was removed from {{channel}}.",
+        "detailSomeonesDm": "Your messages and {{bot}}'s replies. The person in this DM sees them. Tool calls and workers stay in Synapse Lab.",
+        "detailTheirDm": "Your messages and {{bot}}'s replies. {{name}} sees them in their DM. Tool calls and workers stay in Synapse Lab.",
+        "detailThread": "Your messages and {{bot}}'s replies. Everyone in the channel can see them. Tool calls and workers stay in Synapse Lab.",
+        "detailUnavailable": "This Slack thread was deleted or its channel archived.",
+        "failed": "Not posted to Slack",
+        "failedEmpty": "Not posted to Slack · nothing to post",
+        "failedFile": "Not posted to Slack · file too large",
+        "failedTooLong": "Not posted to Slack · message too long",
+        "headingChannel": "Slack thread in {{channel}}",
+        "headingDm": "Slack DM",
+        "headingThread": "Slack thread",
+        "off": "Only in Synapse Lab",
+        "offNotInChannel": "Only in Synapse Lab · not in channel",
+        "offUnavailable": "Only in Synapse Lab · thread unavailable",
+        "ownDm": "Also posts to your DM with {{bot}}",
+        "posting": "Posting to Slack…",
+        "shortChannel": "{{channel}} thread",
+        "shortDm": "Slack DM",
+        "shortThread": "Slack thread",
+        "someonesDm": "Also posts to a DM with {{bot}}",
+        "theirDm": "Also posts to {{name}}'s DM with {{bot}}",
+        "thread": "Also posts to the Slack thread"
+      },
+      "tidyUp": {
+        "changes_one": "{{count}} change",
+        "changes_other": "{{count}} changes"
       },
       "turnDiff": {
         "changed_one": "Changed {{count}} file",
@@ -1563,6 +1612,11 @@
       },
       "linearStatus": {
         "notInstalled": "Synapse Lab not installed"
+      },
+      "memoryHistory": {
+        "kept": "Synapse Lab · {{chat}} wrote over it",
+        "tidied_one": "Tidied {{count}} line",
+        "tidied_other": "Tidied {{count}} lines"
       }
     },
     "browserSettingsScreen": {
@@ -1731,6 +1785,9 @@
     "shellStateScreen": {
       "isolationUnavailableAndroid": "Synapse Lab needs Android System WebView or Chrome 99 or newer. Update it from the Play Store, or pick a newer one in Developer options > WebView implementation.",
       "sameBuildFailed": "Your computer is still serving the same app build. Update Synapse Lab on your computer or check diagnostics."
+    },
+    "shellTooOld": {
+      "title": "Update Synapse Lab to open this workspace"
     }
   },
   "worktree": {

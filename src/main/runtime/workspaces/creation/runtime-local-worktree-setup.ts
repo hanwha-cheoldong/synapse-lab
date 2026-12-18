@@ -9,7 +9,7 @@ import { describeUnusableRepoConfig } from '../../../workspace-hooks/repo-config
 import { PREFERRED_REPO_CONFIG_FILE_NAME } from '../../../../shared/workspace-setup/repo-config-file'
 import {
   createSetupRunnerScript,
-  resolveSetupRunnerShell
+  resolveSetupRunnerShellAsync
 } from '../../../workspace-hooks/worktree-runner-script'
 import {
   getDefaultTabsLaunch,
@@ -115,7 +115,7 @@ export async function prepareRuntimeLocalWorktreeSetup(args: {
           worktreePath,
           hooks.scripts.setup,
           args.runtimeTarget,
-          resolveSetupRunnerShell(settings),
+          await resolveSetupRunnerShellAsync(settings),
           yamlHooks?.setupAgentStartupPolicy,
           args.identity
         )
