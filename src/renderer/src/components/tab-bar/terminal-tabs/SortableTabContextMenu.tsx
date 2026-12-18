@@ -16,6 +16,8 @@ import { CopyTabIdMenuItem } from '../pane-actions/CopyTabIdMenuItem'
 import { useAllowAutoClose } from './use-allow-auto-close'
 import { CloseSplitPaneMenuItem } from '../pane-actions/CloseSplitPaneMenuItem'
 import { TabColorPickerRow } from './TabColorPickerRow'
+import { TabChatDeleteMenuItem } from '../session-actions/TabChatDeleteMenuItem'
+import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 
 type SortableTabContextMenuProps = {
   tab: Pick<TerminalTab, 'id' | 'worktreeId' | 'color'>
@@ -51,6 +53,8 @@ type SortableTabContextMenuProps = {
   onToggleViewMode?: () => void
   canSplitTerminal?: boolean
   nativeChat?: NativeChatTabSession
+  /** See `SortableTabProps.chatHostId`. */
+  chatHostId?: ExecutionHostId
 }
 
 export function SortableTabContextMenu({
@@ -77,7 +81,8 @@ export function SortableTabContextMenu({
   isChatView = false,
   onToggleViewMode,
   canSplitTerminal = true,
-  nativeChat
+  nativeChat,
+  chatHostId
 }: SortableTabContextMenuProps): React.JSX.Element {
   const t = useTranslate()
   const keybindings = useAppStoreKey('keybindings')
@@ -170,6 +175,11 @@ export function SortableTabContextMenu({
         {t('auto.components.tab.bar.SortableTabContextMenu.8d16f9cd30', 'Close Others')}
       </ContextMenuItem>
       <CloseSplitPaneMenuItem menuKind="context" onCloseSplitPane={onCloseSplitPane} />
+      <TabChatDeleteMenuItem
+        tab={tab}
+        nativeChat={nativeChat}
+        chatHostId={closable ? chatHostId : undefined}
+      />
       <ContextMenuSeparator />
       {closable ? (
         <ContextMenuItem onSelect={onRenameOpen}>

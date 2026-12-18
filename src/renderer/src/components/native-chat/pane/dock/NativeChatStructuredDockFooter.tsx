@@ -1,4 +1,5 @@
 import type { RefObject } from 'react'
+import { BotMultiAnswerSurface } from '@/components/bots/multi-answer/BotMultiAnswerSurface'
 import { BotServerOutageCard } from '@/components/bots/BotServerOutageCard'
 import { structuredAgentSessionDraftScopeKey } from '@/components/native-chat/drafts/native-chat-draft-scope'
 import { NativeChatComposer } from '../../composer/NativeChatComposer'
@@ -43,7 +44,7 @@ export function NativeChatStructuredDockFooter({
   messages: NonNullable<ComposerProps['recallSource']>['messages']
 }): React.JSX.Element {
   return (
-    <>
+    <BotMultiAnswerSurface pane={pane} messages={messages}>
       <NativeChatDockStandaloneJoinedCardSlot />
       {botServerDown && hostOutage ? (
         <BotServerOutageCard key={hostOutage.environmentId} outage={hostOutage} />
@@ -65,6 +66,6 @@ export function NativeChatStructuredDockFooter({
           recallSource={{ messages, withoutImageMarkers: true }}
         />
       ) : null}
-    </>
+    </BotMultiAnswerSurface>
   )
 }

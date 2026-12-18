@@ -9,10 +9,15 @@ import {
 import { usePluginLanguagePacks } from '../store/plugins/localization/plugin-language-packs'
 import { isPluginUiLanguage } from '../../../shared/i18n/ui-language'
 import { initializeLanguageDetection, useLanguageReadiness } from './language-readiness'
+import { usePreAuthUiLanguage } from './pre-auth-ui-language'
 import { TranslationScopeProvider } from './translation-scope-provider'
 
 export function I18nProvider({ children }: { children: ReactNode }): React.JSX.Element {
-  const uiLanguage = useAppStoreKey('settings', (settings) => settings?.uiLanguage ?? null)
+  const preAuthUiLanguage = usePreAuthUiLanguage((state) => state.uiLanguage)
+  const uiLanguage = useAppStoreKey(
+    'settings',
+    (settings) => settings?.uiLanguage ?? preAuthUiLanguage
+  )
   const packs = usePluginLanguagePacks()
   const retryCount = useLanguageReadiness((state) => state.retryCount)
   const systemLocale = useLanguageReadiness((state) =>

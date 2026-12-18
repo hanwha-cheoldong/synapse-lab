@@ -75,6 +75,7 @@ export default function SortableTab({
   closable = true,
   canPin = true,
   isBotHome = false,
+  chatHostId,
   canContinueInTerminal = true,
   completionBot = null,
   identityIcon,
@@ -394,6 +395,7 @@ export default function SortableTab({
             onToggleViewMode={onToggleViewMode}
             canSplitTerminal={canSplitTerminal}
             nativeChat={nativeChat}
+            chatHostId={chatHostId}
           />
         </React.Suspense>
       ) : null}
