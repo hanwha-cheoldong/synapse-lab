@@ -3,12 +3,14 @@ import type { CommentMarkdownLinkClickHandler } from '@/components/comment-markd
 import type { LinkActionRequest } from '@/components/link-actions/link-action-request'
 import { openDetectedFilePath } from '@/components/terminal-pane/links/files/terminal-file-open-routing'
 import {
+  getTerminalFileContext,
   mapTerminalFilePath,
   terminalLinkWslDistro
 } from '@/components/terminal-pane/host-files/terminal-file-path-mapping'
 import type { ExplicitFileOpenDestination } from '@/components/terminal-pane/links/files/terminal-file-open-failure'
 import { isHtmlFilePath } from '@/components/terminal-pane/links/files/local-html-file-destinations'
 import { canShowWorkspaceFileBrowserAction } from '@/lib/browser/documents/file-preview'
+import { runtimePathExists } from '@/runtime/files/metadata/runtime-file-metadata-client'
 import type { AppState } from '@/store/types'
 import { isTerminalLinkActionActivation } from '@/components/terminal-pane/links/gestures/terminal-link-activation'
 import { useAppStore } from '../../../../store/index'
@@ -40,8 +42,13 @@ export type NativeChatFileOpener = {
   resolvePath: (href: string) => string | null
   /** Where an explicit open of the href goes right now: a page the Orca Browser can show, else the editor. */
   destinationFor: (href: string) => ExplicitFileOpenDestination
-  /** Opens at exactly `destination`, ignoring link-click settings; a browser failure toasts, never the editor. */
-  open: (href: string, options: { destination: ExplicitFileOpenDestination }) => void
+  /** Whether the href's file is on disk now; null when that cannot be told (outside the workspace, host unreachable). */
+  exists: (href: string) => Promise<boolean | null>
+  /** Opens at exactly `destination`, ignoring link-click settings; a browser failure toasts, never the editor. A verified absence calls `onMissing` instead of toasting. */
+  open: (
+    href: string,
+    options: { destination: ExplicitFileOpenDestination; onMissing?: () => void }
+  ) => void
 }
 
 export function nativeChatExplicitFileDestination(
@@ -77,8 +84,31 @@ function createNativeChatExplicitFileOpener(
           )
         : 'editor'
     },
-    open: (href, { destination }) =>
-      openNativeChatFileHref(href, context, { explicitDestination: destination })
+    exists: async (href) => {
+      const target = resolveNativeChatFileLink(href, context)
+      const fileContext = getTerminalFileContext(
+        context.worktreeId,
+        context.worktreePath,
+        context.runtimeEnvironmentId
+      )
+      if (!target || !fileContext.sourceHostResolved) {
+        return null
+      }
+      try {
+        return await runtimePathExists(
+          fileContext,
+          mapTerminalFilePath(
+            target.absolutePath,
+            context.worktreePath,
+            terminalLinkWslDistro(undefined, context.runtimeEnvironmentId)
+          )
+        )
+      } catch {
+        return null
+      }
+    },
+    open: (href, { destination, onMissing }) =>
+      openNativeChatFileHref(href, context, { explicitDestination: destination, onMissing })
   }
 }
 
@@ -94,7 +124,11 @@ export function useNativeChatExplicitFileOpener(
 function openNativeChatFileHref(
   href: string | undefined,
   context: NativeChatFileLinkContext,
-  options: { openWithSystemDefault?: boolean; explicitDestination?: ExplicitFileOpenDestination }
+  options: {
+    openWithSystemDefault?: boolean
+    explicitDestination?: ExplicitFileOpenDestination
+    onMissing?: () => void
+  }
 ): void {
   const route = routeNativeChatHref(href)
   if (route.kind !== 'file') {
@@ -106,7 +140,7 @@ function openNativeChatFileHref(
     return
   }
   openDetectedFilePath(target.absolutePath, target.line, target.column, {
-    ...nativeChatFileOpenDeps(target, context),
+    ...nativeChatFileOpenDeps(target, context, options.onMissing),
     openWithSystemDefault: options.openWithSystemDefault ?? false,
     ...(options.explicitDestination
       ? {
