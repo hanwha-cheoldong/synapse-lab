@@ -119,11 +119,12 @@ export async function ensureRuntimeStructuredAgentSessionHost(
   request?: StructuredAgentSessionHostRequest
 ): Promise<void> {
   let installs = false
+  let nameChat: ReturnType<typeof createStructuredChatNamingHandler> | undefined
   // Built only when this call installs: deps run install-time work such as each bot's tool-secret sweep.
   await installStructuredAgentSessionHost(() => {
     installs = true
     const logger = createStructuredAgentSessionLogger()
-    const nameChat = createStructuredChatNamingHandler(
+    const nameChatHandler = createStructuredChatNamingHandler(
       structuredChatNamingDeps(
         () => context.requireStore(),
         {
@@ -147,6 +148,7 @@ export async function ensureRuntimeStructuredAgentSessionHost(
         logger
       )
     )
+    nameChat = nameChatHandler
     return {
       legacySessionTabIds: context.legacySessionTabIds,
       teammateHomeBots: context.teammateHomeBots,
@@ -203,7 +205,7 @@ export async function ensureRuntimeStructuredAgentSessionHost(
         context.notifyCrewChanges(crewChatStatusChange(summary.sessionId))
         context.onStructuredSessionStatusForMail(summary)
         context.observeWorkerAutoReleaseChat(summary)
-        nameChat(summary, options)
+        nameChatHandler(summary, options)
         void maybeAutoRenameWorkspaceOnFirstStructuredTurn(
           summary,
           options,
@@ -213,7 +215,7 @@ export async function ensureRuntimeStructuredAgentSessionHost(
       statusSink: workerDockFailureSink(context.structuredAgentStatusSinkFn, {
         withOrchestrationDb: context.withOrchestrationDb
       }),
-      conversationNaming: nameChat,
+      conversationNaming: nameChatHandler,
       onSessionTabHidden: (sessionId) => context.onStructuredSessionTabHidden(sessionId),
       queuedAgentMessageOwed: (sessionId, from) => context.structuredChatMailOwed(sessionId, from),
       assertNoTerminalWriter: (record) => context.assertStructuredChatAcquireAdmissible(record),
@@ -249,6 +251,7 @@ export async function ensureRuntimeStructuredAgentSessionHost(
     await context.backfillBotBackgroundChats()
     if (installs) {
       context.closeFinishedBotChatsOnStart?.()
+      void nameChat?.retitleStaleGuidanceNames().catch(() => {})
     }
   })
 }
