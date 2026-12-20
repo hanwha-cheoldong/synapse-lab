@@ -17,22 +17,25 @@ export function firstStructuredChatNamingPrompt(
       isRootAgentJournalItem(item) &&
       !isStructuredAgentSessionCommandEntry(item.body)
   )
-  const first = messages[0]
-  if (messages.length !== 1 || !first) {
-    return ''
+  for (const message of messages) {
+    // A note-only message carries no ask; the next one names the chat.
+    if (!firstStructuredAgentSessionPrompt([message])) {
+      continue
+    }
+    const submission = context.submissions.find(
+      (send) =>
+        send.providerItemId === message.itemId ||
+        agentJournalSubmissionKey(send.clientMessageId) === message.itemId
+    )
+    if (
+      !submission ||
+      submission.submittedAt < hostStartedAt ||
+      submission.recovered ||
+      (submission.dispatchState !== 'accepted' && submission.dispatchState !== 'pending')
+    ) {
+      return ''
+    }
+    return firstStructuredAgentSessionPrompt([message])
   }
-  const submission = context.submissions.find(
-    (send) =>
-      send.providerItemId === first.itemId ||
-      agentJournalSubmissionKey(send.clientMessageId) === first.itemId
-  )
-  if (
-    !submission ||
-    submission.submittedAt < hostStartedAt ||
-    submission.recovered ||
-    (submission.dispatchState !== 'accepted' && submission.dispatchState !== 'pending')
-  ) {
-    return ''
-  }
-  return firstStructuredAgentSessionPrompt([first])
+  return ''
 }
