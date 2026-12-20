@@ -1,7 +1,10 @@
 import type { AgentJournalRenderItem } from '../journal/agent-session-journal-types'
 import { isRootAgentJournalItem } from '../journal/agent-session-journal-producer'
 import { connectorMessageShownBlocks } from '../../connector-asker-prompt'
-import { antigravityUserDisplayText } from '../view/messages/antigravity-orca-context-prefix'
+import {
+  antigravityUserDisplayText,
+  stripKnownOrcaContextPrefix
+} from '../view/messages/antigravity-orca-context-prefix'
 import { isStructuredAgentSessionCommandEntry } from './structured-agent-session-command-entry'
 import { sliceAtCodeUnitLimit } from '../../text/surrogate-safe-text-slice'
 import { splitBotMentions } from '../../bots/bot-mention-context'
@@ -45,7 +48,9 @@ export function firstStructuredAgentSessionPrompt(
         }
         // A title names what was asked; `[Image #N]` only says where an image sat.
         prompt += sliceAtCodeUnitLimit(
-          splitBotMentions(stripSentImagePromptMarkers(block.text, imageCount))
+          splitBotMentions(
+            stripSentImagePromptMarkers(stripKnownOrcaContextPrefix(block.text), imageCount)
+          )
             .map((part) => (typeof part === 'string' ? part : `@${part.name}`))
             .join(''),
           STRUCTURED_CHAT_NAME_PROMPT_LIMIT - prompt.length
