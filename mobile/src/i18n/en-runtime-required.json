@@ -1252,8 +1252,7 @@
   },
   "host": {
     "edit": {
-      "orcaVersion": "Synapse Lab version",
-      "updateStepsServer": "Update Synapse Lab on the server, then restart it."
+      "orcaVersion": "Synapse Lab version"
     },
     "removalRefusal": {
       "useAppHostList": "Remove this host from the host list in the Synapse Lab app."

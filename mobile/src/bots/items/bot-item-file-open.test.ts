@@ -92,9 +92,9 @@ it('opens an absolute path only where the host places it inside a bot folder, wi
   for (const [outside, message] of [
     [
       '/repos/app/report.md',
-      "{{path}} isn't in this bot's folder. Open it from its workspace's Files."
+      "{{path}} isn't in this CoBot's folder. Open it from its workspace's Files."
     ],
-    ['/etc/hosts', "{{path}} isn't in this bot's folder"]
+    ['/etc/hosts', "{{path}} isn't in this CoBot's folder"]
   ]) {
     const refused = open(outside, undefined, client)
     await vi.waitFor(() => expect(refused.toasts).toEqual([message]))

@@ -110,7 +110,7 @@ export function openBotItemFile(input: {
       toast(
         t(
           'bots.items.link.fileInOtherWorkspace',
-          "{{path}} isn't in this bot's folder. Open it from its workspace's Files.",
+          "{{path}} isn't in this CoBot's folder. Open it from its workspace's Files.",
           { path }
         )
       )
