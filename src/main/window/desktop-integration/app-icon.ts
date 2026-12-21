@@ -17,6 +17,7 @@ import {
   type BuiltInAppIconId
 } from '../../../shared/app-lifecycle/identity/app-icon'
 import { getCustomAppIconPath, getCustomAppIconRevision, hasCustomAppIcon } from './custom-app-icon'
+import { setAppliedAppIconValue } from './applied-app-icon-value'
 import { fitAppIconToPlatformShape } from './platform-app-icon-shape'
 
 const isMac = process.platform === 'darwin'
@@ -319,6 +320,7 @@ export function persistMacDockIcon(value: unknown, options: PersistMacDockIconOp
 }
 
 export function applyAppIcon(value: unknown): void {
+  setAppliedAppIconValue(value)
   const image = createAppIconImage(value)
   if (image.isEmpty()) {
     return
