@@ -46,7 +46,8 @@ export const HOSTED_REVIEW_METHODS = [
         linkedBitbucketPR: params.linkedBitbucketPR ?? null,
         linkedBitbucketDataCenterPR: params.linkedBitbucketDataCenterPR ?? null,
         linkedAzureDevOpsPR: params.linkedAzureDevOpsPR ?? null,
-        linkedGiteaPR: params.linkedGiteaPR ?? null
+        linkedGiteaPR: params.linkedGiteaPR ?? null,
+        ...(params.wakeWslDistro === true ? { wakeWslDistro: true } : {})
       })
     }
   }),

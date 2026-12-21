@@ -42,6 +42,7 @@ export const gitApi = {
     worktreePath: string
     connectionId?: string
     includeIgnored?: boolean
+    includeUpstreamStatus?: boolean
     bypassEffectiveUpstreamNegativeCache?: boolean
     reuseLineStats?: boolean
     branchLineTotalMergeBase?: string
@@ -115,7 +116,7 @@ export const gitApi = {
   fetch: (args: WorktreePushTargetArgs & { forSync?: boolean }): Promise<void> =>
     ipcRenderer.invoke('git:fetch', args),
   syncFork: (
-    args: WorktreeArgs & { expectedUpstream: GitForkSyncExpectedUpstream }
+    args: WorktreeArgs & { expectedUpstream: GitForkSyncExpectedUpstream; background?: boolean }
   ): Promise<GitForkSyncResult> => ipcRenderer.invoke('git:syncFork', args),
   push: (
     args: WorktreeArgs & {

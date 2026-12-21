@@ -16,6 +16,10 @@ import { SubmodulePlaceholderRow } from './submodule-placeholder-row'
 import { UncommittedEntryRow } from './uncommitted-entry-row'
 import { VirtualizedList } from '../../../ui/virtualized-list'
 
+const getTreeRowKey = (node: RenderableSourceControlNode): string => node.key
+const getListRowKey = (row: RenderableSubmoduleListItem): string =>
+  row.type === 'submodule-placeholder' ? row.key : getSubmoduleExpansionKey(row.entry)
+
 export function SourceControlSectionFileList({
   sourceControlViewMode,
   treeRows,
@@ -81,7 +85,7 @@ export function SourceControlSectionFileList({
     <VirtualizedList
       rows={treeRows}
       scrollElement={fileListScrollElement}
-      getRowKey={(node) => node.key}
+      getRowKey={getTreeRowKey}
       renderRow={(node) => {
         if (node.type === 'submodule-placeholder') {
           return (
@@ -148,9 +152,7 @@ export function SourceControlSectionFileList({
     <VirtualizedList
       rows={listRows}
       scrollElement={fileListScrollElement}
-      getRowKey={(row) =>
-        row.type === 'submodule-placeholder' ? row.key : `${row.entry.area}::${row.entry.path}`
-      }
+      getRowKey={getListRowKey}
       renderRow={(row) => {
         if (row.type === 'submodule-placeholder') {
           return (
@@ -163,7 +165,7 @@ export function SourceControlSectionFileList({
           )
         }
         const entry = row.entry
-        const key = `${entry.area}::${entry.path}`
+        const key = getListRowKey(row)
         const submoduleExpansion = isExpandableSubmoduleEntry(entry)
           ? {
               isExpanded: expandedSubmoduleKeys.has(getSubmoduleExpansionKey(entry)),

@@ -73,6 +73,7 @@ export function createGitApi(): NonNullable<Partial<PreloadApi>['git']> {
       worktreePath,
       includeIgnored,
       includeLineStats,
+      includeUpstreamStatus,
       bypassEffectiveUpstreamNegativeCache,
       reuseLineStats,
       branchLineTotalMergeBase,
@@ -83,6 +84,7 @@ export function createGitApi(): NonNullable<Partial<PreloadApi>['git']> {
         worktree: toRuntimeWorktreeSelector(worktree.id),
         includeIgnored,
         includeLineStats,
+        ...(includeUpstreamStatus === false ? { includeUpstreamStatus: false } : {}),
         bypassEffectiveUpstreamNegativeCache,
         reuseLineStats,
         ...(branchLineTotalMergeBase ? { branchLineTotalMergeBase } : {})
@@ -147,13 +149,14 @@ export function createGitApi(): NonNullable<Partial<PreloadApi>['git']> {
     },
     fetch: ({ worktreePath, pushTarget, forSync }) =>
       callGitWriteRpc('git.fetch', worktreePath, { pushTarget, forSync }),
-    syncFork: async ({ worktreePath, expectedUpstream }) => {
+    syncFork: async ({ worktreePath, expectedUpstream, background }) => {
       const worktree = await resolveRuntimeWorktreeByPath(worktreePath)
       return callRuntimeResult(
         'git.forkSync',
         {
           worktree: toRuntimeWorktreeSelector(worktree.id),
-          expectedUpstream
+          expectedUpstream,
+          ...(background ? { background } : {})
         },
         60_000
       )

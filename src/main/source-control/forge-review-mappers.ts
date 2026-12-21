@@ -7,13 +7,6 @@ import type { BitbucketPullRequestInfo } from '../bitbucket/pull-request-mappers
 import type { BitbucketDataCenterPullRequestInfo } from '../bitbucket-datacenter/pull-request-mappers'
 import type { GiteaPullRequestInfo } from '../gitea/pull-request-mappers'
 
-// Only GitHub's UNKNOWN means "still computing"; these providers return it when they report nothing.
-function unreportedMergeability(
-  mergeable: HostedReviewInfo['mergeable']
-): Pick<HostedReviewInfo, 'mergeableUnreported'> {
-  return mergeable === 'UNKNOWN' ? { mergeableUnreported: true } : {}
-}
-
 export function mapGitHubReview(pr: PRInfo): HostedReviewInfo {
   return hostedReviewInfoFromGitHubPRInfo(pr)
 }
@@ -54,7 +47,6 @@ export function mapBitbucketReview(pr: BitbucketPullRequestInfo): HostedReviewIn
     ...(pr.checksSummary ? { checksSummary: pr.checksSummary } : {}),
     updatedAt: pr.updatedAt,
     mergeable: pr.mergeable,
-    ...unreportedMergeability(pr.mergeable),
     ...(pr.headSha ? { headSha: pr.headSha } : {})
   }
 }
@@ -89,7 +81,6 @@ export function mapAzureDevOpsReview(pr: AzureDevOpsPullRequestInfo): HostedRevi
     ...(pr.checksSummary ? { checksSummary: pr.checksSummary } : {}),
     updatedAt: pr.updatedAt,
     mergeable: pr.mergeable,
-    ...unreportedMergeability(pr.mergeable),
     ...(pr.headSha ? { headSha: pr.headSha } : {})
   }
 }
@@ -104,7 +95,6 @@ export function mapGiteaReview(pr: GiteaPullRequestInfo): HostedReviewInfo {
     status: pr.status,
     updatedAt: pr.updatedAt,
     mergeable: pr.mergeable,
-    ...unreportedMergeability(pr.mergeable),
     ...(pr.headSha ? { headSha: pr.headSha } : {})
   }
 }

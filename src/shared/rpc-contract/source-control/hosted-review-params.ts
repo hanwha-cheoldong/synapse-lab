@@ -27,7 +27,9 @@ export const HostedReviewForBranch = lazyZodSchema(() =>
     linkedBitbucketPR: z.number().int().positive().nullable().optional(),
     linkedBitbucketDataCenterPR: z.number().int().positive().nullable().optional(),
     linkedAzureDevOpsPR: z.number().int().positive().nullable().optional(),
-    linkedGiteaPR: z.number().int().positive().nullable().optional()
+    linkedGiteaPR: z.number().int().positive().nullable().optional(),
+    /** A user's Refresh, which may start a stopped WSL distro; older hosts drop it. */
+    wakeWslDistro: OptionalBoolean
   })
 )
 
