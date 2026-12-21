@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { setMainHttpClient } from '../../network/http-client'
 import { SkillCloudService } from './skill-cloud-package-service'
 
@@ -24,7 +24,11 @@ vi.mock('../../orca-profiles/cloud-session/profile-cloud-session-refresh', () =>
 }))
 
 describe('SkillCloudService public writes', () => {
+  beforeEach(() => {
+    vi.stubEnv('ORCA_ARTIFACTS_API_URL', 'http://127.0.0.1:3000')
+  })
   afterEach(() => {
+    vi.unstubAllEnvs()
     setMainHttpClient(null)
     sharing.enabled = true
   })
