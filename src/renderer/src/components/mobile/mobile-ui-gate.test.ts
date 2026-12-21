@@ -26,8 +26,7 @@ const navOptions: SettingsNavigationBuildOptions = {
   floatingWorkspaceShortcutsActive: false,
   isDev: false,
   optInOnlyExperiments: {
-    agentDashboard: false,
-    bunAotRuntime: false
+    agentDashboard: false
   },
   isLinearConnected: false,
   repos: [],

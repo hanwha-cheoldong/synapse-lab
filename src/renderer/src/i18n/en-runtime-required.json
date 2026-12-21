@@ -197,6 +197,7 @@
         "description": "Synapse Lab will hide {{value0}} {{value1}} details for this workspace. The {{value0}} and branch on {{value2}} won’t be changed."
       },
       "Landing": {
+        "6ca6ff404e": "SYNAPSE LAB",
         "73e1ad4282": "Synapse Lab uses the GitHub CLI (gh) to show pull requests, issues, and checks."
       },
       "LinuxPackageInstallRecoveryCard": {
@@ -260,6 +261,8 @@
         "5f6df21046": "Enjoying Synapse Lab?"
       },
       "TaskPage": {
+        "blockedByOpenIssues_one": "Blocked by {{count}} open issue",
+        "blockedByOpenIssues_other": "Blocked by {{count}} open issues",
         "changedFileCount_one": "{{count}} file",
         "changedFileCount_other": "{{count}} files",
         "labelCount_one": "{{count}} label",
@@ -359,8 +362,7 @@
           "unconfiguredCopy": "Synapse Lab account sign-in is not configured on this machine yet."
         },
         "artifact-publish-flow": {
-          "bba20daa6d": "Sign in to Synapse Lab and try again.",
-          "e2ed5acd8c": "Synapse Lab couldn't read this file. Open it from a workspace and try again."
+          "bba20daa6d": "Sign in to Synapse Lab and try again."
         }
       },
       "automations": {
@@ -467,7 +469,11 @@
             "b5b87d6cbb": "Open Link In Synapse Lab Browser"
           },
           "BrowserToolbarMenu": {
-            "appearanceMatchOrca": "Match Synapse Lab"
+            "appearanceMatchOrca": "Match Synapse Lab",
+            "c5f0e4d3b2a1_one": "Imported {{value0}} cookie from {{value1}} ({{value2}}).",
+            "c5f0e4d3b2a1_other": "Imported {{value0}} cookies from {{value1}} ({{value2}}).",
+            "d6a1f5e4c3b2_one": "Imported {{value0}} cookie from {{value1}}.",
+            "d6a1f5e4c3b2_other": "Imported {{value0}} cookies from {{value1}}."
           }
         }
       },
@@ -654,13 +660,6 @@
                 }
               }
             }
-          }
-        }
-      },
-      "error": {
-        "boundaries": {
-          "RecoverableRenderErrorBoundary": {
-            "ab855c11f4": "This part of Synapse Lab hit an error."
           }
         }
       },
@@ -1649,8 +1648,6 @@
           "orcaServer": "Synapse Lab server"
         },
         "SshTargetForm": {
-          "allowRemoteCliControl": "Allow this host to control Synapse Lab browser tabs in its workspaces",
-          "allowRemoteCliControlHelp": "On by default for new hosts. Agents and orca commands on this host can open, read and use Synapse Lab browser tabs on this desktop, only in this host's workspaces and only while it is connected. Tabs it controls show its name. Terminals started on this host by an older Synapse Lab also need this on to run orca orchestration commands. It cannot read your files, clipboard or cookies.",
           "reconnectOnLaunchHelp": "When off, Synapse Lab leaves this host, and any Synapse Lab server reached through it, disconnected at launch until you connect it."
         },
         "SshTargetList": {
@@ -2135,6 +2132,10 @@
           "reasonUnavailable": "Synapse Lab can't name this branch anymore."
         },
         "DeleteWorktreeDialog": {
+          "alsoDeletesChildren_one": "Also deletes {{count}} child workspace.",
+          "alsoDeletesChildren_other": "Also deletes {{count}} child workspaces.",
+          "keepsChildren_one": "Keeps {{count}} child workspace.",
+          "keepsChildren_other": "Keeps {{count}} child workspaces.",
           "removeBatchFolder_one": "Remove <target>{{count}} workspace</target> from Synapse Lab. Project folders on disk will not be deleted.",
           "removeBatchFolder_other": "Remove <target>{{count}} workspaces</target> from Synapse Lab. Project folders on disk will not be deleted.",
           "removeBatchGit_one": "Deletes {{count}} worktree and its branch (kept if unmerged).",
@@ -2144,8 +2145,6 @@
           "removeSingleFolderFromOrca": "Removes it from Synapse Lab. The folder on disk is kept.",
           "removeWithChildrenFolder_one": "Removes this workspace and {{count}} child from Synapse Lab. Folders on disk are kept.",
           "removeWithChildrenFolder_other": "Removes this workspace and {{count}} children from Synapse Lab. Folders on disk are kept.",
-          "removeWithChildrenGit_one": "Deletes this workspace and {{count}} child from disk. Merged branches are deleted too.",
-          "removeWithChildrenGit_other": "Deletes this workspace and {{count}} children from disk. Merged branches are deleted too.",
           "removeWithChildrenMixed_one": "Removes this workspace and {{count}} child from Synapse Lab. Git worktrees and merged branches are deleted from disk; folder workspaces stay on disk.",
           "removeWithChildrenMixed_other": "Removes this workspace and {{count}} children from Synapse Lab. Git worktrees and merged branches are deleted from disk; folder workspaces stay on disk."
         },
@@ -2500,13 +2499,6 @@
         "skillBackupRefusal": {
           "noReminder": "Move it out of the skills folder. Synapse Lab won't remind you."
         },
-        "skillFreshnessAutoUpdate": {
-          "preservedBackupOnly": "Synapse Lab saved your edits to {{value0}}.",
-          "preservedDescription": "Synapse Lab updated the skill and saved your edits to {{value0}}.",
-          "strandedTitle": "Synapse Lab couldn't back up your edits to {{value0}}",
-          "uncertainDescriptionKept": "Synapse Lab may have updated skills on {{value0}} but couldn't confirm the result. If you edited a skill during the update, your copy is in {{value1}} or still in the skills folder.",
-          "uncertainTitle": "Synapse Lab couldn't confirm the skill update on {{value0}}"
-        },
         "skillPlanOpCopy": {
           "differsFromOrca": "This copy differs from Synapse Lab's",
           "otherBuild": "Installed by another Synapse Lab version",
@@ -2697,6 +2689,10 @@
         "bar": {
           "QuickLaunchButton": {
             "terminalListNeedsServerUpdate": "Update Synapse Lab on this server to list terminal agents"
+          },
+          "nativeChatCliFork": {
+            "queuedPromptsDescription_one": "This chat has {{count}} queued prompt. Terminal sessions can't carry over Synapse Lab's prompt queue — it stays in the chat and may still run there.",
+            "queuedPromptsDescription_other": "This chat has {{count}} queued prompts. Terminal sessions can't carry over Synapse Lab's prompt queue — they stay in the chat and may still run there."
           }
         },
         "group": {
@@ -2911,12 +2907,24 @@
             "toast": {
               "cookieKeyLocked": "Synapse Lab couldn't read {{count}} of {{browser}}'s encrypted cookies because access to the system keyring was locked or denied. Unlock your login keyring, allow access if prompted, and import again.",
               "cookieKeyUnavailable": "Synapse Lab couldn't read {{count}} of {{browser}}'s encrypted cookies because the cookie encryption key couldn't be read. Try importing again, import cookies using “From File…”, or sign in directly in Synapse Lab.",
+              "cookiesSkipped_one": "{{value0}} cookie skipped.",
+              "cookiesSkipped_other": "{{value0}} cookies skipped.",
               "googleCookiesSkippedLocal": "Google cookies were not imported. Open a browser in Synapse Lab with this profile, then sign into Google.",
-              "partitionSkipped": "{{value0}} cookies were not imported because their site-partition could not be read. Sign in to those sites again in Synapse Lab.",
+              "otherUndecryptableCookies_one": "{{count}} more cookie could not be decrypted for another reason.",
+              "otherUndecryptableCookies_other": "{{count}} more cookies could not be decrypted for another reason.",
+              "partitionSkipped_one": "{{value0}} cookie was not imported because its site-partition could not be read. Sign in to that site again in Synapse Lab.",
+              "partitionSkipped_other": "{{value0}} cookies were not imported because their site-partition could not be read. Sign in to those sites again in Synapse Lab.",
               "secretToolMissing": "Synapse Lab couldn't read {{count}} of {{browser}}'s encrypted cookies because secret-tool isn't installed. Install libsecret-tools (or your distribution's equivalent) and import again.",
               "undecryptableAppBound": "Synapse Lab cannot decrypt {{value0}} of this browser's cookies because they use app-bound encryption. You can import cookies from a file using “From File…”.",
               "undecryptableAppBoundMixed": "Synapse Lab cannot decrypt {{value0}} of this browser's cookies because they use app-bound encryption; {{value1}} more could not be decrypted for another reason. You can import cookies from a file using “From File…”.",
-              "undecryptableUnrecognizedReason": "{{value0}} cookies could not be decrypted and were skipped for a reason this version of Synapse Lab does not recognize. Update Synapse Lab to see the details, then try the import again.",
+              "undecryptableKeyringMixed_one": "{{value0}} cookie could not be decrypted because the system keyring was unavailable; {{value1}} more could not be decrypted for another reason. Unlock your login keyring (or install a Secret Service provider such as gnome-keyring) and import again.",
+              "undecryptableKeyringMixed_other": "{{value0}} cookies could not be decrypted because the system keyring was unavailable; {{value1}} more could not be decrypted for another reason. Unlock your login keyring (or install a Secret Service provider such as gnome-keyring) and import again.",
+              "undecryptableKeyring_one": "{{value0}} cookie could not be decrypted because the system keyring was unavailable. Unlock your login keyring (or install a Secret Service provider such as gnome-keyring) and import again.",
+              "undecryptableKeyring_other": "{{value0}} cookies could not be decrypted because the system keyring was unavailable. Unlock your login keyring (or install a Secret Service provider such as gnome-keyring) and import again.",
+              "undecryptableUnknown_one": "{{value0}} cookie could not be decrypted and was skipped. Close the source browser completely and try the import again.",
+              "undecryptableUnknown_other": "{{value0}} cookies could not be decrypted and were skipped. Close the source browser completely and try the import again.",
+              "undecryptableUnrecognizedReason_one": "{{value0}} cookie could not be decrypted and was skipped for a reason this version of Synapse Lab does not recognize. Update Synapse Lab to see the details, then try the import again.",
+              "undecryptableUnrecognizedReason_other": "{{value0}} cookies could not be decrypted and were skipped for a reason this version of Synapse Lab does not recognize. Update Synapse Lab to see the details, then try the import again.",
               "unrecognizedWarning": "The cookie import finished with a warning this version of Synapse Lab does not recognize. Update Synapse Lab to see the details, then check this profile before relying on its cookies."
             }
           }
@@ -3043,6 +3051,8 @@
           "antigravityAgyReported": "Antigravity usage is not available. agy reported: {{detail}}",
           "antigravityAgyReportedExit": "Antigravity usage is not available. agy reported (exit {{code}}): {{detail}}",
           "antigravityCliStartFailed": "Antigravity usage is not available. The Antigravity CLI could not be started: {{error}}.",
+          "antigravityCliTooOld": "Antigravity usage needs agy {{minVersion}} or newer (found {{detectedVersion}}). Update the agy CLI to show quota in the status bar.",
+          "antigravityCliVersionUnreadable": "Antigravity usage is unavailable because the agy CLI version could not be read. Update agy to {{minVersion}} or newer.",
           "antigravityConflictingSystemProxy": "Antigravity usage is not available. The OS PAC proxy routes Antigravity’s quota and OAuth endpoints through different proxies, which `agy` cannot represent at once. Configure a single proxy under Settings → Advanced → Network.",
           "antigravityNoQuotaReported": "Antigravity usage is not available. The Antigravity CLI did not report a quota.",
           "antigravityNoQuotaReportedExit": "Antigravity usage is not available. The Antigravity CLI did not report a quota (exit {{code}}).",
@@ -3053,6 +3063,7 @@
           "antigravityRefreshCancelled": "Antigravity usage refresh was cancelled.",
           "antigravityServerError": "Antigravity usage is not available right now. The Antigravity API returned a server error.",
           "antigravitySignedOut": "Antigravity usage is not available. Sign in with `agy` to report this account’s quota.",
+          "antigravityUnifiedSessionCliTooOld": "Antigravity usage needs agy {{minVersion}} or newer for the active unified session (found {{detectedVersion}}). Run `agy update` to show accurate quota.",
           "antigravityUnsupportedSystemProxy": "Antigravity usage is not available. The OS system proxy uses a protocol (SOCKS4/QUIC) that `agy` does not support. Configure an HTTP, HTTPS, or SOCKS5 proxy under Settings → Advanced → Network.",
           "antigravityUsageCommandUnsupported": "Antigravity usage is not available. This version of the Antigravity CLI answers `/usage` as a prompt instead of a command, so Synapse Lab stopped asking rather than spend quota on it. Update `agy` and restart Synapse Lab.",
           "chatgptAuthRequired": "ChatGPT authentication required to read rate limits",
@@ -3390,6 +3401,7 @@
       "watchTimedOut": "Synapse Lab stopped watching this run after 6h without a completion signal.",
       "workspaceHostAmbiguous": "The automation workspace spans more than one host, so Synapse Lab cannot tell which one to run it on.",
       "wslBridgeOffline": "Projects in {{distro}} opened from Windows are offline. Move them to the {{distro}} host, or remove them from Synapse Lab.",
+      "wslBridgeOfflineDrive": "Windows-drive projects opened through {{distro}} are offline. Open them at their Windows drive path, or remove them from Synapse Lab.",
       "wslDistroStopped": "The WSL distro {{distro}} is stopped, so this scheduled run did not start it. Start the distro or use Run now; later runs go ahead while it runs.",
       "wslMoveInProgress": "This automation's project is moving to its WSL host, so Synapse Lab skipped this run. Runs resume when the move finishes.",
       "wslMoveOwnedByHost": "This automation's project now runs on its WSL host, which runs this automation there. Synapse Lab no longer runs this local copy."
@@ -3726,6 +3738,12 @@
     "firstScreen": {
       "projectsNone": "No projects in Synapse Lab yet",
       "projectsReading": "Projects: looking at what you have in Synapse Lab…"
+    },
+    "folders": {
+      "items_one": "{{count}} item",
+      "items_other": "{{count}} items",
+      "size_one": "{{count}} bot",
+      "size_other": "{{count}} bots"
     },
     "github": {
       "account": {
@@ -4194,7 +4212,35 @@
       "keyringUnavailable": "Unlock your keyring and restart Synapse Lab with --password-store=gnome-libsecret for GNOME Keyring or --password-store=kwallet6 for KWallet."
     },
     "import": {
+      "cookieWarning": {
+        "partitionSkipped": "{{count}} cookies had unreadable site partitions.",
+        "partitionSkipped_one": "{{count}} cookie had an unreadable site partition.",
+        "partitionSkipped_other": "{{count}} cookies had unreadable site partitions.",
+        "undecryptable": "{{count}} cookies couldn't be decrypted. Try closing the browser or importing a cookie file.",
+        "undecryptable_one": "{{count}} cookie couldn't be decrypted. Try closing the browser or importing a cookie file.",
+        "undecryptable_other": "{{count}} cookies couldn't be decrypted. Try closing the browser or importing a cookie file.",
+        "writeRejected": "{{count}} cookies couldn't be written to the session.",
+        "writeRejected_one": "{{count}} cookie couldn't be written to the session.",
+        "writeRejected_other": "{{count}} cookies couldn't be written to the session."
+      },
+      "cookiesAppBound": "{{count}} cookies use app-bound encryption and couldn't be decrypted.",
+      "cookiesAppBound_one": "{{count}} cookie uses app-bound encryption and couldn't be decrypted.",
+      "cookiesAppBound_other": "{{count}} cookies use app-bound encryption and couldn't be decrypted.",
+      "cookiesKeyringUnavailable": "{{count}} cookies couldn't be decrypted because the system keyring was unavailable.",
+      "cookiesKeyringUnavailable_one": "{{count}} cookie couldn't be decrypted because the system keyring was unavailable.",
+      "cookiesKeyringUnavailable_other": "{{count}} cookies couldn't be decrypted because the system keyring was unavailable.",
+      "cookiesPartitionSkipped": "{{count}} cookies had unreadable site partitions and were skipped.",
+      "cookiesPartitionSkipped_one": "{{count}} cookie had an unreadable site partition and was skipped.",
+      "cookiesPartitionSkipped_other": "{{count}} cookies had unreadable site partitions and were skipped.",
+      "cookiesUndecryptable": "{{count}} cookies couldn't be decrypted. Make sure the browser is fully closed.",
+      "cookiesUndecryptable_one": "{{count}} cookie couldn't be decrypted. Make sure the browser is fully closed.",
+      "cookiesUndecryptable_other": "{{count}} cookies couldn't be decrypted. Make sure the browser is fully closed.",
+      "fileImported_one": "Imported {{count}} cookie from file.",
+      "fileImported_other": "Imported {{count}} cookies from file.",
       "historyPermissionDenied": "macOS denied access to {{browser}} history. Grant Full Disk Access to Synapse Lab in System Settings.",
+      "passwordsUndecryptableCsvHint": "{{count}} saved passwords couldn't be decrypted. Export a CSV from {{browser}} to import them.",
+      "passwordsUndecryptableCsvHint_one": "{{count}} saved password couldn't be decrypted. Export a CSV from {{browser}} to import it.",
+      "passwordsUndecryptableCsvHint_other": "{{count}} saved passwords couldn't be decrypted. Export a CSV from {{browser}} to import them.",
       "result": {
         "cookiesCount_one": "{{count}} cookie imported",
         "cookiesCount_other": "{{count}} cookies imported",
@@ -4919,12 +4965,17 @@
       },
       "notices": {
         "accountNotMoved": "Couldn't move this chat to {{to}}: {{reason}}",
+        "accountNotMovedToUnknown": "Couldn't move this chat to the selected account: {{reason}}",
         "accountSwitch": "Finishing this turn on {{from}}. Your next message uses {{to}}.",
+        "accountSwitchBothUnknown": "Finishing this turn on the previous account. Your next message uses the selected account.",
+        "accountSwitchFromUnknown": "Finishing this turn on the previous account. Your next message uses {{to}}.",
+        "accountSwitchToUnknown": "Finishing this turn on {{from}}. Your next message uses the selected account.",
         "antigravityNativeAccountChanged": "The native Antigravity account changed. Select the account again in Accounts before launching agy.",
         "antigravityOutdated": "Your Antigravity CLI is older than 1.5.15. A background subagent can be stopped when this chat goes idle, and a finished background command may not show until your next message. Run \"agy update\", then start a new chat.",
         "codexModelRerouted": "Codex switched models: {{from}} → {{to}}.",
         "compaction": "Context compacted",
         "contextCleared": "Context cleared",
+        "continuedInNewHome": "Continued in a new Home Chat.",
         "continuedOutside": "Continued outside this chat.",
         "continuedOutsideRewound": "Continued outside this chat. Earlier replies above are no longer in this conversation's history.",
         "forkedFrom": "Forked from",
@@ -4991,7 +5042,6 @@
       },
       "rewind": {
         "fileRestoreFailed": "Synapse Lab could not restore the workspace files for this message. Nothing was changed.",
-        "outcomeUnknown": "Synapse Lab couldn't confirm whether the conversation went back to an earlier message. It checks before your next message is sent.",
         "outcomeUnknownReturned": "Synapse Lab couldn't confirm whether the conversation went back to this message. Your message is back in the composer, and Synapse Lab checks the conversation before your next message is sent.",
         "refused": "Synapse Lab couldn't go back to this message. Check the conversation before continuing."
       },
@@ -5181,8 +5231,7 @@
       },
       "turnDiff": {
         "changedFiles_one": "{{count}} changed file",
-        "changedFiles_other": "{{count}} changed files",
-        "hidden": "Synapse Lab won't show turn diffs anymore"
+        "changedFiles_other": "{{count}} changed files"
       },
       "usageLimitActions": {
         "statusAccountOutOfQuotaAuto": "{{account}} is out of quota until {{time}}. Synapse Lab will continue this chat at {{autoTime}}.",
@@ -5355,7 +5404,6 @@
         "updateHostToChange": "Update Synapse Lab on {{host}} to change this setting there."
       },
       "nativeChat": {
-        "linkPreviewsCopy": "Hover to preview a link. The site can see Synapse Lab’s request.",
         "usageLimitContinueCopy": "When the limit resets at a known time, Synapse Lab asks the agent to resume with the same models, including for subagents.",
         "usageLimitContinueUnsupported": "Update Synapse Lab on {{host}} to change this setting there."
       },
@@ -6049,7 +6097,6 @@
       "privateBytes": "Committed by Synapse Lab, browser, agents and terminals"
     },
     "pty": {
-      "copyFailed": "Could not copy Synapse Lab session ID",
       "copyId": "Copy Synapse Lab session ID",
       "count_one": "{{count}} PTY",
       "count_other": "{{count}} PTYs",
@@ -6059,7 +6106,6 @@
       "endAllUnverifiableCount_other": "Couldn't check for running work in {{count}} terminals.",
       "endRefusedCount_one": "Could not end {{count}} terminal.",
       "endRefusedCount_other": "Could not end {{count}} terminals.",
-      "idCopied": "Synapse Lab session ID copied",
       "noLocalOrcaPtys": "No local Synapse Lab PTYs",
       "sessionId": "Synapse Lab session ID"
     },
@@ -6116,6 +6162,10 @@
     "status": {
       "roots_one": "{{count}} session folder could not be checked.",
       "roots_other": "{{count}} session folders could not be checked.",
+      "searchableSessions_one": "{{sessions}} session searchable",
+      "searchableSessions_other": "{{sessions}} sessions searchable",
+      "searchable_one": "{{sessions}} session · {{messages}} messages searchable",
+      "searchable_other": "{{sessions}} sessions · {{messages}} messages searchable",
       "unreadable_one": "{{count}} session could not be read and will be retried.",
       "unreadable_other": "{{count}} sessions could not be read and will be retried."
     }
@@ -6291,9 +6341,6 @@
       }
     },
     "general": {
-      "about": {
-        "title": "Synapse Lab Updates"
-      },
       "cli": {
         "description": "Synapse Lab’s own terminals already have it.",
         "skillTitle": "Synapse Lab skill for agents",
@@ -7131,7 +7178,6 @@
   },
   "wslDriveProject": {
     "convertFailed": "Synapse Lab could not switch Git.",
-    "converted": "Synapse Lab runs Git on Windows for this project. Terminals and agents still run in {{distro}}.",
     "legacyDescription": "Synapse Lab runs Git for this project on Windows, except workspace commands, which run in {{distro}}. Pick one Git for all of it; terminals and agents stay in {{distro}}.",
     "review": "Nothing in Synapse Lab changes for this project: its tabs, terminals, chats and workspaces stay as they are. Running terminals keep going."
   },
@@ -7144,10 +7190,7 @@
       "state": "Synapse Lab found saved state for this project it can’t convert safely, so nothing changed."
     },
     "description": "Synapse Lab opens this project through WSL. Open it at {{drivePath}} instead: Git runs on Windows, which is much faster here, and terminals and agents stay in {{distro}}.",
-    "failed": "Synapse Lab could not convert this project.",
-    "pauseFailed": "Synapse Lab could not pause this project’s terminals, so nothing changed.",
-    "restarting": "Restarting Synapse Lab to convert this project…",
-    "review": "Synapse Lab pauses this project’s terminals, restarts, and reopens it at {{drivePath}}. Tabs, terminals with their history, chats and settings come along, and paused terminals pick up where they were."
+    "pauseFailed": "Synapse Lab could not pause this project’s terminals, so nothing changed."
   },
   "wslHostWindowsDriveFolder": {
     "updateHost": "Update Synapse Lab in {{distro}} to run agents on a Windows-drive folder there."

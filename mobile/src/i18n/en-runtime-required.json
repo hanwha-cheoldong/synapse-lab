@@ -96,6 +96,8 @@
           "antigravityAgyReported": "Antigravity usage is not available. agy reported: {{detail}}",
           "antigravityAgyReportedExit": "Antigravity usage is not available. agy reported (exit {{code}}): {{detail}}",
           "antigravityCliStartFailed": "Antigravity usage is not available. The Antigravity CLI could not be started: {{error}}.",
+          "antigravityCliTooOld": "Antigravity usage needs agy {{minVersion}} or newer (found {{detectedVersion}}). Update the agy CLI to show quota in the status bar.",
+          "antigravityCliVersionUnreadable": "Antigravity usage is unavailable because the agy CLI version could not be read. Update agy to {{minVersion}} or newer.",
           "antigravityConflictingSystemProxy": "Antigravity usage is not available. The OS PAC proxy routes Antigravity’s quota and OAuth endpoints through different proxies, which `agy` cannot represent at once. Configure a single proxy under Settings → Advanced → Network.",
           "antigravityNoQuotaReported": "Antigravity usage is not available. The Antigravity CLI did not report a quota.",
           "antigravityNoQuotaReportedExit": "Antigravity usage is not available. The Antigravity CLI did not report a quota (exit {{code}}).",
@@ -106,6 +108,7 @@
           "antigravityRefreshCancelled": "Antigravity usage refresh was cancelled.",
           "antigravityServerError": "Antigravity usage is not available right now. The Antigravity API returned a server error.",
           "antigravitySignedOut": "Antigravity usage is not available. Sign in with `agy` to report this account’s quota.",
+          "antigravityUnifiedSessionCliTooOld": "Antigravity usage needs agy {{minVersion}} or newer for the active unified session (found {{detectedVersion}}). Run `agy update` to show accurate quota.",
           "antigravityUnsupportedSystemProxy": "Antigravity usage is not available. The OS system proxy uses a protocol (SOCKS4/QUIC) that `agy` does not support. Configure an HTTP, HTTPS, or SOCKS5 proxy under Settings → Advanced → Network.",
           "antigravityUsageCommandUnsupported": "Antigravity usage is not available. This version of the Antigravity CLI answers `/usage` as a prompt instead of a command, so Synapse Lab stopped asking rather than spend quota on it. Update `agy` and restart Synapse Lab.",
           "chatgptAuthRequired": "ChatGPT authentication required to read rate limits",
@@ -281,6 +284,7 @@
       "watchTimedOut": "Synapse Lab stopped watching this run after 6h without a completion signal.",
       "workspaceHostAmbiguous": "The automation workspace spans more than one host, so Synapse Lab cannot tell which one to run it on.",
       "wslBridgeOffline": "Projects in {{distro}} opened from Windows are offline. Move them to the {{distro}} host, or remove them from Synapse Lab.",
+      "wslBridgeOfflineDrive": "Windows-drive projects opened through {{distro}} are offline. Open them at their Windows drive path, or remove them from Synapse Lab.",
       "wslDistroStopped": "The WSL distro {{distro}} is stopped, so this scheduled run did not start it. Start the distro or use Run now; later runs go ahead while it runs.",
       "wslMoveInProgress": "This automation's project is moving to its WSL host, so Synapse Lab skipped this run. Runs resume when the move finishes.",
       "wslMoveOwnedByHost": "This automation's project now runs on its WSL host, which runs this automation there. Synapse Lab no longer runs this local copy."
@@ -705,7 +709,8 @@
       }
     },
     "templates": {
-      "byOrca": "{{category}} · by Synapse Lab"
+      "byOrca": "{{category}} · by Synapse Lab",
+      "originTemplateNamed": "From the {{template}} template"
     },
     "tidyUp": {
       "filed_one": "Filed {{count}} line into memory/{{topic}}.md",
@@ -871,6 +876,20 @@
       "checks_one": "{{count}} check",
       "checks_other": "{{count}} checks"
     },
+    "liveLine": {
+      "waitingOnCommands_one": "Waiting on {{count}} command",
+      "waitingOnCommands_other": "Waiting on {{count}} commands",
+      "waitingOnTasks_one": "Waiting on {{count}} background task",
+      "waitingOnTasks_other": "Waiting on {{count}} background tasks"
+    },
+    "liveRail": {
+      "commandCount_one": "{{count}} command",
+      "commandCount_other": "{{count}} commands",
+      "taskCount_one": "{{count}} task",
+      "taskCount_other": "{{count}} tasks",
+      "workerCount_one": "{{count}} worker",
+      "workerCount_other": "{{count}} workers"
+    },
     "lookAroundOff": {
       "turnedOff_one": "Look around turned off: the last {{count}} look failed. Turn it back on in Settings.",
       "turnedOff_other": "Look around turned off: the last {{count}} looks failed. Turn it back on in Settings."
@@ -891,7 +910,11 @@
     },
     "notice": {
       "accountNotMoved": "Couldn't move this chat to {{to}}: {{reason}}",
+      "accountNotMovedToUnknown": "Couldn't move this chat to the selected account: {{reason}}",
       "accountSwitch": "Finishing this turn on {{from}}. Your next message uses {{to}}.",
+      "accountSwitchBothUnknown": "Finishing this turn on the previous account. Your next message uses the selected account.",
+      "accountSwitchFromUnknown": "Finishing this turn on the previous account. Your next message uses {{to}}.",
+      "accountSwitchToUnknown": "Finishing this turn on {{from}}. Your next message uses the selected account.",
       "antigravityNativeAccountChanged": "The native Antigravity account changed. Select the account again in Accounts before launching agy.",
       "codexModelRerouted": "Codex switched models: {{from}} → {{to}}.",
       "modelFallback": "Claude switched models: {{from}} → {{to}}.",
@@ -997,11 +1020,6 @@
     "turnStatus": {
       "seconds_one": "{{count}}s",
       "seconds_other": "{{count}}s"
-    },
-    "usageLimit": {
-      "statusContinuesShortly": "Synapse Lab continues shortly",
-      "statusContinuesThen": "Synapse Lab continues then",
-      "statusWontContinue": "Synapse Lab won't continue automatically"
     }
   },
   "common": {
@@ -1101,12 +1119,6 @@
       "turnDiff": {
         "changed_one": "Changed {{count}} file",
         "changed_other": "Changed {{count}} files"
-      },
-      "workerDock": {
-        "taskCount_one": "{{count}} task",
-        "taskCount_other": "{{count}} tasks",
-        "workerCount_one": "{{count}} worker",
-        "workerCount_other": "{{count}} workers"
       }
     },
     "protocolBlockScreen": {
@@ -1213,9 +1225,6 @@
       "updateAccessibilityLabel": "Synapse Lab {{version}} is available, tap to update"
     },
     "bots": {
-      "offManyBody": "To turn them on, open Synapse Lab on each computer and go to Settings › CoBots › Enable CoBots.",
-      "offOneBody": "To turn them on, open Synapse Lab on {{host}} and go to Settings › CoBots › Enable CoBots.",
-      "offServerBody": "To turn them on, open Synapse Lab on {{desktop}} and go to Settings › CoBots › Enable CoBots on {{host}}.",
       "waits": {
         "access_one": "{{count}} access request",
         "access_other": "{{count}} access requests",
@@ -1244,7 +1253,6 @@
   "host": {
     "edit": {
       "orcaVersion": "Synapse Lab version",
-      "updateStepsDesktop": "On the computer, open Synapse Lab and check for updates.",
       "updateStepsServer": "Update Synapse Lab on the server, then restart it."
     },
     "removalRefusal": {
@@ -1255,7 +1263,6 @@
       "toast": "Needs a newer Synapse Lab on {{host}}"
     },
     "updates": {
-      "alreadyCurrent": "Synapse Lab is up to date",
       "failure": {
         "installerStartFailed": "Could not start the update installer. Synapse Lab remains open.",
         "restartToInstallFailedMac": "Could not restart to install the update. Quit and reopen Synapse Lab, then try again.",

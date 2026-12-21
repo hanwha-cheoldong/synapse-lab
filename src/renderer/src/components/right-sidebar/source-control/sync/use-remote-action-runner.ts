@@ -18,7 +18,6 @@ import { refreshSourceControlAfterRemoteAction, resolveRemoteActionError } from 
 import { orcaRebaseMarkerFromResult } from './orca-rebase-marker'
 import type { SourceControlStatusRefresh } from './use-status-refresh'
 import { runWithFinally } from '@/lib/run-with-finally'
-import { useConfirmForcePush } from './use-confirm-force-push'
 
 export type SourceControlRemoteActionKind =
   | 'push'
@@ -36,7 +35,6 @@ export type RunRemoteActionResult =
   | { status: 'failed'; error: SourceControlActionError }
   | { status: 'superseded' }
   | { status: 'skipped' }
-  | { status: 'cancelled' }
 
 /** Store slices own failure toasts; swallow remote-action errors here. */
 export function useSourceControlRemoteActionRunner({
@@ -83,7 +81,6 @@ export function useSourceControlRemoteActionRunner({
   worktreePath: string | null
 }) {
   const scope = useSourceControlScope()
-  const confirmForcePush = useConfirmForcePush()
   const runRemoteAction = useCallback(
     async (
       kind: SourceControlRemoteActionKind,
@@ -105,12 +102,6 @@ export function useSourceControlRemoteActionRunner({
           : null)
       if (!target) {
         return { status: 'skipped' }
-      }
-      // Asked before any sequence, error or busy change, so Cancel leaves the panel untouched.
-      const branch = target.worktreeId === activeWorktreeId ? branchName : undefined
-      const confirmRequest = { ...target, runtimeTarget: target.target, branch }
-      if (kind === 'force_push' && !(await confirmForcePush(confirmRequest))) {
-        return { status: 'cancelled' }
       }
       const sequence = operationStore.getState().remoteActionSequence + 1
       clearIdleCreatePrIntentNotice(operationStore)
@@ -268,7 +259,6 @@ export function useSourceControlRemoteActionRunner({
     },
     [
       scope,
-      confirmForcePush,
       activeRepoTarget,
       activeWorktree?.pushTarget,
       activeWorktreeId,

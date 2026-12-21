@@ -1,6 +1,12 @@
 import type { BitbucketDataCenterPreflightStatus } from './hosted-review-provider-auth'
 
-export type ProviderCliStatus = { installed: boolean; authenticated: boolean }
+export type ProviderCliStatus = {
+  installed: boolean
+  authenticated: boolean
+  fromWslCache?: boolean
+  authRetryAt?: number
+  authTimedOut?: boolean
+}
 
 export type PreflightStatus = {
   git: { installed: boolean }

@@ -11,7 +11,9 @@ import {
   getIssueCommandTrustSourceName,
   isUserOwnedIssueCommand
 } from './issue-command-trust-content'
-import { enqueueTrustPrompt, NEVER_CANCEL_TRUST_CHECK } from './trust-prompt-queue'
+import { enqueueTrustPrompt } from './hook-trust-prompt-queue'
+
+const NEVER_CANCEL_TRUST_CHECK = (): boolean => false
 
 async function confirmIssueCommandReadResult(
   state: AppState,
@@ -40,6 +42,7 @@ async function confirmIssueCommandReadResult(
     undefined,
     undefined,
     context,
+    undefined,
     undefined,
     undefined,
     getIssueCommandTrustSourceName(result)

@@ -90,7 +90,7 @@ describe('CoBot failure codes', () => {
       errorParams: { bot: 'Ada' }
     })
     expect(automationRunFailure('botsOff').error).toBe(
-      'CoBots are turned off in Settings, so Orca skipped this run.'
+      'CoBots are turned off in Settings, so Synapse Lab skipped this run.'
     )
   })
 

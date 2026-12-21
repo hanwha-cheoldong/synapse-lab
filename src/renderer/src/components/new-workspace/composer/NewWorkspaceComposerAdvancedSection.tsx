@@ -7,20 +7,13 @@ import {
   getComposerWorkspaceSetupCopy,
   getComposerSetupStartupLabel
 } from '../setup/workspace-setup-composer-copy'
-import { toast } from 'sonner'
 import { Collapse } from '@/components/ui/collapse'
 import { cn } from '@/lib/class-names'
-import { TEXT_CONTROL_PASTE_DIRECT_MAX_BYTES } from '@/lib/text-input/paste/text-control-paste-model'
-import {
-  measureTextControlPasteByteLength,
-  pasteTextIntoTextControl,
-  shouldHandleTextControlPaste
-} from '@/lib/text-input/paste/text-control-paste'
-import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import type { SparsePresetDraftState } from '@/components/sparse/SparseCheckoutPresetSelect'
 import { ComposerBranchNameNotes } from './ComposerGeneratedBranchPreview'
 import { isAcceptableTypedBranchName } from './generated-branch-preview'
+import { useNoteFieldPaste } from './use-note-field-paste'
 import type { NewWorkspaceComposerCardProps } from './new-workspace-composer-card-props'
 
 const LazySparseCheckoutPresetSelect = lazyWithRetry(
@@ -144,37 +137,7 @@ export function NewWorkspaceComposerAdvancedSection({
     setPrevHasMoreValues(false)
   }
 
-  const handleNotePaste = React.useCallback((event: React.ClipboardEvent<HTMLTextAreaElement>) => {
-    const text = event.clipboardData.getData('text/plain')
-    const byteLengthMeasurement = measureTextControlPasteByteLength(text, {
-      stopAfterBytes: TEXT_CONTROL_PASTE_DIRECT_MAX_BYTES
-    })
-    if (
-      !byteLengthMeasurement.exceededLimit &&
-      !shouldHandleTextControlPaste(text, { measuredByteLength: byteLengthMeasurement.byteLength })
-    ) {
-      return
-    }
-
-    event.preventDefault()
-    event.stopPropagation()
-    const textarea = event.currentTarget
-    void pasteTextIntoTextControl(textarea, text, {
-      source: 'clipboard',
-      canContinue: (target) => target.ownerDocument.activeElement === target
-    })
-      .then((result) => {
-        if (result.status === 'rejected' && result.reason === 'too-large') {
-          toast.error(
-            translate(
-              'auto.components.NewWorkspaceComposerCard.notePasteTooLarge',
-              'Paste is too large for the note field.'
-            )
-          )
-        }
-      })
-      .catch(() => {})
-  }, [])
+  const { pasteTooLarge, noteError, handleNotePaste } = useNoteFieldPaste(note, t)
 
   const sparseEditorActive = sparseDraftState !== 'idle'
   const createsBranch = selectedRepoIsGit && branchesEnabled && !canReuseSelectedBranch
@@ -321,11 +284,15 @@ export function NewWorkspaceComposerAdvancedSection({
                     ) : null}
 
                     <div className={PROPERTY_ROW_CLASS}>
-                      <label htmlFor={noteInputId} className={PROPERTY_KEY_CLASS}>
+                      <label
+                        htmlFor={noteInputId}
+                        className={cn(PROPERTY_KEY_CLASS, pasteTooLarge && 'self-start pt-1.5')}
+                      >
                         {t('auto.components.NewWorkspaceComposerCard.f8728aa4f9', 'Note')}
                       </label>
-                      <div className="flex min-w-0 items-center">
+                      <div className="flex min-w-0 flex-col gap-1">
                         <textarea
+                          {...noteError.props}
                           id={noteInputId}
                           value={note}
                           onChange={(event) => onNoteChange(event.target.value)}
@@ -337,9 +304,10 @@ export function NewWorkspaceComposerAdvancedSection({
                           rows={1}
                           className={cn(
                             PROPERTY_INPUT_CLASS,
-                            'h-auto min-h-7 max-h-28 resize-none overflow-y-auto py-1 leading-5 scrollbar-sleek [field-sizing:content]'
+                            'h-auto min-h-7 max-h-28 resize-none overflow-y-auto py-1 leading-5 scrollbar-sleek [field-sizing:content] aria-invalid:border-destructive aria-invalid:focus-visible:border-destructive'
                           )}
                         />
+                        {noteError.hint}
                       </div>
                     </div>
 

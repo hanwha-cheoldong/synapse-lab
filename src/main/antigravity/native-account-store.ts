@@ -13,13 +13,19 @@ import {
 } from '../../shared/secure-storage/secret-store'
 import { writeCredentialFileAtomic } from '../credentials/integration-credential-file'
 import type { AntigravityAccountSummary } from '../../shared/agent-accounts/antigravity/antigravity-account-types'
-import { MANAGED_ACCOUNT_DISPLAY_NAME_MAX_LENGTH } from '../../shared/agent-accounts/managed-account-display-names'
 import { parseAntigravityNativeCredential } from './native-credential-codec'
 import { readPrivateWindowsCredentialFile } from '../../shared/secure-storage/windows-credential-file-io'
 import {
   sanitizeStoredAntigravityUsage,
   type StoredAntigravityUsage
 } from './native-account-usage-reading'
+import { sanitizeDriftingAccountIds } from './native-account-drift'
+import {
+  isAccount,
+  isRecord,
+  isVerifiedLogin,
+  sanitizeStoredDisplayName
+} from './native-account-guards'
 
 export type { StoredAntigravityUsage }
 
@@ -61,6 +67,9 @@ export type AntigravityAccountVault = {
   accountOrder?: string[]
   selectedAccountId: string | null
   pendingAutomaticSelection?: string
+  /** Saved accounts whose Orca-started agy processes ran under `selectedAccountId` and may have
+   *  written their login back before a launch verified `selectedAccountId`. */
+  driftingAccountIds?: string[]
   /** Older builds drop it when they write the vault; Orca then reads the login again on request. */
   verifiedLogin?: VerifiedAntigravityLogin
 }
@@ -71,53 +80,6 @@ export type AntigravityAccountStore = {
 
 const MAX_VAULT_BYTES = 4 * 1024 * 1024
 const ASYNC_VAULT_CRYPTO_TIMEOUT_MS = 10_000
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
-
-function isAccount(value: unknown): value is StoredAntigravityAccount {
-  return (
-    isRecord(value) &&
-    typeof value.id === 'string' &&
-    value.id.length > 0 &&
-    (value.email === null || typeof value.email === 'string') &&
-    (value.subject === null || typeof value.subject === 'string') &&
-    typeof value.authMethod === 'string' &&
-    typeof value.createdAt === 'number' &&
-    typeof value.updatedAt === 'number' &&
-    typeof value.credentials === 'string'
-  )
-}
-
-const nullableString = (value: unknown): boolean => value === null || typeof value === 'string'
-
-function sanitizeStoredDisplayName(value: unknown): string | undefined {
-  if (typeof value !== 'string') {
-    return undefined
-  }
-  const trimmed = value.trim()
-  return trimmed.length > 0 && trimmed.length <= MANAGED_ACCOUNT_DISPLAY_NAME_MAX_LENGTH
-    ? trimmed
-    : undefined
-}
-
-function isVerifiedLogin(value: unknown): value is VerifiedAntigravityLogin {
-  return (
-    isRecord(value) &&
-    typeof value.fingerprint === 'string' &&
-    (value.createdAt === undefined || typeof value.createdAt === 'string') &&
-    nullableString(value.email) &&
-    nullableString(value.subject) &&
-    typeof value.authMethod === 'string' &&
-    nullableString(value.accountId) &&
-    (value.oauthGrant === undefined ||
-      (typeof value.oauthGrant === 'string' && /^[a-f0-9]{64}$/.test(value.oauthGrant))) &&
-    (value.expiresAt === undefined || Number.isFinite(value.expiresAt)) &&
-    (value.cannotRefresh === undefined || value.cannotRefresh === true) &&
-    (value.expiryRead === undefined || value.expiryRead === true)
-  )
-}
 
 const PROTECTION_UNAVAILABLE_ERROR =
   'Protected secret storage is unavailable; Antigravity accounts were not changed.'
@@ -230,6 +192,11 @@ export function createEncryptedAntigravityAccountStore(
               throw new Error('inconsistent identity')
             }
           }
+          const driftingAccountIds = sanitizeDriftingAccountIds(
+            value.driftingAccountIds,
+            value.selectedAccountId,
+            ids
+          )
           return {
             accounts: value.accounts.map(
               ({
@@ -259,6 +226,7 @@ export function createEncryptedAntigravityAccountStore(
             ids.has(value.pendingAutomaticSelection)
               ? { pendingAutomaticSelection: value.pendingAutomaticSelection }
               : {}),
+            ...(driftingAccountIds.length > 0 ? { driftingAccountIds } : {}),
             ...(Array.isArray(value.accountOrder) &&
             value.accountOrder.every((id): id is string => typeof id === 'string')
               ? { accountOrder: value.accountOrder }

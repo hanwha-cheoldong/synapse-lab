@@ -45,10 +45,8 @@ import {
 } from './claude-structured-launch-home'
 import type { StructuredAgentLaunchPartResolver } from '../../../runtime/agent-session/launch/structured-agent-launch-composition'
 import { claudeSessionIdForOrcaSession } from '../lifecycle/claude-structured-session-id'
-import {
-  pendingAgentSessionRewindFork,
-  type AgentSessionRewindFork
-} from '../../../../shared/agent-session/lifecycle/rewind/agent-session-rewind'
+import { pendingAgentSessionRewindFork } from '../../../../shared/agent-session/lifecycle/rewind/agent-session-rewind'
+import { claudeRewindForkOptions } from './claude-rewind-fork-options'
 
 import type {
   ClaudeStructuredInvocation,
@@ -85,6 +83,8 @@ export type ClaudeStructuredLaunchPartDeps = {
   cliFlags?: Pick<ClaudeCliFlagSupport, 'check'>
   /** This host's setting for suggested next prompts, read at each spawn; absent means off. */
   promptSuggestions?: () => boolean
+  /** This host's opt-in to background compaction, read at each spawn. */
+  backgroundCompaction?: () => boolean
   /** Whether Claude wrote a transcript for this id; defaults to the transcript resolver. */
   hasTranscript?: (input: {
     providerSessionId: string
@@ -191,15 +191,15 @@ export function claudeStructuredLaunchPart(
       hasTranscript,
       followDesktopSelection
     }
-    const resumes = async (claudeConfigDir: string): Promise<boolean> =>
-      (head !== null || active.pendingClear) &&
-      (await claudeLaunchResumesTranscript({
+    const resumes = (claudeConfigDir: string): Promise<boolean> =>
+      claudeLaunchResumesTranscript({
         ...resumeCheck,
         leafUuid,
         providerSessionId,
         claudeConfigDir,
+        cwdBucketOnly: head === null && !active.pendingClear,
         ephemeral: basis.readOnly !== null
-      }))
+      })
     // Fixed homes can be checked before the final account-routing recheck.
     const resumedWithoutRouter =
       router || followDesktopSelection ? undefined : await resumes(accountHome.path)
@@ -269,7 +269,12 @@ export function claudeStructuredLaunchPart(
     const delivered = await deliverHostMcpServers(record.sessionId, 'Claude Code', offered, () =>
       claudeOwnServerNames(launchEnv.CLAUDE_CONFIG_DIR?.trim() || null, cwd)
     )
-    void forgetClaudeNeedsAuth(launchHome, delivered.hostNames)
+    if (!refused.mcpConfig) {
+      void forgetClaudeNeedsAuth(
+        launchHome,
+        delivered.servers.map((server) => server.name)
+      )
+    }
     return {
       launch: {
         pathToClaudeCodeExecutable: command,
@@ -302,6 +307,9 @@ export function claudeStructuredLaunchPart(
           deps.cliFlags ? deps.cliFlags.check(flag, probeLaunch, ...budget) : 'unknown',
         continuesChain,
         readOnly: basis.readOnly,
+        ...(deps.backgroundCompaction !== undefined
+          ? { backgroundCompaction: deps.backgroundCompaction() }
+          : {}),
         // A token this app's tool relay issued for this run ends with it, so the agent does too.
         ...(delivered.appBound ? { appBoundGrants: true as const } : {}),
         ...(sources.configuredProgram ? { configuredProgram: sources.configuredProgram } : {}),
@@ -315,11 +323,4 @@ export function claudeStructuredLaunchPart(
       cliRuntimeCommand: command
     }
   }
-}
-
-/** Until Claude writes the rewind's session, each launch forks it from the kept conversation. */
-function claudeRewindForkOptions(fork: AgentSessionRewindFork) {
-  return fork.throughEntryId
-    ? { resume: fork.sourceSessionId, resumeSessionAt: fork.throughEntryId, forkSession: true }
-    : {}
 }

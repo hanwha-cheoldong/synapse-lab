@@ -72,12 +72,6 @@ async function submitSidebarFeedback(params: SubmitFeedbackParams): Promise<void
   const trimmed = feedback.trim()
   const userText = stripClientEnvironmentFooter(feedback).trim()
   if (!trimmed || !userText) {
-    toast.warning(
-      translate(
-        'auto.components.sidebar.SidebarFeedbackDialog.a2fd890d9e',
-        'Please enter feedback before submitting.'
-      )
-    )
     return
   }
 
