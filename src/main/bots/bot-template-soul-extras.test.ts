@@ -218,3 +218,50 @@ describe('screen text language rules', () => {
     expect(soul).toContain('screenshots showing the real screen in Korean and in English')
   })
 })
+
+describe('template i18n soulDo/soulDont isolation', () => {
+  const MOBILE_WEB_DEPLOY_ONLY_PHRASES = [
+    'mobile-web-deploy-ops',
+    'without explicit one-time owner approval via the planning bot',
+    '기획 봇을 통한 소유자 일회성 승인 없이',
+    'no performance regression',
+    '성능 저하 없음'
+  ]
+
+  it.each(DEV_TEMPLATE_IDS)(
+    '%s keeps en.json and ko.json soul keys aligned and isolates mobile-web deploy rules',
+    async (templateId) => {
+      const enTemplates = JSON.parse(
+        await readFile(join(process.cwd(), 'src/renderer/src/i18n/locales/en.json'), 'utf8')
+      ).bots.templates
+      const koTemplates = JSON.parse(
+        await readFile(join(process.cwd(), 'src/renderer/src/i18n/locales/ko.json'), 'utf8')
+      ).bots.templates
+      const mwbSoul =
+        templateProposalSoul('Test Bot', { purpose: 'Test purpose' }, 'mobile-web-dev') ?? ''
+
+      for (const section of ['soulDo', 'soulDont'] as const) {
+        const enSection: Record<string, string> = enTemplates[templateId]?.[section] ?? {}
+        const koSection: Record<string, string> = koTemplates[templateId]?.[section] ?? {}
+        expect(Object.keys(koSection)).toEqual(Object.keys(enSection))
+
+        for (const [index, text] of Object.entries(enSection)) {
+          if (templateId === 'mobile-web-dev') {
+            expect(mwbSoul, `${templateId}.${section}.${index}`).toContain(text)
+          } else {
+            for (const phrase of MOBILE_WEB_DEPLOY_ONLY_PHRASES) {
+              expect(text, `en ${templateId}.${section}.${index}`).not.toContain(phrase)
+            }
+          }
+        }
+        if (templateId !== 'mobile-web-dev') {
+          for (const [index, text] of Object.entries(koSection)) {
+            for (const phrase of MOBILE_WEB_DEPLOY_ONLY_PHRASES) {
+              expect(text, `ko ${templateId}.${section}.${index}`).not.toContain(phrase)
+            }
+          }
+        }
+      }
+    }
+  )
+})

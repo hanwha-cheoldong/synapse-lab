@@ -962,6 +962,49 @@
         }
       ],
       "tests": ["src/main/bots/bot-template-soul-extras.test.ts"]
+    },
+    {
+      "id": "C12",
+      "area": "C",
+      "title": "모바일 웹 개발 봇 템플릿 운영/배포 스킬 및 안전 규칙",
+      "issues": [311],
+      "prs": [],
+      "files": [
+        "src/main/bots/bot-template-mobile-web-files.ts",
+        "src/main/bots/bot-template-skills/mobile-web-deploy-ops.ts",
+        "src/shared/bots/bot-templates.ts",
+        "src/shared/bots/bot-template-view.ts",
+        "src/shared/bots/bot-template-catalog/mobile-coding.ts",
+        "src/main/bots/bot-template-skill-text.ts",
+        "src/main/bots/bot-template-skills/mobile-web-third-party-notices.ts",
+        "resources/licenses/ecc/README.md"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/mobile-coding.ts",
+          "text": "'mobile-web-deploy-ops'"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-mobile-web-files.ts",
+          "text": "without explicit one-time owner approval via the planning bot"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/mobile-web-deploy-ops.ts",
+          "text": "SKIPPED (no pre-deploy baseline)"
+        },
+        {
+          "type": "contains",
+          "file": "resources/licenses/ecc/README.md",
+          "text": "2cf567c0"
+        }
+      ],
+      "tests": [
+        "src/main/bots/bot-template-soul-extras.test.ts",
+        "src/shared/bots/bot-template-text.test.ts"
+      ]
     }
   ]
 }

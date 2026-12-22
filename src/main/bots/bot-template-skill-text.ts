@@ -31,6 +31,7 @@ import * as kotlinCoroutinesFlows from './bot-template-skills/kotlin-coroutines-
 import * as kotlinTddTesting from './bot-template-skills/kotlin-tdd-testing'
 import * as mobileWebBuildResolver from './bot-template-skills/mobile-web-build-resolver'
 import * as mobileWebCodeReview from './bot-template-skills/mobile-web-code-review'
+import * as mobileWebDeployOps from './bot-template-skills/mobile-web-deploy-ops'
 import * as mobileWebDesignA11y from './bot-template-skills/mobile-web-design-a11y'
 import * as mobileWebPatterns from './bot-template-skills/mobile-web-patterns'
 import * as mobileWebPerformancePwa from './bot-template-skills/mobile-web-performance-pwa'
@@ -112,6 +113,7 @@ const BOT_TEMPLATE_SKILL_MODULES: Record<BotTemplateSkill, SkillModule> = {
   'mobile-web-verification-loop': mobileWebVerificationLoop,
   'mobile-web-webview-bridge': mobileWebWebviewBridge,
   'mobile-web-performance-pwa': mobileWebPerformancePwa,
+  'mobile-web-deploy-ops': mobileWebDeployOps,
   'server-planner': serverPlanner,
   'server-spring-patterns': serverSpringPatterns,
   'server-db-jpa': serverDbJpa,

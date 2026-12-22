@@ -113,7 +113,8 @@ export const BOT_TEMPLATES_MOBILE_CODING: readonly BotTemplate[] = [
       'mobile-web-build-resolver',
       'mobile-web-verification-loop',
       'mobile-web-webview-bridge',
-      'mobile-web-performance-pwa'
+      'mobile-web-performance-pwa',
+      'mobile-web-deploy-ops'
     ],
     example: [
       'Planned [MWB-04] with mobile-web-planner, aligned 11-API WebView bridge with Android/iOS CoBots, and passed 6-phase verification.',

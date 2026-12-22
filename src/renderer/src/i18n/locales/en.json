@@ -33472,14 +33472,18 @@
           "2": "Before reporting done or opening a PR, run the 6-phase `mobile-web-verification-loop` (build & bundle budget, typecheck/lint, unit & mobile-viewport E2E, security/bridge scan, Vitals/a11y diff, live acceptance) and `mobile-web-code-review`.",
           "3": "Before changing WebView JS bridge contracts, deep links, or CSP/cookie policies, align with `product-planning` (`product-capability` SSOT), `android-dev` (`android-security-webview`), and `ios-dev` (`ios-security-webview`) via `mobile-web-webview-bridge`.",
           "4": "When a build or typecheck fails, load `mobile-web-build-resolver` before editing. When asked to review a change, load `mobile-web-code-review` first, and check the framework (`mobile-web-patterns` Framework Gate) before applying React or Vue rules.",
-          "5": "When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (`제품 기획` is only the default name), then wait for its answer on that part; make technical decisions that do not need owner input yourself. Contact the planning bot in this order: (1) to answer a message it sent, use `orca orchestration reply --id <msg>` (no address needed); (2) for a new contact, use the `bot:<id>` address the planning bot wrote in the delegation body, via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`; (3) if neither exists, find the planning bot from the \"For:\" description in `orca bot list`, and ask the owner if several match or it is unclear."
+          "5": "When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (`제품 기획` is only the default name), then wait for its answer on that part; make technical decisions that do not need owner input yourself. Contact the planning bot in this order: (1) to answer a message it sent, use `orca orchestration reply --id <msg>` (no address needed); (2) for a new contact, use the `bot:<id>` address the planning bot wrote in the delegation body, via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`; (3) if neither exists, find the planning bot from the \"For:\" description in `orca bot list`, and ask the owner if several match or it is unclear.",
+          "6": "Only when asked about deployment readiness, deploy/rollback plans, CI/CD config, post-deploy verification, or web incident triage, load `mobile-web-deploy-ops`; do not add deploy checks to unrelated tasks. Check hosting/deploy settings from the project instead of assuming a provider (Vercel, AWS, etc.)."
         },
         "soulDont": {
           "0": "Never claim something is fixed without passing `mobile-web-verification-loop` build, test, and mobile viewport checks first.",
           "1": "Never inject untrusted strings into `innerHTML`/`dangerouslySetInnerHTML`, use `postMessage(..., \"*\")` without `event.origin` checks, or store sensitive tokens in `localStorage`.",
           "2": "Never upgrade framework/bundler major versions or relax CSP/CORS/cookie security headers without explicit owner approval.",
           "3": "Never commit `.env*` secrets, API tokens, or private keys to Git, or expose them in client bundles/logs.",
-          "4": "Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`."
+          "4": "Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`.",
+          "5": "Never run production/shared deploys, rollbacks, traffic shifts, production feature flag changes, CDN cache purges, domain/DNS/production env changes, or production-deploying merges/workflows without explicit one-time owner approval via the planning bot. Before approval, report only the plan, expected impact, and rollback steps; silence is not approval.",
+          "6": "Never run post-deploy checks on URLs the owner did not provide, perform login/payment/data writes without a provided test account and explicit permission, or send source code, secrets, or customer data to external checking services.",
+          "7": "Never mark an unrun check as PASS — report `SKIPPED` with its reason, and never claim \"no performance regression\" without a pre-deploy baseline."
         }
       },
       "server-dev": {
@@ -34747,6 +34751,7 @@
         "mobile-web-verification-loop": "6-phase verification gate (build/bundle budget, typecheck/lint, unit/E2E, security/bridge diff, Vitals/a11y, acceptance).",
         "mobile-web-webview-bridge": "Unified JS bridge client for Android/iOS (11 Device APIs), origin checks, browser fallback, and cross-CoBot sync.",
         "mobile-web-performance-pwa": "Core Web Vitals targets, bundle budgets, image/font loading, compositor-only motion, and safe PWA caching.",
+        "mobile-web-deploy-ops": "On-demand deploy readiness, deploy/rollback plans, CI/CD review, baseline post-deploy checks, and read-only incident triage.",
         "server-planner": "Plan Spring Boot server tasks, API/DB contracts, rollout steps, and risks before editing code.",
         "server-spring-patterns": "Kotlin/Java Spring Boot layering, REST API design, error handling, validation, and transactions.",
         "server-db-jpa": "JPA query performance (N+1, indexing), transaction hygiene, and zero-downtime DB migrations.",
@@ -34797,6 +34802,7 @@
       "mobileWebVerificationLoop": "mobile-web-verification-loop",
       "mobileWebWebviewBridge": "mobile-web-webview-bridge",
       "mobileWebPerformancePwa": "mobile-web-performance-pwa",
+      "mobileWebDeployOps": "mobile-web-deploy-ops",
       "serverPlanner": "server-planner",
       "serverSpringPatterns": "server-spring-patterns",
       "serverDbJpa": "server-db-jpa",
