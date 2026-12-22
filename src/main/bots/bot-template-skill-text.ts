@@ -38,6 +38,15 @@ import * as mobileWebPlanner from './bot-template-skills/mobile-web-planner'
 import * as mobileWebTddTesting from './bot-template-skills/mobile-web-tdd-testing'
 import * as mobileWebVerificationLoop from './bot-template-skills/mobile-web-verification-loop'
 import * as mobileWebWebviewBridge from './bot-template-skills/mobile-web-webview-bridge'
+import * as serverBuildResolver from './bot-template-skills/server-build-resolver'
+import * as serverCodeReviewSecurity from './bot-template-skills/server-code-review-security'
+import * as serverDbJpa from './bot-template-skills/server-db-jpa'
+import * as serverDeployInfra from './bot-template-skills/server-deploy-infra'
+import * as serverOpsMonitoring from './bot-template-skills/server-ops-monitoring'
+import * as serverPlanner from './bot-template-skills/server-planner'
+import * as serverSpringPatterns from './bot-template-skills/server-spring-patterns'
+import * as serverTddTesting from './bot-template-skills/server-tdd-testing'
+import * as serverVerificationLoop from './bot-template-skills/server-verification-loop'
 import * as prReviewChecklist from './bot-template-skills/pr-review-checklist'
 import * as prdAuthoring from './bot-template-skills/prd-authoring'
 import * as productCapability from './bot-template-skills/product-capability'
@@ -103,6 +112,15 @@ const BOT_TEMPLATE_SKILL_MODULES: Record<BotTemplateSkill, SkillModule> = {
   'mobile-web-verification-loop': mobileWebVerificationLoop,
   'mobile-web-webview-bridge': mobileWebWebviewBridge,
   'mobile-web-performance-pwa': mobileWebPerformancePwa,
+  'server-planner': serverPlanner,
+  'server-spring-patterns': serverSpringPatterns,
+  'server-db-jpa': serverDbJpa,
+  'server-tdd-testing': serverTddTesting,
+  'server-code-review-security': serverCodeReviewSecurity,
+  'server-build-resolver': serverBuildResolver,
+  'server-deploy-infra': serverDeployInfra,
+  'server-ops-monitoring': serverOpsMonitoring,
+  'server-verification-loop': serverVerificationLoop,
   'electron-planner': electronPlanner,
   'electron-architecture': electronArchitecture,
   'electron-security': electronSecurity,

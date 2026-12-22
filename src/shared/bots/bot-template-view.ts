@@ -89,6 +89,24 @@ export const BOT_TEMPLATE_SKILL_LINES: Record<BotTemplateSkill, string> = {
     'Unified JS bridge client for Android/iOS (11 Device APIs), origin checks, browser fallback, and cross-CoBot sync.',
   'mobile-web-performance-pwa':
     'Core Web Vitals targets, bundle budgets, image/font loading, compositor-only motion, and safe PWA caching.',
+  'server-planner':
+    'Plan Spring Boot server tasks, API/DB contracts, rollout steps, and risks before editing code.',
+  'server-spring-patterns':
+    'Kotlin/Java Spring Boot layering, REST API design, error handling, validation, and transactions.',
+  'server-db-jpa':
+    'JPA query performance (N+1, indexing), transaction hygiene, and zero-downtime DB migrations.',
+  'server-tdd-testing':
+    'Unit, slice, and integration tests for Spring Boot using JUnit 5, MockK/Mockito, and Testcontainers.',
+  'server-code-review-security':
+    'Severity-ranked Spring code review for auth/authz, injection, secrets, JPA, and concurrency.',
+  'server-build-resolver':
+    'Minimal-change fixes for Gradle, Kotlin/Java compilation, dependency, and static-analysis errors.',
+  'server-deploy-infra':
+    'Docker, CI/CD, and Terraform/IaC authoring with mandatory plan-only review before owner approval.',
+  'server-ops-monitoring':
+    'Metrics, structured logs, alerts, and read-only incident triage separating facts from hypotheses.',
+  'server-verification-loop':
+    'Final verification gate for Spring build, tests, static analysis, security, and SKIPPED reporting.',
   'electron-planner':
     'Reads repository rules and work-item contracts, reports feasibility questions first, and checks platform, remote, mobile, and folder workspace impact.',
   'electron-architecture':
