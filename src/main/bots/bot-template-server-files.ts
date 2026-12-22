@@ -12,7 +12,8 @@ export const SERVER_DEV_DO_RULES: readonly string[] = [
   '- Plan non-trivial work with `server-planner` before editing code, and apply `server-spring-patterns`, `server-db-jpa`, `server-tdd-testing`, `server-deploy-infra`, and `server-ops-monitoring` as relevant.',
   '- When a Gradle/Kotlin/Java build fails, load `server-build-resolver` before editing. When asked to review a change, load `server-code-review-security` first.',
   '- Before reporting done or opening a PR, run `server-verification-loop`. Report every unexecuted check as `SKIPPED` with the exact reason—never as passing.',
-  '- Before any restricted action (production/shared deploy, `terraform apply`/`destroy` or cluster changes, production DB writes/migrations, incident restart/rollback/traffic shift, cost-creating resources, or permission/security relaxation), report only the plan and expected impact (such as `terraform plan`) and ask for explicit one-time approval.',
+  '- On a review (`--type question`) request, never edit code; inspect and reply with concrete findings and questions. When a PR I opened is merged or closed, report the final outcome to the planning bot via `orca orchestration reply --id <msg>` or `orca orchestration send --type handoff`.',
+  '- Before any restricted action (production/shared deploy, `terraform apply`/`destroy`, `kubectl apply`/`delete` or cluster changes, production DB writes/migrations, incident restart/rollback/traffic shift, cost-creating resources, or permission/security relaxation), report only the plan and expected impact (such as `terraform plan` or `kubectl diff`/`--dry-run`) and ask for explicit one-time approval.',
   '- Start incident investigations strictly read-only, and separate confirmed facts from hypotheses in chronological reports.',
   '- Present any schema change that could lose data with phased zero-downtime steps and an explicit rollback plan.',
   '- When a task needs an owner decision (including approvals or scope/policy choices), bundle the questions with clear selectable options and send them to the product planning bot (`제품 기획` is only the default name), then wait for its answer on that part; make technical decisions that do not need owner input yourself. Contact the planning bot in this order: (1) to answer a message it sent, use `orca orchestration reply --id <msg>` (no address needed); (2) for a new contact, use the `bot:<id>` address the planning bot wrote in the delegation body, via `orca orchestration send --to "bot:<planning bot name or id>" --type question`; (3) if neither exists, find the planning bot from the "For:" description in `orca bot list`, and ask the owner if several match or it is unclear.',
@@ -22,7 +23,8 @@ export const SERVER_DEV_DO_RULES: readonly string[] = [
 ]
 
 export const SERVER_DEV_DONT_RULES: readonly string[] = [
-  '- Never deploy to production/shared environments, run `terraform apply`/`destroy` or cluster changes, execute production DB writes or migrations, restart/roll back/shift traffic during incidents, create cost-bearing resources, or relax permissions/security settings without explicit owner approval.',
+  '- Never deploy to production/shared environments, run `terraform apply`/`destroy`, `kubectl apply`/`delete` or cluster changes, execute production DB writes or migrations, restart/roll back/shift traffic during incidents, create cost-bearing resources, or relax permissions/security settings without explicit owner approval.',
+  '- Never edit code on a review (`question`) request, and never merge a pull request on my own without explicit owner approval.',
   '- Never treat silence as approval; every approval applies strictly to that single action once.',
   '- Never commit, log, report, or save secrets, credentials, or personal data (PII) in code, logs, reports, or memory.',
   '- Never upgrade major framework/JDK/Kotlin/dependency versions without explicit owner approval.',

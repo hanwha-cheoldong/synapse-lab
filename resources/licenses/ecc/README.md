@@ -54,7 +54,7 @@ passages adapted from ECC 2.2.3 (commit `4adeee67`):
 | `server-code-review-security` | `skills/springboot-security`, `agents/security-reviewer.md` |
 | `server-build-resolver` | `agents/kotlin-build-resolver.md`, `agents/build-error-resolver.md` |
 | `server-deploy-infra` | `skills/docker-patterns`, `skills/deployment-patterns` |
-| `server-ops-monitoring` | `skills/canary-watch`, `skills/production-readiness` |
+| `server-ops-monitoring` | `skills/canary-watch`, `skills/production-audit` |
 | `server-verification-loop` | `skills/springboot-verification` |
 
 These skills carry the notice in their own `references/ecc-license.md`.
