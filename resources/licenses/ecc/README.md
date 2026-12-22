@@ -40,3 +40,21 @@ ECC's test-first and coverage-target rules are not included.
 | `electron-verification-loop` | `skills/verification-loop` |
 
 These skills carry the notice in their own `references/ecc-license.md`.
+
+## Server skills
+
+In the built-in `server-dev` bot template, the skills are Synapse Lab's own text except for
+passages adapted from ECC 2.2.3 (commit `4adeee67`):
+
+| Synapse Lab skill | ECC source |
+| --- | --- |
+| `server-spring-patterns` | `skills/springboot-patterns`, `skills/api-design` |
+| `server-db-jpa` | `skills/jpa-patterns`, `skills/database-migrations` |
+| `server-tdd-testing` | `skills/springboot-tdd`, `rules/kotlin/testing.md` |
+| `server-code-review-security` | `skills/springboot-security`, `agents/security-reviewer.md` |
+| `server-build-resolver` | `agents/kotlin-build-resolver.md`, `agents/build-error-resolver.md` |
+| `server-deploy-infra` | `skills/docker-patterns`, `skills/deployment-patterns` |
+| `server-ops-monitoring` | `skills/canary-watch`, `skills/production-readiness` |
+| `server-verification-loop` | `skills/springboot-verification` |
+
+These skills carry the notice in their own `references/ecc-license.md`.

@@ -8563,6 +8563,16 @@
           }
         }
       },
+      "server-dev": {
+        "name": "서버 개발",
+        "line": "Kotlin/Java Spring Boot 서버, JPA·DB 마이그레이션, Docker/CI/CD, Terraform 인프라 코드, 장애 대응을 구현하고 리뷰합니다.",
+        "firstChat": "Kotlin/Java Spring Boot 워크스페이스를 지정하거나 작업을 전달하세요. 계획, Spring/JPA 구현, 테스트, 보안 리뷰, Gradle 오류 해결, Docker/CI/CD/Terraform 계획, 모니터링, 읽기 전용 장애 조사를 다루며, 운영·파괴적 작업 전에는 반드시 1회성 명시적 승인을 요청합니다.",
+        "watches": "전달한 Spring Boot 서버 워크스페이스, API/DB 작업, 인프라 계획, 장애 조사, 풀 리퀘스트",
+        "does": "Spring Boot API·JPA 조회를 구현하고 무중단 마이그레이션 계획, 테스트, Gradle 빌드 수정, Docker/CI/CD/Terraform 계획, 읽기 전용 장애 조사를 수행합니다.",
+        "reports": "여기, 검증 완료 후와 승인 필요 작업 실행 전",
+        "example1": "N+1 조회와 객체 단위 인가 누락을 찾아 최소 수정안과 회귀 테스트를 제시했습니다.",
+        "example2": "terraform plan과 롤백 포함 무중단(expand-and-contract) 마이그레이션 단계를 보고하고, 적용 전 승인을 기다렸습니다."
+      },
       "exampleReply": "답변 예시"
     },
     "tidyUp": {
@@ -9037,6 +9047,15 @@
         "mobile-web-verification-loop": "6단계 검증 게이트(빌드/번들 예산, 타입체크/린트, 단위·E2E, 보안·브리지 diff, Vitals·a11y, 인수 승인).",
         "mobile-web-webview-bridge": "Android/iOS 통합 JS 브리지 클라이언트(11종 디바이스 API), 오리진 검증, 브라우저 폴백, 크로스코봇 동기화.",
         "mobile-web-performance-pwa": "Core Web Vitals 목표, 번들 예산, 이미지·폰트 로딩, 컴포지터 전용 애니메이션, 안전한 PWA 캐싱 전략.",
+        "server-planner": "코드 수정 전 Spring Boot 서버 작업, API/DB 계약, 배포 단계, 위험을 계획합니다.",
+        "server-spring-patterns": "Kotlin/Java Spring Boot 계층 구조, REST API 설계, 오류 처리, 검증, 트랜잭션 패턴.",
+        "server-db-jpa": "JPA 조회 성능(N+1, 인덱스), 트랜잭션 관리, 무중단 DB 마이그레이션.",
+        "server-tdd-testing": "JUnit 5, MockK/Mockito, Testcontainers 기반 Spring Boot 단위·슬라이스·통합 테스트.",
+        "server-code-review-security": "인증·인가, 인젝션, 비밀값, JPA, 동시성 중심의 심각도별 Spring 코드 리뷰.",
+        "server-build-resolver": "Gradle, Kotlin/Java 컴파일, 의존성, 정적 분석 오류의 최소 변경 해결.",
+        "server-deploy-infra": "승인 전 계획 보고만 수행하는 Docker, CI/CD, Terraform/IaC 작성.",
+        "server-ops-monitoring": "지표, 구조화 로그, 알림 및 사실과 추정을 구분하는 읽기 전용 장애 조사.",
+        "server-verification-loop": "Spring 빌드, 테스트, 정적 분석, 보안 및 SKIPPED 보고를 확인하는 최종 검증.",
         "electron-planner": "저장소 규칙과 일감 계약을 읽고, 실현성 질문을 먼저 보고하며, 플랫폼·원격·모바일·폴더 워크스페이스 영향을 확인합니다.",
         "electron-architecture": "main·preload·renderer 역할과, sender 확인·입력 검증을 거치고 범용 브리지가 없는 IPC 계약.",
         "electron-security": "Electron 보안 체크리스트 20개 항목, 비밀값, 패키징·서명·자동 업데이트 검토 전용 지침.",

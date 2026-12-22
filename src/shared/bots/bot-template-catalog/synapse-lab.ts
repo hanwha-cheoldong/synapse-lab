@@ -1,6 +1,7 @@
 import type { BotTemplate } from '../bot-templates'
 import { BOT_TEMPLATES_SYNAPSE_LAB_CODING } from './electron-coding'
 import { BOT_TEMPLATES_MOBILE_CODING } from './mobile-coding'
+import { BOT_TEMPLATES_SERVER_CODING } from './server-coding'
 
 const BOT_TEMPLATE_PRODUCT_PLANNING: BotTemplate = {
   id: 'product-planning',
@@ -35,5 +36,6 @@ const BOT_TEMPLATE_PRODUCT_PLANNING: BotTemplate = {
 export const BOT_TEMPLATES_SYNAPSE_LAB: readonly BotTemplate[] = [
   BOT_TEMPLATE_PRODUCT_PLANNING,
   ...BOT_TEMPLATES_MOBILE_CODING,
+  ...BOT_TEMPLATES_SERVER_CODING,
   ...BOT_TEMPLATES_SYNAPSE_LAB_CODING
 ]

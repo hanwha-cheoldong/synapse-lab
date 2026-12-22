@@ -9,7 +9,13 @@ import { SKILL as WORK_BREAKDOWN_SKILL } from './bot-template-skills/work-breakd
 import { SKILL as PRD_AUTHORING_SKILL } from './bot-template-skills/prd-authoring'
 import { SKILL as PRODUCT_CAPABILITY_SKILL } from './bot-template-skills/product-capability'
 
-const DEV_TEMPLATE_IDS = ['synapse-lab-dev', 'android-dev', 'ios-dev', 'mobile-web-dev'] as const
+const DEV_TEMPLATE_IDS = [
+  'synapse-lab-dev',
+  'android-dev',
+  'ios-dev',
+  'mobile-web-dev',
+  'server-dev'
+] as const
 
 describe('token and quota rules delivery', () => {
   const RULE_PHRASES = [
