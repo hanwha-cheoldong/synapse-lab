@@ -23,11 +23,13 @@ export const MOBILE_WEB_THIRD_PARTY_NOTICES = `# Third-Party Notices
 
 The mobile web skills are adapted from the sources below. They are complete as installed; you do not need the originals.
 
-## ECC 2.2.3 (commit 4adeee67)
+## ECC 2.2.3 (commit 4adeee67; deploy-ops refs checked at 2cf567c0)
 
 MIT License
 
 Copyright (c) 2026 Affaan Mustafa
+
+\`mobile-web-deploy-ops\` adapts concepts from \`production-audit\`, \`deployment-patterns\`, and \`canary-watch\` (unchanged between \`4adeee67\` and \`2cf567c0\`), without 0-100 scoring, \`~/.claude\` logs, push hooks, webhooks, self-loops, or server/Kubernetes/DB infrastructure.
 
 ## Vercel Labs react-best-practices 1.0.0 (through ECC \`react-performance\`)
 

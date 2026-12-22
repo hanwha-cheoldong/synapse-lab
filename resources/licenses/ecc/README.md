@@ -6,6 +6,9 @@ Android and iOS template skills are adapted from [ECC](https://github.com/affaan
 
 - Reference version: 2.2.3 (commit `4adeee67`). Compare by hand when updating; nothing reads ECC at
   runtime, and bots read only their own installed skills.
+- `mobile-web-deploy-ops` references ECC commit `2cf567c0` (`production-audit`, `deployment-patterns`,
+  `canary-watch`; unchanged since `4adeee67`). Only adapted concepts are included; scoring, hooks,
+  webhooks, `~/.claude` logs, self-loops, and Kubernetes/DB/server-infra sections are excluded.
 - `references/react-performance.md` also draws on Vercel Labs `react-best-practices` 1.0.0
   (MIT License, Copyright (c) Vercel Engineering), as adapted in ECC `react-performance`.
 - Installed mobile web bots receive the notice in `mobile-web-patterns/references/third-party-notices.md`.
