@@ -17,7 +17,10 @@
           "type": "file-exists",
           "file": "src/renderer/src/components/bots/BotChatCompletionMark.tsx"
         },
-        { "type": "file-exists", "file": "src/shared/bots/bot-chat-completion.ts" },
+        {
+          "type": "file-exists",
+          "file": "src/shared/bots/bot-chat-completion.ts"
+        },
         {
           "type": "contains",
           "file": "src/renderer/src/components/bots/BotChatTreeGroup.tsx",
@@ -204,8 +207,14 @@
           "file": "src/main/tray/system-tray.ts",
           "text": "Synapse Lab - activity waiting"
         },
-        { "type": "file-exists", "file": "src/main/tray/tray-dev-badge.ts" },
-        { "type": "file-exists", "file": "resources/tray/orca-menu-barTemplate.png" }
+        {
+          "type": "file-exists",
+          "file": "src/main/tray/tray-dev-badge.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "resources/tray/orca-menu-barTemplate.png"
+        }
       ],
       "tests": []
     },
@@ -333,8 +342,14 @@
         "src/renderer/src/components/editor/panel/header/EditorPanelHeader.tsx"
       ],
       "checks": [
-        { "type": "file-exists", "file": "src/main/window/translation-result-window.ts" },
-        { "type": "file-exists", "file": "src/preload/translation-result.ts" },
+        {
+          "type": "file-exists",
+          "file": "src/main/window/translation-result-window.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/preload/translation-result.ts"
+        },
         {
           "type": "contains",
           "file": "src/renderer/src/components/editor/panel/header/EditorPanelHeader.tsx",
@@ -364,7 +379,10 @@
         "src/renderer/src/components/native-chat/pane/dock/NativeChatStructuredDockFooter.tsx"
       ],
       "checks": [
-        { "type": "file-exists", "file": "src/main/bots/bot-multi-answer-runner.ts" },
+        {
+          "type": "file-exists",
+          "file": "src/main/bots/bot-multi-answer-runner.ts"
+        },
         {
           "type": "file-exists",
           "file": "src/renderer/src/components/bots/multi-answer/BotMultiAnswerSurface.tsx"
@@ -404,7 +422,12 @@
       "issues": [160],
       "prs": [167],
       "files": ["resources/tray/orca-menu-barTemplate.png"],
-      "checks": [{ "type": "file-exists", "file": "resources/icon-source/generate.sh" }],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "resources/icon-source/generate.sh"
+        }
+      ],
       "tests": []
     },
     {
@@ -419,7 +442,12 @@
         "src/shared/updater/release-channel.ts"
       ],
       "checks": [
-        { "type": "json-value", "file": "package.json", "path": "name", "value": "synapse-lab" },
+        {
+          "type": "json-value",
+          "file": "package.json",
+          "path": "name",
+          "value": "synapse-lab"
+        },
         {
           "type": "json-value",
           "file": "package.json",
@@ -706,6 +734,92 @@
         }
       ],
       "tests": ["src/main/bots/bot-template-soul-extras.test.ts"]
+    },
+    {
+      "id": "B7",
+      "area": "B",
+      "title": "Dock 메뉴에 노출되는 창 제목·앱 이름에 Orca 금지",
+      "issues": [306],
+      "prs": [],
+      "files": [
+        "src/main/window/window-title-status.ts",
+        "src/main/window/dashboard-popout-window.ts",
+        "src/main/window/workspace-space-window.ts",
+        "src/renderer/popout.html",
+        "src/renderer/space.html",
+        "src/main/startup/profile-startup/dev-instance-identity.ts",
+        "config/scripts/development/electron-bundle-cache/dev-electron-bundle-identity.mjs",
+        "src/main/window/ownership/secondary-full-window-opener.ts"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/main/window/window-title-status.ts",
+          "text": "? 'Synapse Lab'"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/main/window/window-title-status.ts",
+          "text": "'Orca'"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/main/window/window-title-status.ts",
+          "text": "— Orca"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/window/dashboard-popout-window.ts",
+          "text": "'Synapse Lab Agent Dashboard'"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/main/window/dashboard-popout-window.ts",
+          "text": "Orca"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/window/workspace-space-window.ts",
+          "text": "'Synapse Lab Space Beta'"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/main/window/workspace-space-window.ts",
+          "text": "Orca"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/renderer/popout.html",
+          "text": "<title>Orca"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/renderer/space.html",
+          "text": "<title>Orca"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/startup/profile-startup/dev-instance-identity.ts",
+          "text": "const BASE_APP_NAME = 'Synapse Lab'"
+        },
+        {
+          "type": "contains",
+          "file": "config/scripts/development/electron-bundle-cache/dev-electron-bundle-identity.mjs",
+          "text": "'Synapse Lab Dev'"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/main/window/ownership/secondary-full-window-opener.ts",
+          "text": "— Orca"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/main/window/ownership/secondary-full-window-opener.ts",
+          "text": ": 'Orca'"
+        }
+      ],
+      "tests": [],
+      "also": "not-contains 검사. macOS Dock 메뉴는 앱 이름과 열린 창 제목을 보여 줌"
     }
   ]
 }

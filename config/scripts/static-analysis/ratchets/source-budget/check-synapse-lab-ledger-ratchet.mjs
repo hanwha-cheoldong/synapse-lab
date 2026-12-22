@@ -23,6 +23,9 @@ function evaluateCheck(root, check) {
   if (check.type === 'contains') {
     return content.includes(check.text) ? null : `${check.file} no longer contains "${check.text}"`
   }
+  if (check.type === 'not-contains') {
+    return content.includes(check.text) ? `${check.file} contains forbidden "${check.text}"` : null
+  }
   if (check.type === 'json-value') {
     const actual = readJsonValue(JSON.parse(content), check.path)
     return actual === check.value
