@@ -1076,7 +1076,11 @@
         "src/shared/bots/design-harness-rules.ts",
         "src/main/bots/bot-template-soul-extras.ts",
         "src/renderer/src/i18n/locales/en.json",
-        "src/renderer/src/i18n/locales/ko.json"
+        "src/renderer/src/i18n/locales/ko.json",
+        "src/shared/bot-mascots/UXD.svg",
+        "src/shared/bot-mascots/UXD.webp",
+        "src/shared/bot-mascots/UXD-rim.webp",
+        "mobile/assets/bot-mascots/UXD.webp"
       ],
       "checks": [
         {
@@ -1160,7 +1164,16 @@
           "file": "src/renderer/src/i18n/locales/ko.json",
           "path": "bots.templates.ui-ux-design.name",
           "value": "UI/UX 디자인"
-        }
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
+          "text": "mascot: 'UXD'"
+        },
+        { "type": "file-exists", "file": "src/shared/bot-mascots/UXD.svg" },
+        { "type": "file-exists", "file": "src/shared/bot-mascots/UXD.webp" },
+        { "type": "file-exists", "file": "src/shared/bot-mascots/UXD-rim.webp" },
+        { "type": "file-exists", "file": "mobile/assets/bot-mascots/UXD.webp" }
       ],
       "tests": [
         "src/main/bots/bot-template-soul-extras.test.ts",

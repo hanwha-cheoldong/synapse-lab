@@ -145,8 +145,8 @@ export const CONNECTOR_SIGN_IN_ON_PHONE_RUNTIME_CAPABILITY =
 // steering its running turn. An older host only takes them typed.
 export const BOTS_OFFER_ANSWER_RUNTIME_CAPABILITY = 'bots.offer-answer.v1' as const
 
-// Host accepts the `PLN` and `ELC` mascots; an older one refuses a bots.create or bots.update naming either.
-export const BOTS_MASCOTS_RUNTIME_CAPABILITY = 'bots.mascots.v2' as const
+// Keep advertising v2 to older clients. Only v3 hosts accept the design mascot.
+export const BOTS_MASCOTS_RUNTIME_CAPABILITY = 'bots.mascots.v3' as const
 // Host takes `agent` on bots.createOffer and puts it on the card; an older host drops it, and the card
 // would make the bot on its proposer's agent, so the CLI sends it only where this is advertised.
 export const BOTS_CREATE_OFFER_AGENT_RUNTIME_CAPABILITY = 'bots.create-offer-agent.v1' as const
@@ -176,6 +176,7 @@ export const BOTS_PROJECT_BINDING_RUNTIME_CAPABILITY = 'bots.project-binding.v1'
 export const BOTS_TIDY_UP_TIME_RUNTIME_CAPABILITY = 'bots.tidy-up-time.v1' as const
 
 export const BOT_RUNTIME_CAPABILITIES = [
+  'bots.mascots.v2',
   BOTS_MASCOTS_RUNTIME_CAPABILITY,
   BOTS_GROUPS_RUNTIME_CAPABILITY,
   BOTS_GROUP_ATTACHMENTS_RUNTIME_CAPABILITY,

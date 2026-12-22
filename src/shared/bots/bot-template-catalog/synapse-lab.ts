@@ -42,7 +42,7 @@ const BOT_TEMPLATE_PRODUCT_PLANNING: BotTemplate = {
 const BOT_TEMPLATE_DESIGN: BotTemplate = {
   id: 'ui-ux-design',
   category: 'synapse-lab',
-  mascot: 'D1',
+  mascot: 'UXD',
   name: 'UI/UX design',
   line: 'Designs user flows and reviews screens against an approved project contract.',
   firstChat:
