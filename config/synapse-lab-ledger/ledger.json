@@ -913,6 +913,59 @@
     {
       "id": "C11",
       "area": "C",
+      "title": "서버 개발(Kotlin/Java · Spring) 봇 템플릿",
+      "issues": [310],
+      "prs": [],
+      "files": [
+        "src/shared/bots/bot-template-catalog/server-coding.ts",
+        "src/shared/bots/bot-template-catalog/synapse-lab.ts",
+        "src/main/bots/bot-template-server-files.ts",
+        "src/shared/bot-mascots/SRV.svg",
+        "src/shared/bot-mascots/SRV.webp",
+        "src/shared/bot-mascots/SRV-rim.webp",
+        "mobile/assets/bot-mascots/SRV.webp"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/shared/bots/bot-template-catalog/server-coding.ts"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
+          "text": "BOT_TEMPLATES_SERVER_CODING"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-server-files.ts",
+          "text": "export const SERVER_DEV_AUTOMATIONS_DOC = ''"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/shared/bot-mascots/SRV.svg"
+        },
+        {
+          "type": "file-exists",
+          "file": "mobile/assets/bot-mascots/SRV.webp"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/ko.json",
+          "path": "bots.templates.server-dev.name",
+          "value": "서버 개발"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/en.json",
+          "path": "bots.templates.server-dev.name",
+          "value": "Server development"
+        }
+      ],
+      "tests": ["src/main/bots/bot-template-soul-extras.test.ts"]
+    },
+    {
+      "id": "C12",
+      "area": "C",
       "title": "모바일 웹 개발 봇 템플릿 운영/배포 스킬 및 안전 규칙",
       "issues": [311],
       "prs": [],

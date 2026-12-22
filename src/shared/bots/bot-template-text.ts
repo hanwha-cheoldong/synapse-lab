@@ -210,6 +210,24 @@ function translatedSkillName(skill: BotTemplateSkill, t: Translate): string {
       return t('bots.templateSkills.mobileWebPerformancePwa', 'mobile-web-performance-pwa')
     case 'mobile-web-deploy-ops':
       return t('bots.templateSkills.mobileWebDeployOps', 'mobile-web-deploy-ops')
+    case 'server-planner':
+      return t('bots.templateSkills.serverPlanner', 'server-planner')
+    case 'server-spring-patterns':
+      return t('bots.templateSkills.serverSpringPatterns', 'server-spring-patterns')
+    case 'server-db-jpa':
+      return t('bots.templateSkills.serverDbJpa', 'server-db-jpa')
+    case 'server-tdd-testing':
+      return t('bots.templateSkills.serverTddTesting', 'server-tdd-testing')
+    case 'server-code-review-security':
+      return t('bots.templateSkills.serverCodeReviewSecurity', 'server-code-review-security')
+    case 'server-build-resolver':
+      return t('bots.templateSkills.serverBuildResolver', 'server-build-resolver')
+    case 'server-deploy-infra':
+      return t('bots.templateSkills.serverDeployInfra', 'server-deploy-infra')
+    case 'server-ops-monitoring':
+      return t('bots.templateSkills.serverOpsMonitoring', 'server-ops-monitoring')
+    case 'server-verification-loop':
+      return t('bots.templateSkills.serverVerificationLoop', 'server-verification-loop')
     case 'electron-planner':
       return t('bots.templateSkills.electronPlanner', 'electron-planner')
     case 'electron-architecture':
