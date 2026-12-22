@@ -53,6 +53,8 @@ export const BOT_TEMPLATE_SKILL_LINES: Record<BotTemplateSkill, string> = {
     'Transport/E2EE encryption, hardened WebView JS bridge, 11 Device APIs, MDM/MAM, secure keypad, and FCM push.',
   'android-java-legacy':
     'Legacy Android Java maintenance, Java-Kotlin interop, memory leak fixes, JUnit+Mockito tests, and Desugaring.',
+  'android-release-ops':
+    'On-demand Google Play release readiness, version/signing checks, test track and staged rollout plans, release notes, crash/ANR triage, and halt-and-patch recovery.',
   'ios-planner':
     '4-step planning process, Search-First reuse, phased steps, testing strategy, and risk mitigations.',
   'ios-clean-architecture':
@@ -71,6 +73,8 @@ export const BOT_TEMPLATE_SKILL_LINES: Record<BotTemplateSkill, string> = {
     '6-phase verification gate (build, SwiftLint/format, tests/coverage, security grep, diff review, simctl acceptance).',
   'ios-security-webview':
     'Transport/E2EE encryption, hardened WKWebView JS bridge, 11 Device APIs, MDM/MAM, secure keypad, and APNs push.',
+  'ios-release-ops':
+    'On-demand App Store release readiness, version/build/signing checks, TestFlight and 7-day phased release plans, release notes, crash/hang triage, and pause-and-patch recovery.',
   'mobile-web-planner':
     '4-step planning process, Search-First reuse, [MWB] contract intake, WebView bridge alignment, and Red Flags.',
   'mobile-web-patterns':

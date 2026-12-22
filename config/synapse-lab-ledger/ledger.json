@@ -1005,6 +1005,60 @@
         "src/main/bots/bot-template-soul-extras.test.ts",
         "src/shared/bots/bot-template-text.test.ts"
       ]
+    },
+    {
+      "id": "C13",
+      "area": "C",
+      "title": "안드로이드·iOS 개발 봇 템플릿 출시·운영 스킬 및 안전 규칙 (1단계)",
+      "issues": [313],
+      "prs": [],
+      "files": [
+        "src/main/bots/bot-template-android-files.ts",
+        "src/main/bots/bot-template-ios-files.ts",
+        "src/main/bots/bot-template-skills/android-release-ops.ts",
+        "src/main/bots/bot-template-skills/ios-release-ops.ts",
+        "src/shared/bots/bot-templates.ts",
+        "src/shared/bots/bot-template-view.ts",
+        "src/shared/bots/bot-template-catalog/mobile-coding.ts",
+        "src/main/bots/bot-template-skill-text.ts",
+        "resources/licenses/native-release-ops/README.md"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/mobile-coding.ts",
+          "text": "'android-release-ops'"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/mobile-coding.ts",
+          "text": "'ios-release-ops'"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-android-files.ts",
+          "text": "Play cannot downgrade installed users"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-ios-files.ts",
+          "text": "App Store cannot downgrade installed users"
+        },
+        {
+          "type": "contains",
+          "file": "resources/licenses/native-release-ops/README.md",
+          "text": "8e780adf"
+        },
+        {
+          "type": "contains",
+          "file": "resources/licenses/native-release-ops/README.md",
+          "text": "6b09259f"
+        }
+      ],
+      "tests": [
+        "src/main/bots/bot-template-soul-extras.test.ts",
+        "src/shared/bots/bot-template-text.test.ts"
+      ]
     }
   ]
 }
