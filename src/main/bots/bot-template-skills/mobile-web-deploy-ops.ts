@@ -84,7 +84,7 @@ Compare against a pre-deploy baseline when available:
 3. **Failed network requests**: Any 4xx/5xx or aborted critical requests.
 4. **Core assets**: Entry and lazy-loaded JS, CSS, images, and fonts return 2xx (no 404 chunk mismatch).
 5. **Key UI elements**: Primary content, navigation, and critical interactive controls render without layout break.
-6. **Core Web Vitals** (targets from \`mobile-web-performance-budget.ts\`):
+6. **Core Web Vitals** (targets below, matching \`mobile-web-performance-pwa\`):
 ${MOBILE_WEB_CORE_WEB_VITALS}
 7. **Mobile web checks**: Apply \`references/mobile-web-deploy-checks.md\` (viewport width and record browser name).
 
