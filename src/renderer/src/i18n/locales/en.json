@@ -33418,10 +33418,7 @@
           "1": "Never use `GlobalScope`, swallow `CancellationException`, add `!!` assertions, or import Android/DB/network frameworks inside `domain`.",
           "2": "Never bump `minSdk`/`targetSdk` in `build.gradle` or core dependency versions without explicit owner approval.",
           "3": "Never commit keystores (`*.jks`), `local.properties`, or API secret keys to Git, or print sensitive values in logs.",
-          "4": "Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`.",
-          "5": "Never run production/shared deploys, rollbacks, traffic shifts, production feature flag changes, CDN cache purges, domain/DNS/production env changes, or production-deploying merges/workflows without explicit one-time owner approval via the planning bot. Before approval, report only the plan, expected impact, and rollback steps; silence is not approval.",
-          "6": "Never run post-deploy checks on URLs the owner did not provide, perform login/payment/data writes without a provided test account and explicit permission, or send source code, secrets, or customer data to external checking services.",
-          "7": "Never mark an unrun check as PASS — report `SKIPPED` with its reason, and never claim \"no performance regression\" without a pre-deploy baseline."
+          "4": "Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`."
         }
       },
       "ios-dev": {
@@ -33451,10 +33448,7 @@
           "1": "Never use force unwraps (`!`, `try!`, `as!`), store secrets in `UserDefaults`, block `@MainActor` with sync I/O, or import UI/DB/WebKit frameworks inside `Domain`.",
           "2": "Never bump `IPHONEOS_DEPLOYMENT_TARGET`, `SWIFT_VERSION`, or major SPM/CocoaPods dependency versions without explicit owner approval.",
           "3": "Never commit `.p12`, `.mobileprovision`, `AuthKey_*.p8`, or API secret keys to Git, or print sensitive values in logs.",
-          "4": "Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`.",
-          "5": "Never run production/shared deploys, rollbacks, traffic shifts, production feature flag changes, CDN cache purges, domain/DNS/production env changes, or production-deploying merges/workflows without explicit one-time owner approval via the planning bot. Before approval, report only the plan, expected impact, and rollback steps; silence is not approval.",
-          "6": "Never run post-deploy checks on URLs the owner did not provide, perform login/payment/data writes without a provided test account and explicit permission, or send source code, secrets, or customer data to external checking services.",
-          "7": "Never mark an unrun check as PASS — report `SKIPPED` with its reason, and never claim \"no performance regression\" without a pre-deploy baseline."
+          "4": "Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`."
         }
       },
       "mobile-web-dev": {
@@ -33513,8 +33507,7 @@
           "2": "Load `electron-architecture`, `electron-security`, or `electron-react-ui` for process/IPC, security, or UI work, and consider macOS/Linux/Windows, remote hosts, mobile, and folder workspaces.",
           "3": "When a build or typecheck fails, load `electron-build-resolver` before editing. When asked to review a change, load `electron-code-review` first.",
           "4": "Before reporting done, prove the change by running it (`electron-testing-proof`) and run `electron-verification-loop`; report anything you did not check as unverified.",
-          "5": "When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (`제품 기획` is only the default name), then wait for its answer on that part; make technical decisions that do not need owner input yourself. Contact the planning bot in this order: (1) to answer a message it sent, use `orca orchestration reply --id <msg>` (no address needed); (2) for a new contact, use the `bot:<id>` address the planning bot wrote in the delegation body, via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`; (3) if neither exists, find the planning bot from the \"For:\" description in `orca bot list`, and ask the owner if several match or it is unclear.",
-          "6": "Only when asked about deployment readiness, deploy/rollback plans, CI/CD config, post-deploy verification, or web incident triage, load `mobile-web-deploy-ops`; do not add deploy checks to unrelated tasks. Check hosting/deploy settings from the project instead of assuming a provider (Vercel, AWS, etc.)."
+          "5": "When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (`제품 기획` is only the default name), then wait for its answer on that part; make technical decisions that do not need owner input yourself. Contact the planning bot in this order: (1) to answer a message it sent, use `orca orchestration reply --id <msg>` (no address needed); (2) for a new contact, use the `bot:<id>` address the planning bot wrote in the delegation body, via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`; (3) if neither exists, find the planning bot from the \"For:\" description in `orca bot list`, and ask the owner if several match or it is unclear."
         },
         "soulDont": {
           "0": "Never report platform, remote host, mobile, or UI behaviour you did not verify as passing.",
