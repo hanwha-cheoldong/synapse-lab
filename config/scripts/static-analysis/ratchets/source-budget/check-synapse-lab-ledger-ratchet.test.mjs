@@ -62,4 +62,21 @@ describe('synapse lab ledger', () => {
       'C9: not listed in docs/SYNAPSE_LAB_FEATURE_LEDGER.md'
     ])
   })
+
+  it('fails with the file name when a forbidden phrase appears', () => {
+    const forbid = {
+      features: [
+        {
+          id: 'B7',
+          title: 'title',
+          checks: [{ type: 'not-contains', file: 'title.ts', text: '— Orca' }],
+          tests: []
+        }
+      ]
+    }
+    expect(evaluateLedger(fixture({ 'title.ts': "'a — Synapse Lab'" }), forbid)).toEqual([])
+    expect(evaluateLedger(fixture({ 'title.ts': "'a — Orca'" }), forbid)).toEqual([
+      'B7 title: title.ts contains forbidden "— Orca"'
+    ])
+  })
 })
