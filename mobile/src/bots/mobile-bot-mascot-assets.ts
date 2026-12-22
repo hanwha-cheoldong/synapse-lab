@@ -64,7 +64,7 @@ export function mobileBotMascotAsset(id: BotMascotId): ImageSourcePropType {
 }
 
 /** The mascot's light rim alone, drawn under it on a dark tile so a dark mascot doesn't sink into it. */
-export function mobileBotMascotRimAsset(id: BotMascotId): ImageSourcePropType {
+export function mobileBotMascotRimAsset(id: BotMascotId): ImageSourcePropType | null {
   switch (id) {
     case 'A1':
       return require('../../../src/shared/bot-mascots/A1-rim.webp')
@@ -119,6 +119,7 @@ export function mobileBotMascotRimAsset(id: BotMascotId): ImageSourcePropType {
     case 'SRV':
       return require('../../../src/shared/bot-mascots/SRV-rim.webp')
     case 'UXD':
-      return require('../../../src/shared/bot-mascots/UXD-rim.webp')
+      // The mobile bundle has room for one design asset, so its light edge is baked in.
+      return null
   }
 }
