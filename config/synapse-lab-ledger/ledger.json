@@ -491,6 +491,37 @@
       "also": "PR의 추가 줄만 검사(증가분). 허용 목록은 사유가 있는 항목만"
     },
     {
+      "id": "B6",
+      "area": "B",
+      "title": "알림·정보 창 등 Electron 기본 아이콘 교체",
+      "issues": [254],
+      "prs": [],
+      "files": [
+        "config/scripts/development/launch/run-electron-vite-dev.mjs",
+        "src/main/window/desktop-integration/app-icon.ts",
+        "src/main/ipc/notifications/native-notification-delivery.ts",
+        "config/electron-builder.config.cjs"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "config/scripts/development/launch/run-electron-vite-dev.mjs",
+          "text": "'electron.icns'"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/ipc/notifications/native-notification-delivery.ts",
+          "text": "getWindowsNotificationIcon"
+        },
+        {
+          "type": "contains",
+          "file": "config/electron-builder.config.cjs",
+          "text": "installerIcon: 'resources/build/icon.ico'"
+        }
+      ],
+      "tests": []
+    },
+    {
       "id": "C1",
       "area": "C",
       "title": "선택지 버튼 규칙",

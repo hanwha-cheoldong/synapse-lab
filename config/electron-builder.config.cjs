@@ -961,6 +961,7 @@ module.exports = {
   },
   win: {
     executableName: 'Synapse Lab',
+    icon: 'resources/build/icon.ico',
     // SignPath signs Windows installers after packaging, so set release publisherName explicitly.
     // Unsigned dev channels omit it or updater signature checks reject dev updates and return to stable.
     // Sign hook signs nothing: it relays transient NSIS uninstaller files to CI SignPath; unset relay env leaves local/dev builds inert.
@@ -1007,6 +1008,9 @@ module.exports = {
     shortcutName: '${productName}',
     uninstallDisplayName: '${productName}',
     createDesktopShortcut: 'always',
+    installerIcon: 'resources/build/icon.ico',
+    uninstallerIcon: 'resources/build/icon.ico',
+    installerHeaderIcon: 'resources/build/icon.ico',
     // One NSIS include hosts update-guarded daemon cleanup and additive markdown Open With registration.
     // Avoid fileAssociations: it would steal default .md ownership; see the include’s header.
     include: resolve(__dirname, 'nsis', 'orca-installer-hooks.nsh')
