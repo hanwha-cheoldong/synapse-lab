@@ -214,6 +214,8 @@ function translatedSkillName(skill: BotTemplateSkill, t: Translate): string {
       return t('bots.templateSkills.mobileWebPerformancePwa', 'mobile-web-performance-pwa')
     case 'mobile-web-deploy-ops':
       return t('bots.templateSkills.mobileWebDeployOps', 'mobile-web-deploy-ops')
+    case 'design-harness':
+      return t('bots.templateSkills.designHarness', 'design-harness')
     case 'server-planner':
       return t('bots.templateSkills.serverPlanner', 'server-planner')
     case 'server-spring-patterns':

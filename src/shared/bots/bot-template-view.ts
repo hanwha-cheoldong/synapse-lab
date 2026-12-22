@@ -95,6 +95,7 @@ export const BOT_TEMPLATE_SKILL_LINES: Record<BotTemplateSkill, string> = {
     'Core Web Vitals targets, bundle budgets, image/font loading, compositor-only motion, and safe PWA caching.',
   'mobile-web-deploy-ops':
     'On-demand deploy readiness, deploy/rollback plans, CI/CD review, baseline post-deploy checks, and read-only incident triage.',
+  'design-harness': 'Share a versioned design contract and review screen states across platforms.',
   'server-planner':
     'Plan Spring Boot server tasks, API/DB contracts, rollout steps, and risks before editing code.',
   'server-spring-patterns':

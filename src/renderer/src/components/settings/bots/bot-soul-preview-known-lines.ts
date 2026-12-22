@@ -1,5 +1,9 @@
 // Known template/proposal SOUL.md lines mapped to i18n keys for the read-only preview.
 import {
+  DESIGN_BOUNDARY,
+  DESIGN_HARNESS_RULE
+} from '../../../../../shared/bots/design-harness-rules'
+import {
   SYNAPSE_LAB_DEV_DO_RULES,
   SYNAPSE_LAB_DEV_DONT_RULES
 } from '../../../../../shared/bots/electron-dev-soul-rules'
@@ -15,6 +19,8 @@ const ruleEntries = (keyPrefix: string, rules: readonly string[]) =>
   rules.map((rule, index) => entry(`${keyPrefix}.${index}`, rule.slice('- '.length)))
 
 export const KNOWN_LINES: ReadonlyMap<string, { key: string; fallback: string }> = new Map([
+  ...ruleEntries('bots.templates.ui-ux-design.soulDo', [DESIGN_HARNESS_RULE]),
+  ...ruleEntries('bots.templates.ui-ux-design.soulDont', [DESIGN_BOUNDARY]),
   entry(
     'bots.soul.readOnlyStart',
     'Change anything (comments, labels, pull requests, posts anywhere but here) until my owner says I can. I start by reading and reporting only.'
