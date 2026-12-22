@@ -1,4 +1,5 @@
-import { existsSync, readdirSync, statSync } from 'node:fs'
+import { existsSync } from 'node:fs'
+import { access, readdir, stat } from 'node:fs/promises'
 import { join } from 'node:path'
 import {
   currentWorkerEntryLayout,
@@ -28,19 +29,31 @@ export type MacOSComputerUseAppInspection =
   | { state: 'missing'; appPath: string | null }
   | { state: 'stale'; appPath: string }
 
-function latestMtimeMs(targetPath: string): number {
+async function pathExists(targetPath: string): Promise<boolean> {
+  try {
+    await access(targetPath)
+    return true
+  } catch {
+    return false
+  }
+}
+
+async function latestMtimeMs(targetPath: string): Promise<number> {
   let latest = 0
   let stats
   try {
-    stats = statSync(targetPath)
+    stats = await stat(targetPath)
   } catch {
     return latest
   }
   if (!stats.isDirectory()) {
     return stats.mtimeMs
   }
-  for (const entry of readdirSync(targetPath, { withFileTypes: true })) {
-    const entryMtime = latestMtimeMs(join(targetPath, entry.name))
+  const entries = await readdir(targetPath, { withFileTypes: true })
+  const entryMtimes = await Promise.all(
+    entries.map((entry) => latestMtimeMs(join(targetPath, entry.name)))
+  )
+  for (const entryMtime of entryMtimes) {
     if (entryMtime > latest) {
       latest = entryMtime
     }
@@ -48,32 +61,35 @@ function latestMtimeMs(targetPath: string): number {
   return latest
 }
 
-export function isDevMacOSComputerUseAppStale(appPath: string, checkoutRoot: string): boolean {
+export async function isDevMacOSComputerUseAppStale(
+  appPath: string,
+  checkoutRoot: string
+): Promise<boolean> {
   const executablePath = join(appPath, HELPER_EXECUTABLE_REL)
   let executableMtimeMs: number
   try {
-    executableMtimeMs = statSync(executablePath).mtimeMs
+    executableMtimeMs = (await stat(executablePath)).mtimeMs
   } catch {
     return false
   }
-  const latestSourceMtimeMs = Math.max(
-    ...DEV_HELPER_INPUT_RELS.map((rel) => latestMtimeMs(join(checkoutRoot, rel)))
+  const sourceMtimes = await Promise.all(
+    DEV_HELPER_INPUT_RELS.map((rel) => latestMtimeMs(join(checkoutRoot, rel)))
   )
-  return latestSourceMtimeMs > executableMtimeMs
+  return Math.max(...sourceMtimes) > executableMtimeMs
 }
 
-export function inspectMacOSComputerUseApp(
+export async function inspectMacOSComputerUseApp(
   baseDir: string = __dirname
-): MacOSComputerUseAppInspection {
+): Promise<MacOSComputerUseAppInspection> {
   const override = process.env.ORCA_COMPUTER_MACOS_HELPER_APP_PATH
-  if (override && existsSync(override)) {
+  if (override && (await pathExists(override))) {
     return { state: 'ready', appPath: override }
   }
 
   const layout = currentWorkerEntryLayout(baseDir)
   if (layout.resourcesPath) {
     const packagedApp = join(layout.resourcesPath, MACOS_COMPUTER_USE_HELPER_APP_NAME)
-    if (existsSync(packagedApp)) {
+    if (await pathExists(packagedApp)) {
       return { state: 'ready', appPath: packagedApp }
     }
   }
@@ -84,21 +100,34 @@ export function inspectMacOSComputerUseApp(
     return { state: 'missing', appPath: null }
   }
   const devApp = join(checkoutRoot, DEV_HELPER_REL)
-  if (!existsSync(devApp)) {
+  if (!(await pathExists(devApp))) {
     return { state: 'missing', appPath: null }
   }
-  if (!existsSync(join(devApp, HELPER_EXECUTABLE_REL))) {
+  if (!(await pathExists(join(devApp, HELPER_EXECUTABLE_REL)))) {
     return { state: 'missing', appPath: devApp }
   }
-  if (isDevMacOSComputerUseAppStale(devApp, checkoutRoot)) {
+  if (await isDevMacOSComputerUseAppStale(devApp, checkoutRoot)) {
     return { state: 'stale', appPath: devApp }
   }
   return { state: 'ready', appPath: devApp }
 }
 
 export function resolveMacOSComputerUseAppPath(): string | null {
-  const inspection = inspectMacOSComputerUseApp()
-  return inspection.state === 'ready' ? inspection.appPath : null
+  const override = process.env.ORCA_COMPUTER_MACOS_HELPER_APP_PATH
+  if (override && existsSync(override)) {
+    return override
+  }
+
+  const layout = currentWorkerEntryLayout(__dirname)
+  const packaged = layout.resourcesPath
+    ? [join(layout.resourcesPath, MACOS_COMPUTER_USE_HELPER_APP_NAME)]
+    : []
+  // Resolve dev builds from the bundle dir (never process.cwd()), and omit them in packaged builds.
+  const checkoutRoot = resolveDevCheckoutRoot(layout)
+  const dev = checkoutRoot ? [join(checkoutRoot, DEV_HELPER_REL)] : []
+  const candidates = [...packaged, ...dev]
+
+  return candidates.find((candidate) => candidate && existsSync(candidate)) ?? null
 }
 
 export function resolveMacOSComputerUseExecutablePath(): string | null {

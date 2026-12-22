@@ -34,24 +34,24 @@ afterEach(() => {
 })
 
 describe('inspectMacOSComputerUseApp', () => {
-  it('ignores legacy Orca and Adehone helper bundles in dev checkouts', () => {
+  it('ignores legacy Orca and Adehone helper bundles in dev checkouts', async () => {
     const { root, mainDir } = makeTempCheckout()
     createHelperBundle(root, 'Orca Computer Use.app')
     createHelperBundle(root, 'Adehone Computer Use.app')
 
-    expect(inspectMacOSComputerUseApp(mainDir)).toEqual({ state: 'missing', appPath: null })
+    expect(await inspectMacOSComputerUseApp(mainDir)).toEqual({ state: 'missing', appPath: null })
   })
 
-  it('selects only Synapse Lab Computer Use.app when legacy bundles also exist', () => {
+  it('selects only Synapse Lab Computer Use.app when legacy bundles also exist', async () => {
     const { root, mainDir } = makeTempCheckout()
     createHelperBundle(root, 'Orca Computer Use.app')
     createHelperBundle(root, 'Adehone Computer Use.app')
     const expected = createHelperBundle(root, 'Synapse Lab Computer Use.app', 2_000_000_000)
 
-    expect(inspectMacOSComputerUseApp(mainDir)).toEqual({ state: 'ready', appPath: expected })
+    expect(await inspectMacOSComputerUseApp(mainDir)).toEqual({ state: 'ready', appPath: expected })
   })
 
-  it('marks dev helper app stale when source files are newer than the executable', () => {
+  it('marks dev helper app stale when source files are newer than the executable', async () => {
     const { root, mainDir } = makeTempCheckout()
     const appPath = createHelperBundle(root, 'Synapse Lab Computer Use.app', 1_700_000_000)
     const sourceDir = join(root, 'native', 'computer-use-macos', 'Sources', 'Core')
@@ -60,6 +60,6 @@ describe('inspectMacOSComputerUseApp', () => {
     writeFileSync(sourceFile, '')
     utimesSync(sourceFile, 1_800_000_000, 1_800_000_000)
 
-    expect(inspectMacOSComputerUseApp(mainDir)).toEqual({ state: 'stale', appPath })
+    expect(await inspectMacOSComputerUseApp(mainDir)).toEqual({ state: 'stale', appPath })
   })
 })

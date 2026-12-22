@@ -12,8 +12,9 @@ import {
   resetTccPermission
 } from './macos-computer-use-tcc-actions'
 import {
+  inspectMacOSComputerUseApp,
   MACOS_COMPUTER_USE_MISSING_MESSAGE,
-  resolveMacOSComputerUseAppPath
+  MACOS_COMPUTER_USE_STALE_MESSAGE
 } from '../macos-native/macos-native-provider-paths'
 import { resolveComputerUseHelperUnavailableReason } from './macos-computer-use-permission-status'
 import { computerUsePermissionStatusGate } from './macos-computer-use-permission-status-gate'
@@ -184,13 +185,16 @@ async function openComputerUsePermissionsAsync(
     }
   }
 
-  const helperAppPath = resolveMacOSComputerUseAppPath()
-  if (!helperAppPath) {
+  const inspection = await inspectMacOSComputerUseApp()
+  if (inspection.state !== 'ready') {
     throw new RuntimeClientError(
       'accessibility_error',
-      resolveComputerUseHelperUnavailableReason() ?? MACOS_COMPUTER_USE_MISSING_MESSAGE
+      inspection.state === 'stale'
+        ? MACOS_COMPUTER_USE_STALE_MESSAGE
+        : MACOS_COMPUTER_USE_MISSING_MESSAGE
     )
   }
+  const helperAppPath = inspection.appPath
   // Wait out a reset before reading status, so this Open never sees pre-reset grants.
   while (resetInProgress) {
     await resetInProgress.catch(() => {})
@@ -286,15 +290,18 @@ async function resetComputerUsePermissionsAsync(): Promise<ComputerUsePermission
     }
   }
 
-  const helperAppPath = resolveMacOSComputerUseAppPath()
-  if (!helperAppPath) {
+  const inspection = await inspectMacOSComputerUseApp()
+  if (inspection.state !== 'ready') {
     throw new RuntimeClientError(
       'accessibility_error',
-      resolveComputerUseHelperUnavailableReason() ?? MACOS_COMPUTER_USE_MISSING_MESSAGE
+      inspection.state === 'stale'
+        ? MACOS_COMPUTER_USE_STALE_MESSAGE
+        : MACOS_COMPUTER_USE_MISSING_MESSAGE
     )
   }
+  const helperAppPath = inspection.appPath
 
-  const unavailableReason = resolveComputerUseHelperUnavailableReason()
+  const unavailableReason = await resolveComputerUseHelperUnavailableReason()
   if (unavailableReason) {
     throw new RuntimeClientError('accessibility_error', unavailableReason)
   }
