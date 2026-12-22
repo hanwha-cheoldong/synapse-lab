@@ -820,6 +820,95 @@
       ],
       "tests": [],
       "also": "not-contains 검사. macOS Dock 메뉴는 앱 이름과 열린 창 제목을 보여 줌"
+    },
+    {
+      "id": "B8",
+      "area": "B",
+      "title": "Computer Use 도우미 이름·경로·서명 제외·권한 창 문구에 Orca 금지",
+      "issues": [308],
+      "prs": [],
+      "files": [
+        "src/main/computer/macos-native/macos-native-provider-paths.ts",
+        "config/electron-builder.config.cjs",
+        "config/scripts/native-build/macos/build-computer-macos.mjs",
+        "config/scripts/native-build/composition/build-native-for-platform.mjs",
+        "config/scripts/runtime-verification/desktop-transport/verify-computer-native.mjs",
+        "native/computer-use-macos/Sources/OrcaComputerUseMacOSCore/PermissionWindowCopy.swift",
+        "src/renderer/src/components/settings/computer-use/ComputerUseSkillSetupPanel.tsx",
+        "tests/e2e/desktop/computer-use/computer-driver.ts"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/main/computer/macos-native/macos-native-provider-paths.ts",
+          "text": "Synapse Lab Computer Use.app"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/main/computer/macos-native/macos-native-provider-paths.ts",
+          "text": "Orca Computer Use.app"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/main/computer/macos-native/macos-native-provider-paths.ts",
+          "text": "Adehone Computer Use.app"
+        },
+        {
+          "type": "contains",
+          "file": "config/electron-builder.config.cjs",
+          "text": "'/Contents/Resources/Synapse Lab Computer Use\\\\.app(?:/|$)'"
+        },
+        {
+          "type": "not-contains",
+          "file": "config/electron-builder.config.cjs",
+          "text": "Orca Computer Use"
+        },
+        {
+          "type": "contains",
+          "file": "config/scripts/native-build/macos/build-computer-macos.mjs",
+          "text": "Synapse Lab Computer Use.app"
+        },
+        {
+          "type": "contains",
+          "file": "config/scripts/native-build/macos/build-computer-macos.mjs",
+          "text": "com.hanwha.synapselab.computer-use"
+        },
+        {
+          "type": "contains",
+          "file": "config/scripts/native-build/composition/build-native-for-platform.mjs",
+          "text": "Synapse Lab Computer Use.app"
+        },
+        {
+          "type": "contains",
+          "file": "config/scripts/runtime-verification/desktop-transport/verify-computer-native.mjs",
+          "text": "Synapse Lab Computer Use.app"
+        },
+        {
+          "type": "contains",
+          "file": "native/computer-use-macos/Sources/OrcaComputerUseMacOSCore/PermissionWindowCopy.swift",
+          "text": "private static let korean"
+        },
+        {
+          "type": "not-contains",
+          "file": "native/computer-use-macos/Sources/OrcaComputerUseMacOSCore/PermissionWindowCopy.swift",
+          "text": "Orca"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/renderer/src/components/settings/computer-use/ComputerUseSkillSetupPanel.tsx",
+          "text": "Orca Computer Use skill"
+        },
+        {
+          "type": "not-contains",
+          "file": "tests/e2e/desktop/computer-use/computer-driver.ts",
+          "text": "Orca Computer Use Draft Fixture"
+        }
+      ],
+      "tests": [
+        "src/main/computer/macos-native/macos-native-provider-paths.test.ts",
+        "native/computer-use-macos/Tests/OrcaComputerUseMacOSTests/PermissionWindowCopyTests.swift"
+      ],
+      "also": "macOS 전용 TC3(Info.plist·아이콘 해시·codesign) 및 Swift TC4는 .github/workflows/computer-macos-native.yml(mac-native-owner-smoke 잡, 보조 검사)에서 실행됨"
     }
   ]
 }

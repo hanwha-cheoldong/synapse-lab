@@ -5,6 +5,9 @@ import type {
   ComputerUsePermissionStatusResult
 } from '../../../shared/computer/computer-use-permissions-types'
 import {
+  inspectMacOSComputerUseApp,
+  MACOS_COMPUTER_USE_MISSING_MESSAGE,
+  MACOS_COMPUTER_USE_STALE_MESSAGE,
   resolveMacOSComputerUseAppPath,
   resolveMacOSComputerUseExecutablePath
 } from '../macos-native/macos-native-provider-paths'
@@ -44,7 +47,7 @@ async function getComputerUsePermissionStatusAsync(
   const unavailableReason = resolveComputerUseHelperUnavailableReason()
   if (!helperAppPath || !executablePath || unavailableReason) {
     return createUnavailablePermissionStatus(
-      unavailableReason ?? 'Synapse Lab Computer Use.app was not found',
+      unavailableReason ?? MACOS_COMPUTER_USE_MISSING_MESSAGE,
       helperAppPath
     )
   }
@@ -65,12 +68,17 @@ async function getComputerUsePermissionStatusAsync(
 
 // Answers from the bundle layout alone, without launching the helper.
 export function resolveComputerUseHelperUnavailableReason(): string | null {
-  const helperAppPath = resolveMacOSComputerUseAppPath()
-  if (!helperAppPath) {
-    return 'Synapse Lab Computer Use.app was not found'
+  const inspection = inspectMacOSComputerUseApp()
+  if (inspection.state === 'stale') {
+    return MACOS_COMPUTER_USE_STALE_MESSAGE
+  }
+  if (inspection.state === 'missing') {
+    return inspection.appPath
+      ? `${inspection.appPath}/Contents/MacOS/orca-computer-use-macos was not found. For local development, run pnpm build:computer-macos and restart Synapse Lab from this worktree.`
+      : MACOS_COMPUTER_USE_MISSING_MESSAGE
   }
   if (!resolveMacOSComputerUseExecutablePath()) {
-    return `${helperAppPath}/Contents/MacOS/orca-computer-use-macos was not found`
+    return `${inspection.appPath}/Contents/MacOS/orca-computer-use-macos was not found`
   }
   return null
 }

@@ -11,7 +11,10 @@ import {
   closeExistingPermissionHelpers,
   resetTccPermission
 } from './macos-computer-use-tcc-actions'
-import { resolveMacOSComputerUseAppPath } from '../macos-native/macos-native-provider-paths'
+import {
+  MACOS_COMPUTER_USE_MISSING_MESSAGE,
+  resolveMacOSComputerUseAppPath
+} from '../macos-native/macos-native-provider-paths'
 import { resolveComputerUseHelperUnavailableReason } from './macos-computer-use-permission-status'
 import { computerUsePermissionStatusGate } from './macos-computer-use-permission-status-gate'
 import type {
@@ -185,7 +188,7 @@ async function openComputerUsePermissionsAsync(
   if (!helperAppPath) {
     throw new RuntimeClientError(
       'accessibility_error',
-      'Synapse Lab Computer Use.app was not found'
+      resolveComputerUseHelperUnavailableReason() ?? MACOS_COMPUTER_USE_MISSING_MESSAGE
     )
   }
   // Wait out a reset before reading status, so this Open never sees pre-reset grants.
@@ -287,7 +290,7 @@ async function resetComputerUsePermissionsAsync(): Promise<ComputerUsePermission
   if (!helperAppPath) {
     throw new RuntimeClientError(
       'accessibility_error',
-      'Synapse Lab Computer Use.app was not found'
+      resolveComputerUseHelperUnavailableReason() ?? MACOS_COMPUTER_USE_MISSING_MESSAGE
     )
   }
 
