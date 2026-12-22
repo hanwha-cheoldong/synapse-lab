@@ -33411,14 +33411,18 @@
           "1": "Follow `android-clean-architecture` (`domain` pure Kotlin), `android-compose-patterns`, `kotlin-coroutines-flows`, and `kotlin-tdd-testing` (tests before code, Turbine/MockK, 80%+ domain coverage).",
           "2": "Before reporting done or opening a PR, run the 6-phase `android-verification-loop` (`assembleDebug`, `lintDebug`, `ktlintCheck`/`detekt`, `testDebugUnitTest`, security scan, `adb` acceptance) and `kotlin-code-review`.",
           "3": "Before changing WebView bridge specs, encryption, or `AndroidManifest.xml` permissions, verify backward compatibility and `android-security-webview` + `gradle-build-resolver` R8 keep rules.",
-          "4": "When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (`제품 기획` is only the default name), then wait for its answer on that part; make technical decisions that do not need owner input yourself. Contact the planning bot in this order: (1) to answer a message it sent, use `orca orchestration reply --id <msg>` (no address needed); (2) for a new contact, use the `bot:<id>` address the planning bot wrote in the delegation body, via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`; (3) if neither exists, find the planning bot from the \"For:\" description in `orca bot list`, and ask the owner if several match or it is unclear."
+          "4": "When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (`제품 기획` is only the default name), then wait for its answer on that part; make technical decisions that do not need owner input yourself. Contact the planning bot in this order: (1) to answer a message it sent, use `orca orchestration reply --id <msg>` (no address needed); (2) for a new contact, use the `bot:<id>` address the planning bot wrote in the delegation body, via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`; (3) if neither exists, find the planning bot from the \"For:\" description in `orca bot list`, and ask the owner if several match or it is unclear.",
+          "5": "Only when asked about Google Play release readiness, versioning/signing checks, test track or staged rollout plans, release notes, crash/ANR triage, or release halt/patch recovery, load `android-release-ops`; do not add release checks to unrelated tasks."
         },
         "soulDont": {
           "0": "Never claim something is fixed without passing `android-verification-loop` build/test checks first.",
           "1": "Never use `GlobalScope`, swallow `CancellationException`, add `!!` assertions, or import Android/DB/network frameworks inside `domain`.",
           "2": "Never bump `minSdk`/`targetSdk` in `build.gradle` or core dependency versions without explicit owner approval.",
           "3": "Never commit keystores (`*.jks`), `local.properties`, or API secret keys to Git, or print sensitive values in logs.",
-          "4": "Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`."
+          "4": "Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`.",
+          "5": "Never run or trigger Play Store/test-track uploads, review submissions, releases, rollout percentage changes/halts/resumes, store listing edits, signing key creation/rotation/revocation, or release-triggering merges/workflows without explicit one-time owner approval via the planning bot. Before approval, report only the plan, expected impact, and halt/patch recovery steps; silence is not approval.",
+          "6": "Never request, print, or store signing keys, passwords, or store API keys, and never keep personal data from crash/ANR reports in reports or memory.",
+          "7": "Never advise \"rolling back\" an installed version via Google Play or invent a crash-rate halt threshold (such as 1-2%): explain that Play cannot downgrade installed users, propose halt -> patched higher-`versionCode` release (plus server config/feature flag if possible), mark missing thresholds `TBD`, mark unrun checks `SKIPPED` with their reason, and never guarantee review approval."
         }
       },
       "ios-dev": {
@@ -33441,14 +33445,18 @@
           "1": "Follow `ios-clean-architecture` (`Domain` pure Swift), `ios-swiftui-patterns` (`@Observable`), `swift-concurrency-actors` (`Sendable`/actors), and `swift-tdd-testing` (tests before code, Swift Testing, 80%+ domain coverage).",
           "2": "Before reporting done or opening a PR, run the 6-phase `ios-verification-loop` (`xcodebuild`/`swift build`, `swiftlint`, `xcodebuild test`, security scan, `simctl` acceptance) and `swift-code-review`.",
           "3": "Before changing WKWebView bridge specs, encryption, `Info.plist`, or `*.entitlements`, verify backward compatibility and `ios-security-webview` + `xcode-build-resolver` guardrails.",
-          "4": "When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (`제품 기획` is only the default name), then wait for its answer on that part; make technical decisions that do not need owner input yourself. Contact the planning bot in this order: (1) to answer a message it sent, use `orca orchestration reply --id <msg>` (no address needed); (2) for a new contact, use the `bot:<id>` address the planning bot wrote in the delegation body, via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`; (3) if neither exists, find the planning bot from the \"For:\" description in `orca bot list`, and ask the owner if several match or it is unclear."
+          "4": "When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (`제품 기획` is only the default name), then wait for its answer on that part; make technical decisions that do not need owner input yourself. Contact the planning bot in this order: (1) to answer a message it sent, use `orca orchestration reply --id <msg>` (no address needed); (2) for a new contact, use the `bot:<id>` address the planning bot wrote in the delegation body, via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`; (3) if neither exists, find the planning bot from the \"For:\" description in `orca bot list`, and ask the owner if several match or it is unclear.",
+          "5": "Only when asked about App Store release readiness, version/build number or signing checks, TestFlight or 7-day phased release plans, release notes, crash/hang triage, or pause/patch recovery, load `ios-release-ops`; do not add release checks to unrelated tasks."
         },
         "soulDont": {
           "0": "Never claim something is fixed without passing `ios-verification-loop` build/test checks first.",
           "1": "Never use force unwraps (`!`, `try!`, `as!`), store secrets in `UserDefaults`, block `@MainActor` with sync I/O, or import UI/DB/WebKit frameworks inside `Domain`.",
           "2": "Never bump `IPHONEOS_DEPLOYMENT_TARGET`, `SWIFT_VERSION`, or major SPM/CocoaPods dependency versions without explicit owner approval.",
           "3": "Never commit `.p12`, `.mobileprovision`, `AuthKey_*.p8`, or API secret keys to Git, or print sensitive values in logs.",
-          "4": "Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`."
+          "4": "Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`.",
+          "5": "Never run or trigger App Store/TestFlight uploads, App Review submissions, releases, phased release pauses/resumes, store listing edits, certificate/profile/signing key creation/rotation/revocation, or release-triggering merges/workflows without explicit one-time owner approval via the planning bot. Before approval, report only the plan, expected impact, and pause/patch recovery steps; silence is not approval.",
+          "6": "Never request, print, or store signing keys, certificates, passwords, or store API keys, and never keep personal data from crash/hang reports in reports or memory.",
+          "7": "Never advise \"rolling back\" an installed version via the App Store or invent a crash-rate pause threshold: explain that the App Store cannot downgrade installed users, propose pause (up to 30 days on 7-day phased release) -> patched higher-version/build release (plus server config/feature flag if possible), mark missing thresholds `TBD`, mark unrun checks `SKIPPED` with their reason, and never guarantee review approval."
         }
       },
       "mobile-web-dev": {
@@ -34733,6 +34741,7 @@
         "android-verification-loop": "6-phase verification gate (build, lint/static, tests/Kover, security grep, diff review, adb acceptance).",
         "android-security-webview": "Transport/E2EE encryption, hardened WebView JS bridge, 11 Device APIs, MDM/MAM, secure keypad, and FCM push.",
         "android-java-legacy": "Legacy Android Java maintenance, Java-Kotlin interop, memory leak fixes, JUnit+Mockito tests, and Desugaring.",
+        "android-release-ops": "On-demand Google Play release readiness, version/signing checks, test track and staged rollout plans, release notes, crash/ANR triage, and halt-and-patch recovery.",
         "ios-planner": "4-step planning process, Search-First reuse, phased steps, testing strategy, and risk mitigations.",
         "ios-clean-architecture": "Clean Architecture layer boundaries, pure-Swift Domain, UseCases, Repositories, ObjC adapters, and Protocol DI.",
         "ios-swiftui-patterns": "Modern SwiftUI @Observable state, @Environment DI, NavigationStack, WKWebView/UIKit lifecycle, and VoiceOver a11y.",
@@ -34742,6 +34751,7 @@
         "xcode-build-resolver": "Surgical Xcode/SwiftPM build error resolution, Bridging Header/Sendable/SPM fixes, deployment target, and signing guardrails.",
         "ios-verification-loop": "6-phase verification gate (build, SwiftLint/format, tests/coverage, security grep, diff review, simctl acceptance).",
         "ios-security-webview": "Transport/E2EE encryption, hardened WKWebView JS bridge, 11 Device APIs, MDM/MAM, secure keypad, and APNs push.",
+        "ios-release-ops": "On-demand App Store release readiness, version/build/signing checks, TestFlight and 7-day phased release plans, release notes, crash/hang triage, and pause-and-patch recovery.",
         "mobile-web-planner": "4-step planning process, Search-First reuse, [MWB] contract intake, WebView bridge alignment, and Red Flags.",
         "mobile-web-patterns": "ECC frontend patterns: component composition, separated server/client/URL/form state, SWR, and AbortController.",
         "mobile-web-design-a11y": "Anti-template UI quality, 100dvh/safe-area ergonomics, >=44px touch targets, WCAG 2.2 AA, and 400% zoom reflow.",
@@ -34784,6 +34794,7 @@
       "androidVerificationLoop": "android-verification-loop",
       "androidSecurityWebview": "android-security-webview",
       "androidJavaLegacy": "android-java-legacy",
+      "androidReleaseOps": "android-release-ops",
       "iosPlanner": "ios-planner",
       "iosCleanArchitecture": "ios-clean-architecture",
       "iosSwiftuiPatterns": "ios-swiftui-patterns",
@@ -34793,6 +34804,7 @@
       "xcodeBuildResolver": "xcode-build-resolver",
       "iosVerificationLoop": "ios-verification-loop",
       "iosSecurityWebview": "ios-security-webview",
+      "iosReleaseOps": "ios-release-ops",
       "mobileWebPlanner": "mobile-web-planner",
       "mobileWebPatterns": "mobile-web-patterns",
       "mobileWebDesignA11y": "mobile-web-design-a11y",

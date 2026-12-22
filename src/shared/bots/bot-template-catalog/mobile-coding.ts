@@ -34,7 +34,8 @@ export const BOT_TEMPLATES_MOBILE_CODING: readonly BotTemplate[] = [
       'gradle-build-resolver',
       'android-verification-loop',
       'android-security-webview',
-      'android-java-legacy'
+      'android-java-legacy',
+      'android-release-ops'
     ],
     example: [
       'Planned phased Clean Architecture feature, wrote Turbine/MockK tests first, and passed 6-phase verification.',
@@ -73,7 +74,8 @@ export const BOT_TEMPLATES_MOBILE_CODING: readonly BotTemplate[] = [
       'swift-code-review',
       'xcode-build-resolver',
       'ios-verification-loop',
-      'ios-security-webview'
+      'ios-security-webview',
+      'ios-release-ops'
     ],
     example: [
       'Planned phased Clean Architecture feature, wrote Swift Testing mocks first, and passed 6-phase verification.',

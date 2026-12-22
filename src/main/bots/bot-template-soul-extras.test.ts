@@ -222,14 +222,28 @@ describe('screen text language rules', () => {
 describe('template i18n soulDo/soulDont isolation', () => {
   const MOBILE_WEB_DEPLOY_ONLY_PHRASES = [
     'mobile-web-deploy-ops',
-    'without explicit one-time owner approval via the planning bot',
-    '기획 봇을 통한 소유자 일회성 승인 없이',
+    'CDN cache purges',
+    'CDN 캐시 삭제',
     'no performance regression',
     '성능 저하 없음'
   ]
+  const ANDROID_RELEASE_ONLY_PHRASES = [
+    'android-release-ops',
+    'Play Store/test-track uploads',
+    'Play cannot downgrade installed users',
+    'Play 스토어·테스트 트랙 업로드',
+    'Google Play에서 이미 설치된 버전을'
+  ]
+  const IOS_RELEASE_ONLY_PHRASES = [
+    'ios-release-ops',
+    'App Store/TestFlight uploads',
+    'App Store cannot downgrade installed users',
+    'App Store·TestFlight 업로드',
+    '30일 이내 일시 중지'
+  ]
 
   it.each(DEV_TEMPLATE_IDS)(
-    '%s keeps en.json and ko.json soul keys aligned and isolates mobile-web deploy rules',
+    '%s keeps en.json and ko.json soul keys aligned and isolates deploy/release rules',
     async (templateId) => {
       const enTemplates = JSON.parse(
         await readFile(join(process.cwd(), 'src/renderer/src/i18n/locales/en.json'), 'utf8')
@@ -239,6 +253,9 @@ describe('template i18n soulDo/soulDont isolation', () => {
       ).bots.templates
       const mwbSoul =
         templateProposalSoul('Test Bot', { purpose: 'Test purpose' }, 'mobile-web-dev') ?? ''
+      const andSoul =
+        templateProposalSoul('Test Bot', { purpose: 'Test purpose' }, 'android-dev') ?? ''
+      const iosSoul = templateProposalSoul('Test Bot', { purpose: 'Test purpose' }, 'ios-dev') ?? ''
 
       for (const section of ['soulDo', 'soulDont'] as const) {
         const enSection: Record<string, string> = enTemplates[templateId]?.[section] ?? {}
@@ -253,10 +270,38 @@ describe('template i18n soulDo/soulDont isolation', () => {
               expect(text, `en ${templateId}.${section}.${index}`).not.toContain(phrase)
             }
           }
+          if (templateId === 'android-dev') {
+            if (Number(index) >= 5) {
+              expect(andSoul, `${templateId}.${section}.${index}`).toContain(text)
+            }
+          } else {
+            for (const phrase of ANDROID_RELEASE_ONLY_PHRASES) {
+              expect(text, `en ${templateId}.${section}.${index}`).not.toContain(phrase)
+            }
+          }
+          if (templateId === 'ios-dev') {
+            if (Number(index) >= 5) {
+              expect(iosSoul, `${templateId}.${section}.${index}`).toContain(text)
+            }
+          } else {
+            for (const phrase of IOS_RELEASE_ONLY_PHRASES) {
+              expect(text, `en ${templateId}.${section}.${index}`).not.toContain(phrase)
+            }
+          }
         }
-        if (templateId !== 'mobile-web-dev') {
-          for (const [index, text] of Object.entries(koSection)) {
+        for (const [index, text] of Object.entries(koSection)) {
+          if (templateId !== 'mobile-web-dev') {
             for (const phrase of MOBILE_WEB_DEPLOY_ONLY_PHRASES) {
+              expect(text, `ko ${templateId}.${section}.${index}`).not.toContain(phrase)
+            }
+          }
+          if (templateId !== 'android-dev') {
+            for (const phrase of ANDROID_RELEASE_ONLY_PHRASES) {
+              expect(text, `ko ${templateId}.${section}.${index}`).not.toContain(phrase)
+            }
+          }
+          if (templateId !== 'ios-dev') {
+            for (const phrase of IOS_RELEASE_ONLY_PHRASES) {
               expect(text, `ko ${templateId}.${section}.${index}`).not.toContain(phrase)
             }
           }

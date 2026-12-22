@@ -172,6 +172,8 @@ function translatedSkillName(skill: BotTemplateSkill, t: Translate): string {
       return t('bots.templateSkills.androidSecurityWebview', 'android-security-webview')
     case 'android-java-legacy':
       return t('bots.templateSkills.androidJavaLegacy', 'android-java-legacy')
+    case 'android-release-ops':
+      return t('bots.templateSkills.androidReleaseOps', 'android-release-ops')
     case 'ios-planner':
       return t('bots.templateSkills.iosPlanner', 'ios-planner')
     case 'ios-clean-architecture':
@@ -190,6 +192,8 @@ function translatedSkillName(skill: BotTemplateSkill, t: Translate): string {
       return t('bots.templateSkills.iosVerificationLoop', 'ios-verification-loop')
     case 'ios-security-webview':
       return t('bots.templateSkills.iosSecurityWebview', 'ios-security-webview')
+    case 'ios-release-ops':
+      return t('bots.templateSkills.iosReleaseOps', 'ios-release-ops')
     case 'mobile-web-planner':
       return t('bots.templateSkills.mobileWebPlanner', 'mobile-web-planner')
     case 'mobile-web-patterns':

@@ -12,6 +12,7 @@ import * as androidCleanArchitecture from './bot-template-skills/android-clean-a
 import * as androidComposePatterns from './bot-template-skills/android-compose-patterns'
 import * as androidJavaLegacy from './bot-template-skills/android-java-legacy'
 import * as androidPlanner from './bot-template-skills/android-planner'
+import * as androidReleaseOps from './bot-template-skills/android-release-ops'
 import * as androidSecurityWebview from './bot-template-skills/android-security-webview'
 import * as androidVerificationLoop from './bot-template-skills/android-verification-loop'
 import * as bugReproduction from './bot-template-skills/bug-reproduction'
@@ -22,6 +23,7 @@ import * as gradleBuildResolver from './bot-template-skills/gradle-build-resolve
 import * as incidentTimeline from './bot-template-skills/incident-timeline'
 import * as iosCleanArchitecture from './bot-template-skills/ios-clean-architecture'
 import * as iosPlanner from './bot-template-skills/ios-planner'
+import * as iosReleaseOps from './bot-template-skills/ios-release-ops'
 import * as iosSecurityWebview from './bot-template-skills/ios-security-webview'
 import * as iosSwiftuiPatterns from './bot-template-skills/ios-swiftui-patterns'
 import * as iosVerificationLoop from './bot-template-skills/ios-verification-loop'
@@ -82,6 +84,7 @@ const BOT_TEMPLATE_SKILL_MODULES: Record<BotTemplateSkill, SkillModule> = {
   'android-verification-loop': androidVerificationLoop,
   'android-security-webview': androidSecurityWebview,
   'android-java-legacy': androidJavaLegacy,
+  'android-release-ops': androidReleaseOps,
   'bug-reproduction': bugReproduction,
   'ci-failure-triage': ciFailureTriage,
   'dependency-upgrade': dependencyUpgrade,
@@ -104,6 +107,7 @@ const BOT_TEMPLATE_SKILL_MODULES: Record<BotTemplateSkill, SkillModule> = {
   'xcode-build-resolver': xcodeBuildResolver,
   'ios-verification-loop': iosVerificationLoop,
   'ios-security-webview': iosSecurityWebview,
+  'ios-release-ops': iosReleaseOps,
   'mobile-web-planner': mobileWebPlanner,
   'mobile-web-patterns': mobileWebPatterns,
   'mobile-web-design-a11y': mobileWebDesignA11y,
