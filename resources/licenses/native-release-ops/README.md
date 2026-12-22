@@ -8,7 +8,7 @@ at runtime; installed bots read only their own installed skill files.
 
 | Source | Fixed commit | License | Adapted concepts |
 |---|---|---|---|
-| [android/skills](https://github.com/android/skills) | `8e780adf` | Apache-2.0 | `play-policy-insights`, `r8-analysis` checklist concepts |
+| [android/skills](https://github.com/android/skills) | `8e780adf` | Apache-2.0 | `play-policy-insights`, `r8-analyzer` checklist concepts |
 | [tamtom/gplay-cli-skills](https://github.com/tamtom/gplay-cli-skills) | `10301b24` | MIT | `gplay-submission-checks`, `gplay-rollout-management` workflow concepts |
 
 Modifications and exclusions:
@@ -19,13 +19,15 @@ Modifications and exclusions:
   the store, so bots report halt -> patched higher-`versionCode` release and mark missing baselines
   as `TBD`.
 - Installed Android bots receive their OS-only notice in
-  `android-release-ops/references/third-party-notices.md`.
+  `android-release-ops/references/third-party-notices.md` and the full Apache-2.0 license text in
+  `android-release-ops/references/apache-2.0.txt`.
+- Upstream `android/skills` at commit `8e780adf` has `LICENSE.txt` and no `NOTICE` file.
 
 ## iOS (`ios-release-ops`)
 
 | Source | Fixed commit | License | Adapted concepts |
 |---|---|---|---|
-| [rorkai/app-store-connect-cli-skills](https://github.com/rorkai/app-store-connect-cli-skills) | `6b09259f` | MIT | `asc-release-flow`, `asc-submission-checks` workflow concepts |
+| [rorkai/app-store-connect-cli-skills](https://github.com/rorkai/app-store-connect-cli-skills) | `6b09259f` | MIT | `asc-release-flow`, `asc-submission-health` workflow concepts |
 | [safaiyeh/app-store-review-skill](https://github.com/safaiyeh/app-store-review-skill) | `7197cff0` | MIT | `app-store-review` pre-submission check categories |
 
 Modifications and exclusions:

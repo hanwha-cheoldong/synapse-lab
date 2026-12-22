@@ -102,16 +102,21 @@ The \`ios-release-ops\` skill adapts concepts and checklists from the sources be
 ## rorkai/app-store-connect-cli-skills (commit 6b09259f)
 - Source: https://github.com/rorkai/app-store-connect-cli-skills
 - License: MIT License
-- Adapted concepts: \`asc-release-flow\`, \`asc-submission-checks\`
+- Copyright (c) 2026 Rudrank Riyam
+- Adapted concepts: \`asc-release-flow\`, \`asc-submission-health\`
 - Modifications: Only concise checklist and workflow concepts were rewritten. No \`asc\` CLI commands, Python scripts, or store data collectors are included.
 
 ## safaiyeh/app-store-review-skill (commit 7197cff0)
 - Source: https://github.com/safaiyeh/app-store-review-skill
 - License: MIT License
+- Copyright (c) 2026 safaiyeh
 - Adapted concepts: \`app-store-review\` pre-submission review categories
 - Modifications: Only check categories were rewritten. The full upstream review guideline dump is not copied.
 
 MIT License
+
+Copyright (c) 2026 Rudrank Riyam
+Copyright (c) 2026 safaiyeh
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
