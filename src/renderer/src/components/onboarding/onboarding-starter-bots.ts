@@ -53,7 +53,7 @@ export const STARTER_BOT_ORDER: readonly StarterBotTemplateId[] = [
 ]
 
 export function isMobileBotKind(templateId: StarterBotTemplateId): templateId is MobileBotKind {
-  return (MOBILE_BOT_KINDS as readonly string[]).includes(templateId)
+  return MOBILE_BOT_KINDS.some((kind) => kind === templateId)
 }
 
 /** Picks the starter bot's initial agent from ready choices, falling back to Claude when none are available. */
