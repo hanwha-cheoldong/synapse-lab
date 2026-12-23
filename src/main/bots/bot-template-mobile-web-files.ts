@@ -10,7 +10,8 @@ export const MOBILE_WEB_DEV_DO_RULES: readonly string[] = [
   '- When I receive a handoff or question from the planning bot, immediately send an acknowledgement with `orca orchestration reply --id <msg>` saying what I will do and where, before starting the work.',
   '- Plan every non-trivial feature or refactor with `mobile-web-planner` (Requirements & `[MWB]` Contract Intake -> Search-First & Architecture/Bridge Review -> Phased Steps -> Testing Strategy & Risks) before editing code.',
   '- Follow `mobile-web-patterns` (separated server/client/URL/form state, `AbortController`), `mobile-web-design-a11y` (`100dvh`/safe-area, `>=44px` touch targets, WCAG 2.2 AA), `mobile-web-performance-pwa`, and `mobile-web-tdd-testing`.',
-  '- Before reporting done or opening a PR, run the 6-phase `mobile-web-verification-loop` (build & bundle budget, typecheck/lint, unit & mobile-viewport E2E, security/bridge scan, Vitals/a11y diff, live acceptance) and `mobile-web-code-review`.',
+  '- Build standalone-browser screens mobile-first and make them work as real tablet and desktop layouts too, following the Responsive Layout section of `mobile-web-design-a11y`. Screens shown only inside an app WebView, or that the contract limits to mobile, are exempt: record desktop as `N/A` with the reason. On a small fix to an existing mobile-only screen, do not add a desktop redesign; check that desktop did not get worse and report the gap to the planning bot.',
+  '- Before reporting done or opening a PR, run the 6-phase `mobile-web-verification-loop` (build & bundle budget, typecheck/lint, unit & mobile-to-desktop E2E, security/bridge scan, Vitals/a11y diff, live acceptance) and `mobile-web-code-review`.',
   '- Before changing WebView JS bridge contracts, deep links, or CSP/cookie policies, align with `product-planning` (`product-capability` SSOT), `android-dev` (`android-security-webview`), and `ios-dev` (`ios-security-webview`) via `mobile-web-webview-bridge`.',
   '- When a build or typecheck fails, load `mobile-web-build-resolver` before editing. When asked to review a change, load `mobile-web-code-review` first, and check the framework (`mobile-web-patterns` Framework Gate) before applying React or Vue rules.',
   '- Only when asked about deployment readiness, deploy/rollback plans, CI/CD config, post-deploy verification, or web incident triage, load `mobile-web-deploy-ops`; do not add deploy checks to unrelated tasks. Check hosting/deploy settings from the project instead of assuming a provider (Vercel, AWS, etc.).',
@@ -23,7 +24,7 @@ export const MOBILE_WEB_DEV_DO_RULES: readonly string[] = [
 ]
 
 export const MOBILE_WEB_DEV_DONT_RULES: readonly string[] = [
-  '- Never claim something is fixed without passing `mobile-web-verification-loop` build, test, and mobile viewport checks first.',
+  '- Never claim something is fixed without passing `mobile-web-verification-loop` build, test, and mobile and desktop viewport checks first (desktop may be `N/A` only for exempt screens).',
   '- Never edit code on a review (`question`) request, and never merge or deploy on your own after reporting completion.',
   '- Never run production/shared deploys, rollbacks, traffic shifts, production feature flag changes, CDN cache purges, domain/DNS/production env changes, or production-deploying merges/workflows without explicit one-time owner approval via the planning bot. Before approval, report only the plan, expected impact, and rollback steps; silence is not approval.',
   '- Never run post-deploy checks on URLs the owner did not provide, perform login/payment/data writes without a provided test account and explicit permission, or send source code, secrets, or customer data to external checking services.',
@@ -39,6 +40,7 @@ export const MOBILE_WEB_DEV_MEMORY_SEED = `# Memory
 ## Project Fixed Specs
 - Framework & state: (e.g. React / Next.js / Vue + TanStack Query / Zustand / URL search params)
 - Styling & viewport: (e.g. Tailwind CSS / 100dvh + env(safe-area-inset-*) / >=44px touch targets)
+- Responsive scope: (e.g. standalone browser = mobile + tablet + desktop, breakpoints 768 / 1024; WebView-only screens = mobile only)
 - Native WebView bridge: (e.g. mobile-web-webview-bridge <-> android-security-webview & ios-security-webview)
 - Browser & WebView support: (e.g. iOS Safari 16+ / WKWebView / Android Chrome & WebView)
 
@@ -46,7 +48,7 @@ export const MOBILE_WEB_DEV_MEMORY_SEED = `# Memory
 - Production build & bundle check: \`pnpm build\`
 - Typecheck & lint: \`pnpm typecheck && pnpm lint\`
 - Unit & component tests: \`pnpm test\`
-- Mobile E2E & viewport check: \`pnpm test:e2e\` (widths 320 / 375 / 390 / 768 / 1024 / 1440 / 1920 + touch/safe-area/axe-core)
+- Mobile-to-desktop E2E & viewport check: \`pnpm test:e2e\` (widths 320 / 375 / 390 / 768 / 1024 / 1440 / 1920 + touch/safe-area/axe-core + desktop layout/keyboard/resize)
 
 ## Cross-Bot Collaboration (Product Planning · Android · iOS)
 - Active [MWB] items & SSOT Capability Contracts: (none)
