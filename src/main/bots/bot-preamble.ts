@@ -157,7 +157,7 @@ export function botNameLine(name: string): string {
   return `Your name is ${name}. If SOUL.md names you differently, use ${name}.`
 }
 
-export type BotRulesOwner = Pick<Bot, 'name'> & Partial<Pick<Bot, 'slack' | 'slackApps'>>
+export type BotRulesOwner = Pick<Bot, 'name'> & Partial<Pick<Bot, 'agent' | 'slack' | 'slackApps'>>
 
 export function buildBotPreamble(
   input: {
@@ -197,24 +197,25 @@ type BotRulesSections = Readonly<{
   block: string
 }>
 
-const botRulesByKey = new Map<`${BotAgent}:${0 | 1}:${0 | 1}`, BotRulesSections>()
+const botRulesByKey = new Map<`${BotAgent}:${BotAgent}:${0 | 1}:${0 | 1}`, BotRulesSections>()
 
-/** Share the build-owned text across sessions on the same provider, sharing, and Slack-card mode. */
+/** Share the build-owned text across sessions with the same conversation AI, worker AI, sharing, and Slack-card mode. */
 export function botRulesSections(
   agent: BotAgent,
   bot: BotRulesOwner | null = null
 ): BotRulesSections {
+  const workerAgent = bot?.agent && isBotAgent(bot.agent) ? bot.agent : agent
   const sharing = teamSharingOn()
   const slackQuestionCards =
     botItemSlackQuestionCardsEnabled() &&
     bot !== null &&
     botSlackApps({ slack: bot.slack ?? null, slackApps: bot.slackApps }).length > 0
-  const key: `${BotAgent}:${0 | 1}:${0 | 1}` = `${agent}:${sharing ? 1 : 0}:${slackQuestionCards ? 1 : 0}`
+  const key: `${BotAgent}:${BotAgent}:${0 | 1}:${0 | 1}` = `${agent}:${workerAgent}:${sharing ? 1 : 0}:${slackQuestionCards ? 1 : 0}`
   const cached = botRulesByKey.get(key)
   if (cached) {
     return cached
   }
-  const delegation = botDelegation(agent)
+  const delegation = botDelegation(workerAgent)
   const identity = `## Who you act as\n\n${WHO_YOU_ACT_AS.join('\n')}`
   const rules = `## Core rules\n\n${botCoreRules(agent, sharing, slackQuestionCards).join('\n')}`
   const guides = `## On-demand guides\n\n${BOT_GUIDES.join('\n')}`
@@ -253,13 +254,14 @@ export async function readBotPreamble(
   fs: Pick<BotHomeFilesystem, 'readText'>,
   bot: BotRulesOwner & Pick<Bot, 'agent' | 'templateId'>,
   folder: string,
-  onRead?: (files: BotHomeFiles, block: string) => void
+  onRead?: (files: BotHomeFiles, block: string) => void,
+  sessionAgent: BotAgent = bot.agent
 ): Promise<string> {
   const files = await readBotHomeFiles(fs, folder)
-  const block = botRulesBlock(bot.agent, bot)
+  const block = botRulesBlock(sessionAgent, bot)
   onRead?.(files, block)
   return buildBotPreamble(
-    { name: bot.name, agent: bot.agent, templateId: bot.templateId, ...files },
+    { name: bot.name, agent: sessionAgent, templateId: bot.templateId, ...files },
     block
   )
 }
@@ -273,11 +275,11 @@ export async function botSessionPreamble<
     sessionId?: string
     workspaceId: string
     launchDirectory: string
-    /** The agent the session started on: its workers start on it too. */
+    /** The conversation AI the session started on; worker delegation still follows `bot.agent`. */
     provider?: string
   },
   fs: Pick<BotHomeFilesystem, 'readText'> = localBotHomeFilesystem,
-  /** `agent` is the one the preamble was rendered for. */
+  /** `agent` is the conversation AI the preamble's session-specific rules were rendered for. */
   onRead?: (bot: B, files: BotHomeFiles, agent: BotAgent, block: string) => void
 ): Promise<string | null> {
   const bot = bots.find(
@@ -287,7 +289,11 @@ export async function botSessionPreamble<
     return null
   }
   const agent = botSessionAgent(bot.agent, session.provider)
-  return readBotPreamble(fs, { ...bot, agent }, session.launchDirectory, (files, block) =>
-    onRead?.(bot, files, agent, block)
+  return readBotPreamble(
+    fs,
+    bot,
+    session.launchDirectory,
+    (files, block) => onRead?.(bot, files, agent, block),
+    agent
   )
 }
