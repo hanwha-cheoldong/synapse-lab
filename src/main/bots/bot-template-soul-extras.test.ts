@@ -152,6 +152,30 @@ describe('bot template owner-question relay rules', () => {
     expect(WORK_BREAKDOWN_SKILL).toContain('orca orchestration reply --id <msg>')
   })
 
+  it('prd-authoring and work-breakdown skills include R1-R4 planning checks', () => {
+    expect(PRD_AUTHORING_SKILL).toContain('## Size the Work First')
+    expect(PRD_AUTHORING_SKILL).toContain('one owner confirmation covers all phases')
+    expect(PRD_AUTHORING_SKILL).toContain(
+      'For **Project** and **Several projects** work, each phase is a single gate'
+    )
+    expect(PRD_AUTHORING_SKILL).toContain('For **Small** work, use one confirmation')
+    expect(PRD_AUTHORING_SKILL).toContain('Look before asking')
+    expect(PRD_AUTHORING_SKILL).toContain('Play it back')
+    expect(PRD_AUTHORING_SKILL).not.toContain(
+      'Restate the idea in one sentence and confirm alignment.'
+    )
+    expect(PRD_AUTHORING_SKILL).toContain('## Request Playback')
+    expect(PRD_AUTHORING_SKILL).toContain('## Approaches')
+    expect(PRD_AUTHORING_SKILL).toContain('| Option | What the user gets | Trade-offs |')
+    expect(PRD_AUTHORING_SKILL).toContain('Chosen: ... / Decided by: ... / Reason: ...')
+    expect(PRD_AUTHORING_SKILL).toContain('1. **R1 [Flow/Requirement]**')
+    expect(PRD_AUTHORING_SKILL).toContain('file paths, and function signatures with dev bots')
+    expect(WORK_BREAKDOWN_SKILL).toContain('## 3. Coverage Check')
+    expect(WORK_BREAKDOWN_SKILL).toContain('| Requirement | Work item | Acceptance criterion |')
+    expect(WORK_BREAKDOWN_SKILL).toContain('Checked — none')
+    expect(WORK_BREAKDOWN_SKILL).toContain('mark it `OPEN`')
+  })
+
   it('writes the updated SOUL.md to disk when creating a new bot home from a template', async () => {
     const root = await mkdtemp(join(tmpdir(), 'orca-bot-relay-home-'))
     const makeBot = (id: string, name: string): Bot => ({
