@@ -1333,8 +1333,7 @@
           "07bbe4c4cb": "Screenshots",
           "0c9a33f468": "Capture app windows so agents can inspect visual state.",
           "4d03dec2d0": "Read app interface trees and perform requested actions.",
-          "6b5a2cd3a5": "Accessibility",
-          "93255aaf18": "Synapse Lab Computer Use skill"
+          "6b5a2cd3a5": "Accessibility"
         },
         "DeveloperPermissionsPane": {
           "6f011b9bf6": "Terminal tools inherit Synapse Lab's macOS privacy envelope.",
@@ -1835,7 +1834,6 @@
           }
         },
         "orcaAccount": {
-          "account": "Synapse Lab account",
           "artifactsDescription": "Publish HTML and Markdown files, then manage every shared link from Synapse Lab.",
           "description": "Share work instantly and reach your desktop from Synapse Lab Mobile wherever you are.",
           "managed": "Your team manages some Synapse Lab settings.",
@@ -4063,6 +4061,7 @@
       }
     },
     "soul": {
+      "acknowledgePlanningHandoff": "When I receive a handoff or question from the planning bot, immediately send an acknowledgement with `orca orchestration reply --id <msg>` saying what I will do and where, before starting the work.",
       "labels": {
         "automations": "Automations to set up once my owner agrees",
         "does": "Does",
@@ -5866,14 +5865,7 @@
     "services": "Services",
     "toggleFullScreen": "Toggle Full Screen",
     "unhide": "Show All",
-    "windowTitleFormat": "{{title}} — Synapse Lab",
     "zoom": "Zoom"
-  },
-  "native": {
-    "dialog": {
-      "dashboardTitle": "Synapse Lab Agent Dashboard",
-      "spaceTitle": "Synapse Lab Space Beta"
-    }
   },
   "newWorkspace": {
     "memberBaseBranches": {

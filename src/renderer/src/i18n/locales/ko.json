@@ -34979,6 +34979,7 @@
       "alreadyUpToDate": "링크가 이미 최신 상태입니다"
     },
     "soul": {
+      "acknowledgePlanningHandoff": "기획 봇으로부터 작업 인계나 질문을 받으면, 작업을 시작하기 전에 무엇을 어디서 할지 적어 `orca orchestration reply --id <msg>`로 즉시 수락 답장을 보냅니다.",
       "sections": {
         "howIWork": "작업 방식",
         "never": "금지 사항"
