@@ -7540,6 +7540,16 @@
           }
         }
       },
+      "ui-ux-design": {
+        "name": "UI/UX design",
+        "line": "Designs user flows and reviews screens against an approved project contract.",
+        "firstChat": "Share the project brief, platforms and existing screens to draft the first design contract.",
+        "watches": "Requirements, screen states and implementation screenshots",
+        "does": "Defines flows, mockups and design tokens, then reviews usability, accessibility and visual consistency.",
+        "reports": "To the initiating planner after design and each review",
+        "example1": "Drafted a list with separate empty and error states.",
+        "example2": "Requested a correction because the error screen lacked Retry."
+      },
       "server-dev": {
         "name": "Server development",
         "line": "Builds, reviews, and operates Kotlin/Java Spring Boot servers, JPA/DB migrations, Docker/CI/CD, Terraform IaC, and incident triage.",
@@ -8162,6 +8172,7 @@
         "mobile-web-webview-bridge": "Unified JS bridge client for Android/iOS (11 Device APIs), origin checks, browser fallback, and cross-CoBot sync.",
         "mobile-web-performance-pwa": "Core Web Vitals targets, bundle budgets, image/font loading, compositor-only motion, and safe PWA caching.",
         "mobile-web-deploy-ops": "On-demand deploy readiness, deploy/rollback plans, CI/CD review, baseline post-deploy checks, and read-only incident triage.",
+        "design-harness": "Share a versioned design contract and review screen states across platforms.",
         "server-planner": "Plan Spring Boot server tasks, API/DB contracts, rollout steps, and risks before editing code.",
         "server-spring-patterns": "Kotlin/Java Spring Boot layering, REST API design, error handling, validation, and transactions.",
         "server-db-jpa": "JPA query performance (N+1, indexing), transaction hygiene, and zero-downtime DB migrations.",
@@ -8215,6 +8226,7 @@
       "mobileWebWebviewBridge": "mobile-web-webview-bridge",
       "mobileWebPerformancePwa": "mobile-web-performance-pwa",
       "mobileWebDeployOps": "mobile-web-deploy-ops",
+      "designHarness": "design-harness",
       "serverPlanner": "server-planner",
       "serverSpringPatterns": "server-spring-patterns",
       "serverDbJpa": "server-db-jpa",

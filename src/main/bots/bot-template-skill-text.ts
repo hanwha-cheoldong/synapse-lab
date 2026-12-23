@@ -46,6 +46,7 @@ import * as serverCodeReviewSecurity from './bot-template-skills/server-code-rev
 import * as serverDbJpa from './bot-template-skills/server-db-jpa'
 import * as serverDeployInfra from './bot-template-skills/server-deploy-infra'
 import * as serverOpsMonitoring from './bot-template-skills/server-ops-monitoring'
+import * as designHarness from './bot-template-skills/design-harness'
 import * as serverPlanner from './bot-template-skills/server-planner'
 import * as serverSpringPatterns from './bot-template-skills/server-spring-patterns'
 import * as serverTddTesting from './bot-template-skills/server-tdd-testing'
@@ -118,6 +119,7 @@ const BOT_TEMPLATE_SKILL_MODULES: Record<BotTemplateSkill, SkillModule> = {
   'mobile-web-webview-bridge': mobileWebWebviewBridge,
   'mobile-web-performance-pwa': mobileWebPerformancePwa,
   'mobile-web-deploy-ops': mobileWebDeployOps,
+  'design-harness': designHarness,
   'server-planner': serverPlanner,
   'server-spring-patterns': serverSpringPatterns,
   'server-db-jpa': serverDbJpa,

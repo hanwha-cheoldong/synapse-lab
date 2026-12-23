@@ -54,7 +54,7 @@ export type HostBotsRead =
       sessionItemLinks?: true
       /** The host makes bots from template packages; older ones take only the five seed-only templates. */
       takesTemplates: boolean
-      /** The host takes the newer mascots (`bots.mascots.v2`). */
+      /** The host takes the newer mascots (`bots.mascots.v3`). */
       takesNewMascots?: boolean
       /** Each bot's waits still waiting, by bot id; empty from an older host. */
       waits: BotListWaits
