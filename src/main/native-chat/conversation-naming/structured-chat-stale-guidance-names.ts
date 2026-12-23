@@ -14,6 +14,10 @@ export const hasStaleGuidanceName = (record: AgentSessionRecord): boolean =>
   record.conversationNameSource !== 'user' &&
   startsWithKnownOrcaContextLabel(record.conversationName)
 
+const hasStaleGuidanceProviderTitle = (record: AgentSessionRecord): boolean =>
+  record.providerConversationTitle !== undefined &&
+  startsWithKnownOrcaContextLabel(record.providerConversationTitle.title)
+
 /** Re-seeds automatic titles that an Orca note had become; user-chosen titles are never touched. */
 export async function retitleStaleGuidanceChatNames(
   naming: Pick<StructuredChatNamingDeps, 'getStore' | 'getSettings' | 'readJournalFirstPrompt'>,
@@ -27,10 +31,23 @@ export async function retitleStaleGuidanceChatNames(
   }
   let renamed = 0
   for (const record of store.listRecords()) {
-    if (!hasStaleGuidanceName(record) || record.conversationName === undefined) {
+    const staleName = hasStaleGuidanceName(record) && record.conversationName !== undefined
+    const staleProviderTitle = hasStaleGuidanceProviderTitle(record)
+    if (!staleName && !staleProviderTitle) {
       continue
     }
     try {
+      if (staleProviderTitle && store.updateRecord) {
+        await store.updateRecord(record.sessionId, {
+          kind: 'provider-title',
+          title: null,
+          provider: record.provider,
+          now: Date.now()
+        })
+      }
+      if (!staleName || record.conversationName === undefined) {
+        continue
+      }
       const prompt = ownRetainedString(
         clampConversationNameFirstPrompt(await naming.readJournalFirstPrompt(record.sessionId))
       )

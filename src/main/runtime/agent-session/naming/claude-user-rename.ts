@@ -1,4 +1,5 @@
 import type { StructuredAgentSessionConversationNaming } from '../../../native-chat/agent-session-wire/host/structured-agent-session-host-types'
+import { startsWithKnownOrcaContextLabel } from '../../../../shared/agent-session/view/messages/antigravity-orca-context-prefix'
 import {
   neverThrowingStructuredAgentSessionLogger,
   type StructuredAgentSessionLogger
@@ -74,6 +75,9 @@ export function acpConversationTitleSyncDeps(deps: {
           : undefined
       },
       write: async (sessionId: string, providerSessionId: string, title: string): Promise<void> => {
+        if (startsWithKnownOrcaContextLabel(title)) {
+          return
+        }
         try {
           await deps.store.updateRecord(sessionId, {
             kind: 'provider-title',
