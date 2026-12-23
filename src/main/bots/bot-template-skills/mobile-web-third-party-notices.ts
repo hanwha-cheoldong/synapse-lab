@@ -37,6 +37,14 @@ MIT License
 
 Copyright (c) Vercel Engineering
 
+## Impeccable (commit 35ee6dac)
+
+Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+
+Source: https://github.com/pbakaus/impeccable (\`reference/adapt.md\`)
+
+The Responsive Layout section of \`mobile-web-design-a11y\` and the related planning and test checks draw on its ideas (in-between widths, orientation, container-first layout, gesture evidence), restated in our own words.
+
 ## MIT License Terms
 
 ${MIT_TERMS}

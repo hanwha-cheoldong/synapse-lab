@@ -121,8 +121,8 @@ Web releases ship immediately while older native Android/iOS app binaries remain
 - **Forward compatibility**: Before deploying web changes that call a native bridge action, check \`getAppInfo().data.actions\` (see \`mobile-web-webview-bridge\`). If older apps lack the action, treat calling it unconditionally as a **Blocking** risk and recommend capability gating, safe web fallback, or phased rollout/app-first ordering.
 - **Rollback compatibility**: Confirm rolling back the web bundle keeps existing bridge envelopes/action names compatible with both old and current app versions.
 
-## 3. Mobile Viewport & Browser Verification
-- Verify the deployed URL at a **mobile viewport width** (e.g., \`375px\` or \`390x844\`, plus wider widths if affected).
+## 3. Viewport & Browser Verification
+- Verify the deployed URL at a **mobile viewport width** (e.g., \`375px\` or \`390x844\`) and, for screens where desktop applies, at a **desktop width** (e.g., \`1440px\`).
 - Always record the **exact browser(s) and engine(s)** checked (e.g., Chromium/Chrome, WebKit/Safari, Firefox, or \`SKIPPED\` if no browser was available).
 - Do not claim mobile compatibility for browsers or WebView versions that were not actually tested.
 `

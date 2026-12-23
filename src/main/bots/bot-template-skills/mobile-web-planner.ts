@@ -11,7 +11,7 @@ Create specific, actionable, incrementally verifiable plans before writing code 
 
 ### 1. Requirements & Product Contract Intake
 - When receiving a \`[MWB-xx]\` work item from the planning bot, read the attached **SSOT Capability Contract** and the item's DoD before designing. If either is missing, ask for it.
-- Clarify the exact feature or bug fix, target viewports (from the \`320\`/\`375\`/\`390\`/\`768\`/\`1024\`/\`1440\`/\`1920\` width matrix), standalone browser vs. in-app WebView scope, and explicit **In Scope** / **Out of Scope** boundaries.
+- Clarify the exact feature or bug fix, target viewports (from the \`320\`/\`375\`/\`390\`/\`768\`/\`1024\`/\`1440\`/\`1920\` width matrix), standalone browser vs. in-app WebView scope, whether desktop applies (default yes for standalone-browser screens; see Responsive Layout in \`mobile-web-design-a11y\`), and explicit **In Scope** / **Out of Scope** boundaries.
 - If a requirement depends on native capabilities (biometrics, secure storage, camera, push, back-button, deep links), check \`mobile-web-webview-bridge/references/bridge-protocol.md\` and the contract, then confirm gaps with the Android, iOS, and planning bots (protocol section 6) *before* coding.
 
 ### 2. Search-First & Architecture Review
@@ -45,6 +45,7 @@ Break large changes into independently deliverable, mergeable phases:
 ## Requirements & Cross-Platform Links
 - Source Contract / Work Item: [PRD / Capability Contract / MWB-xx]
 - Native Bridge Dependencies: [AND-xx / IOS-xx or None]
+- Responsive Scope: [mobile / tablet / desktop, or \`N/A\` with reason; before coding, list per width what changes and what stays: navigation, columns, sheets/dialogs, input method]
 - [Requirement 1]
 
 ## Architecture Changes
@@ -74,6 +75,7 @@ Break large changes into independently deliverable, mergeable phases:
 - Steps without exact file paths or symbols
 - Unverified WebView JS bridge contracts or missing standalone-browser fallback
 - Missing mobile viewport/touch/safe-area or network-loss edge cases
+- A standalone-browser screen with no desktop layout decision, or desktop work added to an exempt screen or a small fix
 - Unapproved major framework/bundler upgrades or CSP/CORS/cookie relaxations
 
 ## Collaboration Protocol (Review, Implementation & Deduplication)

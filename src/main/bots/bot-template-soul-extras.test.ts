@@ -8,6 +8,11 @@ import { templateProposalSoul } from './bot-template-soul-extras'
 import { SKILL as WORK_BREAKDOWN_SKILL } from './bot-template-skills/work-breakdown'
 import { SKILL as PRD_AUTHORING_SKILL } from './bot-template-skills/prd-authoring'
 import { SKILL as PRODUCT_CAPABILITY_SKILL } from './bot-template-skills/product-capability'
+import { MOBILE_WEB_THIRD_PARTY_NOTICES } from './bot-template-skills/mobile-web-third-party-notices'
+import { SKILL as MOBILE_WEB_DESIGN_A11Y_SKILL } from './bot-template-skills/mobile-web-design-a11y'
+import { SKILL as MOBILE_WEB_PLANNER_SKILL } from './bot-template-skills/mobile-web-planner'
+import { SKILL as MOBILE_WEB_TDD_TESTING_SKILL } from './bot-template-skills/mobile-web-tdd-testing'
+import { SKILL as MOBILE_WEB_VERIFICATION_LOOP_SKILL } from './bot-template-skills/mobile-web-verification-loop'
 
 const DEV_TEMPLATE_IDS = [
   'synapse-lab-dev',
@@ -333,4 +338,18 @@ describe('template i18n soulDo/soulDont isolation', () => {
       }
     }
   )
+
+  it('mobile-web-dev includes desktop responsive rules (8-11) and Impeccable Apache-2.0 notice', () => {
+    const mwbSoul =
+      templateProposalSoul('Test Bot', { purpose: 'Test purpose' }, 'mobile-web-dev') ?? ''
+    expect(mwbSoul).toContain('Responsive Layout section of `mobile-web-design-a11y`')
+    expect(MOBILE_WEB_DESIGN_A11Y_SKILL).toContain('## 3. Responsive Layout (Mobile to Desktop)')
+    expect(MOBILE_WEB_DESIGN_A11Y_SKILL).toContain('Fit the Container First')
+    expect(MOBILE_WEB_DESIGN_A11Y_SKILL).toContain('In-Between Widths & Orientation')
+    expect(MOBILE_WEB_PLANNER_SKILL).toContain('before coding, list per width what changes')
+    expect(MOBILE_WEB_TDD_TESTING_SKILL).toContain('Screenshots prove layout, not gestures.')
+    expect(MOBILE_WEB_VERIFICATION_LOOP_SKILL).toContain('Responsive Layout (Tablet / Desktop):')
+    expect(MOBILE_WEB_THIRD_PARTY_NOTICES).toContain('Impeccable (commit 35ee6dac)')
+    expect(MOBILE_WEB_THIRD_PARTY_NOTICES).toContain('Apache License 2.0')
+  })
 })

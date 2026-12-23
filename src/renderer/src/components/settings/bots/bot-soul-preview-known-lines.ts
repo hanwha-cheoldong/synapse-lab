@@ -6,6 +6,7 @@ import {
   SYNAPSE_LAB_DEV_DONT_RULES
 } from '../../../../../shared/bots/electron-dev-soul-rules'
 import { MOBILE_WEB_DEV_DEPLOY_KNOWN_LINES } from './bot-soul-preview-mobile-web-deploy-lines'
+import { MOBILE_WEB_DEV_RESPONSIVE_KNOWN_LINES } from './bot-soul-preview-mobile-web-responsive-lines'
 import { NATIVE_RELEASE_OPS_KNOWN_LINES } from './bot-soul-preview-native-release-lines'
 
 const entry = (key: string, text: string): [string, { key: string; fallback: string }] => [
@@ -222,6 +223,7 @@ export const KNOWN_LINES: ReadonlyMap<string, { key: string; fallback: string }>
     'Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to "bot:<planning bot name or id>" --type question`.'
   ),
   ...MOBILE_WEB_DEV_DEPLOY_KNOWN_LINES,
+  ...MOBILE_WEB_DEV_RESPONSIVE_KNOWN_LINES,
   ...NATIVE_RELEASE_OPS_KNOWN_LINES,
   entry(
     'bots.templates.product-planning.soulDo.0',

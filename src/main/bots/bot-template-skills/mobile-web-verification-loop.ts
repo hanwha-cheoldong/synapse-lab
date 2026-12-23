@@ -5,7 +5,7 @@ import {
 
 export const SKILL = `---
 name: mobile-web-verification-loop
-description: 6-phase verification gate for Mobile Web — build & bundle budget, typecheck & lint, unit & mobile-viewport E2E tests, XSS/CSP/bridge security scan, Core Web Vitals & a11y diff review, and browser/WebView acceptance.
+description: 6-phase verification gate for Mobile Web — build & bundle budget, typecheck & lint, unit & mobile-to-desktop E2E tests, XSS/CSP/bridge security scan, Core Web Vitals & a11y diff review, and browser/WebView acceptance.
 ---
 
 # Mobile Web 6-Phase Verification Loop
@@ -21,9 +21,10 @@ ${MOBILE_WEB_BUNDLE_BUDGET}
 ## Phase 2: Typecheck & Lint
 - Run typecheck (e.g., \`pnpm typecheck\` / \`tsc --noEmit\`) and linter (\`pnpm lint\` / \`oxlint\` / \`eslint\`) and confirm zero errors.
 
-## Phase 3: Unit & Mobile Viewport Tests
+## Phase 3: Unit & Viewport Tests (Mobile to Desktop)
 - Run affected unit/component tests (\`pnpm test\`), bridge contract tests, and Playwright E2E in the project's mobile and cross-browser projects (Chrome, Safari/WebKit, Firefox), and confirm all pass.
 - Check the viewport width matrix \`320\`/\`375\`/\`390\`/\`768\`/\`1024\`/\`1440\`/\`1920\` for overflow, and review visual-regression diffs (see \`mobile-web-tdd-testing\`).
+- For screens where desktop applies, run the desktop layout, keyboard, resize, in-between width, and orientation checks in \`mobile-web-tdd-testing\`. Passing the overflow check alone is not a desktop PASS.
 - Report coverage against the project gate (at least 80%). List anything the project cannot run as \`N/A\` with the reason, never as PASS.
 
 ## Phase 4: Security & Bridge Diff Scan
@@ -37,13 +38,15 @@ Scan \`git diff\` for high-risk patterns:
 
 ## Phase 5: Diff Review & Core Web Vitals / A11y Check
 Run \`git diff --stat\` and verify against \`mobile-web-code-review\`:
-- \`100dvh\`/\`svh\` & \`env(safe-area-inset-*)\`, \`>= 44x44px\` touch targets, \`font-size >= 16px\` inputs, explicit image dimensions, and WCAG 2.2 AA landmarks/focus/contrast.
+- \`100dvh\`/\`svh\` & \`env(safe-area-inset-*)\`, \`>= 44x44px\` touch targets, \`font-size >= 16px\` inputs, explicit image dimensions, the Responsive Layout rules in \`mobile-web-design-a11y\`, and WCAG 2.2 AA landmarks/focus/contrast.
 
-## Phase 6: Target Acceptance (Mobile Browser / WebView)
+## Phase 6: Target Acceptance (Mobile & Desktop Browser / WebView)
 Report live target verification **separately** from automated checks:
-- Verify rendered UI across mobile (\`375px\`/\`390x844\`) and desktop (\`1440px\`) viewports with a browser or Playwright, checking \`axe-core\` and Core Web Vitals:
+- Verify rendered UI across mobile (\`375px\`/\`390x844\`) and desktop (\`1440px\`) viewports with a browser or Playwright, checking \`axe-core\` and Core Web Vitals on each. Share screenshots of mobile (\`390px\`), tablet (\`768px\`), and desktop (\`1440px\`):
 
 ${MOBILE_WEB_CORE_WEB_VITALS}
+
+- For changed touch gestures, state the evidence source; a screenshot or resized window alone leaves the gesture \`SKIPPED\`.
 
 - If a WebView bridge feature was changed, ask the Android and iOS bots for an end-to-end smoke check on real hosts (protocol section 6), or mark \`SKIPPED (no live WebView host)\` with exact manual steps).
 
@@ -52,10 +55,11 @@ ${MOBILE_WEB_CORE_WEB_VITALS}
 Verification Report: PASS / FAIL / UNVERIFIED
 - Build & Bundle Budget: PASS/FAIL
 - Typecheck & Lint: PASS/FAIL
-- Tests (Unit / Mobile E2E): PASS/FAIL (X passed)
+- Tests (Unit / E2E): PASS/FAIL (X passed)
 - Security & Bridge Diff Scan: PASS/FAIL/UNVERIFIED
 - Code Review & Vitals/A11y Check: PASS/FAIL
-- Target Acceptance (Mobile Viewport / WebView): PASS/FAIL/SKIPPED
+- Target Acceptance (Mobile / WebView): PASS/FAIL/SKIPPED
+- Responsive Layout (Tablet / Desktop): PASS/FAIL/SKIPPED, or N/A with the exemption reason
 - Modified Files & Summary: ...
 - Server Owner Confirmation Needed: None / ...
 - Cross-Bot Sync Needed (Android / iOS / Product Planning): None / ...
