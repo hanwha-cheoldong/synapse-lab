@@ -35128,6 +35128,7 @@
     },
     "pairedServers": {},
     "soul": {
+      "acknowledgePlanningHandoff": "When I receive a handoff or question from the planning bot, immediately send an acknowledgement with `orca orchestration reply --id <msg>` saying what I will do and where, before starting the work.",
       "sections": {
         "howIWork": "How I work",
         "never": "Never"
