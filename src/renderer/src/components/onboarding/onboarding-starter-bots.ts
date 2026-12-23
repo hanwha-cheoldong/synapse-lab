@@ -33,10 +33,28 @@ import { refreshBotHostGroups } from '@/lib/bot-group-list'
 import { freeBotName } from '../../../../shared/bots/bot-template-view'
 
 export const PRODUCT_PLANNING_TEMPLATE = 'product-planning'
-export type StarterBotTemplateId = typeof PRODUCT_PLANNING_TEMPLATE | MobileBotKind
+export const UI_UX_DESIGN_TEMPLATE = 'ui-ux-design'
+export const SERVER_DEV_TEMPLATE = 'server-dev'
+export const EXTRA_STARTER_BOT_TEMPLATES = [UI_UX_DESIGN_TEMPLATE, SERVER_DEV_TEMPLATE] as const
+export type ExtraStarterBotTemplateId = (typeof EXTRA_STARTER_BOT_TEMPLATES)[number]
+export type SelectableStarterBotTemplateId = MobileBotKind | ExtraStarterBotTemplateId
+export type StarterBotTemplateId = typeof PRODUCT_PLANNING_TEMPLATE | SelectableStarterBotTemplateId
 export type StarterBotAgents = Record<StarterBotTemplateId, BotAgent>
 
-const STARTER_BOT_ORDER: readonly string[] = [PRODUCT_PLANNING_TEMPLATE, ...MOBILE_BOT_KINDS]
+export const SELECTABLE_STARTER_BOT_TEMPLATES: readonly SelectableStarterBotTemplateId[] = [
+  UI_UX_DESIGN_TEMPLATE,
+  ...MOBILE_BOT_KINDS,
+  SERVER_DEV_TEMPLATE
+]
+
+export const STARTER_BOT_ORDER: readonly StarterBotTemplateId[] = [
+  PRODUCT_PLANNING_TEMPLATE,
+  ...SELECTABLE_STARTER_BOT_TEMPLATES
+]
+
+export function isMobileBotKind(templateId: StarterBotTemplateId): templateId is MobileBotKind {
+  return MOBILE_BOT_KINDS.some((kind) => kind === templateId)
+}
 
 /** Picks the starter bot's initial agent from ready choices, falling back to Claude when none are available. */
 export function resolveStarterBotDefaultAgent(
@@ -50,9 +68,11 @@ export function resolveStarterBotDefaultAgent(
 export function uniformStarterBotAgents(agent: BotAgent): StarterBotAgents {
   return {
     'product-planning': agent,
+    'ui-ux-design': agent,
     'android-dev': agent,
     'ios-dev': agent,
-    'mobile-web-dev': agent
+    'mobile-web-dev': agent,
+    'server-dev': agent
   }
 }
 
@@ -77,8 +97,35 @@ async function orderStarterBots(
   }
 }
 
+async function createTemplateStarterBot(
+  hostId: ExecutionHostId,
+  templateId: StarterBotTemplateId,
+  agent: BotAgent,
+  listed: { name: string; templateId?: string }[]
+): Promise<void> {
+  if (listed.some((bot) => bot.templateId === templateId)) {
+    return
+  }
+  const template = botTemplate(templateId)
+  if (!template) {
+    throw new Error(`The ${templateId} bot template is unavailable.`)
+  }
+  const name = botTemplateBotName(
+    template,
+    listed.map((bot) => bot.name),
+    translate
+  )
+  const created = await createBot(hostId, {
+    ...proposalCreateParams(templateProposal(template, { name }), agent, {
+      templatePackages: true,
+      templateNameShown: botTemplateWord(template, 'name', translate)
+    })
+  })
+  listed.push(created ?? { name, templateId })
+}
+
 export async function createOnboardingStarterBots(
-  kinds: readonly MobileBotKind[],
+  kinds: readonly SelectableStarterBotTemplateId[],
   agents: StarterBotAgents,
   options: { createGroup?: boolean } = {}
 ): Promise<void> {
@@ -86,46 +133,75 @@ export async function createOnboardingStarterBots(
   await refreshBotHost(hostId)
   let listed = [...readHostBots(hostId)]
   const idsBefore = new Set(listed.map((bot) => bot.id))
-  const planning = botTemplate(PRODUCT_PLANNING_TEMPLATE)
-  if (!planning) {
-    throw new Error('The product planning bot template is unavailable.')
+  const mobileKinds = MOBILE_BOT_KINDS.filter((kind) => kinds.includes(kind))
+  const createdNames: { name: string; templateId?: string }[] = [...listed]
+  let firstError: Error | null = null
+  const recordError = (err: unknown): void => {
+    firstError ??= err instanceof Error ? err : new Error(String(err))
   }
 
-  if (!listed.some((bot) => bot.templateId === PRODUCT_PLANNING_TEMPLATE)) {
-    const name = botTemplateBotName(
-      planning,
-      listed.map((bot) => bot.name),
-      translate
-    )
-    await createBot(hostId, {
-      ...proposalCreateParams(
-        templateProposal(planning, { name }),
-        agents[PRODUCT_PLANNING_TEMPLATE],
-        {
-          templatePackages: true,
-          templateNameShown: botTemplateWord(planning, 'name', translate)
-        }
-      )
-    })
-  }
-
-  if (kinds.length > 0) {
-    const agentSetupByKind: Partial<Record<MobileBotKind, { agent: BotAgent }>> = {}
-    for (const kind of kinds) {
-      agentSetupByKind[kind] = { agent: agents[kind] }
-    }
-    await installMobileBots({
+  try {
+    await createTemplateStarterBot(
       hostId,
-      kinds,
-      designations: {},
-      agentSetup: { agent: agents[PRODUCT_PLANNING_TEMPLATE] },
-      agentSetupByKind
-    })
-    const outcomes = readMobileBotInstall().outcomes[hostId] ?? {}
-    const failed = kinds.find((kind) => outcomes[kind]?.status === 'failed')
-    if (failed) {
-      throw new Error(`Could not create the ${failed} starter bot.`)
+      PRODUCT_PLANNING_TEMPLATE,
+      agents[PRODUCT_PLANNING_TEMPLATE],
+      createdNames
+    )
+  } catch (err) {
+    recordError(err)
+  }
+
+  if (kinds.includes(UI_UX_DESIGN_TEMPLATE)) {
+    try {
+      await createTemplateStarterBot(
+        hostId,
+        UI_UX_DESIGN_TEMPLATE,
+        agents[UI_UX_DESIGN_TEMPLATE],
+        createdNames
+      )
+    } catch (err) {
+      recordError(err)
     }
+  }
+
+  if (mobileKinds.length > 0) {
+    try {
+      const agentSetupByKind: Partial<Record<MobileBotKind, { agent: BotAgent }>> = {}
+      for (const kind of mobileKinds) {
+        agentSetupByKind[kind] = { agent: agents[kind] }
+      }
+      await installMobileBots({
+        hostId,
+        kinds: mobileKinds,
+        designations: {},
+        agentSetup: { agent: agents[PRODUCT_PLANNING_TEMPLATE] },
+        agentSetupByKind
+      })
+      const outcomes = readMobileBotInstall().outcomes[hostId] ?? {}
+      const failed = mobileKinds.find((kind) => outcomes[kind]?.status === 'failed')
+      if (failed) {
+        recordError(new Error(`Could not create the ${failed} starter bot.`))
+      }
+    } catch (err) {
+      recordError(err)
+    }
+  }
+
+  if (kinds.includes(SERVER_DEV_TEMPLATE)) {
+    try {
+      await createTemplateStarterBot(
+        hostId,
+        SERVER_DEV_TEMPLATE,
+        agents[SERVER_DEV_TEMPLATE],
+        createdNames
+      )
+    } catch (err) {
+      recordError(err)
+    }
+  }
+
+  if (firstError) {
+    throw firstError
   }
 
   await refreshBotHost(hostId)
@@ -133,22 +209,24 @@ export async function createOnboardingStarterBots(
   listed = [...readHostBots(hostId)]
   const setup = useAppStore.getState().mobileBotSetup
   const designations = Object.fromEntries(
-    kinds.flatMap((kind) => {
+    mobileKinds.flatMap((kind) => {
       const bot = listed.find((entry) => entry.templateId === kind)
       return bot ? [[kind, bot.id]] : []
     })
   )
   useAppStore
     .getState()
-    .setMobileBotSetup(withMobileBotSelection(setup, hostId, kinds, designations))
+    .setMobileBotSetup(withMobileBotSelection(setup, hostId, mobileKinds, designations))
 
   if (options.createGroup === false) {
     return
   }
-  const starterBotIds = [
-    ...listed.filter((bot) => bot.templateId === PRODUCT_PLANNING_TEMPLATE).map((bot) => bot.id),
-    ...kinds.flatMap((kind) => listed.filter((bot) => bot.templateId === kind).map((bot) => bot.id))
-  ]
+  const selectedSet = new Set<StarterBotTemplateId>([PRODUCT_PLANNING_TEMPLATE, ...kinds])
+  const starterBotIds = STARTER_BOT_ORDER.flatMap((templateId) =>
+    selectedSet.has(templateId)
+      ? listed.filter((bot) => bot.templateId === templateId).map((bot) => bot.id)
+      : []
+  )
   if (starterBotIds.length < 2) {
     return
   }
@@ -185,7 +263,7 @@ export async function createOnboardingStarterBots(
 }
 
 export async function ensureOnboardingStarterBots(
-  kinds: readonly MobileBotKind[],
+  kinds: readonly SelectableStarterBotTemplateId[],
   agents: StarterBotAgents,
   setError: (message: string | null) => void,
   options?: { createGroup?: boolean }

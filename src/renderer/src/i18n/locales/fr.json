@@ -25748,7 +25748,15 @@
         "groupTogether": "Regrouper ces CoBots",
         "groupTogetherDescription": "Créer un groupe Équipe mobile dans la barre latérale.",
         "groupName": "Équipe mobile",
-        "groupCreationFailed": "Les CoBots de démarrage ont été créés, mais leur regroupement a échoué. Vous pourrez créer le groupe plus tard."
+        "groupCreationFailed": "Les CoBots de démarrage ont été créés, mais leur regroupement a échoué. Vous pourrez créer le groupe plus tard.",
+        "uiUxDesign": {
+          "title": "Design UI/UX",
+          "description": "Conçoit les parcours utilisateur et vérifie les écrans selon un contrat approuvé."
+        },
+        "serverDev": {
+          "title": "Développement serveur",
+          "description": "Développe et exploite des serveurs Kotlin/Java Spring Boot, des migrations BD et l’infrastructure."
+        }
       }
     },
     "jiraUserPicker": {

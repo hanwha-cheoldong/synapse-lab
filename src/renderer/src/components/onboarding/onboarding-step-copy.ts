@@ -75,7 +75,7 @@ export const stepCopy = {
     get subtitle() {
       return translate(
         'components.onboarding.flow.starterBots.subtitle',
-        'Your mobile product planning CoBot is always created. Add the mobile development CoBots you need.'
+        'Your mobile product planning CoBot is always created. Add the development and design CoBots you need.'
       )
     }
   },

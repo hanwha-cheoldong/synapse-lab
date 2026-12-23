@@ -1,10 +1,9 @@
 import type { Dispatch, SetStateAction } from 'react'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
-import type { MobileBotKind } from '../../../../shared/bots/mobile-bot-setup'
 import type { OnboardingState } from '../../../../shared/onboarding/onboarding-state-types'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import type { OnboardingStepSkipOptions, TaskSourcesExitAction } from './onboarding-flow-state'
-import type { StarterBotAgents } from './onboarding-starter-bots'
+import type { SelectableStarterBotTemplateId, StarterBotAgents } from './onboarding-starter-bots'
 import type { CloseWith } from './use-onboarding-flow-actions'
 import type { PersistCurrentStepResult } from './use-onboarding-flow-persistence'
 
@@ -70,7 +69,7 @@ export type OnboardingFlowActionsArgs = {
   stepIndex: number
   setStepIndex: Dispatch<SetStateAction<number>>
   selectedAgent: TuiAgent | null
-  starterBotKinds: readonly MobileBotKind[]
+  starterBotKinds: readonly SelectableStarterBotTemplateId[]
   createStarterGroup: boolean
   starterBotAgents: StarterBotAgents
   resolveDefaultStarterBotAgents: () => Promise<StarterBotAgents>

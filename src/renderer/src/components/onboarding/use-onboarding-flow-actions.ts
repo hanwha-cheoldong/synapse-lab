@@ -16,8 +16,10 @@ import { captureThemeLookSettings } from './onboarding-theme-look-settings'
 import { prepareSkippedOnboardingPreferences, resolveStepIndex } from './onboarding-flow-state'
 import { useOnboardingDismiss } from './use-onboarding-dismiss'
 import { useOnboardingStepCompletionTelemetry } from './use-onboarding-step-completion-telemetry'
-import { ensureOnboardingStarterBots } from './onboarding-starter-bots'
-import { MOBILE_BOT_KINDS } from '../../../../shared/bots/mobile-bot-setup'
+import {
+  ensureOnboardingStarterBots,
+  SELECTABLE_STARTER_BOT_TEMPLATES
+} from './onboarding-starter-bots'
 
 export type CloseWith = (
   outcome: 'completed' | 'dismissed',
@@ -73,7 +75,7 @@ export function useOnboardingFlowActions({
     ): Promise<boolean> => {
       const botsAgents = skipped ? await resolveDefaultStarterBotAgents() : starterBotAgents
       const made = await ensureOnboardingStarterBots(
-        skipped ? MOBILE_BOT_KINDS : starterBotKinds,
+        skipped ? SELECTABLE_STARTER_BOT_TEMPLATES : starterBotKinds,
         botsAgents,
         setError,
         { createGroup: skipped ? true : createStarterGroup }

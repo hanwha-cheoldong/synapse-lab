@@ -23041,7 +23041,15 @@
         "groupTogether": "Diese CoBots gruppieren",
         "groupTogetherDescription": "Eine Mobile-Team-Gruppe in der Seitenleiste erstellen.",
         "groupName": "Mobile Team",
-        "groupCreationFailed": "Starter-CoBots wurden erstellt, konnten aber nicht gruppiert werden. Du kannst die Gruppe später erstellen."
+        "groupCreationFailed": "Starter-CoBots wurden erstellt, konnten aber nicht gruppiert werden. Du kannst die Gruppe später erstellen.",
+        "uiUxDesign": {
+          "title": "UI/UX-Design",
+          "description": "Entwirft Benutzerflüsse und prüft Bildschirme anhand eines genehmigten Vertrags."
+        },
+        "serverDev": {
+          "title": "Serverentwicklung",
+          "description": "Entwickelt und betreibt Kotlin/Java Spring Boot-Server, DB-Migrationen und Infrastruktur."
+        }
       }
     },
     "jiraIssueAssigneeField": {
