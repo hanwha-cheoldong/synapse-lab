@@ -23039,7 +23039,7 @@
         },
         "starterBots": {
           "title": "Set up your starter CoBots",
-          "subtitle": "Your mobile product planning CoBot is always created. Add the mobile development CoBots you need."
+          "subtitle": "Your mobile product planning CoBot is always created. Add the development and design CoBots you need."
         }
       },
       "skipConfirmation": {
@@ -23155,7 +23155,15 @@
         "groupTogether": "Group these CoBots together",
         "groupTogetherDescription": "Create a Mobile Team group in the sidebar.",
         "groupName": "Mobile Team",
-        "groupCreationFailed": "Starter CoBots were created, but grouping them failed. You can create the group later."
+        "groupCreationFailed": "Starter CoBots were created, but grouping them failed. You can create the group later.",
+        "uiUxDesign": {
+          "title": "UI/UX design",
+          "description": "Designs user flows and reviews screens against an approved contract."
+        },
+        "serverDev": {
+          "title": "Server development",
+          "description": "Builds and operates Kotlin/Java Spring Boot servers, DB migrations, and infra."
+        }
       },
       "completionNotice": {
         "title": "Onboarding completed!",

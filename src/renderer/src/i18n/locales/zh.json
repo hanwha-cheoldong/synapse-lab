@@ -24651,7 +24651,15 @@
         "groupTogether": "将这些 CoBot 归为一组",
         "groupTogetherDescription": "在侧边栏创建移动团队组。",
         "groupName": "移动团队",
-        "groupCreationFailed": "已创建启动 CoBot，但分组失败。你可以稍后手动创建该组。"
+        "groupCreationFailed": "已创建启动 CoBot，但分组失败。你可以稍后手动创建该组。",
+        "uiUxDesign": {
+          "title": "UI/UX 设计",
+          "description": "设计用户流程并根据已批准的契约评审界面。"
+        },
+        "serverDev": {
+          "title": "后端开发",
+          "description": "构建并运维 Kotlin/Java Spring Boot 服务器、数据库迁移和基础设施。"
+        }
       }
     },
     "jiraUserPicker": {

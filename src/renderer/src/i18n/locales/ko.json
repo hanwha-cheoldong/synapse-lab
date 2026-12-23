@@ -21930,7 +21930,7 @@
         },
         "starterBots": {
           "title": "시작 코봇을 설정하세요",
-          "subtitle": "모바일 제품 기획 코봇은 항상 생성됩니다. 필요한 모바일 개발 코봇을 추가하세요."
+          "subtitle": "모바일 제품 기획 코봇은 항상 생성됩니다. 필요한 개발·디자인 코봇을 추가하세요."
         },
         "agentChat": {
           "subtitleShort": "새 에이전트는 이 에이전트로 시작합니다. 설정에서 언제든지 변경할 수 있습니다."
@@ -22049,7 +22049,15 @@
         "groupTogether": "코봇을 그룹으로 묶기",
         "groupTogetherDescription": "사이드바에 모바일 팀 그룹을 만듭니다.",
         "groupName": "모바일 팀",
-        "groupCreationFailed": "시작 코봇은 생성되었지만 그룹으로 묶지 못했습니다. 나중에 그룹을 직접 만들 수 있습니다."
+        "groupCreationFailed": "시작 코봇은 생성되었지만 그룹으로 묶지 못했습니다. 나중에 그룹을 직접 만들 수 있습니다.",
+        "uiUxDesign": {
+          "title": "UI/UX 디자인",
+          "description": "사용자 흐름을 설계하고 승인된 계약에 따라 화면을 검수합니다."
+        },
+        "serverDev": {
+          "title": "서버 개발",
+          "description": "Kotlin/Java Spring Boot 서버, DB 마이그레이션, 인프라를 구축하고 운영합니다."
+        }
       },
       "completionNotice": {
         "title": "온보딩 완료!",

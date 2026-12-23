@@ -21961,7 +21961,15 @@
         "groupTogether": "これらのCoBotをグループ化",
         "groupTogetherDescription": "サイドバーにモバイルチームグループを作成します。",
         "groupName": "モバイルチーム",
-        "groupCreationFailed": "スターターCoBotは作成されましたが、グループ化に失敗しました。後でグループを作成できます。"
+        "groupCreationFailed": "スターターCoBotは作成されましたが、グループ化に失敗しました。後でグループを作成できます。",
+        "uiUxDesign": {
+          "title": "UI/UX デザイン",
+          "description": "ユーザーフローを設計し、承認済み契約に基づいて画面をレビューします。"
+        },
+        "serverDev": {
+          "title": "サーバー開発",
+          "description": "Kotlin/Java Spring Boot サーバー、DB マイグレーション、インフラを構築・運用します。"
+        }
       }
     },
     "native-chat": {

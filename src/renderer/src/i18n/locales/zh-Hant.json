@@ -23031,7 +23031,15 @@
         "groupTogether": "將這些 CoBot 歸為一組",
         "groupTogetherDescription": "在側邊欄建立行動團隊群組。",
         "groupName": "行動團隊",
-        "groupCreationFailed": "已建立啟動 CoBot，但分組失敗。你可以稍後手動建立群組。"
+        "groupCreationFailed": "已建立啟動 CoBot，但分組失敗。你可以稍後手動建立群組。",
+        "uiUxDesign": {
+          "title": "UI/UX 設計",
+          "description": "設計使用者流程並根據已核准的契約檢視畫面。"
+        },
+        "serverDev": {
+          "title": "伺服器開發",
+          "description": "建置並維運 Kotlin/Java Spring Boot 伺服器、資料庫遷移與基礎設施。"
+        }
       }
     },
     "jiraIssueAssigneeField": {

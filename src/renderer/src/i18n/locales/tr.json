@@ -23044,7 +23044,15 @@
         "groupTogether": "Bu CoBot'ları grupla",
         "groupTogetherDescription": "Kenar çubuğunda Mobil Ekip grubu oluşturun.",
         "groupName": "Mobil Ekip",
-        "groupCreationFailed": "Başlangıç CoBot'ları oluşturuldu ancak gruplanamadı. Grubu daha sonra oluşturabilirsiniz."
+        "groupCreationFailed": "Başlangıç CoBot'ları oluşturuldu ancak gruplanamadı. Grubu daha sonra oluşturabilirsiniz.",
+        "uiUxDesign": {
+          "title": "UI/UX tasarımı",
+          "description": "Kullanıcı akışlarını tasarlar ve ekranları onaylı bir sözleşmeye göre inceler."
+        },
+        "serverDev": {
+          "title": "Sunucu geliştirme",
+          "description": "Kotlin/Java Spring Boot sunucularını, veritabanı geçişlerini ve altyapıyı geliştirip işletir."
+        }
       }
     },
     "jiraIssueAssigneeField": {

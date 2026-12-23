@@ -2,11 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useBotAgentMenu } from '../bots/use-bot-agent-choices'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 import type { BotAgent } from '../../../../shared/bot-types'
-import { MOBILE_BOT_KINDS, type MobileBotKind } from '../../../../shared/bots/mobile-bot-setup'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
 import {
   resolveStarterBotDefaultAgent,
+  SELECTABLE_STARTER_BOT_TEMPLATES,
   uniformStarterBotAgents,
+  type SelectableStarterBotTemplateId,
   type StarterBotAgents,
   type StarterBotTemplateId
 } from './onboarding-starter-bots'
@@ -20,7 +21,9 @@ export function useOnboardingStarterBots({
   selectedAgent: TuiAgent | null
   selectedAgentRef: { readonly current: TuiAgent | null }
 }) {
-  const [starterBotKinds, setStarterBotKinds] = useState<readonly MobileBotKind[]>(MOBILE_BOT_KINDS)
+  const [starterBotKinds, setStarterBotKinds] = useState<readonly SelectableStarterBotTemplateId[]>(
+    SELECTABLE_STARTER_BOT_TEMPLATES
+  )
   const [createStarterGroup, setCreateStarterGroup] = useState(true)
   const [starterBotAgentOverrides, setStarterBotAgentOverrides] = useState<
     Partial<Record<StarterBotTemplateId, BotAgent>>
@@ -47,9 +50,11 @@ export function useOnboardingStarterBots({
     }
     return {
       'product-planning': pick('product-planning'),
+      'ui-ux-design': pick('ui-ux-design'),
       'android-dev': pick('android-dev'),
       'ios-dev': pick('ios-dev'),
-      'mobile-web-dev': pick('mobile-web-dev')
+      'mobile-web-dev': pick('mobile-web-dev'),
+      'server-dev': pick('server-dev')
     }
   }, [
     starterBotAgentOverrides,
