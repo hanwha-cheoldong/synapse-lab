@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { _resetSecretStoreForTests, setSecretStore } from '../../shared/secure-storage/secret-store'
 import {
   botToolCredentialsPath,
@@ -10,6 +10,12 @@ import {
 } from './bot-tool-credentials'
 import { withSavedBotToolEnv } from './bot-tools-env'
 import { readBotToolDetails } from './bot-tool-details'
+import { redactBotToolProblems, redactBotToolText } from './bot-tool-redaction'
+import { claudeLaunchServers } from './bot-tools-claude'
+import { codexBotToolsThreadConfig } from './bot-tools-codex'
+import { SessionMcpTools } from '../mcp-servers/session-mcp-tools'
+import { makeTestBot } from '../../shared/bots/bot.test-fixture'
+import { readBotShareable } from './sharing/bot-share-sources'
 import {
   botToolsPath,
   changeBotToolEntries,
@@ -223,6 +229,26 @@ describe('command MCP server env encryption', () => {
     expect(botToolCredentialsReader(folder).env(readded!.credential!)).toBeNull()
   })
 
+  it('leaves another server’s values alone when one is changed, cleared or deleted', async () => {
+    const folder = tempDir('mcp-env-neighbor-')
+    const server = (name: string, env: Record<string, string>) => ({
+      name,
+      command: 'npx',
+      args: [name],
+      env
+    })
+    const other = server('other', { O: FAKE_TOKEN_2 })
+    const otherEnv = async () =>
+      (await readBotLaunchServers(folder)).servers.find((s) => s.name === 'other')
+    await writeBotToolServers(folder, [server('sonar', { T: FAKE_TOKEN }), other])
+    const [, savedOther] = await readBotToolServers(folder)
+
+    for (const next of [[server('sonar', { T: 'changed' })], [server('sonar', {})], []]) {
+      await writeBotToolServers(folder, [...next, savedOther!])
+      expect(await otherEnv()).toMatchObject({ env: { O: FAKE_TOKEN_2 } })
+    }
+  })
+
   it('refuses new env values when OS keyring is unavailable while keeping legacy servers working', async () => {
     const folder = tempDir('mcp-env-nokeyring-')
     mkdirSync(join(folder, '.orca'), { recursive: true })
@@ -263,5 +289,83 @@ describe('command MCP server env encryption', () => {
     expect(stillThere && !('url' in stillThere) ? stillThere.env : undefined).toEqual({
       LEGACY_TOKEN: FAKE_TOKEN
     })
+  })
+})
+
+describe('a bot chat and its failures', () => {
+  const save = async (folder: string) =>
+    writeBotToolServers(folder, [
+      { name: 'sonar', command: 'npx', args: ['-y', '@fake/sonar'], env: { T: FAKE_TOKEN } }
+    ])
+
+  it.each(['claude', 'codex'])(
+    'gives %s the values as the server’s environment, never in its arguments',
+    async (agent) => {
+      const folder = tempDir('mcp-env-launch-')
+      await save(folder)
+      const { servers } = await readBotLaunchServers(folder)
+      const tools = await SessionMcpTools.for(
+        { grant: async () => ({ origin: 'http://127.0.0.1:1', token: 't' }) },
+        { bot: { botId: 'bot-1', folder }, agent },
+        { own: servers }
+      )
+
+      const config =
+        agent === 'claude'
+          ? claudeLaunchServers(tools).sonar
+          : codexBotToolsThreadConfig(tools, new Set())
+      expect(config).toMatchObject(
+        agent === 'claude'
+          ? { args: ['-y', '@fake/sonar'], env: { T: FAKE_TOKEN } }
+          : {
+              'mcp_servers.sonar.args': ['-y', '@fake/sonar'],
+              'mcp_servers.sonar.env': { T: FAKE_TOKEN }
+            }
+      )
+      expect(JSON.stringify([tools.env, tools.commandEnv])).not.toContain(FAKE_TOKEN)
+    }
+  )
+
+  it('keeps values out of failure messages, logs and the bot export', async () => {
+    const logged: unknown[] = []
+    const spies = (['log', 'warn', 'error'] as const).map((level) =>
+      vi.spyOn(console, level).mockImplementation((...args) => void logged.push(...args))
+    )
+    try {
+      const folder = tempDir('mcp-env-failure-')
+      writeFileSync(join(folder, 'SOUL.md'), '# Atlas')
+      await save(folder)
+
+      const { servers } = await readBotLaunchServers(folder)
+      const said = `spawn failed: T=${FAKE_TOKEN}`
+      expect(redactBotToolText(said, servers)).toBe('spawn failed: T=[redacted]')
+      expect(
+        redactBotToolProblems(new Map([['sonar', { kind: 'failed', detail: said }]]), servers)
+      ).toEqual({ sonar: { kind: 'failed', detail: 'spawn failed: T=[redacted]' } })
+
+      // A sealed value that no longer opens, and a refused save, say so without quoting it.
+      installSecretStore({
+        decrypt: () => {
+          throw new Error('cannot open')
+        }
+      })
+      await readBotLaunchServers(folder)
+      installSecretStore({ available: false })
+      const refusal = await save(tempDir('mcp-env-refused-')).catch((error: Error) => error)
+      expect(refusal).toBeInstanceOf(Error)
+      logged.push(String(refusal), refusal instanceof Error ? refusal.stack : undefined)
+
+      installSecretStore()
+      const shared = await readBotShareable({
+        bot: makeTestBot({ id: '3f2b6c1e-8d4a-4b7e-9c1f-5a6d7e8f9a0b', name: 'Atlas' }),
+        home: folder,
+        automations: []
+      })
+      expect(shared.leftOut).toContainEqual({ kind: 'tool', name: 'sonar', why: 'command' })
+      expect(logged.length).toBeGreaterThan(0)
+      expect(logged.map(String).join('\n') + JSON.stringify(shared)).not.toContain(FAKE_TOKEN)
+    } finally {
+      spies.forEach((spy) => spy.mockRestore())
+    }
   })
 })
