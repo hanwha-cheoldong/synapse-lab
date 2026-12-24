@@ -15,6 +15,7 @@ import { useSendAfterDictation } from '../../dictation/use-dictation-queued-send
 import { useNativeChatDictation } from '../../native-chat/composer/editor/use-native-chat-dictation'
 import { NativeChatComposerNotices } from '../../native-chat/composer/controls/NativeChatComposerNotices'
 import { useNativeChatComposerNotice } from '../../native-chat/composer/controls/use-native-chat-composer-notice'
+import { NativeChatPastedKeyChoices } from '../../native-chat/paste/pasted-key/NativeChatPastedKeyChoices'
 import { NativeChatPromptEditor } from '../../native-chat/composer/editor/NativeChatPromptEditor'
 import { NativeChatTextAttachmentScope } from '../../native-chat/media/text/NativeChatTextAttachments'
 import { useNativeChatComposerKeyDown } from '../../native-chat/composer/editor/use-native-chat-composer-keydown'
@@ -24,7 +25,7 @@ import type { NativeChatComposerInput } from '../../native-chat/composer/editor/
 import { useNativeChatComposerHandle } from '../../native-chat/composer/editor/use-native-chat-composer-handle'
 import { useNativeChatDraftEvents } from '../../native-chat/composer/editor/use-native-chat-draft-events'
 import type { NativeChatComposerHandle } from '../../native-chat/composer/native-chat-composer-types'
-import { NativeChatImageAttachmentPreview } from '../../native-chat/attachments/chips/NativeChatImageAttachmentPreview'
+import { BotItemCommentDraftImages } from './BotItemCommentDraftImages'
 import { nativeChatImageSendBlock } from '../../native-chat/attachments/chips/native-chat-image-reattach'
 import { useNativeChatComposerAttachments } from '../../native-chat/attachments/chips/use-native-chat-composer-attachments'
 import { useNativeChatFileDrops } from '../../native-chat/attachments/intake/use-native-chat-file-drops'
@@ -362,21 +363,13 @@ function BotItemCommentField({
         />
         <NativeChatComposerNotices notices={mentions.notices} className="mb-1.5" />
         <BotItemReplyingTo mark={reply} />
-        {images.length > 0 ? (
-          // Two rows (fewer in a short pane), then they scroll; on the chip's and text's edge, rings and × in view.
-          <div className="scrollbar-sleek mb-1.5 flex max-h-[min(128px,14cqh)] flex-wrap gap-2 -ml-0.5 overflow-y-auto pb-0.5 pl-0.5 pr-2 pt-2">
-            {images.map((attachment, index) => (
-              <NativeChatImageAttachmentPreview
-                key={attachment.id}
-                attachment={attachment}
-                notesScopeKey={scopeKey}
-                hostEnvironmentId={attachTo?.runtimeEnvironmentId ?? undefined}
-                number={index + 1}
-                onRemove={attachments.removeImageAttachment}
-              />
-            ))}
-          </div>
-        ) : null}
+        <BotItemCommentDraftImages
+          images={images}
+          scopeKey={scopeKey}
+          hostEnvironmentId={attachTo?.runtimeEnvironmentId ?? undefined}
+          onRemove={attachments.removeImageAttachment}
+        />
+        <NativeChatPastedKeyChoices text={draft} getField={() => input.current} className="mb-1" />
         <div className={cn('flex flex-wrap items-end gap-0.5', nav && BOT_ITEM_TOOL_ROW_TOUCH_FIT)}>
           {takesFiles ? <NativeChatAttachButton onAttach={fileDrops.pickAttachments} /> : null}
           <div ref={field} className={cn('min-w-0 flex-1', layout.slot)}>

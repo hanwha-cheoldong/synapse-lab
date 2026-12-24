@@ -24635,6 +24635,14 @@
           "budgetLimited": "예산 도달",
           "complete": "달성함"
         }
+      },
+      "pastedKey": {
+        "overLimit": "전송 한도를 넘어 붙여 넣지 않았습니다. 글을 줄여서 다시 붙여 넣어 주세요.",
+        "confirmTitle": "이 키를 그대로 붙여 넣을까요?",
+        "confirmDescription": "전체 값이 대화 기록에 남고 AI 서비스로 전송됩니다. 이 검사는 알려진 키 형식만 알아봅니다.",
+        "pasteAsIs": "그대로 붙여넣기",
+        "chooseBeforeSending": "보내기 전에 붙여넣은 키마다 ‘빼기’ 또는 ‘그대로 붙여넣기’를 골라 주세요.",
+        "remove": "빼기"
       }
     },
     "tab": {
