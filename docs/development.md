@@ -53,6 +53,19 @@ pnpm dev:seed-profile [--from=<profile dir>] [--to=<profile dir>] [--reset]
 pnpm dev:fresh [--keep] [--seed-from[=<profile dir>]]   # temporary profile, removed on exit
 ```
 
+## Temporary HOME and the macOS Keychain
+
+A temporary `HOME` has no login keychain, so an app that touches it raises a "Keychain Not Found" dialog on the desktop (error -25307). When `HOME` differs from the account home, unpackaged builds add `--use-mock-keychain` before startup and default userData to `$HOME/Library/Application Support/orca-dev`.
+
+```bash
+HOME="$(mktemp -d /tmp/orca-home.XXXXXX)" ORCA_BACKGROUND_LAUNCH=1 pnpm dev
+```
+
+- Reuse the same `HOME` to relaunch the profile; values it encrypted stay readable.
+- Keep userData under that `HOME` or a temp directory. Never combine a temporary `HOME` with a real profile.
+- Packaged apps ignore this. When launching one under a temporary `HOME`, pass `--use-mock-keychain` as an argument.
+- The mock keychain is not secure storage. Tests of real keychain behavior cannot be replaced by an isolated run.
+
 ## Installs and Builds
 
 - After `pnpm build:cli`, `orca-dev` is the CLI of a dev build; `node config/scripts/development/launch/orca-dev.mjs` runs the one of this worktree without the global link. Plain `orca` reaches the installed app.
