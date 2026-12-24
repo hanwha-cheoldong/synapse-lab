@@ -25899,6 +25899,7 @@
         "groupTogether": "Agrupar estos CoBots",
         "groupTogetherDescription": "Crea un grupo Equipo móvil en la barra lateral.",
         "groupName": "Equipo móvil",
+        "folderName": "Desarrollo móvil",
         "groupCreationFailed": "Los CoBots iniciales se crearon, pero no se pudieron agrupar. Puedes crear el grupo más tarde.",
         "uiUxDesign": {
           "title": "Diseño UI/UX",

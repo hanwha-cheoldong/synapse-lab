@@ -13,7 +13,8 @@ const {
   callBotGroupRpcMock,
   readBotGroupsOnHostMock,
   refreshBotHostGroupsMock,
-  setMobileBotSetupMock
+  setMobileBotSetupMock,
+  saveFoldersMock
 } = vi.hoisted(() => ({
   createBotMock: vi.fn(),
   readBotsEnabledMock: vi.fn(() => true),
@@ -33,9 +34,12 @@ const {
     })
   ),
   callBotGroupRpcMock: vi.fn(async () => ({ group: {} })),
-  readBotGroupsOnHostMock: vi.fn((): { members: { botId: string }[]; name: string }[] => []),
+  readBotGroupsOnHostMock: vi.fn(
+    (): { id?: string; members: { botId: string }[]; name: string }[] => []
+  ),
   refreshBotHostGroupsMock: vi.fn(async () => undefined),
-  setMobileBotSetupMock: vi.fn()
+  setMobileBotSetupMock: vi.fn(),
+  saveFoldersMock: vi.fn()
 }))
 
 vi.mock('@/lib/bot-catalog', () => ({
@@ -56,6 +60,7 @@ vi.mock('@/lib/bot-group-catalog-snapshot', () => ({
   readBotGroupsOnHost: readBotGroupsOnHostMock
 }))
 vi.mock('@/lib/bot-group-list', () => ({ refreshBotHostGroups: refreshBotHostGroupsMock }))
+vi.mock('../bots/bot-folder-storage', () => ({ saveFolders: saveFoldersMock }))
 
 vi.mock('@/store', () => ({
   useAppStore: {
@@ -66,13 +71,16 @@ vi.mock('@/store', () => ({
   }
 }))
 
+import type { FolderLayout } from '../bots/bot-sidebar-folders'
 import {
   createOnboardingStarterBots,
+  ONBOARDING_STARTER_BOT_FOLDER_ID,
   resolveStarterBotDefaultAgent,
   SELECTABLE_STARTER_BOT_TEMPLATES,
   STARTER_BOT_ORDER,
   uniformStarterBotAgents
 } from './onboarding-starter-bots'
+import { ONBOARDING_STARTER_BOT_FOLDER_ICON } from './onboarding-starter-bot-folder'
 
 function makeBot(id: string, templateId: string, agent: Bot['agent'] = 'claude'): Bot {
   return {
@@ -97,8 +105,19 @@ function makeBot(id: string, templateId: string, agent: Bot['agent'] = 'claude')
 }
 
 describe('onboarding starter bots', () => {
+  let folderLayout: FolderLayout
+
   beforeEach(() => {
     vi.clearAllMocks()
+    folderLayout = { folders: [], loose: [] }
+    saveFoldersMock.mockImplementation(async (edit: (layout: FolderLayout) => FolderLayout) => {
+      const next = edit(folderLayout)
+      if (next === folderLayout) {
+        return false
+      }
+      folderLayout = next
+      return true
+    })
     readHostBotsMock.mockReturnValue([])
     readMobileBotInstallMock.mockReturnValue({
       runningHostId: null,
@@ -284,5 +303,107 @@ describe('onboarding starter bots', () => {
     ])
     await createOnboardingStarterBots(['android-dev'], agents)
     expect(callBotGroupRpcMock).not.toHaveBeenCalled()
+  })
+
+  it('reuses the starter folder when renamed or matching by name instead of duplicating it', async () => {
+    const bots = [
+      makeBot('bot-plan', 'product-planning'),
+      makeBot('bot-and', 'android-dev'),
+      makeBot('bot-ios', 'ios-dev')
+    ]
+    readHostBotsMock.mockReturnValue(bots)
+    callBotGroupRpcMock.mockResolvedValue({ group: { id: 'grp-mobile' } })
+
+    // 1. Renamed folder created earlier by onboarding is recognized by its fixed id and keeps its custom icon.
+    folderLayout = {
+      folders: [
+        {
+          id: ONBOARDING_STARTER_BOT_FOLDER_ID,
+          name: 'Renamed Folder',
+          icon: 'Star',
+          folded: false,
+          keys: [`${LOCAL_EXECUTION_HOST_ID}/bot-plan`]
+        }
+      ],
+      loose: []
+    }
+
+    await createOnboardingStarterBots(['android-dev', 'ios-dev'], uniformStarterBotAgents('claude'))
+
+    expect(folderLayout.folders).toHaveLength(1)
+    expect(folderLayout.folders[0]?.id).toBe(ONBOARDING_STARTER_BOT_FOLDER_ID)
+    expect(folderLayout.folders[0]?.name).toBe('Renamed Folder')
+    expect(folderLayout.folders[0]?.icon).toBe('Star')
+    expect(folderLayout.folders[0]?.keys).toEqual([
+      `${LOCAL_EXECUTION_HOST_ID}/bot-plan`,
+      `${LOCAL_EXECUTION_HOST_ID}/bot-and`,
+      `${LOCAL_EXECUTION_HOST_ID}/bot-ios`,
+      `${LOCAL_EXECUTION_HOST_ID}/grp-mobile`
+    ])
+
+    // 2. A user-created folder with the same name is reused instead of creating a duplicate.
+    folderLayout = {
+      folders: [
+        {
+          id: 'user-folder-id',
+          name: 'Mobile Development',
+          icon: 'Star',
+          folded: false,
+          keys: [`${LOCAL_EXECUTION_HOST_ID}/other-bot`]
+        }
+      ],
+      loose: []
+    }
+
+    await createOnboardingStarterBots(['android-dev'], uniformStarterBotAgents('claude'))
+
+    expect(folderLayout.folders).toHaveLength(1)
+    expect(folderLayout.folders[0]?.id).toBe('user-folder-id')
+    expect(folderLayout.folders[0]?.keys).toEqual([
+      `${LOCAL_EXECUTION_HOST_ID}/other-bot`,
+      `${LOCAL_EXECUTION_HOST_ID}/bot-plan`,
+      `${LOCAL_EXECUTION_HOST_ID}/bot-and`,
+      `${LOCAL_EXECUTION_HOST_ID}/grp-mobile`
+    ])
+  })
+
+  it('does not move bots or groups that already belong to another folder', async () => {
+    readHostBotsMock.mockReturnValue([
+      makeBot('bot-plan', 'product-planning'),
+      makeBot('bot-and', 'android-dev')
+    ])
+    readBotGroupsOnHostMock.mockReturnValue([
+      {
+        id: 'grp-existing',
+        members: [{ botId: 'bot-plan' }, { botId: 'bot-and' }],
+        name: 'Existing'
+      }
+    ])
+    folderLayout = {
+      folders: [
+        {
+          id: 'other-folder',
+          name: 'Custom Work',
+          icon: 'Box',
+          folded: false,
+          keys: [`${LOCAL_EXECUTION_HOST_ID}/bot-and`, `${LOCAL_EXECUTION_HOST_ID}/grp-existing`]
+        }
+      ],
+      loose: [`${LOCAL_EXECUTION_HOST_ID}/bot-plan`]
+    }
+
+    await createOnboardingStarterBots(['android-dev'], uniformStarterBotAgents('claude'))
+
+    const otherFolder = folderLayout.folders.find((f) => f.id === 'other-folder')
+    const starterFolder = folderLayout.folders.find(
+      (f) => f.id === ONBOARDING_STARTER_BOT_FOLDER_ID
+    )
+    expect(otherFolder?.keys).toEqual([
+      `${LOCAL_EXECUTION_HOST_ID}/bot-and`,
+      `${LOCAL_EXECUTION_HOST_ID}/grp-existing`
+    ])
+    expect(starterFolder?.icon).toBe(ONBOARDING_STARTER_BOT_FOLDER_ICON)
+    expect(starterFolder?.keys).toEqual([`${LOCAL_EXECUTION_HOST_ID}/bot-plan`])
+    expect(folderLayout.loose).toEqual([])
   })
 })

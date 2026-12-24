@@ -31,6 +31,9 @@ import { callBotGroupRpc } from '@/lib/bot-group-rpc'
 import { readBotGroupsOnHost } from '@/lib/bot-group-catalog-snapshot'
 import { refreshBotHostGroups } from '@/lib/bot-group-list'
 import { freeBotName } from '../../../../shared/bots/bot-template-view'
+import { placeStarterEntriesInFolder } from './onboarding-starter-bot-folder'
+
+export { ONBOARDING_STARTER_BOT_FOLDER_ID } from './onboarding-starter-bot-folder'
 
 export const PRODUCT_PLANNING_TEMPLATE = 'product-planning'
 export const UI_UX_DESIGN_TEMPLATE = 'ui-ux-design'
@@ -124,6 +127,18 @@ async function createTemplateStarterBot(
   listed.push(created ?? { name, templateId })
 }
 
+function collectStarterBotIds(
+  listed: readonly { id: string; templateId?: string }[],
+  kinds: readonly SelectableStarterBotTemplateId[]
+): string[] {
+  const selectedSet = new Set<StarterBotTemplateId>([PRODUCT_PLANNING_TEMPLATE, ...kinds])
+  return STARTER_BOT_ORDER.flatMap((templateId) =>
+    selectedSet.has(templateId)
+      ? listed.filter((bot) => bot.templateId === templateId).map((bot) => bot.id)
+      : []
+  )
+}
+
 export async function createOnboardingStarterBots(
   kinds: readonly SelectableStarterBotTemplateId[],
   agents: StarterBotAgents,
@@ -201,6 +216,13 @@ export async function createOnboardingStarterBots(
   }
 
   if (firstError) {
+    try {
+      await refreshBotHost(hostId)
+      const createdStarterIds = collectStarterBotIds(readHostBots(hostId), kinds)
+      await placeStarterEntriesInFolder(hostId, createdStarterIds)
+    } catch {
+      // Preserve the original bot-creation error for retry handling.
+    }
     throw firstError
   }
 
@@ -218,48 +240,50 @@ export async function createOnboardingStarterBots(
     .getState()
     .setMobileBotSetup(withMobileBotSelection(setup, hostId, mobileKinds, designations))
 
-  if (options.createGroup === false) {
-    return
-  }
-  const selectedSet = new Set<StarterBotTemplateId>([PRODUCT_PLANNING_TEMPLATE, ...kinds])
-  const starterBotIds = STARTER_BOT_ORDER.flatMap((templateId) =>
-    selectedSet.has(templateId)
-      ? listed.filter((bot) => bot.templateId === templateId).map((bot) => bot.id)
-      : []
-  )
-  if (starterBotIds.length < 2) {
-    return
-  }
-  try {
-    await refreshBotHostGroups(hostId)
-    const starterSet = new Set(starterBotIds)
-    const groups = readBotGroupsOnHost(hostId) ?? []
-    if (
-      groups.some((group) => {
-        const memberIds = group.members.map((member) => member.botId)
-        return memberIds.length === starterSet.size && memberIds.every((id) => starterSet.has(id))
-      })
-    ) {
-      return
+  const starterBotIds = collectStarterBotIds(listed, kinds)
+  let starterGroupId: string | undefined
+
+  if (options.createGroup !== false && starterBotIds.length >= 2) {
+    try {
+      await refreshBotHostGroups(hostId)
+      const starterSet = new Set(starterBotIds)
+      const matchStarterGroup = (groups: ReturnType<typeof readBotGroupsOnHost>) =>
+        (groups ?? []).find((group) => {
+          const memberIds = group.members.map((member) => member.botId)
+          return memberIds.length === starterSet.size && memberIds.every((id) => starterSet.has(id))
+        })
+      const groups = readBotGroupsOnHost(hostId) ?? []
+      const existingGroup = matchStarterGroup(groups)
+      if (existingGroup) {
+        starterGroupId = existingGroup.id
+      } else {
+        const name = freeBotName(
+          translate('components.onboarding.starterBots.groupName', 'Mobile Team'),
+          groups.map((group) => group.name)
+        )
+        const created = await callBotGroupRpc<{ group: (typeof groups)[number] }>(
+          { hostId },
+          'bots.groups.create',
+          {
+            name,
+            botIds: starterBotIds
+          }
+        )
+        await refreshBotHostGroups(hostId)
+        starterGroupId = created?.group?.id ?? matchStarterGroup(readBotGroupsOnHost(hostId))?.id
+      }
+    } catch (err) {
+      toast.warning(
+        translate(
+          'components.onboarding.starterBots.groupCreationFailed',
+          'Starter CoBots were created, but grouping them failed. You can create the group later.'
+        ),
+        { description: err instanceof Error ? err.message : String(err) }
+      )
     }
-    const name = freeBotName(
-      translate('components.onboarding.starterBots.groupName', 'Mobile Team'),
-      groups.map((group) => group.name)
-    )
-    await callBotGroupRpc<{ group: (typeof groups)[number] }>({ hostId }, 'bots.groups.create', {
-      name,
-      botIds: starterBotIds
-    })
-    await refreshBotHostGroups(hostId)
-  } catch (err) {
-    toast.warning(
-      translate(
-        'components.onboarding.starterBots.groupCreationFailed',
-        'Starter CoBots were created, but grouping them failed. You can create the group later.'
-      ),
-      { description: err instanceof Error ? err.message : String(err) }
-    )
   }
+
+  await placeStarterEntriesInFolder(hostId, starterBotIds, starterGroupId)
 }
 
 export async function ensureOnboardingStarterBots(

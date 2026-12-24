@@ -21961,6 +21961,7 @@
         "groupTogether": "これらのCoBotをグループ化",
         "groupTogetherDescription": "サイドバーにモバイルチームグループを作成します。",
         "groupName": "モバイルチーム",
+        "folderName": "モバイル開発",
         "groupCreationFailed": "スターターCoBotは作成されましたが、グループ化に失敗しました。後でグループを作成できます。",
         "uiUxDesign": {
           "title": "UI/UX デザイン",

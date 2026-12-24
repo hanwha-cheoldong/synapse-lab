@@ -23840,6 +23840,7 @@
         "groupTogether": "Объединить эти CoBot в группу",
         "groupTogetherDescription": "Создать группу «Мобильная команда» на боковой панели.",
         "groupName": "Мобильная команда",
+        "folderName": "Мобильная разработка",
         "groupCreationFailed": "Стартовые CoBot созданы, но объединить их не удалось. Вы сможете создать группу позже.",
         "uiUxDesign": {
           "title": "UI/UX-дизайн",

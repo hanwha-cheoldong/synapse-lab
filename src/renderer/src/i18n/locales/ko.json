@@ -22049,6 +22049,7 @@
         "groupTogether": "코봇을 그룹으로 묶기",
         "groupTogetherDescription": "사이드바에 모바일 팀 그룹을 만듭니다.",
         "groupName": "모바일 팀",
+        "folderName": "모바일 개발",
         "groupCreationFailed": "시작 코봇은 생성되었지만 그룹으로 묶지 못했습니다. 나중에 그룹을 직접 만들 수 있습니다.",
         "uiUxDesign": {
           "title": "UI/UX 디자인",

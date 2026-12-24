@@ -23041,6 +23041,7 @@
         "groupTogether": "Diese CoBots gruppieren",
         "groupTogetherDescription": "Eine Mobile-Team-Gruppe in der Seitenleiste erstellen.",
         "groupName": "Mobile Team",
+        "folderName": "Mobile-Entwicklung",
         "groupCreationFailed": "Starter-CoBots wurden erstellt, konnten aber nicht gruppiert werden. Du kannst die Gruppe später erstellen.",
         "uiUxDesign": {
           "title": "UI/UX-Design",
