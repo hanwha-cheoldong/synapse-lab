@@ -47,6 +47,7 @@ import * as serverDbJpa from './bot-template-skills/server-db-jpa'
 import * as serverDeployInfra from './bot-template-skills/server-deploy-infra'
 import * as serverOpsMonitoring from './bot-template-skills/server-ops-monitoring'
 import * as designHarness from './bot-template-skills/design-harness'
+import * as sampleDesign from './bot-template-skills/sample-design'
 import * as serverLegacySystems from './bot-template-skills/server-legacy-systems'
 import * as serverMybatis from './bot-template-skills/server-mybatis'
 import * as serverPlanner from './bot-template-skills/server-planner'
@@ -122,6 +123,7 @@ const BOT_TEMPLATE_SKILL_MODULES: Record<BotTemplateSkill, SkillModule> = {
   'mobile-web-performance-pwa': mobileWebPerformancePwa,
   'mobile-web-deploy-ops': mobileWebDeployOps,
   'design-harness': designHarness,
+  'sample-design': sampleDesign,
   'server-planner': serverPlanner,
   'server-legacy-systems': serverLegacySystems,
   'server-spring-patterns': serverSpringPatterns,

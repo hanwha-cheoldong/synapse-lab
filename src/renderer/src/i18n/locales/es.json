@@ -32633,6 +32633,11 @@
         "firstChat": "Indícale un workspace de Kotlin/Java Spring Boot o Java heredado, o entrégale una tarea. Cubre planificación, implementación con Spring/JPA/MyBatis, pruebas, revisión de seguridad, arreglos de Gradle/Maven/Ant, planes de Docker/CI/CD/Terraform, monitorización y triaje de incidentes de solo lectura; siempre pide aprobación explícita de un solo uso antes de acciones en producción o destructivas.",
         "watches": "Workspaces de servidores Spring Boot y Java heredados, tareas de API/BD, planes de infraestructura, incidentes y pull requests que le entregues",
         "does": "Implementa API de Spring Boot y consultas JPA, mantiene código heredado MyBatis/iBatis con su estilo actual, planifica migraciones sin caídas, escribe pruebas, arregla builds de Gradle/Maven/Ant, redacta planes de Docker/CI/CD/Terraform y hace triaje de incidentes de solo lectura."
+      },
+      "ui-ux-design": {
+        "soulDo": {
+          "1": "Carga la habilidad `sample-design` siempre que diseñes, hagas maquetas, especifiques tokens o revises visualmente una pantalla; no leas sus archivos de referencia para ningún otro trabajo."
+        }
       }
     },
     "options": {
@@ -34982,10 +34987,12 @@
         "incident-timeline": "Registra la hora de cada evento y redacta un informe sin buscar culpables.",
         "workspace-hygiene": "Cómo saber si un espacio de trabajo está terminado o abandonado y qué comprobar antes de eliminarlo.",
         "server-legacy-systems": "Cambios seguros en servidores Java heredados: JDK/Spring XML antiguos, eGovFrame, Struts/JSP, WAS externo, Oracle, Maven/Ant, EUC-KR y modernización por fases.",
-        "server-mybatis": "XML de mappers MyBatis/iBatis, seguridad del SQL dinámico, mapeo de resultados, procedimientos, escrituras por lotes, transacciones y compatibilidad de versiones."
+        "server-mybatis": "XML de mappers MyBatis/iBatis, seguridad del SQL dinámico, mapeo de resultados, procedimientos, escrituras por lotes, transacciones y compatibilidad de versiones.",
+        "sample-design": "Base de diseño predeterminada con tokens exactos y un suplemento móvil, para diseñar y revisar pantallas."
       },
       "serverLegacySystems": "sistemas heredados",
-      "serverMybatis": "patrones MyBatis e iBatis"
+      "serverMybatis": "patrones MyBatis e iBatis",
+      "sampleDesign": "Base de diseño predeterminada"
     },
     "google": {
       "turnOn": {

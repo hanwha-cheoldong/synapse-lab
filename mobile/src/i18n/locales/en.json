@@ -7668,7 +7668,10 @@
         "does": "Defines flows, mockups and design tokens, then reviews usability, accessibility and visual consistency.",
         "reports": "To the initiating planner after design and each review",
         "example1": "Drafted a list with separate empty and error states.",
-        "example2": "Requested a correction because the error screen lacked Retry."
+        "example2": "Requested a correction because the error screen lacked Retry.",
+        "soulDo": {
+          "1": "Load the `sample-design` skill whenever you design, mock up, specify tokens for, or visually review a screen; do not read its reference files for any other work."
+        }
       },
       "server-dev": {
         "name": "Server development",
@@ -8350,7 +8353,8 @@
         "electron-code-review": "Severity-ranked review of correctness, TypeScript, React, Electron boundaries, and repository rules.",
         "electron-verification-loop": "The repository gate plus diff, execution proof, security, and environment checks; unchecked means unverified.",
         "server-legacy-systems": "Safe changes to legacy Java servers: old JDK/Spring XML, eGovFrame, Struts/JSP, external WAS, Oracle, Maven/Ant, EUC-KR, and phased modernization.",
-        "server-mybatis": "MyBatis/iBatis mapper XML, dynamic SQL safety, result maps, procedures, batch writes, transactions, and version compatibility."
+        "server-mybatis": "MyBatis/iBatis mapper XML, dynamic SQL safety, result maps, procedures, batch writes, transactions, and version compatibility.",
+        "sample-design": "Default design baseline with exact tokens and a mobile supplement, for designing and reviewing screens."
       },
       "androidPlanner": "android-planner",
       "androidCleanArchitecture": "android-clean-architecture",
@@ -8406,7 +8410,8 @@
       "electronCodeReview": "electron-code-review",
       "electronVerificationLoop": "electron-verification-loop",
       "serverLegacySystems": "server-legacy-systems",
-      "serverMybatis": "server-mybatis"
+      "serverMybatis": "server-mybatis",
+      "sampleDesign": "sample-design"
     },
     "waits": {
       "cancel": "Cancel",

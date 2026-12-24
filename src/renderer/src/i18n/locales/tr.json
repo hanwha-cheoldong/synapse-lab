@@ -31446,6 +31446,11 @@
         "firstChat": "Bir Kotlin/Java Spring Boot veya eski Java çalışma alanı gösterin ya da bir görev verin. Planlama, Spring/JPA/MyBatis uygulaması, test, güvenlik incelemesi, Gradle/Maven/Ant düzeltmeleri, Docker/CI/CD/Terraform planları, izleme ve salt okunur olay ayıklamayı kapsar; üretim veya yıkıcı işlemlerden önce her zaman tek seferlik açık onay ister.",
         "watches": "Verdiğiniz Spring Boot ve eski Java sunucu çalışma alanları, API/veritabanı görevleri, altyapı planları, olaylar ve pull request’ler",
         "does": "Spring Boot API’leri ve JPA sorguları uygular, eski MyBatis/iBatis kodunu mevcut tarzıyla sürdürür, kesintisiz geçişler planlar, test yazar, Gradle/Maven/Ant derlemelerini düzeltir, Docker/CI/CD/Terraform planları hazırlar ve salt okunur olay ayıklaması yapar."
+      },
+      "ui-ux-design": {
+        "soulDo": {
+          "1": "Bir ekran tasarlarken, taslak hazırlarken, token belirlerken veya görsel olarak incelerken `sample-design` becerisini yükle; başka hiçbir işte referans dosyalarını okuma."
+        }
       }
     },
     "new": {
@@ -34378,10 +34383,12 @@
         "incident-timeline": "Gelişmeleri saatleriyle kaydedin, ardından kişileri suçlamadan süreci açıklayan bir rapor taslağı hazırlayın.",
         "workspace-hygiene": "Bir çalışma alanının tamamlandığı veya terk edildiği nasıl anlaşılır ve kaldırılmadan önce neler kontrol edilir?",
         "server-legacy-systems": "Eski Java sunucularında güvenli değişiklik: eski JDK/Spring XML, eGovFrame, Struts/JSP, harici WAS, Oracle, Maven/Ant, EUC-KR ve aşamalı modernizasyon.",
-        "server-mybatis": "MyBatis/iBatis mapper XML, dinamik SQL güvenliği, sonuç eşleme, prosedürler, toplu yazma, işlemler ve sürüm uyumluluğu."
+        "server-mybatis": "MyBatis/iBatis mapper XML, dinamik SQL güvenliği, sonuç eşleme, prosedürler, toplu yazma, işlemler ve sürüm uyumluluğu.",
+        "sample-design": "Ekran tasarlamak ve incelemek için kesin token değerleri ve mobil ek içeren varsayılan tasarım temeli."
       },
       "serverLegacySystems": "eski sistemler",
-      "serverMybatis": "MyBatis ve iBatis kalıpları"
+      "serverMybatis": "MyBatis ve iBatis kalıpları",
+      "sampleDesign": "Varsayılan tasarım temeli"
     },
     "teamShare": {
       "shareWithTeammates": "Ekip arkadaşlarıyla paylaş…",
