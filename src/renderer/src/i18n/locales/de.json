@@ -31880,6 +31880,12 @@
             "action": "Vorbereitungsnotizen"
           }
         }
+      },
+      "server-dev": {
+        "line": "Erstellt, prüft und betreibt Kotlin/Java-Spring-Boot-Server und Java-Altsysteme (MyBatis/iBatis, eGovFrame), JPA-/DB-Migrationen, Docker/CI/CD, Terraform-IaC und Incident-Triage.",
+        "firstChat": "Zeige ihm einen Kotlin/Java-Spring-Boot- oder Legacy-Java-Workspace oder übergib eine Aufgabe. Er deckt Planung, Spring/JPA/MyBatis-Implementierung, Tests, Sicherheitsprüfung, Gradle-/Maven-/Ant-Korrekturen, Docker/CI/CD/Terraform-Pläne, Monitoring und schreibgeschützte Incident-Triage ab und bittet vor Produktions- oder destruktiven Aktionen immer um eine ausdrückliche einmalige Freigabe.",
+        "watches": "Spring-Boot- und Legacy-Java-Server-Workspaces, API-/DB-Aufgaben, Infrastrukturpläne, Incidents und Pull Requests, die du übergibst",
+        "does": "Implementiert Spring-Boot-APIs und JPA-Abfragen, pflegt Legacy-Code mit MyBatis/iBatis im bestehenden Stil, plant Migrationen ohne Ausfallzeit, schreibt Tests, behebt Gradle-/Maven-/Ant-Builds, verfasst Docker/CI/CD/Terraform-Pläne und führt schreibgeschützte Incident-Triage durch."
       }
     },
     "options": {
@@ -34212,8 +34218,12 @@
         "status-brief": "Was sich geändert hat, was blockiert ist und was entschieden werden muss. In weniger als zehn Zeilen.",
         "spec-format": "Eine einseitige Spezifikation mit Problem, Entscheidung, Umfang und offenen Fragen.",
         "incident-timeline": "Halte Ereignisse mit Uhrzeit fest und entwirf danach einen Bericht ohne Schuldzuweisungen.",
-        "workspace-hygiene": "Woran du abgeschlossene oder aufgegebene Arbeitsbereiche erkennst und was du vor dem Entfernen prüfst."
-      }
+        "workspace-hygiene": "Woran du abgeschlossene oder aufgegebene Arbeitsbereiche erkennst und was du vor dem Entfernen prüfst.",
+        "server-legacy-systems": "Sichere Änderungen an Java-Altservern: alte JDK/Spring-XML-Stände, eGovFrame, Struts/JSP, externe WAS, Oracle, Maven/Ant, EUC-KR und schrittweise Modernisierung.",
+        "server-mybatis": "MyBatis-/iBatis-Mapper-XML, Sicherheit bei dynamischem SQL, Result-Maps, Prozeduren, Batch-Schreibvorgänge, Transaktionen und Versionskompatibilität."
+      },
+      "serverLegacySystems": "Altsysteme",
+      "serverMybatis": "MyBatis- und iBatis-Muster"
     },
     "google": {
       "turnOn": {

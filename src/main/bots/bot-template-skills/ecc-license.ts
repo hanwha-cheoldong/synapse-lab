@@ -1,8 +1,9 @@
 // MIT requires this notice to travel with the skill text adapted from ECC, including into a bot's home.
-export const ECC_LICENSE_FILES: Readonly<Record<string, string>> = {
-  'references/ecc-license.md': `# Third-party notice
+export function eccLicenseFiles(source: string): Readonly<Record<string, string>> {
+  return {
+    'references/ecc-license.md': `# Third-party notice
 
-Parts of this skill are adapted from ECC 2.2.3 (commit 4adeee67), https://github.com/affaan-m/ECC
+Parts of this skill are adapted from ${source}, https://github.com/affaan-m/ECC
 
 MIT License
 
@@ -26,4 +27,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 `
+  }
 }
+
+export const ECC_LICENSE_FILES = eccLicenseFiles('ECC 2.2.3 (commit 4adeee67)')
