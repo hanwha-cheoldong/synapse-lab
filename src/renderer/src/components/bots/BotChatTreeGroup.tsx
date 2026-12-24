@@ -199,7 +199,8 @@ export function BotChatTreeGroup({
   onFold,
   loadMore,
   hidePerson = false,
-  completion = null
+  completion = null,
+  underNewerRun = false
 }: {
   bot: Bot
   workspaceId?: string
@@ -212,6 +213,8 @@ export function BotChatTreeGroup({
   limit?: number
   onFold: (open: boolean, limit: number) => void
   loadMore: (chatId: string) => void
+  /** An older run in its newest run's open fold, whose icon stands for it. */
+  underNewerRun?: boolean
 }): React.JSX.Element {
   const intlLocale = useIntlLocale()
   const t = useTranslate()
@@ -274,13 +277,17 @@ export function BotChatTreeGroup({
               }
             }}
           />
-          <BotChatStatusSlot
-            chat={chat}
-            stop={stop ?? null}
-            className="h-5 w-4 cursor-pointer"
-            iconClassName="size-3.5"
-            onClick={pressRow}
-          />
+          {underNewerRun && !stop ? (
+            <span className="w-4 shrink-0" />
+          ) : (
+            <BotChatStatusSlot
+              chat={chat}
+              stop={stop ?? null}
+              className="h-5 w-4 cursor-pointer"
+              iconClassName="size-3.5"
+              onClick={pressRow}
+            />
+          )}
           <span className="min-w-0 flex-1">
             <span className="flex min-w-0 items-center gap-1.5">
               <span

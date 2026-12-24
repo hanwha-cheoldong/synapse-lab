@@ -28,7 +28,8 @@ const makeBot = (id: string, name: string, agent: 'claude' | 'antigravity') => (
   id,
   name,
   agent,
-  folderWorkspaceId: WORKSPACE_ID
+  folderWorkspaceId: WORKSPACE_ID,
+  ...WOKEN
 })
 
 const makeLaunch = (
@@ -47,26 +48,37 @@ const makeLaunch = (
   instructionsEachStart: false
 })
 
+// Wake-only lines, where the Claude-only copy lives, need a connection.
+const WOKEN = { linear: { workspaceId: 'W1', workspaceName: 'Acme' } }
+
 describe('bot preamble worker AI vs conversation AI', () => {
   it('uses bot.agent for delegation and session provider for conversation-specific rules', () => {
-    const agyBotClaudeChat = botRulesSections('claude', { name: 'A', agent: 'antigravity' })
+    const agyBotClaudeChat = botRulesSections('claude', {
+      name: 'A',
+      agent: 'antigravity',
+      ...WOKEN
+    })
     expect(agyBotClaudeChat.delegation).toContain('--agent antigravity')
     expect(agyBotClaudeChat.delegation).not.toContain('--agent claude')
     expect(agyBotClaudeChat.rules).toContain(CLAUDE_ONLY_COPY)
     expect(agyBotClaudeChat.rules).toContain(BOT_QUIET_MARKER)
     expect(agyBotClaudeChat.rules).not.toContain(ANTIGRAVITY_ONLY_COPY)
 
-    const claudeBotAgyChat = botRulesSections('antigravity', { name: 'B', agent: 'claude' })
+    const claudeBotAgyChat = botRulesSections('antigravity', {
+      name: 'B',
+      agent: 'claude',
+      ...WOKEN
+    })
     expect(claudeBotAgyChat.delegation).toContain('--agent claude')
     expect(claudeBotAgyChat.delegation).not.toContain('--agent antigravity')
     expect(claudeBotAgyChat.rules).toContain(ANTIGRAVITY_ONLY_COPY)
     expect(claudeBotAgyChat.rules).not.toContain(CLAUDE_ONLY_COPY)
 
-    const claudeSame = botRulesSections('claude', { name: 'C', agent: 'claude' })
+    const claudeSame = botRulesSections('claude', { name: 'C', agent: 'claude', ...WOKEN })
     expect(claudeSame.delegation).toContain('--agent claude')
     expect(claudeSame.rules).toContain(CLAUDE_ONLY_COPY)
 
-    const agySame = botRulesSections('antigravity', { name: 'D', agent: 'antigravity' })
+    const agySame = botRulesSections('antigravity', { name: 'D', agent: 'antigravity', ...WOKEN })
     expect(agySame.delegation).toContain('--agent antigravity')
     expect(agySame.rules).toContain(ANTIGRAVITY_ONLY_COPY)
   })
@@ -82,9 +94,11 @@ describe('bot preamble worker AI vs conversation AI', () => {
   })
 
   it('falls back to the conversation AI when a partial bot record has no agent', () => {
-    expect(botRulesBlock('claude', { name: 'Partial' })).toBe(botRulesBlock('claude'))
-    expect(botRulesBlock('claude', { name: 'Partial' })).toContain('--agent claude')
-    expect(botRulesBlock('antigravity', { name: 'Partial' })).toContain('--agent antigravity')
+    expect(botRulesBlock('claude', { name: 'Partial', ...WOKEN })).toBe(botRulesBlock('claude'))
+    expect(botRulesBlock('claude', { name: 'Partial', ...WOKEN })).toContain('--agent claude')
+    expect(botRulesBlock('antigravity', { name: 'Partial', ...WOKEN })).toContain(
+      '--agent antigravity'
+    )
   })
 
   it('applies bot.agent on launch (including separate-AI automation) and updates open chats without resending', async () => {
@@ -117,7 +131,7 @@ describe('bot preamble worker AI vs conversation AI', () => {
     expect(preamble).not.toContain(ANTIGRAVITY_ONLY_COPY)
 
     // Open chat resumed with a stale receipt built from the conversation AI gets a rules update.
-    const staleBlock = botRulesBlock('claude', { name: liveBot.name, agent: 'claude' })
+    const staleBlock = botRulesBlock('claude', { name: liveBot.name, agent: 'claude', ...WOKEN })
     const staleKey = botRulesKey({ block: staleBlock, name: liveBot.name })
     const resumedContext = createBotTurnContext(
       EMPTY_FS,

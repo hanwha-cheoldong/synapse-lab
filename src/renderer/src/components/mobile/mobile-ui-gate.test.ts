@@ -22,6 +22,7 @@ const navOptions: SettingsNavigationBuildOptions = {
   mobileEmulatorCreationEnabled: true,
   showWorkspaceCardLayout: false,
   worktreeCardStyleInSettings: false,
+  sidebarAppearanceInSettings: false,
   floatingWorkspaceInSettings: false,
   floatingWorkspaceShortcutsActive: false,
   isDev: false,

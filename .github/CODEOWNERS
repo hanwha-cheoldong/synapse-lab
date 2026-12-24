@@ -6,3 +6,6 @@
 /cloud/ @hanwha-cheoldong
 /.github/workflows/cloud-*.yml @hanwha-cheoldong
 /.github/actions/cloud-sql-rollout-lease/ @hanwha-cheoldong
+
+/docs/site/public/docs/oauth/ @hanwha-cheoldong
+/docs/site/scripts/check-oauth-client.mjs @hanwha-cheoldong

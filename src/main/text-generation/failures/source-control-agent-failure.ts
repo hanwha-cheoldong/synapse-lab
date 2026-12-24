@@ -27,9 +27,9 @@ import {
 import { agentSessionFailureFact } from '../../../shared/agent-session/failures/agent-session-failure'
 import { agentSessionFailureWords } from '../../../shared/agent-session/failures/agent-session-failure-words'
 
-// Cursor's auto model prints its routing notice on stdout before the answer.
+// Cursor Auto, directly or behind a custom command, prints its routing notice on stdout before the answer.
 function stripCursorRoutingNotice(stdout: string): string {
-  return stdout.replace(/^> Auto routed to [^\r\n]+(?:\r?\n|$)/u, '')
+  return stdout.replace(/^\s*> Auto routed to [^\r\n]+(?:\r?\n|$)/u, '')
 }
 
 export function agentHostFailure(label: string): TextGenerationFailureFields {
@@ -46,7 +46,8 @@ const OPERATIONS_WITHOUT_STDOUT_DETAIL: ReadonlySet<TextGenerationOperation> = n
   'branch-name',
   'conversation-name',
   'dictation-cleanup',
-  'translation'
+  'translation',
+  'prompt-suggestion'
 ])
 
 /** The agent's answer without CLI framing; dictated text keeps the lines and markers Git text drops. */
@@ -117,7 +118,8 @@ const UNCODED_EMPTY_RESULT_NAMES = {
   'conversation-name': 'chat name',
   'dictation-cleanup': 'cleanup',
   translation: 'translation',
-  'bot-suggestions': 'answer'
+  'bot-suggestions': 'answer',
+  'prompt-suggestion': 'prompt suggestion'
 } as const
 
 export function emptyResultFailure(
@@ -130,7 +132,8 @@ export function emptyResultFailure(
     operation === 'conversation-name' ||
     operation === 'dictation-cleanup' ||
     operation === 'translation' ||
-    operation === 'bot-suggestions'
+    operation === 'bot-suggestions' ||
+    operation === 'prompt-suggestion'
   ) {
     // Background rename failures are stored as English rename errors, outside the coded result path.
     const name = UNCODED_EMPTY_RESULT_NAMES[operation]
@@ -204,14 +207,7 @@ export function finalizeFromAgentOutput(args: {
       failureOutput: captureFailureOutput(label, code, stdout, stderr)
     }
   }
-  const cleaned = cleanAgentAnswer(
-    parsed?.ok
-      ? parsed.text
-      : args.outputFormat === 'cursor-text'
-        ? stripCursorRoutingNotice(stdout)
-        : stdout,
-    args.operation
-  )
+  const cleaned = cleanAgentAnswer(parsed?.text ?? stripCursorRoutingNotice(stdout), args.operation)
   if (cleaned) {
     return { success: true, rawOutput: cleaned, agentLabel: label }
   }

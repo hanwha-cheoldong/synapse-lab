@@ -38,6 +38,7 @@ import type { WorkspaceSleepOutcome } from '../../../../../shared/workspace/life
 
 // Past the host's two-minute chat stop, so a slow stop answers rather than timing out.
 const WEB_WORKSPACE_SLEEP_TIMEOUT_MS = 150_000
+import { webWorktreeCreateBranchArgs } from './web-worktree-create-branch-args'
 
 export function createWorktreesApi(): NonNullable<Partial<PreloadApi>['worktrees']> {
   return {
@@ -68,9 +69,7 @@ export function createWorktreesApi(): NonNullable<Partial<PreloadApi>['worktrees
         ...(args.selectedGitMemberIds ? { selectedGitMemberIds: args.selectedGitMemberIds } : {}),
         ...(args.memberBaseBranches ? { memberBaseBranches: args.memberBaseBranches } : {}),
         compareBaseRef: args.compareBaseRef,
-        branchNameOverride: args.branchNameOverride,
-        ...(args.branchType ? { branchType: args.branchType } : {}),
-        ...(args.branchIntent ? { branchIntent: args.branchIntent } : {}),
+        ...webWorktreeCreateBranchArgs(args),
         linkedIssue: args.linkedIssue,
         linkedPR: args.linkedPR,
         ...(args.linkedItems !== undefined ? { linkedItems: args.linkedItems } : {}),
@@ -211,13 +210,24 @@ export function createWorktreesApi(): NonNullable<Partial<PreloadApi>['worktrees
     forgetLocal: () => {
       throw new Error('Forgetting a workspace is unavailable in paired web clients.')
     },
-    forceDeletePreservedBranch: ({ worktreeId, branchName, expectedHead, hostId }) =>
-      callRuntimeResult<ForceDeleteWorktreeBranchResult>('worktree.forceDeleteBranch', {
-        worktree: toRuntimeWorktreeSelector(worktreeId),
-        branchName,
-        expectedHead,
-        ...(hostId ? { hostId } : {})
-      }),
+    forceDeletePreservedBranch: (
+      { worktreeId, branchName, expectedHead, hostId, runtimeOwner },
+      beforeSend
+    ) => {
+      const selector = toRuntimeWorktreeSelector(worktreeId)
+      return callRuntimeResult<ForceDeleteWorktreeBranchResult>(
+        'worktree.forceDeleteBranch',
+        {
+          worktree: runtimeOwner ? { selector, ...runtimeOwner } : selector,
+          branchName,
+          expectedHead,
+          ...(hostId ? { hostId } : {})
+        },
+        undefined,
+        undefined,
+        beforeSend
+      )
+    },
     updateMeta: async ({ worktreeId, updates }) => {
       if (updates.linkedItems !== undefined) {
         await assertAttachmentWriteSupported(updates)
@@ -278,6 +288,7 @@ export function createWorktreesApi(): NonNullable<Partial<PreloadApi>['worktrees
     onGitStatusMetadataChanged: () => noopUnsubscribe,
     onHeadIdentitiesChanged: () => noopUnsubscribe,
     onMetadataSet: () => noopUnsubscribe,
+    onUnreadChanged: () => noopUnsubscribe,
     onBaseStatus: () => noopUnsubscribe,
     onRemoteBranchConflict: () => noopUnsubscribe
   }

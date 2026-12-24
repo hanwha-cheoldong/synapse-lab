@@ -66,7 +66,8 @@ function worktreeSetupWslenvEntries(env: Record<string, string | undefined>): st
     // Display names, never paths.
     'SYNAPSE_LAB_WORKSPACE_NAME/u',
     'ORCA_WORKSPACE_NAME/u',
-    'CONDUCTOR_WORKSPACE_NAME/u'
+    'CONDUCTOR_WORKSPACE_NAME/u',
+    'SUPERSET_WORKSPACE_NAME/u'
   ]
 }
 

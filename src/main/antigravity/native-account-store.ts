@@ -26,6 +26,7 @@ import {
   isVerifiedLogin,
   sanitizeStoredDisplayName
 } from './native-account-guards'
+import { sanitizeRemovedLoginGrants } from './native-account-removed-logins'
 
 export type { StoredAntigravityUsage }
 
@@ -70,6 +71,8 @@ export type AntigravityAccountVault = {
   /** Saved accounts whose Orca-started agy processes ran under `selectedAccountId` and may have
    *  written their login back before a launch verified `selectedAccountId`. */
   driftingAccountIds?: string[]
+  /** Grant digests of removed accounts, so a login agy writes back isn't saved again by a switch. */
+  removedLoginGrants?: string[]
   /** Older builds drop it when they write the vault; Orca then reads the login again on request. */
   verifiedLogin?: VerifiedAntigravityLogin
 }
@@ -197,6 +200,7 @@ export function createEncryptedAntigravityAccountStore(
             value.selectedAccountId,
             ids
           )
+          const removedLoginGrants = sanitizeRemovedLoginGrants(value.removedLoginGrants)
           return {
             accounts: value.accounts.map(
               ({
@@ -227,6 +231,7 @@ export function createEncryptedAntigravityAccountStore(
               ? { pendingAutomaticSelection: value.pendingAutomaticSelection }
               : {}),
             ...(driftingAccountIds.length > 0 ? { driftingAccountIds } : {}),
+            ...(removedLoginGrants.length > 0 ? { removedLoginGrants } : {}),
             ...(Array.isArray(value.accountOrder) &&
             value.accountOrder.every((id): id is string => typeof id === 'string')
               ? { accountOrder: value.accountOrder }

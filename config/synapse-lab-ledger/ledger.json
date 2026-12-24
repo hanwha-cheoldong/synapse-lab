@@ -609,11 +609,15 @@
       "title": "GitHub 커넥터 미사용",
       "issues": [212],
       "prs": [223, 214],
-      "files": ["src/main/bots/bot-preamble.ts", "src/shared/bots/bot-connectors-view.ts"],
+      "files": [
+        "src/main/bots/bot-preamble.ts",
+        "src/main/bots/bot-preamble-template-rules.ts",
+        "src/shared/bots/bot-connectors-view.ts"
+      ],
       "checks": [
         {
           "type": "contains",
-          "file": "src/main/bots/bot-preamble.ts",
+          "file": "src/main/bots/bot-preamble-template-rules.ts",
           "text": "GitHub has no connector here"
         }
       ],

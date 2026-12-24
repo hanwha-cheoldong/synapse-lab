@@ -112,22 +112,22 @@ export async function inspectMacOSComputerUseApp(
   return { state: 'ready', appPath: devApp }
 }
 
-export function resolveMacOSComputerUseAppPath(): string | null {
+export function macOSComputerUseAppCandidates(): string[] {
   const override = process.env.ORCA_COMPUTER_MACOS_HELPER_APP_PATH
-  if (override && existsSync(override)) {
-    return override
-  }
-
   const layout = currentWorkerEntryLayout(__dirname)
   const packaged = layout.resourcesPath
     ? [join(layout.resourcesPath, MACOS_COMPUTER_USE_HELPER_APP_NAME)]
     : []
   // Resolve dev builds from the bundle dir (never process.cwd()), and omit them in packaged builds.
   const checkoutRoot = resolveDevCheckoutRoot(layout)
-  const dev = checkoutRoot ? [join(checkoutRoot, DEV_HELPER_REL)] : []
-  const candidates = [...packaged, ...dev]
+  const dev = checkoutRoot
+    ? [join(checkoutRoot, DEV_HELPER_REL)]
+    : []
+  return [...(override ? [override] : []), ...packaged, ...dev]
+}
 
-  return candidates.find((candidate) => candidate && existsSync(candidate)) ?? null
+export function resolveMacOSComputerUseAppPath(): string | null {
+  return macOSComputerUseAppCandidates().find((candidate) => existsSync(candidate)) ?? null
 }
 
 export function resolveMacOSComputerUseExecutablePath(): string | null {

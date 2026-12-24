@@ -1,6 +1,6 @@
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
-import { getGeneralConfirmationSearchEntries } from './general-confirmations-search'
-import { isSynapseCloudUiEnabled } from '../../../../../shared/feature-gates/synapse-account-ui'
+import { getVisibleGeneralConfirmationSearchEntries } from './general-confirmations-search'
+import { getSettingsFileSearchEntry } from './settings-file-search'
 import { getGeneralSubPageTitle } from './general-sub-pages'
 import { GENERAL_SETTING_ANCHORS, generalSetting } from './general-setting-anchors'
 import type { SettingsSearchEntry } from '../search/settings-search'
@@ -224,6 +224,7 @@ export function getGeneralUpdateSearchEntries(
 type GeneralPaneSearchOptions = GeneralUpdateSearchOptions & {
   includeProjectRuntime?: boolean
   includeDefaultWorktreeHost?: boolean
+  includeSettingsFile?: boolean
 }
 
 export function getGeneralPaneSearchEntries(
@@ -235,16 +236,14 @@ export function getGeneralPaneSearchEntries(
       ? []
       : [getDefaultWorktreeHostSearchEntry()]),
     ...getGeneralNavigationSearchEntries(),
-    ...Object.values(getGeneralConfirmationSearchEntries()).filter(
-      (entry) =>
-        isSynapseCloudUiEnabled('artifactSharing') ||
-        !('id' in entry) ||
-        entry.id !== 'general-skip-delete-artifact-confirm'
-    ),
+    ...getVisibleGeneralConfirmationSearchEntries(),
     ...getGeneralDestinationSearchEntries(),
     ...(options.includeProjectRuntime === false ? [] : getGeneralProjectRuntimeSearchEntries()),
     ...getGeneralEditorSearchEntries(),
     ...getGeneralCliSearchEntries(),
+    ...(options.includeSettingsFile && !isWebClientLocation()
+      ? [getSettingsFileSearchEntry()]
+      : []),
     ...getGeneralUpdateSearchEntries(options),
     ...getGeneralSupportSearchEntries()
   ]
