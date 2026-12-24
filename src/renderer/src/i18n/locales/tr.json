@@ -33110,7 +33110,8 @@
       "composioKeyCantCreateSessions": "Bu Composio anahtarı oturum oluşturamıyor. {{permission}} izni gerekir.",
       "composioKeyNeedsPermission": "Bu Composio anahtarında bir izin eksik. {{permission}} izni gerekir.",
       "composioKeyMissingPermission": "Bu Composio anahtarında Synapse Lab'nın ihtiyaç duyduğu bir izin eksik.",
-      "itemsReadOnly": "Bu Synapse Lab, öğelerinizi en son değiştiren sürümden daha eski. Öğeleri düzenlemek için Synapse Lab'yı güncelleyin."
+      "itemsReadOnly": "Bu Synapse Lab, öğelerinizi en son değiştiren sürümden daha eski. Öğeleri düzenlemek için Synapse Lab'yı güncelleyin.",
+      "toolKeyringUnavailable": "Sistem anahtarlığı kullanılamadığından ortam değişkenleri ve üstbilgi değerleri burada kaydedilemiyor. Anahtarlığı kullanılabilir hale getirip yeniden deneyin."
     },
     "google": {
       "signInRun": {

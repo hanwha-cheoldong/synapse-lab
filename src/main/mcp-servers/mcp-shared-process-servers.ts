@@ -68,7 +68,7 @@ async function readSharedServers(folder: string): Promise<ReadonlyMap<string, Mc
   for (const [name, id] of sharedIds(entries)) {
     const server = byName.get(name)
     if (server && !('url' in server)) {
-      const hydrated = withSavedBotToolEnv(folder, server)
+      const hydrated = await withSavedBotToolEnv(folder, server)
       if (!('url' in hydrated)) {
         servers.set(id, hydrated)
       }

@@ -95,11 +95,14 @@ export async function mcpServersForLaunch(
   return launchServersIn(await launchEntries(agent, workspace, folder), folder)
 }
 
-function launchServersIn({ all, on }: LaunchEntries, folder: string): McpLaunchServers {
+async function launchServersIn(
+  { all, on }: LaunchEntries,
+  folder: string
+): Promise<McpLaunchServers> {
   const names = new Set(on.map(({ server }) => server.name))
   const shared = [...sharedIds(all)].filter(([name]) => names.has(name))
   return {
-    servers: on.map(({ server }) => withSavedBotToolEnv(folder, server)),
+    servers: await Promise.all(on.map(({ server }) => withSavedBotToolEnv(folder, server))),
     sharedProcesses: new Map(shared)
   }
 }
@@ -116,7 +119,7 @@ export async function mcpServersWithDigestsForLaunch(
   read: McpHostListRead = readBotToolsSnapshot
 ): Promise<McpLaunchServers & { digests: Record<string, string>; configFileMissing: boolean }> {
   const entries = await launchEntries(agent, workspace, folder, read)
-  const { servers, sharedProcesses } = launchServersIn(entries, folder)
+  const { servers, sharedProcesses } = await launchServersIn(entries, folder)
   const digests = Object.fromEntries(
     entries.on.map(({ server }) => [
       server.name,
@@ -178,7 +181,7 @@ export async function mcpServerForLaunch(
   const entry = (await launchEntries(agent, workspace, folder)).on.find(
     (candidate) => candidate.extras.id === id
   )
-  return entry ? withSavedBotToolEnv(folder, entry.server) : null
+  return entry ? await withSavedBotToolEnv(folder, entry.server) : null
 }
 
 type LaunchEntries = { snapshot: BotToolsSnapshot; all: BotToolEntry[]; on: BotToolEntry[] }

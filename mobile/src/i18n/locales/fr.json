@@ -9251,7 +9251,8 @@
       "groupRemoteUnreachableRetry": "Impossible de joindre {{host}}. {{detail}} Publiez à nouveau pour réessayer.",
       "composioKeyCantCreateSessions": "Cette clé Composio ne peut pas créer de sessions. Elle a besoin de {{permission}}.",
       "composioKeyNeedsPermission": "Il manque une autorisation à cette clé Composio. Elle a besoin de {{permission}}.",
-      "composioKeyMissingPermission": "Il manque à cette clé Composio une autorisation dont Synapse Lab a besoin."
+      "composioKeyMissingPermission": "Il manque à cette clé Composio une autorisation dont Synapse Lab a besoin.",
+      "toolKeyringUnavailable": "Le trousseau du système est indisponible ; les variables d’environnement et les valeurs d’en-tête ne peuvent pas être enregistrées ici. Rendez le trousseau disponible et réessayez."
     },
     "automations": {
       "couldNotFinish": "Échec de la tâche",

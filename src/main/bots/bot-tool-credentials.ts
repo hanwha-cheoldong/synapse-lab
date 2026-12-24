@@ -8,7 +8,14 @@ import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { writeSecureFile } from '../../shared/secure-storage/secure-file'
 import { announceBotToolCredentialsEnded } from './bot-tool-credential-ended'
-import { envEntryOf, hasSavedSecretValue, sealSavedCredential } from './bot-tool-env-credentials'
+import {
+  envEntryOf,
+  hasSavedSecretValue,
+  sealSavedCredential,
+  type BotToolCredential,
+  type BotToolEnvCredential,
+  type BotToolSavedCredential
+} from './bot-tool-env-credentials'
 import {
   type Entry,
   parseStoredFile,
@@ -24,22 +31,7 @@ import {
   type BotToolOAuthRecord
 } from './tool-oauth/bot-tool-oauth-record'
 
-export type { BotToolOAuthRecord }
-
-/** Where the headers come from: saved values, or a source Orca fills per request (a hub's key). */
-export type BotToolCredential = {
-  url: string
-  headers: Record<string, string>
-  source?: string
-}
-
-/** Saved environment variables for a command-run MCP server. */
-export type BotToolEnvCredential = {
-  command: string
-  env: Record<string, string>
-}
-
-export type BotToolSavedCredential = BotToolCredential | BotToolEnvCredential
+export type { BotToolCredential, BotToolEnvCredential, BotToolSavedCredential, BotToolOAuthRecord }
 
 /**
  * Orca's own sign-in to an app. `grant` names the sign-in: it changes when the account is replaced or
@@ -234,12 +226,13 @@ export function botToolCredentialFingerprints(
   }
 }
 
-/** Header names only, for an editor that shows which values are saved. */
+/** Header or environment variable names only, for an editor that shows which values are saved. */
 export function botToolCredentialHeaderNames(folder: string, id: string): string[] {
   const entry = entryOf(readSealed(folder), id)
-  return entry && (entry.kind === 'headers' || entry.kind === 'source')
-    ? Object.keys(entry.headers)
-    : []
+  if (!entry || entry.kind === 'oauth') {
+    return []
+  }
+  return Object.keys(entry.kind === 'env' ? entry.env : entry.headers)
 }
 
 const signInManaged = () => new BotFailureError('toolSignInManaged')

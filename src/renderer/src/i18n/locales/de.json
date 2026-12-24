@@ -34057,7 +34057,8 @@
       "composioKeyCantCreateSessions": "Dieser Composio-Schlüssel kann keine Sitzungen erstellen. Er benötigt {{permission}}.",
       "composioKeyNeedsPermission": "Diesem Composio-Schlüssel fehlt eine Berechtigung. Er benötigt {{permission}}.",
       "composioKeyMissingPermission": "Diesem Composio-Schlüssel fehlt eine Berechtigung, die Synapse Lab benötigt.",
-      "itemsReadOnly": "Diese Synapse Lab-Version ist älter als die, mit der deine Elemente zuletzt geändert wurden. Aktualisiere Synapse Lab, um sie zu bearbeiten."
+      "itemsReadOnly": "Diese Synapse Lab-Version ist älter als die, mit der deine Elemente zuletzt geändert wurden. Aktualisiere Synapse Lab, um sie zu bearbeiten.",
+      "toolKeyringUnavailable": "Der System-Schlüsselbund ist nicht verfügbar, daher können Umgebungsvariablen und Header-Werte hier nicht gespeichert werden. Stelle den Schlüsselbund bereit und versuche es erneut."
     },
     "lookAroundEvery": {
       "every4h": "Alle 4 Stunden, 8 bis 20 Uhr",

@@ -34236,7 +34236,8 @@
       "composioKeyCantCreateSessions": "Cette clé Composio ne peut pas créer de sessions. Elle a besoin de {{permission}}.",
       "composioKeyNeedsPermission": "Il manque une autorisation à cette clé Composio. Elle a besoin de {{permission}}.",
       "composioKeyMissingPermission": "Il manque à cette clé Composio une autorisation dont Synapse Lab a besoin.",
-      "itemsReadOnly": "Cette version d’Synapse Lab est plus ancienne que celle qui a modifié vos éléments en dernier. Mettez Synapse Lab à jour pour les modifier."
+      "itemsReadOnly": "Cette version d’Synapse Lab est plus ancienne que celle qui a modifié vos éléments en dernier. Mettez Synapse Lab à jour pour les modifier.",
+      "toolKeyringUnavailable": "Le trousseau du système est indisponible ; les variables d’environnement et les valeurs d’en-tête ne peuvent pas être enregistrées ici. Rendez le trousseau disponible et réessayez."
     },
     "google": {
       "turnOn": {

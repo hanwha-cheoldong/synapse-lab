@@ -12,7 +12,12 @@ import {
 } from './bot-tools-revision'
 import { botToolsPath } from './bot-tools-path'
 import { botToolEntryExtras, type BotToolEntry } from './bot-tool-entry-extras'
-import { botToolEntries, credentialsOf, type BotToolsSnapshot } from './bot-tools-snapshot'
+import {
+  botToolEntries,
+  credentialsOf,
+  readRawBotToolsSnapshot,
+  type BotToolsSnapshot
+} from './bot-tools-snapshot'
 import { canSealBotToolSecrets } from './bot-tool-credential-envelope'
 import {
   botToolCredentialsTransaction,
@@ -27,6 +32,7 @@ import {
 import {
   readMigratedBotToolsSnapshot,
   resolveCommandServerForWrite,
+  resolveUrlServerForWrite,
   withSavedBotToolEnv
 } from './bot-tools-env'
 export { withSavedBotToolEnv }
@@ -52,18 +58,18 @@ function writeServers(
   folder: string,
   snapshot: BotToolsSnapshot,
   entries: readonly BotToolChange[],
-  {
+  options: Pick<ChangeOptions, 'rename' | 'credentials' | 'replaceSignInWithHeaders'> & {
+    file?: BotToolsSnapshot['file']
+    committed?: () => void
+  } = {}
+): void {
+  const {
     rename,
     credentials = new Map(),
     file = snapshot.file,
     replaceSignInWithHeaders = false,
     committed
-  }: Pick<ChangeOptions, 'rename' | 'credentials' | 'replaceSignInWithHeaders'> & {
-    file?: BotToolsSnapshot['file']
-    /** Runs once the file is written, before the dropped values are cleaned up. */
-    committed?: () => void
-  } = {}
-): void {
+  } = options
   const added = new Map<string, BotToolSavedCredential>()
   // New sign-ins start signed out, created with the file write and rolled back with it.
   const signIns = new Map<string, string>()
@@ -93,37 +99,22 @@ function writeServers(
         )
       }
     }
-    const { headers, credential, ...rest } = server
-    // A row other than the one edited, with the address and credential it had and no values to
-    // save, can't newly hold a sign-in for another app; every other row's is checked.
-    const checked =
-      rename?.to === server.name ||
-      previous?.url !== server.url ||
-      previous?.credential !== credential ||
-      Object.keys(headers ?? {}).length > 0
-    const signIn = credential && checked ? saved.oauth(credential) : null
-    if (signIn && signIn.url !== server.url) {
-      // A new address is another app to sign in to: the old sign-in goes, and a new one starts out.
-      const id = newBotToolCredentialId()
-      signIns.set(id, server.url)
-      return { ...unknown, ...rest, credential: id }
+    return {
+      ...unknown,
+      ...resolveUrlServerForWrite(
+        server,
+        previous,
+        rename,
+        replaceSignInWithHeaders,
+        saved,
+        newBotToolCredentialId,
+        added,
+        signIns
+      )
     }
-    if (headers && Object.keys(headers).length > 0) {
-      // The same id across edits keeps a running chat's relay address working with the new values;
-      // host MCP edits can replace an OAuth sign-in with headers while bot edits keep refusing it.
-      const previousId = typeof previous?.credential === 'string' ? previous.credential : undefined
-      const reusablePreviousId =
-        previousId && !(replaceSignInWithHeaders && saved.oauth(previousId))
-          ? previousId
-          : undefined
-      const id = credential ?? reusablePreviousId ?? newBotToolCredentialId()
-      added.set(id, { url: server.url, headers })
-      return { ...unknown, ...rest, credential: id }
-    }
-    return { ...unknown, ...rest, ...(credential ? { credential } : {}) }
   })
   const kept = new Set(
-    stored.flatMap((server) => (typeof server.credential === 'string' ? [server.credential] : []))
+    stored.flatMap((s) => (typeof s.credential === 'string' ? [s.credential] : []))
   )
   const removed = new Set([...credentialsOf(snapshot.servers)].filter((id) => !kept.has(id)))
   const text = `${JSON.stringify({ ...file, servers: stored }, null, 2)}\n`
@@ -183,16 +174,18 @@ function writeServers(
 }
 
 const readMigratedSnapshot = (folder: string): Promise<BotToolsSnapshot> =>
-  readMigratedBotToolsSnapshot(folder, canSealBotToolSecrets(), (snapshot) =>
-    writeServers(folder, snapshot, botToolEntries(snapshot))
+  readMigratedBotToolsSnapshot(
+    folder,
+    canSealBotToolSecrets(),
+    readRawBotToolsSnapshot,
+    (snapshot) => writeServers(folder, snapshot, botToolEntries(snapshot))
   )
 
 export function readBotToolsSnapshot(folder: string): Promise<BotToolsSnapshot> {
   return botToolCredentialsTransaction(folder, () => readMigratedSnapshot(folder))
 }
 
-export const readBotToolServers = async (folder: string): Promise<BotToolServer[]> =>
-  (await readBotToolsSnapshot(folder)).servers
+export const readBotToolServers = async (f: string) => (await readBotToolsSnapshot(f)).servers
 
 /**
  * `credentials` are saved with the change, for servers that name them: headers from a source, or a
@@ -357,10 +350,11 @@ export async function readBotLaunchServers(folder: string): Promise<{
   // Read before the file: a write in between makes this launch look stale, never current.
   const epoch = botToolsEpoch(folder)
   const snapshot = await readBotToolsSnapshot(folder)
+  const filtered = snapshot.servers.filter((server) =>
+    isLaunchServerAuthenticated(server, snapshot.credentials)
+  )
   return {
-    servers: snapshot.servers
-      .filter((server) => isLaunchServerAuthenticated(server, snapshot.credentials))
-      .map((server) => withSavedBotToolEnv(folder, server)),
+    servers: await Promise.all(filtered.map((server) => withSavedBotToolEnv(folder, server))),
     launched: { folder, revision: botToolsRevision(snapshot.version, epoch), epoch }
   }
 }

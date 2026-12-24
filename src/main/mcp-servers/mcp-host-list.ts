@@ -137,9 +137,7 @@ export async function storedViews(folder: string, ids: readonly string[]): Promi
   return entries.map((entry, i) => viewOf(entry, tools[i]!))
 }
 
-export async function storedView(folder: string, id: string): Promise<McpServer> {
-  return (await storedViews(folder, [id]))[0]!
-}
+export const storedView = async (f: string, id: string) => (await storedViews(f, [id]))[0]!
 
 /** The server's own settings and saved values, never its switches. */
 function serverVersion(folder: string, server: BotToolServer): string {
@@ -196,7 +194,8 @@ export async function updateMcpServer(
   const before = await entryById(folder, id)
   assertNotFromPlugin(before.extras)
   const { resolveBotToolInput, withSavedBotToolHeaders } = await import('../bots/bot-tool-details')
-  const savedBefore = withSavedBotToolHeaders(folder, before.server)
+  const { withSavedBotToolSecrets } = await import('../bots/bot-tools-env')
+  const savedBefore = await withSavedBotToolSecrets(folder, before.server, withSavedBotToolHeaders)
   const resolved = resolveBotToolInput(input, savedBefore)
   const noHeaders = 'url' in resolved && Object.keys(resolved.headers ?? {}).length === 0
   const urlChanged =

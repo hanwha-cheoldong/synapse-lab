@@ -164,7 +164,7 @@ export async function mcpServerConnection(
       return viaRelay((origin) => relayProcessUrl(origin, caller.id))
     }
     const { withSavedBotToolEnv } = await import('../bots/bot-tools-file')
-    const hydrated = withSavedBotToolEnv(folder, server)
+    const hydrated = await withSavedBotToolEnv(folder, server)
     return {
       on: true,
       command: server.command,

@@ -3,9 +3,13 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { _resetSecretStoreForTests, setSecretStore } from '../../shared/secure-storage/secret-store'
-import { botToolCredentialsPath, useBotToolCredentialsRoot } from './bot-tool-credentials'
-import { readBotToolEnv } from './bot-tool-env-credentials'
-import { readBotToolDetails, withSavedBotToolHeaders } from './bot-tool-details'
+import {
+  botToolCredentialsPath,
+  botToolCredentialsReader,
+  useBotToolCredentialsRoot
+} from './bot-tool-credentials'
+import { withSavedBotToolEnv } from './bot-tools-env'
+import { readBotToolDetails } from './bot-tool-details'
 import {
   botToolsPath,
   changeBotToolEntries,
@@ -91,7 +95,7 @@ describe('command MCP server env encryption', () => {
     expect(stored && !('url' in stored) ? stored.env : undefined).toBeUndefined()
     const id = stored?.credential
     expect(id).toBeTruthy()
-    expect(readBotToolEnv(folder, id!)?.env).toEqual({ SONAR_TOKEN: FAKE_TOKEN })
+    expect(botToolCredentialsReader(folder).env(id!)?.env).toEqual({ SONAR_TOKEN: FAKE_TOKEN })
 
     const details = await readBotToolDetails(folder, 'sonar')
     expect(details.server).toEqual({
@@ -165,7 +169,7 @@ describe('command MCP server env encryption', () => {
     const [afterRetry] = await readBotToolServers(folder)
     expect(afterRetry?.credential).toBeTruthy()
     expect(searchDirForText(folder, FAKE_TOKEN)).toEqual([])
-    expect(readBotToolEnv(folder, afterRetry!.credential!)?.env).toEqual({
+    expect(botToolCredentialsReader(folder).env(afterRetry!.credential!)?.env).toEqual({
       SONAR_TOKEN: FAKE_TOKEN
     })
   })
@@ -182,7 +186,7 @@ describe('command MCP server env encryption', () => {
     ])
     const [initial] = await readBotToolServers(folder)
     const id = initial!.credential!
-    expect(withSavedBotToolHeaders(folder, initial!)).toMatchObject({
+    expect(await withSavedBotToolEnv(folder, initial!)).toMatchObject({
       env: { SONAR_TOKEN: FAKE_TOKEN }
     })
 
@@ -195,7 +199,7 @@ describe('command MCP server env encryption', () => {
         credential: id
       }
     ])
-    expect(readBotToolEnv(folder, id)?.env).toEqual({ SONAR_TOKEN: FAKE_TOKEN_2 })
+    expect(botToolCredentialsReader(folder).env(id)?.env).toEqual({ SONAR_TOKEN: FAKE_TOKEN_2 })
     expect(readFileSync(botToolCredentialsPath(folder), 'utf8')).not.toContain(FAKE_TOKEN)
     expect(readFileSync(botToolCredentialsPath(folder), 'utf8')).not.toContain(FAKE_TOKEN_2)
 
@@ -204,7 +208,7 @@ describe('command MCP server env encryption', () => {
     ])
     const [cleared] = await readBotToolServers(folder)
     expect(cleared?.credential).toBeUndefined()
-    expect(readBotToolEnv(folder, id)).toBeNull()
+    expect(botToolCredentialsReader(folder).env(id)).toBeNull()
 
     await writeBotToolServers(folder, [
       {
@@ -216,7 +220,7 @@ describe('command MCP server env encryption', () => {
     ])
     const [readded] = await readBotToolServers(folder)
     await writeBotToolServers(folder, [])
-    expect(readBotToolEnv(folder, readded!.credential!)).toBeNull()
+    expect(botToolCredentialsReader(folder).env(readded!.credential!)).toBeNull()
   })
 
   it('refuses new env values when OS keyring is unavailable while keeping legacy servers working', async () => {

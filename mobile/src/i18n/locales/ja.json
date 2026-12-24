@@ -9044,7 +9044,8 @@
       "groupRemoteUnreachableRetry": "{{host}} に接続できませんでした。{{detail}} もう一度投稿すると再試行します。",
       "composioKeyCantCreateSessions": "この Composio のキーではセッションを作成できません。{{permission}} が必要です。",
       "composioKeyNeedsPermission": "この Composio のキーには権限が不足しています。{{permission}} が必要です。",
-      "composioKeyMissingPermission": "この Composio のキーには、Synapse Lab が必要とする権限がありません。"
+      "composioKeyMissingPermission": "この Composio のキーには、Synapse Lab が必要とする権限がありません。",
+      "toolKeyringUnavailable": "システムキーリングを利用できないため、環境変数とヘッダー値をここに保存できません。キーリングを利用可能にしてからもう一度お試しください。"
     },
     "automations": {
       "couldNotFinish": "完了できませんでした",
