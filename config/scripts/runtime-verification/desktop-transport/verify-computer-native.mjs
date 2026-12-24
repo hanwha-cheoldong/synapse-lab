@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 
@@ -124,7 +125,47 @@ function verifyMacOSHelperApp() {
     )
     return false
   }
+  const infoPlistPath = join(appPath, 'Contents', 'Info.plist')
+  if (!existsSync(infoPlistPath)) {
+    console.error(`[computer-native] missing Info.plist at ${infoPlistPath}`)
+    return false
+  }
+  const expectedPlistValues = {
+    CFBundleName: 'Synapse Lab Computer Use',
+    CFBundleDisplayName: 'Synapse Lab Computer Use',
+    CFBundleIdentifier: 'com.hanwha.synapselab.computer-use'
+  }
+  for (const [key, expected] of Object.entries(expectedPlistValues)) {
+    const result = spawnSync('plutil', ['-extract', key, 'raw', '-o', '-', infoPlistPath], {
+      encoding: 'utf8'
+    })
+    const actual = result.stdout?.trim() ?? ''
+    if (result.status !== 0 || actual !== expected) {
+      console.error(
+        `[computer-native] Info.plist ${key} is ${JSON.stringify(actual)}, expected ${JSON.stringify(expected)}`
+      )
+      return false
+    }
+  }
+  const helperIconPath = join(appPath, 'Contents', 'Resources', 'AppIcon.icns')
+  const sourceIconPath = join(repoRoot, 'resources', 'build', 'icon.icns')
+  if (!existsSync(helperIconPath)) {
+    console.error(`[computer-native] missing helper icon at ${helperIconPath}`)
+    return false
+  }
+  const helperIconHash = sha256File(helperIconPath)
+  const sourceIconHash = sha256File(sourceIconPath)
+  if (helperIconHash !== sourceIconHash) {
+    console.error(
+      `[computer-native] helper AppIcon.icns (${helperIconHash}) does not match resources/build/icon.icns (${sourceIconHash})`
+    )
+    return false
+  }
   return run('codesign', ['--verify', '--deep', '--strict', appPath])
+}
+
+function sha256File(filePath) {
+  return createHash('sha256').update(readFileSync(filePath)).digest('hex')
 }
 
 function verifyWindowsProviderHandshake() {

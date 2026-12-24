@@ -1,6 +1,12 @@
 import { defineFixture, type ComponentFixture } from '../../../component-fixtures/component-fixture'
 import { updaterCodedMessage } from '../../../../../shared/updater/updater-failure-copy'
 import type { RemoteServerUpdateEntry } from '../../../../../shared/remote-runtime/host-updates/remote-server-update-coordinator'
+import {
+  ORCAD_UPDATE_CHATS_RUNNING_CODE,
+  ORCAD_UPDATE_LEGACY_CHATS_CODE,
+  orcadUpdateConsent
+} from '../../../../../shared/remote-runtime/orcad-lifecycle/orcad-managed-runtime'
+import { managedServerOutcomeLabel } from '../runtime-environments/managed-servers/managed-server-copy'
 import { useAppStore } from '@/store'
 import {
   CARD_340_FRAME,
@@ -9,8 +15,11 @@ import {
   NEXT,
   PREFIXED_DAILY_BUILDS,
   about,
+  expand,
   makeBuilds,
   narrow,
+  nextFrame,
+  revealChannel,
   server,
   stubApi
 } from './general-update-settings-test-fixtures'
@@ -22,15 +31,6 @@ const LONG_ERROR = [
   '  while GET https://updates.example.test/orca/stable/latest-mac.yml?noCache=1jk2c9xq7 (attempt 3 of 3)',
   'Fallback feed https://mirror-2.example.test/orca/stable/latest-mac.yml returned 503 Service Unavailable'
 ].join('\n')
-
-const nextFrame = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 120))
-
-/** Opens a fold by its label; the button's text also holds its summary or narrow copy. */
-function expand(frame: HTMLElement, label: string): void {
-  Array.from(frame.querySelectorAll<HTMLButtonElement>('button[aria-expanded]'))
-    .find((button) => button.textContent?.trim().startsWith(label))
-    ?.click()
-}
 
 export const upToDate = about({ state: 'not-available' })
 export const upToDateNarrow = narrow(upToDate)
@@ -78,13 +78,6 @@ export const heldRelease = about({
     delayDays: 7
   }
 })
-
-async function revealChannel(frame: HTMLElement): Promise<void> {
-  frame
-    .querySelector('[data-settings-group-heading]')
-    ?.dispatchEvent(new MouseEvent('click', { bubbles: true, altKey: true }))
-  await nextFrame()
-}
 
 export const channel = about(
   { state: 'not-available' },
@@ -277,6 +270,31 @@ export const serversFailed = serversIn(
   false
 )
 export const serversFailedNarrow = narrow(serversFailed)
+function chatHold(legacy: boolean): ComponentFixture {
+  const version = '1.4.270-reboot.abcdef123456'
+  return serversIn(
+    new Map([
+      [
+        'env-1',
+        server('env-1', 'build-box', 'available', version, {
+          managedOverSsh: true,
+          targetVersion: NEXT,
+          updateAnyway: legacy ? orcadUpdateConsent(version, 'legacy-chats') : undefined,
+          error: managedServerOutcomeLabel({
+            outcome: 'deferred',
+            code: legacy ? ORCAD_UPDATE_LEGACY_CHATS_CODE : ORCAD_UPDATE_CHATS_RUNNING_CODE,
+            firstBlockingChatTitle: legacy ? undefined : 'Review the release checklist'
+          })
+        })
+      ]
+    ]),
+    false
+  )
+}
+export const chatDeferred = chatHold(false)
+export const chatDeferredNarrow = narrow(chatDeferred)
+export const legacyChatHandoff = chatHold(true)
+export const legacyChatHandoffNarrow = narrow(legacyChatHandoff)
 export const serversDone = serversIn(
   new Map(
     [...UPDATING_SERVERS.values()].map((entry) => [

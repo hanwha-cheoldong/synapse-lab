@@ -1,6 +1,9 @@
 import { getArtifactsSettingsSearchEntries } from '@/components/settings/artifacts/artifacts-settings-search'
 import { getAutomationsSettingsSearchEntries } from '@/components/settings/automations/automations-settings-search'
-import { getBrowserPaneCombinedSearchEntries } from '@/components/settings/browser/browser-pane-search'
+import {
+  getBrowserPaneCombinedSearchEntries,
+  getRemoteBrowserPaneSearchEntries
+} from '@/components/settings/browser/browser-pane-search'
 import { getCommitMessageAiPaneSearchEntries } from '@/components/settings/source-control/commit-message-ai-search'
 import { getFloatingWorkspaceSearchEntries } from '@/components/settings/floating-workspaces/floating-workspace-search'
 import { getGitProviderApiBudgetSearchEntries } from '@/components/settings/source-control/git-provider-api-budget-search'
@@ -30,7 +33,12 @@ import type { SettingsNavigationBuildOptions } from './settings-navigation-build
 import { isSynapseCloudUiEnabled } from '../../../../../shared/feature-gates/synapse-account-ui'
 
 export function buildWorkflowSettingsSections(
-  { isWebClient, floatingWorkspaceInSettings }: SettingsNavigationBuildOptions,
+  {
+    isWebClient,
+    floatingWorkspaceInSettings,
+    skillsPageAvailable,
+    showLocalBrowserSettings
+  }: SettingsNavigationBuildOptions,
   terminalPaneSearchEntries: SettingsNavSection['searchEntries'],
   t: Translate = translate
 ): SettingsNavSection[] {
@@ -63,7 +71,7 @@ export function buildWorkflowSettingsSections(
           }
         ]
       : []),
-    ...(isSynapseCloudUiEnabled('skillSharing')
+    ...(isSynapseCloudUiEnabled('skillSharing') && skillsPageAvailable
       ? [
           {
             id: 'share-skills',
@@ -94,7 +102,9 @@ export function buildWorkflowSettingsSections(
                 title: t('settings.sharedLinks.title', 'Shared links'),
                 keywords: [
                   t('settings.sharedLinks.keywordBots', 'CoBots'),
-                  t('settings.sharedLinks.keywordSkills', 'skills'),
+                  ...(skillsPageAvailable
+                    ? [t('settings.sharedLinks.keywordSkills', 'skills')]
+                    : []),
                   t('settings.sharedLinks.keywordShare', 'share')
                 ]
               }
@@ -181,7 +191,9 @@ export function buildWorkflowSettingsSections(
               'Home page, link routing, and session cookies.'
             ),
             icon: Globe,
-            searchEntries: getBrowserPaneCombinedSearchEntries(),
+            searchEntries: showLocalBrowserSettings
+              ? getBrowserPaneCombinedSearchEntries()
+              : getRemoteBrowserPaneSearchEntries(),
             group: 'workflows'
           }
         ]

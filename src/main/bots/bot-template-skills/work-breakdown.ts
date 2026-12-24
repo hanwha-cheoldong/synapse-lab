@@ -27,7 +27,18 @@ Every work item delegated to a platform dev bot MUST include all 10 fields:
 9. **Request Type (\`Review\` vs \`Implementation\`)**: Explicitly state \`Review (NO CODE EDITS)\` when sending \`--type question\`, or \`Implementation\` when sending \`--type handoff\`, and require the dev bot's structured reply.
 10. **WebView Bridge Sync**: For hybrid WebView features, cross-link the \`[MWB]\`, \`[AND]\`, and \`[IOS]\` sibling items and list the actions and events each implements (without altering \`product-capability/references/bridge-protocol.md\`), plus fallback behavior and end-to-end verification.
 
-## 3. Work Item Lifecycle States & Tracking
+## 3. Coverage Check (before filing or handing off)
+Reread the PRD (or short brief) and contract, complete this traceability table, and resolve every gap before sending briefs:
+
+| Requirement | Work item | Acceptance criterion |
+|---|---|---|
+| R1 ... | ... | ... |
+
+- Every requirement must link to at least one work item, and every work item must trace back to a requirement; drop items with no source.
+- **Easy-to-miss situations**: List up to 5 implied inputs or failure states not yet covered by any criterion (ordered by likely user impact) and add each to the owning item's acceptance criteria. If none apply, write \`Checked — none\`.
+- If a gap requires a product decision, mark it \`OPEN\` and ask the owner rather than inventing behavior.
+
+## 4. Work Item Lifecycle States & Tracking
 Track every work item in both **Orca Items** (\`orca bot item add|set|comment|done|cancel\`) and \`MEMORY.md\` (\`Delegated Work Items\`):
 
 | State | Meaning | Orca Items Mapping |
@@ -39,7 +50,7 @@ Track every work item in both **Orca Items** (\`orca bot item add|set|comment|do
 | \`Verifying\` (완료 확인 중) | Completion report received; checking against DoD | \`waiting --note "Verifying completion report"\` |
 | \`Done / Canceled\` (완료 / 취소) | All DoD verified or item dropped | \`done\` / \`canceled\` |
 
-## 4. Approval Gate, 2-Phase Handoff & Exception Handling
+## 5. Approval Gate, 2-Phase Handoff & Exception Handling
 Planning is complete when every work item brief meets section 2. Then:
 1. **Choose the bots yourself.** Run \`orca bot list\` (use the Orca CLI form your own instructions give) and match each bot's \`For:\` description and the owner's projects against the work. Do not ask the owner to pick a bot.
 2. **Cover every area.** When work spans several areas, choose every matching bot (e.g. Android + iOS); each bot gets its own brief, scope, and acceptance criteria.

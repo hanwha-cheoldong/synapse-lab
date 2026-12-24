@@ -44,6 +44,8 @@ export const BOT_FAILURE_COPY = {
   toolCredentialsRaced: 'The CoBot’s tool credentials changed in another Synapse Lab. Try again.',
   toolSourceManaged: 'Synapse Lab manages this tool. Change it where you set it up.',
   toolValuesUnmoved: 'A tool still holds its saved values. Reopen the CoBot’s tools to move them.',
+  toolKeyringUnavailable:
+    'The system keyring is unavailable, so environment variables and header values can’t be saved here. Make the keyring available and try again.',
   googleAccountsChanged:
     'Its Google accounts changed since you opened them. Check them and save again.',
   toolCodexCheckFailed:
@@ -91,10 +93,11 @@ export const BOT_FAILURE_COPY = {
     "CoBots on another computer's WSL host can only be in a group with CoBots on that same host.",
   groupMentionAmbiguous: 'Correct the ambiguous CoBot mention before sending.',
   groupMentionUnavailable: 'Correct the unavailable or ambiguous CoBot mention before sending.',
-  groupReplierNotMember: 'Choose a current room member in Room replies.',
+  groupReplierNotMember: 'Choose a room member under Replies: first.',
   groupMailNeverStarted: 'This mail never started a turn.',
   groupRemoteUnreachable: "Couldn't reach {{host}}. {{detail}}",
   groupRemoteUnreachableRetry: "Couldn't reach {{host}}. {{detail}} Post again to retry.",
+  groupRemoteCompact: "{{name}} runs on {{host}}, so it can't be compacted from here.",
   attachmentUnreadable: "{{name}} can't be read.",
   attachmentTooLarge: '{{name}} is over {{maxMb}} MB.',
   attachmentUploading: '{{name}} is still uploading.',

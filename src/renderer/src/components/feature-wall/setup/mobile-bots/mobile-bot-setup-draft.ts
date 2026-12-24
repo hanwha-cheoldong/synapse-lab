@@ -1,19 +1,21 @@
 // What the owner has ticked and named in the step but not confirmed yet.
 import {
   findMobileBot,
-  MOBILE_BOT_KINDS,
+  isTakenByTemplate,
+  savedBotSelection,
+  SETUP_BOT_KINDS,
   mobileBotTemplateKind,
   singleKindDesignations,
   type ListedMobileBot,
   type MobileBotDesignations,
-  type MobileBotKind,
-  type MobileBotSetup
+  type MobileBotSetup,
+  type SetupBotKind
 } from '../../../../../../shared/bots/mobile-bot-setup'
 import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 
 export type MobileBotDraft = {
   hostId: ExecutionHostId
-  kinds: readonly MobileBotKind[]
+  kinds: readonly SetupBotKind[]
   designations: MobileBotDesignations
 }
 
@@ -22,7 +24,7 @@ export function savedMobileBotDraft(
   setup: MobileBotSetup | null,
   hostId: ExecutionHostId
 ): MobileBotDraft {
-  const selection = setup?.selection
+  const selection = savedBotSelection(setup)
   return {
     hostId,
     kinds: selection?.hostId === hostId ? selection.kinds : [],
@@ -32,12 +34,12 @@ export function savedMobileBotDraft(
 
 export function toggledMobileBotKind(
   draft: MobileBotDraft,
-  kind: MobileBotKind,
+  kind: SetupBotKind,
   checked: boolean
 ): MobileBotDraft {
   return {
     ...draft,
-    kinds: MOBILE_BOT_KINDS.filter((entry) =>
+    kinds: SETUP_BOT_KINDS.filter((entry) =>
       entry === kind ? checked : draft.kinds.includes(entry)
     )
   }
@@ -46,11 +48,11 @@ export function toggledMobileBotKind(
 /** Names `botId` for `kind` (or none). A bot covers one kind, so an unticked kind gives up its name for it. */
 export function withChosenMobileBot(
   draft: MobileBotDraft,
-  kind: MobileBotKind,
+  kind: SetupBotKind,
   botId: string | undefined
 ): MobileBotDraft {
   const designations: MobileBotDesignations = { ...draft.designations, [kind]: botId }
-  for (const other of MOBILE_BOT_KINDS) {
+  for (const other of SETUP_BOT_KINDS) {
     if (botId && other !== kind && designations[other] === botId) {
       delete designations[other]
     }
@@ -59,16 +61,16 @@ export function withChosenMobileBot(
 }
 
 /** Why a bot can't be named for a kind: the other kind it already covers, and how. */
-export type MobileBotUnavailable = { reason: 'template' | 'chosen'; kind: MobileBotKind }
+export type MobileBotUnavailable = { reason: 'template' | 'chosen'; kind: SetupBotKind }
 
 export function unavailableMobileBots(
   draft: MobileBotDraft,
-  kind: MobileBotKind,
+  kind: SetupBotKind,
   bots: readonly ListedMobileBot[]
 ): ReadonlyMap<string, MobileBotUnavailable> {
   const unavailable = new Map<string, MobileBotUnavailable>()
   const named = singleKindDesignations(draft.kinds, bots, draft.designations)
-  for (const other of MOBILE_BOT_KINDS) {
+  for (const other of SETUP_BOT_KINDS) {
     const id = other === kind ? undefined : named[other]
     if (id) {
       unavailable.set(id, { reason: 'chosen', kind: other })
@@ -76,7 +78,7 @@ export function unavailableMobileBots(
   }
   for (const bot of bots) {
     const own = mobileBotTemplateKind(bot)
-    if (own && own !== kind) {
+    if (own && isTakenByTemplate(own, kind, draft.kinds)) {
       unavailable.set(bot.id, { reason: 'template', kind: own })
     }
   }
@@ -88,10 +90,10 @@ export function unavailableMobileBots(
 export function mobileBotDraftPlan(
   draft: MobileBotDraft,
   bots: readonly ListedMobileBot[]
-): { designations: MobileBotDesignations; toCreate: MobileBotKind[] } {
+): { designations: MobileBotDesignations; toCreate: SetupBotKind[] } {
   const named = singleKindDesignations(draft.kinds, bots, draft.designations)
   const designations: MobileBotDesignations = {}
-  const toCreate: MobileBotKind[] = []
+  const toCreate: SetupBotKind[] = []
   for (const kind of draft.kinds) {
     const match = findMobileBot(kind, bots, named[kind])
     if (match?.source === 'designated') {

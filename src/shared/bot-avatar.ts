@@ -29,7 +29,9 @@ export const BOT_MASCOT_IDS = [
   'APL',
   'MWB',
   'PLN',
-  'ELC'
+  'ELC',
+  'SRV',
+  'UXD'
 ] as const
 
 export type BotMascotId = (typeof BOT_MASCOT_IDS)[number]
@@ -42,8 +44,13 @@ export const PICKABLE_BOT_MASCOT_IDS = BOT_MASCOT_IDS.filter(
   (id) => !RETIRED_BOT_MASCOT_IDS.includes(id)
 )
 
-// A host without `bots.mascots.v2` refuses these ids, so it is sent each one's stand-in.
-const OLDER_HOST_MASCOTS: Partial<Record<BotMascotId, BotMascotId>> = { PLN: 'O1', ELC: 'T1' }
+// A host without `bots.mascots.v3` refuses these ids, so it is sent each one's stand-in.
+const OLDER_HOST_MASCOTS: Partial<Record<BotMascotId, BotMascotId>> = {
+  PLN: 'O1',
+  ELC: 'T1',
+  SRV: 'T1',
+  UXD: 'D1'
+}
 
 /** What a picker offers for a bot on a host; an unknown capability is passed as false. */
 export function pickableBotMascotIds(hostTakesNewMascots: boolean): readonly BotMascotId[] {

@@ -10,6 +10,10 @@ const {
 const { execFileSync } = require('node:child_process')
 const { join, resolve } = require('node:path')
 const {
+  WSL_BROWSER_NETWORK_RELAY_BUNDLE_NAME,
+  WSL_BROWSER_NETWORK_RELAY_VERSION_FILE
+} = require('../src/shared/browser/network/tunnels/wsl-browser-network-relay-contract.ts')
+const {
   MACOS_FOLDER_USAGE_DESCRIPTIONS,
   applyMacHelperFolderUsageDescriptions
 } = require('./scripts/desktop-distribution/macos/macos-folder-usage-descriptions.cjs')
@@ -88,6 +92,7 @@ const {
 } = require('./bundled-ripgrep-resources.cjs')
 const {
   BUNDLED_BUN_AOT_MAC_SIGN_IGNORE,
+  bunAotSqliteLibraryPath,
   assertBundledBunAotRuntimeReady,
   stageBundledBunAotRuntime,
   verifyBundledBunAotRuntimeSmoke
@@ -223,10 +228,11 @@ const nativeChatVisualsResource = {
   from: 'resources/native-chat-visuals',
   to: 'native-chat-visuals'
 }
-// SSH deploy resolves process.resourcesPath/relay; extraResources keeps bundles on real disk.
-const relayExtraResource = {
-  from: 'out/relay',
-  to: 'relay'
+// SSH hosts share the browser relay. Only Windows launches the other WSL helpers.
+const browserRelayResource = {
+  from: 'out/relay/wsl',
+  to: 'relay/wsl',
+  filter: [WSL_BROWSER_NETWORK_RELAY_BUNDLE_NAME, WSL_BROWSER_NETWORK_RELAY_VERSION_FILE]
 }
 // Bootstrap verifies/publishes immutable plugin bytes from ordinary directories.
 const bundledPluginResources = {
@@ -276,7 +282,6 @@ const commonExtraResources = [
     to: 'bin',
     filter: ['journal-file-lock', 'journal-file-lock.exe']
   },
-  relayExtraResource,
   orcadTemplateExtraResource,
   orcadTemplateNodeModulesExtraResource,
   ...bundledRipgrepExtraResources,
@@ -385,6 +390,7 @@ module.exports = {
     // Repo inputs already bundled/copied through extraResources would bloat app.asar.
     '!src{,/**/*}',
     '!out/desktop-bun-aot{,/**/*}',
+    '!out/desktop-bun-aot-core{,/**/*}',
     '!out/orcad{,/**/*}',
     // Never in app.asar: the template ships via orcadTemplateExtraResource; prebuilds are build inputs.
     '!out/orcad-*{,/**/*}',
@@ -574,6 +580,16 @@ module.exports = {
           )
         }
       ),
+      ...(context.electronPlatformName === 'darwin'
+        ? [
+            import('./scripts/native-build/macos/build-process-query-macos.mjs').then(
+              ({ buildProcessQueryMacos }) => {
+                const arch = normalizeElectronArchitecture(context.arch)
+                buildProcessQueryMacos({ target: `darwin-${arch}` })
+              }
+            )
+          ]
+        : []),
       ...(context.electronPlatformName !== 'win32'
         ? [
             import('./scripts/native-build/build-worktree-cow-clone.mjs').then(
@@ -757,6 +773,11 @@ module.exports = {
     const canExecuteTargetArch = context.arch === hostArchEnum || context.arch === 4
     if (context.electronPlatformName === 'darwin' && bundledBunAotPath) {
       await signMacStandaloneHelper(
+        bunAotSqliteLibraryPath(bundledBunAotPath),
+        'bun aot SQLite library',
+        context.packager
+      )
+      await signMacStandaloneHelper(
         bundledBunAotPath,
         'bun aot runtime',
         context.packager,
@@ -829,6 +850,7 @@ module.exports = {
     }
     const { signedDarwinRipgrep } = await finalizePackagedOrcadTemplate(resourcesDir, {
       platform: context.electronPlatformName,
+      version: context.packager.appInfo.version,
       signMacBinary: (path) =>
         signMacStandaloneHelper(
           path,
@@ -880,16 +902,16 @@ module.exports = {
         join(resourcesDir, 'Synapse Lab Computer Use.app'),
         context.packager
       )
-      const menuBarApp = join(resourcesDir, 'Orca Menu Bar.app')
+      const menuBarApp = join(resourcesDir, 'Synapse Lab Menu Bar.app')
       if (!existsSync(join(menuBarApp, 'Contents', 'MacOS', 'orca-menu-bar'))) {
-        throw new Error('Missing Orca Menu Bar helper app')
+        throw new Error('Missing Synapse Lab Menu Bar helper app')
       }
       await signMacStandaloneHelper(
         join(menuBarApp, 'Contents', 'MacOS', 'orca-menu-bar'),
         'orca-menu-bar',
         context.packager
       )
-      await signMacStandaloneHelper(menuBarApp, 'Orca Menu Bar app', context.packager)
+      await signMacStandaloneHelper(menuBarApp, 'Synapse Lab Menu Bar app', context.packager)
       await signMacStandaloneHelper(
         join(resourcesDir, '..', 'MacOS', 'orca-notification-status'),
         'orca-notification-status',
@@ -913,6 +935,11 @@ module.exports = {
       await signMacStandaloneHelper(
         finalizePackagedProviderExec(resourcesDir, 'darwin'),
         'orca-provider-exec',
+        context.packager
+      )
+      await signMacStandaloneHelper(
+        join(resourcesDir, '..', 'MacOS', 'orca-process-query'),
+        'orca-process-query',
         context.packager
       )
       await packageMacTerminalHost(join(resourcesDir, '..', '..'), context)
@@ -961,6 +988,7 @@ module.exports = {
   },
   win: {
     executableName: 'Synapse Lab',
+    icon: 'resources/build/icon.ico',
     // SignPath signs Windows installers after packaging, so set release publisherName explicitly.
     // Unsigned dev channels omit it or updater signature checks reject dev updates and return to stable.
     // Sign hook signs nothing: it relays transient NSIS uninstaller files to CI SignPath; unset relay env leaves local/dev builds inert.
@@ -971,6 +999,7 @@ module.exports = {
     ...(isWinDevChannel ? { verifyUpdateCodeSignature: false } : {}),
     extraResources: [
       ...commonExtraResources,
+      { from: 'out/relay', to: 'relay' },
       ...createPlatformRustHelperResources('win32'),
       ...windowsRuntimeResources,
       {
@@ -1007,6 +1036,9 @@ module.exports = {
     shortcutName: '${productName}',
     uninstallDisplayName: '${productName}',
     createDesktopShortcut: 'always',
+    installerIcon: 'resources/build/icon.ico',
+    uninstallerIcon: 'resources/build/icon.ico',
+    installerHeaderIcon: 'resources/build/icon.ico',
     // One NSIS include hosts update-guarded daemon cleanup and additive markdown Open With registration.
     // Avoid fileAssociations: it would steal default .md ownership; see the include’s header.
     include: resolve(__dirname, 'nsis', 'orca-installer-hooks.nsh')
@@ -1045,10 +1077,10 @@ module.exports = {
       // afterPack signs it before the orcad template hashes it.
       '/Contents/Resources/agent-browser-darwin-[^/]+$',
       // afterPack signs this permission-free nested app before sealing the outer bundle.
-      '/Contents/Resources/Orca Menu Bar\\.app(?:/|$)',
+      '/Contents/Resources/Synapse Lab Menu Bar\\.app(?:/|$)',
       // afterPack signs these with their own entitlements; osx-sign would replace them with entitlementsInherit (#27320).
-      '/Contents/Resources/Orca Computer Use\\.app(?:/|$)',
-      '/Contents/MacOS/orca-(notification-status|keyboard-layout|process-footprint|socket-owner|provider-exec)$',
+      '/Contents/Resources/Synapse Lab Computer Use\\.app(?:/|$)',
+      '/Contents/MacOS/orca-(notification-status|keyboard-layout|process-footprint|socket-owner|provider-exec|process-query)$',
       ...macTerminalHostSignIgnore
     ],
     extendInfo: macUsageDescriptions,
@@ -1058,6 +1090,7 @@ module.exports = {
     notarize: isMacRelease,
     extraResources: [
       ...commonExtraResources,
+      browserRelayResource,
       worktreeCowCloneExtraResource,
       ...createPlatformRustHelperResources('darwin'),
       ...createPackagedRuntimeNodeModuleResources('darwin'),
@@ -1074,8 +1107,8 @@ module.exports = {
         to: 'Synapse Lab Computer Use.app'
       },
       {
-        from: 'native/menu-bar-macos/.build/release/Orca Menu Bar.app',
-        to: 'Orca Menu Bar.app'
+        from: 'native/menu-bar-macos/.build/release/Synapse Lab Menu Bar.app',
+        to: 'Synapse Lab Menu Bar.app'
       },
       featureWallResources
     ],
@@ -1101,6 +1134,10 @@ module.exports = {
       {
         from: 'native/provider-exec/.build/darwin-${arch}/orca-provider-exec',
         to: 'MacOS/orca-provider-exec'
+      },
+      {
+        from: 'native/process-query-macos/.build/darwin-${arch}/orca-process-query',
+        to: 'MacOS/orca-process-query'
       }
     ],
     target: [
@@ -1141,6 +1178,7 @@ module.exports = {
     },
     extraResources: [
       ...commonExtraResources,
+      browserRelayResource,
       worktreeCowCloneExtraResource,
       ...createPlatformRustHelperResources('linux'),
       ...createPackagedRuntimeNodeModuleResources('linux'),
@@ -1328,8 +1366,8 @@ async function packageMacTerminalHost(appPath, context) {
     iconPath: resolve(__dirname, '../resources/build/icon.icns'),
     entitlementsPath: resolve(__dirname, '../resources/build/entitlements.mac.plist'),
     usageDescriptions: macUsageDescriptions,
-    signCode: (path, { entitlements }) =>
-      signMacStandaloneHelper(path, 'terminal host', context.packager, entitlements)
+    signCode: (path, { entitlements, identifier }) =>
+      signMacStandaloneHelper(path, 'terminal host', context.packager, entitlements, identifier)
   })
   // Only a slice this host can execute must serve a PTY; cross-arch slices skip execution in hosted CI.
   const isCrossArch = arch !== process.arch
@@ -1346,7 +1384,7 @@ async function packageMacTerminalHost(appPath, context) {
   })
 }
 
-async function signMacStandaloneHelper(helperPath, helperName, packager, entitlements) {
+async function signMacStandaloneHelper(helperPath, helperName, packager, entitlements, identifier) {
   if (!existsSync(helperPath)) {
     if (isMacRelease) {
       throw new Error(`Missing ${helperName} helper at ${helperPath}`)
@@ -1371,6 +1409,9 @@ async function signMacStandaloneHelper(helperPath, helperName, packager, entitle
   }
   if (entitlements) {
     args.push('--entitlements', entitlements)
+  }
+  if (identifier) {
+    args.push('--identifier', identifier)
   }
   args.push(helperPath)
   execFileSync('codesign', args, { stdio: 'inherit' })

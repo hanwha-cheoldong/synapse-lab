@@ -7,6 +7,10 @@ import { getGitPaneSearchEntries } from './git-search'
 import { BranchPrefixFeedback } from './BranchPrefixFeedback'
 import { previewGeneratedBranch } from '@/components/new-workspace/composer/generated-branch-preview'
 import type { SettingsHostScope } from '../host-scope/settings-host-scope'
+import { getRendererAppPlatform } from '@/app-shell/platform/renderer-app-platform'
+import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
+import { runtimeTargetEnvironmentId } from '@/runtime/rpc/targets/runtime-client-target'
+import { useRuntimeHostStatusSelector } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import {
   getHostSettingUnsupportedNote,
   getHostSettingUpdateFailedMessage,
@@ -45,7 +49,8 @@ export function BranchPrefixSetting({
     hostScope.available && strategy.setting.state === 'ready' && custom.setting.state === 'ready'
   const unsupported =
     strategy.setting.state === 'unsupported' || custom.setting.state === 'unsupported'
-  const onServer = hostScope.target.kind === 'environment'
+  const environmentId = runtimeTargetEnvironmentId(hostScope.target)
+  const onServer = environmentId !== null
 
   // Local drafts preserve caret/fast typing through async writes; adopt external reloads but ignore delayed echoes of our own edits.
   const [customPrefixDraft, setCustomPrefixDraft] = useState(savedCustom)
@@ -70,6 +75,12 @@ export function BranchPrefixSetting({
           customPrefix: inputValue,
           gitUsername: inputValue || undefined
         })
+  const remoteHostPlatform = useRuntimeHostStatusSelector(
+    hostScope.available ? environmentId : null,
+    (entry) => entry?.status?.hostPlatform ?? null
+  )
+  const localHostPlatform = isWebClientLocation() ? null : getRendererAppPlatform()
+  const hostPlatform = onServer ? remoteHostPlatform : localHostPlatform
 
   return (
     <SearchableSetting
@@ -139,7 +150,7 @@ export function BranchPrefixSetting({
           readOnly={usesGitUsername || !ready}
         />
       )}
-      {showInput && <BranchPrefixFeedback rawPrefix={inputValue} />}
+      {showInput && <BranchPrefixFeedback rawPrefix={inputValue} hostPlatform={hostPlatform} />}
       {example && example.kind !== 'invalid-prefix' ? (
         <p className="text-xs text-muted-foreground">
           {t('components.settings.git.generatedBranchExample', 'Example branch for issue 98')}:{' '}

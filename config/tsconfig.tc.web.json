@@ -146,6 +146,7 @@
     "../src/main/runtime/window-ownership/window-view-save-fence.ts",
     "../src/main/runtime/window-ownership/window-view-session-read-projection.ts",
     "../src/main/runtime/window-ownership/window-view-session-scoped-read.ts",
+    "../src/main/runtime/window-ownership/window-view-shared-split.ts",
     "../src/main/runtime/window-ownership/window-view-split-fence.ts",
     "../src/main/runtime/window-ownership/window-view-unhydrated-preserve.ts",
     "../src/main/persistence/runtime-authored-workspace-session-fields.ts",
@@ -162,7 +163,13 @@
     "../src/main/window/activation/focus-existing-window.ts",
     "../src/main/window/activation/foreground-activation-policy.ts",
     "../src/main/window/activation/macos-app-activation.ts",
-    "../src/main/window/main-window/pending-tray-close.ts"
+    "../src/main/window/main-window/pending-tray-close.ts",
+    "../src/main/bots/bot-template-android-files.ts",
+    "../src/main/bots/bot-template-ios-files.ts",
+    "../src/main/bots/bot-template-mobile-web-files.ts",
+    "../src/main/bots/bot-template-product-planning-files.ts",
+    "../src/main/bots/bot-template-server-files.ts",
+    "../src/main/bots/bot-template-soul-extras.ts"
   ],
   "compilerOptions": {
     "paths": {

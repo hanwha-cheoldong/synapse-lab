@@ -394,9 +394,22 @@
     }
   },
   "chat": {
+    "turnEffects": {
+      "automationUpdated": "{{name}} 업데이트됨",
+      "automationCreated": "{{name}} 생성됨",
+      "title": "변경 내용",
+      "remembered_other": "정보 {{count}}개 기억함",
+      "remembered_one": "{{count}}개 기억함"
+    },
+    "card": {
+      "savedForLater": "{{what}} · 나중에 볼 수 있도록 저장됨",
+      "moreOptions": "추가 옵션",
+      "notNow": "나중에"
+    },
     "botContext": {
-      "memory": "이 채팅 밖에서 편집된 메모리",
-      "soul": "업데이트된 소울 적용됨"
+      "soulUpdated": "소울 업데이트됨",
+      "bothUpdated": "소울과 메모리 업데이트됨",
+      "memoryUpdated": "메모리 업데이트됨"
     },
     "tidyUp": {
       "tidiedMemory": "메모리 정리됨",
@@ -404,6 +417,14 @@
       "changes_other": "변경 {{count}}개"
     },
     "botCards": {
+      "step": {
+        "asks": "내 차례",
+        "done": "완료",
+        "current": "진행 중",
+        "stopped": "일시 중지됨",
+        "failed": "실패",
+        "todo": "시작 전"
+      },
       "request": {
         "notSentTo": "전달되지 않은 대상",
         "asked": "질문 대상",
@@ -414,7 +435,9 @@
         "pairedComputer": "페어링된 컴퓨터",
         "notConnected": "연결되지 않았음",
         "declined": "거절됨",
-        "waitingOn": "{{computer}}에서 승인 대기 중"
+        "waitingOn": "{{computer}}에서 승인 대기 중",
+        "couldNotReach": "{{name}}에 연결하지 못했습니다",
+        "waiting": "답변 대기 중"
       },
       "offer": {
         "unknownAgent": "{{bot}}의 에이전트를 인식할 수 없습니다. “편집”에서 선택하세요.",
@@ -490,64 +513,37 @@
         "openMemory": "메모리 열기"
       },
       "google": {
-        "ended": "이 Google 설정은 종료되었습니다.",
         "receipt": {
-          "change": "변경",
-          "dismissed": "✓ 나중에 설정",
-          "imported": "✓ 팀의 파일을 추가함",
-          "chose": "✓ {{what}} 선택함",
-          "signedInAs": "✓ {{email}}(으)로 로그인함",
-          "signedIn": "✓ 로그인함",
-          "done": "✓ 완료",
-          "takeOver": "✓ 여기서부터 {{bot}}이(가) 맡습니다",
-          "stopped": "설정 중지됨"
+          "change": "변경"
         },
-        "heading": "Google 연결",
         "path": {
           "title": "어떻게 설정할까요?",
-          "why": "내 Google 앱을 직접 만들기 때문에 로그인 정보가 내 컴퓨터에 남습니다.",
           "doIt": "대신 해 주기",
           "guideHere": "여기서 안내받기",
           "guideBrowser": "브라우저에서 안내받기",
           "doItNote": "{{bot}}이(가) 대신 클릭합니다",
-          "guideHereNote": "Synapse Lab에서 직접 클릭합니다",
-          "guideBrowserNote": "브라우저에서 직접 클릭합니다"
+          "stays": "로그인 정보는 내 컴퓨터에만 남습니다.",
+          "guideHereHow": "Synapse Lab에서 직접 클릭",
+          "guideBrowserHow": "여기 안내를 보며 한 단계씩 직접 클릭"
         },
-        "notNow": "나중에",
         "progress": {
           "heading": "Google 설정 중",
-          "done": "완료",
-          "waiting": "내 차례",
-          "working": "작업 중",
-          "stopped": "중지됨",
-          "doneCount": "{{count}}단계 완료",
-          "more": "+ {{count}}단계 더"
-        },
-        "account": {
-          "title": "어떤 Google 계정을 사용할까요?",
-          "personal": "개인 계정",
-          "work": "직장 계정",
-          "note": "모든 Google Cloud 페이지가 선택한 계정으로 열립니다."
-        },
-        "services": {
-          "title": "어떤 Google 서비스를 사용할까요?",
-          "note": "어느 것을 골라도 이름으로 사람을 찾을 수 있습니다. 나중에 더 추가할 수 있습니다."
+          "waiting": "내 차례"
         },
         "continue": "계속",
         "connect": {
-          "titleAccount": "로그인하여 {{email}} 연결",
-          "title": "로그인하여 연결",
-          "onComputer": "컴퓨터의 Synapse Lab에서 Google에 로그인하세요.",
-          "signIn": "Google에 로그인"
+          "signIn": "Google에 로그인",
+          "inOrca": "컴퓨터의 Synapse Lab에서",
+          "whichAccount": "{{bot}}이(가) 어떤 계정을 사용할까요?",
+          "signedInAs": "{{email}}(으)로 로그인했습니다.",
+          "orOnComputer": "{{email}}을(를) 사용하려면 컴퓨터에서 로그인하세요.",
+          "finish": "로그인해서 마무리"
         },
-        "movedDown": "아래에서 이어집니다.",
         "connected": {
-          "heading": "Google 연결됨",
-          "canUse": "{{bot}}이(가) {{services}}을(를) 사용할 수 있습니다."
+          "heading": "Google 연결됨"
         },
         "copied": "복사했습니다. Google 관리자에게 보내세요.",
         "action": {
-          "onComputer": "“{{action}}”은(는) 컴퓨터의 Synapse Lab에서 진행하세요.",
           "makeNewKey": "새 키 만들기",
           "importKey": "키 파일 가져오기",
           "allow": "{{services}} 허용",
@@ -559,14 +555,12 @@
           "copyForAdmin": "관리자에게 보낼 내용 복사",
           "checkAgain": "다시 확인",
           "continue": "계속",
-          "startOver": "처음부터 다시"
+          "startOver": "처음부터 다시",
+          "orOnComputer": "컴퓨터의 Synapse Lab에서 {{action}}"
         },
         "otherAccount": "계정 전환",
         "letMe": "이 단계는 직접 하기",
         "step": {
-          "headingCount": "내 차례 · {{n}}/{{total}}단계",
-          "watching": "페이지 확인 중",
-          "onComputer": "컴퓨터의 Google Cloud에서 진행하세요.",
           "account": "Google에 로그인",
           "project": "프로젝트 만들기",
           "apis": "{{services}} 사용 설정",
@@ -577,14 +571,11 @@
           "connect": "연결 및 확인"
         },
         "done": "완료",
-        "takeOver": "여기서부터 맡기기",
         "choice": {
           "gmail": "Gmail",
           "calendar": "캘린더",
           "files": "드라이브, 문서, 스프레드시트",
-          "gmailDescription": "메일 검색 및 읽기, 초안 작성, 요청할 때 보내기",
-          "calendarDescription": "일정 보기, 만들기, 옮기기",
-          "filesDescription": "파일 찾기, 읽기, 편집"
+          "drive": "Drive"
         },
         "notes": {
           "project": {
@@ -594,15 +585,6 @@
           "apis": {
             "project": "맨 위의 프로젝트가 방금 만든 프로젝트인지 확인하세요.",
             "enable": "<b>다음</b>을 클릭한 뒤 <b>사용 설정</b>을 클릭하세요."
-          },
-          "branding": {
-            "start": "<b>시작하기</b>를 클릭하세요.",
-            "name": "앱 이름에 <b>Synapse Lab</b>를 입력하고 지원 이메일로 내 주소를 선택하세요.",
-            "external": "대상: <b>외부</b>.",
-            "internal": "대상: <b>내부</b>.",
-            "either": "대상: Gmail 계정은 <b>외부</b>, 직장 계정은 <b>내부</b>.",
-            "contact": "연락처 이메일은 내 이메일로 입력하세요.",
-            "agree": "<b>Google API 서비스: 사용자 데이터 정책에 동의합니다</b>를 선택한 뒤 <b>만들기</b>를 클릭하세요."
           },
           "links": {
             "domain": "<b>앱 도메인</b>에 홈페이지 링크와 개인정보처리방침 링크를 붙여넣으세요.",
@@ -617,12 +599,20 @@
             "type": "애플리케이션 유형으로 <b>데스크톱 앱</b>을 고른 뒤 <b>만들기</b>를 클릭하세요.",
             "agent": "<b>AI 기반 에이전트에 이 클라이언트 사용</b>이 보이면 선택하세요.",
             "download": "<b>JSON 다운로드</b>를 클릭하세요. 키는 Synapse Lab이 저장합니다."
+          },
+          "branding": {
+            "begin": "<b>Get started</b> 클릭",
+            "app": "앱 이름 <b>Synapse Lab</b>",
+            "emails": "<b>support</b>와 <b>contact</b>에 내 이메일 입력",
+            "isExternal": "Audience <b>External</b>",
+            "isInternal": "Audience <b>Internal</b>",
+            "isEither": "Audience는 Gmail이면 <b>External</b>, 회사 계정이면 <b>Internal</b>",
+            "accept": "<b>I agree</b>를 체크한 뒤 <b>Create</b>"
           }
         },
         "blocker": {
           "stoppedWhy": "설정이 중지되었습니다: {{reason}}",
           "stopped": "설정이 중지되었습니다.",
-          "paused": "‘{{step}}’ 단계에서 설정이 일시 중지되었습니다. 지금까지 진행한 내용은 저장되어 있습니다.",
           "yourTurn": "내 차례: {{step}}.",
           "noKey": "Synapse Lab에 먼저 앱 키가 있어야 합니다.",
           "keyGone": "이 앱의 키가 더 이상 작동하지 않습니다. Google Cloud에서 삭제되었습니다.",
@@ -632,10 +622,33 @@
           "needsPermission": "거의 다 됐습니다. {{services}}을(를) 허용하세요. Google이 서비스마다 체크박스를 표시하니 모두 선택하세요.",
           "apiOff": "Google Cloud에서 {{services}}이(가) 꺼져 있습니다.",
           "adminBlocked": "회사의 Google 관리자가 {{services}}을(를) 차단했습니다.",
-          "checkFailed": "Synapse Lab이 {{services}}을(를) 확인하지 못했습니다."
+          "checkFailed": "Synapse Lab이 {{services}}을(를) 확인하지 못했습니다.",
+          "pausedHere": "여기에서 일시 중지했습니다. 지금까지의 내용은 저장되었습니다."
         },
-        "ownerStep": "3단계 중 {{step}}단계",
-        "adminRequest": "Google 관리 콘솔(보안 › API 제어 › 서드 파티 앱 액세스 관리)에서 이 Google 앱을 ‘신뢰할 수 있음’으로 설정해 주세요: {{clientId}}"
+        "adminRequest": "Google 관리 콘솔(보안 › API 제어 › 서드 파티 앱 액세스 관리)에서 이 Google 앱을 ‘신뢰할 수 있음’으로 설정해 주세요: {{clientId}}",
+        "fallbackTitle": "Google 설정",
+        "endedCapsule": "Google 설정 종료됨",
+        "changeServices": "{{bot}}이(가) 사용할 항목 변경",
+        "changeAccount": "다른 Google 계정 사용",
+        "connectTitle": "Google 연결",
+        "connectHow": "{{bot}}이(가) Google Cloud에서 대신 설정합니다.",
+        "dontSetUp": "Google 설정 안 함",
+        "account": {
+          "which": "어떤 Google 계정인가요?"
+        },
+        "services": {
+          "canUse": "{{bot}}이(가) 무엇을 사용할 수 있나요?",
+          "changesToo": "선택한 항목은 읽고 변경할 수 있습니다.",
+          "findsNames": "연락처에서 이름도 찾습니다."
+        },
+        "keepChatting": "계속 대화해도 됩니다.",
+        "paused": "Google 설정이 일시 중지됨",
+        "savedSoFar": "지금까지의 내용은 저장되었습니다.",
+        "letBot": "{{bot}}에게 맡기기",
+        "capsule": {
+          "stopped": "Google 설정 중단됨"
+        },
+        "stopSetup": "설정 중단"
       },
       "importDone": {
         "heading": "가져오기 완료",
@@ -730,7 +743,17 @@
         "sampleNote": "실제 실행이 시작됩니다",
         "send": "보내기",
         "copiedReceipt": "✓ URL 복사됨"
-      }
+      },
+      "tool": {
+        "needsSignIn": "{{tool}} 로그인 필요",
+        "signInAgain": "{{tool}}에 다시 로그인",
+        "finishInBrowser": "{{tool}} 로그인을 마저 진행하세요",
+        "finishing": "{{tool}} 로그인 마무리 중…",
+        "cantReach": "{{tool}}에 연결할 수 없음",
+        "unsupported": "{{tool}}은(는) 아직 지원하지 않습니다",
+        "updateNeeded": "{{tool}}을(를) 쓰려면 최신 Synapse Lab이 필요합니다"
+      },
+      "finishOnComputer": "컴퓨터의 Synapse Lab에서 마무리하세요"
     },
     "pairedServerAsk": {
       "title": "{{from}}이(가) 이 컴퓨터의 {{to}}에게 메시지를 보내려고 합니다",
@@ -745,7 +768,10 @@
     },
     "tidyUpOff": {
       "turnedOff_one": "정리가 꺼졌습니다: 최근 정리 {{count}}회가 실패했습니다. {{error}}",
-      "turnedOff_other": "정리가 꺼졌습니다: 최근 정리 {{count}}회가 실패했습니다. {{error}}"
+      "turnedOff_other": "정리가 꺼졌습니다: 최근 정리 {{count}}회가 실패했습니다. {{error}}",
+      "title": "정리가 꺼져 있습니다",
+      "meta_one": "마지막 정리에 실패했습니다",
+      "meta_other": "최근 {{count}}번의 정리에 실패했습니다"
     },
     "ask": {
       "answerPlaceholder": "답변을 입력하세요",
@@ -798,7 +824,8 @@
       "removeFile": "{{name}} 제거",
       "removeImage": "이미지 제거",
       "uploadingFile": "{{name}} 업로드 중",
-      "uploadingImage": "이미지 업로드 중"
+      "uploadingImage": "이미지 업로드 중",
+      "imageNumber": "이미지 #{{number}}"
     },
     "composerPlaceholder": {
       "waitingForTerminal": "터미널 대기 중…"
@@ -806,7 +833,9 @@
     "diffCard": {
       "copyDiff": "차이점 복사",
       "diffGap": "표시되지 않는 줄",
-      "diffTruncated": "변경 일부 생략"
+      "diffTruncated": "변경 일부 생략",
+      "linesAdded": "추가된 줄 수",
+      "linesRemoved": "삭제된 줄 수"
     },
     "hostStatus": {
       "continuedOutside": "이 채팅 밖에서 이어졌습니다.",
@@ -815,7 +844,8 @@
       "antigravityOutdated": "Antigravity CLI가 1.5.15보다 오래된 버전입니다. 이 채팅이 유휴 상태가 되면 백그라운드 하위 에이전트가 중지될 수 있고, 완료된 백그라운드 명령은 다음 메시지를 보낸 후에야 표시될 수 있습니다. \"agy update\"를 실행한 다음 새 채팅을 시작하세요.",
       "antigravityUpdated": "Antigravity CLI가 업데이트되었습니다. 새 버전을 사용하려면 새 채팅을 시작하세요.",
       "historyItemTooLarge": "채팅의 이 부분은 너무 커서 표시할 수 없습니다.",
-      "historyRepaired": "이 채팅 기록의 일부를 불러올 수 없습니다."
+      "historyRepaired": "이 채팅 기록의 일부를 불러올 수 없습니다.",
+      "dshSandboxKept": "이 채팅은 DeepSeek Harness 샌드박스를 켠 상태로 저장되어 명령과 파일 변경이 샌드박스에서 시작됩니다. 전체 액세스에서는 Synapse Lab이 샌드박스 밖 실행 요청을 자동으로 승인합니다. 샌드박스 없이 작업하려면 새 채팅을 시작하세요."
     },
     "message": {
       "copyMessage": "메시지 복사",
@@ -916,6 +946,8 @@
       "unavailable": "시각화를 사용할 수 없습니다"
     },
     "notice": {
+      "configurationWarning": "{{agent}} 설정 경고. 세부 정보 보기.",
+      "deprecationNotice": "{{agent}}: 지원 중단 예정 알림. 세부 정보 보기.",
       "compaction": "컨텍스트가 압축됨",
       "contextCleared": "컨텍스트 지워짐",
       "plan": "계획",
@@ -1049,7 +1081,9 @@
       "waitingFor": "{{host}}에 다시 연결되면 보냅니다",
       "waiting": "데스크톱에 다시 연결되면 보냅니다",
       "behind": "대기 중 — 앞의 메시지를 확인해야 합니다",
-      "closed": "Synapse Lab이 닫히기 전에 보내지 못했습니다"
+      "closed": "Synapse Lab이 닫히기 전에 보내지 못했습니다",
+      "member": "이 메시지는 그룹 채팅에서 보내세요.",
+      "unsent": "전송되지 않음"
     },
     "receipt": {
       "cancelled": "취소됨",
@@ -1178,10 +1212,10 @@
       "empty": "작업 없음",
       "finished": "{{task}} 완료됨",
       "inProgress": "진행 중",
-      "pending": "보류 중",
+      "pending": "대기 중",
       "progress": "작업 {{total}}개 중 {{completed}}개 완료",
       "removed": "{{task}} 삭제됨",
-      "reset": "보류 중으로 표시됨: {{task}}",
+      "reset": "대기 중으로 표시됨: {{task}}",
       "showAll": "전체 작업 목록",
       "started": "{{task}} 시작됨",
       "taskStatus": "{{status}}: {{task}}",
@@ -1293,7 +1327,9 @@
       "temporaryErrorWithHttpStatusRetryingInAttempts": "일시적 오류 · {{duration}} 후 재시도 ({{attempt}}/{{maxAttempts}}) (HTTP {{httpStatus}})",
       "temporaryErrorWithHttpStatusRetryingIn": "일시적 오류 · {{duration}} 후 재시도 (HTTP {{httpStatus}})",
       "temporaryErrorWithHttpStatusRetryingAttempts": "일시적 오류 · 재시도 중 ({{attempt}}/{{maxAttempts}}) (HTTP {{httpStatus}})",
-      "temporaryErrorWithHttpStatusRetrying": "일시적 오류 · 재시도 중 (HTTP {{httpStatus}})"
+      "temporaryErrorWithHttpStatusRetrying": "일시적 오류 · 재시도 중 (HTTP {{httpStatus}})",
+      "retryWithAttemptNumber": "{{label}} (#{{attempt}})",
+      "waitingForYou": "내 응답 대기 중"
     },
     "usageLimit": {
       "reached": "{{agent}}이(가) 사용 한도에 도달했습니다.",
@@ -1315,11 +1351,18 @@
       "metaResets": "{{time}}에 초기화",
       "metaLimitedAccount": "{{account}} · {{time}}",
       "autoContinue": "자동 재개",
-      "autoContinueAt": "{{time}}에 자동 재개",
       "autoContinueFailed": "자동 재개 설정을 변경하지 못했습니다. 다시 시도하세요.",
       "providerAccounts": "{{agent}} 계정",
       "providerAccountsNote": "이 컴퓨터의 모든 {{agent}} 채팅에서 사용하는 계정이 변경됩니다.",
       "accountOutUntil": "한도 소진 · {{time}}부터 사용 가능",
+      "continuesAt": "{{time}}에 재개 예정",
+      "continueAt": "{{time}}에 재개",
+      "continueOnReset": "한도 초기화 시 재개",
+      "sessionReached": "세션 한도 도달",
+      "weeklyReached": "주간 한도 도달",
+      "weeklyModelReached": "모델별 주간 한도 도달",
+      "creditsReached": "추가 사용량 한도 도달",
+      "limitReached": "사용량 한도 도달",
       "accountPercentUsed": "{{value}}% 사용"
     },
     "useImageUpload": {
@@ -1360,7 +1403,9 @@
         "task": "작업 보낸 쪽",
         "update": "업데이트 보낸 쪽",
         "message": "메시지 보낸 쪽",
-        "notSentYet": "아직 전송되지 않음"
+        "notSentYet": "아직 전송되지 않음",
+        "notTakenYet": "아직 가져가지 않음",
+        "namesAndMore": "{{names}} 외 {{count}}명"
       },
       "kind": {
         "started": "시작됨",
@@ -1568,7 +1613,10 @@
     },
     "lookAroundOff": {
       "turnedOff_one": "주변 둘러보기가 꺼졌습니다: 최근 {{count}}회 확인에 실패했습니다. 설정에서 다시 켜세요.",
-      "turnedOff_other": "주변 둘러보기가 꺼졌습니다: 최근 {{count}}회 확인에 실패했습니다. 설정에서 다시 켜세요."
+      "turnedOff_other": "주변 둘러보기가 꺼졌습니다: 최근 {{count}}회 확인에 실패했습니다. 설정에서 다시 켜세요.",
+      "title": "둘러보기가 꺼져 있습니다",
+      "meta_one": "마지막 둘러보기에 실패했습니다",
+      "meta_other": "최근 {{count}}번의 둘러보기에 실패했습니다"
     },
     "sharedHeld": {
       "waiting": "{{owner}}의 컴퓨터 대기 중",
@@ -1714,6 +1762,54 @@
       "waitingOnCommands_other": "명령어 {{count}}개가 끝나기를 기다리는 중",
       "waitingOnTasks_one": "백그라운드 작업 {{count}}개가 끝나기를 기다리는 중",
       "waitingOnTasks_other": "백그라운드 작업 {{count}}개가 끝나기를 기다리는 중"
+    },
+    "question": {
+      "fromChat": "‘{{chat}}’에서 온 질문",
+      "saved": "질문을 ‘항목’에 저장했습니다.",
+      "answer": "답변",
+      "notSent": "답변을 보낼 수 없습니다. 다시 시도하세요.",
+      "movedOn": "이미 답변된 질문입니다.",
+      "typeAnswer": "답변 입력",
+      "answering": "답변 중: {{question}}",
+      "stopAnswering": "답변 중단",
+      "ownWords": "직접 답변 작성하기",
+      "readMore": "탭하여 더 읽기",
+      "wordsOnly": "텍스트로만 답변할 수 있습니다. 채팅에 파일을 보내려면 이 표시줄을 닫으세요.",
+      "noLongerOpen": "더 이상 답변할 필요가 없습니다. 이 표시줄을 닫고 채팅으로 돌아가세요.",
+      "openInItems": "항목에서 열기"
+    },
+    "piGoal": {
+      "label": "목표",
+      "statusLabel": "상태",
+      "objectiveLabel": "목표",
+      "usageLabel": "사용량",
+      "tokenUsage": "{{used}} / {{budget}} 토큰",
+      "status": {
+        "active": "진행 중",
+        "continuation": "계속 진행 중",
+        "paused": "일시 중지됨",
+        "resumed": "재개됨",
+        "cleared": "지워짐",
+        "budgetLimited": "예산 도달",
+        "complete": "달성함"
+      }
+    },
+    "botNotice": {
+      "settings": "설정"
+    },
+    "automation": {
+      "waitingUntil": "{{time}}까지 대기 중",
+      "updated": "업데이트함",
+      "created": "만듦",
+      "ran": "실행함"
+    },
+    "sessionDivider": {
+      "newAgentSession": "새 {{agent}} 세션",
+      "newSession": "새 에이전트 세션",
+      "historyNotCarried": "이전 메시지는 이어지지 않았습니다",
+      "earlierMessages": "이전 메시지",
+      "notCarriedOver": "이어지지 않음",
+      "carriedOver": "이어짐"
     }
   },
   "common": {
@@ -1754,7 +1850,10 @@
     "unknown": "알 수 없음",
     "waitingForHost": "호스트 대기 중…",
     "connectingToHost": "호스트에 연결 중…",
-    "loading": "불러오는 중…"
+    "loading": "불러오는 중…",
+    "listSeparator": ", ",
+    "listAnd": "{{head}} 및 {{last}}",
+    "listOr": "{{head}} 또는 {{last}}"
   },
   "components": {
     "accountsSnapshot": {
@@ -1973,12 +2072,7 @@
     "jiraConnectPrompt": {
       "checkAgain": "다시 확인",
       "connectHint": "Synapse Lab 데스크톱의 설정 → 연동에서 Jira 사이트를 추가한 뒤 다시 확인하세요.",
-      "connectOnDesktop": "데스크톱에서 Jira 연결",
-      "credentialUnreadable": "Jira 인증 정보가 저장되어 있지만 읽을 수 없습니다: {{credentialError}}",
-      "connectTitle": "Jira 계정 연결",
-      "connectMessage": "할당된 Jira 이슈를 작업에서 바로 둘러보고 작업을 시작하세요.",
-      "connect": "Jira 연결",
-      "needsNewerOrca": "Jira를 사용하려면 더 최신 버전이 필요합니다."
+      "credentialUnreadable": "Jira 인증 정보가 저장되어 있지만 읽을 수 없습니다: {{credentialError}}"
     },
     "markdownBlocks": {
       "copyCode": "코드 복사",
@@ -2256,7 +2350,22 @@
       "viewedFile": "{{path}} 확인함"
     },
     "native-chat": {
+      "botRuns": {
+        "today": "오늘",
+        "yesterday": "어제",
+        "didNotFinish": "미완료",
+        "finished": "완료",
+        "runs": "실행 기록",
+        "since": "{{time}}부터 {{count}}회 실행",
+        "all": "전체",
+        "count_other": "{{count}}회 실행",
+        "count_one": "실행 {{count}}개"
+      },
       "botFold": {
+        "ranTimes": "{{count}}회 실행",
+        "didNotFinish": "미완료 {{count}}건",
+        "messages": "메시지 {{count}}개",
+        "since": "{{time}}부터",
         "count": "업데이트 {{count}}개",
         "memoryUpdated": "메모리 업데이트됨",
         "toolAdded": "도구 추가됨",
@@ -2333,7 +2442,10 @@
         "files": "파일"
       },
       "slackMirror": {
-        "retry": "다시 시도",
+        "copyText": "텍스트 복사",
+        "reasonEmpty": "게시할 내용이 없었습니다.",
+        "reasonTooLong": "메시지가 너무 길어 Slack에 게시할 수 없습니다.",
+        "reasonFile": "파일이 너무 커서 Slack에 게시할 수 없습니다.",
         "switch": "이 채팅을 Slack에 게시",
         "delete": "Slack에서 삭제",
         "channel": "{{channel}} 스레드에도 게시",
@@ -2371,6 +2483,8 @@
         "sentAsGoal": "목표로 보냄"
       },
       "connectorAsker": {
+        "captionPlace": "{{place}} 경유",
+        "caption": "{{name}} · {{place}} 경유",
         "directMessage": "{{source}} DM",
         "groupMessage": "{{source}} 그룹 DM",
         "you": "나",
@@ -2381,7 +2495,8 @@
         "noAccess": "접근 권한 없음",
         "earlierMessages_one": "스레드의 이전 메시지 {{count}}개",
         "earlierMessages_other": "스레드의 이전 메시지 {{count}}개",
-        "via": "{{bot}}을(를) 통한 {{name}}"
+        "via": "{{bot}}을(를) 통한 {{name}}",
+        "itemPlace": "{{source}} {{place}}"
       },
       "typedBy": {
         "anotherComputer": "다른 컴퓨터",
@@ -2459,6 +2574,9 @@
         "changes_one": "변경 {{count}}개",
         "changes_other": "변경 {{count}}개",
         "tidiedMemory": "메모리 정리됨"
+      },
+      "usageLimitActions": {
+        "statusUnknown": "초기화 시각을 알 수 없습니다."
       }
     },
     "hostOfflineBanner": {
@@ -2755,7 +2873,12 @@
       "sessionLimit": "이 컴퓨터에서 받아쓰기 중인 기기가 너무 많습니다. 하나가 끝나면 다시 시도하세요.",
       "sessionLost": "받아쓰기 중 컴퓨터와의 연결이 끊어졌습니다. 다시 시도하세요.",
       "updateFailed": "받아쓰기 설정을 업데이트하지 못했습니다.",
-      "connectionTooSlow": "음성 받아쓰기를 사용하기에는 연결이 너무 느립니다. 연결이 개선되면 다시 시도하세요."
+      "connectionTooSlow": "음성 받아쓰기를 사용하기에는 연결이 너무 느립니다. 연결이 개선되면 다시 시도하세요.",
+      "modelInUse": "이 음성 모델이 현재 처리 중입니다. 잠시 후 다시 시도하세요.",
+      "modelNotDownloadable": "이 음성 모델은 다운로드할 수 없습니다.",
+      "modelUnknown": "이 음성 모델은 더 이상 사용할 수 없습니다.",
+      "modelNotDeletable": "이 음성 모델은 삭제할 수 없습니다.",
+      "dictationUnavailable": "지금은 음성 받아쓰기를 사용할 수 없습니다."
     },
     "controls": {
       "start": "받아쓰기",
@@ -2818,6 +2941,7 @@
     "fileExplorerPanel": {
       "backToSession": "세션으로 돌아가기",
       "closeFiles": "파일 닫기",
+      "contentSearchIncomplete": "파일 내용 검색 결과가 일부 누락되었을 수 있습니다.",
       "emptyState": "찾은 파일이 없습니다.",
       "loading": "파일 로드 중…",
       "searching": "검색 중…",
@@ -3021,7 +3145,6 @@
   "home": {
     "bots": {
       "noBotsTitle": "아직 코봇이 없습니다",
-      "seeAll": "모든 코봇 보기",
       "offOneBody": "코봇을 켜려면 {{host}}에서 Synapse Lab을 열고 설정 › 코봇 › 코봇 활성화로 이동하세요.",
       "offServerBody": "코봇을 켜려면 {{desktop}}에서 Synapse Lab을 열고 설정 › 코봇 › {{host}}에서 코봇 활성화로 이동하세요.",
       "offManyTitle": "컴퓨터에서 코봇이 꺼져 있습니다",
@@ -3039,10 +3162,6 @@
       "pairComputer": "컴퓨터를 페어링하면 여기에 해당 컴퓨터의 코봇이 표시됩니다.",
       "needsNewerOrca": "코봇을 사용하려면 더 최신 버전이 필요합니다.",
       "search": "코봇 검색",
-      "filterNeedsYou": "확인 필요 항목만",
-      "filterPaused": "일시 중지됨",
-      "filterPausedLabel": "일시 중지된 코봇 표시",
-      "clearSearchAndFilters": "검색 및 필터 지우기",
       "newGroupOn": "새 그룹을 만들 컴퓨터",
       "new": "새 코봇 또는 그룹",
       "loading": "봇 불러오는 중…",
@@ -3052,7 +3171,10 @@
       "pairTitle": "휴대폰에서 봇 사용하기",
       "firstBody": "템플릿을 선택하거나 봇이 할 일을 설명하세요.",
       "discoveryFailed": "{{host}}의 서버를 불러오지 못했습니다.",
-      "readFailed": "{{host}}의 봇을 불러오지 못했습니다."
+      "readFailed": "{{host}}의 봇을 불러오지 못했습니다.",
+      "invites": "초대",
+      "cantReachMany": "컴퓨터 {{count}}대에 연결할 수 없습니다. 다시 연결되면 코봇이 표시됩니다.",
+      "allBots": "모든 코봇"
     },
     "computers": {
       "pairComputer": "컴퓨터 페어링"
@@ -3130,11 +3252,6 @@
       "addAccountsOnComputer": "컴퓨터의 Synapse Lab에서 설정 → 계정으로 이동해 계정을 추가하세요.",
       "openComputerAccountsHint": "이 컴퓨터의 계정을 엽니다"
     },
-    "activeAgents": {
-      "heading": "활성",
-      "nothingRunning": "실행 중인 항목 없음",
-      "seeAll": "모든 에이전트 보기"
-    },
     "hostCard": {
       "activeCount": "{{count}}개 활성",
       "workspaceCount_one": "워크스페이스 {{count}}개",
@@ -3170,6 +3287,24 @@
       "reorderExplainer": "드래그하여 순서를 변경하세요. 상위 3개가 탭 바에 표시됩니다.",
       "saveFailed": "탭 순서를 저장하지 못했습니다. 이전 순서로 되돌렸습니다.",
       "resetOrder": "초기화"
+    },
+    "feed": {
+      "nothingNeedsYou": "확인이 필요한 항목이 없습니다",
+      "moreInSessions": "세션에 {{count}}개 더",
+      "ask": {
+        "plan": "계획 검토 대기 중",
+        "runProgram": "{{program}} 실행 요청",
+        "runCommand": "명령 실행 요청",
+        "browser": "브라우저 사용 요청",
+        "editFile": "{{file}} 편집 요청",
+        "editFiles": "파일 편집 요청",
+        "readFile": "{{file}} 읽기 요청",
+        "lookThrough": "파일 살펴보기 요청",
+        "webSearch": "웹 검색 요청",
+        "openSite": "{{site}} 열기 요청",
+        "useTool": "{{tool}} 사용 요청"
+      },
+      "moreWaiting": "{{count}}개 더 대기 중"
     }
   },
   "hooks": {
@@ -3263,6 +3398,7 @@
       "serverUpdateAnyway": "그래도 {{server}} 업데이트를 진행할까요?",
       "updateAnyway": "그래도 업데이트",
       "notNow": "나중에",
+      "updateAnywayLegacyChats": "현재 채팅과 터미널은 계속 실행될 수 있습니다. 이 서버는 이전 버전이므로 업데이트 중에 보낸 메시지의 전달이 중단될 수 있습니다. 업데이트가 끝난 후에 다음 메시지를 보내세요.",
       "updateAnywayUncounted": "Orca가 이 호스트의 터미널 수를 확인하지 못했습니다. 이 호스트에서 터미널 데몬이 실행 중이지 않을 때만 업데이트가 진행되며, Synapse Lab 서버가 직접 실행하는 터미널은 종료됩니다.",
       "updateAnywayCounted": "이 호스트에서 터미널이 실행 중입니다. 터미널은 업데이트 중에도 계속 실행되고, Synapse Lab 서버가 다시 시작되면 해당 창이 다시 연결됩니다.",
       "serverUpdatedTo": "{{server}}: {{version}}(으)로 업데이트됨",
@@ -4831,7 +4967,8 @@
     },
     "nativeChatView": {
       "linkedMessageMissing": "해당 메시지를 찾을 수 없습니다.",
-      "loading": "대화 로드 중…"
+      "loading": "대화 로드 중…",
+      "sendInRoom": "그룹 채팅에서 메시지를 보내세요."
     },
     "contentState": {
       "connectingTo": "{{host}}에 연결 중…",
@@ -5848,7 +5985,6 @@
       "view": "보기",
       "showOnRows": "행에 표시",
       "workspace": "워크스페이스",
-      "layout": "레이아웃",
       "groupBy": "그룹화 기준",
       "orderBy": "정렬 순서",
       "title": "필터 및 표시",
@@ -5866,7 +6002,13 @@
       "gitlabInboxUnavailable": "사용할 수 없음",
       "which": "범위",
       "show": "표시",
-      "whichAfterSearch": "범위(변경하려면 검색어를 지우세요)"
+      "boards": "보드",
+      "connect": "소스 연결",
+      "connectSources": "{{sources}} 연결",
+      "jiraSite": "Jira 사이트",
+      "linearTeams": "Linear 팀",
+      "linearWorkspace": "Linear 워크스페이스",
+      "sources": "소스"
     },
     "itemComments": {
       "noComments": "아직 댓글이 없습니다",
@@ -5905,11 +6047,14 @@
       "pullRequestsPlaceholder": "PR 검색",
       "issuesPlaceholder": "이슈 검색",
       "sourcePlaceholder": "{{provider}}에서 검색",
-      "filter": "필터"
+      "filter": "필터",
+      "yourTasksPlaceholder": "내 작업 검색"
     },
     "row": {
       "draft": "초안",
-      "approved": "승인됨"
+      "approved": "승인됨",
+      "needsYou": "확인 필요",
+      "workingIn": "{{project}}에서 작업 중"
     },
     "providerItemList": {
       "results": "결과",
@@ -5918,7 +6063,10 @@
       "yourPullRequests": "내 PR",
       "needsYourReview": "내 리뷰 필요",
       "openIssues": "열린 이슈",
-      "todos": "할 일"
+      "closedIssues": "닫힌 이슈",
+      "closedPullRequests": "닫힌 풀 리퀘스트",
+      "mergedPullRequests": "병합된 풀 리퀘스트",
+      "showMore": "더 보기"
     },
     "itemDetailPage": {
       "checkPassed": "통과",
@@ -6034,7 +6182,8 @@
       "updateGitLabItemFailed": "GitLab 항목을 업데이트하지 못했습니다",
       "updateLinearIssueFailed": "Linear 이슈를 업데이트하지 못했습니다",
       "updateReviewThreadFailed": "리뷰 스레드를 업데이트하지 못했습니다",
-      "updateViewedStateFailed": "읽음 상태를 업데이트하지 못했습니다"
+      "updateViewedStateFailed": "읽음 상태를 업데이트하지 못했습니다",
+      "openWorkspace": "워크스페이스 열기"
     },
     "itemDetailContent": {
       "checks": "체크",
@@ -6105,65 +6254,33 @@
       "changeStatusFrom": "상태 변경(현재: {{status}})"
     },
     "listSurface": {
-      "connectLinearButton": "Linear 연결",
       "needsNewerOrca": "작업을 사용하려면 더 최신 버전이 필요합니다.",
-      "connectLinearMessage": "작업 화면에서 할당받은 Linear 이슈를 바로 살펴보고 작업을 시작하세요.",
-      "connectLinearTitle": "Linear 계정 연결",
       "jiraStatusFailed": "Jira 상태를 읽지 못했습니다."
     },
     "options": {
       "all": "모두",
-      "assignedToMe": "나에게 할당됨",
       "assignee": "담당자",
-      "board": "보드",
-      "boardDescription": "그룹별 열",
       "closedState": "닫힘",
       "completedState": "완료됨",
       "createdState": "내가 만든 이슈",
-      "githubAssignedIssuesDescription": "나에게 할당된 열린 이슈",
-      "githubDescription": "이슈 및 PR",
-      "githubIssuesDescription": "GitHub 이슈",
-      "githubOpenIssuesDescription": "열려 있는 GitHub 이슈",
-      "githubProjectsDescription": "GitHub 프로젝트 보기",
-      "githubPullRequestsDescription": "GitHub PR",
-      "gitlabAllDescription": "모든 GitLab 상태",
-      "gitlabClosedDescription": "닫힌 이슈 및 MR",
-      "gitlabDescription": "이슈 및 MR",
-      "gitlabMergedDescription": "병합된 MR",
-      "gitlabOpenDescription": "열린 이슈 및 MR",
       "identifier": "식별자",
       "issues": "이슈",
-      "jiraDescription": "할당된 이슈 및 보고한 이슈",
       "labels": "라벨",
       "linearAllDescription": "연결된 워크스페이스의 열린 이슈",
       "linearAssignedDescription": "할당받은 이슈",
       "linearCompletedDescription": "최근 완료된 이슈",
       "linearCreatedDescription": "직접 생성한 이슈",
-      "linearDescription": "할당된 이슈 및 팀 이슈",
-      "list": "목록",
-      "listDescription": "이슈를 간결한 행으로 표시",
       "mergedState": "병합됨",
-      "mine": "내 항목",
       "myIssues": "내 이슈",
-      "myPullRequestsDescription": "내가 작성한 PR",
-      "myTodos": "내 할 일",
-      "myTodosDescription": "대기 중인 GitLab 할 일",
-      "needsReview": "리뷰 필요",
       "noGrouping": "그룹화 없음",
-      "openPullRequestsDescription": "열린 PR",
       "openState": "열림",
       "priority": "우선순위",
-      "projectMergeRequests": "프로젝트 MR",
-      "projectMergeRequestsDescription": "저장소별 MR 및 이슈",
-      "projects": "프로젝트",
       "repository": "저장소",
-      "repositorySortDescription": "저장소별로 그룹화한 후 최근 활동순 정렬",
-      "pullRequestsKind": "PR",
-      "reviewRequestsDescription": "나에게 할당된 리뷰 요청",
       "status": "상태",
       "team": "팀",
       "updated": "업데이트됨",
-      "updatedSortDescription": "최근 활동순"
+      "newest": "최신순",
+      "pullRequests": "풀 리퀘스트"
     },
     "pickerProjection": {
       "allRepos": "모든 저장소",
@@ -6179,7 +6296,6 @@
       "sources_one": "소스 {{count}}개",
       "sources_other": "소스 {{count}}개",
       "unsupportedLayout": "모바일에서 지원하지 않는 레이아웃",
-      "updatedSort": "업데이트됨",
       "usesFieldAscending": "{{field}} 오름차순 사용",
       "usesFieldDescending": "{{field}} 내림차순 사용",
       "usesGitHubRankOrder": "GitHub 항목 순서 사용",
@@ -6284,15 +6400,10 @@
       "originSource": "origin · {{slug}}"
     },
     "providerViewProjection": {
-      "all": "모두",
       "allSites": "모든 사이트",
       "allTeams": "모든 팀",
       "allWorkspaces": "모든 워크스페이스",
       "chooseProject": "프로젝트 선택",
-      "default": "기본",
-      "issues": "이슈",
-      "openState": "열림",
-      "projects": "프로젝트",
       "pullRequests": "PR",
       "teams_one": "팀 {{count}}개",
       "teams_other": "팀 {{count}}개",
@@ -6303,9 +6414,6 @@
       "unassigned": "할당되지 않음"
     },
     "screenChrome": {
-      "newGitHubIssue": "새 GitHub 이슈",
-      "newLinearIssue": "새 Linear 이슈",
-      "more": "더 보기",
       "title": "작업"
     },
     "smartSourceModes": {
@@ -6322,14 +6430,13 @@
       "repoRelativeDirectoriesRequired": "루트, 절대 경로, 상위 경로가 아니라 저장소 기준 상대 디렉터리를 사용하세요."
     },
     "taskViewOptions": {
-      "allSubtitle": "선택한 사이트의 미해결 이슈",
-      "assignedSubtitle": "나에게 할당된 미해결 이슈",
-      "doneSubtitle": "최근 해결된 내 이슈",
-      "noGitHubTasks": "GitHub 작업 없음",
-      "noGitLabTasks": "GitLab 작업 없음",
-      "noJiraTasks": "Jira 작업 없음",
       "noLinearTasks": "Linear 작업 없음",
-      "reportedSubtitle": "내가 보고한 미해결 이슈"
+      "noClosedIssues": "닫힌 이슈 없음",
+      "noClosedPullRequests": "닫힌 풀 리퀘스트 없음",
+      "noMergedPullRequests": "병합된 풀 리퀘스트 없음",
+      "noOpenIssues": "열린 이슈 없음",
+      "noOpenPullRequests": "열린 풀 리퀘스트 없음",
+      "nothingForYou": "나에게 할당된 항목 없음"
     },
     "tasksCreateDrawers": {
       "connect": "연결",
@@ -6347,7 +6454,8 @@
       "newIssue": "새 이슈",
       "create": "만들기",
       "fileInRow": "등록 위치",
-      "connectLinear": "Linear 연결"
+      "connectLinear": "Linear 연결",
+      "source": "만들 위치"
     },
     "workspaceAgentSelection": {
       "blankTerminal": "빈 터미널"
@@ -6410,6 +6518,7 @@
       "setupSubtitle": "{{name}}의 워크스페이스를 만들려면 먼저 설정 스크립트 실행 여부를 선택해야 합니다.",
       "setupTitle": "설정 스크립트를 실행하시겠습니까?",
       "skipSetupAndCreate": "설정 없이 만들기",
+      "loadApprovalsFailed": "현재 orca.yaml 승인 상태를 불러오지 못했습니다.",
       "trustFailed": "설정 스크립트 신뢰 설정에 실패했습니다."
     },
     "worktreeCreateRetry": {
@@ -6506,9 +6615,6 @@
       "reopenIssueTitle": "이슈 다시 열기",
       "reopenIssueConfirm": "이슈 #{{number}}을(를) 다시 여시겠습니까?"
     },
-    "jiraFilters": {
-      "reported": "보고됨"
-    },
     "repositories": {
       "count_one": "저장소 {{count}}개",
       "count_other": "저장소 {{count}}개",
@@ -6539,6 +6645,15 @@
       "target": {
         "gitlabTodo": "GitLab 할 일"
       }
+    },
+    "boards": {
+      "githubProjects": "GitHub Projects"
+    },
+    "connectSource": {
+      "gitlabHint": "컴퓨터에 glab을 설치하고 그곳에서 로그인하세요."
+    },
+    "tabs": {
+      "forYou": "나에게"
     }
   },
   "terminal": {
@@ -6641,6 +6756,10 @@
     }
   },
   "worktree": {
+    "serverHostHealth": {
+      "startOnComputer": "컴퓨터에서 시작",
+      "openOnComputer": "컴퓨터에서 열기"
+    },
     "desktopWslHostNotice": {
       "yourComputer": "내 컴퓨터",
       "distroHost": "WSL 배포판 {{distro}}",
@@ -6746,7 +6865,7 @@
       "weekdays": "평일",
       "weekly": "주간",
       "cadence": "반복 주기",
-      "day": "일",
+      "day": "요일",
       "host": "호스트",
       "pending": "대기 중",
       "starting": "시작 중",
@@ -6934,7 +7053,16 @@
       "agentCommandMissing": "자동화 에이전트가 시작되지 않았습니다. 이 호스트에서 해당 명령({{missingCommandLine}})을 실행하지 못했습니다.",
       "agentNoResultWithin6h": "{{agent}}이(가) 6시간 이내에 결과를 보고하지 않았습니다. 다시 실행하기 전에 채팅을 열어 확인하세요.",
       "agentUnconfirmedAfterRestart": "Synapse Lab가 다시 시작된 후 {{agent}}이(가) 이번 실행을 확인하지 못했습니다. 다시 실행하기 전에 해당 워크스페이스를 열어 확인하세요.",
-      "agentStoppedReporting": "{{agent}}이(가) 이번 실행 결과 보고를 중단했습니다. 다시 실행하기 전에 채팅을 열어 확인하세요."
+      "agentStoppedReporting": "{{agent}}이(가) 이번 실행 결과 보고를 중단했습니다. 다시 실행하기 전에 채팅을 열어 확인하세요.",
+      "blocked": {
+        "trustWorkspace": "에이전트가 이 폴더를 신뢰하기를 기다리고 있습니다.",
+        "update": "에이전트가 업데이트 프롬프트에 응답하기를 기다리고 있습니다.",
+        "folder": "에이전트가 어느 폴더에서 작업할지 묻고 있습니다.",
+        "model": "에이전트가 모델을 선택해 달라고 요청하고 있습니다.",
+        "approval": "에이전트가 작업을 승인하기를 기다리고 있습니다.",
+        "signIn": "에이전트가 로그인하기를 기다리고 있습니다.",
+        "prompt": "에이전트가 응답이 필요한 프롬프트에서 멈췄습니다."
+      }
     },
     "botTarget": {
       "fieldLabel": "코봇 또는 프로젝트",
@@ -7112,6 +7240,17 @@
               "expired": {
                 "apiKey": "DeepSeek API 키가 거부되었습니다. 설정에서 교체하세요."
               }
+            },
+            "mistralVibe": {
+              "refresh": {
+                "label": "Vibe를 실행하여 새로고침",
+                "message": "Synapse Lab이 실행 중인 컴퓨터의 터미널에서 vibe를 실행하세요. 시작될 때까지 기다린 다음 사용량을 다시 확인하세요."
+              }
+            },
+            "copilot": {
+              "cached": {
+                "label": "캐시된 사용량"
+              }
             }
           },
           "StatusBar": {
@@ -7244,7 +7383,12 @@
           "antigravityCliTooOld": "Antigravity 사용량을 확인하려면 agy {{minVersion}} 이상이 필요합니다(감지된 버전: {{detectedVersion}}). 상태 표시줄에 할당량을 표시하려면 agy CLI를 업데이트하세요.",
           "antigravityCliVersionUnreadable": "agy CLI 버전을 읽을 수 없어 Antigravity 사용량을 확인할 수 없습니다. agy를 {{minVersion}} 이상으로 업데이트하세요.",
           "antigravityUnifiedSessionCliTooOld": "활성 통합 세션의 Antigravity 사용량을 확인하려면 agy {{minVersion}} 이상이 필요합니다(감지된 버전: {{detectedVersion}}). 정확한 할당량을 표시하려면 `agy update`를 실행하세요.",
-          "zcodeAccountChanged": "새로고침 중에 ZCode Coding Plan 계정이 변경되었습니다"
+          "zcodeAccountChanged": "새로고침 중에 ZCode Coding Plan 계정이 변경되었습니다",
+          "copilotCachedGhSignedOut": "Copilot CLI의 캐시된 사용량을 표시하고 있습니다. 새로 고치려면 `gh auth login`으로 로그인하세요.",
+          "copilotCachedGhMissing": "Copilot CLI의 캐시된 사용량을 표시하고 있습니다. 새로 고치려면 GitHub CLI를 설치하고 로그인하세요.",
+          "copilotCachedGhMismatch": "@{{copilotLogin}}의 Copilot CLI 캐시된 사용량을 표시하고 있습니다. GitHub CLI는 @{{ghLogin}}(으)로 로그인되어 있습니다.",
+          "copilotCachedRefreshFailed": "GitHub CLI가 Copilot CLI의 캐시된 사용량을 새로 고치지 못했습니다.",
+          "copilotCachedWslGhSetup": "WSL({{distro}})의 Copilot CLI 캐시된 사용량을 표시하고 있습니다. 새로 고치려면 Windows GitHub CLI에 @{{login}}(으)로 로그인하세요."
         }
       },
       "codex": {
@@ -7314,7 +7458,7 @@
       "offlineSeenJustNow": "오프라인 · 방금 확인",
       "seenAgo": "{{ago}} 전 확인",
       "seenJustNow": "방금 확인",
-      "clear": "지우기",
+      "clearAll": "모두 지우기",
       "idle": "유휴",
       "results": "결과",
       "needYouCount_one": "{{count}}개 확인 필요",
@@ -7504,7 +7648,8 @@
         "unknownBot": "Synapse Lab Cloud에 아직 이 코봇이 등록되지 않았습니다. 1분 뒤에 다시 시도하세요.",
         "wrongWorkspace": "이 코봇의 Slack 앱은 다른 워크스페이스에 있습니다. 먼저 Slack에서 제거하세요.",
         "notInstalled": "먼저 이 코봇을 Slack에 추가하세요.",
-        "unreachable": "Orca Cloud에 연결할 수 없습니다. 인터넷 연결을 확인하고 다시 시도하세요."
+        "unreachable": "Orca Cloud에 연결할 수 없습니다. 인터넷 연결을 확인하고 다시 시도하세요.",
+        "orcaLimit": "지금은 Synapse Lab이 이 Slack 워크스페이스에 코봇을 더 추가할 수 없습니다. 이 코봇만 연결할 수는 있습니다."
       },
       "setup": {
         "checking": "Slack 확인 중…",
@@ -7519,7 +7664,7 @@
         "readyTitle": "Slack 앱이 준비되었습니다",
         "prepare": "Continue to set up this 코봇’s Slack app, then approve it in Slack.",
         "continue": "설정 계속",
-        "readyDetail": "Slack에서 승인하면 완료됩니다. 워크스페이스에서 새 앱에 관리자 승인이 필요하면, 관리자가 승인한 뒤 {{name}}이(가) 참여합니다.",
+        "readyDetail": "Slack에서 승인하면 완료됩니다. Slack에서 먼저 관리자의 {{name}} 승인을 요구할 수 있습니다. 관리자가 승인하면 여기로 돌아와 다시 승인하세요.",
         "approve": "Slack에서 승인",
         "waiting": "Slack을 기다리는 중…",
         "newLink": "새 링크 받기",
@@ -7586,6 +7731,14 @@
         "whyNeeded": "Synapse Lab에 이 워크스페이스에서 사용할 수 있는 Slack 토큰이 없습니다.",
         "continue": "계속",
         "stopped": "Slack이 {{host}}에서 사용하는 토큰을 더 이상 받지 않습니다."
+      },
+      "orca": {
+        "only": "{{name}}만 연결",
+        "already": "{{workspace}}의 Slack에는 이미 Synapse Lab이 있습니다. Slack에서 허용을 눌러 {{name}}을(를) 추가하세요.",
+        "waitingDetail": "Slack에서 마무리하세요. 관리자가 Synapse Lab을 승인해야 한다면 승인된 후 여기로 돌아오세요.",
+        "continue": "Slack에서 계속",
+        "adding": "{{name}}을(를) Slack에 추가하는 중…",
+        "ownApproval": "Slack에서 {{name}}을(를) 따로 승인해야 합니다."
       }
     },
     "connectors": {
@@ -7596,7 +7749,8 @@
       "backShort": "뒤로",
       "addGitHubAccess": "저장소 또는 조직 추가",
       "addBack": "다시 추가",
-      "addBackNamed": "{{name}} 다시 추가"
+      "addBackNamed": "{{name}} 다시 추가",
+      "manageOn": "{{host}}에서 관리"
     },
     "connector": {
       "titleSeparator": " · ",
@@ -7923,7 +8077,8 @@
       "backToAgent": "에이전트 및 모델로 돌아가기",
       "useChatDefaults": "채팅 기본값 사용",
       "tidyEveryDayLine": "매일 {{time}} 이후",
-      "tidyEveryWeekLine": "7일마다 {{time}} 이후"
+      "tidyEveryWeekLine": "7일마다 {{time}} 이후",
+      "backToChat": "채팅으로 돌아가기"
     },
     "newHomeChat": {
       "action": "새 홈 채팅",
@@ -8563,6 +8718,26 @@
           }
         }
       },
+      "ui-ux-design": {
+        "name": "UI/UX 디자인",
+        "line": "사용자 흐름을 설계하고 승인된 프로젝트 계약에 따라 화면을 검수합니다.",
+        "firstChat": "프로젝트 기획안, 대상 플랫폼과 기존 화면을 공유하면 첫 디자인 계약 초안을 만듭니다.",
+        "watches": "요구사항, 화면 상태와 구현 화면 캡처",
+        "does": "흐름, 시안, 디자인 토큰을 정하고 사용성, 접근성과 시각적 일관성을 검수합니다.",
+        "reports": "설계와 각 검수를 마친 뒤 요청한 기획 봇에",
+        "example1": "빈 결과와 오류 상태를 구분한 목록 시안을 만들었습니다.",
+        "example2": "오류 화면에 다시 시도 버튼이 빠져 수정을 요청했습니다."
+      },
+      "server-dev": {
+        "name": "서버 개발",
+        "line": "Kotlin/Java Spring Boot 서버와 레거시 Java 시스템(MyBatis/iBatis, 전자정부프레임워크), JPA·DB 마이그레이션, Docker/CI/CD, Terraform 인프라 코드, 장애 대응을 구현하고 리뷰합니다.",
+        "firstChat": "Kotlin/Java Spring Boot 또는 레거시 Java 워크스페이스를 지정하거나 작업을 전달하세요. 계획, Spring/JPA/MyBatis 구현, 테스트, 보안 리뷰, Gradle/Maven/Ant 오류 해결, Docker/CI/CD/Terraform 계획, 모니터링, 읽기 전용 장애 조사를 다루며, 운영·파괴적 작업 전에는 반드시 1회성 명시적 승인을 요청합니다.",
+        "watches": "전달한 Spring Boot·레거시 Java 서버 워크스페이스, API/DB 작업, 인프라 계획, 장애 조사, 풀 리퀘스트",
+        "does": "Spring Boot API·JPA 조회를 구현하고, 레거시 MyBatis/iBatis 코드를 기존 방식대로 유지보수하며, 무중단 마이그레이션 계획, 테스트, Gradle/Maven/Ant 빌드 수정, Docker/CI/CD/Terraform 계획, 읽기 전용 장애 조사를 수행합니다.",
+        "reports": "여기, 검증 완료 후와 승인 필요 작업 실행 전",
+        "example1": "N+1 조회와 객체 단위 인가 누락을 찾아 최소 수정안과 회귀 테스트를 제시했습니다.",
+        "example2": "terraform plan과 롤백 포함 무중단(expand-and-contract) 마이그레이션 단계를 보고하고, 적용 전 승인을 기다렸습니다."
+      },
       "exampleReply": "답변 예시"
     },
     "tidyUp": {
@@ -8607,9 +8782,24 @@
     },
     "items": {
       "chat": {
+        "card": {
+          "byYou": "내가 한 작업",
+          "byAnotherAgent": "다른 에이전트가 한 작업",
+          "inChat": "채팅: {{chat}}",
+          "newStatus": "신규 · {{status}}",
+          "forOwner": "{{name}} 대상",
+          "commented": "댓글 추가됨 · {{status}}",
+          "linkedTo": "{{name}} 연결됨 · {{status}}",
+          "linked": "연결됨 · {{status}}",
+          "itemsAdded_other": "항목 {{count}}개 추가됨",
+          "itemsDone_other": "항목 {{count}}개 완료됨",
+          "itemsUpdated_other": "항목 {{count}}개 업데이트됨",
+          "itemsAdded_one": "{{count}}개 항목 추가됨",
+          "itemsDone_one": "{{count}}개 항목 완료됨",
+          "itemsUpdated_one": "{{count}}개 항목 업데이트됨",
+          "stateWith": "{{state}} · {{context}}"
+        },
         "opensInItems": "항목에서 열립니다",
-        "moreItems": "+{{count}}개 더",
-        "commentOn": "댓글 대상",
         "marked": "완료로 표시함: {{items}}",
         "canceled": "취소함: {{items}}",
         "added": "추가함: {{items}}",
@@ -8628,12 +8818,10 @@
         "youMoved": "내가 {{status}}(으)로 이동함: {{items}}",
         "youChanged": "내가 변경함: {{items}}",
         "changes": "{{from}} → {{to}} · 변경 {{count}}회",
-        "chipLabel": "{{title}}, {{status}}",
         "addedAndMoved": "추가하고 {{status}}(으)로 이동함: {{items}}",
         "addedAndAsked": "추가하고 나에게 질문함: {{items}}",
         "addedAndDone": "추가하고 완료로 표시함: {{items}}",
         "addedAndCanceled": "추가하고 취소함: {{items}}",
-        "openChat": "{{chat}} 열기",
         "byChat": {
           "moved": "{{chat}} · {{status}}(으)로 이동함: {{items}}",
           "askedYou": "{{chat}} · 나에게 질문함: {{items}}",
@@ -8867,9 +9055,17 @@
         "heldImagesLimit": "답변은 댓글 하나로 보내지며, 사진은 최대 {{max}}장까지 담을 수 있습니다. 일부를 제거하고 다시 시도하세요.",
         "heldSkillsLimit": "답변은 댓글 하나로 보내지며, 스킬은 최대 {{max}}개까지 담을 수 있습니다. 일부를 제거하고 다시 시도하세요.",
         "heldTextLimit": "답변은 댓글 하나로 보내지며, 최대 {{max}}자까지 담을 수 있습니다. 답변을 줄이고 다시 시도하세요.",
-        "sending": "보내는 중…"
+        "sending": "보내는 중…",
+        "answeredCount": "{{total}}개 중 {{count}}개 답변함"
       },
-      "commentTextLimit": "댓글은 최대 {{max}}자까지 입력할 수 있습니다. 내용을 줄인 후 다시 시도하세요."
+      "commentTextLimit": "댓글은 최대 {{max}}자까지 입력할 수 있습니다. 내용을 줄인 후 다시 시도하세요.",
+      "commentWait": {
+        "working": "이 댓글 처리 중…",
+        "busy": "다른 작업 마무리 중…",
+        "compacting": "채팅 압축 중…",
+        "starting": "시작 중…",
+        "attention": "채팅에서 답변 대기 중"
+      }
     },
     "needs": {
       "permission": "권한 필요",
@@ -8900,6 +9096,9 @@
       "confirmMaySkipApprovals": "먼저 확인하지 않고 작업할 수 있음",
       "confirmApproveOne": "{{person}}님이 코봇의 확인 요청을 승인할 수 있음",
       "confirmApproveMany": "이들이 코봇의 확인 요청을 승인할 수 있음",
+      "confirmApproveOwnerOnly": "나만 bot의 확인 요청을 승인할 수 있음",
+      "confirmApproveOnlyOne": "나와 {{person}}님만 bot의 확인 요청을 승인할 수 있음",
+      "confirmApproveOnlyInvited": "나와 초대된 사람만 bot의 확인 요청을 승인할 수 있음",
       "confirmGoogle": "내 Google 계정 사용",
       "confirmGitHub": "나를 대신해 GitHub에서 댓글 작성 및 푸시",
       "confirmLinear": "나를 대신해 Linear 이슈 업데이트",
@@ -8972,7 +9171,16 @@
       "controlBriefIfAdded": "추가하는 사람은 누구나 여기서 나를 대신해 작업할 수 있습니다.",
       "controlBriefOnHost": "이들은 {{computer}}에서 나를 대신해 작업할 수 있습니다.",
       "controlBriefIfAddedOnHost": "추가하는 사람은 누구나 {{computer}}에서 나를 대신해 작업할 수 있습니다.",
-      "yourComputer": "내 컴퓨터"
+      "yourComputer": "내 컴퓨터",
+      "reachDiscord": "{{name}} 이름으로 Discord에 게시",
+      "reachTelegram": "{{name}} 이름으로 Telegram에 게시",
+      "reachLark": "{{name}} 이름으로 Feishu / Lark에 게시",
+      "titleManyGroups": "그룹 {{count}}개에 {{name}}에 대한 접근 권한을 줄까요?",
+      "titleManyRoles": "역할 {{count}}개에 {{name}}에 대한 접근 권한을 줄까요?",
+      "titleMixed": "{{name}}에 대한 접근 권한을 줄까요?",
+      "confirmRoleScope": "{{server}}에서 {{roles}} 역할이 있는 사람은 나중에 추가되는 사람을 포함해 누구나 {{name}}에게 요청할 수 있습니다.",
+      "confirmGroupScopeOne": "{{groups}} 그룹의 모든 사람이 다이렉트 메시지가 아닌 해당 그룹에서 @{{name}} 멘션으로 요청할 수 있습니다.",
+      "confirmGroupScopeMany": "{{groups}} 그룹의 모든 사람이 다이렉트 메시지가 아닌 해당 그룹들에서 @{{name}} 멘션으로 요청할 수 있습니다."
     },
     "accessDecide": {
       "expired": "이 요청은 이미 응답되었거나 만료되었습니다.",
@@ -9019,6 +9227,7 @@
         "android-verification-loop": "6단계 품질 게이트(빌드, 린트/정적 분석, 테스트/Kover, 보안 스캔, Diff 리뷰, adb 검증).",
         "android-security-webview": "구간/E2EE 암호화, 보안 WebView JS 브리지, 11종 디바이스 API, MDM/MAM, 보안 키패드 및 FCM 푸시.",
         "android-java-legacy": "레거시 Android Java 유지보수, Java-Kotlin 상호운용성, 메모리 누수 수정, JUnit+Mockito 테스트 및 Desugaring.",
+        "android-release-ops": "요청 시에만 읽는 Google Play 출시 전 점검, 버전·서명 확인, 테스트 트랙·단계적 출시 계획, 출시 노트, 크래시/ANR 조사 및 중단·수정 버전 복구 절차.",
         "ios-planner": "4단계 기획 프로세스, Search-First 재사용, Phase별 구현 계획, 테스트 전략 및 리스크 대응.",
         "ios-clean-architecture": "클린 아키텍처 레이어 경계, 순수 Swift Domain, UseCase, 저장소 계층, ObjC 어댑터 및 프로토콜 DI.",
         "ios-swiftui-patterns": "최신 SwiftUI @Observable 상태 관리, @Environment DI, NavigationStack, WKWebView/UIKit 생명주기 및 VoiceOver 접근성.",
@@ -9028,6 +9237,7 @@
         "xcode-build-resolver": "최소 변경 Xcode/SwiftPM 빌드 오류 해결, Bridging Header/Sendable/SPM 수정, 배포 타깃 및 서명 가드레일.",
         "ios-verification-loop": "6단계 품질 게이트(빌드, SwiftLint/포맷, 테스트/커버리지, 보안 스캔, Diff 리뷰, simctl 검증).",
         "ios-security-webview": "구간/E2EE 암호화, 보안 WKWebView JS 브리지, 11종 디바이스 API, MDM/MAM, 보안 키패드 및 APNs 푸시.",
+        "ios-release-ops": "요청 시에만 읽는 App Store 출시 전 점검, 버전·빌드 번호·서명 확인, TestFlight·7일 단계적 출시 계획, 출시 노트, 크래시/멈춤 조사 및 일시 중지·수정 버전 복구 절차.",
         "mobile-web-planner": "4단계 플래닝, Search-First 재사용, [MWB] 계약 인테이크, WebView 브리지 정렬 및 Red Flag 검증.",
         "mobile-web-patterns": "컴포넌트 합성, server/client/URL/form 상태 분리, SWR, AbortController 기반 ECC 프론트엔드 패턴.",
         "mobile-web-design-a11y": "안티템플릿 UI 품질, 100dvh/safe-area 에르고노믹스, ≥44px 터치 타깃, WCAG 2.2 AA, 400% 줌 리플로우.",
@@ -9037,6 +9247,17 @@
         "mobile-web-verification-loop": "6단계 검증 게이트(빌드/번들 예산, 타입체크/린트, 단위·E2E, 보안·브리지 diff, Vitals·a11y, 인수 승인).",
         "mobile-web-webview-bridge": "Android/iOS 통합 JS 브리지 클라이언트(11종 디바이스 API), 오리진 검증, 브라우저 폴백, 크로스코봇 동기화.",
         "mobile-web-performance-pwa": "Core Web Vitals 목표, 번들 예산, 이미지·폰트 로딩, 컴포지터 전용 애니메이션, 안전한 PWA 캐싱 전략.",
+        "mobile-web-deploy-ops": "요청 시에만 읽는 배포 전 점검, 배포·롤백 계획, CI/CD 리뷰, 기준값 기반 배포 후 확인 및 읽기 전용 장애 초기 조사.",
+        "design-harness": "버전이 있는 디자인 계약을 공유하고 플랫폼별 화면 상태를 검수합니다.",
+        "server-planner": "코드 수정 전 Spring Boot 서버 작업, API/DB 계약, 배포 단계, 위험을 계획합니다.",
+        "server-spring-patterns": "Kotlin/Java Spring Boot 계층 구조, REST API 설계, 오류 처리, 검증, 트랜잭션 패턴.",
+        "server-db-jpa": "JPA 조회 성능(N+1, 인덱스), 트랜잭션 관리, 무중단 DB 마이그레이션.",
+        "server-tdd-testing": "JUnit 5, MockK/Mockito, Testcontainers 기반 Spring Boot 단위·슬라이스·통합 테스트.",
+        "server-code-review-security": "인증·인가, 인젝션, 비밀값, JPA/MyBatis, 동시성 중심의 심각도별 Spring 코드 리뷰.",
+        "server-build-resolver": "Gradle·Maven·Ant 빌드, Kotlin/Java 컴파일, 의존성, 정적 분석 오류의 최소 변경 해결.",
+        "server-deploy-infra": "승인 전 계획 보고만 수행하는 Docker, CI/CD, Terraform/IaC 작성.",
+        "server-ops-monitoring": "지표, 구조화 로그, 알림 및 사실과 추정을 구분하는 읽기 전용 장애 조사.",
+        "server-verification-loop": "서버 빌드, 테스트, 정적 분석, 보안 및 SKIPPED 보고를 확인하는 최종 검증.",
         "electron-planner": "저장소 규칙과 일감 계약을 읽고, 실현성 질문을 먼저 보고하며, 플랫폼·원격·모바일·폴더 워크스페이스 영향을 확인합니다.",
         "electron-architecture": "main·preload·renderer 역할과, sender 확인·입력 검증을 거치고 범용 브리지가 없는 IPC 계약.",
         "electron-security": "Electron 보안 체크리스트 20개 항목, 비밀값, 패키징·서명·자동 업데이트 검토 전용 지침.",
@@ -9048,7 +9269,9 @@
         "product-lens": "Validate the why before building: product diagnostic (PRODUCT-BRIEF.md), user journey audit, and ICE prioritization.",
         "prd-authoring": "4-phase gated PRD workflow (FRAME -> GROUND -> DECIDE -> GENERATE) with a 3-platform parity matrix (Android, iOS, Mobile Web).",
         "product-capability": "Translate PRD intent into a 3-platform Capability Contract locking shared WebView bridge, API, deep-link, and policy constraints.",
-        "work-breakdown": "Break foundational specs into [AND]/[IOS]/[MWB] work briefs with dependency ordering and cross-코봇 review synchronization."
+        "work-breakdown": "Break foundational specs into [AND]/[IOS]/[MWB] work briefs with dependency ordering and cross-코봇 review synchronization.",
+        "server-legacy-systems": "레거시 Java 서버의 안전한 변경: 구버전 JDK·Spring XML, 전자정부프레임워크, Struts/JSP, 외부 WAS, Oracle, Maven/Ant, EUC-KR, 단계적 현대화.",
+        "server-mybatis": "MyBatis/iBatis 매퍼 XML, 동적 SQL 안전, 결과 매핑, 프로시저, 대량 쓰기, 트랜잭션, 버전 호환성."
       },
       "androidPlanner": "안드로이드 플래너",
       "androidCleanArchitecture": "클린 아키텍처",
@@ -9060,6 +9283,7 @@
       "androidVerificationLoop": "6단계 검증 루프",
       "androidSecurityWebview": "보안 · WebView · 디바이스 API",
       "androidJavaLegacy": "레거시 Java 유지보수",
+      "androidReleaseOps": "출시·운영 및 크래시 조사",
       "iosPlanner": "iOS 플래너",
       "iosCleanArchitecture": "클린 아키텍처",
       "iosSwiftuiPatterns": "SwiftUI 패턴",
@@ -9069,6 +9293,7 @@
       "xcodeBuildResolver": "Xcode 빌드 및 서명 해결",
       "iosVerificationLoop": "6단계 검증 루프",
       "iosSecurityWebview": "보안 · WKWebView · 디바이스 API",
+      "iosReleaseOps": "출시·운영 및 크래시 조사",
       "mobileWebPlanner": "모바일 웹 플래너",
       "mobileWebPatterns": "모바일 웹 패턴",
       "mobileWebDesignA11y": "디자인 품질 및 접근성",
@@ -9078,6 +9303,17 @@
       "mobileWebVerificationLoop": "6단계 검증 루프",
       "mobileWebWebviewBridge": "WebView JS 브리지 · 11종 디바이스 API",
       "mobileWebPerformancePwa": "성능 및 PWA 규칙",
+      "mobileWebDeployOps": "운영·배포 및 장애 조사",
+      "designHarness": "공통 디자인 검수",
+      "serverPlanner": "서버 작업 계획",
+      "serverSpringPatterns": "Spring Boot 구현 패턴",
+      "serverDbJpa": "JPA·DB 마이그레이션",
+      "serverTddTesting": "Spring 테스트 및 로컬 환경",
+      "serverCodeReviewSecurity": "서버 코드 리뷰·보안",
+      "serverBuildResolver": "Gradle 빌드 오류 해결",
+      "serverDeployInfra": "배포·인프라 (Docker·IaC·K8s)",
+      "serverOpsMonitoring": "모니터링·장애 조사",
+      "serverVerificationLoop": "서버 최종 검증",
       "electronPlanner": "Electron 플래너",
       "electronArchitecture": "Electron 구조와 IPC",
       "electronSecurity": "Electron 보안",
@@ -9089,7 +9325,9 @@
       "productLens": "product-lens",
       "prdAuthoring": "prd-authoring",
       "productCapability": "product-capability",
-      "workBreakdown": "work-breakdown"
+      "workBreakdown": "work-breakdown",
+      "serverLegacySystems": "레거시 시스템",
+      "serverMybatis": "MyBatis·iBatis 패턴"
     },
     "waits": {
       "cancel": "취소",
@@ -9253,11 +9491,11 @@
       "generic": "문제가 발생했습니다. 다시 시도하세요."
     },
     "firstScreen": {
+      "settingUp": "{{name}} 설정 중",
+      "fewMoments": "잠시만 기다려 주세요.",
       "stepCreate": "코봇 만들기",
       "stepReply": "첫 메시지",
       "retryFailed": "다시 시도할 수 없습니다. 잠시 후 시도하세요.",
-      "subtitle": "새 코봇 · {{agent}} 실행",
-      "setup": "설정",
       "failed": "설정을 마치지 못했습니다",
       "tryAgain": "다시 시도",
       "reading": "설정을 파악하는 중…",
@@ -9598,6 +9836,8 @@
       "showMoreWorkers_other": "워커 {{count}}개 더 보기",
       "moreMatches_one": "{{count}}개 더 일치합니다. 범위를 좁히려면 이름을 더 입력해 검색하세요.",
       "moreMatches_other": "{{count}}개 더 일치합니다. 범위를 좁히려면 이름을 더 입력해 검색하세요.",
+      "moreRuns_one": "실행 {{count}}개 더",
+      "moreRuns_other": "실행 {{count}}개 더",
       "readFailedTitle": "채팅을 불러오지 못함",
       "runningCount": "{{count}}개 실행 중",
       "needsYouCount": "확인 필요 {{count}}개",
@@ -9711,14 +9951,16 @@
       "groupAttachFailed": "파일을 첨부하지 못했습니다. 잠시 후 다시 보내세요.",
       "groupMentionAmbiguous": "보내기 전에 모호한 코봇 멘션을 수정하세요.",
       "groupMentionUnavailable": "보내기 전에 사용할 수 없거나 모호한 코봇 멘션을 수정하세요.",
-      "groupReplierNotMember": "답장 설정에서 현재 그룹 멤버를 선택하세요.",
+      "groupReplierNotMember": "먼저 ‘답장:’에서 그룹 멤버를 선택하세요.",
       "groupMailNeverStarted": "이 메일은 턴을 시작하지 못했습니다.",
+      "groupRemoteCompact": "{{name}}은(는) {{host}}에서 실행되므로 여기에서 압축할 수 없습니다.",
       "groupRemoteUnreachable": "{{host}}에 연결할 수 없었습니다. {{detail}}",
       "groupRemoteUnreachableRetry": "{{host}}에 연결할 수 없었습니다. {{detail}} 다시 시도하려면 다시 게시하세요.",
       "googleAccountsChanged": "계정 목록을 연 뒤 코봇의 Google 계정이 바뀌었습니다. 확인하고 다시 저장하세요.",
       "composioKeyCantCreateSessions": "이 Composio 키로는 세션을 만들 수 없습니다. {{permission}} 권한이 필요합니다.",
       "composioKeyNeedsPermission": "이 Composio 키에 권한이 하나 빠져 있습니다. {{permission}} 권한이 필요합니다.",
-      "composioKeyMissingPermission": "이 Composio 키에 Synapse Lab에 필요한 권한이 빠져 있습니다."
+      "composioKeyMissingPermission": "이 Composio 키에 Synapse Lab에 필요한 권한이 빠져 있습니다.",
+      "toolKeyringUnavailable": "OS 보안 저장소를 사용할 수 없어 환경 변수와 헤더 값을 저장할 수 없습니다. 보안 저장소를 사용할 수 있게 한 뒤 다시 시도하세요."
     },
     "automations": {
       "couldNotFinish": "완료하지 못함",
@@ -10025,10 +10267,14 @@
       "needsSlack": "워크스페이스에서 사람을 선택하려면 먼저 {{name}}을(를) Slack에 추가하세요.",
       "noMatchDetail": "{{workspace}} Slack의 멤버, 게스트, 다른 조직의 사람을 추가할 수 있습니다. 그 밖의 사람에게는 나에게 요청하라는 비공개 안내가 표시됩니다.",
       "add": "추가",
-      "allAdded": "이미 모두 요청할 수 있습니다"
+      "allAdded": "이미 모두 요청할 수 있습니다",
+      "noneYet": "아직 추가할 사람이 없습니다",
+      "needsUpdate": "{{services}} 사용자를 추가하려면 필요합니다"
     },
     "usageLimit": {
       "continuesAt": "{{time}}에 계속",
+      "reachedTitle": "사용 한도에 도달함",
+      "resetsDetail": "초기화: {{time}}",
       "continues": "{{time}}에 계속",
       "hitLimit": "한도 도달 · {{time}}에 초기화"
     },
@@ -10081,6 +10327,32 @@
       "ownerOffline": "{{ownerName}}님의 컴퓨터가 오프라인입니다",
       "unshared": "이 에이전트는 더 이상 공유되지 않습니다.",
       "notSent": "전송되지 않았습니다. 다시 시도하세요."
+    },
+    "discord": {
+      "whoCanAsk": {
+        "search": "역할 또는 사람 검색",
+        "emptyHint": "먼저 {{server}}에서 @Orca를 멘션해 달라고 요청하세요.",
+        "rolesHeading": "Discord 역할",
+        "peopleIn": "{{server}}에서 확인된 사용자",
+        "noMatch": "“{{query}}”와(과) 일치하는 역할이나 사람이 없습니다"
+      }
+    },
+    "telegram": {
+      "whoCanAsk": {
+        "emptyHint": "먼저 {{handle}}에 메시지를 보내 달라고 요청하세요.",
+        "search": "Telegram에서 사람 검색",
+        "heading": "Telegram의 사람",
+        "noMatch": "“{{query}}”와(과) 일치하는 사람이 없습니다"
+      }
+    },
+    "lark": {
+      "whoCanAsk": {
+        "emptyHint": "{{name}}을(를) {{service}} 그룹에 추가하거나 먼저 메시지를 보내 달라고 요청하세요.",
+        "searchInWithGroups": "{{org}}에서 그룹 또는 사람 검색",
+        "groupsHeading": "{{service}} 그룹",
+        "peopleIn": "{{org}}의 사람",
+        "noMatchWithGroups": "“{{query}}”에 일치하는 그룹이나 사람이 없습니다"
+      }
     }
   },
   "sidebar": {
@@ -10364,7 +10636,7 @@
     "repos": "저장소",
     "conflict": "충돌",
     "new": "추적되지 않음",
-    "both": "스테이징 + 미스테이징",
+    "both": "스테이징됨 + 안 됨",
     "staged": "스테이징됨",
     "modified": "스테이징 안 됨",
     "noDiff": "텍스트 미리보기 없음",
@@ -10451,7 +10723,14 @@
     "filteredTitle": "이 필터와 일치하는 워크스페이스가 없습니다",
     "clearFilters": "필터 지우기",
     "emptyBody": "워크스페이스를 만들면 여기에 표시됩니다.",
-    "search": "워크스페이스 검색"
+    "search": "워크스페이스 검색",
+    "simple": {
+      "children_one": "하위 워크스페이스 {{count}}개",
+      "children_other": "하위 워크스페이스 {{count}}개",
+      "more": "{{count}}개 더",
+      "pullRequest": "풀 리퀘스트 {{state}}",
+      "showFewer": "간단히 보기"
+    }
   },
   "crashReport": {
     "sent": "크래시 보고서가 전송되었습니다.",
@@ -10469,8 +10748,65 @@
       "title": "크래시 테스트",
       "message": "크래시 리포트를 확인하는 용도입니다. 각 항목은 앱을 일부러 중단시킵니다.",
       "screen": "이 화면 중단",
-      "native": "네이티브 코드 크래시",
-      "app": "앱 크래시"
+      "app": "앱 크래시",
+      "native": "네이티브 코드 크래시"
+    }
+  },
+  "account": {
+    "title": "계정",
+    "signIn": {
+      "title": "Synapse Lab에 로그인",
+      "apple": "Apple로 계속하기",
+      "google": "Google로 계속하기",
+      "github": "GitHub로 계속하기",
+      "email": "이메일로 계속하기",
+      "company": "회사 SSO로 로그인",
+      "companyRequired": "회사에서 SSO 로그인만 허용합니다.",
+      "unreachable": "Synapse Lab에 연결할 수 없습니다. 인터넷 연결을 확인하세요.",
+      "failed": "로그인하지 못했습니다. 다시 시도하세요."
+    },
+    "delete": {
+      "confirmEmail": "확인을 위해 이메일을 입력하세요",
+      "title": "Synapse Lab 계정을 삭제할까요?",
+      "message": "{{email}} 계정과 클라우드 데이터가 영구 삭제됩니다. 컴퓨터의 프로젝트와 파일은 남습니다.",
+      "action": "계정 삭제",
+      "manualTitle": "이 계정은 자동으로 삭제할 수 없습니다",
+      "manualMessage": "help@stably.ai로 메일을 보내 주시면 삭제해 드립니다.",
+      "unnamedTeam": "팀",
+      "ownerTitle": "{{name}}의 소유자입니다",
+      "ownerMessage": "다른 사람을 소유자로 지정한 뒤 나를 제거해 달라고 하거나 팀을 삭제하세요.",
+      "memberTitle": "{{name}}에 속해 있습니다",
+      "memberMessage": "팀 관리자에게 팀에서 제거해 달라고 한 뒤 계정을 삭제하세요.",
+      "startedTitle": "삭제를 시작했지만 문제가 발생했습니다",
+      "startedMessage": "도움이 필요하면 help@stably.ai로 문의하세요.",
+      "unsureTitle": "삭제 여부를 확인하지 못했습니다",
+      "unsureMessage": "다시 시도하기 전에 help@stably.ai로 문의하세요.",
+      "failedTitle": "계정을 삭제하지 못했습니다",
+      "failedMessage": "변경된 것은 없습니다. 다시 시도하거나 help@stably.ai로 문의하세요.",
+      "failed": "계정을 삭제하지 못했습니다. 변경된 것은 없습니다. 다시 시도하거나 help@stably.ai로 문의하세요."
+    },
+    "noComputer": {
+      "message": "컴퓨터에서 {{email}}(으)로 로그인하면 여기에 표시됩니다.",
+      "title": "컴퓨터에서\nSynapse Lab을 여세요",
+      "scan": "대신 QR 코드 스캔",
+      "waiting": "컴퓨터를 기다리는 중"
+    },
+    "signOut": {
+      "title": "Synapse Lab에서 로그아웃할까요?",
+      "message": "QR 코드로 페어링한 컴퓨터는 이 휴대폰에 그대로 남습니다.",
+      "action": "로그아웃"
+    },
+    "signedInAs": "로그인 계정",
+    "start": {
+      "scan": "QR 코드 스캔",
+      "or": "또는",
+      "title": "휴대폰에서 만나는\n내 에이전트",
+      "message": "컴퓨터의 Synapse Lab에서 코드를 스캔하거나 로그인하세요."
+    },
+    "workEmail": {
+      "placeholder": "이메일",
+      "title": "회사 이메일을 입력하세요",
+      "unknownCompany": "이 이메일은 회사 로그인이 설정되어 있지 않습니다."
     }
   }
 }

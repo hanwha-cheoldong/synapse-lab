@@ -27,10 +27,33 @@ public struct PermissionWindowCopy: Equatable, Sendable {
             .replacingOccurrences(of: "_", with: "-")
         if normalized == "zh" || normalized.hasPrefix("zh-cn") || normalized.hasPrefix("zh-hans") {
             self = Self.chinese
+        } else if normalized == "ko" || normalized.hasPrefix("ko-") {
+            self = Self.korean
         } else {
             self = Self.english
         }
     }
+
+    private static let korean = PermissionWindowCopy(
+        windowTitle: "Synapse Lab Computer Use 사용 설정",
+        checkingTitle: "Computer Use 권한 확인 중",
+        readyTitle: "Computer Use 준비 완료",
+        enableTitle: "Synapse Lab Computer Use 사용 설정",
+        checkingSubtitle: "손쉬운 사용과 스크린샷 권한을 확인하고 있습니다.",
+        readySubtitle: "요청하면 Synapse Lab이 이 Mac의 앱을 사용할 수 있습니다.",
+        permissionSubtitle: "요청할 때 Synapse Lab이 앱을 사용할 수 있도록 권한을 허용해 주세요.",
+        accessibilityTitle: "손쉬운 사용",
+        accessibilityDetail: "앱 화면을 읽고 조작합니다",
+        screenshotsTitle: "스크린샷",
+        screenshotsDetail: "창을 캡처해 화면 상태를 확인합니다",
+        screenRecordingDescription: "화면 기록",
+        allowButton: "허용",
+        doneButton: "완료",
+        dragWindowTitle: "Synapse Lab Computer Use 끌어다 놓기",
+        dragAccessibilityInstruction: "손쉬운 사용을 허용하려면 Synapse Lab Computer Use를 위 목록으로 끌어다 놓으세요.",
+        dragScreenshotsInstruction: "화면 기록을 허용하려면 Synapse Lab Computer Use를 위 목록으로 끌어다 놓으세요.",
+        closeButtonDescription: "닫기"
+    )
 
     private static let english = PermissionWindowCopy(
         windowTitle: "Enable Synapse Lab Computer Use",

@@ -160,9 +160,17 @@ export async function mcpServerConnection(
   }
   if (!('url' in server)) {
     // A command Orca runs once for every agent is reached through the relay, as chats reach it.
-    return (await sharedMcpProcessServer(caller.id, folder))?.name === server.name
-      ? viaRelay((origin) => relayProcessUrl(origin, caller.id))
-      : { on: true, command: server.command, args: server.args, env: server.env ?? {} }
+    if ((await sharedMcpProcessServer(caller.id, folder))?.name === server.name) {
+      return viaRelay((origin) => relayProcessUrl(origin, caller.id))
+    }
+    const { withSavedBotToolEnv } = await import('../bots/bot-tools-file')
+    const hydrated = await withSavedBotToolEnv(folder, server)
+    return {
+      on: true,
+      command: server.command,
+      args: server.args,
+      env: 'url' in hydrated ? {} : (hydrated.env ?? {})
+    }
   }
   if (!server.credential) {
     // Header values live in the credential store; one still in the file was never moved, so it

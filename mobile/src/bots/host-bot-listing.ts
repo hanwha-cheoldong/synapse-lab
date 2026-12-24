@@ -70,7 +70,7 @@ export type ListedHostBots = {
   createRefusal?: NewBotRefusal
   /** The host makes bots from template packages (`bots.templates.v2`). */
   takesTemplates?: boolean
-  /** The host takes the newer mascots (`bots.mascots.v2`). */
+  /** The host takes the newer mascots (`bots.mascots.v3`). */
   takesNewMascots?: boolean
   /** Its groups, which list as their rooms among its bots, never as folders; absent while their read fails. */
   groups?: readonly BotGroup[]
@@ -128,7 +128,7 @@ export function mergeHostBotListing(
 export function serverHostDownWord(host: MobileRelayHost, t: Translate): string | undefined {
   const health = serverHostHealth(host)
   const word =
-    serverHostHealthLabel(host) ??
+    serverHostHealthLabel(host, t) ??
     (health === 'disconnected' ? undefined : getHostHealthBadgeLabel(health))
   return (
     word ?? (host.relay === 'ready' && health !== 'disconnected' ? undefined : botsOfflineWord(t))

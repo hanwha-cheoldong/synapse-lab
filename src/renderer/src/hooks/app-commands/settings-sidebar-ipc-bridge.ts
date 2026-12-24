@@ -11,6 +11,8 @@ import { translate } from '@/i18n/i18n'
 import { toast } from 'sonner'
 import { isMainWindow } from '@/lib/workspace/ownership/window-ownership-client'
 import { reconcileAppRailPreview } from '@/store/slices/ui/app-rail-preview-preferences'
+import { openSkillsAfterSettings } from '@/runtime/window-ownership/open-skills-after-settings'
+import { appStoreActions } from '@/store/actions'
 import { useAppStore } from '../../store/index'
 import { showWorkspaceListThen } from '../../components/app-rail/app-rail-navigation'
 import { openPluginInstallLink } from '../../store/plugins/navigation/plugin-preview-request'
@@ -67,9 +69,11 @@ export function registerSettingsAndSidebarIpcBridge(unsubs: (() => void)[]): voi
   unsubs.push(window.api.ui.onOpenSettings(openSettingsFromShortcut))
   registerMobilePairingIpcBridge(unsubs)
 
+  const openSkillShare = (shareId: string): void =>
+    openSkillsAfterSettings(unsubs, () => appStoreActions.openSkillShare(shareId))
   const unsubscribeOpenSkillShare = window.api.ui.onOpenSkillShare?.((shareId) => {
     if (isSynapseCloudUiEnabled('skillSharing')) {
-      useAppStore.getState().openSkillShare(shareId)
+      openSkillShare(shareId)
     }
   })
   if (unsubscribeOpenSkillShare) {
@@ -91,7 +95,7 @@ export function registerSettingsAndSidebarIpcBridge(unsubs: (() => void)[]): voi
     void pendingSkillShare
       .then((shareId) => {
         if (shareId && isSynapseCloudUiEnabled('skillSharing')) {
-          useAppStore.getState().openSkillShare(shareId)
+          openSkillShare(shareId)
         }
       })
       .catch(() => {})
@@ -166,8 +170,7 @@ export function registerSettingsAndSidebarIpcBridge(unsubs: (() => void)[]): voi
         showDesktopPairingNotificationToast(notification, {
           openSettingsPage: store.openSettingsPage,
           openSettingsTarget: store.openSettingsTarget,
-          revokeDevice: window.api.mobile.revokeDevice,
-          revokeRuntimeAccess: window.api.mobile.revokeRuntimeAccess
+          revokeDevice: window.api.mobile.revokeDevice
         })
       })
     )

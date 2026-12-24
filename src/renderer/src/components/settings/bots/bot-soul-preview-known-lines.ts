@@ -1,8 +1,10 @@
 // Known template/proposal SOUL.md lines mapped to i18n keys for the read-only preview.
-import {
-  SYNAPSE_LAB_DEV_DO_RULES,
-  SYNAPSE_LAB_DEV_DONT_RULES
-} from '../../../../../shared/bots/electron-dev-soul-rules'
+import { DESIGN_BOUNDARY } from '../../../../../shared/bots/design-harness-rules'
+import { DESIGN_PREVIEW_RULES } from '../../../../../shared/bots/design-reference-rule'
+import { MOBILE_WEB_DEV_DEPLOY_KNOWN_LINES } from './bot-soul-preview-mobile-web-deploy-lines'
+import { MOBILE_WEB_DEV_RESPONSIVE_KNOWN_LINES } from './bot-soul-preview-mobile-web-responsive-lines'
+import { NATIVE_RELEASE_OPS_KNOWN_LINES } from './bot-soul-preview-native-release-lines'
+import { SYNAPSE_LAB_DEV_KNOWN_LINES } from './bot-soul-preview-synapse-lab-dev-lines'
 
 const entry = (key: string, text: string): [string, { key: string; fallback: string }] => [
   text,
@@ -13,12 +15,13 @@ const ruleEntries = (keyPrefix: string, rules: readonly string[]) =>
   rules.map((rule, index) => entry(`${keyPrefix}.${index}`, rule.slice('- '.length)))
 
 export const KNOWN_LINES: ReadonlyMap<string, { key: string; fallback: string }> = new Map([
+  ...ruleEntries('bots.templates.ui-ux-design.soulDo', DESIGN_PREVIEW_RULES),
+  ...ruleEntries('bots.templates.ui-ux-design.soulDont', [DESIGN_BOUNDARY]),
   entry(
     'bots.soul.readOnlyStart',
     'Change anything (comments, labels, pull requests, posts anywhere but here) until my owner says I can. I start by reading and reporting only.'
   ),
-  ...ruleEntries('bots.templates.synapse-lab-dev.soulDo', SYNAPSE_LAB_DEV_DO_RULES.slice(0, 6)),
-  ...ruleEntries('bots.templates.synapse-lab-dev.soulDont', SYNAPSE_LAB_DEV_DONT_RULES),
+  ...SYNAPSE_LAB_DEV_KNOWN_LINES,
   entry(
     'bots.templates.android-dev.soulDo.0',
     'Plan every non-trivial feature or refactor with `android-planner` (Requirements -> Search-First & Architecture Review -> Phased Steps -> Testing Strategy & Risks) before editing code.'
@@ -215,6 +218,9 @@ export const KNOWN_LINES: ReadonlyMap<string, { key: string; fallback: string }>
     'bots.templates.mobile-web-dev.soulDont.4',
     'Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to "bot:<planning bot name or id>" --type question`.'
   ),
+  ...MOBILE_WEB_DEV_DEPLOY_KNOWN_LINES,
+  ...MOBILE_WEB_DEV_RESPONSIVE_KNOWN_LINES,
+  ...NATIVE_RELEASE_OPS_KNOWN_LINES,
   entry(
     'bots.templates.product-planning.soulDo.0',
     'Validate the problem and "why" with `product-lens` before committing to a full spec when an idea is vague or unprioritized.'

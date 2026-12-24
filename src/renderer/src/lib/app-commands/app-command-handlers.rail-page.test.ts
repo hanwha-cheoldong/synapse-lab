@@ -55,6 +55,7 @@ function setUp(railOn: boolean, sidebarOpen: boolean): void {
   useAppStore.setState({
     settings: {
       ...(initial.settings ?? getDefaultSettings('/fixture-home')),
+      skillsPageAvailable: true,
       experimentalAppRail: railOn
     },
     activeView: 'terminal',

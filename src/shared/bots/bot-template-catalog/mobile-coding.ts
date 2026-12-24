@@ -25,6 +25,7 @@ export const BOT_TEMPLATES_MOBILE_CODING: readonly BotTemplate[] = [
     ],
     events: [],
     skills: [
+      'design-harness',
       'android-planner',
       'android-clean-architecture',
       'android-compose-patterns',
@@ -34,7 +35,8 @@ export const BOT_TEMPLATES_MOBILE_CODING: readonly BotTemplate[] = [
       'gradle-build-resolver',
       'android-verification-loop',
       'android-security-webview',
-      'android-java-legacy'
+      'android-java-legacy',
+      'android-release-ops'
     ],
     example: [
       'Planned phased Clean Architecture feature, wrote Turbine/MockK tests first, and passed 6-phase verification.',
@@ -65,6 +67,7 @@ export const BOT_TEMPLATES_MOBILE_CODING: readonly BotTemplate[] = [
     ],
     events: [],
     skills: [
+      'design-harness',
       'ios-planner',
       'ios-clean-architecture',
       'ios-swiftui-patterns',
@@ -73,7 +76,8 @@ export const BOT_TEMPLATES_MOBILE_CODING: readonly BotTemplate[] = [
       'swift-code-review',
       'xcode-build-resolver',
       'ios-verification-loop',
-      'ios-security-webview'
+      'ios-security-webview',
+      'ios-release-ops'
     ],
     example: [
       'Planned phased Clean Architecture feature, wrote Swift Testing mocks first, and passed 6-phase verification.',
@@ -105,6 +109,7 @@ export const BOT_TEMPLATES_MOBILE_CODING: readonly BotTemplate[] = [
     ],
     events: [],
     skills: [
+      'design-harness',
       'mobile-web-planner',
       'mobile-web-patterns',
       'mobile-web-design-a11y',
@@ -113,7 +118,8 @@ export const BOT_TEMPLATES_MOBILE_CODING: readonly BotTemplate[] = [
       'mobile-web-build-resolver',
       'mobile-web-verification-loop',
       'mobile-web-webview-bridge',
-      'mobile-web-performance-pwa'
+      'mobile-web-performance-pwa',
+      'mobile-web-deploy-ops'
     ],
     example: [
       'Planned [MWB-04] with mobile-web-planner, aligned 11-API WebView bridge with Android/iOS CoBots, and passed 6-phase verification.',

@@ -31,6 +31,10 @@ export function botToolDetailsOf(
 ): BotToolDetails {
   const masked = (values: Record<string, string> | undefined) =>
     Object.keys(values ?? {}).map((key) => ({ key, configured: true }))
+  const credentialKeys = server.credential
+    ? botToolCredentialHeaderNames(folder, server.credential)
+    : null
+  const maskedFromCredential = credentialKeys?.map((key) => ({ key, configured: true }))
   return {
     version,
     server:
@@ -39,14 +43,14 @@ export function botToolDetailsOf(
             name: server.name,
             url: server.url,
             transport: 'http',
-            headers: server.credential
-              ? botToolCredentialHeaderNames(folder, server.credential).map((key) => ({
-                  key,
-                  configured: true
-                }))
-              : masked(server.headers)
+            headers: maskedFromCredential ?? masked(server.headers)
           }
-        : { name: server.name, command: server.command, args: server.args, env: masked(server.env) }
+        : {
+            name: server.name,
+            command: server.command,
+            args: server.args,
+            env: maskedFromCredential ?? masked(server.env)
+          }
   }
 }
 
@@ -86,7 +90,7 @@ export function resolveBotToolInput(
       if (!destinationUnchanged) {
         throw new BotFailureError('toolDestinationChanged')
       }
-      value = saved?.[row.key]
+      value = savedValue(saved, row.key, remote)
       if (value === undefined) {
         throw new BotFailureError('toolSavedValueGone')
       }
@@ -109,6 +113,26 @@ export function resolveBotToolInput(
         ...(signIn ? { credential: signIn } : {})
       }
     : { name: draft.name, command: draft.command, args: draft.args, env: secrets }
+}
+
+/** A kept row's saved value: header names ignore case and exact spelling wins; environment names are exact. */
+function savedValue(
+  saved: Record<string, string> | undefined,
+  key: string,
+  header: boolean
+): string | undefined {
+  if (!saved) {
+    return undefined
+  }
+  // Why hasOwn: a name like `constructor` would otherwise read Object.prototype.
+  if (Object.hasOwn(saved, key)) {
+    return saved[key]
+  }
+  if (!header) {
+    return undefined
+  }
+  const match = Object.keys(saved).find((name) => name.toLowerCase() === key.toLowerCase())
+  return match === undefined ? undefined : saved[match]
 }
 
 /**

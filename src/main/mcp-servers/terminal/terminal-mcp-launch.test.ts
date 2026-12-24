@@ -13,6 +13,11 @@ import {
   type AgentStartupShell
 } from '../../../shared/agent-launch/startup/tui-agent-startup-shell'
 import { changeBotToolEntries } from '../../bots/bot-tools-file'
+import { useBotToolCredentialsRoot } from '../../bots/bot-tool-credentials'
+import {
+  _resetSecretStoreForTests,
+  setSecretStore
+} from '../../../shared/secure-storage/secret-store'
 import type { TuiAgent } from '../../../shared/agent-launch/catalog/tui-agent'
 import { ClaudeAgentTeamsService } from '../../runtime/terminal/agent-teams/claude-agent-teams-service'
 import type { AgentTeamsTerminalApi } from '../../runtime/terminal/agent-teams/claude-agent-teams-types'
@@ -34,6 +39,13 @@ let isolatedClaudeDir = ''
 beforeEach(() => {
   const userData = tempDir('mcp-terminal-user-data-')
   isolatedClaudeDir = tempDir('mcp-terminal-claude-')
+  useBotToolCredentialsRoot(tempDir('mcp-terminal-creds-'))
+  setSecretStore({
+    isEncryptionAvailable: () => true,
+    encryptString: (text) => Buffer.from(`sealed(${text})`, 'utf8'),
+    decryptString: (cipher) => cipher.toString('utf8').replace(/^sealed\((.*)\)$/, '$1'),
+    describeProtectionGap: () => null
+  })
   launcher = join(tempDir('mcp-terminal-cli-'), 'orca')
   writeFileSync(launcher, '#!/bin/sh\n')
   setAppEnvironment({
@@ -48,6 +60,8 @@ beforeEach(() => {
   })
 })
 afterEach(() => {
+  useBotToolCredentialsRoot(null)
+  _resetSecretStoreForTests()
   for (const dir of dirs.splice(0)) {
     rmSync(dir, { recursive: true, force: true })
   }

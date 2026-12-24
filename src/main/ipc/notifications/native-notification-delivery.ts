@@ -10,6 +10,7 @@ import {
   shareIdOfSharedHostId
 } from '../../../shared/workspace/identity/shared-folder-workspace-id'
 import type { buildNotificationOptions } from './notification-options'
+import { getWindowsNotificationIcon } from '../../window/desktop-integration/windows-notification-icon'
 import { macosNotificationIdentity } from './macos-notification-center'
 import {
   activeNotificationsById,
@@ -41,8 +42,10 @@ export function deliverNativeNotification(
   if (getEffectiveNotificationSoundId(settings) !== 'system') {
     notificationOptions.silent = true
   }
+  const windowsIcon = getWindowsNotificationIcon()
   const notification = new Notification({
     ...notificationOptions,
+    ...(windowsIcon ? { icon: windowsIcon } : {}),
     ...macosNotificationIdentity(args)
   })
   const { notificationId, source } = args

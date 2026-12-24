@@ -20,7 +20,7 @@ ${MOBILE_WEB_BUNDLE_BUDGET}
 ## 3. Image & Font Optimization
 - Always set explicit \`width\` and \`height\` (or \`aspect-ratio\`) on images and skeletons to prevent CLS.
 - Use \`loading="eager"\` + \`fetchpriority="high"\` for hero media only; \`loading="lazy"\` for below-the-fold assets.
-- Serve AVIF or WebP with responsive \`srcset\` sized to rendered dimensions.
+- Serve AVIF or WebP with responsive \`srcset\` and \`sizes\` that match the rendered width at each breakpoint, so phones do not download desktop images and desktop images stay sharp.
 - Limit to max 2 font families with \`font-display: swap\`, subsetting, and preloading only critical weights.
 
 ## 4. Animation & Network Resilience

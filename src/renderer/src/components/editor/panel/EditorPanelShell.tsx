@@ -7,6 +7,7 @@ import type { OpenFile } from '@/store/slices/editor/types/open-file'
 import { EditableMonacoProvider } from '../monaco/editable-monaco-context'
 import { EditorContent } from '../EditorContent'
 import { EditorPanelHeader } from './header/EditorPanelHeader'
+import { NotesViewTabContext } from '../review-note-delivery/notes-placement-workspace'
 import { UntitledFileRenameDialog } from './untitled-rename/UntitledFileRenameDialog'
 import type { getEditorPanelRenderModel } from './editor-panel-render-model'
 import type { DiffContent, FileContent } from '../loading/editor-panel-content-types'
@@ -129,6 +130,7 @@ export function EditorPanelShell({
           markdownFrontmatterVisible={markdownFrontmatterVisible}
           sideBySide={sideBySide}
           openFileState={model.openFileState}
+          executableBitChange={model.executableBitChange}
           onCopyPath={onCopyPath}
           onOpenDiffTargetFile={onOpenDiffTargetFile}
           onOpenPreview={onOpenPreview}
@@ -198,7 +200,11 @@ export function EditorPanelShell({
       />
     </div>
   )
-  return <EditableMonacoProvider>{panel}</EditableMonacoProvider>
+  return (
+    <NotesViewTabContext value={activeViewStateId}>
+      <EditableMonacoProvider>{panel}</EditableMonacoProvider>
+    </NotesViewTabContext>
+  )
 }
 
 function EditorLoadingFallback(): JSX.Element {

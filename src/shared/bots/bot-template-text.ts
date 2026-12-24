@@ -172,6 +172,8 @@ function translatedSkillName(skill: BotTemplateSkill, t: Translate): string {
       return t('bots.templateSkills.androidSecurityWebview', 'android-security-webview')
     case 'android-java-legacy':
       return t('bots.templateSkills.androidJavaLegacy', 'android-java-legacy')
+    case 'android-release-ops':
+      return t('bots.templateSkills.androidReleaseOps', 'android-release-ops')
     case 'ios-planner':
       return t('bots.templateSkills.iosPlanner', 'ios-planner')
     case 'ios-clean-architecture':
@@ -190,6 +192,8 @@ function translatedSkillName(skill: BotTemplateSkill, t: Translate): string {
       return t('bots.templateSkills.iosVerificationLoop', 'ios-verification-loop')
     case 'ios-security-webview':
       return t('bots.templateSkills.iosSecurityWebview', 'ios-security-webview')
+    case 'ios-release-ops':
+      return t('bots.templateSkills.iosReleaseOps', 'ios-release-ops')
     case 'mobile-web-planner':
       return t('bots.templateSkills.mobileWebPlanner', 'mobile-web-planner')
     case 'mobile-web-patterns':
@@ -208,6 +212,32 @@ function translatedSkillName(skill: BotTemplateSkill, t: Translate): string {
       return t('bots.templateSkills.mobileWebWebviewBridge', 'mobile-web-webview-bridge')
     case 'mobile-web-performance-pwa':
       return t('bots.templateSkills.mobileWebPerformancePwa', 'mobile-web-performance-pwa')
+    case 'mobile-web-deploy-ops':
+      return t('bots.templateSkills.mobileWebDeployOps', 'mobile-web-deploy-ops')
+    case 'design-harness':
+      return t('bots.templateSkills.designHarness', 'design-harness')
+    case 'server-planner':
+      return t('bots.templateSkills.serverPlanner', 'server-planner')
+    case 'server-legacy-systems':
+      return t('bots.templateSkills.serverLegacySystems', 'server-legacy-systems')
+    case 'server-spring-patterns':
+      return t('bots.templateSkills.serverSpringPatterns', 'server-spring-patterns')
+    case 'server-db-jpa':
+      return t('bots.templateSkills.serverDbJpa', 'server-db-jpa')
+    case 'server-mybatis':
+      return t('bots.templateSkills.serverMybatis', 'server-mybatis')
+    case 'server-tdd-testing':
+      return t('bots.templateSkills.serverTddTesting', 'server-tdd-testing')
+    case 'server-code-review-security':
+      return t('bots.templateSkills.serverCodeReviewSecurity', 'server-code-review-security')
+    case 'server-build-resolver':
+      return t('bots.templateSkills.serverBuildResolver', 'server-build-resolver')
+    case 'server-deploy-infra':
+      return t('bots.templateSkills.serverDeployInfra', 'server-deploy-infra')
+    case 'server-ops-monitoring':
+      return t('bots.templateSkills.serverOpsMonitoring', 'server-ops-monitoring')
+    case 'server-verification-loop':
+      return t('bots.templateSkills.serverVerificationLoop', 'server-verification-loop')
     case 'electron-planner':
       return t('bots.templateSkills.electronPlanner', 'electron-planner')
     case 'electron-architecture':

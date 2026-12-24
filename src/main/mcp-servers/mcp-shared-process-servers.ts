@@ -1,7 +1,12 @@
 // Which of the host list's command servers Orca runs once on the host for every session, read
 // without writing: a launch points its agent at them, the relay starts them.
 import type { BotToolServer } from '../../shared/bot-tools'
-import { botToolEntries, botToolsPath, readBotToolsSnapshot } from '../bots/bot-tools-file'
+import {
+  botToolEntries,
+  botToolsPath,
+  readBotToolsSnapshot,
+  withSavedBotToolEnv
+} from '../bots/bot-tools-file'
 import {
   createIntegrationStateFileCache,
   type IntegrationStateFileCache
@@ -63,7 +68,10 @@ async function readSharedServers(folder: string): Promise<ReadonlyMap<string, Mc
   for (const [name, id] of sharedIds(entries)) {
     const server = byName.get(name)
     if (server && !('url' in server)) {
-      servers.set(id, server)
+      const hydrated = await withSavedBotToolEnv(folder, server)
+      if (!('url' in hydrated)) {
+        servers.set(id, hydrated)
+      }
     }
   }
   return servers

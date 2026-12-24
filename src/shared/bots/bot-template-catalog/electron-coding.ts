@@ -25,6 +25,7 @@ export const BOT_TEMPLATES_SYNAPSE_LAB_CODING: readonly BotTemplate[] = [
     ],
     events: [],
     skills: [
+      'design-harness',
       'electron-planner',
       'electron-architecture',
       'electron-security',

@@ -2,7 +2,8 @@ export const DEV_BOT_TEMPLATE_IDS: ReadonlySet<string> = new Set([
   'synapse-lab-dev',
   'android-dev',
   'ios-dev',
-  'mobile-web-dev'
+  'mobile-web-dev',
+  'server-dev'
 ])
 
 export function isDevBotTemplateId(templateId: string | undefined): boolean {

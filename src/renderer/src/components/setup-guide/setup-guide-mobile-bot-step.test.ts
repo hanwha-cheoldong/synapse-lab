@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
-import { isMobileBotSetupDone, parseMobileBotSetup } from '../../../../shared/bots/mobile-bot-setup'
+import {
+  isMobileBotSetupDone,
+  parseMobileBotSetup,
+  withMobileBotSelection,
+  withSetupBotSelection
+} from '../../../../shared/bots/mobile-bot-setup'
 import { getFeatureWallSetupProgress } from '../feature-wall/setup/feature-wall-setup-progress'
 import { getSetupGuideBrowserMilestoneAwareProgress } from './setup-guide-browser-milestone-progress'
 
@@ -61,5 +66,48 @@ describe('the optional mobile bot setup step', () => {
         { id: 'made', templateId: 'android-dev' }
       ])
     ).toBe(false)
+  })
+
+  it('reads a record saved for three kinds, and a design or server bot it named still counts', () => {
+    const old = parseMobileBotSetup({
+      selection: { hostId: 'local', kinds: ['android-dev'] },
+      designated: { local: { 'android-dev': 'srv' } }
+    })
+
+    expect(old).toEqual({
+      selection: { hostId: 'local', kinds: ['android-dev'] },
+      designated: { local: { 'android-dev': 'srv' } }
+    })
+    expect(isMobileBotSetupDone(old, () => [{ id: 'srv', templateId: 'server-dev' }])).toBe(true)
+  })
+
+  it('keeps design and server picks out of the part older versions validate', () => {
+    const saved = withSetupBotSelection(null, 'local', ['ui-ux-design', 'server-dev'], {
+      'server-dev': 'mine'
+    })
+
+    expect(saved).toEqual({
+      selection: null,
+      extraSelection: { hostId: 'local', kinds: ['ui-ux-design', 'server-dev'] },
+      designated: { local: { 'server-dev': 'mine' } }
+    })
+    expect(isMobileBotSetupDone(saved, () => [{ id: 'mine' }])).toBe(false)
+    expect(
+      isMobileBotSetupDone(saved, () => [{ id: 'mine' }, { id: 'uxd', templateId: 'ui-ux-design' }])
+    ).toBe(true)
+    // First run confirms mobile kinds only and must not erase them.
+    const afterFirstRun = withMobileBotSelection(saved, 'local', ['ios-dev'], {})
+    expect(afterFirstRun.extraSelection).toEqual(saved.extraSelection)
+    expect(afterFirstRun.designated.local).toEqual({ 'server-dev': 'mine' })
+  })
+
+  it('lets one bot cover only one kind once its own design or server kind is picked', () => {
+    const setup = parseMobileBotSetup({
+      selection: { hostId: 'local', kinds: ['android-dev'] },
+      extraSelection: { hostId: 'local', kinds: ['server-dev'] },
+      designated: { local: { 'android-dev': 'srv' } }
+    })
+
+    expect(isMobileBotSetupDone(setup, () => [{ id: 'srv', templateId: 'server-dev' }])).toBe(false)
   })
 })

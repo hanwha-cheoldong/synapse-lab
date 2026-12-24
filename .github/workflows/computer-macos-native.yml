@@ -10,8 +10,13 @@ on:
       - 'electron.vite.config.ts'
       - 'config/electron-vite-target.config.cts'
       - 'config/build-plugins/**'
+      - 'config/electron-builder.config.cjs'
+      - 'config/scripts/desktop-build/orca-runtime-bun-entry.ts'
       - 'config/scripts/native-build/macos/build-computer-macos.mjs'
       - 'config/scripts/native-build/composition/build-native-for-platform.mjs'
+      - 'config/scripts/desktop-distribution/macos/thin-macos-fat-binaries.cjs'
+      - 'resources/build/icon.icns'
+      - 'resources/build/entitlements.computer-use.mac.plist'
       - 'config/scripts/tool-invocation/pnpm-cli-invocation.mjs'
       - 'config/scripts/performance/macos-computer-owner/macos-computer-helper-owner-loss-*'
       - 'config/scripts/runtime-verification/desktop-transport/verify-computer-native.mjs'
@@ -21,6 +26,7 @@ on:
       - 'skills/orca-computer-use/SKILL.md'
       - 'src/main/computer/**'
       - 'src/shared/computer/computer-use-*.ts'
+      - 'src/shared/runtime/orcad-internal-child.ts'
   workflow_dispatch:
   schedule:
     - cron: '0 6 * * *'
@@ -71,5 +77,18 @@ jobs:
       - wait: [full-source, swift-tests]
       - name: Authenticated helper owner-loss smoke
         run: pnpm bench:macos-computer-helper-owner-loss --expect reaped --trials 1
+      - uses: ./.github/actions/build-bun-aot-runtime-asset
+        with:
+          out-dir: ${{ runner.temp }}/bun-aot-runtime
+      # The helper matches the executable name the packaged app ships, not the release asset's.
+      - name: Authenticated helper owner-loss smoke from the Bun sidecar
+        env:
+          ASSET: ${{ runner.temp }}/bun-aot-runtime/orca-runtime-darwin-arm64
+          RUNTIME: ${{ runner.temp }}/bun-aot-runtime/orca-runtime
+        run: |
+          set -euo pipefail
+          mv "$ASSET" "$RUNTIME"
+          mv "$ASSET.libsqlite3.dylib" "$RUNTIME.libsqlite3.dylib"
+          pnpm bench:macos-computer-helper-owner-loss --expect reaped --trials 1 --bun-runtime "$RUNTIME"
       - name: Swift tests and signed helper verification
         run: pnpm verify:computer-native

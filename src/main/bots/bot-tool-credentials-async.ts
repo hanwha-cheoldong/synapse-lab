@@ -18,6 +18,7 @@ import {
   botToolCredentialsTransaction,
   type BotToolCredential,
   type BotToolCredentialsReader,
+  type BotToolEnvCredential,
   type BotToolOAuthEntry,
   type BotToolOAuthRecord
 } from './bot-tool-credentials'
@@ -39,7 +40,7 @@ const entryOf = (stored: Stored, id: string): Entry | null =>
   Object.hasOwn(stored, id) ? stored[id]!.entry : null
 
 function credentialOf(entry: Entry | null): BotToolCredential | null {
-  if (!entry || entry.kind === 'oauth') {
+  if (!entry || entry.kind === 'oauth' || entry.kind === 'env') {
     return null
   }
   return {
@@ -47,6 +48,13 @@ function credentialOf(entry: Entry | null): BotToolCredential | null {
     ...(entry.kind === 'source' ? { source: entry.source } : {}),
     headers: { ...entry.headers }
   }
+}
+
+function envOf(entry: Entry | null): BotToolEnvCredential | null {
+  if (entry?.kind !== 'env') {
+    return null
+  }
+  return { command: entry.command, env: { ...entry.env } }
 }
 
 function oauthOf(entry: Entry | null): BotToolOAuthEntry | null {
@@ -66,6 +74,7 @@ function readerFor(stored: Stored): BotToolCredentialsReader {
   const entry = (id: string) => entryOf(stored, id)
   return {
     credential: (id) => credentialOf(entry(id)),
+    env: (id) => envOf(entry(id)),
     oauth: (id) => oauthOf(entry(id)),
     unreadable: (id) => Object.hasOwn(stored, id) && entry(id) === null,
     has: (id) => Object.hasOwn(stored, id)
@@ -82,7 +91,7 @@ export async function readBotToolCredentialsReader(
   folder: string,
   servers?: readonly BotToolServer[]
 ): Promise<BotToolCredentialsReader> {
-  if (servers && !servers.some((server) => 'url' in server && server.credential)) {
+  if (servers && !servers.some((server) => server.credential)) {
     return EMPTY_READER
   }
   const text = await readFileTextAsync(botToolCredentialsPath(folder))

@@ -49,3 +49,20 @@ export async function assertBranchTypeSupported(
     )
   }
 }
+
+export function getBranchArgs(flags: Map<string, string | boolean>): {
+  branchNameOverride: string | undefined
+  branchType?: BranchWorkType
+} {
+  const branchNameOverride = getPresentStringFlag(flags, 'branch')
+  const branchType = getBranchTypeFlag(flags, branchNameOverride)
+  return { branchNameOverride, ...(branchType ? { branchType } : {}) }
+}
+
+export async function supportedBranchArgs(
+  client: RuntimeClient,
+  args: ReturnType<typeof getBranchArgs>
+): Promise<ReturnType<typeof getBranchArgs>> {
+  await assertBranchTypeSupported(client, args.branchType)
+  return args
+}

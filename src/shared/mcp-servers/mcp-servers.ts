@@ -3,6 +3,7 @@
 import * as z from 'zod'
 import { lazyZodSchema } from '../schema/lazy-zod-schema'
 import type { BotToolSignInStatus } from '../bot-tool-sign-in'
+import type { SecretSealing } from '../secure-storage/secret-store'
 import { isFloatingWorkspaceId } from '../workspace/identity/floating-workspace-worktree'
 import { normalizeWorkspaceSessionKeyToWorkspaceId } from '../workspace/identity/workspace-scope'
 import { getRepoIdFromWorktreeId } from '../worktree/id'
@@ -103,6 +104,8 @@ export type McpHostList = {
   agentProblems?: Record<string, McpAgentProblem>
   /** Home folder keys (`folder:<id>`) of bots whose host MCP servers are controlled by a bound project repo. */
   projectBoundBotHomeKeys?: string[]
+  /** How this host protects saved tool values. */
+  secretSealing?: SecretSealing
 }
 
 /** One server in a host's list, as a client shows it. */

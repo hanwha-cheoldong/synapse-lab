@@ -17,7 +17,10 @@
           "type": "file-exists",
           "file": "src/renderer/src/components/bots/BotChatCompletionMark.tsx"
         },
-        { "type": "file-exists", "file": "src/shared/bots/bot-chat-completion.ts" },
+        {
+          "type": "file-exists",
+          "file": "src/shared/bots/bot-chat-completion.ts"
+        },
         {
           "type": "contains",
           "file": "src/renderer/src/components/bots/BotChatTreeGroup.tsx",
@@ -204,8 +207,14 @@
           "file": "src/main/tray/system-tray.ts",
           "text": "Synapse Lab - activity waiting"
         },
-        { "type": "file-exists", "file": "src/main/tray/tray-dev-badge.ts" },
-        { "type": "file-exists", "file": "resources/tray/orca-menu-barTemplate.png" }
+        {
+          "type": "file-exists",
+          "file": "src/main/tray/tray-dev-badge.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "resources/tray/orca-menu-barTemplate.png"
+        }
       ],
       "tests": []
     },
@@ -333,8 +342,14 @@
         "src/renderer/src/components/editor/panel/header/EditorPanelHeader.tsx"
       ],
       "checks": [
-        { "type": "file-exists", "file": "src/main/window/translation-result-window.ts" },
-        { "type": "file-exists", "file": "src/preload/translation-result.ts" },
+        {
+          "type": "file-exists",
+          "file": "src/main/window/translation-result-window.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/preload/translation-result.ts"
+        },
         {
           "type": "contains",
           "file": "src/renderer/src/components/editor/panel/header/EditorPanelHeader.tsx",
@@ -364,7 +379,10 @@
         "src/renderer/src/components/native-chat/pane/dock/NativeChatStructuredDockFooter.tsx"
       ],
       "checks": [
-        { "type": "file-exists", "file": "src/main/bots/bot-multi-answer-runner.ts" },
+        {
+          "type": "file-exists",
+          "file": "src/main/bots/bot-multi-answer-runner.ts"
+        },
         {
           "type": "file-exists",
           "file": "src/renderer/src/components/bots/multi-answer/BotMultiAnswerSurface.tsx"
@@ -398,13 +416,88 @@
       ]
     },
     {
+      "id": "A15",
+      "area": "A",
+      "title": "첫 구동 시작 봇·그룹 '모바일 개발' 폴더 정리 및 SmartphoneCode 아이콘",
+      "issues": [333, 343],
+      "prs": [341],
+      "files": [
+        "src/renderer/src/components/onboarding/onboarding-starter-bot-folder.ts",
+        "src/renderer/src/components/onboarding/onboarding-starter-bots.ts",
+        "src/renderer/src/components/onboarding/use-onboarding-flow-actions.ts",
+        "src/renderer/src/components/onboarding/use-onboarding-dismiss.ts",
+        "src/renderer/src/components/bots/BotFolderMenu.tsx",
+        "src/renderer/src/i18n/locales/ko.json",
+        "src/renderer/src/i18n/locales/en.json"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/onboarding/onboarding-starter-bot-folder.ts"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/onboarding/onboarding-starter-bot-folder.ts",
+          "text": "export async function placeStarterEntriesInFolder"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/onboarding/onboarding-starter-bot-folder.ts",
+          "text": "ONBOARDING_STARTER_BOT_FOLDER_ID = 'starter-mobile-dev'"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/onboarding/onboarding-starter-bots.ts",
+          "text": "placeStarterEntriesInFolder("
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/onboarding/use-onboarding-flow-actions.ts",
+          "text": "ensureOnboardingStarterBots("
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/onboarding/use-onboarding-dismiss.ts",
+          "text": "ensureOnboardingStarterBots("
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/bots/BotFolderMenu.tsx",
+          "text": "SmartphoneCode,"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/ko.json",
+          "path": "components.onboarding.starterBots.folderName",
+          "value": "모바일 개발"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/en.json",
+          "path": "components.onboarding.starterBots.folderName",
+          "value": "Mobile Development"
+        }
+      ],
+      "tests": [
+        "src/renderer/src/components/onboarding/onboarding-starter-bots.test.ts",
+        "src/renderer/src/components/onboarding/onboarding-starter-bot-folder-paths.test.tsx",
+        "src/renderer/src/components/bots/BotFolderMenu.test.tsx",
+        "src/renderer/src/components/onboarding/onboarding-flow-state.test.ts"
+      ]
+    },
+    {
       "id": "B1",
       "area": "B",
       "title": "아이콘·로고 교체",
       "issues": [160],
       "prs": [167],
       "files": ["resources/tray/orca-menu-barTemplate.png"],
-      "checks": [{ "type": "file-exists", "file": "resources/icon-source/generate.sh" }],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "resources/icon-source/generate.sh"
+        }
+      ],
       "tests": []
     },
     {
@@ -419,7 +512,12 @@
         "src/shared/updater/release-channel.ts"
       ],
       "checks": [
-        { "type": "json-value", "file": "package.json", "path": "name", "value": "synapse-lab" },
+        {
+          "type": "json-value",
+          "file": "package.json",
+          "path": "name",
+          "value": "synapse-lab"
+        },
         {
           "type": "json-value",
           "file": "package.json",
@@ -491,6 +589,37 @@
       "also": "PR의 추가 줄만 검사(증가분). 허용 목록은 사유가 있는 항목만"
     },
     {
+      "id": "B6",
+      "area": "B",
+      "title": "알림·정보 창 등 Electron 기본 아이콘 교체",
+      "issues": [254],
+      "prs": [],
+      "files": [
+        "config/scripts/development/launch/run-electron-vite-dev.mjs",
+        "src/main/window/desktop-integration/app-icon.ts",
+        "src/main/ipc/notifications/native-notification-delivery.ts",
+        "config/electron-builder.config.cjs"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "config/scripts/development/launch/run-electron-vite-dev.mjs",
+          "text": "'electron.icns'"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/ipc/notifications/native-notification-delivery.ts",
+          "text": "getWindowsNotificationIcon"
+        },
+        {
+          "type": "contains",
+          "file": "config/electron-builder.config.cjs",
+          "text": "installerIcon: 'resources/build/icon.ico'"
+        }
+      ],
+      "tests": []
+    },
+    {
       "id": "C1",
       "area": "C",
       "title": "선택지 버튼 규칙",
@@ -550,11 +679,15 @@
       "title": "GitHub 커넥터 미사용",
       "issues": [212],
       "prs": [223, 214],
-      "files": ["src/main/bots/bot-preamble.ts", "src/shared/bots/bot-connectors-view.ts"],
+      "files": [
+        "src/main/bots/bot-preamble.ts",
+        "src/main/bots/bot-preamble-template-rules.ts",
+        "src/shared/bots/bot-connectors-view.ts"
+      ],
       "checks": [
         {
           "type": "contains",
-          "file": "src/main/bots/bot-preamble.ts",
+          "file": "src/main/bots/bot-preamble-template-rules.ts",
           "text": "GitHub has no connector here"
         }
       ],
@@ -675,6 +808,472 @@
         }
       ],
       "tests": ["src/main/bots/bot-template-soul-extras.test.ts"]
+    },
+    {
+      "id": "B7",
+      "area": "B",
+      "title": "Dock 메뉴에 노출되는 창 제목·앱 이름에 Orca 금지",
+      "issues": [306],
+      "prs": [],
+      "files": [
+        "src/main/window/window-title-status.ts",
+        "src/main/window/dashboard-popout-window.ts",
+        "src/main/window/workspace-space-window.ts",
+        "src/renderer/popout.html",
+        "src/renderer/space.html",
+        "src/main/startup/profile-startup/dev-instance-identity.ts",
+        "config/scripts/development/electron-bundle-cache/dev-electron-bundle-identity.mjs",
+        "src/main/window/ownership/secondary-full-window-opener.ts"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/main/window/window-title-status.ts",
+          "text": "? 'Synapse Lab'"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/main/window/window-title-status.ts",
+          "text": "'Orca'"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/main/window/window-title-status.ts",
+          "text": "— Orca"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/window/dashboard-popout-window.ts",
+          "text": "'Synapse Lab Agent Dashboard'"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/main/window/dashboard-popout-window.ts",
+          "text": "Orca"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/window/workspace-space-window.ts",
+          "text": "'Synapse Lab Space Beta'"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/main/window/workspace-space-window.ts",
+          "text": "Orca"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/renderer/popout.html",
+          "text": "<title>Orca"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/renderer/space.html",
+          "text": "<title>Orca"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/startup/profile-startup/dev-instance-identity.ts",
+          "text": "const BASE_APP_NAME = 'Synapse Lab'"
+        },
+        {
+          "type": "contains",
+          "file": "config/scripts/development/electron-bundle-cache/dev-electron-bundle-identity.mjs",
+          "text": "'Synapse Lab Dev'"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/main/window/ownership/secondary-full-window-opener.ts",
+          "text": "— Orca"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/main/window/ownership/secondary-full-window-opener.ts",
+          "text": ": 'Orca'"
+        }
+      ],
+      "tests": [],
+      "also": "not-contains 검사. macOS Dock 메뉴는 앱 이름과 열린 창 제목을 보여 줌"
+    },
+    {
+      "id": "B8",
+      "area": "B",
+      "title": "Computer Use 도우미 이름·경로·서명 제외·권한 창 문구에 Orca 금지",
+      "issues": [308],
+      "prs": [],
+      "files": [
+        "src/main/computer/macos-native/macos-native-provider-paths.ts",
+        "config/electron-builder.config.cjs",
+        "config/scripts/native-build/macos/build-computer-macos.mjs",
+        "config/scripts/native-build/composition/build-native-for-platform.mjs",
+        "config/scripts/runtime-verification/desktop-transport/verify-computer-native.mjs",
+        "native/computer-use-macos/Sources/OrcaComputerUseMacOSCore/PermissionWindowCopy.swift",
+        "src/renderer/src/components/settings/computer-use/ComputerUseSkillSetupPanel.tsx",
+        "tests/e2e/desktop/computer-use/computer-driver.ts"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/main/computer/macos-native/macos-native-provider-paths.ts",
+          "text": "Synapse Lab Computer Use.app"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/main/computer/macos-native/macos-native-provider-paths.ts",
+          "text": "Orca Computer Use.app"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/main/computer/macos-native/macos-native-provider-paths.ts",
+          "text": "Adehone Computer Use.app"
+        },
+        {
+          "type": "contains",
+          "file": "config/electron-builder.config.cjs",
+          "text": "'/Contents/Resources/Synapse Lab Computer Use\\\\.app(?:/|$)'"
+        },
+        {
+          "type": "not-contains",
+          "file": "config/electron-builder.config.cjs",
+          "text": "Orca Computer Use"
+        },
+        {
+          "type": "contains",
+          "file": "config/scripts/native-build/macos/build-computer-macos.mjs",
+          "text": "Synapse Lab Computer Use.app"
+        },
+        {
+          "type": "contains",
+          "file": "config/scripts/native-build/macos/build-computer-macos.mjs",
+          "text": "com.hanwha.synapselab.computer-use"
+        },
+        {
+          "type": "contains",
+          "file": "config/scripts/native-build/composition/build-native-for-platform.mjs",
+          "text": "Synapse Lab Computer Use.app"
+        },
+        {
+          "type": "contains",
+          "file": "config/scripts/runtime-verification/desktop-transport/verify-computer-native.mjs",
+          "text": "Synapse Lab Computer Use.app"
+        },
+        {
+          "type": "contains",
+          "file": "native/computer-use-macos/Sources/OrcaComputerUseMacOSCore/PermissionWindowCopy.swift",
+          "text": "private static let korean"
+        },
+        {
+          "type": "not-contains",
+          "file": "native/computer-use-macos/Sources/OrcaComputerUseMacOSCore/PermissionWindowCopy.swift",
+          "text": "Orca"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/renderer/src/components/settings/computer-use/ComputerUseSkillSetupPanel.tsx",
+          "text": "Orca Computer Use skill"
+        },
+        {
+          "type": "not-contains",
+          "file": "tests/e2e/desktop/computer-use/computer-driver.ts",
+          "text": "Orca Computer Use Draft Fixture"
+        }
+      ],
+      "tests": [
+        "src/main/computer/macos-native/macos-native-provider-paths.test.ts",
+        "native/computer-use-macos/Tests/OrcaComputerUseMacOSTests/PermissionWindowCopyTests.swift"
+      ],
+      "also": "macOS 전용 TC3(Info.plist·아이콘 해시·codesign) 및 Swift TC4는 .github/workflows/computer-macos-native.yml(mac-native-owner-smoke 잡, 보조 검사)에서 실행됨"
+    },
+    {
+      "id": "C11",
+      "area": "C",
+      "title": "서버 개발(Kotlin/Java · Spring) 봇 템플릿",
+      "issues": [310, 347],
+      "prs": [],
+      "files": [
+        "src/shared/bots/bot-template-catalog/server-coding.ts",
+        "src/shared/bots/bot-template-catalog/synapse-lab.ts",
+        "src/main/bots/bot-template-server-files.ts",
+        "src/shared/bot-mascots/SRV.svg",
+        "src/shared/bot-mascots/SRV.webp",
+        "src/shared/bot-mascots/SRV-rim.webp",
+        "mobile/assets/bot-mascots/SRV.webp"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/shared/bots/bot-template-catalog/server-coding.ts"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
+          "text": "BOT_TEMPLATES_SERVER_CODING"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-server-files.ts",
+          "text": "export const SERVER_DEV_AUTOMATIONS_DOC = ''"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/server-coding.ts",
+          "text": "'server-legacy-systems'"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/server-coding.ts",
+          "text": "'server-mybatis'"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/server-mybatis.ts",
+          "text": "commit 88e768f5"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-server-files.ts",
+          "text": "load `server-legacy-systems`"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/shared/bot-mascots/SRV.svg"
+        },
+        {
+          "type": "file-exists",
+          "file": "mobile/assets/bot-mascots/SRV.webp"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/ko.json",
+          "path": "bots.templates.server-dev.name",
+          "value": "서버 개발"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/en.json",
+          "path": "bots.templates.server-dev.name",
+          "value": "Server development"
+        }
+      ],
+      "tests": ["src/main/bots/bot-template-soul-extras.test.ts"]
+    },
+    {
+      "id": "C12",
+      "area": "C",
+      "title": "모바일 웹 개발 봇 템플릿 운영/배포 스킬 및 안전 규칙",
+      "issues": [311],
+      "prs": [],
+      "files": [
+        "src/main/bots/bot-template-mobile-web-files.ts",
+        "src/main/bots/bot-template-skills/mobile-web-deploy-ops.ts",
+        "src/shared/bots/bot-templates.ts",
+        "src/shared/bots/bot-template-view.ts",
+        "src/shared/bots/bot-template-catalog/mobile-coding.ts",
+        "src/main/bots/bot-template-skill-text.ts",
+        "src/main/bots/bot-template-skills/mobile-web-third-party-notices.ts",
+        "resources/licenses/ecc/README.md"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/mobile-coding.ts",
+          "text": "'mobile-web-deploy-ops'"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-mobile-web-files.ts",
+          "text": "without explicit one-time owner approval via the planning bot"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/mobile-web-deploy-ops.ts",
+          "text": "SKIPPED (no pre-deploy baseline)"
+        },
+        {
+          "type": "contains",
+          "file": "resources/licenses/ecc/README.md",
+          "text": "2cf567c0"
+        }
+      ],
+      "tests": [
+        "src/main/bots/bot-template-soul-extras.test.ts",
+        "src/shared/bots/bot-template-text.test.ts"
+      ]
+    },
+    {
+      "id": "C13",
+      "area": "C",
+      "title": "안드로이드·iOS 개발 봇 템플릿 출시·운영 스킬 및 안전 규칙 (1단계)",
+      "issues": [313],
+      "prs": [],
+      "files": [
+        "src/main/bots/bot-template-android-files.ts",
+        "src/main/bots/bot-template-ios-files.ts",
+        "src/main/bots/bot-template-skills/android-release-ops.ts",
+        "src/main/bots/bot-template-skills/ios-release-ops.ts",
+        "src/shared/bots/bot-templates.ts",
+        "src/shared/bots/bot-template-view.ts",
+        "src/shared/bots/bot-template-catalog/mobile-coding.ts",
+        "src/main/bots/bot-template-skill-text.ts",
+        "resources/licenses/native-release-ops/README.md"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/mobile-coding.ts",
+          "text": "'android-release-ops'"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/mobile-coding.ts",
+          "text": "'ios-release-ops'"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-android-files.ts",
+          "text": "Play cannot downgrade installed users"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-ios-files.ts",
+          "text": "App Store cannot downgrade installed users"
+        },
+        {
+          "type": "contains",
+          "file": "resources/licenses/native-release-ops/README.md",
+          "text": "8e780adf"
+        },
+        {
+          "type": "contains",
+          "file": "resources/licenses/native-release-ops/README.md",
+          "text": "6b09259f"
+        }
+      ],
+      "tests": [
+        "src/main/bots/bot-template-soul-extras.test.ts",
+        "src/shared/bots/bot-template-text.test.ts"
+      ]
+    },
+    {
+      "id": "C14",
+      "area": "C",
+      "title": "UI/UX 디자인 봇 및 공통 디자인 계약과 검수",
+      "issues": [317],
+      "prs": [],
+      "files": [
+        "src/shared/bots/bot-template-catalog/synapse-lab.ts",
+        "src/shared/bots/bot-template-catalog/mobile-coding.ts",
+        "src/shared/bots/bot-template-catalog/electron-coding.ts",
+        "src/shared/bots/bot-template-catalog/server-coding.ts",
+        "src/main/bots/bot-template-skill-text.ts",
+        "src/main/bots/bot-template-skills/design-harness.ts",
+        "src/shared/bots/design-harness-rules.ts",
+        "src/main/bots/bot-template-soul-extras.ts",
+        "src/renderer/src/i18n/locales/en.json",
+        "src/renderer/src/i18n/locales/ko.json",
+        "src/shared/bot-mascots/UXD.svg",
+        "src/shared/bot-mascots/UXD.webp",
+        "src/shared/bot-mascots/UXD-rim.webp",
+        "mobile/assets/bot-mascots/UXD.webp"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
+          "text": "id: 'ui-ux-design'"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
+          "text": "  BOT_TEMPLATE_DESIGN,"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
+          "text": "skills: ['design-harness']"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
+          "text": "'work-breakdown',\n    'design-harness'"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/mobile-coding.ts",
+          "text": "'design-harness',\n      'android-planner'"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/mobile-coding.ts",
+          "text": "'design-harness',\n      'ios-planner'"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/mobile-coding.ts",
+          "text": "'design-harness',\n      'mobile-web-planner'"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/electron-coding.ts",
+          "text": "'design-harness',\n      'electron-planner'"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/server-coding.ts",
+          "text": "'design-harness',\n      'server-planner'"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skill-text.ts",
+          "text": "'design-harness': designHarness"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/design-harness.ts",
+          "text": "name: design-harness"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/design-harness-rules.ts",
+          "text": "skills/design-harness/SKILL.md"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-soul-extras.ts",
+          "text": "skills.includes('design-harness')"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-soul-extras.ts",
+          "text": "...(extras?.how ?? []), DESIGN_HARNESS_RULE"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/en.json",
+          "path": "bots.templates.ui-ux-design.name",
+          "value": "UI/UX design"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/ko.json",
+          "path": "bots.templates.ui-ux-design.name",
+          "value": "UI/UX 디자인"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
+          "text": "mascot: 'UXD'"
+        },
+        { "type": "file-exists", "file": "src/shared/bot-mascots/UXD.svg" },
+        { "type": "file-exists", "file": "src/shared/bot-mascots/UXD.webp" },
+        { "type": "file-exists", "file": "src/shared/bot-mascots/UXD-rim.webp" },
+        { "type": "file-exists", "file": "mobile/assets/bot-mascots/UXD.webp" }
+      ],
+      "tests": [
+        "src/main/bots/bot-template-soul-extras.test.ts",
+        "src/shared/bots/bot-template-text.test.ts",
+        "src/shared/bots/bot-skill-allowlist.test.ts"
+      ]
     }
   ]
 }

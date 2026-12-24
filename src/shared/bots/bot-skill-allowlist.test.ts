@@ -10,6 +10,7 @@ const COMMON_ORCA_SKILLS = [
 ]
 
 const EXPECTED_SKILLS_BY_TEMPLATE: Record<string, readonly string[]> = {
+  'ui-ux-design': COMMON_ORCA_SKILLS,
   'product-planning': [...COMMON_ORCA_SKILLS, 'orca-jira', 'jira-tickets'],
   'android-dev': [
     ...COMMON_ORCA_SKILLS,
@@ -44,6 +45,7 @@ const EXPECTED_SKILLS_BY_TEMPLATE: Record<string, readonly string[]> = {
     'security-review',
     'run'
   ],
+  'server-dev': [...COMMON_ORCA_SKILLS, 'code-review', 'simplify', 'security-review', 'run'],
   'pr-review': [...COMMON_ORCA_SKILLS, 'code-review', 'security-review'],
   'unreviewed-work': [...COMMON_ORCA_SKILLS, 'code-review', 'security-review'],
   'security-check': [...COMMON_ORCA_SKILLS, 'code-review', 'security-review'],
@@ -71,8 +73,7 @@ const EXPECTED_SKILLS_BY_TEMPLATE: Record<string, readonly string[]> = {
 }
 
 describe('defaultAllowedGlobalSkills', () => {
-  it('covers all 29 built-in templates with exact Orca and Claude built-in skills', () => {
-    expect(BOT_TEMPLATES).toHaveLength(29)
+  it('covers all built-in templates with exact Orca and Claude built-in skills', () => {
     expect(Object.keys(EXPECTED_SKILLS_BY_TEMPLATE).sort()).toEqual(
       BOT_TEMPLATES.map((template) => template.id).sort()
     )

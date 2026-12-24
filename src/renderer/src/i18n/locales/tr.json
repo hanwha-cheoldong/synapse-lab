@@ -356,10 +356,11 @@
       "moveToWindow": "Pencereye Taşı",
       "showWindow": "Pencereyi Göster",
       "mainWindow": "Ana Pencere",
-      "moveBackToMainWindow": "Ana Pencereye Geri Taşı",
-      "moveCountBackToMainWindow": "{{count}} Öğeyi Ana Pencereye Geri Taşı",
+      "moveBackToMainWindow": "Ana Pencereye Taşı",
+      "moveAllBackToMainWindow": "{{count}} Öğenin Tümünü Ana Pencereye Taşı",
+      "moveCountBackToMainWindow": "{{count}} Öğeyi Ana Pencereye Taşı",
       "showHostWindow": "{{host}} (Pencereyi Göster)",
-      "moveHostBackToMain": "{{host}} (Ana Pencereye Geri Taşı)",
+      "moveHostBackToMain": "{{host}} (Ana Pencereye Taşı)",
       "floatingTerminal": "Yüzen Terminal",
       "busy": "Çalışma alanı zaten pencereler arasında taşınıyor.",
       "archived": "Arşivlenmiş çalışma alanları yeni pencerede açılamaz.",
@@ -378,6 +379,7 @@
     },
     "botWindow": {
       "offlineNotice": "Sunucu çevrimdışı. Yeniden bağlanana kadar işlemler kullanılamaz.",
+      "hostFullNotice": "{{bot}} botunun bilgisayarı bağlantı sınırına ulaştı. Synapse Lab denemeye devam edecek.",
       "offlineBot": "Çevrimdışı bot"
     },
     "tabWindow": {
@@ -390,6 +392,16 @@
     },
     "threadsSplit": {
       "resize": "İleti dizileri bölümünün yüksekliğini ayarla"
+    },
+    "hoverCard": {
+      "pullRequest": "Pull request {{reference}}",
+      "mergeRequest": "Merge request {{reference}}",
+      "issue": "Sorun {{reference}}",
+      "startedByAutomation": "Bir otomasyon tarafından başlatıldı",
+      "startedBy": "Başlatan: {{name}}",
+      "madeWithCli": "Synapse Lab CLI ile oluşturuldu",
+      "stopPort": "Durdur",
+      "stopNamedPort": "Durdur: {{name}}"
     }
   },
   "app": {
@@ -1306,7 +1318,8 @@
         "gitBlameToggleDescription": "Geçerli satırı en son kimin, ne zaman değiştirdiğini görün. Commit'i açmak için tıklayın.",
         "antigravityToggleDescription": "Etkin çalışma alanının abonelik kullanımı.",
         "copilotToggleDescription": "Copilot CLI hesabınızda kalan yapay zekâ kredileri.",
-        "deepseekToggleDescription": "Ön ödemeli API bakiyesi."
+        "deepseekToggleDescription": "Ön ödemeli API bakiyesi.",
+        "mistralVibeToggleDescription": "Vibe CLI üzerinden alınan aylık bütçe."
       },
       "menuBarIcon": {
         "description": "macOS menü çubuğundan Synapse Lab'ya erişin ve etkinliği kontrol edin.",
@@ -1331,7 +1344,7 @@
         "textSize": "Metin boyutu",
         "textSizeDescription": "Mesajlar, etkinlik ve giriş alanı için geçerlidir. Sohbette {{increase}} veya {{decrease}} ile ayarlayın.",
         "codeTextSize": "Kod metni boyutu",
-        "codeTextSizeDescription": "Kod blokları, satır içi kod, komutlar ve araç çıktısı.",
+        "codeTextSizeDescription": "Kod blokları, komutlar ve araç çıktısı.",
         "lineHeight": "Satır yüksekliği",
         "lineHeightDescription": "Mesaj paragrafları ve listeleri için satır aralığı.",
         "lineHeightKeywordLineHeight": "satır yüksekliği",
@@ -1410,7 +1423,10 @@
       },
       "worktreeCardStyle": {
         "prFocused": "PR odaklı",
-        "minimal": "Minimal"
+        "minimal": "Minimal",
+        "preview": "Önizleme",
+        "sampleTitle": "Ödeme toplamını düzelt",
+        "sampleAgentMessage": "Toplamlar artık vergiyi içeriyor"
       },
       "warpThemes": {
         "couldNotReadFile": "Dosya okunamadı.",
@@ -1502,6 +1518,7 @@
         "worktreeProfileLabel": "Çalışma alanı: {{name}}"
       },
       "extensions": {
+        "teamDisabled": "Ekibiniz tarayıcı eklentilerini kapattı.",
         "sourceUnpacked": "Paketlenmemiş",
         "sourceWebStore": "Chrome Web Store",
         "options": "Seçenekler",
@@ -1564,6 +1581,7 @@
         "neverHeading_one": "Parolası hiç kaydedilmeyen {{count}} site",
         "neverHeading_other": "Parolası hiç kaydedilmeyen {{count}} site",
         "removeNever": "Kaldır",
+        "importBlockedByTeam": "Parola içe aktarma ekibiniz tarafından kapatıldı.",
         "importFailed": "Parolalar içe aktarılamadı",
         "importDuplicates": "{{count}} parola zaten kayıtlı",
         "importConflicts": "Farklı bir parola kayıtlı olduğu için {{count}} kayıt değiştirilmedi",
@@ -1655,6 +1673,7 @@
       }
     },
     "agents": {
+      "fullAccessTeamDisabled": "Ekibiniz tam erişimi kapattı. Tam erişime ayarlanmış ajanlar bunun yerine onay ister.",
       "permissionsTitle": "İzinler",
       "permissionsChoiceExplanation": "Ajanların sormadan yapabileceklerini belirleyin. Aşağıda ajanlara özel ayarlar yapabilirsiniz.",
       "permissionEachOwn": "Her ajanın kendi ayarları",
@@ -1991,8 +2010,8 @@
       "useExample": "Bu örneği kullan",
       "description": "Bir çalışma alanı oluşturulduğunda bu klasörde çalışan betikler. Tüm çalışma alanları aynı klasörü kullanır. Yerel betikler bu bilgisayarda saklanır; `synapse-lab.yaml` içindeki betikler ekibinizle paylaşılır. `synapse-lab.yaml` yoksa `orca.yaml` kullanılır.",
       "invalidSetup": "Dosya mevcut, ancak Synapse Lab geçerli bir kurulum betiği bulamadı.",
-      "supportedKeys": "Yalnızca desteklenen anahtarları tanımlayın: `scripts` ve `setup`.",
-      "supportedArchiveKeys": "Yalnızca desteklenen anahtarları tanımlayın: `scripts`, `setup` ve `archive`.",
+      "supportedKeys": "Desteklenen üst düzey anahtarlar arasında {{keys}} bulunur. `setup` anahtarlarını `scripts` altına ekleyin.",
+      "supportedArchiveKeys": "Desteklenen üst düzey anahtarlar arasında {{keys}} bulunur. `setup` ve `archive` anahtarlarını `scripts` altına ekleyin.",
       "invalidArchive": "Dosya mevcut, ancak Synapse Lab geçerli bir kurulum veya arşivleme betiği bulamadı."
     },
     "uninstall": {
@@ -2081,6 +2100,14 @@
         "hooksStillPresent": "Synapse Lab kancaları bu dosyada hâlâ mevcut.",
         "otherBuildUsesHooks": "{{otherBuild}} bu kancaları hâlâ kullanıyor.",
         "otherBuildUsesScripts": "{{otherBuild}} bunları hâlâ kullanıyor.",
+        "daemonsUnverified": "Hangi terminal arka plan süreçlerinin çalıştığı doğrulanamadı.",
+        "daemonStopUnconfirmed": "Terminalin arka plan işleminin durduğu doğrulanamadı.",
+        "daemonReplaced": "Farklı bir terminal arka plan süreci başlatıldı. Kaldırma planını yeniden gözden geçirin.",
+        "retiredMacServiceStopUnconfirmed": "macOS'ta artık kullanılmayan terminal hizmetinin durduğu doğrulanamadı.",
+        "daemonStillRunning": "Terminalin arka plan işlemi hâlâ çalışıyor.",
+        "macServicePidUnverified": "macOS terminal hizmetinin PID'si doğrulanamadı",
+        "macServicesTooMany": "Güvenle kurtarılamayacak kadar çok macOS terminal hizmeti var",
+        "macServiceReleaseFailed": "macOS terminal hizmetinin kaydı kaldırılamadı.",
         "stillInstalledUnits": "Hâlâ kurulu: {{units}}",
         "stillUsedByAgents": "Hâlâ {{names}} tarafından kullanılıyor.",
         "unverifiedDaemon": "Synapse Lab işlem kimliğini doğrulayamadı. Terminalin arka plan işlemini elle durdurun."
@@ -2149,6 +2176,19 @@
       }
     },
     "general": {
+      "settingsFile": {
+        "edit": "Dosyayı düzenle",
+        "unreadable": "Synapse Lab bu dosyayı okuyamadığı için önceki ayarlarınızı kullanmaya devam ediyor.",
+        "unwritable": "Synapse Lab değişiklikleri bu dosyaya kaydedemiyor.",
+        "pending": "Burada yaptığınız değişiklikler bu bilgisayarda saklanır.",
+        "invalid": "Değerleri geçersiz olduğu için uygulanmayan ayarlar: {{keys}}",
+        "ignored": "Bu dosyadan belirlenemeyen ayarlar: {{keys}}",
+        "openFailed": "settings.json açılamadı",
+        "title": "Ayarlar dosyası",
+        "description": "Tercihlerinizi içeren dosyayı eşitleyebilir veya gizli yapılandırma dosyalarınızla (dotfiles) birlikte saklayabilirsiniz. Dosya hesapları, klasörleri ve komutları içermez.",
+        "repeated": "{{key}} anahtarı {{line}} numaralı satırda tekrar belirtilmiş.",
+        "mistake": "{{line}} numaralı satırın çevresindeki JSON kodunu kontrol edin."
+      },
       "openInMenu": {
         "keyword": {
           "windsurf": "Windsurf",
@@ -2159,6 +2199,9 @@
       },
       "search": {
         "keywords": {
+          "dotfiles": "gizli yapılandırma dosyaları",
+          "sync": "eşitleme",
+          "backup": "yedekleme",
           "source": "kaynak",
           "root": "kök",
           "custom": "özel",
@@ -2235,7 +2278,8 @@
         "automationHelp": "Çalıştırma geçmişi de silinir.",
         "artifact": "Bir artifact'i silme",
         "artifactHelp": "Herkese açık bağlantıya sahip olan herkes erişimini kaybeder.",
-        "chat": "Sohbet silme"
+        "chat": "Sohbet silme",
+        "phone": "Bir telefonu kaldırma"
       },
       "pages": {
         "folder": "Çalışma alanı klasörü",
@@ -2315,6 +2359,7 @@
       "keywordSupplyChain": "tedarik zinciri"
     },
     "bots": {
+      "permissionDefaultTooltipTeamDisabled": "Ekibiniz “{{configured}}” modunu kapattığı için bot “{{mode}}” modunda başlar.",
       "tidyUp": {
         "readChats_one": "{{count}} sohbet okundu",
         "readChats_other": "{{count}} sohbet okundu",
@@ -2534,7 +2579,7 @@
           "urlPlaceholder": "https://example.com/mcp",
           "transport": "Akış destekli HTTP · localhost bu CoBot’un çalıştığı bilgisayarı ifade eder.",
           "headers": "Üstbilgiler",
-          "authHint": "Sunucu tarayıcıda oturum açmanızı gerektiriyorsa, yerel kontrolün ardından “Oturum aç” düğmesi görünür.",
+          "authHint": "Tarayıcıda oturum açmanız gerekiyorsa Synapse Lab sunucuyu kontrol ettikten sonra “Oturum aç” düğmesi görünür.",
           "executable": "Çalıştırılabilir dosya",
           "commandPlaceholder": "npx",
           "args": "Bağımsız değişkenler",
@@ -2982,6 +3027,10 @@
         "protocol": "model bağlam protokolü",
         "tools": "araçlar",
         "servers": "sunucular"
+      },
+      "sealing": {
+        "unavailable": "Sistem anahtarlığı kullanılamadığından ortam değişkenleri ve üstbilgi değerleri burada kaydedilemiyor. Anahtarlığı kullanılabilir hale getirip yeniden deneyin.",
+        "remoteHost": "Bu uzak bilgisayarda kayıtlı değerler, kendi bilgisayarınızdan farklı bir koruma düzeyine sahip olabilir. Uzak bilgisayarın hesabını ve yedeklemelerini güvende tutun."
       }
     },
     "pairedServerAccess": {
@@ -3075,6 +3124,7 @@
       }
     },
     "shareSkills": {
+      "teamDisabled": "Ekibiniz beceri paylaşımını kapattı.",
       "hostReadFailed": "{{host}} üzerindeki beceri yayımlama ayarları yüklenemedi.",
       "hostUnsupported": "{{host}} üzerinde beceri paylaşmak için daha yeni bir Synapse Lab gerekiyor. {{host}} üzerinde Synapse Lab’yı güncelleyin."
     },
@@ -3414,9 +3464,18 @@
           "items": "öğeler"
         }
       },
-      "threadsView": {
-        "title": "İleti dizisi görünümü",
-        "description": "Tüm çalışma alanlarındaki ajan konuşmalarını kenar çubuğunda göster."
+      "macTerminalHostIdentity": {
+        "title": "Terminallerde yerel ağ erişimini koru",
+        "description": "Synapse Lab güncellemesi veya çökmesi sonrasında bu Mac’teki terminallerin yerel ağ erişimini kaybetmesini önler.",
+        "copy": "Bu ayar kapalıyken Synapse Lab güncellendiğinde veya terminal hizmeti çöktüğünde bu Mac’teki terminaller yerel ağınıza erişimi kaybedebilir (“No route to host”). Açma veya kapatma, terminal hizmetini yeniden başlattığınızda geçerli olur. Bu işlem çalışan oturumları sonlandırır; Synapse Lab’dan çıkmak yeterli değildir.",
+        "restartBanner": "Değişikliği uygulamak için terminal hizmetini yeniden başlatın. Bu işlem çalışan oturumları sonlandırır.",
+        "restart": "Terminalleri yeniden başlat",
+        "kw": {
+          "localNetwork": "yerel ağ",
+          "lan": "lan",
+          "noRoute": "no route to host",
+          "terminal": "terminal"
+        }
       }
     },
     "recoverServer": {
@@ -3500,7 +3559,7 @@
     "mainWindow": "Ana Pencere",
     "moveWorkspaceToNewWindow": "Çalışma Alanını Yeni Pencereye Taşı",
     "moveTabToNewWindow": "Sekmeyi Yeni Pencereye Taşı",
-    "moveBackToMainWindow": "Ana Pencereye Geri Taşı",
+    "moveBackToMainWindow": "Ana Pencereye Taşı",
     "windowTitleFormat": "{{title}} — Synapse Lab"
   },
   "tray": {
@@ -7552,7 +7611,8 @@
             "claudeUseMultiKindTooltip_one": "{{count}} sıfırlama hakkından 1 tanesini kullanır",
             "claudeUseMultiKindTooltip_other": "{{count}} sıfırlama hakkından 1 tanesini kullanır",
             "claudeLimitResetsAvailable_one": "{{count}} sıfırlama hakkı kullanılabilir",
-            "claudeLimitResetsAvailable_other": "{{count}} sıfırlama hakkı kullanılabilir"
+            "claudeLimitResetsAvailable_other": "{{count}} sıfırlama hakkı kullanılabilir",
+            "mistralVibeUsageMenu": "Mistral Vibe Kullanımı"
           },
           "StatusBarUsageEmptyCta": {
             "828c764a79": "Bir hesap bağlayın",
@@ -7786,7 +7846,13 @@
                 "apiKey": "DeepSeek API anahtarı reddedildi. Ayarlar bölümünde değiştirin."
               }
             },
-            "remoteOwnerManagedByDesktop": "{{server}} hesapları ana masaüstü bilgisayarı tarafından yönetilir."
+            "remoteOwnerManagedByDesktop": "{{server}} hesapları ana masaüstü bilgisayarı tarafından yönetilir.",
+            "mistralVibe": {
+              "refresh": {
+                "label": "Yenilemek için Vibe’ı çalıştırın",
+                "message": "Synapse Lab’nın çalıştığı bilgisayarda bir terminal açıp vibe komutunu çalıştırın. Başlamasını bekleyip kullanımı tekrar sorgulayın."
+              }
+            }
           },
           "SshTargetStatusRow": {
             "sshHost": "SSH sunucusu"
@@ -10515,9 +10581,7 @@
           "a122332371": "wrk_… (otomatik arama için boş bırakın)",
           "dbdb0b0bd8": "Çalışma alanı kimliği geçersiz kılma",
           "d70a5287a4": "Otomatik arama başarısız olursa isteğe bağlı çalışma alanı kimliği geçersiz kılma.",
-          "d5267cce63": "). Auth çerezi çalışma alanı keşfini hâlâ kapsar; yalnızca auth kullanım için yeterli değildir. OpenCode Go kimlik doğrulaması web tabanlıdır ve Windows ile WSL terminalleri arasında paylaşılır.",
           "62ab430f94": "Tarayıcınızın DevTools → Network → herhangi bir opencode.ai isteğinden, __Host-console_session dahil tam Cookie başlığını yapıştırın (örn.",
-          "37b4b4a3f7": "auth=…; __Host-console_session=…",
           "67e3c33670": "OpenCode Go oturum çerezi",
           "0335bd31d5": "Oran sınırı verilerini almak için __Host-console_session dahil tam opencode.ai Cookie başlığını yapıştırın.",
           "ea631977b5": "OpenCode Go sağlayıcı ayarlarını yapılandırın.",
@@ -11022,8 +11086,8 @@
           "dd6f0a1d45": "Evcil Hayvan",
           "0e89a574ae": "Sağ alt köşede yüzen animasyonlu evcil hayvan.",
           "nativeChat": {
-            "resumeTitle": "Yeniden başlatmada çalışan sohbetleri sürdür",
-            "resumeCopy": "Synapse Lab kapatıldığında veya güncellendiğinde çalışmakta olan sohbetleri sürdürün.",
+            "resumeTitle": "Yeniden başlatmada çalışan ajanları sürdür",
+            "resumeCopy": "Synapse Lab yeniden başladığında kesintiye uğrayan sohbetleri sürdür. Bu bilgisayar yeniden başladığında desteklenen terminal ajanlarını da yeniden aç ve çalışmakta olanlardan devam etmelerini iste.",
             "resumeToggleLabel": "Yeniden başlatma sonrasında otomatik devam etmeyi aç/kapat",
             "shellEnvNamesLabel": "Kabuğunuzdan aktarılacak değişkenler",
             "shellEnvNamePlaceholder": "Değişken adı",
@@ -11390,12 +11454,10 @@
         "MobilePane": {
           "dd3cd78d04": "Synapse Lab Mobile ile Tarayın",
           "ee56f1c7e4": "Mobilden ayrıldıktan sonraki terminal boyutu",
-          "3939fd062c": "Bir cihazı iptal etmek, o cihazın bağlantısını hemen keser.",
+          "3939fd062c": "Bir telefonu kaldırmak bağlantısını hemen keser.",
           "254a6d09e4": "Eşleştirildi",
           "e778ecb209": "Ya da bu kodu mobil uygulamaya yapıştırın:",
           "310924ad2c": "Bu kodu Synapse Lab mobil uygulamasıyla tarayın. Her kod benzersiz bir cihaz belirteci oluşturur.",
-          "870e1b5ca5": "Cihaz iptal edilemedi",
-          "2e3dd0bc29": "Cihaz iptal edildi",
           "711231348f": "Eşleştirme kodu kopyalanamadı",
           "e3c427e020": "QR kodu oluşturulamadı",
           "d714614dbf": "Ağ arayüzleri yenilenemedi",
@@ -11404,8 +11466,8 @@
           "c474aa09d8": "1 dakika sonra",
           "aa1263e881": "Telefon boyutunda tut (varsayılan)",
           "6436e56546": "Mobil eşleştirme için QR Kod",
-          "1b1b70279a": "Henüz eşleştirilmiş cihaz yok.",
-          "1592afcc7a": "Henüz eşleştirilmiş cihaz yok. QR kodunu Synapse Lab mobil uygulamasıyla tarayın.",
+          "1b1b70279a": "Henüz eşleştirilmiş telefon yok.",
+          "1592afcc7a": "Henüz eşleştirilmiş telefon yok. QR kodunu Synapse Lab mobil uygulamasıyla tarayın.",
           "pairingQrError": "Bu eşleştirme kodu QR kod olarak oluşturulamadı. Bunun yerine kodu Synapse Lab Mobile'a kopyalayın.",
           "pairingCodeReady": "Eşleştirme kodu hazır",
           "copyPairingCode": "Eşleştirme kodunu kopyala",
@@ -11414,7 +11476,7 @@
           "codeRefreshesAutomatically": "Kod otomatik olarak yenilenir. Kopyalanan kod en fazla 10 dakika çalışır.",
           "legacyEncryption": "Eski şifreleme kullanıyor. Bu cihazdaki Synapse Lab uygulamasını güncelleyin.",
           "olderPairingMethod": "Eski bir eşleştirme yöntemi kullanıyor. Bu telefondaki Synapse Lab uygulamasını güncelleyin.",
-          "5f539ff331": "Eşleştirilmiş Cihazlar"
+          "5f539ff331": "Eşleştirilmiş telefonlar"
         },
         "MobileSettingsPane": {
           "b5a2ed83ff": "App Store",
@@ -11425,7 +11487,9 @@
           "174f4a3c6d": "Terminalleri ve ajanları telefonunuzdan kontrol edin.",
           "682293cadf": "Sol kenar çubuğunun üst kısmında Synapse Lab Mobile düğmesini gösterin.",
           "d4f2b65f30": "Kenar çubuğunda Synapse Lab Mobile kısayolunu gösterin.",
-          "49089c92b3": "Synapse Lab Mobile Düğmesini Göster"
+          "49089c92b3": "Synapse Lab Mobile Düğmesini Göster",
+          "signInOutro": " üzerinden yükleyin, ardından aşağıdan oturum açın veya eşleştirin.",
+          "accountAccessNote": "Hesabınızda oturum açmış telefonlar bu bilgisayarı açabilir."
         },
         "NotificationsPane": {
           "2772d2f257": "Tetikleyen worktree zaten görünürken bildirimleri atlayın.",
@@ -11631,7 +11695,7 @@
           "175daba180": "Örnek",
           "623e0c9f31": "`{{fileName}}` okunamadı veya ayrıştırılamadı",
           "07ba35bc68": "`scripts:` altındaki girintiyi kontrol edin. Hook anahtarları iki boşluk, komut satırları ise dört boşluk kullanmalıdır.",
-          "787ca433ef": "Yalnızca desteklenen anahtarları tanımlayın: `scripts`, `setup`, `archive` ve `issueCommand`.",
+          "787ca433ef": "Desteklenen üst düzey anahtarlar arasında {{keys}} bulunur. `setup` ve `archive` anahtarlarını `scripts` altına ekleyin.",
           "ecc73d9125": "Dosyanızı aşağıdaki çalışan şablonla karşılaştırın ve gerekirse aynı yapıyı kopyalayın.",
           "0cc712b823": "Temel yapılandırma dosyası repo kökünde mevcut, ancak Synapse Lab desteklenen hook tanımlarını henüz ayrıştıramadı.",
           "aba825233f": "Dosya, Synapse Lab'nın bu sürümünün tanımadığı yapılandırma anahtarları içeriyor. Synapse Lab'yı güncellemeniz veya dosyada yazım hatası olup olmadığını kontrol etmeniz gerekebilir.",
@@ -12947,7 +13011,9 @@
             "deepseekTitle": "DeepSeek bakiyesi",
             "deepseekDescription": "DeepSeek API ön ödemeli bakiyenizi durum çubuğunda gösterin.",
             "deepseek": "deepseek",
-            "balance": "bakiye"
+            "balance": "bakiye",
+            "mistralVibeUsage": "Mistral Vibe kullanımı",
+            "mistralVibeUsageDescription": "Aylık Mistral Vibe bütçesini durum çubuğunda göster."
           }
         },
         "auto": {
@@ -13252,7 +13318,7 @@
             },
             "worktreeCardStyle": {
               "title": "Kart stili",
-              "description": "Çalışma alanı kartlarının kenar çubuğunda nasıl görüneceğini seçin."
+              "description": "Çalışma alanı kartlarının görünümü."
             },
             "appRail": {
               "title": "Uygulama çubuğu",
@@ -14453,11 +14519,6 @@
           }
         },
         "WorkspaceDirectorySetting": {
-          "1a2b3c4d5e": "İstemci varsayılanı",
-          "2b3c4d5e6f": "Şuna uygula",
-          "3c4d5e6f7a": "İstemci varsayılanını geçersiz kılar",
-          "4d5e6f7a8b": "İstemci varsayılanını devralır",
-          "5e6f7a8b9c": "Sıfırla",
           "6f7a8b9cad": "Proje başına .orca/worktrees gibi göreli bir yol veya paylaşılan klasör için mutlak bir yol kullanın."
         },
         "agent-awake-copy": {
@@ -14552,7 +14613,7 @@
                   "52f75876be": "Tespit edilen repository'ler için pull request'ler ve commit durumları",
                   "0b5242f8a2": "{{value0}} · Pull request'ler ve commit durumları",
                   "40f678df73": "Azure DevOps kimlik bilgileri yapılandırılmış ancak kimlik doğrulanamadı. Belirteci, API temel URL'sini ve repository izinlerini kontrol edin, ardından ortam değişkenleri değiştiyse Synapse Lab'yı yeniden başlatın.",
-                  "7bd345e3f6": "yalnızca Synapse Lab API temel URL'sini git remote'undan türetemediğinde.",
+                  "7bd345e3f6": "(Azure DevOps Server’ı kendiniz barındırıyorsanız veya Synapse Lab uzak Git deposundan API temel URL’sini belirleyemiyorsa).",
                   "186a6689df": "SYNAPSE_LAB_AZURE_DEVOPS_API_BASE_URL",
                   "b8a10b07c1": ". Şunu ayarlayın",
                   "fbfd237f5e": "SYNAPSE_LAB_AZURE_DEVOPS_ACCESS_TOKEN",
@@ -14603,8 +14664,6 @@
           "projectOnThisHost": "Bu host'taki proje",
           "repositorySourceControlAi": "Siz değiştirmedikçe bu proje, bu cihazın Kaynak Kontrolü yapay zekâ varsayılanlarını devralır.",
           "agentLaunchDefaults": "Seçili ana makine, ajan varsayılanlarını, komutları, argümanları ve başlatma değişkenlerini kaydeder.",
-          "hostOverride": "Host geçersiz kılması",
-          "workspaceDirectory": "Bir host kendi worktree dizinine ihtiyaç duyana kadar istemci varsayılanı devralınır.",
           "providerHost": "Sağlayıcı host'u",
           "providerAccounts": "Her entegrasyonu yöneten ana makine, kimlik bilgilerini saklar ve hesaplarını kontrol eder.",
           "hostCollectionProjectScopes": "Komut kapsamı",
@@ -15701,6 +15760,7 @@
             "updateAnyway": "Yine de güncelle",
             "notNow": "Şimdi değil",
             "forceUpdate": "Terminaller çalışmaya devam eder ve sunucu yeniden başlatıldıktan sonra yeniden bağlanır.",
+            "forceUpdateLegacyChats": "Mevcut sohbetler ve terminaller çalışmaya devam edebilir. Bu eski sunucu, güncelleme sırasında gönderilen mesajların iletimini kesintiye uğratabilir. Yeni mesaj göndermeden önce güncellemenin bitmesini bekleyin.",
             "forceUpdateUncounted": "Synapse Lab bu cihazdaki terminalleri sayamadı. Güncelleme yalnızca cihazda terminal arka plan hizmeti çalışmıyorsa sürer. Synapse Lab sunucusunun doğrudan çalıştırdığı terminaller kapanır."
           },
           "description": "Synapse Lab, boş bir SSH sunucusuna kendini kurar ve güncel tutar.",
@@ -15783,8 +15843,9 @@
             "hostNewer": "Tamamlanamadı: bu ana makinedeki sunucuyu en son daha yeni bir Synapse Lab sürümü çalıştırdı. Synapse Lab'yı güncelleyin, ardından yeniden deneyin.",
             "preflightFailed": "Tamamlanamadı: yeni Synapse Lab sunucusu bu ana makinedeki başlatma denetiminden geçemedi, bu yüzden Synapse Lab ana makineyi olduğu gibi bıraktı.",
             "defaultServerRowMenu": "Tamamlanamadı: Bu sunucu yeni projeler için varsayılan ana makinedir. Durdurmadan önce bir sunucunun ⋯ menüsünden varsayılan ana makineyi değiştirin.",
-            "chatsRunning": "Henüz tamamlanmadı: Bu ana makinede sohbetler çalışıyor. Tamamlandıklarında güncelleyin.",
-            "chatsUncounted": "Henüz tamamlanmadı: Bu ana makinenin sunucusu sohbetlerin çalışıp çalışmadığını belirleyemiyor ve güncelleme sohbetleri sonlandırır. Ana makine boştayken güncelleyin."
+            "chatInterrupted": "Güncelleme “{{title}}” sohbetini kesintiye uğratabilir. Sohbet boştayken tekrar deneyin. Eski sunucularda önce ajanın durmasını beklemek gerekebilir.",
+            "chatsRunning": "Güncelleme sunucuyu yeniden başlatır ve bir sohbeti kesintiye uğratabilir. Ajanlar işlerini bitirdiğinde tekrar deneyin. Eski sunucular boştaki sohbetleri de sayabilir.",
+            "chatsUncounted": "Synapse Lab, yeniden başlatmanın bir sohbeti kesintiye uğratıp uğratmayacağını belirleyemedi. Bu ana makine boştayken güncellemeyi tekrar deneyin."
           },
           "reassurance": "SSH üzerinden bağlanın. Ana makineye yalnızca Synapse Lab'nın proje, sekme ve terminal listesi taşınır. Kod ve dosyalar yerinde kalır."
         },
@@ -17104,6 +17165,10 @@
           },
           "SourceControl": {
             "1406954883": "Tüm notları temizle...",
+            "memberPushSkipped": "Yerel commit oluşturuldu. Başka bir işlem sürüyor. İşlem bitince push yapın.",
+            "memberReviewChanged": "Repo değişti. Yeniden denemeden önce görünümü yenileyip değişiklikleri gözden geçirin.",
+            "incompleteTaskIndex": "Kaynak Kontrolü tüm değişiklikleri gösteremiyor. Commit yapmadan önce değişikliklerin kapsamını daraltıp görünümü yenileyin.",
+            "createPrIntentReviewStaged": "Stage edilen değişiklikleri gözden geçirin, ardından “PR Oluştur” seçeneğini yeniden deneyin.",
             "conflictsSection": "Conflict'ler",
             "cc05b2d088": "Dosya Gezgini'nde Aç",
             "03194cfff4": "Burada açtığınız bir conflict'ten türetilen yerel oturum durumu.",
@@ -18827,8 +18892,8 @@
           "0d9b33299e": "Uygulamayı indirin.",
           "92ddfdfa1f": "Adım 1/2",
           "ff48d9d520": "Başka bir cihaz eşleştir",
-          "f9cbf4bb53": "Cihazı iptal et",
-          "34f878d04f": "{{value0}} cihazını iptal et",
+          "f9cbf4bb53": "Telefonu kaldır",
+          "34f878d04f": "{{value0}} cihazını kaldır",
           "94829abdb1": "Eşleştirildi",
           "266c18c105": "Kaldığınız yerden devam etmek için Synapse Lab Mobile'ı açın veya başka bir cihaz eşleştirin.",
           "5410d55d79": "Synapse Lab Mobile",
@@ -18865,8 +18930,6 @@
           "6a66e38943": "Eşleştirme kodu kopyalanamadı",
           "3c1f7168bb": "Eşleştirme kodu kopyalandı",
           "4c8bd11c1a": "Eşleştirme kodu oluşturulamadı",
-          "4e1eb5d55c": "Cihaz iptal edilemedi",
-          "255372e6e8": "Cihaz iptal edildi",
           "diagnosticsCopyFailed": "Tanılama bilgileri kopyalanamadı"
         },
         "MobilePageToolbar": {
@@ -18995,32 +19058,38 @@
           "dismiss": "Kapat",
           "revokedTitle": "Erişim iptal edildi",
           "revokedOfferBody": "Bu eşleştirme bağlantısı artık kullanılamaz.",
-          "revokedDeviceBody": "{{deviceName}} bağlantısı kesildi ve artık bağlanamaz.",
           "cliMobileTitle": "Mobil eşleştirme bağlantısı oluşturuldu",
           "cliRuntimeTitle": "Uzaktan erişim bağlantısı oluşturuldu",
-          "pairedMobileTitle": "Telefon eşleştirildi",
+          "pairedMobileTitle": "Telefon bağlandı",
           "pairedRuntimeTitle": "Uzak istemci eşleştirildi",
-          "cliBadge": "CLI",
-          "localBadge": "Bu bilgisayar",
-          "relayBadge": "Relay",
           "cliBody": "Bu bilgisayarda komut satırından oluşturuldu. <code>orca pair</code> komutunu siz çalıştırmadıysanız erişimi iptal edin.",
-          "pairedLoopbackBody": "{{deviceName}} bu bilgisayardan bağlandı. Bu bağlantıyı beklemiyorsanız erişimi iptal edin.",
-          "pairedPublicBody": "{{deviceName}} harici bir ağdan bağlandı. Bu bağlantıyı beklemiyorsanız erişimi iptal edin.",
           "pairedRelayBody": "{{deviceName}}, Synapse Lab Relay üzerinden bağlandı.",
           "pairedLocalNetworkBody": "{{deviceName}} yerel ağınızda bağlandı.",
           "revokeError": "Erişim iptal edilemedi. Bağlı cihazları incelemek için Ayarlar bölümünü açın.",
           "manage": "Yönet",
           "revoking": "İptal ediliyor…",
           "revoke": "İptal et",
-          "publicBadge": "Harici ağ",
           "defaultDeviceName": "Bir cihaz",
-          "tailnetBadge": "Tailnet",
           "pairedTailnetBody": "{{deviceName}}, Tailnet üzerinden bağlandı.",
-          "okay": "Tamam"
+          "okay": "Tamam",
+          "accountPhoneBody": "{{deviceName}}, Synapse Lab hesabınızla bağlandı.",
+          "cliManageBody": "Bu bilgisayarda komut satırından oluşturuldu. <code>orca pair</code> komutunu siz çalıştırmadıysanız Yönet’i seçin.",
+          "loopbackManageBody": "{{deviceName}} bu bilgisayardan bağlandı. Bunu beklemiyorsanız Yönet’i seçin.",
+          "publicManageBody": "{{deviceName}} harici bir ağdan bağlandı. Bunu beklemiyorsanız Yönet’i seçin."
         },
         "MobilePairingLocalPathSwitch": {
           "label": "Yerel bağlantı",
           "relayOnly": "Yalnızca Relay: eşleştirme bu bilgisayarı Wi‑Fi veya Tailscale ağınıza açmaz."
+        },
+        "phoneRemoval": {
+          "title": "{{deviceName}} kaldırılsın mı?",
+          "description": "Synapse Lab oturumu kapatılacak ve artık bilgisayarlarınızı açamayacak.",
+          "remove": "Kaldır",
+          "removedHere": "Bu bilgisayardan kaldırıldı",
+          "stillSignedIn": "Synapse Lab telefonun oturumunu henüz kapatamadı, bu nedenle telefon diğer bilgisayarlarınızı hâlâ açabilir. Synapse Lab denemeye devam edecek.",
+          "pairedDescription": "Yeniden eşleştirene kadar bağlanamaz.",
+          "removed": "Telefon kaldırıldı",
+          "notRemoved": "Telefon kaldırılamadı"
         }
       },
       "gitlab": {
@@ -21259,9 +21328,6 @@
           "4c22bc9913": "Harici otomasyon silindi.",
           "3a4c476aa0": "Otomasyon yeniden çalıştırılamadı.",
           "a1bdb57008": "Otomasyon çalıştırması kuyruğa alındı.",
-          "8a3226f172": "Ayarları Aç",
-          "d2a01b0b6f": "Bunu Ayarlar'dan değiştirebilirsiniz.",
-          "690b94da54": "Bir sonraki sefer bu onayı atlayacağız.",
           "b11170a008": "Otomasyon kaydedilemedi.",
           "2a20596d6b": "Otomasyon kaydedildi.",
           "244727e655": "Otomasyon güncellendi.",
@@ -23044,7 +23110,16 @@
         "groupTogether": "Bu CoBot'ları grupla",
         "groupTogetherDescription": "Kenar çubuğunda Mobil Ekip grubu oluşturun.",
         "groupName": "Mobil Ekip",
-        "groupCreationFailed": "Başlangıç CoBot'ları oluşturuldu ancak gruplanamadı. Grubu daha sonra oluşturabilirsiniz."
+        "folderName": "Mobil Geliştirme",
+        "groupCreationFailed": "Başlangıç CoBot'ları oluşturuldu ancak gruplanamadı. Grubu daha sonra oluşturabilirsiniz.",
+        "uiUxDesign": {
+          "title": "UI/UX tasarımı",
+          "description": "Kullanıcı akışlarını tasarlar ve ekranları onaylı bir sözleşmeye göre inceler."
+        },
+        "serverDev": {
+          "title": "Sunucu geliştirme",
+          "description": "Kotlin/Java Spring Boot sunucularını, veritabanı geçişlerini ve altyapıyı geliştirip işletir."
+        }
       }
     },
     "jiraIssueAssigneeField": {
@@ -23412,6 +23487,7 @@
       "composer": {
         "planMode": "Planla",
         "send": "Gönder",
+        "sendShortcutHint": "Göndermek için {{shortcut}}",
         "alternateSteerHint": "Yönlendirmek için {{shortcut}}",
         "alternateInterruptHint": "Kesip göndermek için {{shortcut}}",
         "previewQueue": "Sıraya al",
@@ -23746,7 +23822,13 @@
         "temporaryErrorWithHttpStatusRetryingIn": "Geçici hata · {{duration}} sonra yeniden deneniyor (HTTP {{httpStatus}})",
         "temporaryErrorWithHttpStatusRetryingAttempts": "Geçici hata · yeniden deneniyor ({{attempt}}/{{maxAttempts}}) (HTTP {{httpStatus}})",
         "temporaryErrorWithHttpStatusRetrying": "Geçici hata · yeniden deneniyor (HTTP {{httpStatus}})",
-        "switchingAccounts": "{{agent}} kullanım sınırına ulaştı · hesap değiştiriliyor…"
+        "switchingAccounts": "{{agent}} kullanım sınırına ulaştı · hesap değiştiriliyor…",
+        "retryWithAttemptNumber": "{{label}} (#{{attempt}})",
+        "retryReasonStreamIdleTimeout": "Akış boşta kalma zaman aşımı",
+        "retryReasonRequestTimedOut": "İstek zaman aşımına uğradı",
+        "retryReasonConnectionRefused": "Bağlantı reddedildi",
+        "retryReasonConnectionClosed": "Bağlantı kapatıldı",
+        "retryReasonNetworkError": "Ağ hatası"
       },
       "backgroundTasks": {
         "monitoring": "Arka plan görevleri izleniyor",
@@ -23833,7 +23915,8 @@
         "exitUnconfirmedFromTerminal": "{{agent}} bu konuşmayı hâlâ bu terminalde yürütüyor. Burada {{agent}} uygulamasından çıkın, ardından bu konuşmayı Oturum Geçmişi bölümünden açın.",
         "terminalChanged": "{{agent}} uygulamasını çalıştıran terminal kapanmadan önce değiştiği için Synapse Lab terminali açık bıraktı. Yeniden deneyin.",
         "terminalExitUnproven": "Synapse Lab, {{agent}} terminalini kapattı ancak durduğunu doğrulayamadığı için sohbet açılmadı. Ana makine bağlantısını kontrol edin, ardından konuşmayı Oturum Geçmişi bölümünden açın.",
-        "resumeFailed": "{{agent}} sohbette devam edemedi. Bu terminali ve ana makine bağlantısını kontrol edin, ardından yeniden deneyin."
+        "resumeFailed": "{{agent}} sohbette devam edemedi. Bu terminali ve ana makine bağlantısını kontrol edin, ardından yeniden deneyin.",
+        "workerTaskOpen": "Bu terminalde hâlâ açık bir çalışan görevi var. Görev bittikten sonra tekrar deneyin."
       },
       "state": {
         "loading": {
@@ -24169,7 +24252,22 @@
         "percentLabel": "Bağlamın %{{percent}} kadarı kullanıldı",
         "title": "Bağlam",
         "estimated": "Son yanıta göre tahmin edilmiştir.",
-        "deferredNote": "İhtiyaç olduğunda yüklenir. Kullanılan toplama dahil değildir."
+        "deferredNote": "İhtiyaç olduğunda yüklenir. Kullanılan toplama dahil değildir.",
+        "categories": {
+          "systemPrompt": "Sistem istemi",
+          "systemTools": "Sistem araçları",
+          "deferredSystemTools": "Sistem araçları (gerektikçe)",
+          "mcpTools": "MCP araçları",
+          "deferredMcpTools": "MCP araçları (gerektikçe)",
+          "mcpInstructions": "MCP talimatları",
+          "customAgents": "Özel ajanlar",
+          "memoryFiles": "Bellek dosyaları",
+          "skills": "Beceriler",
+          "messages": "Mesajlar",
+          "autocompactBuffer": "Otomatik sıkıştırma arabelleği",
+          "compactBuffer": "Sıkıştırma arabelleği",
+          "freeSpace": "Boş alan"
+        }
       },
       "contextMenu": {
         "copyOrcaSessionId": "Synapse Lab Oturum Kimliğini Kopyala",
@@ -25016,9 +25114,12 @@
         "alwaysAllow": "Her zaman izin ver",
         "thisServer": "bu sunucu",
         "title": "{{from}}, bu bilgisayarda {{to}} ile iletişim kurmak istiyor",
-        "notNow": "Şimdi değil",
-        "serverTitle": "{{server}} üzerindeki ajanların buradaki CoBot’lara mesaj göndermesine izin verilsin mi?",
-        "serverTitlePills": "<server>{{server}}</server> üzerindeki ajanların buradaki CoBot’lara mesaj göndermesine izin verilsin mi?"
+        "accessTitle": "{{server}} üzerinden botlarınıza mesaj gönderilmesine izin verilsin mi?",
+        "about": "Bu istek hakkında",
+        "aboutBody": "{{server}} üzerindeki bir ajan botlarınızdan birine mesaj gönderdi. Kararınızı bekliyor.",
+        "onceEffect": "Bu mesajı teslim et",
+        "alwaysAllowEffect": "{{server}} üzerinden gelen tüm mesajları teslim et",
+        "denyEffect": "Bu mesajı sil"
       },
       "clientAsk": {
         "declined": "Reddedildi",
@@ -25298,6 +25399,7 @@
         "annotate": "Not al",
         "annotateUnavailable": "Bu görsele not çizilemez.",
         "atTime": "{{time}} anında",
+        "copyToRecover": "Notları kopyalayıp güvenli bir yere yapıştırın, ardından kapatmak için “Sil”i seçin.",
         "captureFailed": "Bu kare yakalanamadı. Yeniden denemek için tekrar işaretle.",
         "clear": "Temizle",
         "close": "Kapat",
@@ -25468,6 +25570,9 @@
         "hoursMinutesSeconds": "{{hours}} sa {{minutes}} dk {{seconds}} sn",
         "minutesSeconds": "{{minutes}} dk {{seconds}} sn",
         "seconds": "{{seconds}} sn"
+      },
+      "groupMember": {
+        "sendInRoom": "Mesajları grup sohbetinde gönderin."
       }
     },
     "tab": {
@@ -25507,6 +25612,9 @@
           "hostUnreachable": "Synapse Lab, bu sohbetin ana makinesinin adları kaydedebildiğini doğrulayamadı. Bağlantı kurulduğunda yeniden deneyin.",
           "windowOnly": "Yalnızca bu pencerede yeniden adlandırıldı",
           "windowOnlyUnavailable": "Bu ana makinede sohbet adları kaydedilemiyor veya Synapse Lab sürümleri uyumsuz; bu nedenle diğer pencereler ve cihazlar eski adı korur."
+        },
+        "chatTab": {
+          "newChat": "Yeni sohbet"
         }
       }
     },
@@ -25832,6 +25940,11 @@
         "inlineVisualsTitle": "Yanıtlarda görseller",
         "inlineVisualsCopy": "Ajanların yeni sohbetlere grafik, diyagram ve taslak eklemesine izin verin.",
         "inlineVisualsToggleLabel": "Yanıtlardaki görselleri aç/kapat",
+        "followUpBehaviorShortcutCopy": "Mesajları ve görselleri tur bitene kadar bekletin. {{shortcut}}, tek mesaj için bu davranışı tersine çevirir. Kutu boşsa sıradaki ilk mesajı hemen gönderir.",
+        "sendShortcutTitle": "Mesaj gönderme tuşu",
+        "sendShortcutCopy": "Enter ile yeni satır eklemek için {{shortcut}} veya {{shiftShortcut}} seçeneğini belirleyin.",
+        "sendShortcutSearchNewLine": "yeni satır",
+        "sendShortcutSearchShortcut": "klavye kısayolu",
         "followUpBehaviorCopy": "Ajan çalışırken gönderilen mesajlar, çalışan tura girmek yerine tur bitene kadar kart olarak bekler. Cmd/Ctrl+Enter tek bir mesaj için bunun tersini yapar.",
         "behaviorTitle": "Davranış",
         "resumeSearchUpdate": "güncelle",
@@ -25857,6 +25970,13 @@
         "turnDiffsSearchEdits": "düzenlemeler",
         "promptSuggestionsTitle": "Önerilen istemler",
         "promptSuggestionsCopy": "Kabul etmek için Tab'a basın. Her öneri ek bir Claude veya Codex isteği sayılır.",
+        "promptSuggestionsFallbackTitle": "Diğer ajanlar için sonraki istemi öner",
+        "promptSuggestionsFallbackCopy": "Etkin bir ajana hızlı bir ek istek göndererek Antigravity, OpenCode, Grok ve diğer ACP sohbetlerinde sonraki istemi tahmin edin.",
+        "promptSuggestionsFallbackRemoteCopy": "Antigravity, OpenCode, Grok ve diğer ACP sohbetlerinde sonraki istemi {{host}} üzerinde tahmin edin. {{host}} üzerinde “Önerilen istemler” açık olmalıdır.",
+        "promptSuggestionsPredictorTitle": "Öneri oluşturan ajan",
+        "promptSuggestionsPredictorCopy": "Etkin ajanlardan hangisinin kullanılabilir olduğunda ek bir istekle öneri oluşturacağını seçin. Claude ve Codex sohbetleri her zaman kendi önerilerini kullanır.",
+        "promptSuggestionsPredictorAuto": "Otomatik (kullanılabilir en hızlı ajan)",
+        "promptSuggestionsPredictorDisabled": "{{agent}} (devre dışı)",
         "promptSuggestionsSearchNext": "sonraki istem",
         "promptSuggestionsSearchGhost": "hayalet metin",
         "linkPreviewsToggleLabel": "Bağlantı önizlemelerini aç veya kapat",
@@ -25951,6 +26071,7 @@
           "excellent": "Mükemmel"
         },
         "models": {
+          "teamLocalOnly": "Ekibiniz bulut tabanlı konuşma tanıma modellerini ve yapay zekâ ile düzeltmeyi kapattı.",
           "retired": "Artık sunulmuyor. Yer açmak için silin.",
           "sendsToOpenAi": "Sesinizi OpenAI'ye gönderir.",
           "openAiCompatibleLabel": "OpenAI uyumlu",
@@ -26848,7 +26969,8 @@
         "ghostHostLine": "{{host}} artık kayıtlı bir ana makine değil. Dosyalar orada kalır.",
         "disconnectedHostLine": "{{host}} bağlı değil. Dosyalar ana makinede kalır.",
         "filesStayLine": "Dosyalar {{host}} üzerinde kalır.",
-        "removing": "Kaldırılıyor…"
+        "removing": "Kaldırılıyor…",
+        "wslOfflineLine": "{{name}}, Synapse Lab'nın artık Windows'tan açmadığı {{distro}} içinde dosyalar içeriyor. Synapse Lab terminallerini durdurur ve onu unutur; tüm dosyalar olduğu yerde kalır."
       }
     },
     "terminal": {
@@ -27297,59 +27419,24 @@
     },
     "pull": {
       "pending": "Pull yapılıyor…"
+    },
+    "summaryOnly": {
+      "viewOnProvider": "Ayrıntılı kontrolleri ve yorumları {{provider}} üzerinde görebilirsiniz."
     }
   },
   "sourceControl": {
     "multiRepo": {
-      "otherReposUnreadable": "Bu Görev Klasöründeki diğer repository'ler okunamadı: {{reason}}",
-      "statusReadFailed": "Bu Görev Klasöründeki repository'ler okunamadı. Yenileme başarılı olana kadar commit ve push devre dışı.",
-      "updateHost": "Bu Görev Klasöründeki tüm repository'leri burada görmek için {{host}} üzerindeki (ve erişim sağlanan bilgisayardaki) Synapse Lab'yı güncelleyin",
       "heading": "Çalışma alanı repository'leri ({{count}})",
       "clean": "Çalışma ağacı temiz",
-      "emptyDiff": "Metin diff'i yok",
-      "includeRepo": "{{name}} öğesini toplu işleme dahil et",
-      "excluded": "Hariç tutuldu",
-      "pushPr": "Push & PR",
-      "loadingDiff": "Diff yükleniyor…",
-      "allRepos": "Tüm repolar",
       "refresh": "Repository'leri yenile",
-      "prSummaryTooltip": "Repository'lerdeki pull request'ler",
-      "prCountSummary": "{{open}}/{{total}} PR",
-      "prPopoverTitle": "Pull request'ler",
-      "refreshPrs": "Pull request'leri yenile",
-      "noPr": "PR yok",
-      "prRefreshFailed": "Pull request durumu yenilenemedi.",
-      "batchCommitted": "Commit edildi: {{summary}}",
-      "batchPushed": "Push edildi: {{repos}}",
-      "commit": "Commit",
-      "batchCommit": "Commit ({{count}})",
-      "commitPlaceholder": "Commit mesajı",
-      "batchPushPr": "Push & PR ({{count}})",
-      "includedSummary": "{{total}} repodan {{included}} tanesi dahil edildi",
-      "includeAll": "Tümünü dahil et",
       "unavailable": "Kullanılamıyor",
       "projectOverview": "Özgün checkout’lar",
       "projectHint": "Salt okunur görünüm. Ayrı branch’lerde çalışmak için bir çalışma alanı oluşturun.",
       "createWorkspace": "Çalışma alanı oluştur",
       "missingMember": "{{name}} kullanılamıyor",
       "loadingOverview": "Repository'ler kontrol ediliyor…",
-      "detachedHead": "Ayrılmış HEAD",
-      "includeFile": "{{path}} dosyasını commit’e dahil et",
-      "changedDraft": "Dosyalar veya branch’ler değişti. Commit etmeden önce seçimi gözden geçirin.",
-      "reviewed": "Seçimi onayla",
-      "selectedCount_one": "1 dosya seçildi",
-      "selectedCount_other": "{{count}} dosya seçildi",
-      "upgradeActions": "Güvenli şekilde commit ve push yapmak için ana makinedeki Synapse Lab’yı güncelleyin.",
-      "unavailableWarning": "Devam etmek için kullanılamayan repository'leri yenileyin veya hariç tutun.",
-      "detached": "Commit veya push yapmadan önce bir branch’e geçin.",
-      "hasConflicts": "Commit veya push yapmadan önce birleştirme çakışmalarını çözün.",
-      "mixedBranches": "Branch’ler farklı. Devam etmek için tek bir repository seçin veya branch’leri eşitleyin.",
-      "missingCheckout": "{{path}} konumundaki özgün checkout’u geri yükleyin ve yenileyin.",
-      "stagedCount": "Yalnızca stage edilmiş {{count}}",
-      "stagedCount_one": "Yalnızca stage edilmiş {{count}}",
-      "stagedCount_other": "Yalnızca stage edilmiş {{count}}",
-      "unavailableDiff": "Dosya veya checkout kullanılamıyor. Geri yükleyin ya da repository listesini yenileyin.",
-      "retryDiff": "Diff’i yeniden dene"
+      "selectRepo": "Depo seç",
+      "repoNotLoaded": "Bu deponun çalışma kopyası henüz Synapse Lab’ya yüklenmedi."
     },
     "sectionAgentStarted": "{{value0}} içinde başlatıldı",
     "actionSaveFailed": "Bu eylem kaydedilemedi. Ayarlar bölümünden yeniden kaydetmeyi deneyin.",
@@ -27554,6 +27641,9 @@
       "savedBranchRecipeGlobal": "Branch adı tarifi genel varsayılan olarak kaydedildi."
     },
     "remoteError": {
+      "forcePushDestinationUnverified": "Bir upstream branch belirleyin veya push hedefini açıkça seçin. Ardından görünümü yenileyip remote branch'i inceleyin.",
+      "forcePushDestinationChanged": "Push hedefi değişti. Görünümü yenileyip remote branch'i inceleyin.",
+      "trackingIncomplete": "Gönderme başarılı. Tekrar göndermeden önce bu dalın uzak dal izleme ayarlarını kontrol edin.",
       "submodule": {
         "namedRemoteChanged": "Alt modül '{{name}}' için remote'da değişiklikler var. Alt modülün içinde pull yapın, ardından tekrar deneyin.",
         "remoteChanged": "Bir alt modül için remote'da değişiklikler var. Alt modülün içinde pull yapın, ardından tekrar deneyin.",
@@ -28552,7 +28642,7 @@
       "more": "Diğer sağlayıcılar",
       "multiple": "{{value0}} etkin",
       "noWsl": "Bu ana bilgisayarda WSL kullanılamıyor.",
-      "order": "Öncelik belirlemek için sürükleyin. Duraklatılmış hesaplara yine elle geçebilirsiniz.",
+      "order": "Claude, Codex veya Antigravity için iki veya daha fazla kayıtlı hesap olduğunda öncelik belirlemek için sürükleyin. Duraklatılmış hesaplara yine elle geçebilirsiniz.",
       "pending": "Önce geçerli oturum açma işlemini tamamlayın veya iptal edin.",
       "reapply": "Hesabı yeniden uygula",
       "refresh": "Claude ve Codex kullanımını yenile",
@@ -28570,11 +28660,32 @@
       "openBrowser": "Tarayıcıyı aç",
       "approveAccess": "Erişimi onayladığınızda Synapse Lab hesabı ekler.",
       "googleCode": "Google kodunu girin"
+    },
+    "mistralVibe": {
+      "description": "vibe CLI ile aynı oturum bilgilerini kullanarak aylık Vibe Code bütçenizi gösterir.",
+      "docs": "Vibe CLI belgeleri",
+      "loading": "Yükleniyor…",
+      "signedIn": "Oturum açıldı",
+      "disabled": "Kullanım takibi kapalı. Kullanımı görmek için Mistral Vibe ve ilgili durum çubuğu öğesini etkinleştirin.",
+      "notSignedIn": "Mistral Vibe oturumu açılmadı",
+      "signInHint": "Ana bilgisayarda vibe komutunu çalıştırıp oturum açın veya MISTRAL_API_KEY değerini ayarlayın. Ardından kullanımı yenileyin.",
+      "refresh": "Kullanımı yenile",
+      "monthlyTitle": "Aylık bütçe kullanımı",
+      "resets": "Sıfırlanma zamanı: {{when}}",
+      "searchTitle": "Mistral Vibe Kullanımı",
+      "searchDescription": "vibe CLI oturumu veya MISTRAL_API_KEY ile alınan aylık Vibe Code bütçesi.",
+      "source": {
+        "env": "MISTRAL_API_KEY değişkenindeki API anahtarı",
+        "dotenv": "Vibe .env dosyasındaki API anahtarı",
+        "keyring": "Vibe tarafından sistem anahtarlığına kaydedilen API anahtarı",
+        "oidc": "Tarayıcıdan Vibe oturumu açma"
+      }
     }
   },
   "fileSearch": {
     "failed": "Arama başarısız oldu. Tekrar deneyin.",
     "filters": {
+      "textOnlyNote": "Filtreler ve eşleştirme seçenekleri yalnızca “Metin” sonuçları için geçerlidir. “Dosyalar” sonuçlarını etkilemez.",
       "toggle": "Arama ayrıntılarını aç/kapat",
       "active": "{{count}} etkin",
       "includeSummary": "Dahil et: {{patterns}}",
@@ -28750,9 +28861,6 @@
     "itemLabel": "{{number}} — {{title}}"
   },
   "projectViews": {
-    "empty": {
-      "repoSelection": "GitHub'dan dönen öğelerin hiçbiri Synapse Lab'da seçili repository'lerle eşleşmiyor."
-    },
     "layout": {
       "board": "Pano",
       "roadmap": "Yol haritası",
@@ -30107,6 +30215,10 @@
       "done": "Bitti"
     },
     "blocker": {
+      "chatWorking": "Bir sohbet çalışıyor veya yanıt bekliyor",
+      "chatWorkingNamed": "Çalışan veya yanıt bekleyen sohbetler: {{names}}",
+      "chatUnverifiable": "Synapse Lab şu anda bir sohbeti kontrol edemiyor",
+      "chatUnverifiableNamed": "Synapse Lab şu anda bu sohbetleri kontrol edemiyor: {{names}}",
       "agentWorkingOne": "Bir ajan çalışıyor veya yanıt bekliyor",
       "agentWorkingMany": "{{n}} ajan çalışıyor veya yanıt bekliyor",
       "processRunningOne": "Bir terminalde program çalışıyor",
@@ -30123,6 +30235,7 @@
       "scrollbackTooLargeMany": "{{n}} terminalin çıktı geçmişi taşınamayacak kadar büyük"
     },
     "blockerHint": {
+      "chatWorking": "Bitmesini bekleyin veya sohbette durdurun, ardından yeniden kontrol edin.",
       "agentWorking": "Bitmesini bekleyin veya ajanı terminalinde durdurun, ardından yeniden kontrol edin.",
       "processRunning": "Programı (örneğin bir geliştirme sunucusunu veya düzenleyiciyi) durdurun, ardından yeniden kontrol edin.",
       "agentNotResumable": "Ajandan kendi terminalinde çıkın, ardından yeniden kontrol edin.",
@@ -30146,6 +30259,8 @@
       "title": "Taşımayı tamamlamak için yeniden yükleyin"
     },
     "orchestrator": {
+      "chatNotOpened": "Synapse Lab bu sohbeti açamadı. Yenilemek için tekrar kontrol edin.",
+      "showChat": "Sohbeti göster",
       "showTerminal": "Terminali göster",
       "moveAgain": "Yeniden taşı",
       "move": "Taşı",
@@ -30168,7 +30283,7 @@
       "distroReplacedFoldersUnreadable": "{{distro}} içinde hangi proje klasörlerinin olduğu denetlenemedi, bu yüzden hiçbir şey taşınmadı. Ana makineye taşı'yı yeniden seçin.",
       "distroReplacedRegistryUnreadable": "Windows'un WSL dağıtımları listesi okunamadı, bu yüzden hiçbir şey taşınmadı. Ana makineye taşı'yı yeniden seçin.",
       "distroReplacedMoveRunning": "{{distro}} ana makinesine bir taşıma zaten sürüyor. Bittiğinde Ana makineye taşı'yı yeniden seçin.",
-      "deferred": "{{distro}} ana makinesine taşıma tamamlanıyor: bazı terminaller hâlâ meşgul.",
+      "deferred": "{{distro}} ana makinesine taşıma tamamlanıyor: bazı terminaller veya sohbetler hâlâ meşgul.",
       "stuck": "{{distro}} ana makinesine yapılan önceki bir taşıma henüz tamamen sonuçlanmadı.",
       "declined": "Bu projeleri bu bilgisayara geri getirdiğiniz için taşıma duraklatıldı.",
       "stateLost": "Synapse Lab, {{distro}} için önceki seçiminizi kaybettiğinden bu projeleri kendiliğinden taşımayacak.",
@@ -30238,6 +30353,10 @@
       "remove": "Synapse Lab'dan kaldır…",
       "refusal": "{{distro}} içinde Windows'tan açılan projeler çevrimdışı. Bunları {{distro}} ana bilgisayarına taşıyın veya Synapse Lab'dan kaldırın.",
       "driveRefusal": "{{distro}} üzerinden açılan Windows sürücüsü projeleri çevrimdışı. Bunları Windows sürücü yolundan açın veya Synapse Lab'dan kaldırın.",
+      "driveProjectRefusal": "Bu çalışma alanı {{distro}} içinde ve Synapse Lab onu artık Windows'tan açmıyor. Onu Synapse Lab'dan kaldırın (dosyaları {{distro}} içinde kalır) veya bir WSL terminalinden açın.",
+      "hostRefusal": "{{distro}} ana bilgisayarda çevrimdışıyken oradaki Synapse Lab bu çalışma alanını açamaz. Onu o bilgisayardaki Synapse Lab'dan kaldırın.",
+      "workspaceTitle": "Çevrimdışı: {{distro}} içinde",
+      "workspaceWhy": "Synapse Lab artık WSL içindeki klasörleri Windows'tan açmıyor. Onu Synapse Lab'dan kaldırın (dosyaları WSL'de kalır) veya bir WSL terminalinden açın.",
       "folderRestartWhy": "WSL ana bilgisayarları kapalı. Bu klasör çalışma alanlarını yeniden Windows’tan açmak için Synapse Lab’yı yeniden başlatın veya Synapse Lab’dan kaldırın. Dosyalarınız olduğu yerde kalır.",
       "restartWhy": "WSL ana bilgisayarları kapalı. Bu projeyi yeniden Windows’tan açmak için Synapse Lab’yı yeniden başlatın veya Synapse Lab’dan kaldırın. Dosyalarınız olduğu yerde kalır.",
       "folderWsl1": "{{distro}}, Synapse Lab ana bilgisayarı çalıştıramayan WSL 1’i kullanıyor. {{command}} ile dönüştürün, ardından bu klasör çalışma alanlarını ana bilgisayarına taşıyın veya Synapse Lab’dan kaldırın.",
@@ -31321,6 +31440,12 @@
             "action": "Hazırlık notu"
           }
         }
+      },
+      "server-dev": {
+        "line": "Kotlin/Java Spring Boot sunucularını ve eski Java sistemlerini (MyBatis/iBatis, eGovFrame), JPA/veritabanı geçişlerini, Docker/CI/CD, Terraform IaC ve olay ayıklamayı geliştirir, inceler ve işletir.",
+        "firstChat": "Bir Kotlin/Java Spring Boot veya eski Java çalışma alanı gösterin ya da bir görev verin. Planlama, Spring/JPA/MyBatis uygulaması, test, güvenlik incelemesi, Gradle/Maven/Ant düzeltmeleri, Docker/CI/CD/Terraform planları, izleme ve salt okunur olay ayıklamayı kapsar; üretim veya yıkıcı işlemlerden önce her zaman tek seferlik açık onay ister.",
+        "watches": "Verdiğiniz Spring Boot ve eski Java sunucu çalışma alanları, API/veritabanı görevleri, altyapı planları, olaylar ve pull request’ler",
+        "does": "Spring Boot API’leri ve JPA sorguları uygular, eski MyBatis/iBatis kodunu mevcut tarzıyla sürdürür, kesintisiz geçişler planlar, test yazar, Gradle/Maven/Ant derlemelerini düzeltir, Docker/CI/CD/Terraform planları hazırlar ve salt okunur olay ayıklaması yapar."
       }
     },
     "new": {
@@ -31635,6 +31760,7 @@
     "row": {
       "runsOn": "{{host}} üzerinde çalışıyor",
       "disconnected": "Bağlantı kesildi",
+      "hostFull": "Bağlantı sınırına ulaşıldı",
       "connecting": "Bağlanıyor…",
       "idle": "Boşta",
       "paused": "Duraklatıldı",
@@ -31946,7 +32072,19 @@
         "pick": "Atanan: {{name}}",
         "paused": "Duraklatıldı"
       },
-      "commentTextLimit": "Bir yorum en fazla {{max}} karakter olabilir. Kısaltıp yeniden deneyin."
+      "commentTextLimit": "Bir yorum en fazla {{max}} karakter olabilir. Kısaltıp yeniden deneyin.",
+      "search": {
+        "label": "Öğelerde ara",
+        "placeholder": "Öğelerde ara…",
+        "noMatches": "“{{query}}” ile eşleşen öğe yok."
+      },
+      "commentWait": {
+        "working": "Bununla ilgileniyor…",
+        "busy": "Başka bir işi bitiriyor…",
+        "compacting": "Sohbeti sıkıştırıyor…",
+        "starting": "Başlatılıyor…",
+        "attention": "Sohbette sizi bekliyor"
+      }
     },
     "hover": {
       "asksQuestion": "Yanıtınızı bekliyor",
@@ -32002,6 +32140,8 @@
       "older": "{{count}} eski kaydı göster",
       "moreMatches_one": "{{count}} eşleşme daha var. Sonuçları daraltmak için adın daha fazla harfini yazın.",
       "moreMatches_other": "{{count}} eşleşme daha var. Sonuçları daraltmak için adın daha fazla harfini yazın.",
+      "moreRuns_one": "{{count}} çalıştırma daha",
+      "moreRuns_other": "{{count}} çalıştırma daha",
       "searchFailed": "Bu CoBot’un sohbetlerinde arama yapılamadı.",
       "showMoreWorkers_one": "{{count}} çalışan daha göster",
       "showMoreWorkers_other": "{{count}} çalışan daha göster",
@@ -32821,10 +32961,7 @@
       "lookNowRunning": "Tarama zaten sürüyor.",
       "lookNowPaused": "Taramayı başlatmak için CoBot’u etkinleştirin.",
       "lookNowFailed": "Tarama başlatılamadı. Yeniden deneyin.",
-      "startFailed": "Bu öneri artık listede yok.",
-      "newSuggestions_one": "{{count}} yeni öneri · Görmek için tıklayın",
-      "newSuggestions_other": "{{count}} yeni öneri · Görmek için tıklayın",
-      "newSuggestions": "{{count}} yeni öneri · Görmek için tıklayın"
+      "startFailed": "Bu öneri artık listede yok."
     },
     "webhooks": {
       "delete": {
@@ -33091,14 +33228,16 @@
       "groupAttachFailed": "Dosyalar eklenemedi. Biraz sonra yeniden göndermeyi deneyin.",
       "groupMentionAmbiguous": "Göndermeden önce belirsiz CoBot bahsetmesini düzeltin.",
       "groupMentionUnavailable": "Göndermeden önce kullanılamayan veya belirsiz CoBot bahsetmesini düzeltin.",
-      "groupReplierNotMember": "Oda yanıtları bölümünde mevcut bir oda üyesi seçin.",
+      "groupReplierNotMember": "Önce “Yanıtlar:” altında bir oda üyesi seçin.",
       "groupMailNeverStarted": "Bu posta hiçbir tur başlatmadı.",
+      "groupRemoteCompact": "{{name}}, {{host}} üzerinde çalışıyor; bu yüzden buradan sıkıştırılamaz.",
       "groupRemoteUnreachable": "{{host}} cihazına ulaşılamadı. {{detail}}",
       "groupRemoteUnreachableRetry": "{{host}} cihazına ulaşılamadı. {{detail}} Yeniden denemek için tekrar gönderin.",
       "composioKeyCantCreateSessions": "Bu Composio anahtarı oturum oluşturamıyor. {{permission}} izni gerekir.",
       "composioKeyNeedsPermission": "Bu Composio anahtarında bir izin eksik. {{permission}} izni gerekir.",
       "composioKeyMissingPermission": "Bu Composio anahtarında Synapse Lab'nın ihtiyaç duyduğu bir izin eksik.",
-      "itemsReadOnly": "Bu Synapse Lab, öğelerinizi en son değiştiren sürümden daha eski. Öğeleri düzenlemek için Synapse Lab'yı güncelleyin."
+      "itemsReadOnly": "Bu Synapse Lab, öğelerinizi en son değiştiren sürümden daha eski. Öğeleri düzenlemek için Synapse Lab'yı güncelleyin.",
+      "toolKeyringUnavailable": "Sistem anahtarlığı kullanılamadığından ortam değişkenleri ve üstbilgi değerleri burada kaydedilemiyor. Anahtarlığı kullanılabilir hale getirip yeniden deneyin."
     },
     "google": {
       "signInRun": {
@@ -33357,7 +33496,7 @@
         "settingUp": "Slack uygulamanız kuruluyor…",
         "create": "Slack uygulaması oluştur",
         "waiting": "Slack bekleniyor…",
-        "waitingDetail": "Kurulumu Slack’te tamamlayın. Yeni uygulamalar yönetici onayı gerektiriyorsa {{name}} onay verildiğinde çalışma alanına katılır. İstek reddedilirse “Yeniden kur” seçeneği aynı uygulamayı kullanır.",
+        "waitingDetail": "Kurulumu Slack’te tamamlayın. Slack, önce bir yöneticinin {{name}} için onay vermesini isteyebilir. Onay verildikten sonra buraya dönün.",
         "close": "Kapat",
         "installAgain": "Yeniden yükle",
         "uncertain": "Slack, {{name}} adlı bir uygulama oluşturmuş olabilir ancak Synapse Lab bu uygulamayı kullanamıyor. Uygulama Slack’in uygulama ayarlarında görünüyorsa silip kurulumu yeniden başlatın.",
@@ -33370,13 +33509,13 @@
         "ready": "Slack uygulamanız hazır. Kurulumu tamamlamak için Slack’te onay verin.",
         "approve": "Slack’te onayla",
         "approveAsYourself": "Slack’te kendi hesabınızla onay verin. Onayı başka bir tarayıcıda mı vereceksiniz?",
-        "waitingAdmin": "Yeni uygulamalar yönetici onayı gerektiriyorsa {{name}} onay verildiğinde çalışma alanına katılır. İstek reddedilirse “Yeniden kur” seçeneği aynı uygulamayı kullanır.",
+        "waitingAdmin": "Slack, önce bir yöneticinin {{name}} için onay vermesini isteyebilir. Onay verildikten sonra tamamlamak için buraya dönün.",
         "newLink": "Yeni bağlantı al",
         "linkCopied": "Bağlantı kopyalandı",
         "copyLink": "Bağlantıyı kopyala",
         "linkUntil": "({{time}} saatine kadar yalnızca bir kez kullanılabilir).",
         "linkOnce": "(tek kullanımlıktır).",
-        "tryIt": "Herhangi bir kanalda veya doğrudan mesajda deneyin",
+        "tryIt": "Herhangi bir kanalda veya doğrudan mesajda @{{name}} etiketleyin",
         "preview": {
           "label": "Slack’te soru sormak için @{{name}} yazarak CoBot’tan bahsedin.",
           "now": "şimdi",
@@ -33447,7 +33586,8 @@
         "unreachable": "Orca Cloud’a ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin.",
         "handOffExpired": "Bu aktarımın süresi dolmuş veya bağlantı zaten kullanılmış. Yeniden deneyin.",
         "tripExpired": "Slack işlemi tamamlanamadı. Daha yeni bir oturum açma işlemi bunun yerini almış olabilir. Yeniden başlayın.",
-        "wrongAccount": "Bu oturum açma işlemi başka bir Synapse Lab hesabından başlatıldı. Bu hesaptan Slack ile yeniden oturum açın."
+        "wrongAccount": "Bu oturum açma işlemi başka bir Synapse Lab hesabından başlatıldı. Bu hesaptan Slack ile yeniden oturum açın.",
+        "orcaLimit": "Synapse Lab şu anda bu Slack çalışma alanına daha fazla bot ekleyemiyor. Yine de yalnızca bu botu bağlayabilirsiniz."
       },
       "howToAsk": "Bir kanalda <code>@{{name}}</code> yazarak CoBot’tan bahsedin veya CoBot’a doğrudan mesaj gönderin.",
       "handOff": {
@@ -33524,7 +33664,15 @@
       "connect": {
         "linked": "Slack bağlandı."
       },
-      "setupTitle": "Slack'i kur"
+      "setupTitle": "Slack'i kur",
+      "orca": {
+        "only": "Yalnızca {{name}} botunu bağla",
+        "already": "{{workspace}} için Slack’te Synapse Lab zaten var. {{name}} botunu eklemek için orada İzin Ver’e basın.",
+        "waitingDetail": "Kurulumu Slack’te tamamlayın. Synapse Lab’yı bir yöneticinin onaylaması gerekiyorsa onaydan sonra buraya dönün.",
+        "continue": "Slack’te devam et",
+        "adding": "{{name}} Slack’e ekleniyor…",
+        "ownApproval": "Slack, {{name}} için ayrı onay istiyor."
+      }
     },
     "whoCanAsk": {
       "searching": "Aranıyor…",
@@ -33579,14 +33727,10 @@
     "workspaces": {
       "showMore": "{{count}} tane daha göster",
       "showFewer": "Daha az göster",
-      "moreAgents_one": "{{count}} ajan daha",
-      "moreAgents_other": "{{count}} ajan daha",
       "hideBotWorkspaces": "CoBot’ların çalışma alanlarını gizle",
       "hideBotWorkspacesAria": "CoBot’un oluşturduğu veya devraldığı çalışma alanlarını projelerinde gösterme; yalnızca CoBot’un altında listele",
       "madeBy": "Oluşturan: {{name}}",
-      "botHeader": "CoBot",
       "moveToProject": "Projeye taşı",
-      "moreAgents": "{{count}} ajan daha",
       "heading": "Çalışma alanları · {{total}}"
     },
     "connectorSetup": {
@@ -33603,6 +33747,7 @@
       "emptySubtitle": "{{name}} CoBot’una istediğinizi sorun. Önemli bilgileri sonraki sohbetlerde de hatırlar.",
       "nothingToReport": "Bildirilecek bir şey yok",
       "mentionPaused": "Duraklatıldı",
+      "mentionUnreachable": "Ulaşılamaz",
       "mentionPlaceholder": "Sorunuzu yazın, @ veya /",
       "mentionLabel": "Bahsedilen CoBot: {{name}}",
       "mentionMissing": "Bu CoBot artık yok; mesajınız kendisine ulaşmayacak",
@@ -33626,14 +33771,6 @@
       "mentionLabelChat": "Bahsedilen bot: {{name}} · Sohbet"
     },
     "newChatWithAgent": "{{name}} ile yeni sohbet · {{agent}}",
-    "agentSwitch": {
-      "title": "{{name}}, {{agent}} ajanına geçirilsin mi?",
-      "description": "{{name}} CoBot’unun ana sohbeti {{agent}} ile baştan başlar. Mevcut sohbet geçmişte saklanır.",
-      "kept": "Korunanlar: ruh, bellek, otomasyonlar, bağlayıcılar",
-      "notKept": "Korunmayan: mevcut konuşma",
-      "threads": "Synapse Lab’da zaten bir sohbeti olan Slack yazışmaları aynı ajanı kullanmaya devam eder",
-      "action": "{{agent}} ajanına geç"
-    },
     "avatar": {
       "intake": {
         "tooBig": "Bu görsel 10 MB'den büyük.",
@@ -34099,6 +34236,7 @@
       "sortName": "Ad",
       "sortManualDescription": "Sıralamak için CoBot’ları sürükleyin. Yeni CoBot’lar en üste eklenir.",
       "sortSmartDescription": "Önce sizden işlem bekleyen CoBot’lar, ardından en son etkin olanlar.",
+      "manualSortSwitchDescription": "“Elle” sıralamada botlar bıraktığınız yerde kalır.",
       "hidePaused": "Duraklatılan CoBot’ları gizle",
       "hideSleepingWorkers": "Uykudaki alt ajanları gizle",
       "hideSleepingWorkersAria": "CoBot’un alt ajanlarına ait çalışma alanlarında çalışan bir işlem yoksa bu alanları gizle",
@@ -34176,9 +34314,7 @@
     },
     "page": {
       "serverDownTitle": "{{host}} adresine ulaşılamıyor",
-      "serverReconnectingTitle": "{{host}} sunucusuna yeniden bağlanılıyor",
       "serverDownBody": "{{host}} üzerinde Synapse Lab'nın çalıştığını kontrol edip yeniden bağlanın.",
-      "serverReconnectingBody": "Sunucuyla bağlantı kesildi. Synapse Lab otomatik olarak yeniden bağlanmayı deniyor.",
       "serverReconnect": "Yeniden bağlan"
     },
     "tabs": {
@@ -34240,8 +34376,12 @@
         "status-brief": "Nelerin değiştiğini, hangi işlerin ilerleyemediğini ve neyin karar beklediğini on satırdan kısa bir özette anlatın.",
         "spec-format": "Tek sayfalık teknik tanım: sorun, karar, kapsam ve açık sorular.",
         "incident-timeline": "Gelişmeleri saatleriyle kaydedin, ardından kişileri suçlamadan süreci açıklayan bir rapor taslağı hazırlayın.",
-        "workspace-hygiene": "Bir çalışma alanının tamamlandığı veya terk edildiği nasıl anlaşılır ve kaldırılmadan önce neler kontrol edilir?"
-      }
+        "workspace-hygiene": "Bir çalışma alanının tamamlandığı veya terk edildiği nasıl anlaşılır ve kaldırılmadan önce neler kontrol edilir?",
+        "server-legacy-systems": "Eski Java sunucularında güvenli değişiklik: eski JDK/Spring XML, eGovFrame, Struts/JSP, harici WAS, Oracle, Maven/Ant, EUC-KR ve aşamalı modernizasyon.",
+        "server-mybatis": "MyBatis/iBatis mapper XML, dinamik SQL güvenliği, sonuç eşleme, prosedürler, toplu yazma, işlemler ve sürüm uyumluluğu."
+      },
+      "serverLegacySystems": "eski sistemler",
+      "serverMybatis": "MyBatis ve iBatis kalıpları"
     },
     "teamShare": {
       "shareWithTeammates": "Ekip arkadaşlarıyla paylaş…",
@@ -34311,7 +34451,7 @@
       "errors": {
         "capacityReached": "Synapse Lab şu anda daha fazla Discord sunucusuna eklenemiyor. Daha sonra yeniden deneyin.",
         "off": "Discord henüz kullanılamıyor.",
-        "notAllowed": "Bu Synapse Lab hesabı için Discord henüz etkin değil.",
+        "notAllowed": "Discord bu hesap için kullanılamıyor.",
         "notLinked": "Önce Discord hesabınızı bağlayın, ardından yeniden deneyin.",
         "notInstalled": "Synapse Lab bu Discord sunucusunda yüklü değil.",
         "notConnected": "Bu Discord sunucusunun bağlantısı zaten kesilmiş.",
@@ -34638,7 +34778,9 @@
         "noMatchWithGroupsDetail": "Burada {{name}} botunun üyesi olduğu gruplar ve {{org}} içinde gördüğü kişiler görünür.",
         "outsidersWithGroups": "{{org}} içinde {{groups}} dışında kalan diğer herkese yalnızca bot sahibinin veya davet edilen kişilerin istekte bulunabileceği bildirilir.",
         "groupNoteOne": "{{groups}} grubundaki herkes grupta @ ile {{name}} botundan bahsederek istekte bulunabilir. Bota özel mesaj gönderemez veya işlemleri onaylayamaz.",
-        "groupNoteMany": "{{groups}} gruplarındaki herkes bu gruplarda @ ile {{name}} botundan bahsederek istekte bulunabilir. Bota özel mesaj gönderemez veya işlemleri onaylayamaz."
+        "groupNoteMany": "{{groups}} gruplarındaki herkes bu gruplarda @ ile {{name}} botundan bahsederek istekte bulunabilir. Bota özel mesaj gönderemez veya işlemleri onaylayamaz.",
+        "hearAppsFeishu": "{{names}} bahsetmelerini almak için <permissions>Feishu izinleri</permissions> bölümünde “Receive mentions from other bots and users” iznini etkinleştirin",
+        "hearAppsLark": "{{names}} bahsetmelerini almak için <permissions>Lark izinleri</permissions> bölümünde “Receive mentions from other bots and users” iznini etkinleştirin"
       },
       "connection": {
         "diagnosticsCopied": "Tanılama verileri panoya kopyalandı",
@@ -34687,7 +34829,6 @@
       "notFound": "Bot artık kullanılabilir değil.",
       "failed": "Bot yeni pencerede açılamadı.",
       "moveBackFailed": "Bot ana pencereye geri taşınamadı.",
-      "moveBackToMainWindow": "Ana pencereye geri taşı",
       "openCountInNewWindow_one": "{{count}} Botu Yeni Pencerede Aç",
       "openCountInNewWindow_other": "{{count}} Botu Yeni Pencerede Aç"
     },
@@ -34790,7 +34931,7 @@
     "homeAgentSwitch": {
       "title": "{{name}}, {{agent}} ajanına geçirilsin mi?",
       "action": "{{agent}} ajanına geç",
-      "body": "Bu sohbet, yeni sohbetler ve otomasyonlar {{agent}} kullanacak. Diğer sohbetler ve Slack yazışmaları değişmeyecek."
+      "body": "Ana sohbet, yeni sohbetler ve otomasyonlar {{agent}} kullanacak. Diğer sohbetler ve Slack yazışmaları değişmeyecek."
     },
     "followUpsChangeNotice": {
       "title": "Yeni: botlar mesajları erken okur",
@@ -35281,10 +35422,10 @@
       "keep": "Tut",
       "keepFailed": "Uygulama çubuğu kaydedilemedi. Tekrar deneyin.",
       "keptTitle": "Uygulama çubuğu ve Etkinlik Merkezi açık",
-      "keptDescription": "Bunları istediğiniz zaman Ayarlar › Deneysel bölümünden değiştirebilir veya kapatabilirsiniz.",
+      "keptDescription": "Bunları istediğiniz zaman Ayarlar bölümünden değiştirebilir veya kapatabilirsiniz.",
       "openSettings": "Ayarları Aç",
       "declinedTitle": "Uygulama çubuğu kapalı kalacak",
-      "declinedDescription": "Uygulama çubuğunu istediğiniz zaman Ayarlar › Deneysel bölümünden açabilirsiniz."
+      "declinedDescription": "Uygulama çubuğunu istediğiniz zaman Ayarlar › Görünüm bölümünden açabilirsiniz."
     }
   },
   "chats": {
@@ -35363,8 +35504,14 @@
     "remindHelp": "Güncelleme hatırlatmalarını göster",
     "auto": "Otomatik güncelle",
     "policy": "Güncellemeleri ekibiniz yönetiyor",
-    "invite": "Ajan CLI’ları otomatik güncellensin mi?",
-    "keep": "Hatırlatmaya devam et",
+    "defaultOn": "En yeni modellere daha erken ulaşın",
+    "defaultOnBody": "Synapse Lab mümkün olduğunda ajan güncellemelerini yükler, aksi halde size hatırlatır.",
+    "gotIt": "Anladım",
+    "turnOff": "Otomatik güncellemeyi kapat",
+    "turnedOff": "Otomatik güncelleme kapalı",
+    "turnedOffBody": "Güncelleme hatırlatmaları almaya devam edersiniz.",
+    "latestModel": "En yeni model",
+    "newBadge": "Yeni",
     "thisComputer": "Bu bilgisayar",
     "updating": "Güncelleniyor…",
     "tryAgain": "Yeniden deneyin",
@@ -35515,6 +35662,7 @@
     "warning": "Yalnızca ajanlar ve terminaller için. Kaynak denetimi, worktree'ler ve branch'ler Windows girişinde kalır. Windows'ta yapılan düzenlemeler yenilemede görünür. Büyük klasörlerde arama ve hızlı açma yavaş olabilir veya zaman aşımına uğrayabilir. Ajanların orada kendilerinin çalıştırdığı Git, yanlış satır sonu değişiklikleri bildirebilir ve yavaş olabilir."
   },
   "wslDriveUnc": {
+    "chatsBusy": "Bu projedeki bazı sohbetler çalışıyor. Bitmelerini bekleyin veya durdurun, ardından yeniden deneyin.",
     "label": "Konum",
     "description": "Synapse Lab bu projeyi WSL üzerinden açıyor. Bunun yerine {{drivePath}} konumundan açın. Böylece Git bu konumda çok daha hızlı olan Windows üzerinde çalışır; terminaller ve ajanlar {{distro}} içinde kalır.",
     "convert": "{{drivePath}} konumundan aç",
@@ -35566,7 +35714,7 @@
       "retry": "Yeniden dene",
       "install": "Seçili CoBot’ları yükle",
       "save": "Seçimi kaydet",
-      "legend": "Kurulacak mobil geliştirme CoBot’ları",
+      "legend": "Kurulacak CoBot’lar",
       "originNote": "Bu şablonlardan oluşturulan CoBot’lar otomatik olarak tanınır. Kendiniz oluşturduğunuz veya paylaşılan bir bağlantıdan aldığınız CoBot yalnızca burada seçtiğinizde sayılır.",
       "firstChatNote": "Her yeni CoBot ilk sohbetini kendisi başlatır; bu, ajan kullanımınızdan harcar.",
       "runningStatus": "Seçili CoBot’lar kuruluyor…",
@@ -35589,7 +35737,7 @@
       "createNew": "Yeni CoBot oluştur",
       "useExisting": "{{name}} kullan",
       "stepName": "Mobil geliştirme CoBot’larını kur",
-      "stepDescription": "İstediğiniz Android, iOS ve mobil web CoBot’larını seçin. CoBot’lar şablonlardan oluşturulur; SDK, emülatör veya simülatör yüklenmez.",
+      "stepDescription": "İstediğiniz UI/UX tasarımı, Android, iOS, mobil web ve sunucu geliştirme CoBot’larını seçin. CoBot’lar şablonlardan oluşturulur; SDK, emülatör veya simülatör yüklenmez.",
       "takenByChoice": "Zaten {{kind}} için seçildi",
       "takenByTemplate": "{{kind}} şablonundan oluşturuldu",
       "chosenTaken": "Daha önce seçtiğiniz CoBot artık başka bir türü karşılıyor.",
@@ -35777,7 +35925,8 @@
       "selected": "{{count}} / {{total}}",
       "selected_one": "{{count}} / {{total}}",
       "selected_other": "{{count}} / {{total}}"
-    }
+    },
+    "memberOnOtherFilesystem": "“{{member}}” {{memberPlace}} üzerinde, ancak bu çalışma alanının klasörü {{rootPlace}} üzerinde ve orada checkout’u çalışmaz. Bu projenin ayarlarında {{memberPlace}} üzerinde bir çalışma alanı klasörü seçin ya da “{{member}}” öğesini dışarıda bırakın, sonra yeniden deneyin."
   },
   "orchestration": {
     "progressNote": {
@@ -35932,7 +36081,6 @@
   "window": {
     "workspaceHeader": {
       "moveBack": "Geri taşı",
-      "moveBackToMain": "Ana pencereye geri taşı",
       "moveBackToProject": "Proje penceresine geri taşı",
       "moveBackToBot": "Bot penceresine geri taşı"
     },
@@ -35949,6 +36097,14 @@
       "reparentedTitle": "{{name}} üst öğesiyle birlikte {{window}} penceresine taşındı",
       "moveFailedNoActiveWorkspace": "Yeni pencereye taşımadan önce bir çalışma alanı seçin",
       "moveFailedArchived": "Arşivlenmiş çalışma alanları yeni pencerede açılamaz"
+    },
+    "dropHighlight": {
+      "dropHere": "Buraya bırak",
+      "dropNamed": "{{name}} öğesini buraya bırak",
+      "dropBots": "{{count}} botu buraya bırak",
+      "dropWorkspaces": "{{count}} çalışma alanını buraya bırak",
+      "dropItems": "{{count}} öğeyi buraya bırak",
+      "cannotDropHere": "Buraya bırakılamaz"
     }
   },
   "ownership": {
@@ -36091,6 +36247,10 @@
   },
   "projectSetup": {
     "absolutePath": "Proje yolu mutlak bir yol olmalıdır",
+    "folderDoesNotExist": "Klasör mevcut değil: {{path}}. Mevcut bir klasör seçin.",
+    "pathNotFolder": "Yol bir klasör değil: {{path}}. Bunun yerine bir klasör seçin.",
+    "sourceIdentityUnconfirmed": "Kaynak ana bilgisayardaki proje kimliği doğrulanamadı.",
+    "folderInaccessible": "Klasöre erişilemiyor: {{path}}. Klasörün izinlerini kontrol edip yeniden deneyin.",
     "folderAlreadyLinked": "Bu klasör zaten başka bir projeye bağlı.",
     "folderRequired": "Bir klasör projesi, seçili ana bilgisayardaki bir klasöre bağlanmalıdır.",
     "ambiguousSourceFolder": "Tek bir kaynak klasör belirlenemiyor. Projeyi yeniden seçin.",
@@ -36113,7 +36273,9 @@
     "expand": "İleti dizilerini genişlet",
     "collapse": "İleti dizilerini daralt",
     "reopen": "İleti dizisini yeniden aç",
-    "markDone": "Tamamlandı olarak işaretle",
+    "moveToDone": "Tamamlananlar'a taşı",
+    "finished": "Ajan bitirdi",
+    "finishedUnread": "Ajan bitirdi · Okunmadı",
     "delete": "İleti dizisini sil",
     "deleteTitle": "“{{title}}” ileti dizisi silinsin mi?",
     "deleteClosed": "İleti dizisi kenar çubuğundan kaldırılır. Kayıtlı oturumlar ve çalışma alanı dosyaları korunur.",
@@ -36153,5 +36315,29 @@
   "repoBaseRefPicker": {
     "wslDistroStopped": "WSL dağıtımı '{{distro}}' çalışmıyor.",
     "startAndRetry": "Başlat ve yeniden dene"
+  },
+  "agentHooks": {
+    "removeFailedTitle": "{{agent}} için CLI kancaları kaldırılamadı",
+    "removeFailedTitleCount": "{{n}} ajan için CLI kancaları kaldırılamadı",
+    "tryAgain": "Yeniden dene",
+    "copyPath": "Yolu kopyala",
+    "copyPaths": "Yolları kopyala",
+    "liveStatusFailedTitle": "{{agent}} için canlı durum açılamadı",
+    "liveStatusFailedTitleCount": "{{n}} ajan için canlı durum açılamadı",
+    "liveStatusFailedBody": "<file>{{agent}} ayar dosyasındaki</file> söz dizimi hatasını düzeltip tekrar deneyin.",
+    "liveStatusFailedBodyMany": "<file>Ayar dosyalarındaki</file> söz dizimi hatalarını düzeltip tekrar deneyin.",
+    "failedPermission": "Synapse Lab’nın <file>{{agent}} ayar dosyasını</file> değiştirme izni yok.",
+    "failedPermissionMany": "Synapse Lab’nın <file>ayar dosyalarını</file> değiştirme izni yok.",
+    "failedRead": "Synapse Lab <file>{{agent}} ayar dosyasını</file> okuyamadı.",
+    "failedReadMany": "Synapse Lab <file>ayar dosyalarını</file> okuyamadı.",
+    "failedDiskFull": "Diskiniz dolu.",
+    "failedNotFound": "Synapse Lab bu bilgisayarda {{agent}} uygulamasını bulamadı.",
+    "failedVersion": "Bu {{agent}} sürümü canlı durumu desteklemiyor.",
+    "failedSave": "Synapse Lab ayarlarınızı kaydedemedi.",
+    "noticeTitle": "Canlı ajan durumu açık",
+    "noticeBody": "Synapse Lab, ajanların ne zaman çalıştığını, girdinizi beklediğini veya işini bitirdiğini görebilmeniz için CLI kancalarını kurdu.",
+    "noticeSettingsLink": "Ayarlar › Ajanlar",
+    "turnOff": "Kapat",
+    "gotIt": "Anladım"
   }
 }

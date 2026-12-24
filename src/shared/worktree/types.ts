@@ -185,6 +185,8 @@ export type Worktree = {
   taskFolderId?: string
   taskFolderRoot?: string
   taskFolderMembers?: TaskFolderMemberCheckout[]
+  /** This window has not listed the row yet: fit to show, not to judge a branch switch or start work from. */
+  unverified?: true
 } & GitWorktreeInfo
 
 /** Only CLI-created workspaces carry this; missing means not CLI-created, including older rows. */
@@ -248,6 +250,8 @@ export type AutomationWorkspaceProvenanceRequest = {
   dispatchToken: string
   createRequestId: string
 }
+
+export type GitPushLease = { upstreamName: string; upstreamOid: string }
 
 export type GitPushTarget = {
   remoteName: string

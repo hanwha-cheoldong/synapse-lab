@@ -19,7 +19,15 @@ export const BOT_AVATAR_OUTFITS = [
 export type BotAvatarOutfit = (typeof BOT_AVATAR_OUTFITS)[number]
 
 // Dressing these icons looks wrong: they draw plain, and a stored outfit is kept for another picture.
-const OUTFITLESS_BOT_MASCOT_IDS: readonly BotMascotId[] = ['AND', 'APL', 'MWB', 'PLN', 'ELC']
+const OUTFITLESS_BOT_MASCOT_IDS: readonly BotMascotId[] = [
+  'AND',
+  'APL',
+  'MWB',
+  'PLN',
+  'ELC',
+  'SRV',
+  'UXD'
+]
 
 export function botMascotTakesOutfit(id: BotMascotId): boolean {
   return !OUTFITLESS_BOT_MASCOT_IDS.includes(id)

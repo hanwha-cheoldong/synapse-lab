@@ -1,6 +1,7 @@
 import { execFileSync, spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import {
+  copyFileSync,
   existsSync,
   lstatSync,
   mkdirSync,
@@ -210,8 +211,8 @@ function prepareMacDevElectronApp() {
 
   const title = process.env.ORCA_DEV_DOCK_TITLE || 'Synapse Lab: dev'
   const identityKey = process.env.ORCA_DEV_INSTANCE_KEY || repoRoot
-  // v11 stabilizes Info.plist/cdhash; ignored stale marker fields permit schema narrowing without another bump.
-  const bundleLayoutVersion = 'stable-cdhash-dock-name-from-bundle-dir-v11'
+  // v12 swaps electron.icns for the app icon; v11 stabilizes Info.plist/cdhash; ignored stale marker fields permit schema narrowing without another bump.
+  const bundleLayoutVersion = 'stable-cdhash-dock-name-from-bundle-dir-v12'
   const hash = createHash('sha1')
     .update(
       `${sourceAppPath}\0${electronVersion ?? ''}\0${title}\0${identityKey}\0${bundleLayoutVersion}\0${process.env.ORCA_DEV_MENU_BAR_HELPER === '1' ? menuBar.menuBarBuildIdentity(repoRoot) : ''}`
@@ -321,6 +322,12 @@ function prepareMacDevElectronApp() {
   for (const { key, value } of getDevHelperPlistPatches()) {
     setPlistValue(helperPlistPath, key, value)
   }
+
+  // Notifications, About and Cmd+Tab read the bundle icon, so the stock Electron atom must not ship in dev.
+  copyFileSync(
+    path.join(repoRoot, 'resources', 'build', 'icon.icns'),
+    path.join(appPath, 'Contents', 'Resources', 'electron.icns')
+  )
 
   // Bundle notification helper with dev signing ID because macOS keys authorization by it; without swiftc use delivery-probe fallback.
   try {

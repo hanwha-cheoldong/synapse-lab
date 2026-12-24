@@ -39,6 +39,7 @@ import {
 } from './mcp-server-words'
 import { McpAddServerRow, McpDiscoveredRow, McpServerListRow } from './McpServerRows'
 import { McpServerSignInDialog, type McpSignInServer } from './McpServerSignInDialog'
+import { McpServersPaneBanners } from './McpServersPaneBanners'
 import { McpServersAddDialog } from './McpServersAddDialog'
 import { McpEmptyHost } from './McpEmptyHost'
 import { showMcpServerChangeToast } from './mcp-server-change-toast'
@@ -328,37 +329,12 @@ export function McpServersPane({
 
   return (
     <>
-      {error ? (
-        <div
-          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-destructive/40 bg-destructive/5 px-4 py-3"
-          role="alert"
-        >
-          <p className="min-w-0 flex-1 text-sm text-destructive">{error}</p>
-          <Button variant="outline" size="sm" onClick={refresh}>
-            <RefreshCw />
-            {t('settings.mcpServers.retry', 'Retry')}
-          </Button>
-        </div>
-      ) : null}
-      {copyProgress ? (
-        <div
-          className="flex items-center gap-2 rounded-xl border border-border bg-card/50 px-4 py-3 text-sm text-muted-foreground"
-          role="status"
-        >
-          <Loader2 className="size-4 shrink-0 animate-spin" />
-          <span>
-            {t(
-              'settings.mcpServers.empty.copyProgress',
-              'Copying servers from {{host}} ({{done}} of {{total}})… Saved keys and sign-ins aren’t copied.',
-              {
-                host: copyProgress.fromHost,
-                done: copyProgress.done,
-                total: copyProgress.total
-              }
-            )}
-          </span>
-        </div>
-      ) : null}
+      <McpServersPaneBanners
+        secretSealing={list.secretSealing}
+        error={error}
+        copyProgress={copyProgress}
+        onRetry={refresh}
+      />
       {empty ? (
         <McpEmptyHost
           target={target}
@@ -398,6 +374,7 @@ export function McpServersPane({
       <McpServersAddDialog
         target={target}
         servers={list.servers}
+        secretSealing={list.secretSealing}
         open={adding}
         onOpenChange={setAdding}
         onSignIn={setSigningIn}

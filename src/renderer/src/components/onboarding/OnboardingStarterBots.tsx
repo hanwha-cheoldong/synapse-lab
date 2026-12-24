@@ -14,11 +14,14 @@ import { useHostBots } from '@/lib/bot-catalog'
 import { cn } from '@/lib/class-names'
 import { isBotAgent, type Bot, type BotAgent } from '../../../../shared/bot-types'
 import { botTemplate } from '../../../../shared/bots/bot-templates'
-import { MOBILE_BOT_KINDS, type MobileBotKind } from '../../../../shared/bots/mobile-bot-setup'
+import { MOBILE_BOT_KINDS } from '../../../../shared/bots/mobile-bot-setup'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
 import type { BotAgentMenu } from '../bots/use-bot-agent-choices'
 import {
+  isMobileBotKind,
   PRODUCT_PLANNING_TEMPLATE,
+  SELECTABLE_STARTER_BOT_TEMPLATES,
+  type SelectableStarterBotTemplateId,
   type StarterBotAgents,
   type StarterBotTemplateId
 } from './onboarding-starter-bots'
@@ -37,6 +40,14 @@ function botCopy(
         description: t(
           'components.onboarding.starterBots.productPlanning.description',
           'Plans Android, iOS, and mobile web products and slices the work for development CoBots.'
+        )
+      }
+    case 'ui-ux-design':
+      return {
+        title: t('components.onboarding.starterBots.uiUxDesign.title', 'UI/UX design'),
+        description: t(
+          'components.onboarding.starterBots.uiUxDesign.description',
+          'Designs user flows and reviews screens against an approved contract.'
         )
       }
     case 'android-dev':
@@ -61,6 +72,14 @@ function botCopy(
         description: t(
           'components.onboarding.starterBots.mobileWeb.description',
           'Plans and builds mobile web apps.'
+        )
+      }
+    case 'server-dev':
+      return {
+        title: t('components.onboarding.starterBots.serverDev.title', 'Server development'),
+        description: t(
+          'components.onboarding.starterBots.serverDev.description',
+          'Builds and operates Kotlin/Java Spring Boot servers, DB migrations, and infra.'
         )
       }
   }
@@ -191,8 +210,8 @@ export function OnboardingStarterBots({
   agentMenu,
   portalContainer
 }: {
-  kinds: readonly MobileBotKind[]
-  onKindsChange: (kinds: readonly MobileBotKind[]) => void
+  kinds: readonly SelectableStarterBotTemplateId[]
+  onKindsChange: (kinds: readonly SelectableStarterBotTemplateId[]) => void
   createGroup: boolean
   onCreateGroupChange: (create: boolean) => void
   agents: StarterBotAgents
@@ -221,12 +240,15 @@ export function OnboardingStarterBots({
         bot.templateId === templateId && !isUnusableMobileBot(LOCAL_EXECUTION_HOST_ID, bot.id)
     )
 
-  const toggle = (kind: MobileBotKind, checked: boolean): void => {
+  const toggle = (kind: SelectableStarterBotTemplateId, checked: boolean): void => {
     onKindsChange(
-      MOBILE_BOT_KINDS.filter((entry) => (entry === kind ? checked : kinds.includes(entry)))
+      SELECTABLE_STARTER_BOT_TEMPLATES.filter((entry) =>
+        entry === kind ? checked : kinds.includes(entry)
+      )
     )
   }
 
+  const selectedMobileCount = MOBILE_BOT_KINDS.filter((entry) => kinds.includes(entry)).length
   const isLoading = agentMenu.model.state === 'loading'
   const noAvailableAgents = agentMenu.model.state === 'settled' && agentMenu.choices.length === 0
   const checkingLabel = t('components.onboarding.starterBots.checkingAgents', 'Checking agents…')
@@ -245,11 +267,11 @@ export function OnboardingStarterBots({
         portalContainer={portalContainer}
         onAgentChange={(agent) => onAgentChange(PRODUCT_PLANNING_TEMPLATE, agent)}
       />
-      {MOBILE_BOT_KINDS.map((kind) => {
+      {SELECTABLE_STARTER_BOT_TEMPLATES.map((kind) => {
         const existingBot = findExistingBot(kind)
         const checked = existingBot ? true : kinds.includes(kind)
-        // At least one development bot stays picked, whichever way onboarding is finished.
-        const isLastPicked = checked && kinds.length === 1
+        // Only mobile dev bots share the minimum-one rule; design and server stay independently optional.
+        const isLastPicked = isMobileBotKind(kind) && checked && selectedMobileCount === 1
         return (
           <StarterBotRow
             key={kind}

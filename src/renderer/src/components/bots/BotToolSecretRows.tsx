@@ -30,6 +30,7 @@ export function BotToolSecretRows({
   dense?: boolean
 }): React.JSX.Element {
   const t = useTranslate()
+  const secretKind = kind === 'header' ? 'header' : 'env'
   const [revealed, setRevealed] = useState<ReadonlySet<string>>(new Set())
   const update = (index: number, changes: Partial<SecretDraft>) =>
     onChange(rows.map((row, i) => (i === index ? { ...row, ...changes } : row)))
@@ -43,18 +44,19 @@ export function BotToolSecretRows({
       }
       return next
     })
-  const showHint = rows.some(hasSavedValue)
+  const hasSaved = rows.some((row) => hasSavedValue(row, secretKind))
+  const showHint = hasSaved
 
   return (
     <div className="space-y-2">
       {rows.map((row, index) => {
         const isRevealed = revealed.has(row.id)
-        const saved = hasSavedValue(row)
+        const saved = hasSavedValue(row, secretKind)
         const showLock = locked && saved && row.value === ''
         return (
           <div
             key={row.id}
-            className="grid grid-cols-1 items-center gap-2 sm:grid-cols-[1fr_1fr_auto]"
+            className="grid grid-cols-1 items-center gap-2 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)_auto]"
           >
             <Input
               variant="code"
@@ -103,10 +105,7 @@ export function BotToolSecretRows({
                   saved && dense
                     ? SAVED_DOTS
                     : saved
-                      ? t(
-                          'settings.bots.tools.details.savedPlaceholder',
-                          'Saved value · enter to replace'
-                        )
+                      ? t('settings.bots.tools.details.savedPlaceholder', 'Saved · replace')
                       : t('settings.bots.tools.details.valuePlaceholder', 'Value')
                 }
               />

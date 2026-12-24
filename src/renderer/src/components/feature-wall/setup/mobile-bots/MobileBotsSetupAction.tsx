@@ -20,10 +20,11 @@ import { useBotAgentSetup } from '@/components/bots/use-bot-agent-setup'
 import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../../shared/orca-profiles/orca-cloud-team-policy'
 import { BOTS_TEMPLATES_RUNTIME_CAPABILITY } from '../../../../../../shared/bot-runtime-capabilities'
 import {
-  MOBILE_BOT_KINDS,
-  withMobileBotSelection,
+  savedBotSelection,
+  SETUP_BOT_KINDS,
   withoutMobileBotDesignation,
-  type MobileBotKind
+  withSetupBotSelection,
+  type SetupBotKind
 } from '../../../../../../shared/bots/mobile-bot-setup'
 import { MobileBotKindRow } from './MobileBotKindRow'
 import {
@@ -71,7 +72,8 @@ function MobileBotsForm({ done, onSkip }: Props): React.JSX.Element {
   const t = useTranslate()
   const setup = useAppStoreKey('mobileBotSetup')
   const setSetup = appStoreActions.setMobileBotSetup
-  const hostChoice = useBotCreateHost(true, undefined, setup?.selection?.hostId)
+  const saved = savedBotSelection(setup)
+  const hostChoice = useBotCreateHost(true, undefined, saved?.hostId)
   const { hostId, blocked, sleeping, waking } = hostChoice.host
   const menu = useNewBotAgentMenu(hostId, true)
   const agentSetup = useBotAgentSetup(menu, hostId)
@@ -91,7 +93,7 @@ function MobileBotsForm({ done, onSkip }: Props): React.JSX.Element {
   const running = install.runningHostId !== null
   const hasFailure = draft.kinds.some((kind) => outcomes?.[kind]?.status === 'failed')
   const creates = plan.toCreate.length > 0
-  const savedHere = setup?.selection?.hostId === hostId
+  const savedHere = saved?.hostId === hostId
   const nothingToSave = draft.kinds.length === 0 && !savedHere
   // Only a confirm that makes no bot is a "save"; with nothing ticked or saved, the button still names the install.
   const savesOnly = !creates && (draft.kinds.length > 0 || savedHere)
@@ -117,7 +119,7 @@ function MobileBotsForm({ done, onSkip }: Props): React.JSX.Element {
     if (confirmDisabled) {
       return
     }
-    setSetup(withMobileBotSelection(setup, hostId, draft.kinds, plan.designations))
+    setSetup(withSetupBotSelection(setup, hostId, draft.kinds, plan.designations))
     setEdited(null)
     void installMobileBots({
       hostId,
@@ -127,7 +129,7 @@ function MobileBotsForm({ done, onSkip }: Props): React.JSX.Element {
     })
   }
 
-  const release = (kind: MobileBotKind): void => {
+  const release = (kind: SetupBotKind): void => {
     if (!setup) {
       return
     }
@@ -154,11 +156,9 @@ function MobileBotsForm({ done, onSkip }: Props): React.JSX.Element {
         onSetupChange={agentSetup.setSetup}
       />
       <fieldset aria-busy={running}>
-        <legend className="sr-only">
-          {t('setupGuide.mobileBots.legend', 'Mobile dev CoBots to set up')}
-        </legend>
+        <legend className="sr-only">{t('setupGuide.mobileBots.legend', 'CoBots to set up')}</legend>
         <ul className="divide-y divide-border rounded-md border border-border">
-          {MOBILE_BOT_KINDS.map((kind) => (
+          {SETUP_BOT_KINDS.map((kind) => (
             <MobileBotKindRow
               key={kind}
               kind={kind}
@@ -199,7 +199,7 @@ function MobileBotsForm({ done, onSkip }: Props): React.JSX.Element {
                 'setupGuide.mobileBots.someFailed',
                 'Some CoBots weren’t set up. Retry, or change the selection.'
               )
-            : done && setup?.selection
+            : done && saved
               ? t('setupGuide.mobileBots.allPresent', 'Every selected CoBot is in the list.')
               : draft.kinds.length > 0
                 ? blockedReason

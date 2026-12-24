@@ -254,6 +254,9 @@ export function renderShareSkillsSettingsSection(
     return null
   }
   const { navigation, view } = context
+  if (!navigation.navSections.some((section) => section.id === 'share-skills')) {
+    return null
+  }
   return (
     <SettingsSection
       id="share-skills"

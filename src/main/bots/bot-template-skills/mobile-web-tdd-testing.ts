@@ -162,7 +162,8 @@ export default defineConfig({
     { name: 'mobile-chrome', use: { ...devices['Pixel 7'] } },
     { name: 'mobile-safari', use: { ...devices['iPhone 14'] } },
     { name: 'chrome', use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] } }
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+    { name: 'desktop-safari', use: { ...devices['Desktop Safari'] } }
   ]
 })
 \`\`\`
@@ -204,6 +205,10 @@ test('home passes automated accessibility checks', async ({ page }) => {
 })
 \`\`\`
 
+- **No overflow is not proof of a desktop layout.** For screens where desktop applies, also assert the intended layout at \`1024\` and \`1440\` (for example, the desktop navigation is visible and the content stays within its maximum width) and at both sides of each project breakpoint (for example \`767\`/\`768\` and \`1023\`/\`1024\`).
+- Complete the main flow at a desktop width with mouse and with keyboard only. Then fill a form or open a dialog, resize across a breakpoint and back, and check that nothing was lost. Check one short window (\`1280x600\`).
+- Check in-between widths too (for example \`600\`, \`900\`, \`1200\`) and landscape on a phone and a tablet size (for example \`844x390\`, \`1024x768\`).
+- **Screenshots prove layout, not gestures.** For a changed swipe, drag, or slider, perform the gesture and also scroll across the control. Record what produced the evidence (emulated viewport, synthesized touch and its engine, or a physical device) and list what stayed untested.
 - Use \`tap()\` only in touch projects (\`mobile-chrome\`, \`mobile-safari\`); use \`click()\` in shared specs.
 - Measure primary controls with \`boundingBox()\` against the project's \`44x44px\` target. WCAG 2.2 AA requires \`24x24\` (SC 2.5.8); \`44x44\` is the AAA level (SC 2.5.5).
 - Also check keyboard navigation and \`reducedMotion: 'reduce'\`. Axe finds only part of accessibility problems.

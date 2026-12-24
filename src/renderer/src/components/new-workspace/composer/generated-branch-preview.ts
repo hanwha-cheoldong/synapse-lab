@@ -58,7 +58,7 @@ export function previewGeneratedBranch(
     input.gitUsername || UNKNOWN_GIT_USERNAME
   )
   const prefix = rawPrefix ? normalizeBranchPrefix(rawPrefix) : ''
-  if (input.prefixStrategy === 'custom' && getBranchPrefixIssue(prefix) !== null) {
+  if (input.prefixStrategy === 'custom' && getBranchPrefixIssue(prefix, null) !== null) {
     return { kind: 'invalid-prefix', prefix }
   }
   return {

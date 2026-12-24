@@ -1,4 +1,9 @@
 {
+  "account": {
+    "signIn": {
+      "unreachable": "Can’t reach Synapse Lab. Check your internet connection."
+    }
+  },
   "accounts": {
     "hostSignIn": {
       "errors": {
@@ -85,7 +90,12 @@
                 "message": "Run cursor-agent login in a terminal on the computer running Synapse Lab, then retry usage."
               }
             },
-            "d1b7f509ac": "Run grok in a terminal on the computer running Synapse Lab and wait for it to start. If prompted, complete sign-in, then retry usage. You do not need to send a chat message."
+            "d1b7f509ac": "Run grok in a terminal on the computer running Synapse Lab and wait for it to start. If prompted, complete sign-in, then retry usage. You do not need to send a chat message.",
+            "mistralVibe": {
+              "refresh": {
+                "message": "Run vibe in a terminal on the computer running Synapse Lab and wait for it to start, then retry usage."
+              }
+            }
           }
         }
       }
@@ -131,6 +141,11 @@
           "codexSignInCheckTimeout": "Timed out while checking Codex sign-in status",
           "codexSignInStatusUnavailable": "Codex sign-in status is unavailable",
           "codexTemporarilyRateLimited": "Codex usage is temporarily rate limited.",
+          "copilotCachedGhMismatch": "Showing Copilot CLI's cached usage for @{{copilotLogin}}. GitHub CLI is signed in as @{{ghLogin}}.",
+          "copilotCachedGhMissing": "Showing Copilot CLI's cached usage. Install GitHub CLI and sign in to refresh.",
+          "copilotCachedGhSignedOut": "Showing Copilot CLI's cached usage. Sign in with `gh auth login` to refresh.",
+          "copilotCachedRefreshFailed": "GitHub CLI could not refresh Copilot CLI's cached usage.",
+          "copilotCachedWslGhSetup": "Showing Copilot CLI's cached usage from WSL ({{distro}}). Sign in the Windows GitHub CLI as @{{login}} to refresh.",
           "copilotCreditsNotReadYet": "Copilot CLI login found, but AI credits could not be read yet. Run a Copilot CLI command or sign in to the same account with `gh auth login`.",
           "copilotNoLocalSignIn": "No GitHub Copilot CLI sign-in found on this computer — run `copilot login` in a terminal.",
           "copilotNoWslSignIn": "No GitHub Copilot CLI sign-in found in WSL ({{distro}}) — run `copilot login` there.",
@@ -299,12 +314,18 @@
       "codexOwnSandbox": "Codex uses its configured sandbox.",
       "confirmApproveMany": "They can approve its prompts",
       "confirmApproveOne": "{{person}} can approve its prompts",
+      "confirmApproveOnlyInvited": "Only you and invited people can approve its prompts",
+      "confirmApproveOnlyOne": "Only you and {{person}} can approve its prompts",
+      "confirmApproveOwnerOnly": "Only you can approve its prompts",
       "confirmComputer": "Run commands and change files",
       "confirmGitHub": "Comment and push on GitHub as you",
       "confirmGoogle": "Use your Google account",
+      "confirmGroupScopeMany": "Everyone in {{groups}} can ask by @mentioning {{name}} in those groups, not in DMs.",
+      "confirmGroupScopeOne": "Everyone in {{groups}} can ask by @mentioning {{name}} in that group, not in DMs.",
       "confirmLinear": "Update Linear issues as you",
       "confirmMaySkipApprovals": "May act without asking first",
       "confirmNoApprovals": "Acts without asking first",
+      "confirmRoleScope": "Anyone with {{roles}} in {{server}} — including people added later — can ask {{name}}.",
       "confirmWarning": "They’ll act as you on {{computer}}.",
       "controlBrief": "They can act as you here.",
       "controlBriefIfAdded": "Anyone you add can act as you here.",
@@ -340,6 +361,7 @@
       "place": "{{connector}} ({{workspace}})",
       "reachComputer": "Your files, commands and accounts on {{computer}}",
       "reachComputerDetail": "As you, as far as the permission below allows.",
+      "reachDiscord": "Post in Discord as {{name}}",
       "reachGitHub": "Comment, review and push on GitHub as you",
       "reachGoogleCalendar": "Use your calendar",
       "reachGoogleDocs": "Read and edit your Docs",
@@ -348,10 +370,12 @@
       "reachGoogleSheets": "Read and edit your Sheets",
       "reachGoogleUnknown": "Your Google account, as far as you allowed it when you signed in",
       "reachHeading": "What {{name}} can reach",
+      "reachLark": "Post in Feishu / Lark as {{name}}",
       "reachLinear": "Comment on, update and create Linear issues as you",
       "reachPermission": "New conversations start in {{mode}}",
       "reachPermissionUnknown": "New conversations start from your chat permission setting",
       "reachSlack": "Post in Slack as {{name}}",
+      "reachTelegram": "Post in Telegram as {{name}}",
       "reject": "Reject",
       "removeAnyTime": "You can remove them from Who can ask at any time.",
       "review": "Review…",
@@ -364,6 +388,9 @@
       "thisComputer": "this computer",
       "thisServer": "this server",
       "titleMany": "Give {{count}} people access to {{name}}?",
+      "titleManyGroups": "Give {{count}} groups access to {{name}}?",
+      "titleManyRoles": "Give {{count}} roles access to {{name}}?",
+      "titleMixed": "Give access to {{name}}?",
       "titleOne": "Give {{person}} access to {{name}}?",
       "trust": "Add only people you’d trust at your keyboard.",
       "whatTheyCanDo": "What {{person}} can do",
@@ -428,6 +455,8 @@
     "chats": {
       "moreMatches_one": "{{count}} more match. Search for more of a name to narrow it.",
       "moreMatches_other": "{{count}} more matches. Search for more of a name to narrow it.",
+      "moreRuns_one": "{{count}} more run",
+      "moreRuns_other": "{{count}} more runs",
       "showMoreWorkers_one": "Show {{count}} more worker",
       "showMoreWorkers_other": "Show {{count}} more workers"
     },
@@ -480,10 +509,11 @@
       "groupPeerTooOld": "Update Synapse Lab on {{host}} to add its CoBots to a group.",
       "groupPostFromHost": "To post in a group with CoBots on other computers, use {{host}}.",
       "groupRelayedWslHost": "CoBots on another computer's WSL host can only be in a group with CoBots on that same host.",
+      "groupRemoteCompact": "{{name}} runs on {{host}}, so it can't be compacted from here.",
       "groupRemoteUnreachable": "Couldn't reach {{host}}. {{detail}}",
       "groupRemoteUnreachableRetry": "Couldn't reach {{host}}. {{detail}} Post again to retry.",
       "groupReplierGone": "Choose a current member in Room replies.",
-      "groupReplierNotMember": "Choose a current room member in Room replies.",
+      "groupReplierNotMember": "Choose a room member under Replies: first.",
       "groupRequestUnverifiable": "The original queued group request cannot be verified.",
       "groupTurnInactive": "This group request or member is no longer active.",
       "itemsReadOnly": "This Synapse Lab is older than the one that last changed your items. Update Synapse Lab to edit them.",
@@ -521,6 +551,7 @@
       "toolDestinationChanged": "The credential destination changed. Re-enter saved values or remove their rows.",
       "toolDetailsInvalid": "Tool details are invalid. Check the name, URL or executable and values.",
       "toolGone": "This CoBot no longer has that tool.",
+      "toolKeyringUnavailable": "The system keyring is unavailable, so environment variables and header values can’t be saved here. Make the keyring available and try again.",
       "toolNameTaken": "This CoBot already has a tool named {{name}}.",
       "toolNameTakenByAgent": "Your {{agent}} already has a tool named {{name}}, which this CoBot gets too. Pick another name with --name.",
       "toolNameTakenByCodexStdio": "Codex already has a tool named {{name}}. Rename this CoBot's {{name}} tool.",
@@ -600,6 +631,16 @@
     "items": {
       "activity": {
         "startedAfterActor": "started:"
+      },
+      "chat": {
+        "card": {
+          "itemsAdded_one": "{{count}} item added",
+          "itemsAdded_other": "{{count}} items added",
+          "itemsDone_one": "{{count}} item done",
+          "itemsDone_other": "{{count}} items done",
+          "itemsUpdated_one": "{{count}} item updated",
+          "itemsUpdated_other": "{{count}} items updated"
+        }
       },
       "needYouCount_one": "{{count}} item needs you",
       "needYouCount_other": "{{count}} items need you",
@@ -701,9 +742,6 @@
       "reconnect": {
         "whyNeeded": "Synapse Lab has no working Slack token for this workspace."
       },
-      "setup": {
-        "uncertain": "Slack may have created an app named {{name}} that Synapse Lab cannot use. Delete it in Slack app settings if it is there, then set up again."
-      },
       "token": {
         "kept": "Synapse Lab Cloud keeps this token encrypted so your next CoBots in this workspace can reuse it."
       }
@@ -785,25 +823,22 @@
       },
       "google": {
         "action": {
-          "onComputer": "For “{{action}}”, use Synapse Lab on your computer."
+          "orOnComputer": "{{action}} in Synapse Lab on your computer"
         },
         "blocker": {
           "checkFailed": "Synapse Lab couldn’t check {{services}}.",
           "noKey": "Synapse Lab needs the app’s key first."
         },
-        "connect": {
-          "onComputer": "Sign in to Google in Synapse Lab on your computer."
-        },
         "notes": {
           "branding": {
-            "name": "App name <b>Synapse Lab</b>, and your email as the support email."
+            "app": "App name <b>Synapse Lab</b>"
           },
           "client": {
             "download": "Click <b>Download JSON</b>. Synapse Lab saves the key."
           }
         },
         "path": {
-          "guideHereNote": "You click, in Synapse Lab"
+          "guideHereHow": "You click, in Synapse Lab"
         }
       },
       "importDone": {
@@ -876,6 +911,9 @@
       "checks_one": "{{count}} check",
       "checks_other": "{{count}} checks"
     },
+    "hostStatus": {
+      "dshSandboxKept": "This chat was saved with the DeepSeek Harness sandbox on, so commands and file changes start in the sandbox. With Full access, Synapse Lab automatically approves requests to run outside it. To work without the sandbox, start a new chat."
+    },
     "liveLine": {
       "waitingOnCommands_one": "Waiting on {{count}} command",
       "waitingOnCommands_other": "Waiting on {{count}} commands",
@@ -891,6 +929,8 @@
       "workerCount_other": "{{count}} workers"
     },
     "lookAroundOff": {
+      "meta_one": "The last look failed",
+      "meta_other": "The last {{count}} looks failed",
       "turnedOff_one": "Look around turned off: the last {{count}} look failed. Turn it back on in Settings.",
       "turnedOff_other": "Look around turned off: the last {{count}} looks failed. Turn it back on in Settings."
     },
@@ -968,6 +1008,8 @@
       "changes_other": "{{count}} changes"
     },
     "tidyUpOff": {
+      "meta_one": "The last tidy-up failed",
+      "meta_other": "The last {{count}} tidy-ups failed",
       "turnedOff_one": "Tidy-up turned off: the last {{count}} tidy-up failed. {{error}}",
       "turnedOff_other": "Tidy-up turned off: the last {{count}} tidy-ups failed. {{error}}"
     },
@@ -1017,6 +1059,10 @@
       "settledWebSearch_one": "Searched the web {{count}} time",
       "settledWebSearch_other": "Searched the web {{count}} times"
     },
+    "turnEffects": {
+      "remembered_one": "{{count}} thing remembered",
+      "remembered_other": "{{count}} things remembered"
+    },
     "turnStatus": {
       "seconds_one": "{{count}}s",
       "seconds_other": "{{count}}s"
@@ -1055,9 +1101,6 @@
       "needsYou_one": "{{count}} needs you",
       "needsYou_other": "{{count}} need you"
     },
-    "jiraConnectPrompt": {
-      "connectHint": "Add your Jira site in Synapse Lab desktop under Settings → Integrations, then check again."
-    },
     "native-chat": {
       "botContext": {
         "memory": "Memory edited outside this chat",
@@ -1066,6 +1109,10 @@
       "botRequest": {
         "asked": "Asked",
         "handedTo": "Handed to"
+      },
+      "botRuns": {
+        "count_one": "{{count}} run",
+        "count_other": "{{count}} runs"
       },
       "connectorAsker": {
         "earlierMessages_one": "{{count}} earlier message in the thread",
@@ -1248,6 +1295,12 @@
     },
     "usage": {
       "addAccountsOnComputer": "Add accounts in Synapse Lab on your computer, in Settings → Accounts."
+    }
+  },
+  "homeWorkspaces": {
+    "simple": {
+      "children_one": "{{count}} child workspace",
+      "children_other": "{{count}} child workspaces"
     }
   },
   "host": {

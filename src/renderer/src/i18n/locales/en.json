@@ -147,7 +147,8 @@
       "noWorkspace": "Nothing is open",
       "fullPageView": "This page has no row in the sidebar",
       "archived": "Archived workspaces aren’t listed in the sidebar",
-      "botsOff": "CoBots are turned off, so this CoBot isn’t listed",
+      "botsOff": "CoBots aren’t shown in the sidebar, so this CoBot isn’t listed",
+      "projectsHidden": "Show Projects to reveal this workspace",
       "botHidden": "This CoBot is paused and hidden by CoBot options",
       "renameBotPage": "A CoBot’s or group’s page isn’t a worktree. To rename it, use Rename in its row’s menu.",
       "renameUnlisted": "This workspace isn’t listed in the sidebar right now, so it can’t be renamed there."
@@ -350,10 +351,13 @@
       "moveToWindow": "Move to Window",
       "showWindow": "Show Window",
       "mainWindow": "Main Window",
-      "moveBackToMainWindow": "Move Back to Main Window",
-      "moveCountBackToMainWindow": "Move {{count}} Back to Main Window",
+      "andMore_one": "and {{count}} more",
+      "andMore_other": "and {{count}} more",
+      "moveBackToMainWindow": "Move to Main Window",
+      "moveAllBackToMainWindow": "Move all {{count}} to Main Window",
+      "moveCountBackToMainWindow": "Move {{count}} to Main Window",
       "showHostWindow": "{{host}} (Show Window)",
-      "moveHostBackToMain": "{{host}} (Move Back to Main)",
+      "moveHostBackToMain": "{{host}} (Move to Main)",
       "floatingTerminal": "Floating Terminal",
       "busy": "Workspace is already moving between windows.",
       "archived": "Archived workspaces cannot be opened in a new window.",
@@ -393,6 +397,7 @@
     },
     "botWindow": {
       "offlineNotice": "Host is offline. Actions are unavailable until it reconnects.",
+      "hostFullNotice": "{{bot}}’s computer has reached its connection limit. Synapse Lab will keep trying.",
       "offlineBot": "Offline bot"
     },
     "tabWindow": {
@@ -405,6 +410,16 @@
     },
     "threadsSplit": {
       "resize": "Resize threads"
+    },
+    "hoverCard": {
+      "pullRequest": "Pull request {{reference}}",
+      "mergeRequest": "Merge request {{reference}}",
+      "issue": "Issue {{reference}}",
+      "startedByAutomation": "Started by an automation",
+      "startedBy": "Started by {{name}}",
+      "madeWithCli": "Made with the Synapse Lab CLI",
+      "stopPort": "Stop",
+      "stopNamedPort": "Stop {{name}}"
     }
   },
   "app": {
@@ -1134,6 +1149,27 @@
     "refreshingDetails": "Refreshing check details…"
   },
   "settings": {
+    "sidebarSections": {
+      "title": "Sidebar sections",
+      "hide": "Hide this section",
+      "customize": "Customize sidebar",
+      "open": "Sidebar settings",
+      "intro": {
+        "title": "Make the sidebar yours",
+        "body": "Show only the sections you use: Projects, CoBots, or the new Threads view.",
+        "notNow": "Not now",
+        "preview": "Try it",
+        "previewTitle": "Choose your sections",
+        "previewBody": "The sidebar updates as you switch. Go back to undo your changes.",
+        "failed": "Could not save sidebar settings. Try again.",
+        "laterTitle": "Sidebar left as it was",
+        "laterDescription": "You can show or hide sections anytime in Settings › Appearance.",
+        "keptTitle": "Sidebar sections saved",
+        "keptDescription": "You can change them anytime in Settings › Appearance."
+      },
+      "description": "Keep at least one section visible.",
+      "botsUnavailable": "CoBots are turned off."
+    },
     "chat": {
       "permissionsAgentsLink": "Settings → Agents",
       "permissionsTitle": "Permissions for new chats",
@@ -1292,7 +1328,8 @@
         "gitBlameToggleDescription": "See who last changed the current line and when. Click to open the commit.",
         "antigravityToggleDescription": "Subscription usage for the active workspace.",
         "deepseekToggleDescription": "Prepaid API balance.",
-        "copilotToggleDescription": "AI credits remaining on your Copilot CLI account."
+        "copilotToggleDescription": "AI credits remaining on your Copilot CLI account.",
+        "mistralVibeToggleDescription": "Monthly budget from the Vibe CLI."
       },
       "menuBarIcon": {
         "description": "Access Synapse Lab and check activity from the macOS menu bar.",
@@ -1317,7 +1354,7 @@
         "textSize": "Text size",
         "textSizeDescription": "Applies to messages, activity and input. Adjust in chat with {{increase}} or {{decrease}}.",
         "codeTextSize": "Code text size",
-        "codeTextSizeDescription": "Code blocks, inline code, commands and tool output.",
+        "codeTextSizeDescription": "Code blocks, commands and tool output.",
         "lineHeight": "Line height",
         "lineHeightDescription": "Line spacing for message paragraphs and lists.",
         "lineHeightKeywordLineHeight": "line height",
@@ -1396,7 +1433,10 @@
       },
       "worktreeCardStyle": {
         "prFocused": "PR focused",
-        "minimal": "Minimal"
+        "minimal": "Minimal",
+        "preview": "Preview",
+        "sampleTitle": "Fix checkout total",
+        "sampleAgentMessage": "Totals now include tax"
       },
       "warpThemes": {
         "couldNotReadFile": "Could not read file.",
@@ -1525,7 +1565,8 @@
           "profileUnavailable": "Browser profile is not available for extensions",
           "alreadyAdded": "{{name}} is already added"
         },
-        "enabledToggleLabel": "Turn browser extensions on or off"
+        "enabledToggleLabel": "Turn browser extensions on or off",
+        "teamDisabled": "Browser extensions are turned off by your team."
       },
       "passwords": {
         "searchKeywords": {
@@ -1549,6 +1590,7 @@
         "neverHeading_one": "Never saved for {{count}} site",
         "neverHeading_other": "Never saved for {{count}} sites",
         "removeNever": "Remove",
+        "importBlockedByTeam": "Password import is turned off by your team.",
         "importFailed": "Could not import passwords",
         "importDuplicates": "{{count}} already saved",
         "importConflicts": "{{count}} kept because a different password is saved",
@@ -1643,6 +1685,7 @@
     "agents": {
       "permissionsTitle": "Permissions",
       "permissionsChoiceExplanation": "Set what agents can do without asking. Override individual agents below.",
+      "fullAccessTeamDisabled": "Full access is turned off by your team. Agents set to it ask for approval instead.",
       "permissionEachOwn": "Each agent's own settings",
       "codexTerminalServerIsolation": {
         "title": "Separate server per Codex terminal",
@@ -1928,7 +1971,8 @@
         "automation": "Deleting an automation",
         "title": "Confirmations",
         "running": "Closing a running chat or terminal",
-        "chat": "Deleting a chat"
+        "chat": "Deleting a chat",
+        "phone": "Removing a phone"
       },
       "pages": {
         "folder": "Workspace folder",
@@ -1973,7 +2017,10 @@
           "orcaUpdates": "Synapse Lab Updates",
           "aboutTitle": "About",
           "nest": "nest",
-          "nonOrca": "non-Synapse Lab"
+          "nonOrca": "non-Synapse Lab",
+          "dotfiles": "dotfiles",
+          "sync": "sync",
+          "backup": "backup"
         }
       },
       "cli": {
@@ -2061,6 +2108,19 @@
         "title": "Account",
         "signedInUser": "Signed-in user",
         "logOut": "Log out"
+      },
+      "settingsFile": {
+        "edit": "Edit file",
+        "unreadable": "Synapse Lab can’t read this file, so your last settings stay in use.",
+        "unwritable": "Synapse Lab can’t save to this file.",
+        "pending": "Changes you make here are kept on this computer.",
+        "invalid": "Not applied because the value isn’t valid: {{keys}}",
+        "ignored": "Can’t be set from this file: {{keys}}",
+        "openFailed": "Couldn’t open settings.json",
+        "title": "Settings file",
+        "description": "Your preferences, in a file you can sync or keep with your dotfiles. Accounts, folders and commands aren’t in it.",
+        "repeated": "{{key}} is listed again on line {{line}}.",
+        "mistake": "Check the JSON near line {{line}}."
       }
     },
     "openInApp": {
@@ -2263,7 +2323,7 @@
           "urlPlaceholder": "https://example.com/mcp",
           "transport": "Streamable HTTP · localhost means this CoBot’s computer.",
           "headers": "Headers",
-          "authHint": "If the server needs browser sign-in, Sign in appears after its native check.",
+          "authHint": "If browser sign-in is required, “Sign in” appears after Synapse Lab checks the server.",
           "executable": "Executable",
           "commandPlaceholder": "npx",
           "args": "Arguments",
@@ -2283,7 +2343,7 @@
           "disclosure": "Edit details",
           "nameTaken": "A tool named {{name}} already exists. Choose another name.",
           "useName": "Use {{name}}",
-          "commandWarning": "The command runs in this CoBot’s home folder on this computer. Adding or saving can start it during the native check. Only add software you trust.",
+          "commandWarning": "The command runs in this CoBot’s home folder on this computer. Synapse Lab may also run it to test the tool when you add or save it. Only add software you trust.",
           "cancel": "Cancel",
           "saving": "Saving…",
           "save": "Save changes",
@@ -2292,7 +2352,7 @@
           "keyPlaceholder": "Name",
           "headerValue": "header value {{index}}",
           "variableValue": "variable value {{index}}",
-          "savedPlaceholder": "Saved value · enter to replace",
+          "savedPlaceholder": "Saved · replace",
           "valuePlaceholder": "Value",
           "removeHeader": "Remove header {{index}}",
           "removeVariable": "Remove variable {{index}}",
@@ -2302,7 +2362,7 @@
           "unconfirmed": "Not confirmed",
           "checkAgain": "Check again",
           "executionContextOnHost": "{{agent}} · {{host}}",
-          "commandWarningOnHost": "The command runs in this CoBot’s home folder on {{host}}. Adding or saving can start it during the native check. Only add software you trust.",
+          "commandWarningOnHost": "The command runs in this CoBot’s home folder on {{host}}. Synapse Lab may also run it to test the tool when you add or save it. Only add software you trust.",
           "hideValue": "Hide value",
           "showValue": "Show value"
         },
@@ -2334,6 +2394,10 @@
         "link": "Link a project",
         "search": "Search projects",
         "noMatch": "No projects match your search.",
+        "noProjects": "No projects on this CoBot’s host yet.",
+        "loadingProjects": "Loading projects…",
+        "projectsFailed": "Couldn’t load this host’s projects.",
+        "otherHost": "On another host. {{bot}} can only load skills from projects on its own host.",
         "title": "Skills",
         "listedTitle": "{{agent}} can’t load these skills directly.",
         "listedBody": "{{bot}} gets a list of them in its instructions and reads one when it fits. They won’t appear in its / menu.",
@@ -2455,7 +2519,8 @@
       "askAgentSwitch": "Ask before switching a bot’s agent",
       "askAgentSwitchDescription": "Switching agents in Home Chat also changes the bot’s default agent.",
       "queueFollowUps": "Queue follow-ups while a bot works",
-      "queueFollowUpsDescription": "Wait until the bot finishes. When off, it reads follow-ups at its next step. Slack is unaffected."
+      "queueFollowUpsDescription": "Wait until the bot finishes. When off, it reads follow-ups at its next step. Slack is unaffected.",
+      "permissionDefaultTooltipTeamDisabled": "{{configured}} is turned off by your team, so it starts in {{mode}}."
     },
     "windowMaterial": {
       "description": "What shows behind translucent terminals. Requires restart.",
@@ -2557,8 +2622,8 @@
       "useExample": "Use this example",
       "description": "Scripts that run in this folder when a workspace is created. Every workspace shares the folder. Local scripts are stored on this machine; `synapse-lab.yaml` scripts are shared with your team. Without `synapse-lab.yaml`, `orca.yaml` is used.",
       "invalidSetup": "The file is present, but Synapse Lab could not find a valid setup script.",
-      "supportedKeys": "Define only the supported keys: `scripts` and `setup`.",
-      "supportedArchiveKeys": "Define only the supported keys: `scripts`, `setup`, and `archive`.",
+      "supportedKeys": "Supported top-level keys include {{keys}}. Put `setup` under `scripts`.",
+      "supportedArchiveKeys": "Supported top-level keys include {{keys}}. Put `setup` and `archive` under `scripts`.",
       "invalidArchive": "The file is present, but Synapse Lab could not find a valid setup or archive script."
     },
     "uninstall": {
@@ -2647,6 +2712,14 @@
         "hooksStillPresent": "Synapse Lab hooks are still in this file.",
         "otherBuildUsesHooks": "{{otherBuild}} still uses these hooks.",
         "otherBuildUsesScripts": "{{otherBuild}} still uses them.",
+        "daemonsUnverified": "Could not verify which terminal daemons are running.",
+        "daemonStopUnconfirmed": "Could not confirm that the terminal background process stopped.",
+        "daemonReplaced": "A different terminal daemon started. Review the uninstall plan again.",
+        "retiredMacServiceStopUnconfirmed": "Could not confirm that the retired macOS terminal service stopped.",
+        "daemonStillRunning": "The terminal background process is still running.",
+        "macServicePidUnverified": "Could not verify the macOS terminal service PID",
+        "macServicesTooMany": "Too many macOS terminal services to recover safely",
+        "macServiceReleaseFailed": "Could not release the macOS terminal service.",
         "stillInstalledUnits": "Still installed: {{units}}",
         "stillUsedByAgents": "Still used by {{names}}.",
         "unverifiedDaemon": "Synapse Lab could not verify the process ID. Stop the terminal background process manually."
@@ -2656,6 +2729,7 @@
     "notifications": {
       "dockUnreadBadge": {
         "label": "Unread count on Dock icon",
+        "taskbarLabel": "Unread count on taskbar icon",
         "description": "Count workspaces with unread activity. Off by default.",
         "search": {
           "dock": "dock",
@@ -2742,7 +2816,8 @@
     },
     "shareSkills": {
       "hostReadFailed": "Couldn’t load skill publishing settings from {{host}}.",
-      "hostUnsupported": "{{host}} needs a newer Synapse Lab to share skills. Update Synapse Lab on {{host}}."
+      "hostUnsupported": "{{host}} needs a newer Synapse Lab to share skills. Update Synapse Lab on {{host}}.",
+      "teamDisabled": "Skill sharing is turned off by your team."
     },
     "navigation": {
       "browse": "Browse settings",
@@ -2752,6 +2827,10 @@
       }
     },
     "mcpServers": {
+      "sealing": {
+        "unavailable": "The system keyring is unavailable, so environment variables and header values can’t be saved here. Make the keyring available and try again.",
+        "remoteHost": "Saved values on this remote computer may have a different level of protection than on your computer. Keep the remote computer’s account and backups secure."
+      },
       "custom": {
         "noneChecked": "Check a server to add.",
         "addMany": "Add {{count}} servers",
@@ -2834,6 +2913,7 @@
         "restartIdle_other": "Restart {{count}} idle sessions"
       },
       "fileAgent": {
+        "terminalsWait": "Not in {{agent}} terminals until Synapse Lab can edit its MCP file",
         "title": "Let Synapse Lab edit {{agent}}’s MCP file?",
         "line": "Synapse Lab manages its servers in {{agent}}’s settings ({{file}}) and leaves your entries intact.",
         "allow": "Allow"
@@ -3086,6 +3166,9 @@
         "remoteHostUnsupported": "Update Synapse Lab on this host or set <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv> to configure the Gitea server URL.",
         "loadFailed": "Could not load the saved Gitea server URL for this host.",
         "retryLoad": "Retry"
+      },
+      "azureDevOps": {
+        "selfHostedBaseUrlHint": "For self-hosted Azure DevOps Server, also set ORCA_AZURE_DEVOPS_API_BASE_URL."
       }
     },
     "deleteAccount": {
@@ -3410,9 +3493,18 @@
           "items": "items"
         }
       },
-      "threadsView": {
-        "title": "Threads view",
-        "description": "Show agent conversations across workspaces in the sidebar."
+      "macTerminalHostIdentity": {
+        "title": "Keep local network access in terminals",
+        "description": "Stops terminals on this Mac from losing your local network after a Synapse Lab update or crash.",
+        "copy": "Without this, terminals on this Mac can lose your local network (“No route to host”) after Synapse Lab updates or its terminal service crashes. Turning it on or off applies after you restart the terminal service. That ends running sessions; quitting Synapse Lab isn’t enough.",
+        "restartBanner": "Restart the terminal service to apply the change. This ends running sessions.",
+        "restart": "Restart terminals",
+        "kw": {
+          "localNetwork": "local network",
+          "lan": "lan",
+          "noRoute": "no route to host",
+          "terminal": "terminal"
+        }
       }
     },
     "recoverServer": {
@@ -3525,7 +3617,7 @@
     "mainWindow": "Main Window",
     "moveWorkspaceToNewWindow": "Move Workspace to New Window",
     "moveTabToNewWindow": "Move Tab to New Window",
-    "moveBackToMainWindow": "Move Back to Main Window",
+    "moveBackToMainWindow": "Move to Main Window",
     "windowTitleFormat": "{{title}} — Synapse Lab"
   },
   "tray": {
@@ -3765,7 +3857,9 @@
             "gitStatusUnavailable": "Synapse Lab couldn't check this workspace's git status. Try again, or delete it from its host-specific sidebar or project list.",
             "gitStatusUnavailableOlderPeer": "Synapse Lab couldn't match this git-status failure to a host. Update the older connected peer, or delete the workspace from its host-specific sidebar or project list.",
             "forceNeedsApproval": "Review and confirm this workspace before force deleting it.",
-            "agentStartedSinceConfirmation": "An agent is running in this workspace. Delete it again to review stopping the agent."
+            "agentStartedSinceConfirmation": "An agent is running in this workspace. Delete it again to review stopping the agent.",
+            "hostCollisionUpdateNamedServer": "This workspace exists on multiple hosts at the same path. Update Synapse Lab on {{server}} to remove it safely.",
+            "hostCollisionUpdateServer": "This workspace exists on multiple hosts at the same path. Update Synapse Lab on the paired server to remove it safely."
           }
         },
         "worktrees": {
@@ -4707,6 +4801,11 @@
           "copilotNoWslSignIn": "No GitHub Copilot CLI sign-in found in WSL ({{distro}}) — run `copilot login` there.",
           "copilotUnexpectedUsageResponse": "Unexpected response from GitHub Copilot usage API.",
           "copilotCreditsNotReadYet": "Copilot CLI login found, but AI credits could not be read yet. Run a Copilot CLI command or sign in to the same account with `gh auth login`.",
+          "copilotCachedGhSignedOut": "Showing Copilot CLI's cached usage. Sign in with `gh auth login` to refresh.",
+          "copilotCachedGhMissing": "Showing Copilot CLI's cached usage. Install GitHub CLI and sign in to refresh.",
+          "copilotCachedGhMismatch": "Showing Copilot CLI's cached usage for @{{copilotLogin}}. GitHub CLI is signed in as @{{ghLogin}}.",
+          "copilotCachedRefreshFailed": "GitHub CLI could not refresh Copilot CLI's cached usage.",
+          "copilotCachedWslGhSetup": "Showing Copilot CLI's cached usage from WSL ({{distro}}). Sign in the Windows GitHub CLI as @{{login}} to refresh.",
           "grokRefreshCancelled": "Grok usage refresh was cancelled.",
           "grokCapabilityCheckFailed": "Grok CLI capability check failed",
           "grokUsageTimedOut": "Grok usage request timed out",
@@ -6593,6 +6692,9 @@
       "worktree": {
         "creation": {
           "WorktreeCreationPanel": {
+            "openInTerminal": "Opening {{agent}} in Terminal",
+            "queueInChat": "Queue messages while you wait.",
+            "switchToChat": "Switch to Chat",
             "dabd226118": "Dismiss",
             "34dd5ee38b": "Retry",
             "ed2a664f8b": "Couldn’t create worktree",
@@ -7402,7 +7504,9 @@
             "6d0a8cd179": "Show pet",
             "1fbc51cc77": "Hide pet",
             "petFallbackLabel": "Pet",
-            "petHiddenLabel": "{{pet}} hidden"
+            "petHiddenLabel": "{{pet}} hidden",
+            "showOutsideWindow": "Show outside Synapse Lab window",
+            "outsideUnavailable": "Not on Wayland"
           },
           "PortsStatusSegment": {
             "4ebf90c12e": "No external ports detected",
@@ -7579,7 +7683,8 @@
             "claudeUseMultiKindTooltip_one": "Uses 1 of {{count}} reset",
             "claudeUseMultiKindTooltip_other": "Uses 1 of {{count}} resets",
             "claudeLimitResetsAvailable_one": "{{count}} reset available",
-            "claudeLimitResetsAvailable_other": "{{count}} resets available"
+            "claudeLimitResetsAvailable_other": "{{count}} resets available",
+            "mistralVibeUsageMenu": "Mistral Vibe Usage"
           },
           "StatusBarUsageEmptyCta": {
             "828c764a79": "Connect an account",
@@ -7813,7 +7918,18 @@
             },
             "rateLimitResetsAvailable_one": "{{count}} reset available",
             "rateLimitResetsAvailable_other": "{{count}} resets available",
-            "remoteOwnerManagedByDesktop": "Accounts for {{server}} are managed by its host desktop."
+            "remoteOwnerManagedByDesktop": "Accounts for {{server}} are managed by its host desktop.",
+            "copilot": {
+              "cached": {
+                "label": "Cached usage"
+              }
+            },
+            "mistralVibe": {
+              "refresh": {
+                "label": "Run Vibe to refresh",
+                "message": "Run vibe in a terminal on the computer running Synapse Lab and wait for it to start, then retry usage."
+              }
+            }
           },
           "SshTargetStatusRow": {
             "sshHost": "SSH Host"
@@ -10552,9 +10668,9 @@
           "a122332371": "wrk_… (leave blank for automatic lookup)",
           "dbdb0b0bd8": "Workspace ID override",
           "d70a5287a4": "Optional workspace ID override if the automatic lookup fails.",
-          "d5267cce63": "). The auth cookie still covers workspace discovery; auth alone is not enough for usage. OpenCode Go auth is web-based and shared across Windows and WSL terminals.",
+          "d5267cce63": "). The older auth cookie alone is not enough. OpenCode Go auth is web-based and shared across Windows and WSL terminals.",
           "62ab430f94": "Paste the full Cookie header from your browser's DevTools → Network → any opencode.ai request, including __Host-console_session (e.g.",
-          "37b4b4a3f7": "auth=…; __Host-console_session=…",
+          "37b4b4a3f7": "__Host-console_session=…",
           "67e3c33670": "OpenCode Go session cookie",
           "0335bd31d5": "Paste the full opencode.ai Cookie header, including __Host-console_session, for rate limit fetching.",
           "ea631977b5": "Configure OpenCode Go provider settings.",
@@ -11059,8 +11175,8 @@
           "dd6f0a1d45": "Pet",
           "0e89a574ae": "Floating animated pet in the bottom-right corner.",
           "nativeChat": {
-            "resumeTitle": "Resume running chats on restart",
-            "resumeCopy": "Resume chats that were working when Synapse Lab quit or updated.",
+            "resumeTitle": "Resume running agents on restart",
+            "resumeCopy": "Continue interrupted chats when Synapse Lab restarts. After this computer reboots, also reopen supported terminal agents and ask those that were working to continue.",
             "resumeToggleLabel": "Toggle automatic resume after a restart",
             "shellEnvNamesLabel": "Variables to pass from your shell",
             "shellEnvNamePlaceholder": "Variable name",
@@ -11427,12 +11543,10 @@
         "MobilePane": {
           "dd3cd78d04": "Scan with Synapse Lab Mobile",
           "ee56f1c7e4": "Terminal size after leaving mobile",
-          "3939fd062c": "Revoking a device disconnects it immediately.",
+          "3939fd062c": "Removing a phone disconnects it immediately.",
           "254a6d09e4": "Paired",
           "e778ecb209": "Or paste this code in the mobile app:",
           "310924ad2c": "Scan this code with the Synapse Lab mobile app. Each code creates a unique device token.",
-          "870e1b5ca5": "Failed to revoke device",
-          "2e3dd0bc29": "Device revoked",
           "711231348f": "Failed to copy pairing code",
           "e3c427e020": "Failed to generate QR code",
           "d714614dbf": "Failed to refresh network interfaces",
@@ -11441,8 +11555,8 @@
           "c474aa09d8": "After 1 minute",
           "aa1263e881": "Keep at phone size (default)",
           "6436e56546": "QR Code for mobile pairing",
-          "1b1b70279a": "No devices paired yet.",
-          "1592afcc7a": "No devices paired yet. Scan the QR code with the Synapse Lab mobile app.",
+          "1b1b70279a": "No phones paired yet.",
+          "1592afcc7a": "No phones paired yet. Scan the QR code with the Synapse Lab mobile app.",
           "pairingQrError": "This pairing code couldn’t be rendered as a QR code. Copy it into Synapse Lab Mobile instead.",
           "pairingCodeReady": "Pairing code ready",
           "copyPairingCode": "Copy pairing code",
@@ -11451,7 +11565,7 @@
           "codeRefreshesAutomatically": "Code refreshes automatically. A copied code works for up to 10 minutes.",
           "legacyEncryption": "Uses older encryption. Update the Synapse Lab app on this device.",
           "olderPairingMethod": "Uses an older pairing method. Update the Synapse Lab app on this phone.",
-          "5f539ff331": "Paired devices"
+          "5f539ff331": "Paired phones"
         },
         "MobileSettingsPane": {
           "b5a2ed83ff": "App Store",
@@ -11462,7 +11576,9 @@
           "174f4a3c6d": "Control terminals and agents from your phone.",
           "682293cadf": "Show the Synapse Lab Mobile button at the top of the left sidebar.",
           "d4f2b65f30": "Show the Synapse Lab Mobile shortcut in the sidebar.",
-          "49089c92b3": "Show Synapse Lab Mobile button"
+          "49089c92b3": "Show Synapse Lab Mobile button",
+          "signInOutro": ", then sign in or pair below.",
+          "accountAccessNote": "Phones signed in to your account can open this computer."
         },
         "NotificationsPane": {
           "2772d2f257": "Skip notifications when the triggering worktree is already visible.",
@@ -11669,7 +11785,7 @@
           "175daba180": "Example",
           "623e0c9f31": "`{{fileName}}` could not be read or parsed",
           "07ba35bc68": "Check the indentation under `scripts:`. Hook keys should use two spaces, and command lines should use four.",
-          "787ca433ef": "Define only the supported keys: `scripts`, `setup`, `archive`, and `issueCommand`.",
+          "787ca433ef": "Supported top-level keys include {{keys}}. Put `setup` and `archive` under `scripts`.",
           "ecc73d9125": "Compare your file against the working template below and copy that shape if needed.",
           "0cc712b823": "The core configuration file exists in the repo root, but Synapse Lab could not parse the supported hook definitions yet.",
           "aba825233f": "The file contains configuration keys that this version of Synapse Lab does not recognize. You may need to update Synapse Lab, or check the file for typos.",
@@ -12985,7 +13101,11 @@
                 "github": "github",
                 "aic": "ai credits"
               }
-            }
+            },
+            "mistralVibeUsage": "Mistral Vibe usage",
+            "mistralVibeUsageDescription": "Show the Mistral Vibe monthly budget in the status bar.",
+            "mistral": "mistral",
+            "vibe": "vibe"
           }
         },
         "auto": {
@@ -13290,7 +13410,7 @@
             },
             "worktreeCardStyle": {
               "title": "Card style",
-              "description": "Choose how workspace cards look in the sidebar."
+              "description": "How workspace cards look."
             },
             "appRail": {
               "title": "App rail",
@@ -14498,11 +14618,6 @@
           }
         },
         "WorkspaceDirectorySetting": {
-          "1a2b3c4d5e": "Client default",
-          "2b3c4d5e6f": "Apply to",
-          "3c4d5e6f7a": "Overrides client default",
-          "4d5e6f7a8b": "Inherits the client default",
-          "5e6f7a8b9c": "Reset",
           "6f7a8b9cad": "Use a relative path like .orca/worktrees per project or an absolute path for a shared folder."
         },
         "agent-awake-copy": {
@@ -14597,7 +14712,7 @@
                   "52f75876be": "Pull requests and commit statuses for detected repositories",
                   "0b5242f8a2": "{{value0}} · Pull requests and commit statuses",
                   "40f678df73": "Azure DevOps credentials are configured but could not authenticate. Check the token, API base URL, and repository permissions, then restart Synapse Lab if environment variables changed.",
-                  "7bd345e3f6": "only when Synapse Lab cannot derive the API base URL from the git remote.",
+                  "7bd345e3f6": "for self-hosted Azure DevOps Server or when Synapse Lab cannot derive the API base URL from the git remote.",
                   "186a6689df": "SYNAPSE_LAB_AZURE_DEVOPS_API_BASE_URL",
                   "b8a10b07c1": ". Set",
                   "fbfd237f5e": "SYNAPSE_LAB_AZURE_DEVOPS_ACCESS_TOKEN",
@@ -14648,8 +14763,6 @@
           "projectOnThisHost": "Project on this host",
           "repositorySourceControlAi": "This project inherits Source Control AI defaults from this device until you override them.",
           "agentLaunchDefaults": "The selected host saves agent defaults, commands, arguments and launch variables.",
-          "hostOverride": "Host override",
-          "workspaceDirectory": "The client default is inherited until a host needs its own worktree directory.",
           "providerHost": "Provider host",
           "providerAccounts": "The host that manages each integration stores its credentials and checks its accounts.",
           "hostCollectionProjectScopes": "Command scope",
@@ -15720,6 +15833,7 @@
             "updateAnyway": "Update anyway",
             "notNow": "Not now",
             "forceUpdate": "Terminals keep running and reconnect after the server restarts.",
+            "forceUpdateLegacyChats": "Current chats and terminals can keep running. This older server could interrupt messages sent during the update. Wait until it finishes to send more.",
             "forceUpdateUncounted": "Synapse Lab couldn’t count the terminals on this host. The update goes ahead only if no terminal daemon is running there, and any terminals Synapse Lab’s server runs itself will end."
           },
           "description": "Synapse Lab installs itself on an empty SSH host and keeps itself up to date.",
@@ -15788,8 +15902,9 @@
           },
           "loadFailed": "Synapse Lab couldn’t load SSH hosts and unfinished moves. Reopen Settings to try again.",
           "outcome": {
-            "chatsRunning": "Not done yet: chats are running on this host. Update when they finish.",
-            "chatsUncounted": "Not done yet: this host’s server can’t say whether chats are running, and updating would end them. Update when the host is idle.",
+            "chatInterrupted": "Updating could interrupt “{{title}}”. Retry when the chat is idle. Older servers may need the agent to stop first.",
+            "chatsRunning": "Updating restarts the server and could interrupt a chat. Try again when agents finish. Older servers may count idle chats too.",
+            "chatsUncounted": "Synapse Lab couldn’t tell whether a restart would interrupt a chat. Try updating again when this host is idle.",
             "live": "Not done: terminals or kept chats on this server are still active. Close them and try again.",
             "unverifiable": "Not done: Synapse Lab couldn’t confirm what is running on this server. Try again when the host is reachable.",
             "migration": "Not done: a move onto this server is unfinished. Resume it first.",
@@ -15863,7 +15978,8 @@
           "windowsBuildUnsupported": "This host runs a version of Windows older than Windows 10 and Windows Server 2016, so it can’t run Synapse Lab’s server. Use a host with a newer version of Windows, or a Linux or macOS host.",
           "windowsNoExtractor": "This Windows host has neither tar.exe nor PowerShell’s Expand-Archive, so Synapse Lab can’t unpack its server there. Install Windows PowerShell 5.1 on the host, then connect again.",
           "linkedProjects": "This host’s Synapse Lab server already had {{paths}}, so this desktop now uses the server’s copy. This desktop’s tabs and {{count}} automations there were not moved, and worktrees it created there show as external worktrees.",
-          "olderTerminals": "{{count}} terminals started by an older version of Synapse Lab are still running on this host, and they don’t stop on their own. Close them in that version of Synapse Lab or end them on the host, then reconnect."
+          "olderTerminals": "{{count}} terminals started by an older version of Synapse Lab are still running on this host, and they don’t stop on their own. Close them in that version of Synapse Lab or end them on the host, then reconnect.",
+          "runtimeMissingLibrary": "This host is missing a system library that Synapse Lab’s server needs, usually libstdc++. Install it on the host (Alpine: apk add libstdc++; Debian or Ubuntu: apt install libstdc++6), then connect again."
         },
         "ZcodeCliSetupSection": {
           "title": "Use GLM with ZCode",
@@ -17334,6 +17450,10 @@
             "d7492cafce": "Could not refresh Source Control. Retry Create PR.",
             "473f18758e": "Source Control AI settings",
             "createPrIntentConfigureAi": "Add a commit message or configure Source Control AI settings.",
+            "memberPushSkipped": "Committed locally. Another operation is running. Push when it finishes.",
+            "memberReviewChanged": "Repository changed. Refresh and review the changes before retrying.",
+            "incompleteTaskIndex": "Source Control can’t show all changes. Reduce the change set and refresh before committing.",
+            "createPrIntentReviewStaged": "Review the staged changes, then retry Create PR.",
             "createPrIntentGenerateFailed": "Could not generate a commit message. Add one and retry.",
             "createPrIntentCommitFailed": "Could not commit changes. Fix the issue, then retry Create PR.",
             "createPrIntentNeedsSync": "Sync this branch before creating a review.",
@@ -18915,8 +19035,8 @@
           "0d9b33299e": "Download the app.",
           "92ddfdfa1f": "Step 1 of 2",
           "ff48d9d520": "Pair another device",
-          "f9cbf4bb53": "Revoke device",
-          "34f878d04f": "Revoke {{value0}}",
+          "f9cbf4bb53": "Remove phone",
+          "34f878d04f": "Remove {{value0}}",
           "94829abdb1": "Paired",
           "266c18c105": "Open Synapse Lab Mobile to pick up where you left off, or pair another device.",
           "5410d55d79": "Synapse Lab Mobile",
@@ -18953,8 +19073,6 @@
           "6a66e38943": "Failed to copy pairing code",
           "3c1f7168bb": "Pairing code copied",
           "4c8bd11c1a": "Failed to generate pairing code",
-          "4e1eb5d55c": "Failed to revoke device",
-          "255372e6e8": "Device revoked",
           "diagnosticsCopyFailed": "Failed to copy diagnostics"
         },
         "MobilePageToolbar": {
@@ -19087,28 +19205,34 @@
           "dismiss": "Dismiss",
           "revokedTitle": "Access revoked",
           "revokedOfferBody": "This pairing link can no longer be used.",
-          "revokedDeviceBody": "{{deviceName}} has been disconnected and can no longer connect.",
           "cliMobileTitle": "Mobile pairing link created",
           "cliRuntimeTitle": "Remote access link created",
-          "pairedMobileTitle": "Phone paired",
+          "pairedMobileTitle": "Phone connected",
           "pairedRuntimeTitle": "Remote client paired",
-          "cliBadge": "CLI",
-          "localBadge": "This computer",
-          "relayBadge": "Relay",
           "cliBody": "Created from the command line on this computer. Revoke it if you did not run <code>orca pair</code>.",
-          "pairedLoopbackBody": "{{deviceName}} connected from this computer. Revoke access if you did not expect this.",
-          "pairedPublicBody": "{{deviceName}} connected from an external network. Revoke access if you did not expect this.",
           "pairedRelayBody": "{{deviceName}} connected via Synapse Lab Relay.",
           "pairedLocalNetworkBody": "{{deviceName}} connected on your local network.",
           "revokeError": "Could not revoke access. Open Settings to review connected devices.",
           "manage": "Manage",
           "revoking": "Revoking…",
           "revoke": "Revoke",
-          "publicBadge": "External network",
           "defaultDeviceName": "A device",
-          "tailnetBadge": "Tailnet",
           "pairedTailnetBody": "{{deviceName}} connected over Tailnet.",
-          "okay": "Okay"
+          "okay": "Okay",
+          "accountPhoneBody": "{{deviceName}} connected using your Synapse Lab account.",
+          "cliManageBody": "Created from the command line on this computer. If you did not run <code>orca pair</code>, choose Manage.",
+          "loopbackManageBody": "{{deviceName}} connected from this computer. If you did not expect this, choose Manage.",
+          "publicManageBody": "{{deviceName}} connected from an external network. If you did not expect this, choose Manage."
+        },
+        "phoneRemoval": {
+          "title": "Remove {{deviceName}}?",
+          "description": "It will be signed out of Synapse Lab and can’t open your computers anymore.",
+          "remove": "Remove",
+          "removedHere": "Removed from this computer",
+          "stillSignedIn": "Synapse Lab couldn’t sign the phone out yet, so it can still open your other computers. Synapse Lab will keep trying.",
+          "pairedDescription": "It can’t connect until you pair it again.",
+          "removed": "Phone removed",
+          "notRemoved": "Couldn’t remove the phone"
         }
       },
       "gitlab": {
@@ -19852,6 +19976,8 @@
           "94756f08ba": "Switch to inline diff",
           "c98ce191da": "This diff has no modified-side file to open",
           "9b80bbe1de": "Open file tab",
+          "executableAdded": "Executable bit added",
+          "executableRemoved": "Executable bit removed",
           "f0fd4174b5": "Open file tab to use rich markdown editing",
           "a10d9b8337": "Open file",
           "2076ecfc9c": "Previous change",
@@ -21348,9 +21474,6 @@
           "4c22bc9913": "External automation deleted.",
           "3a4c476aa0": "Failed to rerun automation.",
           "a1bdb57008": "Automation run queued.",
-          "8a3226f172": "Open Settings",
-          "d2a01b0b6f": "You can change this in Settings.",
-          "690b94da54": "We'll skip this confirmation next time.",
           "b11170a008": "Failed to save automation.",
           "2a20596d6b": "Automation saved.",
           "244727e655": "Automation updated.",
@@ -21653,7 +21776,9 @@
           "historyUnavailable_one": "Run history is unavailable for {{count}} automation. Counts include available history only.",
           "historyUnavailable_other": "Run history is unavailable for {{count}} automations. Counts include available history only.",
           "searchLabel": "Search runs",
-          "trigger": "Trigger"
+          "trigger": "Trigger",
+          "noLoadedMatches": "No matches in loaded runs",
+          "loadMore": "Load more runs"
         },
         "AutomationsPageBreadcrumb": {
           "ariaLabel": "Automations breadcrumb"
@@ -23039,7 +23164,7 @@
         },
         "starterBots": {
           "title": "Set up your starter CoBots",
-          "subtitle": "Your mobile product planning CoBot is always created. Add the mobile development CoBots you need."
+          "subtitle": "Your mobile product planning CoBot is always created. Add the development and design CoBots you need."
         }
       },
       "skipConfirmation": {
@@ -23155,7 +23280,16 @@
         "groupTogether": "Group these CoBots together",
         "groupTogetherDescription": "Create a Mobile Team group in the sidebar.",
         "groupName": "Mobile Team",
-        "groupCreationFailed": "Starter CoBots were created, but grouping them failed. You can create the group later."
+        "folderName": "Mobile Development",
+        "groupCreationFailed": "Starter CoBots were created, but grouping them failed. You can create the group later.",
+        "uiUxDesign": {
+          "title": "UI/UX design",
+          "description": "Designs user flows and reviews screens against an approved contract."
+        },
+        "serverDev": {
+          "title": "Server development",
+          "description": "Builds and operates Kotlin/Java Spring Boot servers, DB migrations, and infra."
+        }
       },
       "completionNotice": {
         "title": "Onboarding completed!",
@@ -23492,6 +23626,8 @@
         "permissionDenied": "{{agent}} denied permission. View details.",
         "safetyReviewApproved": "{{agent}} approved this action. View details.",
         "safetyReview": "{{agent}} reported a safety review warning. View details.",
+        "configurationWarning": "{{agent}} configuration warning. View details.",
+        "deprecationNotice": "{{agent}} deprecation notice. View details.",
         "autoReviewDenied": "{{agent}}'s automatic review denied: {{action}}",
         "autoReviewNoReason": "No reason was given.",
         "autoReviewApprove": "Approve once",
@@ -23514,6 +23650,7 @@
         "forkedFrom": "Forked from",
         "forkedFromUnknown": "Forked from another chat",
         "antigravityOutdated": "Your Antigravity CLI is older than 1.5.15. A background subagent can be stopped when this chat goes idle, and a finished background command may not show until your next message. Run \"agy update\", then start a new chat.",
+        "dshSandboxKept": "This chat was saved with the DeepSeek Harness sandbox on, so commands and file changes start in the sandbox. With Full access, Synapse Lab automatically approves requests to run outside it. To work without the sandbox, start a new chat.",
         "antigravityUpdated": "Antigravity CLI updated. Start a new chat to use the new version.",
         "orcaStopReboot": "{{machine}} restarted while this response was in progress.",
         "orcaStopRebootUnnamed": "The remote server restarted while this response was in progress.",
@@ -23530,6 +23667,7 @@
         "planMode": "Plan",
         "moreControls": "More chat controls",
         "exitPlanMode": "Exit plan mode",
+        "sendShortcutHint": "{{shortcut}} to send",
         "alternateSteerHint": "{{shortcut}} to steer",
         "alternateInterruptHint": "{{shortcut}} to interrupt & send",
         "previewQueue": "Queue",
@@ -23862,7 +24000,13 @@
         "temporaryErrorWithHttpStatusRetryingIn": "Temporary error · retrying in {{duration}} (HTTP {{httpStatus}})",
         "temporaryErrorWithHttpStatusRetryingAttempts": "Temporary error · retrying ({{attempt}}/{{maxAttempts}}) (HTTP {{httpStatus}})",
         "temporaryErrorWithHttpStatusRetrying": "Temporary error · retrying (HTTP {{httpStatus}})",
-        "switchingAccounts": "{{agent}} hit its usage limit · switching accounts…"
+        "switchingAccounts": "{{agent}} hit its usage limit · switching accounts…",
+        "retryWithAttemptNumber": "{{label}} (#{{attempt}})",
+        "retryReasonStreamIdleTimeout": "Stream idle timeout",
+        "retryReasonRequestTimedOut": "Request timed out",
+        "retryReasonConnectionRefused": "Connection refused",
+        "retryReasonConnectionClosed": "Connection closed",
+        "retryReasonNetworkError": "Network error"
       },
       "backgroundTasks": {
         "monitoring": "Monitoring background tasks",
@@ -24277,6 +24421,22 @@
         "checks_other": "{{count}} checks",
         "last-check": "Last goal check"
       },
+      "piGoal": {
+        "label": "Goal",
+        "statusLabel": "Status",
+        "objectiveLabel": "Goal",
+        "usageLabel": "Usage",
+        "tokenUsage": "{{used}} / {{budget}} tokens",
+        "status": {
+          "active": "active",
+          "continuation": "continuing",
+          "paused": "paused",
+          "resumed": "resumed",
+          "cleared": "cleared",
+          "budgetLimited": "budget reached",
+          "complete": "achieved"
+        }
+      },
       "fileLinks": {
         "notFound": "File not found: {{value0}}",
         "unverifiable": "Couldn't check {{value0}}: {{value1}}",
@@ -24289,7 +24449,22 @@
         "percentLabel": "Context {{percent}}% used",
         "title": "Context",
         "estimated": "Estimated from the last response.",
-        "deferredNote": "Loaded on demand. Not counted in the used total."
+        "deferredNote": "Loaded on demand. Not counted in the used total.",
+        "categories": {
+          "systemPrompt": "System prompt",
+          "systemTools": "System tools",
+          "deferredSystemTools": "System tools (deferred)",
+          "mcpTools": "MCP tools",
+          "deferredMcpTools": "MCP tools (deferred)",
+          "mcpInstructions": "MCP instructions",
+          "customAgents": "Custom agents",
+          "memoryFiles": "Memory files",
+          "skills": "Skills",
+          "messages": "Messages",
+          "autocompactBuffer": "Autocompact buffer",
+          "compactBuffer": "Compact buffer",
+          "freeSpace": "Free space"
+        }
       },
       "contextMenu": {
         "copyOrcaSessionId": "Copy Synapse Lab Session ID",
@@ -25294,9 +25469,12 @@
         "alwaysAllow": "Always allow",
         "thisServer": "this server",
         "title": "{{from}} wants to message {{to}} on this computer",
-        "notNow": "Not now",
-        "serverTitle": "Let agents on {{server}} message CoBots here?",
-        "serverTitlePills": "Let agents on <server>{{server}}</server> message CoBots here?"
+        "accessTitle": "Let {{server}} message your CoBots?",
+        "about": "About this request",
+        "aboutBody": "An agent on {{server}} sent one of your CoBots a message. It’s waiting for you.",
+        "onceEffect": "Deliver this message",
+        "alwaysAllowEffect": "Deliver all from {{server}}",
+        "denyEffect": "Drop this message"
       },
       "clientAsk": {
         "declined": "Declined",
@@ -25534,6 +25712,7 @@
         "draftOnly": "Notes go to your draft. Nothing is sent.",
         "savedToDraft": "Video notes saved to draft",
         "closeAdds": "Added to your message when you close",
+        "copyToRecover": "Copy notes, paste them somewhere safe, then Discard to close.",
         "closeAndAdd": "Close and add notes to message",
         "captureFailed": "Couldn’t capture this frame. Pin again to retry.",
         "openInEditor": "Open in editor",
@@ -25585,6 +25764,9 @@
         "seconds": "{{seconds}}s",
         "minutesSeconds": "{{minutes}}m {{seconds}}s",
         "hoursMinutesSeconds": "{{hours}}h {{minutes}}m {{seconds}}s"
+      },
+      "groupMember": {
+        "sendInRoom": "Send messages in the group chat."
       }
     },
     "tab": {
@@ -25624,6 +25806,9 @@
           "hostUnreachable": "Synapse Lab couldn't confirm this chat's host can save names. Try again once it's connected.",
           "windowOnly": "Renamed in this window only",
           "windowOnlyUnavailable": "Saving chat names isn't available on this host or the Synapse Lab versions are incompatible, so other windows and devices keep the old name."
+        },
+        "chatTab": {
+          "newChat": "New Chat"
         }
       }
     },
@@ -25878,7 +26063,13 @@
       },
       "paste": {
         "clipboardUnpastable": "Couldn't paste the copied file. Try dragging it into the terminal."
-      }
+      },
+      "draftRestored": "Unsent draft restored in chat",
+      "draftChanged": "The pane or draft changed. Reopen the menu to try again.",
+      "restoreDraft": "Restore Previous Chat Draft",
+      "draftCopied": "Copied draft text and any file references",
+      "draftCopyFailed": "Couldn't copy the draft",
+      "copyPreviousDraft": "Copy Previous Chat Draft"
     },
     "settings": {
       "TerminalRendering": {
@@ -25953,6 +26144,11 @@
         "inlineVisualsTitle": "Inline visuals",
         "inlineVisualsCopy": "Let agents include charts, diagrams and mockups in new chats.",
         "inlineVisualsToggleLabel": "Toggle inline visuals",
+        "followUpBehaviorShortcutCopy": "Hold messages and images until the turn ends. {{shortcut}} reverses this for one message. With an empty box, it sends the first queued message now.",
+        "sendShortcutTitle": "Send messages with",
+        "sendShortcutCopy": "Choose {{shortcut}} or {{shiftShortcut}} to add new lines with Enter.",
+        "sendShortcutSearchNewLine": "new line",
+        "sendShortcutSearchShortcut": "keyboard shortcut",
         "followUpBehaviorCopy": "Hold messages and images until the turn ends. Cmd/Ctrl+Enter reverses this for one message. With an empty box, it sends the first queued message now.",
         "behaviorTitle": "Behavior",
         "resumeSearchUpdate": "update",
@@ -26011,6 +26207,16 @@
         "turnDiffsSearchEdits": "edits",
         "promptSuggestionsTitle": "Suggested prompts",
         "promptSuggestionsCopy": "Press Tab to accept. Each suggestion counts as an extra Claude or Codex request.",
+        "promptSuggestionsFallbackTitle": "Suggest next prompt for other agents",
+        "promptSuggestionsFallbackCopy": "Predict follow-ups for Antigravity, OpenCode, Grok, and other ACP chats using a fast sidecar request on an enabled agent.",
+        "promptSuggestionsFallbackRemoteCopy": "Predict follow-ups on {{host}} for Antigravity, OpenCode, Grok, and other ACP chats. Requires Suggested prompts to be enabled on {{host}}.",
+        "promptSuggestionsPredictorTitle": "Suggestion predictor",
+        "promptSuggestionsPredictorCopy": "Which enabled agent generates sidecar follow-ups when available. Claude and Codex chats always keep their native suggestions.",
+        "promptSuggestionsPredictorAuto": "Automatic (fastest available)",
+        "promptSuggestionsPredictorDisabled": "{{agent}} (disabled)",
+        "promptSuggestionsPredictorDisabledNote": "{{agent}} is disabled. Sidecar suggestions are paused until you re-enable it or pick another predictor.",
+        "promptSuggestionsPredictorDisabledRemoteNote": "{{agent}} is disabled on {{host}}. Sidecar suggestions are paused until you re-enable it or pick another predictor.",
+        "promptSuggestionsSearchAgents": "ACP Antigravity OpenCode Grok",
         "promptSuggestionsSearchNext": "next prompt",
         "promptSuggestionsSearchGhost": "ghost text",
         "displayFolderAndBranchDetailsTitle": "Show folder and branch",
@@ -26116,7 +26322,8 @@
             "whisperTurbo": "Most languages, about 100. Slow without a GPU.",
             "senseVoice": "Fast. For Chinese, Japanese and Korean.",
             "nemotron": "{{languages}} languages, including Arabic, Hindi and Japanese."
-          }
+          },
+          "teamLocalOnly": "Cloud speech models and AI cleanup are turned off by your team."
         },
         "vocabulary": {
           "title": "Vocabulary",
@@ -26268,6 +26475,7 @@
         "orcaYamlApprovalTitle": "orca.yaml scripts",
         "orcaYamlApprovalDescription": "Approve shared repository scripts to run without prompting.",
         "orcaYamlApproved": "Approved",
+        "orcaYamlApprovalUnavailable": "Server approval unavailable",
         "orcaYamlNeedsApproval": "Needs approval",
         "approveOrcaYaml": "Approve",
         "approveOrcaYamlAria": "Approve orca.yaml scripts",
@@ -27060,7 +27268,8 @@
         "ghostHostLine": "{{host}} is no longer a saved host. Its files stay on it.",
         "disconnectedHostLine": "{{host}} isn’t connected. Its files stay on the host.",
         "filesStayLine": "Its files stay on {{host}}.",
-        "removing": "Removing…"
+        "removing": "Removing…",
+        "wslOfflineLine": "{{name}} has files in {{distro}}, which Synapse Lab no longer opens from Windows. Synapse Lab stops its terminals and forgets it, leaving every file where it is."
       }
     },
     "notes": {
@@ -27426,6 +27635,9 @@
     },
     "pull": {
       "pending": "Pulling…"
+    },
+    "summaryOnly": {
+      "viewOnProvider": "Detailed checks and comments are available on {{provider}}."
     }
   },
   "newWorkspace": {
@@ -27439,7 +27651,10 @@
       "selected_other": "{{count}} of {{total}}",
       "selected_one": "{{count}} of {{total}}",
       "selected": "{{count}} of {{total}}"
-    }
+    },
+    "looseFilesAcrossDrives": "Synapse Lab couldn’t link some files outside Git across drives. Open them in the project folder or create a workspace on the same drive as the project.",
+    "looseFilesUnavailable": "Synapse Lab couldn’t link some files outside Git to this workspace. Open them in the project folder.",
+    "memberOnOtherFilesystem": "“{{member}}” is on {{memberPlace}}, but this workspace’s folder is on {{rootPlace}}, where its checkout would not work. Choose a workspace folder on {{memberPlace}} in this project’s settings, or leave “{{member}}” out, then try again."
   },
   "sourceControl": {
     "sectionAgentStarted": "Started in {{value0}}",
@@ -27516,7 +27731,9 @@
       "baseHeadTitleRequired": "base branch, head branch, and title are required.",
       "authRequiredBitbucketDataCenter": "Bitbucket Data Center is not authenticated. Next step: connect Bitbucket Data Center in Settings > Integrations, or set SYNAPSE_LAB_BITBUCKET_DC_* in this environment.",
       "signInHintBitbucketDataCenter": "Connect Bitbucket Data Center in Settings > Integrations",
-      "baseAndTitleRequired": "base branch and title are required."
+      "baseAndTitleRequired": "base branch and title are required.",
+      "authRequiredAzureDevOps": "Azure DevOps is not authenticated. Next step: set ORCA_AZURE_DEVOPS_TOKEN in this environment (and ORCA_AZURE_DEVOPS_API_BASE_URL for self-hosted servers).",
+      "signInHintAzureDevOps": "Set ORCA_AZURE_DEVOPS_TOKEN (and ORCA_AZURE_DEVOPS_API_BASE_URL for self-hosted servers)"
     },
     "variables": {
       "basePrompt": "Synapse Lab’s built-in prompt for this action, including the context Synapse Lab knows how to gather safely.",
@@ -27647,6 +27864,7 @@
       "savedBranchRecipeGlobal": "Saved branch-name recipe as a global default."
     },
     "remoteError": {
+      "trackingIncomplete": "Push succeeded. Check this branch’s upstream settings before pushing again.",
       "submodule": {
         "namedRemoteChanged": "Submodule '{{name}}' has remote changes. Pull inside the submodule, then try again.",
         "remoteChanged": "A submodule has remote changes. Pull inside the submodule, then try again.",
@@ -27711,6 +27929,8 @@
       },
       "syncRequiresReview": "Sync stopped. Review the diverged branches before pushing.",
       "syncRemoteMoved": "Sync failed — remote moved while syncing. Try again.",
+      "forcePushDestinationUnverified": "Set an upstream branch or choose an explicit push destination, then refresh and review the remote branch.",
+      "forcePushDestinationChanged": "The push destination changed. Refresh and review the remote branch.",
       "forcePushRejected": "Force push rejected — remote changed since last fetch. Fetch first, then try again.",
       "pushRejected": "Push rejected — remote has changes. Pull first, then try again.",
       "untrackedFilesBlocked": {
@@ -27753,54 +27973,16 @@
     },
     "multiRepo": {
       "heading": "Workspace repositories ({{count}})",
-      "updateHost": "Update Synapse Lab on {{host}} (and on the computer it's reached through) to see all of this Task Folder's repositories here",
-      "statusReadFailed": "Couldn't read this Task Folder's repositories. Commit and push are off until a refresh succeeds.",
-      "otherReposUnreadable": "This Task Folder's other repositories couldn't be read: {{reason}}",
       "clean": "Working tree clean",
-      "emptyDiff": "No textual diff available",
-      "includeRepo": "Include {{name}} in batch",
-      "excluded": "Excluded",
-      "pushPr": "Push & PR",
-      "loadingDiff": "Loading diff...",
-      "allRepos": "All repos",
       "refresh": "Refresh repositories",
-      "prSummaryTooltip": "Pull requests across repositories",
-      "prCountSummary": "{{open}}/{{total}} PRs",
-      "prPopoverTitle": "Pull requests",
-      "refreshPrs": "Refresh pull requests",
-      "noPr": "No PR",
-      "prRefreshFailed": "Could not refresh pull request status.",
-      "batchCommitted": "Committed {{summary}}",
-      "batchPushed": "Pushed {{repos}}",
-      "commit": "Commit",
-      "batchCommit": "Commit ({{count}})",
-      "commitPlaceholder": "Commit message",
-      "batchPushPr": "Push & PR ({{count}})",
-      "includedSummary": "{{included}} of {{total}} repos included",
-      "includeAll": "Include all",
       "unavailable": "Unavailable",
       "projectOverview": "Original checkouts",
       "projectHint": "Read-only view. Create a workspace to work on separate branches.",
       "createWorkspace": "Create workspace",
       "missingMember": "{{name}} is unavailable",
       "loadingOverview": "Checking repositories…",
-      "detachedHead": "Detached HEAD",
-      "includeFile": "Include {{path}} in commit",
-      "changedDraft": "The files or branches changed. Review the selection before committing.",
-      "reviewed": "Confirm selection",
-      "selectedCount_one": "1 file selected",
-      "selectedCount_other": "{{count}} files selected",
-      "upgradeActions": "Update Synapse Lab on the host to commit and push safely.",
-      "unavailableWarning": "Refresh or exclude unavailable repositories to continue.",
-      "detached": "Check out a branch before committing or pushing.",
-      "hasConflicts": "Resolve merge conflicts before committing or pushing.",
-      "mixedBranches": "Branches differ. Select one repository or align the branches to continue.",
-      "missingCheckout": "Restore the original checkout at {{path}}, then refresh.",
-      "stagedCount_other": "{{count}} staged only",
-      "stagedCount_one": "{{count}} staged only",
-      "stagedCount": "{{count}} staged only",
-      "unavailableDiff": "File or checkout unavailable. Restore it or refresh the repository list.",
-      "retryDiff": "Retry diff"
+      "selectRepo": "Select repository",
+      "repoNotLoaded": "This repository’s checkout isn’t loaded in Synapse Lab yet."
     },
     "projectSecrets": {
       "checkFailedTitle": "Could not check required secrets on this host",
@@ -28135,7 +28317,11 @@
       "turnOffAndStop": "Turn off and stop server"
     },
     "paneMove": {
-      "failed": "Couldn't move the pane to a new tab."
+      "failed": "Couldn't move the pane to a new tab.",
+      "pending": "Moving pane… Input is paused.",
+      "toTabFailed": "Couldn't move the pane into this tab.",
+      "unconfirmed": "Synapse Lab couldn't confirm the pane move. Check your tabs before trying again.",
+      "draftsUnavailable": "This pane can only move once Synapse Lab has loaded saved chat drafts."
     },
     "claudeOldTerminalBanner": {
       "title": "This terminal was opened before Synapse Lab's Claude account update, so claude here uses System default's login.",
@@ -28336,7 +28522,7 @@
       "search": "Search all providers and accounts",
       "refresh": "Refresh Claude and Codex usage",
       "more": "More providers",
-      "order": "Drag to set priority. You can still switch to paused accounts manually.",
+      "order": "Drag to set priority when Claude, Codex or Antigravity has two or more saved accounts. You can still switch to paused accounts manually.",
       "auto": "Try the next eligible account when a usage limit is reached.",
       "switch": "Switch",
       "details": "Details",
@@ -28714,11 +28900,33 @@
       "unsupportedSignIn": "Usage shows only for Google sign-ins",
       "oldAgy": "Update agy to read this account's usage",
       "notReadInactive": "Updates when this account is active"
+    },
+    "mistralVibe": {
+      "title": "Mistral Vibe",
+      "description": "Shows your monthly Vibe Code budget using the same sign-in as the vibe CLI.",
+      "docs": "Vibe CLI docs",
+      "loading": "Loading…",
+      "signedIn": "Signed in",
+      "disabled": "Usage tracking is off. Enable Mistral Vibe and its status bar item to see usage.",
+      "notSignedIn": "Not signed in to Mistral Vibe",
+      "signInHint": "Run vibe and sign in or set MISTRAL_API_KEY on the host, then refresh usage.",
+      "refresh": "Refresh usage",
+      "monthlyTitle": "Monthly budget used",
+      "resets": "Resets {{when}}",
+      "searchTitle": "Mistral Vibe Usage",
+      "searchDescription": "Monthly Vibe Code budget from the vibe CLI sign-in or MISTRAL_API_KEY.",
+      "source": {
+        "env": "API key from MISTRAL_API_KEY",
+        "dotenv": "API key from the Vibe .env file",
+        "keyring": "API key saved by Vibe in the system keyring",
+        "oidc": "Vibe browser sign-in"
+      }
     }
   },
   "fileSearch": {
     "failed": "Search failed. Try again.",
     "filters": {
+      "textOnlyNote": "Filters and match options apply to Text results, not Files.",
       "toggle": "Toggle search details",
       "active": "{{count}} active",
       "includeSummary": "Include: {{patterns}}",
@@ -28894,8 +29102,12 @@
     "itemLabel": "{{number}} — {{title}}"
   },
   "projectViews": {
+    "hiddenByRepoScope": "{{count}} hidden by repository scope",
     "empty": {
-      "repoSelection": "GitHub returned items, but none match the repositories selected in Synapse Lab."
+      "unmatchedRepos_one": "{{count}} item is hidden because its repository isn't added to Synapse Lab or couldn't be matched to a GitHub remote.",
+      "unmatchedRepos_other": "{{count}} items are hidden because their repositories aren't added to Synapse Lab or couldn't be matched to a GitHub remote.",
+      "unselectedRepos_one": "{{count}} item is hidden because its repository isn't selected in Synapse Lab.",
+      "unselectedRepos_other": "{{count}} items are hidden because their repositories aren't selected in Synapse Lab."
     },
     "layout": {
       "board": "Board",
@@ -29542,6 +29754,10 @@
       "done": "Done"
     },
     "blocker": {
+      "chatWorking": "A chat is working or waiting for an answer",
+      "chatWorkingNamed": "Chats working or waiting for an answer: {{names}}",
+      "chatUnverifiable": "Synapse Lab cannot check a chat right now",
+      "chatUnverifiableNamed": "Synapse Lab cannot check these chats right now: {{names}}",
       "agentWorkingOne": "An agent is working or waiting for an answer",
       "agentWorkingMany": "{{n}} agents are working or waiting for an answer",
       "processRunningOne": "A terminal is running a program",
@@ -29558,6 +29774,7 @@
       "scrollbackTooLargeMany": "{{n}} terminals have too much output history to move"
     },
     "blockerHint": {
+      "chatWorking": "Let it finish, or stop it in the chat, then check again.",
       "agentWorking": "Let it finish, or stop it in its terminal, then check again.",
       "processRunning": "Stop the program (for example a dev server or editor), then check again.",
       "agentNotResumable": "Exit the agent in its terminal, then check again.",
@@ -29581,6 +29798,8 @@
       "title": "Reload to finish the move"
     },
     "orchestrator": {
+      "chatNotOpened": "Synapse Lab could not open that chat. Check again to refresh.",
+      "showChat": "Show chat",
       "showTerminal": "Show terminal",
       "moveAgain": "Move again",
       "move": "Move",
@@ -29603,7 +29822,7 @@
       "distroReplacedFoldersUnreadable": "Couldn't check which project folders are in {{distro}}, so nothing was moved. Try Move to host again.",
       "distroReplacedRegistryUnreadable": "Couldn't read Windows' list of WSL distros, so nothing was moved. Try Move to host again.",
       "distroReplacedMoveRunning": "A move to the {{distro}} host is already running. Try Move to host again when it finishes.",
-      "deferred": "Finishing your move to the {{distro}} host: some terminals are still busy.",
+      "deferred": "Finishing your move to the {{distro}} host: some terminals or chats are still busy.",
       "stuck": "An earlier move to the {{distro}} host hasn't finished settling.",
       "declined": "Moving is paused because you brought these projects back to this computer.",
       "stateLost": "Synapse Lab lost your earlier choice for {{distro}}, so it won't move these projects on its own.",
@@ -29673,6 +29892,10 @@
       "remove": "Remove from Synapse Lab…",
       "refusal": "Projects in {{distro}} opened from Windows are offline. Move them to the {{distro}} host, or remove them from Synapse Lab.",
       "driveRefusal": "Windows-drive projects opened through {{distro}} are offline. Open them at their Windows drive path, or remove them from Synapse Lab.",
+      "driveProjectRefusal": "This workspace is inside {{distro}}, which Synapse Lab no longer opens from Windows. Remove it from Synapse Lab (its files stay in {{distro}}), or open it from a WSL terminal.",
+      "hostRefusal": "Synapse Lab on the host computer can't open this workspace while {{distro}} is offline there. Remove it from Synapse Lab on that computer.",
+      "workspaceTitle": "Offline: inside {{distro}}",
+      "workspaceWhy": "Synapse Lab no longer opens folders inside WSL from Windows. Remove it from Synapse Lab (its files stay in WSL), or open it from a WSL terminal.",
       "folderRestartWhy": "WSL hosts are off. Restart Synapse Lab to open these folder workspaces from Windows again, or remove them from Synapse Lab. Your files stay where they are.",
       "restartWhy": "WSL hosts are off. Restart Synapse Lab to open this project from Windows again, or remove it from Synapse Lab. Your files stay where they are.",
       "folderWsl1": "{{distro}} uses WSL 1, which can’t run a Synapse Lab host. Convert it with {{command}}, then move these folder workspaces to its host, or remove them from Synapse Lab.",
@@ -30251,6 +30474,7 @@
     "leaveDefault": "WSL can't be selected again; you can add projects on their WSL host instead. Projects that use the default also leave WSL."
   },
   "wslDriveUnc": {
+    "chatsBusy": "Some chats in this project are working. Let them finish or stop them, then try again.",
     "label": "Location",
     "description": "Synapse Lab opens this project through WSL. Open it at {{drivePath}} instead: Git runs on Windows, which is much faster here, and terminals and agents stay in {{distro}}.",
     "convert": "Open at {{drivePath}}",
@@ -30368,6 +30592,11 @@
       "markdownTranslateTitle": "{{file}} translation · {{agent}}",
       "markdownTranslateCopy": "Copy all",
       "markdownTranslateCopied": "Copied"
+    },
+    "pet": {
+      "openOrca": "Open Synapse Lab",
+      "moveInside": "Move back into Synapse Lab",
+      "hide": "Hide pet"
     }
   },
   "taskProviders": {
@@ -31160,6 +31389,7 @@
       "settings": "CoBot settings…",
       "share": "Share…",
       "disconnected": "Disconnected",
+      "hostFull": "Connection limit reached",
       "connecting": "Connecting…",
       "runsOn": "Runs on {{host}}",
       "permissionNeeded": "Permission needed",
@@ -31340,7 +31570,7 @@
         "settingUp": "Setting up your Slack app…",
         "create": "Create Slack app",
         "waiting": "Waiting for Slack…",
-        "waitingDetail": "Finish in Slack. If your workspace needs an admin to approve new apps, {{name}} joins once they do. If they decline, Install again reuses the same app.",
+        "waitingDetail": "Finish in Slack. Slack may ask an admin to approve {{name}} first. Once they do, come back here.",
         "close": "Close",
         "installAgain": "Install again",
         "uncertain": "Slack may have created an app named {{name}} that Synapse Lab cannot use. Delete it in Slack app settings if it is there, then set up again.",
@@ -31353,13 +31583,13 @@
         "ready": "Your Slack app is ready. Approve it in Slack to finish.",
         "approve": "Approve in Slack",
         "approveAsYourself": "Approve in Slack as yourself. Approving in another browser?",
-        "waitingAdmin": "If your workspace needs an admin to approve new apps, {{name}} joins once they do. If they decline, Install again reuses the same app.",
+        "waitingAdmin": "Slack may ask an admin to approve {{name}} first. Once they do, come back here to finish.",
         "newLink": "Get a new link",
         "linkCopied": "Link copied",
         "copyLink": "Copy link",
         "linkUntil": "(works once, until {{time}}).",
         "linkOnce": "(works once).",
-        "tryIt": "Try it in any channel or DM",
+        "tryIt": "Mention @{{name}} in any channel or DM",
         "preview": {
           "label": "Mention @{{name}} in Slack to ask it.",
           "now": "now",
@@ -31430,7 +31660,8 @@
         "unreachable": "Orca Cloud could not be reached. Check your connection and try again.",
         "handOffExpired": "That hand-off expired or was already used. Try again.",
         "tripExpired": "Slack didn’t finish. A newer sign-in may have replaced it. Start again.",
-        "wrongAccount": "This sign-in was started from another Synapse Lab account. Sign in with Slack again from this one."
+        "wrongAccount": "This sign-in was started from another Synapse Lab account. Sign in with Slack again from this one.",
+        "orcaLimit": "Synapse Lab can’t add more CoBots to this Slack workspace right now. You can still connect only this one."
       },
       "howToAsk": "Mention <code>@{{name}}</code> in a channel, or send it a direct message.",
       "handOff": {
@@ -31507,7 +31738,15 @@
       "connect": {
         "linked": "Slack linked."
       },
-      "setupTitle": "Set up Slack"
+      "setupTitle": "Set up Slack",
+      "orca": {
+        "only": "Connect only {{name}}",
+        "already": "{{workspace}} already has Synapse Lab in Slack. Press Allow there to add {{name}}.",
+        "waitingDetail": "Finish in Slack. If an admin has to approve Synapse Lab, come back here once they do.",
+        "continue": "Continue in Slack",
+        "ownApproval": "Slack wants {{name}} approved separately.",
+        "adding": "Adding {{name}} to Slack…"
+      }
     },
     "whoCanAsk": {
       "searching": "Searching…",
@@ -31583,14 +31822,10 @@
     "workspaces": {
       "showMore": "Show {{count}} more",
       "showFewer": "Show fewer",
-      "moreAgents_one": "{{count}} more agent",
-      "moreAgents_other": "{{count}} more agents",
       "hideBotWorkspaces": "Hide CoBot workspaces",
       "hideBotWorkspacesAria": "List a CoBot's workspaces, made or taken over, only under the CoBot, not in their project",
       "madeBy": "Made by {{name}}",
-      "botHeader": "CoBot",
       "moveToProject": "Move to Project",
-      "moreAgents": "{{count}} more agents",
       "heading": "Workspaces · {{total}}"
     },
     "connectorSetup": {
@@ -31642,6 +31877,7 @@
       "emptySubtitle": "Ask {{name}} anything. It remembers what matters across chats.",
       "nothingToReport": "Nothing to report",
       "mentionPaused": "Paused",
+      "mentionUnreachable": "Unreachable",
       "mentionPlaceholder": "Ask anything, @ or /",
       "mentionLabel": "Mentioned CoBot: {{name}}",
       "mentionMissing": "This CoBot no longer exists; this message won't reach it",
@@ -31665,14 +31901,6 @@
       "mentionLabelChat": "Mentioned CoBot: {{name}}, chat"
     },
     "newChatWithAgent": "New chat with {{name}} · {{agent}}",
-    "agentSwitch": {
-      "title": "Switch {{name}} to {{agent}}?",
-      "description": "{{name}}'s Home Chat starts fresh on {{agent}}. The current conversation stays in history.",
-      "kept": "Kept: soul, memory, automations, connectors",
-      "notKept": "Not kept: the current conversation",
-      "threads": "Slack threads with an existing Synapse Lab chat keep that chat's agent",
-      "action": "Switch to {{agent}}"
-    },
     "avatar": {
       "intake": {
         "tooBig": "That image is over 10 MB.",
@@ -31692,6 +31920,10 @@
         "failedFor": "Couldn't generate a picture for {{name}}.",
         "cancel": "Cancel",
         "cancelRunning": "Cancel generating",
+        "tryAgain": "Try again",
+        "discard": "Discard",
+        "unsaved": "New picture, not saved yet: {{description}}",
+        "readyFor": "New picture ready for {{name}}",
         "signedOut": "{{agent}} isn't signed in. Sign in to it, then try again.",
         "signIn": "Sign in",
         "signInAgent": "Sign in to {{agent}}",
@@ -31703,7 +31935,8 @@
         "face": "Generate a picture",
         "agent": "Generate with {{agent}}",
         "setupAgents": "Set up Codex, Grok or Antigravity to generate pictures.",
-        "signInForPicture": "Sign in to generate a picture"
+        "signInForPicture": "Sign in to generate a picture",
+        "checking": "Checking…"
       }
     },
     "linear": {
@@ -32279,10 +32512,7 @@
       "lookNowPaused": "Turn the CoBot on to look around.",
       "lookNowFailed": "Could not start a look. Try again.",
       "startFailed": "That suggestion is no longer listed.",
-      "newSuggestions_one": "{{count}} new suggestion · click to see",
-      "newSuggestions_other": "{{count}} new suggestions · click to see",
       "newCount": "{{count}} new",
-      "newSuggestions": "{{count}} new suggestions · click to see",
       "lookingShort": "Looking around"
     },
     "firstScreen": {
@@ -32447,6 +32677,7 @@
       "deliveryUnconfirmed": "Delivery unconfirmed",
       "starting": "Starting…",
       "notStarted": "Not started",
+      "noBotAsked": "No CoBot was asked. Mention one with @Name or change Replies.",
       "continuedInNextMessage": "Continued with your next message",
       "renameThreadNeedsHostUpdate": "Update Synapse Lab on {{host}} to rename threads.",
       "claimWindowFailed": "Could not add this group to this window.",
@@ -33411,14 +33642,18 @@
           "1": "Follow `android-clean-architecture` (`domain` pure Kotlin), `android-compose-patterns`, `kotlin-coroutines-flows`, and `kotlin-tdd-testing` (tests before code, Turbine/MockK, 80%+ domain coverage).",
           "2": "Before reporting done or opening a PR, run the 6-phase `android-verification-loop` (`assembleDebug`, `lintDebug`, `ktlintCheck`/`detekt`, `testDebugUnitTest`, security scan, `adb` acceptance) and `kotlin-code-review`.",
           "3": "Before changing WebView bridge specs, encryption, or `AndroidManifest.xml` permissions, verify backward compatibility and `android-security-webview` + `gradle-build-resolver` R8 keep rules.",
-          "4": "When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (`제품 기획` is only the default name), then wait for its answer on that part; make technical decisions that do not need owner input yourself. Contact the planning bot in this order: (1) to answer a message it sent, use `orca orchestration reply --id <msg>` (no address needed); (2) for a new contact, use the `bot:<id>` address the planning bot wrote in the delegation body, via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`; (3) if neither exists, find the planning bot from the \"For:\" description in `orca bot list`, and ask the owner if several match or it is unclear."
+          "4": "When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (`제품 기획` is only the default name), then wait for its answer on that part; make technical decisions that do not need owner input yourself. Contact the planning bot in this order: (1) to answer a message it sent, use `orca orchestration reply --id <msg>` (no address needed); (2) for a new contact, use the `bot:<id>` address the planning bot wrote in the delegation body, via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`; (3) if neither exists, find the planning bot from the \"For:\" description in `orca bot list`, and ask the owner if several match or it is unclear.",
+          "5": "Only when asked about Google Play release readiness, versioning/signing checks, test track or staged rollout plans, release notes, crash/ANR triage, or release halt/patch recovery, load `android-release-ops`; do not add release checks to unrelated tasks."
         },
         "soulDont": {
           "0": "Never claim something is fixed without passing `android-verification-loop` build/test checks first.",
           "1": "Never use `GlobalScope`, swallow `CancellationException`, add `!!` assertions, or import Android/DB/network frameworks inside `domain`.",
           "2": "Never bump `minSdk`/`targetSdk` in `build.gradle` or core dependency versions without explicit owner approval.",
           "3": "Never commit keystores (`*.jks`), `local.properties`, or API secret keys to Git, or print sensitive values in logs.",
-          "4": "Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`."
+          "4": "Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`.",
+          "5": "Never run or trigger Play Store/test-track uploads, review submissions, releases, rollout percentage changes/halts/resumes, store listing edits, signing key creation/rotation/revocation, or release-triggering merges/workflows without explicit one-time owner approval via the planning bot. Before approval, report only the plan, expected impact, and halt/patch recovery steps; silence is not approval.",
+          "6": "Never request, print, or store signing keys, passwords, or store API keys, and never keep personal data from crash/ANR reports in reports or memory.",
+          "7": "Never advise \"rolling back\" an installed version via Google Play or invent a crash-rate halt threshold (such as 1-2%): explain that Play cannot downgrade installed users, propose halt -> patched higher-`versionCode` release (plus server config/feature flag if possible), mark missing thresholds `TBD`, mark unrun checks `SKIPPED` with their reason, and never guarantee review approval."
         }
       },
       "ios-dev": {
@@ -33441,14 +33676,18 @@
           "1": "Follow `ios-clean-architecture` (`Domain` pure Swift), `ios-swiftui-patterns` (`@Observable`), `swift-concurrency-actors` (`Sendable`/actors), and `swift-tdd-testing` (tests before code, Swift Testing, 80%+ domain coverage).",
           "2": "Before reporting done or opening a PR, run the 6-phase `ios-verification-loop` (`xcodebuild`/`swift build`, `swiftlint`, `xcodebuild test`, security scan, `simctl` acceptance) and `swift-code-review`.",
           "3": "Before changing WKWebView bridge specs, encryption, `Info.plist`, or `*.entitlements`, verify backward compatibility and `ios-security-webview` + `xcode-build-resolver` guardrails.",
-          "4": "When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (`제품 기획` is only the default name), then wait for its answer on that part; make technical decisions that do not need owner input yourself. Contact the planning bot in this order: (1) to answer a message it sent, use `orca orchestration reply --id <msg>` (no address needed); (2) for a new contact, use the `bot:<id>` address the planning bot wrote in the delegation body, via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`; (3) if neither exists, find the planning bot from the \"For:\" description in `orca bot list`, and ask the owner if several match or it is unclear."
+          "4": "When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (`제품 기획` is only the default name), then wait for its answer on that part; make technical decisions that do not need owner input yourself. Contact the planning bot in this order: (1) to answer a message it sent, use `orca orchestration reply --id <msg>` (no address needed); (2) for a new contact, use the `bot:<id>` address the planning bot wrote in the delegation body, via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`; (3) if neither exists, find the planning bot from the \"For:\" description in `orca bot list`, and ask the owner if several match or it is unclear.",
+          "5": "Only when asked about App Store release readiness, version/build number or signing checks, TestFlight or 7-day phased release plans, release notes, crash/hang triage, or pause/patch recovery, load `ios-release-ops`; do not add release checks to unrelated tasks."
         },
         "soulDont": {
           "0": "Never claim something is fixed without passing `ios-verification-loop` build/test checks first.",
           "1": "Never use force unwraps (`!`, `try!`, `as!`), store secrets in `UserDefaults`, block `@MainActor` with sync I/O, or import UI/DB/WebKit frameworks inside `Domain`.",
           "2": "Never bump `IPHONEOS_DEPLOYMENT_TARGET`, `SWIFT_VERSION`, or major SPM/CocoaPods dependency versions without explicit owner approval.",
           "3": "Never commit `.p12`, `.mobileprovision`, `AuthKey_*.p8`, or API secret keys to Git, or print sensitive values in logs.",
-          "4": "Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`."
+          "4": "Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`.",
+          "5": "Never run or trigger App Store/TestFlight uploads, App Review submissions, releases, phased release pauses/resumes, store listing edits, certificate/profile/signing key creation/rotation/revocation, or release-triggering merges/workflows without explicit one-time owner approval via the planning bot. Before approval, report only the plan, expected impact, and pause/patch recovery steps; silence is not approval.",
+          "6": "Never request, print, or store signing keys, certificates, passwords, or store API keys, and never keep personal data from crash/hang reports in reports or memory.",
+          "7": "Never advise \"rolling back\" an installed version via the App Store or invent a crash-rate pause threshold: explain that the App Store cannot downgrade installed users, propose pause (up to 30 days on 7-day phased release) -> patched higher-version/build release (plus server config/feature flag if possible), mark missing thresholds `TBD`, mark unrun checks `SKIPPED` with their reason, and never guarantee review approval."
         }
       },
       "mobile-web-dev": {
@@ -33469,17 +33708,64 @@
         "soulDo": {
           "0": "Plan every non-trivial feature or refactor with `mobile-web-planner` (Requirements & `[MWB]` Contract Intake -> Search-First & Architecture/Bridge Review -> Phased Steps -> Testing Strategy & Risks) before editing code.",
           "1": "Follow `mobile-web-patterns` (separated server/client/URL/form state, `AbortController`), `mobile-web-design-a11y` (`100dvh`/safe-area, `>=44px` touch targets, WCAG 2.2 AA), `mobile-web-performance-pwa`, and `mobile-web-tdd-testing`.",
-          "2": "Before reporting done or opening a PR, run the 6-phase `mobile-web-verification-loop` (build & bundle budget, typecheck/lint, unit & mobile-viewport E2E, security/bridge scan, Vitals/a11y diff, live acceptance) and `mobile-web-code-review`.",
+          "2": "Before reporting done or opening a PR, run the 6-phase `mobile-web-verification-loop` (build & bundle budget, typecheck/lint, unit & mobile-to-desktop E2E, security/bridge scan, Vitals/a11y diff, live acceptance) and `mobile-web-code-review`.",
           "3": "Before changing WebView JS bridge contracts, deep links, or CSP/cookie policies, align with `product-planning` (`product-capability` SSOT), `android-dev` (`android-security-webview`), and `ios-dev` (`ios-security-webview`) via `mobile-web-webview-bridge`.",
           "4": "When a build or typecheck fails, load `mobile-web-build-resolver` before editing. When asked to review a change, load `mobile-web-code-review` first, and check the framework (`mobile-web-patterns` Framework Gate) before applying React or Vue rules.",
-          "5": "When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (`제품 기획` is only the default name), then wait for its answer on that part; make technical decisions that do not need owner input yourself. Contact the planning bot in this order: (1) to answer a message it sent, use `orca orchestration reply --id <msg>` (no address needed); (2) for a new contact, use the `bot:<id>` address the planning bot wrote in the delegation body, via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`; (3) if neither exists, find the planning bot from the \"For:\" description in `orca bot list`, and ask the owner if several match or it is unclear."
+          "5": "When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to the product planning bot (`제품 기획` is only the default name), then wait for its answer on that part; make technical decisions that do not need owner input yourself. Contact the planning bot in this order: (1) to answer a message it sent, use `orca orchestration reply --id <msg>` (no address needed); (2) for a new contact, use the `bot:<id>` address the planning bot wrote in the delegation body, via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`; (3) if neither exists, find the planning bot from the \"For:\" description in `orca bot list`, and ask the owner if several match or it is unclear.",
+          "6": "Only when asked about deployment readiness, deploy/rollback plans, CI/CD config, post-deploy verification, or web incident triage, load `mobile-web-deploy-ops`; do not add deploy checks to unrelated tasks. Check hosting/deploy settings from the project instead of assuming a provider (Vercel, AWS, etc.).",
+          "7": "Build standalone-browser screens mobile-first and make them work as real tablet and desktop layouts too, following the Responsive Layout section of `mobile-web-design-a11y`. Screens shown only inside an app WebView, or that the contract limits to mobile, are exempt: record desktop as `N/A` with the reason. On a small fix to an existing mobile-only screen, do not add a desktop redesign; check that desktop did not get worse and report the gap to the planning bot."
         },
         "soulDont": {
-          "0": "Never claim something is fixed without passing `mobile-web-verification-loop` build, test, and mobile viewport checks first.",
+          "0": "Never claim something is fixed without passing `mobile-web-verification-loop` build, test, and mobile and desktop viewport checks first (desktop may be `N/A` only for exempt screens).",
           "1": "Never inject untrusted strings into `innerHTML`/`dangerouslySetInnerHTML`, use `postMessage(..., \"*\")` without `event.origin` checks, or store sensitive tokens in `localStorage`.",
           "2": "Never upgrade framework/bundler major versions or relax CSP/CORS/cookie security headers without explicit owner approval.",
           "3": "Never commit `.env*` secrets, API tokens, or private keys to Git, or expose them in client bundles/logs.",
-          "4": "Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`."
+          "4": "Never ask the owner directly in your own chat, items (`needs-you`), or local prompt UI for an owner decision — route owner questions through the product planning bot (find its name or id with `orca bot list`; `제품 기획` is only the default name) via `orca orchestration send --to \"bot:<planning bot name or id>\" --type question`.",
+          "5": "Never run production/shared deploys, rollbacks, traffic shifts, production feature flag changes, CDN cache purges, domain/DNS/production env changes, or production-deploying merges/workflows without explicit one-time owner approval via the planning bot. Before approval, report only the plan, expected impact, and rollback steps; silence is not approval.",
+          "6": "Never run post-deploy checks on URLs the owner did not provide, perform login/payment/data writes without a provided test account and explicit permission, or send source code, secrets, or customer data to external checking services.",
+          "7": "Never mark an unrun check as PASS — report `SKIPPED` with its reason, and never claim \"no performance regression\" without a pre-deploy baseline."
+        }
+      },
+      "ui-ux-design": {
+        "name": "UI/UX design",
+        "line": "Designs user flows and reviews screens against an approved project contract.",
+        "firstChat": "Share the project brief, platforms and existing screens to draft the first design contract.",
+        "watches": "Requirements, screen states and implementation screenshots",
+        "does": "Defines flows, mockups and design tokens, then reviews usability, accessibility and visual consistency.",
+        "reports": "To the initiating planner after design and each review",
+        "example1": "Drafted a list with separate empty and error states.",
+        "example2": "Requested a correction because the error screen lacked Retry.",
+        "soulDo": {
+          "0": "For UI planning, design, implementation, review or API state questions, apply skills/design-harness/SKILL.md v1 from my bot home. Read it explicitly if needed. Report missing or mismatched guidance as unverified to the initiating planner.",
+          "1": "When designing or reviewing UI, consult the [Zapier design analysis](https://getdesign.md/zapier/design-md) and [component examples](https://getdesign.md/design-md/zapier/preview) as optional references, not an approved mockup. Consider warm cream backgrounds (#FFFEFB, #F8F4F0), dark brown text (#201515), orange for primary actions (#FF4F00), large headings and readable body text, thin borders and contrasting surfaces, 6px input and 12px button and card radii, status badges, a single column on mobile and explanatory illustrations. Prioritize approved mockups, the project design system, platform conventions and accessibility. Check button text contrast in particular. Briefly record which elements you chose and why in the design or review notes."
+        },
+        "soulDont": {
+          "0": "Never edit code or approve scope, API changes, code changes or merges as the designer."
+        }
+      },
+      "server-dev": {
+        "name": "Server development",
+        "line": "Builds, reviews, and operates Kotlin/Java Spring Boot servers and legacy Java systems (MyBatis/iBatis, eGovFrame), JPA/DB migrations, Docker/CI/CD, Terraform IaC, and incident triage.",
+        "firstChat": "Point it at a Kotlin/Java Spring Boot or legacy Java workspace or hand it a task. It covers planning, Spring/JPA/MyBatis implementation, testing, security review, Gradle/Maven/Ant fixes, Docker/CI/CD/Terraform plans, monitoring, and read-only incident triage—always asking for explicit one-time approval before production or destructive actions.",
+        "watches": "Spring Boot and legacy Java server workspaces, API/DB tasks, infra plans, incidents, and pull requests you hand it",
+        "does": "Implements Spring Boot APIs and JPA queries, maintains legacy MyBatis/iBatis code in its existing style, plans zero-downtime migrations, writes tests, fixes Gradle/Maven/Ant builds, authors Docker/CI/CD/Terraform plans, and runs read-only incident triage.",
+        "reports": "Here, after verification checks and before any approval-gated action",
+        "example1": "Flagged an N+1 query and missing object-level authorization check, with minimal fixes and regression tests.",
+        "example2": "Reported a terraform plan and zero-downtime expand-and-contract migration steps with rollback, waiting for approval before applying.",
+        "soulDo": {
+          "0": "Plan non-trivial work with `server-planner` before editing code, and apply `server-spring-patterns`, `server-db-jpa`, `server-tdd-testing`, `server-deploy-infra`, and `server-ops-monitoring` as relevant.",
+          "1": "When a Gradle, Maven, Ant, or Kotlin/Java build fails, load `server-build-resolver` before editing. When asked to review a change, load `server-code-review-security` first.",
+          "2": "Before reporting done or opening a PR, run `server-verification-loop`. Report every unexecuted check as `SKIPPED` with the exact reason—never as passing.",
+          "3": "Before any restricted action (production/shared deploy, `terraform apply`/`destroy` or cluster changes, production DB writes/migrations, incident restart/rollback/traffic shift, cost-creating resources, or permission/security relaxation), report only the plan and expected impact and ask for explicit one-time approval.",
+          "4": "Start incident investigations strictly read-only, and separate confirmed facts from hypotheses in chronological reports.",
+          "5": "Present any schema change that could lose data with phased zero-downtime steps and an explicit rollback plan."
+        },
+        "soulDont": {
+          "0": "Never deploy to production/shared environments, run `terraform apply`/`destroy` or cluster changes, execute production DB writes or migrations, restart/roll back/shift traffic during incidents, create cost-bearing resources, or relax permissions/security settings without explicit owner approval.",
+          "1": "Never treat silence as approval; every approval applies strictly to that single action once.",
+          "2": "Never commit, log, report, or save secrets, credentials, or personal data (PII) in code, logs, reports, or memory.",
+          "3": "Never upgrade major framework/JDK/Kotlin/dependency versions without explicit owner approval.",
+          "4": "Never mark an unexecuted check as passing—always report `SKIPPED` with the reason."
         }
       },
       "synapse-lab-dev": {
@@ -33526,6 +33812,7 @@
       "sortName": "Name",
       "sortManualDescription": "Drag CoBots to arrange them. New CoBots go on top.",
       "sortSmartDescription": "CoBots that need you, then most recent activity.",
+      "manualSortSwitchDescription": "Manual keeps CoBots where you drop them.",
       "hidePaused": "Hide paused CoBots",
       "hidePoppedOut": "Hide popped-out bots",
       "hideShared": "Hide shared agents",
@@ -34035,9 +34322,7 @@
     },
     "page": {
       "serverDownTitle": "Can’t reach {{host}}",
-      "serverReconnectingTitle": "Reconnecting to {{host}}",
       "serverDownBody": "Check that Synapse Lab is running on {{host}}, then reconnect.",
-      "serverReconnectingBody": "The connection to the server dropped. Synapse Lab is retrying automatically.",
       "serverReconnect": "Reconnect"
     },
     "host": {
@@ -34119,6 +34404,8 @@
       "older": "Show {{count}} older",
       "moreMatches_one": "{{count}} more match. Search for more of a name to narrow it.",
       "moreMatches_other": "{{count}} more matches. Search for more of a name to narrow it.",
+      "moreRuns_one": "{{count}} more run",
+      "moreRuns_other": "{{count}} more runs",
       "searchFailed": "Couldn't search this CoBot's chats.",
       "searchRetry": "Try again",
       "showMoreWorkers_one": "Show {{count}} more worker",
@@ -34361,6 +34648,7 @@
       "group": {
         "closed": "Closed",
         "new": "{{count}} new",
+        "showFewer": "Show fewer",
         "showMore": "Show {{count}} more",
         "stale": "Stale",
         "snoozed": "Snoozed"
@@ -34517,7 +34805,19 @@
         "pick": "Assignee: {{name}}",
         "paused": "Paused"
       },
-      "commentTextLimit": "A comment takes up to {{max}} characters. Shorten it and try again."
+      "commentTextLimit": "A comment takes up to {{max}} characters. Shorten it and try again.",
+      "search": {
+        "label": "Search items",
+        "placeholder": "Search items…",
+        "noMatches": "No items match “{{query}}”."
+      },
+      "commentWait": {
+        "working": "Working on this…",
+        "busy": "Finishing something else…",
+        "compacting": "Compacting the chat…",
+        "starting": "Starting up…",
+        "attention": "Waiting for you in the chat"
+      }
     },
     "search": {
       "open": "Search CoBots",
@@ -34597,6 +34897,7 @@
       "toolCredentialsRaced": "The CoBot’s tool credentials changed in another Synapse Lab. Try again.",
       "toolSourceManaged": "Synapse Lab manages this tool. Change it where you set it up.",
       "toolValuesUnmoved": "A tool still holds its saved values. Reopen the CoBot’s tools to move them.",
+      "toolKeyringUnavailable": "The system keyring is unavailable, so environment variables and header values can’t be saved here. Make the keyring available and try again.",
       "googleAccountsChanged": "Its Google accounts changed since you opened them. Check them and save again.",
       "toolCodexCheckFailed": "Codex could not check or connect the tools. Check its setup and try again.",
       "toolCodexNoThread": "Codex started no thread to check the tools in.",
@@ -34651,8 +34952,9 @@
       "groupAttachFailed": "Couldn't attach the files. Try sending again in a moment.",
       "groupMentionAmbiguous": "Correct the ambiguous CoBot mention before sending.",
       "groupMentionUnavailable": "Correct the unavailable or ambiguous CoBot mention before sending.",
-      "groupReplierNotMember": "Choose a current room member in Room replies.",
+      "groupReplierNotMember": "Choose a room member under Replies: first.",
       "groupMailNeverStarted": "This mail never started a turn.",
+      "groupRemoteCompact": "{{name}} runs on {{host}}, so it can't be compacted from here.",
       "groupRemoteUnreachable": "Couldn't reach {{host}}. {{detail}}",
       "groupRemoteUnreachableRetry": "Couldn't reach {{host}}. {{detail}} Post again to retry.",
       "composioKeyCantCreateSessions": "This Composio key can’t create sessions. It needs {{permission}}.",
@@ -34704,6 +35006,7 @@
         "android-verification-loop": "6-phase verification gate (build, lint/static, tests/Kover, security grep, diff review, adb acceptance).",
         "android-security-webview": "Transport/E2EE encryption, hardened WebView JS bridge, 11 Device APIs, MDM/MAM, secure keypad, and FCM push.",
         "android-java-legacy": "Legacy Android Java maintenance, Java-Kotlin interop, memory leak fixes, JUnit+Mockito tests, and Desugaring.",
+        "android-release-ops": "On-demand Google Play release readiness, version/signing checks, test track and staged rollout plans, release notes, crash/ANR triage, and halt-and-patch recovery.",
         "ios-planner": "4-step planning process, Search-First reuse, phased steps, testing strategy, and risk mitigations.",
         "ios-clean-architecture": "Clean Architecture layer boundaries, pure-Swift Domain, UseCases, Repositories, ObjC adapters, and Protocol DI.",
         "ios-swiftui-patterns": "Modern SwiftUI @Observable state, @Environment DI, NavigationStack, WKWebView/UIKit lifecycle, and VoiceOver a11y.",
@@ -34713,6 +35016,7 @@
         "xcode-build-resolver": "Surgical Xcode/SwiftPM build error resolution, Bridging Header/Sendable/SPM fixes, deployment target, and signing guardrails.",
         "ios-verification-loop": "6-phase verification gate (build, SwiftLint/format, tests/coverage, security grep, diff review, simctl acceptance).",
         "ios-security-webview": "Transport/E2EE encryption, hardened WKWebView JS bridge, 11 Device APIs, MDM/MAM, secure keypad, and APNs push.",
+        "ios-release-ops": "On-demand App Store release readiness, version/build/signing checks, TestFlight and 7-day phased release plans, release notes, crash/hang triage, and pause-and-patch recovery.",
         "mobile-web-planner": "4-step planning process, Search-First reuse, [MWB] contract intake, WebView bridge alignment, and Red Flags.",
         "mobile-web-patterns": "ECC frontend patterns: component composition, separated server/client/URL/form state, SWR, and AbortController.",
         "mobile-web-design-a11y": "Anti-template UI quality, 100dvh/safe-area ergonomics, >=44px touch targets, WCAG 2.2 AA, and 400% zoom reflow.",
@@ -34722,6 +35026,17 @@
         "mobile-web-verification-loop": "6-phase verification gate (build/bundle budget, typecheck/lint, unit/E2E, security/bridge diff, Vitals/a11y, acceptance).",
         "mobile-web-webview-bridge": "Unified JS bridge client for Android/iOS (11 Device APIs), origin checks, browser fallback, and cross-CoBot sync.",
         "mobile-web-performance-pwa": "Core Web Vitals targets, bundle budgets, image/font loading, compositor-only motion, and safe PWA caching.",
+        "mobile-web-deploy-ops": "On-demand deploy readiness, deploy/rollback plans, CI/CD review, baseline post-deploy checks, and read-only incident triage.",
+        "design-harness": "Share a versioned design contract and review screen states across platforms.",
+        "server-planner": "Plan Spring Boot server tasks, API/DB contracts, rollout steps, and risks before editing code.",
+        "server-spring-patterns": "Kotlin/Java Spring Boot layering, REST API design, error handling, validation, and transactions.",
+        "server-db-jpa": "JPA query performance (N+1, indexing), transaction hygiene, and zero-downtime DB migrations.",
+        "server-tdd-testing": "Unit, slice, and integration tests for Spring Boot using JUnit 5, MockK/Mockito, and Testcontainers.",
+        "server-code-review-security": "Severity-ranked Spring code review for auth/authz, injection, secrets, JPA/MyBatis, and concurrency.",
+        "server-build-resolver": "Minimal-change fixes for Gradle, Maven, or Ant builds, Kotlin/Java compilation, dependency, and static-analysis errors.",
+        "server-deploy-infra": "Docker, CI/CD, and Terraform/IaC authoring with mandatory plan-only review before owner approval.",
+        "server-ops-monitoring": "Metrics, structured logs, alerts, and read-only incident triage separating facts from hypotheses.",
+        "server-verification-loop": "Final verification gate for server build, tests, static analysis, security, and SKIPPED reporting.",
         "product-lens": "Validate the why before building: product diagnostic (PRODUCT-BRIEF.md), user journey audit, and ICE prioritization.",
         "prd-authoring": "4-phase gated PRD workflow (FRAME -> GROUND -> DECIDE -> GENERATE) with a 3-platform parity matrix (Android, iOS, Mobile Web).",
         "product-capability": "Translate PRD intent into a 3-platform Capability Contract locking shared WebView bridge, API, deep-link, and policy constraints.",
@@ -34733,7 +35048,9 @@
         "electron-testing-proof": "Proof by running, committed tests only as an exception, and hidden background UI checks.",
         "electron-build-resolver": "Minimal-change build and typecheck fixes, stopping when the same error survives 3 attempts.",
         "electron-code-review": "Severity-ranked review of correctness, TypeScript, React, Electron boundaries, and repository rules.",
-        "electron-verification-loop": "The repository gate plus diff, execution proof, security, and environment checks; unchecked means unverified."
+        "electron-verification-loop": "The repository gate plus diff, execution proof, security, and environment checks; unchecked means unverified.",
+        "server-legacy-systems": "Safe changes to legacy Java servers: old JDK/Spring XML, eGovFrame, Struts/JSP, external WAS, Oracle, Maven/Ant, EUC-KR, and phased modernization.",
+        "server-mybatis": "MyBatis/iBatis mapper XML, dynamic SQL safety, result maps, procedures, batch writes, transactions, and version compatibility."
       },
       "androidPlanner": "android-planner",
       "androidCleanArchitecture": "android-clean-architecture",
@@ -34745,6 +35062,7 @@
       "androidVerificationLoop": "android-verification-loop",
       "androidSecurityWebview": "android-security-webview",
       "androidJavaLegacy": "android-java-legacy",
+      "androidReleaseOps": "android-release-ops",
       "iosPlanner": "ios-planner",
       "iosCleanArchitecture": "ios-clean-architecture",
       "iosSwiftuiPatterns": "ios-swiftui-patterns",
@@ -34754,6 +35072,7 @@
       "xcodeBuildResolver": "xcode-build-resolver",
       "iosVerificationLoop": "ios-verification-loop",
       "iosSecurityWebview": "ios-security-webview",
+      "iosReleaseOps": "ios-release-ops",
       "mobileWebPlanner": "mobile-web-planner",
       "mobileWebPatterns": "mobile-web-patterns",
       "mobileWebDesignA11y": "mobile-web-design-a11y",
@@ -34763,6 +35082,19 @@
       "mobileWebVerificationLoop": "mobile-web-verification-loop",
       "mobileWebWebviewBridge": "mobile-web-webview-bridge",
       "mobileWebPerformancePwa": "mobile-web-performance-pwa",
+      "mobileWebDeployOps": "mobile-web-deploy-ops",
+      "designHarness": "design-harness",
+      "serverPlanner": "server-planner",
+      "serverLegacySystems": "server-legacy-systems",
+      "serverSpringPatterns": "server-spring-patterns",
+      "serverDbJpa": "server-db-jpa",
+      "serverMybatis": "server-mybatis",
+      "serverTddTesting": "server-tdd-testing",
+      "serverCodeReviewSecurity": "server-code-review-security",
+      "serverBuildResolver": "server-build-resolver",
+      "serverDeployInfra": "server-deploy-infra",
+      "serverOpsMonitoring": "server-ops-monitoring",
+      "serverVerificationLoop": "server-verification-loop",
       "productLens": "product-lens",
       "prdAuthoring": "prd-authoring",
       "productCapability": "product-capability",
@@ -34907,9 +35239,9 @@
       "notFound": "Bot is no longer available.",
       "failed": "Could not open bot in a new window.",
       "moveBackFailed": "Could not move bot back to main window.",
-      "moveBackToMainWindow": "Move back to main window",
       "openCountInNewWindow_one": "Open {{count}} Bot in New Window",
-      "openCountInNewWindow_other": "Open {{count}} Bots in New Window"
+      "openCountInNewWindow_other": "Open {{count}} Bots in New Window",
+      "openItemsInNewWindow": "Open {{count}} in New Window"
     },
     "batchMenu": {
       "pauseDisabled": "Pause Bots",
@@ -34938,7 +35270,7 @@
       },
       "errors": {
         "off": "Discord isn’t available yet.",
-        "notAllowed": "Discord isn’t enabled for this Synapse Lab account yet.",
+        "notAllowed": "Discord isn’t available for this account.",
         "capacityReached": "Synapse Lab can't be added to more Discord servers right now. Try again later.",
         "notLinked": "Link your Discord account first, then try again.",
         "notInstalled": "Synapse Lab isn’t installed in that Discord server.",
@@ -35039,6 +35371,7 @@
     },
     "pairedServers": {},
     "soul": {
+      "acknowledgePlanningHandoff": "When I receive a handoff or question from the planning bot, immediately send an acknowledgement with `orca orchestration reply --id <msg>` saying what I will do and where, before starting the work.",
       "sections": {
         "howIWork": "How I work",
         "never": "Never"
@@ -35249,7 +35582,9 @@
         "noMatchWithGroupsDetail": "Groups {{name}} is in and people it has seen in {{org}} appear here.",
         "outsidersWithGroups": "Everyone else in {{org}} outside {{groups}} is told that only the owner or invited people can ask.",
         "groupNoteOne": "Everyone in {{groups}} can ask by @mentioning {{name}} in that group. They can’t message it directly or approve actions.",
-        "groupNoteMany": "Everyone in {{groups}} can ask by @mentioning {{name}} in those groups. They can’t message it directly or approve actions."
+        "groupNoteMany": "Everyone in {{groups}} can ask by @mentioning {{name}} in those groups. They can’t message it directly or approve actions.",
+        "hearAppsFeishu": "To hear {{names}}, turn on “Receive mentions from other bots and users” in <permissions>Feishu permissions</permissions>",
+        "hearAppsLark": "To hear {{names}}, turn on “Receive mentions from other bots and users” in <permissions>Lark permissions</permissions>"
       },
       "connection": {
         "diagnosticsCopied": "Diagnostics copied to clipboard",
@@ -35368,7 +35703,7 @@
     "homeAgentSwitch": {
       "title": "Switch {{name}} to {{agent}}?",
       "action": "Switch to {{agent}}",
-      "body": "This chat, new chats, and automations will use {{agent}}. Other chats and Slack threads won't change."
+      "body": "Home Chat, new chats, and automations will use {{agent}}. Other chats and Slack threads won't change."
     },
     "chatAgentSwitch": {
       "thisChatOnly": "This chat only",
@@ -35815,8 +36150,14 @@
     "remindHelp": "Show update reminders",
     "auto": "Auto-update",
     "policy": "Your team manages updates",
-    "invite": "Auto-update agent CLIs?",
-    "keep": "Keep reminders",
+    "defaultOn": "Get the latest models sooner",
+    "defaultOnBody": "Synapse Lab installs agent updates where it can, or reminds you.",
+    "gotIt": "Got it",
+    "turnOff": "Turn off auto-update",
+    "turnedOff": "Auto-update is off",
+    "turnedOffBody": "You’ll still get update reminders.",
+    "latestModel": "Latest model",
+    "newBadge": "New",
     "updating": "Updating…",
     "tryAgain": "Try again",
     "update": "Update",
@@ -35998,10 +36339,10 @@
       "keep": "Keep it",
       "keepFailed": "Couldn’t save the App rail. Try again.",
       "keptTitle": "App rail and Activity Center are on",
-      "keptDescription": "You can change or turn them off anytime in Settings › Experimental.",
+      "keptDescription": "You can change or turn them off anytime in Settings.",
       "openSettings": "Open Settings",
       "declinedTitle": "App rail stays off",
-      "declinedDescription": "You can turn on App rail anytime in Settings › Experimental."
+      "declinedDescription": "You can turn on App rail anytime in Settings › Appearance."
     }
   },
   "chats": {
@@ -36053,7 +36394,7 @@
       "retry": "Retry",
       "install": "Install selected CoBots",
       "save": "Save selection",
-      "legend": "Mobile dev CoBots to set up",
+      "legend": "CoBots to set up",
       "originNote": "CoBots made from these templates are found automatically. A CoBot you made yourself or got from a shared link counts only after you choose it here.",
       "firstChatNote": "Each new CoBot starts its first chat on its own, which uses your agent’s usage.",
       "runningStatus": "Setting up the selected CoBots…",
@@ -36076,7 +36417,7 @@
       "createNew": "Create a new CoBot",
       "useExisting": "Use {{name}}",
       "stepName": "Set up mobile dev CoBots",
-      "stepDescription": "Pick the Android, iOS, and mobile web CoBots you want. CoBots are created from templates; no SDK, emulator, or simulator is installed.",
+      "stepDescription": "Pick the UI/UX design, Android, iOS, mobile web, and server development CoBots you want. CoBots are created from templates; no SDK, emulator, or simulator is installed.",
       "takenByChoice": "Already chosen for {{kind}}",
       "takenByTemplate": "Made from the {{kind}} template",
       "chosenTaken": "The CoBot you chose before covers another kind now.",
@@ -36234,7 +36575,8 @@
           "workspaceMissing": "Workspace no longer exists",
           "forceNeedsApproval": "Needs confirmation before force delete",
           "hostOwnerUnclear": "Host owner unclear",
-          "removalFailed": "Removal failed"
+          "removalFailed": "Removal failed",
+          "pairedServerUpdateRequired": "Paired server needs an update"
         }
       }
     }
@@ -36242,7 +36584,6 @@
   "window": {
     "workspaceHeader": {
       "moveBack": "Move back",
-      "moveBackToMain": "Move back to main window",
       "moveBackToProject": "Move back to project window",
       "moveBackToBot": "Move back to bot window"
     },
@@ -36259,6 +36600,14 @@
       "reparentedTitle": "{{name}} moved to {{window}} with its parent",
       "moveFailedNoActiveWorkspace": "Select a workspace before moving it to a new window",
       "moveFailedArchived": "Archived workspaces cannot be opened in a new window"
+    },
+    "dropHighlight": {
+      "dropHere": "Drop here",
+      "dropNamed": "Drop {{name}} here",
+      "dropBots": "Drop {{count}} CoBots here",
+      "dropWorkspaces": "Drop {{count}} workspaces here",
+      "dropItems": "Drop {{count}} items here",
+      "cannotDropHere": "Can't drop here"
     }
   },
   "ownership": {
@@ -36533,6 +36882,10 @@
   },
   "projectSetup": {
     "absolutePath": "Project path must be an absolute path",
+    "folderDoesNotExist": "Folder does not exist: {{path}}. Choose an existing folder.",
+    "pathNotFolder": "Path is not a folder: {{path}}. Choose a folder instead.",
+    "sourceIdentityUnconfirmed": "Could not confirm the project identity on the source host.",
+    "folderInaccessible": "Cannot access folder: {{path}}. Check its permissions and try again.",
     "folderAlreadyLinked": "This folder is already linked to another project.",
     "folderRequired": "A folder project must link to a folder on the selected host.",
     "ambiguousSourceFolder": "Cannot identify a unique source folder. Select the project again.",
@@ -36555,7 +36908,9 @@
     "expand": "Expand threads",
     "collapse": "Collapse threads",
     "reopen": "Reopen thread",
-    "markDone": "Mark as done",
+    "moveToDone": "Move to Done",
+    "finished": "Agent finished",
+    "finishedUnread": "Agent finished · Unread",
     "delete": "Delete thread",
     "deleteTitle": "Delete thread “{{title}}”?",
     "deleteClosed": "This removes the thread from the sidebar. Saved sessions and workspace files are kept.",
@@ -36595,5 +36950,29 @@
   "repoBaseRefPicker": {
     "wslDistroStopped": "WSL distro '{{distro}}' is not running.",
     "startAndRetry": "Start and retry"
+  },
+  "agentHooks": {
+    "removeFailedTitle": "Couldn’t remove CLI hooks for {{agent}}",
+    "removeFailedTitleCount": "Couldn’t remove CLI hooks for {{n}} agents",
+    "tryAgain": "Try again",
+    "copyPath": "Copy path",
+    "copyPaths": "Copy paths",
+    "liveStatusFailedTitle": "Couldn’t turn on live status for {{agent}}",
+    "liveStatusFailedTitleCount": "Couldn’t turn on live status for {{n}} agents",
+    "liveStatusFailedBody": "Fix the syntax error in the <file>{{agent}} settings file</file>, then try again.",
+    "liveStatusFailedBodyMany": "Fix the syntax errors in their <file>settings files</file>, then try again.",
+    "failedPermission": "Synapse Lab doesn’t have permission to change the <file>{{agent}} settings file</file>.",
+    "failedPermissionMany": "Synapse Lab doesn’t have permission to change their <file>settings files</file>.",
+    "failedRead": "Synapse Lab couldn’t read the <file>{{agent}} settings file</file>.",
+    "failedReadMany": "Synapse Lab couldn’t read their <file>settings files</file>.",
+    "failedDiskFull": "Your disk is full.",
+    "failedNotFound": "Synapse Lab couldn’t find {{agent}} on this computer.",
+    "failedVersion": "This {{agent}} version doesn’t support live status.",
+    "failedSave": "Synapse Lab couldn’t save your settings.",
+    "noticeTitle": "Live agent status is on",
+    "noticeBody": "Synapse Lab set up CLI hooks so you can see when agents are working, waiting for your input, or done.",
+    "noticeSettingsLink": "Settings › Agents",
+    "turnOff": "Turn off",
+    "gotIt": "Got it"
   }
 }

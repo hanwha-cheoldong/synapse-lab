@@ -300,7 +300,10 @@
     },
     "waitingForHost": "Waiting for host…",
     "connectingToHost": "Connecting to host…",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "listSeparator": ", ",
+    "listAnd": "{{head}} and {{last}}",
+    "listOr": "{{head}} or {{last}}"
   },
   "host": {
     "edit": {
@@ -377,6 +380,7 @@
       "serverUpdateAnyway": "Update {{server}} anyway?",
       "updateAnyway": "Update anyway",
       "notNow": "Not now",
+      "updateAnywayLegacyChats": "Current chats and terminals can keep running. This older server could interrupt messages sent during the update. Wait until it finishes to send more.",
       "updateAnywayUncounted": "Synapse Lab couldn’t count the terminals on this host. The update goes ahead only if no terminal daemon is running there, and any terminals Synapse Lab’s server runs itself will end.",
       "updateAnywayCounted": "Terminals are running on this host. They keep running through the update, and their panes reconnect when Synapse Lab’s server restarts.",
       "serverUpdatedTo": "{{server}} updated to {{version}}",
@@ -894,7 +898,12 @@
       "cloudModelNeedsKey": "Needs an OpenAI key",
       "openAiCompatibleLabel": "OpenAI-compatible",
       "inUseNeedsUpdate": "Dictation is already in use on another device. {{update}} to dictate from both.",
-      "connectionTooSlow": "Connection is too slow for voice dictation. Try again when the connection improves."
+      "connectionTooSlow": "Connection is too slow for voice dictation. Try again when the connection improves.",
+      "modelInUse": "This speech model is busy. Wait a moment and try again.",
+      "modelNotDownloadable": "This speech model cannot be downloaded.",
+      "modelUnknown": "This speech model is no longer available.",
+      "modelNotDeletable": "This speech model cannot be deleted.",
+      "dictationUnavailable": "Voice dictation is unavailable right now."
     },
     "controls": {
       "start": "Dictate",
@@ -1027,14 +1036,8 @@
       "addAccountsOnComputer": "Add accounts in Synapse Lab on your computer, in Settings → Accounts.",
       "openComputerAccountsHint": "Opens this computer’s accounts"
     },
-    "activeAgents": {
-      "heading": "Active",
-      "nothingRunning": "Nothing running",
-      "seeAll": "See all agents"
-    },
     "bots": {
       "noBotsTitle": "No CoBots yet",
-      "seeAll": "See all CoBots",
       "offOneBody": "To turn them on, open Synapse Lab on {{host}} and go to Settings › CoBots › Enable CoBots.",
       "offServerBody": "To turn them on, open Synapse Lab on {{desktop}} and go to Settings › CoBots › Enable CoBots on {{host}}.",
       "offManyTitle": "CoBots are off on your computers",
@@ -1052,10 +1055,6 @@
       "pairComputer": "Pair a computer to see its CoBots here.",
       "needsNewerOrca": "CoBots need a newer version.",
       "search": "Search CoBots",
-      "filterNeedsYou": "Needs you only",
-      "filterPaused": "Paused",
-      "filterPausedLabel": "Show paused CoBots",
-      "clearSearchAndFilters": "Clear search and filters",
       "newGroupOn": "New group on",
       "new": "New CoBot or group",
       "loading": "Loading bots…",
@@ -1065,7 +1064,10 @@
       "pairTitle": "Bots on your phone",
       "firstBody": "Start with a template or describe what you want your bot to do.",
       "discoveryFailed": "Couldn’t load the servers on {{host}}.",
-      "readFailed": "Couldn’t load bots on {{host}}."
+      "readFailed": "Couldn’t load bots on {{host}}.",
+      "invites": "Invites",
+      "cantReachMany": "Can’t reach {{count}} computers. Their CoBots show when they’re back.",
+      "allBots": "All CoBots"
     },
     "computers": {
       "pairComputer": "Pair a computer"
@@ -1105,6 +1107,24 @@
       "reorderExplainer": "Drag to reorder. The top 3 show in your tab bar.",
       "saveFailed": "Could not save tab order. Previous order restored.",
       "resetOrder": "Reset"
+    },
+    "feed": {
+      "nothingNeedsYou": "Nothing needs you",
+      "moreInSessions": "{{count}} more in Sessions",
+      "ask": {
+        "plan": "Plan ready for your review",
+        "runProgram": "Wants to run {{program}}",
+        "runCommand": "Wants to run a command",
+        "browser": "Wants to use the browser",
+        "editFile": "Wants to edit {{file}}",
+        "editFiles": "Wants to edit files",
+        "readFile": "Wants to read {{file}}",
+        "lookThrough": "Wants to look through files",
+        "webSearch": "Wants to search the web",
+        "openSite": "Wants to open {{site}}",
+        "useTool": "Wants to use {{tool}}"
+      },
+      "moreWaiting": "{{count}} more waiting"
     }
   },
   "hooks": {
@@ -1478,6 +1498,10 @@
       "reopenDetail": "This host lists workspaces in a way this page does not know yet.",
       "loading": "Loading workspaces…"
     },
+    "serverHostHealth": {
+      "startOnComputer": "Start on computer",
+      "openOnComputer": "Open on computer"
+    },
     "desktopWslHostNotice": {
       "yourComputer": "your computer",
       "distroHost": "WSL distro {{distro}}",
@@ -1560,14 +1584,9 @@
       "dismissNotice": "Dismiss notice"
     },
     "jiraConnectPrompt": {
-      "connectOnDesktop": "Connect Jira on your desktop",
       "credentialUnreadable": "Jira is saved but unreadable: {{credentialError}}",
       "connectHint": "Add your Jira site in Synapse Lab desktop under Settings → Integrations, then check again.",
-      "checkAgain": "Check again",
-      "connectTitle": "Connect your Jira account",
-      "connectMessage": "Browse and start work on your assigned Jira issues directly from Tasks.",
-      "connect": "Connect Jira",
-      "needsNewerOrca": "Jira needs a newer version."
+      "checkAgain": "Check again"
     },
     "dictationSetupSheet": {
       "loadFailed": "Failed to load",
@@ -2013,7 +2032,11 @@
         "ran": "Ran",
         "automationCreated": "Automation created",
         "automationUpdated": "Automation updated",
-        "waitOver": "Wait over"
+        "waitOver": "Wait over",
+        "ranTimes": "Ran {{count}} times",
+        "didNotFinish": "{{count}} didn't finish",
+        "messages": "{{count}} messages",
+        "since": "since {{time}}"
       },
       "botRequest": {
         "asked": "Asked",
@@ -2076,10 +2099,12 @@
         "noAccess": "no access",
         "earlierMessages_one": "{{count}} earlier message in the thread",
         "earlierMessages_other": "{{count}} earlier messages in the thread",
-        "via": "{{name}} via {{bot}}"
+        "via": "{{name}} via {{bot}}",
+        "itemPlace": "{{source}} {{place}}",
+        "captionPlace": "via {{place}}",
+        "caption": "{{name}} via {{place}}"
       },
       "slackMirror": {
-        "retry": "Retry",
         "switch": "Post this chat to Slack",
         "delete": "Delete from Slack",
         "channel": "Also posts to {{channel}} thread",
@@ -2110,7 +2135,11 @@
         "shortThread": "Slack thread",
         "someonesDm": "Also posts to a DM with {{bot}}",
         "theirDm": "Also posts to {{name}}'s DM with {{bot}}",
-        "thread": "Also posts to the Slack thread"
+        "thread": "Also posts to the Slack thread",
+        "copyText": "Copy text",
+        "reasonEmpty": "There was nothing to post.",
+        "reasonTooLong": "The message is too long for Slack.",
+        "reasonFile": "A file is too large for Slack."
       },
       "dismissDeliveryNotice": "Dismiss",
       "typedBy": {
@@ -2208,6 +2237,20 @@
         "changes_one": "{{count}} change",
         "changes_other": "{{count}} changes",
         "tidiedMemory": "Tidied memory"
+      },
+      "usageLimitActions": {
+        "statusUnknown": "Reset time unknown."
+      },
+      "botRuns": {
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "didNotFinish": "Didn’t finish",
+        "finished": "Finished",
+        "runs": "Runs",
+        "since": "{{count}} runs since {{time}}",
+        "all": "All",
+        "count_one": "{{count}} run",
+        "count_other": "{{count}} runs"
       }
     },
     "hostOfflineBanner": {
@@ -2766,6 +2809,7 @@
       "emptyState": "No files found",
       "loading": "Loading files…",
       "searching": "Searching…",
+      "contentSearchIncomplete": "Some matches inside files may be missing.",
       "searchPlaceholder": "Search files",
       "inFiles": "In files",
       "newEntry": "New",
@@ -3849,7 +3893,8 @@
     },
     "nativeChatView": {
       "loading": "Loading conversation…",
-      "linkedMessageMissing": "Couldn’t find that message."
+      "linkedMessageMissing": "Couldn’t find that message.",
+      "sendInRoom": "Send messages in the group chat."
     },
     "contentState": {
       "connectingTo": "Connecting to {{host}}…",
@@ -4018,10 +4063,6 @@
     }
   },
   "chat": {
-    "botContext": {
-      "memory": "Memory edited outside this chat",
-      "soul": "Updated soul applied"
-    },
     "tidyUp": {
       "tidiedMemory": "Tidied memory",
       "changes_one": "{{count}} change",
@@ -4055,7 +4096,8 @@
       "removeImage": "Remove image",
       "uploadingFile": "Uploading {{name}}",
       "removeFile": "Remove {{name}}",
-      "uploadingImage": "Uploading image"
+      "uploadingImage": "Uploading image",
+      "imageNumber": "Image #{{number}}"
     },
     "useImageUpload": {
       "imageCountLimit": "Up to {{max}} images per message. Remove other images or split the screenshot.",
@@ -4141,7 +4183,9 @@
       "waitingFor": "Sends when {{host}} is back",
       "waiting": "Sends when the desktop is back",
       "behind": "Waiting — a message ahead needs attention",
-      "closed": "Not sent before Synapse Lab closed"
+      "closed": "Not sent before Synapse Lab closed",
+      "member": "Send this message in the group chat.",
+      "unsent": "Unsent"
     },
     "sessionOptionPickers": {
       "workingAnnouncement": "Agent is working. Model settings unlock when this turn finishes.",
@@ -4271,7 +4315,9 @@
       "temporaryErrorWithHttpStatusRetryingInAttempts": "Temporary error · retrying in {{duration}} ({{attempt}}/{{maxAttempts}}) (HTTP {{httpStatus}})",
       "temporaryErrorWithHttpStatusRetryingIn": "Temporary error · retrying in {{duration}} (HTTP {{httpStatus}})",
       "temporaryErrorWithHttpStatusRetryingAttempts": "Temporary error · retrying ({{attempt}}/{{maxAttempts}}) (HTTP {{httpStatus}})",
-      "temporaryErrorWithHttpStatusRetrying": "Temporary error · retrying (HTTP {{httpStatus}})"
+      "temporaryErrorWithHttpStatusRetrying": "Temporary error · retrying (HTTP {{httpStatus}})",
+      "waitingForYou": "Waiting for you",
+      "retryWithAttemptNumber": "{{label}} (#{{attempt}})"
     },
     "message": {
       "copyMessage": "Copy message",
@@ -4299,6 +4345,8 @@
       "permissionDenied": "{{agent}} denied permission. View details.",
       "safetyReviewApproved": "{{agent}} approved this action. View details.",
       "safetyReview": "{{agent}} reported a safety review warning. View details.",
+      "configurationWarning": "{{agent}} configuration warning. View details.",
+      "deprecationNotice": "{{agent}} deprecation notice. View details.",
       "autoReviewDenied": "{{agent}}'s automatic review denied: {{action}}",
       "truncatedResponse": "Provider response truncated (original size: {{bytes}} bytes).",
       "accountSwitch": "Finishing this turn on {{from}}. Your next message uses {{to}}.",
@@ -4330,7 +4378,10 @@
     },
     "lookAroundOff": {
       "turnedOff_one": "Look around turned off: the last {{count}} look failed. Turn it back on in Settings.",
-      "turnedOff_other": "Look around turned off: the last {{count}} looks failed. Turn it back on in Settings."
+      "turnedOff_other": "Look around turned off: the last {{count}} looks failed. Turn it back on in Settings.",
+      "title": "Look around is off",
+      "meta_one": "The last look failed",
+      "meta_other": "The last {{count}} looks failed"
     },
     "ciResultLine": {
       "failingLead": "CI failing on",
@@ -4407,6 +4458,7 @@
       "continuedOutsideRewound": "Continued outside this chat. Earlier replies above are no longer in this conversation's history.",
       "continuedInNewHome": "Continued in a new Home Chat.",
       "antigravityOutdated": "Your Antigravity CLI is older than 1.5.15. A background subagent can be stopped when this chat goes idle, and a finished background command may not show until your next message. Run \"agy update\", then start a new chat.",
+      "dshSandboxKept": "This chat was saved with the DeepSeek Harness sandbox on, so commands and file changes start in the sandbox. With Full access, Synapse Lab automatically approves requests to run outside it. To work without the sandbox, start a new chat.",
       "antigravityUpdated": "Antigravity CLI updated. Start a new chat to use the new version."
     },
     "orcaStop": {
@@ -4519,12 +4571,19 @@
       "metaResets": "Resets {{time}}",
       "metaLimitedAccount": "{{account}} · {{time}}",
       "autoContinue": "Auto-continue",
-      "autoContinueAt": "Auto-continue at {{time}}",
       "autoContinueFailed": "Couldn't change auto-continue. Try again.",
       "providerAccounts": "{{agent}} account",
       "providerAccountsNote": "Changes the account for every {{agent}} chat on this computer.",
       "accountOutUntil": "Out until {{time}}",
-      "accountPercentUsed": "{{value}}% used"
+      "accountPercentUsed": "{{value}}% used",
+      "continuesAt": "Continues at {{time}}",
+      "continueAt": "Continue at {{time}}",
+      "continueOnReset": "Continue when it resets",
+      "sessionReached": "Session limit reached",
+      "weeklyReached": "Weekly limit reached",
+      "weeklyModelReached": "Weekly model limit reached",
+      "creditsReached": "Extra usage limit reached",
+      "limitReached": "Usage limit reached"
     },
     "composerPlaceholder": {
       "waitingForTerminal": "Waiting for terminal…"
@@ -4560,7 +4619,9 @@
     "diffCard": {
       "diffTruncated": "Diff truncated",
       "diffGap": "Lines not shown",
-      "copyDiff": "Copy diff"
+      "copyDiff": "Copy diff",
+      "linesAdded": "Lines added",
+      "linesRemoved": "Lines removed"
     },
     "receipt": {
       "emptyAnswer": "Empty answer",
@@ -4644,7 +4705,9 @@
         "task": "Task from",
         "update": "Update from",
         "message": "Message from",
-        "notSentYet": "not sent yet"
+        "notSentYet": "not sent yet",
+        "notTakenYet": "Not taken yet",
+        "namesAndMore": "{{names}} and {{count}} more"
       },
       "unnamedRecipient": "an agent",
       "recipientName": "{{name}}",
@@ -4708,6 +4771,22 @@
       "checks_one": "{{count}} check",
       "checks_other": "{{count}} checks",
       "last-check": "Last goal check"
+    },
+    "piGoal": {
+      "label": "Goal",
+      "statusLabel": "Status",
+      "objectiveLabel": "Goal",
+      "usageLabel": "Usage",
+      "tokenUsage": "{{used}} / {{budget}} tokens",
+      "status": {
+        "active": "active",
+        "continuation": "continuing",
+        "paused": "paused",
+        "resumed": "resumed",
+        "cleared": "cleared",
+        "budgetLimited": "budget reached",
+        "complete": "achieved"
+      }
     },
     "rewind": {
       "title": "Rewind to here?",
@@ -4826,7 +4905,9 @@
         "pairedComputer": "Paired computer",
         "notConnected": "Wasn’t connected",
         "declined": "Declined",
-        "waitingOn": "Waiting for approval on {{computer}}"
+        "waitingOn": "Waiting for approval on {{computer}}",
+        "couldNotReach": "Couldn’t reach {{name}}",
+        "waiting": "Waiting for an answer"
       },
       "offer": {
         "unknownAgent": "{{bot}} runs an agent this app doesn’t know. Edit to pick one.",
@@ -4902,64 +4983,37 @@
         "openMemory": "Open memory"
       },
       "google": {
-        "ended": "This Google setup ended.",
         "receipt": {
-          "change": "Change",
-          "dismissed": "✓ Dismissed",
-          "imported": "✓ You added your team’s file",
-          "chose": "✓ You chose {{what}}",
-          "signedInAs": "✓ Signed in as {{email}}",
-          "signedIn": "✓ Signed in",
-          "done": "✓ Done",
-          "takeOver": "✓ {{bot}} takes over from here",
-          "stopped": "Setup stopped"
+          "change": "Change"
         },
-        "heading": "Connect Google",
         "path": {
           "title": "How should we set it up?",
-          "why": "You create your own Google app, so your sign-in stays on your computer.",
           "doIt": "Do it for me",
           "guideHere": "Guide me here",
           "guideBrowser": "Guide me in my browser",
           "doItNote": "{{bot}} clicks through it",
-          "guideHereNote": "You click, in Synapse Lab",
-          "guideBrowserNote": "You click, in your browser"
+          "stays": "Your sign-in stays on your computer.",
+          "guideHereHow": "You click, in Synapse Lab",
+          "guideBrowserHow": "You click, with a step at a time here"
         },
-        "notNow": "Not now",
         "progress": {
           "heading": "Setting up Google",
-          "done": "Done",
-          "waiting": "Waiting for you",
-          "working": "Working",
-          "stopped": "Stopped",
-          "doneCount": "{{count}} steps done",
-          "more": "+ {{count}} more steps"
-        },
-        "account": {
-          "title": "Which Google account should I use?",
-          "personal": "Personal account",
-          "work": "Work account",
-          "note": "Every Google Cloud page opens as the account you pick."
-        },
-        "services": {
-          "title": "Which Google services should I use?",
-          "note": "With any of these, I can find people by name. You can add more later."
+          "waiting": "Waiting for you"
         },
         "continue": "Continue",
         "connect": {
-          "titleAccount": "Sign in to connect {{email}}",
-          "title": "Sign in to connect",
-          "onComputer": "Sign in to Google in Synapse Lab on your computer.",
-          "signIn": "Sign in to Google"
+          "signIn": "Sign in to Google",
+          "inOrca": "In Synapse Lab on your computer",
+          "whichAccount": "Which account should {{bot}} use?",
+          "signedInAs": "You signed in as {{email}}.",
+          "orOnComputer": "To use {{email}}, sign in on your computer.",
+          "finish": "Sign in to finish"
         },
-        "movedDown": "Continued further down.",
         "connected": {
-          "heading": "Google connected",
-          "canUse": "{{bot}} can use {{services}}."
+          "heading": "Google connected"
         },
         "copied": "Copied. Send it to your Google admin.",
         "action": {
-          "onComputer": "For “{{action}}”, use Synapse Lab on your computer.",
           "makeNewKey": "Make a new key",
           "importKey": "Import a key file",
           "allow": "Allow {{services}}",
@@ -4971,14 +5025,12 @@
           "copyForAdmin": "Copy for your admin",
           "checkAgain": "Check again",
           "continue": "Continue",
-          "startOver": "Start over"
+          "startOver": "Start over",
+          "orOnComputer": "{{action}} in Synapse Lab on your computer"
         },
         "otherAccount": "Switch account",
         "letMe": "Let me do this one",
         "step": {
-          "headingCount": "Your turn · {{n}} of {{total}}",
-          "watching": "Watching the page",
-          "onComputer": "Do this in Google Cloud on your computer.",
           "account": "Sign in to Google",
           "project": "Create a project",
           "apis": "Turn on {{services}}",
@@ -4989,14 +5041,11 @@
           "connect": "Connect and check"
         },
         "done": "Done",
-        "takeOver": "Take over from here",
         "choice": {
           "gmail": "Gmail",
           "calendar": "Calendar",
           "files": "Drive, Docs and Sheets",
-          "gmailDescription": "Search and read mail, write drafts, send when you say so",
-          "calendarDescription": "See, create and move events",
-          "filesDescription": "Find, read and edit files"
+          "drive": "Drive"
         },
         "notes": {
           "project": {
@@ -5006,15 +5055,6 @@
           "apis": {
             "project": "Check the project at the top is the one you just made.",
             "enable": "Click <b>Next</b>, then <b>Enable</b>."
-          },
-          "branding": {
-            "start": "Click <b>Get started</b>.",
-            "name": "App name <b>Synapse Lab</b>, and your email as the support email.",
-            "external": "Audience: <b>External</b>.",
-            "internal": "Audience: <b>Internal</b>.",
-            "either": "Audience: <b>External</b> for a Gmail account, <b>Internal</b> for a work account.",
-            "contact": "Your email as the contact email.",
-            "agree": "Tick <b>I agree to the Google API Services: User Data Policy</b>, then <b>Create</b>."
           },
           "links": {
             "domain": "Under <b>App domain</b>, paste the home page and privacy policy links.",
@@ -5029,12 +5069,20 @@
             "type": "Application type: <b>Desktop app</b>, then <b>Create</b>.",
             "agent": "If you see <b>Use this client for an AI-powered agent</b>, tick it.",
             "download": "Click <b>Download JSON</b>. Synapse Lab saves the key."
+          },
+          "branding": {
+            "begin": "Click <b>Get started</b>",
+            "app": "App name <b>Synapse Lab</b>",
+            "emails": "Your own email for <b>support</b> and <b>contact</b>",
+            "isExternal": "Audience <b>External</b>",
+            "isInternal": "Audience <b>Internal</b>",
+            "isEither": "Audience <b>External</b> for Gmail, <b>Internal</b> for work",
+            "accept": "Tick <b>I agree</b>, then <b>Create</b>"
           }
         },
         "blocker": {
           "stoppedWhy": "Setup stopped: {{reason}}",
           "stopped": "Setup stopped.",
-          "paused": "The setup paused at {{step}}. Everything so far is saved.",
           "yourTurn": "Your turn: {{step}}.",
           "noKey": "Synapse Lab needs the app’s key first.",
           "keyGone": "This app’s key no longer works: it was removed in Google Cloud.",
@@ -5044,10 +5092,33 @@
           "needsPermission": "Almost there: allow {{services}}. Google shows a box for each one; tick them all.",
           "apiOff": "{{services}} is turned off in Google Cloud.",
           "adminBlocked": "Your company’s Google admin blocked {{services}}.",
-          "checkFailed": "Synapse Lab couldn’t check {{services}}."
+          "checkFailed": "Synapse Lab couldn’t check {{services}}.",
+          "pausedHere": "Paused here. Everything so far is saved."
         },
-        "ownerStep": "Step {{step}} of 3",
-        "adminRequest": "Please mark this Google app as Trusted in the Admin console (Security › API controls › Manage third-party app access): {{clientId}}"
+        "adminRequest": "Please mark this Google app as Trusted in the Admin console (Security › API controls › Manage third-party app access): {{clientId}}",
+        "fallbackTitle": "Google setup",
+        "endedCapsule": "Google setup ended",
+        "changeServices": "Change what {{bot}} can use",
+        "changeAccount": "Use another Google account",
+        "connectTitle": "Connect Google",
+        "connectHow": "{{bot}} sets it up for you in Google Cloud.",
+        "dontSetUp": "Don’t set up Google",
+        "account": {
+          "which": "Which Google account?"
+        },
+        "services": {
+          "canUse": "What can {{bot}} use?",
+          "changesToo": "It can read and change what you pick.",
+          "findsNames": "It also looks up names in your contacts."
+        },
+        "keepChatting": "You can keep chatting.",
+        "paused": "Google setup is paused",
+        "savedSoFar": "Everything so far is saved.",
+        "letBot": "Let {{bot}} do it",
+        "capsule": {
+          "stopped": "Google setup stopped"
+        },
+        "stopSetup": "Stop setup"
       },
       "importDone": {
         "heading": "Import finished",
@@ -5142,7 +5213,25 @@
         "sampleNote": "Starts a real run",
         "send": "Send",
         "copiedReceipt": "✓ URL copied"
-      }
+      },
+      "tool": {
+        "needsSignIn": "{{tool}} needs sign-in",
+        "signInAgain": "Sign in to {{tool}} again",
+        "finishInBrowser": "Finish signing in to {{tool}}",
+        "finishing": "Finishing {{tool}} sign-in…",
+        "cantReach": "Can’t reach {{tool}}",
+        "unsupported": "{{tool}} isn’t supported yet",
+        "updateNeeded": "{{tool}} needs a newer Synapse Lab"
+      },
+      "step": {
+        "asks": "Waiting for you",
+        "done": "Done",
+        "current": "In progress",
+        "stopped": "Paused",
+        "failed": "Failed",
+        "todo": "Not started"
+      },
+      "finishOnComputer": "Finish it in Synapse Lab on your computer"
     },
     "eventRow": {
       "running": "Running",
@@ -5199,7 +5288,10 @@
     },
     "tidyUpOff": {
       "turnedOff_one": "Tidy-up turned off: the last {{count}} tidy-up failed. {{error}}",
-      "turnedOff_other": "Tidy-up turned off: the last {{count}} tidy-ups failed. {{error}}"
+      "turnedOff_other": "Tidy-up turned off: the last {{count}} tidy-ups failed. {{error}}",
+      "title": "Tidy-up is off",
+      "meta_one": "The last tidy-up failed",
+      "meta_other": "The last {{count}} tidy-ups failed"
     },
     "attachmentPreview": {
       "tooLarge": "This file is too large to preview.",
@@ -5338,6 +5430,55 @@
       "waitingOnCommands_other": "Waiting on {{count}} commands",
       "waitingOnTasks_one": "Waiting on {{count}} background task",
       "waitingOnTasks_other": "Waiting on {{count}} background tasks"
+    },
+    "botNotice": {
+      "settings": "Settings"
+    },
+    "automation": {
+      "waitingUntil": "Waiting until {{time}}",
+      "updated": "Updated",
+      "created": "Created",
+      "ran": "Ran"
+    },
+    "botContext": {
+      "soulUpdated": "Soul updated",
+      "bothUpdated": "Soul and memory updated",
+      "memoryUpdated": "Memory updated"
+    },
+    "sessionDivider": {
+      "newAgentSession": "New {{agent}} session",
+      "newSession": "New agent session",
+      "historyNotCarried": "Earlier messages weren’t carried over",
+      "earlierMessages": "Earlier messages",
+      "notCarriedOver": "Not carried over",
+      "carriedOver": "Carried over"
+    },
+    "card": {
+      "savedForLater": "{{what}} saved for later",
+      "moreOptions": "More options",
+      "notNow": "Not now"
+    },
+    "question": {
+      "fromChat": "From {{chat}}",
+      "saved": "Question saved in Items",
+      "answer": "Answer",
+      "notSent": "Couldn’t send your answer. Try again.",
+      "movedOn": "This question was already answered.",
+      "typeAnswer": "Type your answer",
+      "answering": "Answering “{{question}}”",
+      "stopAnswering": "Stop answering",
+      "ownWords": "Answer in your own words",
+      "readMore": "Tap to read more",
+      "wordsOnly": "An answer here is words only. Close this to send files to the chat.",
+      "noLongerOpen": "This no longer needs an answer. Close this to go back to the chat.",
+      "openInItems": "Open in Items"
+    },
+    "turnEffects": {
+      "automationUpdated": "{{name}} updated",
+      "automationCreated": "{{name}} created",
+      "remembered_one": "{{count}} thing remembered",
+      "remembered_other": "{{count}} things remembered",
+      "title": "What changed"
     }
   },
   "sourceControl": {
@@ -5984,14 +6125,13 @@
       "allStates": "All"
     },
     "taskViewOptions": {
-      "noGitHubTasks": "No GitHub tasks",
-      "noGitLabTasks": "No GitLab tasks",
       "noLinearTasks": "No Linear tasks",
-      "noJiraTasks": "No Jira tasks",
-      "assignedSubtitle": "Unresolved issues assigned to you",
-      "reportedSubtitle": "Unresolved issues you reported",
-      "allSubtitle": "Unresolved issues across the selected sites",
-      "doneSubtitle": "Your recently resolved issues"
+      "noClosedIssues": "No closed issues",
+      "noClosedPullRequests": "No closed pull requests",
+      "noMergedPullRequests": "No merged pull requests",
+      "noOpenIssues": "No open issues",
+      "noOpenPullRequests": "No open pull requests",
+      "nothingForYou": "Nothing assigned to you"
     },
     "tasksCreateDrawers": {
       "repository": "Repository",
@@ -6009,7 +6149,8 @@
       "newIssue": "New issue",
       "create": "Create",
       "fileInRow": "File in",
-      "connectLinear": "Connect Linear"
+      "connectLinear": "Connect Linear",
+      "source": "Create in"
     },
     "filterPickers": {
       "switchWorkspaceFailed": "Failed to switch workspace",
@@ -6102,7 +6243,8 @@
       "updateGitLabItemFailed": "Failed to update GitLab item",
       "updateLinearIssueFailed": "Failed to update Linear issue",
       "updateReviewThreadFailed": "Failed to update review thread",
-      "updateViewedStateFailed": "Failed to update viewed state"
+      "updateViewedStateFailed": "Failed to update viewed state",
+      "openWorkspace": "Open workspace"
     },
     "itemDetailContent": {
       "description": "Description",
@@ -6160,24 +6302,13 @@
     },
     "listSurface": {
       "jiraStatusFailed": "Failed to read Jira status",
-      "connectLinearTitle": "Connect your Linear account",
-      "connectLinearMessage": "Browse and start work on your assigned Linear issues directly from Tasks.",
-      "connectLinearButton": "Connect Linear",
       "needsNewerOrca": "Tasks needs a newer version."
     },
     "options": {
-      "githubDescription": "Issues and pull requests",
-      "gitlabDescription": "Issues and merge requests",
-      "linearDescription": "Assigned and team issues",
-      "jiraDescription": "Assigned and reported issues",
       "openState": "Open",
-      "gitlabOpenDescription": "Open issues and merge requests",
       "mergedState": "Merged",
-      "gitlabMergedDescription": "Merged merge requests",
       "closedState": "Closed",
-      "gitlabClosedDescription": "Closed issues and merge requests",
       "all": "All",
-      "gitlabAllDescription": "Any GitLab state",
       "linearAllDescription": "Open issues across connected workspaces",
       "myIssues": "My Issues",
       "linearAssignedDescription": "Issues assigned to you",
@@ -6185,10 +6316,6 @@
       "linearCreatedDescription": "Issues created by you",
       "completedState": "Completed",
       "linearCompletedDescription": "Recently completed issues",
-      "list": "List",
-      "listDescription": "Compact issue rows",
-      "board": "Board",
-      "boardDescription": "Grouped columns",
       "noGrouping": "No grouping",
       "status": "Status",
       "assignee": "Assignee",
@@ -6198,26 +6325,9 @@
       "identifier": "Identifier",
       "labels": "Labels",
       "issues": "Issues",
-      "githubIssuesDescription": "GitHub issues",
-      "githubPullRequestsDescription": "GitHub pull requests",
-      "projects": "Projects",
-      "githubProjectsDescription": "GitHub Projects views",
-      "githubOpenIssuesDescription": "Open GitHub issues",
-      "assignedToMe": "Assigned to me",
-      "githubAssignedIssuesDescription": "Open issues assigned to you",
-      "openPullRequestsDescription": "Open pull requests",
-      "mine": "Mine",
-      "myPullRequestsDescription": "Pull requests authored by you",
-      "needsReview": "Needs review",
-      "reviewRequestsDescription": "Review requests assigned to you",
-      "projectMergeRequests": "Project MRs",
-      "projectMergeRequestsDescription": "Merge requests and issues by repository",
-      "myTodos": "My Todos",
-      "myTodosDescription": "Pending GitLab todos",
-      "updatedSortDescription": "Newest activity first",
       "repository": "Repository",
-      "repositorySortDescription": "Group by repository, then newest activity",
-      "pullRequestsKind": "Pull requests"
+      "newest": "Newest",
+      "pullRequests": "Pull requests"
     },
     "projectComments": {
       "comments_one": "{{count}} comment",
@@ -6315,10 +6425,7 @@
       "issues": "Issues"
     },
     "screenChrome": {
-      "title": "Tasks",
-      "newGitHubIssue": "New GitHub issue",
-      "newLinearIssue": "New Linear issue",
-      "more": "More"
+      "title": "Tasks"
     },
     "workspaceCreateDrawer": {
       "repository": "Repository",
@@ -6362,6 +6469,7 @@
       "creating": "Creating...",
       "runSetupAndCreate": "Run setup and create",
       "skipSetupAndCreate": "Create without setup",
+      "loadApprovalsFailed": "Could not load current orca.yaml approvals.",
       "trustFailed": "Failed to trust setup script."
     },
     "sparsePresetDraft": {
@@ -6392,7 +6500,6 @@
       "selectTarget": "Select target",
       "allSites": "All sites",
       "allRepos": "All repos",
-      "updatedSort": "Updated",
       "viewOrder": "View order",
       "selectedFields": "{{selected}}/{{total}} fields",
       "fields": "Fields",
@@ -6406,18 +6513,13 @@
       "unsupportedLayout": "Unsupported layout on mobile"
     },
     "providerViewProjection": {
-      "default": "Default",
-      "openState": "Open",
       "allSites": "All sites",
-      "all": "All",
       "allWorkspaces": "All workspaces",
       "workspace": "Workspace",
       "allTeams": "All teams",
       "teams_one": "{{count}} team",
       "teams_other": "{{count}} teams",
-      "projects": "Projects",
       "pullRequests": "PRs",
-      "issues": "Issues",
       "chooseProject": "Choose project"
     },
     "workspaceCreateProjection": {
@@ -6460,7 +6562,6 @@
       "view": "View",
       "showOnRows": "Show on rows",
       "workspace": "Workspace",
-      "layout": "Layout",
       "groupBy": "Group by",
       "orderBy": "Order by",
       "title": "Filter & display",
@@ -6478,7 +6579,13 @@
       "gitlabInboxUnavailable": "Unavailable",
       "which": "Which",
       "show": "Show",
-      "whichAfterSearch": "Which (clear the search to change)"
+      "boards": "Boards",
+      "connect": "Connect a source",
+      "connectSources": "Connect {{sources}}",
+      "jiraSite": "Jira site",
+      "linearTeams": "Linear teams",
+      "linearWorkspace": "Linear workspace",
+      "sources": "Sources"
     },
     "itemComments": {
       "noComments": "No comments yet",
@@ -6517,11 +6624,14 @@
       "pullRequestsPlaceholder": "Search pull requests",
       "issuesPlaceholder": "Search issues",
       "sourcePlaceholder": "Search {{provider}}",
-      "filter": "Filter"
+      "filter": "Filter",
+      "yourTasksPlaceholder": "Search your tasks"
     },
     "row": {
       "draft": "Draft",
-      "approved": "Approved"
+      "approved": "Approved",
+      "needsYou": "Needs you",
+      "workingIn": "Working in {{project}}"
     },
     "providerItemList": {
       "results": "Results",
@@ -6530,7 +6640,10 @@
       "yourPullRequests": "Your pull requests",
       "needsYourReview": "Needs your review",
       "openIssues": "Open issues",
-      "todos": "To-dos"
+      "closedIssues": "Closed issues",
+      "closedPullRequests": "Closed pull requests",
+      "mergedPullRequests": "Merged pull requests",
+      "showMore": "Show more"
     },
     "itemDetailPage": {
       "checkPassed": "Passed",
@@ -6629,9 +6742,6 @@
       "reopenIssueTitle": "Reopen Issue",
       "reopenIssueConfirm": "Reopen Issue #{{number}}?"
     },
-    "jiraFilters": {
-      "reported": "Reported"
-    },
     "repositories": {
       "count_one": "{{count}} repository",
       "count_other": "{{count}} repositories",
@@ -6662,6 +6772,15 @@
         "okToMerge": "ok to merge",
         "memberAccessRequested": "member access requested"
       }
+    },
+    "boards": {
+      "githubProjects": "GitHub Projects"
+    },
+    "connectSource": {
+      "gitlabHint": "Install glab on your computer and sign in there."
+    },
+    "tabs": {
+      "forYou": "For you"
     }
   },
   "terminal": {
@@ -6826,7 +6945,8 @@
       "readFailed": "Couldn’t load",
       "usingChatDefault": "Using your chat default.",
       "tidyEveryDayLine": "Every day after {{time}}",
-      "tidyEveryWeekLine": "Every 7 days after {{time}}"
+      "tidyEveryWeekLine": "Every 7 days after {{time}}",
+      "backToChat": "Back to chat"
     },
     "saveFailed": "Couldn’t save",
     "sheet": {
@@ -7540,6 +7660,26 @@
           }
         }
       },
+      "ui-ux-design": {
+        "name": "UI/UX design",
+        "line": "Designs user flows and reviews screens against an approved project contract.",
+        "firstChat": "Share the project brief, platforms and existing screens to draft the first design contract.",
+        "watches": "Requirements, screen states and implementation screenshots",
+        "does": "Defines flows, mockups and design tokens, then reviews usability, accessibility and visual consistency.",
+        "reports": "To the initiating planner after design and each review",
+        "example1": "Drafted a list with separate empty and error states.",
+        "example2": "Requested a correction because the error screen lacked Retry."
+      },
+      "server-dev": {
+        "name": "Server development",
+        "line": "Builds, reviews, and operates Kotlin/Java Spring Boot servers and legacy Java systems (MyBatis/iBatis, eGovFrame), JPA/DB migrations, Docker/CI/CD, Terraform IaC, and incident triage.",
+        "firstChat": "Point it at a Kotlin/Java Spring Boot or legacy Java workspace or hand it a task. It covers planning, Spring/JPA/MyBatis implementation, testing, security review, Gradle/Maven/Ant fixes, Docker/CI/CD/Terraform plans, monitoring, and read-only incident triage—always asking for explicit one-time approval before production or destructive actions.",
+        "watches": "Spring Boot and legacy Java server workspaces, API/DB tasks, infra plans, incidents, and pull requests you hand it",
+        "does": "Implements Spring Boot APIs and JPA queries, maintains legacy MyBatis/iBatis code in its existing style, plans zero-downtime migrations, writes tests, fixes Gradle/Maven/Ant builds, authors Docker/CI/CD/Terraform plans, and runs read-only incident triage.",
+        "reports": "Here, after verification checks and before any approval-gated action",
+        "example1": "Flagged an N+1 query and missing object-level authorization check, with minimal fixes and regression tests.",
+        "example2": "Reported a terraform plan and zero-downtime expand-and-contract migration steps with rollback, waiting for approval before applying."
+      },
       "synapse-lab-dev": {
         "name": "Electron development",
         "line": "Plans, builds, proves, and reviews Synapse Lab features and fixes with Electron architecture and security guides.",
@@ -7665,6 +7805,8 @@
       "showMoreWorkers_other": "Show {{count}} more workers",
       "moreMatches_one": "{{count}} more match. Search for more of a name to narrow it.",
       "moreMatches_other": "{{count}} more matches. Search for more of a name to narrow it.",
+      "moreRuns_one": "{{count}} more run",
+      "moreRuns_other": "{{count}} more runs",
       "readFailedTitle": "Couldn’t load chats",
       "runningCount": "{{count}} running",
       "needsYouCount": "{{count}} needs you",
@@ -7705,8 +7847,6 @@
     "items": {
       "chat": {
         "opensInItems": "Opens in Items",
-        "moreItems": "+{{count}} more",
-        "commentOn": "On",
         "marked": "Marked {{items}} done",
         "canceled": "Canceled {{items}}",
         "added": "Added {{items}}",
@@ -7725,12 +7865,10 @@
         "youMoved": "You moved {{items}} to {{status}}",
         "youChanged": "You changed {{items}}",
         "changes": "{{from}} → {{to}} · {{count}} changes",
-        "chipLabel": "{{title}}, {{status}}",
         "addedAndMoved": "Added and moved {{items}} to {{status}}",
         "addedAndAsked": "Added and asked you about {{items}}",
         "addedAndDone": "Added and marked {{items}} done",
         "addedAndCanceled": "Added and canceled {{items}}",
-        "openChat": "Open {{chat}}",
         "byChat": {
           "moved": "{{chat}} moved {{items}} to {{status}}",
           "askedYou": "{{chat}} asked you about {{items}}",
@@ -7747,7 +7885,24 @@
         "forBotLead": "For",
         "forBot": "For {{name}}",
         "itemUpdate": "Item update",
-        "itemUpdateForBot": "Item update, for {{name}}"
+        "itemUpdateForBot": "Item update, for {{name}}",
+        "card": {
+          "itemsAdded_one": "{{count}} item added",
+          "itemsAdded_other": "{{count}} items added",
+          "itemsDone_one": "{{count}} item done",
+          "itemsDone_other": "{{count}} items done",
+          "itemsUpdated_one": "{{count}} item updated",
+          "itemsUpdated_other": "{{count}} items updated",
+          "byYou": "by you",
+          "byAnotherAgent": "by another agent",
+          "inChat": "in {{chat}}",
+          "newStatus": "New · {{status}}",
+          "forOwner": "for {{name}}",
+          "stateWith": "{{state}} · {{context}}",
+          "commented": "Commented · {{status}}",
+          "linkedTo": "Linked {{name}} · {{status}}",
+          "linked": "Linked · {{status}}"
+        }
       },
       "status": {
         "planned": "Planned",
@@ -7962,11 +8117,19 @@
         "heldImagesLimit": "Your answers go as one comment, which takes up to {{max}} photos. Remove some and try again.",
         "heldSkillsLimit": "Your answers go as one comment, which takes up to {{max}} skills. Remove some and try again.",
         "heldTextLimit": "Your answers go as one comment, which takes up to {{max}} characters. Shorten an answer and try again.",
-        "sending": "Sending…"
+        "sending": "Sending…",
+        "answeredCount": "{{count}} of {{total}} answered"
       },
       "readFailedClosedPage": "Couldn’t read more closed items.",
       "skillLimit": "Message not sent. Keep at most {{limit}} selected skill files and try again.",
-      "commentTextLimit": "A comment takes up to {{max}} characters. Shorten it and try again."
+      "commentTextLimit": "A comment takes up to {{max}} characters. Shorten it and try again.",
+      "commentWait": {
+        "working": "Working on this…",
+        "busy": "Finishing something else…",
+        "compacting": "Compacting the chat…",
+        "starting": "Starting up…",
+        "attention": "Waiting for you in the chat"
+      }
     },
     "needs": {
       "permission": "Permission needed",
@@ -8003,6 +8166,9 @@
       "confirmMaySkipApprovals": "May act without asking first",
       "confirmApproveOne": "{{person}} can approve its prompts",
       "confirmApproveMany": "They can approve its prompts",
+      "confirmApproveOwnerOnly": "Only you can approve its prompts",
+      "confirmApproveOnlyOne": "Only you and {{person}} can approve its prompts",
+      "confirmApproveOnlyInvited": "Only you and invited people can approve its prompts",
       "confirmGoogle": "Use your Google account",
       "confirmGitHub": "Comment and push on GitHub as you",
       "confirmLinear": "Update Linear issues as you",
@@ -8075,7 +8241,16 @@
       "controlBriefIfAdded": "Anyone you add can act as you here.",
       "controlBriefOnHost": "They can act as you on {{computer}}.",
       "controlBriefIfAddedOnHost": "Anyone you add can act as you on {{computer}}.",
-      "yourComputer": "your computer"
+      "yourComputer": "your computer",
+      "reachDiscord": "Post in Discord as {{name}}",
+      "reachTelegram": "Post in Telegram as {{name}}",
+      "reachLark": "Post in Feishu / Lark as {{name}}",
+      "titleManyGroups": "Give {{count}} groups access to {{name}}?",
+      "titleManyRoles": "Give {{count}} roles access to {{name}}?",
+      "titleMixed": "Give access to {{name}}?",
+      "confirmRoleScope": "Anyone with {{roles}} in {{server}} — including people added later — can ask {{name}}.",
+      "confirmGroupScopeOne": "Everyone in {{groups}} can ask by @mentioning {{name}} in that group, not in DMs.",
+      "confirmGroupScopeMany": "Everyone in {{groups}} can ask by @mentioning {{name}} in those groups, not in DMs."
     },
     "accessDecide": {
       "expired": "This request was already answered or has expired.",
@@ -8131,6 +8306,7 @@
         "android-verification-loop": "6-phase verification gate (build, lint/static, tests/Kover, security grep, diff review, adb acceptance).",
         "android-security-webview": "Transport/E2EE encryption, hardened WebView JS bridge, 11 Device APIs, MDM/MAM, secure keypad, and FCM push.",
         "android-java-legacy": "Legacy Android Java maintenance, Java-Kotlin interop, memory leak fixes, JUnit+Mockito tests, and Desugaring.",
+        "android-release-ops": "On-demand Google Play release readiness, version/signing checks, test track and staged rollout plans, release notes, crash/ANR triage, and halt-and-patch recovery.",
         "ios-planner": "4-step planning process, Search-First reuse, phased steps, testing strategy, and risk mitigations.",
         "ios-clean-architecture": "Clean Architecture layer boundaries, pure-Swift Domain, UseCases, Repositories, ObjC adapters, and Protocol DI.",
         "ios-swiftui-patterns": "Modern SwiftUI @Observable state, @Environment DI, NavigationStack, WKWebView/UIKit lifecycle, and VoiceOver a11y.",
@@ -8140,6 +8316,7 @@
         "xcode-build-resolver": "Surgical Xcode/SwiftPM build error resolution, Bridging Header/Sendable/SPM fixes, deployment target, and signing guardrails.",
         "ios-verification-loop": "6-phase verification gate (build, SwiftLint/format, tests/coverage, security grep, diff review, simctl acceptance).",
         "ios-security-webview": "Transport/E2EE encryption, hardened WKWebView JS bridge, 11 Device APIs, MDM/MAM, secure keypad, and APNs push.",
+        "ios-release-ops": "On-demand App Store release readiness, version/build/signing checks, TestFlight and 7-day phased release plans, release notes, crash/hang triage, and pause-and-patch recovery.",
         "mobile-web-planner": "4-step planning process, Search-First reuse, [MWB] contract intake, WebView bridge alignment, and Red Flags.",
         "mobile-web-patterns": "ECC frontend patterns: component composition, separated server/client/URL/form state, SWR, and AbortController.",
         "mobile-web-design-a11y": "Anti-template UI quality, 100dvh/safe-area ergonomics, >=44px touch targets, WCAG 2.2 AA, and 400% zoom reflow.",
@@ -8149,6 +8326,17 @@
         "mobile-web-verification-loop": "6-phase verification gate (build/bundle budget, typecheck/lint, unit/E2E, security/bridge diff, Vitals/a11y, acceptance).",
         "mobile-web-webview-bridge": "Unified JS bridge client for Android/iOS (11 Device APIs), origin checks, browser fallback, and cross-CoBot sync.",
         "mobile-web-performance-pwa": "Core Web Vitals targets, bundle budgets, image/font loading, compositor-only motion, and safe PWA caching.",
+        "mobile-web-deploy-ops": "On-demand deploy readiness, deploy/rollback plans, CI/CD review, baseline post-deploy checks, and read-only incident triage.",
+        "design-harness": "Share a versioned design contract and review screen states across platforms.",
+        "server-planner": "Plan Spring Boot server tasks, API/DB contracts, rollout steps, and risks before editing code.",
+        "server-spring-patterns": "Kotlin/Java Spring Boot layering, REST API design, error handling, validation, and transactions.",
+        "server-db-jpa": "JPA query performance (N+1, indexing), transaction hygiene, and zero-downtime DB migrations.",
+        "server-tdd-testing": "Unit, slice, and integration tests for Spring Boot using JUnit 5, MockK/Mockito, and Testcontainers.",
+        "server-code-review-security": "Severity-ranked Spring code review for auth/authz, injection, secrets, JPA/MyBatis, and concurrency.",
+        "server-build-resolver": "Minimal-change fixes for Gradle, Maven, or Ant builds, Kotlin/Java compilation, dependency, and static-analysis errors.",
+        "server-deploy-infra": "Docker, CI/CD, and Terraform/IaC authoring with mandatory plan-only review before owner approval.",
+        "server-ops-monitoring": "Metrics, structured logs, alerts, and read-only incident triage separating facts from hypotheses.",
+        "server-verification-loop": "Final verification gate for server build, tests, static analysis, security, and SKIPPED reporting.",
         "product-lens": "Validate the why before building: product diagnostic (PRODUCT-BRIEF.md), user journey audit, and ICE prioritization.",
         "prd-authoring": "4-phase gated PRD workflow (FRAME -> GROUND -> DECIDE -> GENERATE) with a 3-platform parity matrix (Android, iOS, Mobile Web).",
         "product-capability": "Translate PRD intent into a 3-platform Capability Contract locking shared WebView bridge, API, deep-link, and policy constraints.",
@@ -8160,7 +8348,9 @@
         "electron-testing-proof": "Proof by running, committed tests only as an exception, and hidden background UI checks.",
         "electron-build-resolver": "Minimal-change build and typecheck fixes, stopping when the same error survives 3 attempts.",
         "electron-code-review": "Severity-ranked review of correctness, TypeScript, React, Electron boundaries, and repository rules.",
-        "electron-verification-loop": "The repository gate plus diff, execution proof, security, and environment checks; unchecked means unverified."
+        "electron-verification-loop": "The repository gate plus diff, execution proof, security, and environment checks; unchecked means unverified.",
+        "server-legacy-systems": "Safe changes to legacy Java servers: old JDK/Spring XML, eGovFrame, Struts/JSP, external WAS, Oracle, Maven/Ant, EUC-KR, and phased modernization.",
+        "server-mybatis": "MyBatis/iBatis mapper XML, dynamic SQL safety, result maps, procedures, batch writes, transactions, and version compatibility."
       },
       "androidPlanner": "android-planner",
       "androidCleanArchitecture": "android-clean-architecture",
@@ -8172,6 +8362,7 @@
       "androidVerificationLoop": "android-verification-loop",
       "androidSecurityWebview": "android-security-webview",
       "androidJavaLegacy": "android-java-legacy",
+      "androidReleaseOps": "android-release-ops",
       "iosPlanner": "ios-planner",
       "iosCleanArchitecture": "ios-clean-architecture",
       "iosSwiftuiPatterns": "ios-swiftui-patterns",
@@ -8181,6 +8372,7 @@
       "xcodeBuildResolver": "xcode-build-resolver",
       "iosVerificationLoop": "ios-verification-loop",
       "iosSecurityWebview": "ios-security-webview",
+      "iosReleaseOps": "ios-release-ops",
       "mobileWebPlanner": "mobile-web-planner",
       "mobileWebPatterns": "mobile-web-patterns",
       "mobileWebDesignA11y": "mobile-web-design-a11y",
@@ -8190,6 +8382,17 @@
       "mobileWebVerificationLoop": "mobile-web-verification-loop",
       "mobileWebWebviewBridge": "mobile-web-webview-bridge",
       "mobileWebPerformancePwa": "mobile-web-performance-pwa",
+      "mobileWebDeployOps": "mobile-web-deploy-ops",
+      "designHarness": "design-harness",
+      "serverPlanner": "server-planner",
+      "serverSpringPatterns": "server-spring-patterns",
+      "serverDbJpa": "server-db-jpa",
+      "serverTddTesting": "server-tdd-testing",
+      "serverCodeReviewSecurity": "server-code-review-security",
+      "serverBuildResolver": "server-build-resolver",
+      "serverDeployInfra": "server-deploy-infra",
+      "serverOpsMonitoring": "server-ops-monitoring",
+      "serverVerificationLoop": "server-verification-loop",
       "productLens": "product-lens",
       "prdAuthoring": "prd-authoring",
       "productCapability": "product-capability",
@@ -8201,7 +8404,9 @@
       "electronTestingProof": "electron-testing-proof",
       "electronBuildResolver": "electron-build-resolver",
       "electronCodeReview": "electron-code-review",
-      "electronVerificationLoop": "electron-verification-loop"
+      "electronVerificationLoop": "electron-verification-loop",
+      "serverLegacySystems": "server-legacy-systems",
+      "serverMybatis": "server-mybatis"
     },
     "waits": {
       "cancel": "Cancel",
@@ -8369,8 +8574,6 @@
       "startAgent": "Start {{agent}}",
       "stepReply": "First message",
       "retryFailed": "Could not try again. Try in a moment.",
-      "subtitle": "Your new CoBot · runs your {{agent}}",
-      "setup": "Setup",
       "failed": "Couldn’t finish setting up",
       "tryAgain": "Try again",
       "reading": "Getting to know your setup…",
@@ -8399,7 +8602,9 @@
       "toolsDone": "Looked at your MCP servers",
       "toolsNone": "No MCP servers yet",
       "toolsOne": "1 MCP server: {{names}}",
-      "toolsMany": "{{count}} MCP servers: {{names}}"
+      "toolsMany": "{{count}} MCP servers: {{names}}",
+      "settingUp": "Setting up {{name}}",
+      "fewMoments": "This takes a few moments."
     },
     "accessRequest": {
       "review": "Review"
@@ -8641,7 +8846,8 @@
         "unknownBot": "Synapse Lab Cloud has not seen this CoBot yet. Try again in a minute.",
         "wrongWorkspace": "This CoBot’s Slack app is in another workspace. Remove it from Slack first.",
         "notInstalled": "Add this CoBot to Slack first.",
-        "unreachable": "Orca Cloud could not be reached. Check your connection and try again."
+        "unreachable": "Orca Cloud could not be reached. Check your connection and try again.",
+        "orcaLimit": "Synapse Lab can’t add more CoBots to this Slack workspace right now. You can still connect only this one."
       },
       "setup": {
         "checking": "Checking Slack…",
@@ -8656,7 +8862,7 @@
         "readyTitle": "Your Slack app is ready",
         "prepare": "Continue to set up this CoBot’s Slack app, then approve it in Slack.",
         "continue": "Continue setup",
-        "readyDetail": "Approve it in Slack to finish. If your workspace needs an admin to approve new apps, {{name}} joins once they do.",
+        "readyDetail": "Approve it in Slack to finish. Slack may ask an admin to approve {{name}} first. Once they do, come back here and approve it again.",
         "approve": "Approve in Slack",
         "waiting": "Waiting for Slack…",
         "newLink": "Get a new link",
@@ -8723,6 +8929,14 @@
         "whyNeeded": "Synapse Lab has no working Slack token for this workspace.",
         "continue": "Continue",
         "stopped": "Slack stopped accepting the token {{host}} uses."
+      },
+      "orca": {
+        "adding": "Adding {{name}} to Slack…",
+        "ownApproval": "Slack wants {{name}} approved separately.",
+        "only": "Connect only {{name}}",
+        "already": "{{workspace}} already has Synapse Lab in Slack. Press Allow there to add {{name}}.",
+        "waitingDetail": "Finish in Slack. If an admin has to approve Synapse Lab, come back here once they do.",
+        "continue": "Continue in Slack"
       }
     },
     "cloudSignIn": {
@@ -8823,7 +9037,8 @@
       "backShort": "Back",
       "addGitHubAccess": "Add repositories or organizations",
       "addBack": "Add back",
-      "addBackNamed": "Add {{name}} back"
+      "addBackNamed": "Add {{name}} back",
+      "manageOn": "Manage on {{host}}"
     },
     "connector": {
       "titleSeparator": " · ",
@@ -9123,7 +9338,9 @@
       "needsSlack": "Add {{name}} to Slack first to pick people from your workspace.",
       "noMatchDetail": "Members, guests and people from other organizations in {{workspace}}’s Slack can be added. Anyone else gets a private note to ask you.",
       "add": "Add",
-      "allAdded": "They can already ask"
+      "allAdded": "They can already ask",
+      "needsUpdate": "To add people from {{services}}",
+      "noneYet": "No one else to add yet"
     },
     "linear": {
       "whoCanAsk": {
@@ -9427,16 +9644,20 @@
       "groupAttachFailed": "Couldn't attach the files. Try sending again in a moment.",
       "groupMentionAmbiguous": "Correct the ambiguous CoBot mention before sending.",
       "groupMentionUnavailable": "Correct the unavailable or ambiguous CoBot mention before sending.",
-      "groupReplierNotMember": "Choose a current room member in Room replies.",
+      "groupReplierNotMember": "Choose a room member under Replies: first.",
       "groupMailNeverStarted": "This mail never started a turn.",
+      "groupRemoteCompact": "{{name}} runs on {{host}}, so it can't be compacted from here.",
       "groupRemoteUnreachable": "Couldn't reach {{host}}. {{detail}}",
       "groupRemoteUnreachableRetry": "Couldn't reach {{host}}. {{detail}} Post again to retry.",
       "composioKeyCantCreateSessions": "This Composio key can’t create sessions. It needs {{permission}}.",
       "composioKeyNeedsPermission": "This Composio key is missing a permission. It needs {{permission}}.",
-      "composioKeyMissingPermission": "This Composio key is missing a permission Synapse Lab needs."
+      "composioKeyMissingPermission": "This Composio key is missing a permission Synapse Lab needs.",
+      "toolKeyringUnavailable": "The system keyring is unavailable, so environment variables and header values can’t be saved here. Make the keyring available and try again."
     },
     "usageLimit": {
       "continuesAt": "Continues at {{time}}",
+      "reachedTitle": "Usage limit reached",
+      "resetsDetail": "Resets {{time}}",
       "continues": "Continues {{time}}",
       "hitLimit": "Hit limit · resets {{time}}"
     },
@@ -9459,7 +9680,33 @@
     "memoryHistory": {
       "tidyUp": "Tidy-up"
     },
-    "newAgentChatUnavailable": "Unavailable"
+    "newAgentChatUnavailable": "Unavailable",
+    "discord": {
+      "whoCanAsk": {
+        "emptyHint": "Ask them to mention @Orca in {{server}} first.",
+        "search": "Search roles or people",
+        "rolesHeading": "Discord roles",
+        "peopleIn": "Seen in {{server}}",
+        "noMatch": "No role or person matching “{{query}}”"
+      }
+    },
+    "telegram": {
+      "whoCanAsk": {
+        "emptyHint": "Ask them to message {{handle}} first.",
+        "search": "Search people in Telegram",
+        "heading": "People in Telegram",
+        "noMatch": "No person matching “{{query}}”"
+      }
+    },
+    "lark": {
+      "whoCanAsk": {
+        "emptyHint": "Add {{name}} to a {{service}} group, or ask them to message it first.",
+        "searchInWithGroups": "Search groups or people in {{org}}",
+        "groupsHeading": "{{service}} groups",
+        "peopleIn": "People in {{org}}",
+        "noMatchWithGroups": "No group or person matching “{{query}}”"
+      }
+    }
   },
   "mobileWebShell": {
     "terminalDirectionPad": {
@@ -9698,7 +9945,16 @@
       "agentCommandMissing": "Automation agent did not start; this host could not run its command ({{missingCommandLine}}).",
       "agentNoResultWithin6h": "{{agent}} did not report a result within 6 hours. Open the chat before running again.",
       "agentUnconfirmedAfterRestart": "{{agent}} could not confirm this run after Synapse Lab restarted. Open its workspace before running again.",
-      "agentStoppedReporting": "{{agent}} stopped reporting this run's result. Open the chat before running again."
+      "agentStoppedReporting": "{{agent}} stopped reporting this run's result. Open the chat before running again.",
+      "blocked": {
+        "trustWorkspace": "The agent is waiting for you to trust this folder.",
+        "update": "The agent is waiting for you to answer an update prompt.",
+        "folder": "The agent is asking which folder to work in.",
+        "model": "The agent is asking you to choose a model.",
+        "approval": "The agent is waiting for you to approve an action.",
+        "signIn": "The agent is waiting for you to sign in.",
+        "prompt": "The agent stopped at a prompt that needs your answer."
+      }
     },
     "botTarget": {
       "fieldLabel": "CoBot or project",
@@ -9856,6 +10112,11 @@
                 "message": "Run cursor-agent login in a terminal on the computer running Synapse Lab, then retry usage."
               }
             },
+            "copilot": {
+              "cached": {
+                "label": "Cached usage"
+              }
+            },
             "usage": {
               "noSubscription": {
                 "label": "No subscription"
@@ -9875,6 +10136,12 @@
             "deepseek": {
               "expired": {
                 "apiKey": "DeepSeek API key was rejected. Replace it in Settings."
+              }
+            },
+            "mistralVibe": {
+              "refresh": {
+                "label": "Run Vibe to refresh",
+                "message": "Run vibe in a terminal on the computer running Synapse Lab and wait for it to start, then retry usage."
               }
             }
           },
@@ -9973,6 +10240,11 @@
           "copilotNoWslSignIn": "No GitHub Copilot CLI sign-in found in WSL ({{distro}}) — run `copilot login` there.",
           "copilotUnexpectedUsageResponse": "Unexpected response from GitHub Copilot usage API.",
           "copilotCreditsNotReadYet": "Copilot CLI login found, but AI credits could not be read yet. Run a Copilot CLI command or sign in to the same account with `gh auth login`.",
+          "copilotCachedGhSignedOut": "Showing Copilot CLI's cached usage. Sign in with `gh auth login` to refresh.",
+          "copilotCachedGhMissing": "Showing Copilot CLI's cached usage. Install GitHub CLI and sign in to refresh.",
+          "copilotCachedGhMismatch": "Showing Copilot CLI's cached usage for @{{copilotLogin}}. GitHub CLI is signed in as @{{ghLogin}}.",
+          "copilotCachedRefreshFailed": "GitHub CLI could not refresh Copilot CLI's cached usage.",
+          "copilotCachedWslGhSetup": "Showing Copilot CLI's cached usage from WSL ({{distro}}). Sign in the Windows GitHub CLI as @{{login}} to refresh.",
           "grokRefreshCancelled": "Grok usage refresh was cancelled.",
           "grokCapabilityCheckFailed": "Grok CLI capability check failed",
           "grokUsageTimedOut": "Grok usage request timed out",
@@ -10084,7 +10356,7 @@
       "offlineSeenJustNow": "Offline · seen just now",
       "seenAgo": "Seen {{ago}} ago",
       "seenJustNow": "Seen just now",
-      "clear": "Clear",
+      "clearAll": "Clear all",
       "idle": "Idle",
       "results": "Results",
       "needYouCount_one": "{{count}} needs you",
@@ -10464,7 +10736,14 @@
     "filteredTitle": "No workspaces match these filters",
     "clearFilters": "Clear filters",
     "emptyBody": "Create a workspace and it shows up here.",
-    "search": "Search workspaces"
+    "search": "Search workspaces",
+    "simple": {
+      "children_one": "{{count}} child workspace",
+      "children_other": "{{count}} child workspaces",
+      "more": "{{count}} more",
+      "pullRequest": "Pull request {{state}}",
+      "showFewer": "Show fewer"
+    }
   },
   "crashReport": {
     "sent": "Crash report sent.",
@@ -10484,6 +10763,63 @@
       "screen": "Break this screen",
       "app": "Crash the app",
       "native": "Crash native code"
+    }
+  },
+  "account": {
+    "title": "Account",
+    "signIn": {
+      "title": "Sign in to Synapse Lab",
+      "apple": "Continue with Apple",
+      "google": "Continue with Google",
+      "github": "Continue with GitHub",
+      "email": "Continue with email",
+      "company": "Sign in with company SSO",
+      "companyRequired": "Your company only allows signing in with SSO.",
+      "unreachable": "Can’t reach Synapse Lab. Check your internet connection.",
+      "failed": "Couldn’t sign in. Please try again."
+    },
+    "delete": {
+      "confirmEmail": "Type your email to confirm",
+      "title": "Delete your Synapse Lab account?",
+      "message": "This permanently deletes {{email}} and its cloud data. Projects and files on your computers stay.",
+      "action": "Delete account",
+      "manualTitle": "We can’t delete this account automatically",
+      "manualMessage": "Email help@stably.ai and we’ll delete it.",
+      "unnamedTeam": "a team",
+      "ownerTitle": "You own {{name}}",
+      "ownerMessage": "Make someone else the owner and ask them to remove you, or delete the team.",
+      "memberTitle": "You’re in {{name}}",
+      "memberMessage": "Ask a team admin to remove you from the team, then delete your account.",
+      "startedTitle": "Deletion started, but hit a problem",
+      "startedMessage": "Email help@stably.ai if you need help.",
+      "unsureTitle": "Couldn’t confirm deletion",
+      "unsureMessage": "Email help@stably.ai before you try again.",
+      "failedTitle": "Couldn’t delete your account",
+      "failedMessage": "Nothing was changed. Try again, or email help@stably.ai.",
+      "failed": "Couldn’t delete your account. Nothing was changed. Try again, or email help@stably.ai."
+    },
+    "noComputer": {
+      "message": "Sign in there as {{email}} and it shows up here.",
+      "title": "Open Synapse Lab on\nyour computer",
+      "scan": "Scan QR code instead",
+      "waiting": "Waiting for your computer"
+    },
+    "signOut": {
+      "title": "Sign out of Synapse Lab?",
+      "message": "Computers you paired with a QR code stay on this phone.",
+      "action": "Sign out"
+    },
+    "signedInAs": "Signed in as",
+    "start": {
+      "scan": "Scan QR code",
+      "or": "or",
+      "title": "Your agents,\non your phone",
+      "message": "Scan the code in Synapse Lab on your computer, or sign in."
+    },
+    "workEmail": {
+      "placeholder": "Email",
+      "title": "Enter your work email",
+      "unknownCompany": "This email isn’t set up for company sign-in."
     }
   }
 }

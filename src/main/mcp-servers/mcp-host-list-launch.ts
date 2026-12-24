@@ -18,6 +18,7 @@ import {
   botToolsPath,
   isLaunchServerAuthenticated,
   readBotToolsSnapshot,
+  withSavedBotToolEnv,
   type BotToolsSnapshot
 } from '../bots/bot-tools-file'
 import type { BotToolEntry } from '../bots/bot-tool-entry-extras'
@@ -91,13 +92,19 @@ export async function mcpServersForLaunch(
   workspace: LaunchWorkspace,
   folder = mcpHostListFolder()
 ): Promise<McpLaunchServers> {
-  return launchServersIn(await launchEntries(agent, workspace, folder))
+  return launchServersIn(await launchEntries(agent, workspace, folder), folder)
 }
 
-function launchServersIn({ all, on }: LaunchEntries): McpLaunchServers {
+async function launchServersIn(
+  { all, on }: LaunchEntries,
+  folder: string
+): Promise<McpLaunchServers> {
   const names = new Set(on.map(({ server }) => server.name))
   const shared = [...sharedIds(all)].filter(([name]) => names.has(name))
-  return { servers: on.map(({ server }) => server), sharedProcesses: new Map(shared) }
+  return {
+    servers: await Promise.all(on.map(({ server }) => withSavedBotToolEnv(folder, server))),
+    sharedProcesses: new Map(shared)
+  }
 }
 
 /**
@@ -112,9 +119,9 @@ export async function mcpServersWithDigestsForLaunch(
   read: McpHostListRead = readBotToolsSnapshot
 ): Promise<McpLaunchServers & { digests: Record<string, string>; configFileMissing: boolean }> {
   const entries = await launchEntries(agent, workspace, folder, read)
-  const { servers, sharedProcesses } = launchServersIn(entries)
+  const { servers, sharedProcesses } = await launchServersIn(entries, folder)
   const digests = Object.fromEntries(
-    servers.map((server) => [
+    entries.on.map(({ server }) => [
       server.name,
       cachedDigestOf(server, entries.snapshot, sharedProcesses)
     ])
@@ -156,9 +163,7 @@ function digestOf(
       .update(JSON.stringify(server))
       // The snapshot's own read of the credential store, as the tools revision counts each credential.
       .update(
-        'url' in server && server.credential
-          ? JSON.stringify(snapshot.credentials.get(server.credential) ?? null)
-          : ''
+        server.credential ? JSON.stringify(snapshot.credentials.get(server.credential) ?? null) : ''
       )
       // Re-adding the same shared command changes the id in its relay URL.
       .update(sharedProcesses.get(server.name) ?? '')
@@ -176,7 +181,7 @@ export async function mcpServerForLaunch(
   const entry = (await launchEntries(agent, workspace, folder)).on.find(
     (candidate) => candidate.extras.id === id
   )
-  return entry?.server ?? null
+  return entry ? await withSavedBotToolEnv(folder, entry.server) : null
 }
 
 type LaunchEntries = { snapshot: BotToolsSnapshot; all: BotToolEntry[]; on: BotToolEntry[] }

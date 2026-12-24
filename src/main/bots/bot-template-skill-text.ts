@@ -12,6 +12,7 @@ import * as androidCleanArchitecture from './bot-template-skills/android-clean-a
 import * as androidComposePatterns from './bot-template-skills/android-compose-patterns'
 import * as androidJavaLegacy from './bot-template-skills/android-java-legacy'
 import * as androidPlanner from './bot-template-skills/android-planner'
+import * as androidReleaseOps from './bot-template-skills/android-release-ops'
 import * as androidSecurityWebview from './bot-template-skills/android-security-webview'
 import * as androidVerificationLoop from './bot-template-skills/android-verification-loop'
 import * as bugReproduction from './bot-template-skills/bug-reproduction'
@@ -22,6 +23,7 @@ import * as gradleBuildResolver from './bot-template-skills/gradle-build-resolve
 import * as incidentTimeline from './bot-template-skills/incident-timeline'
 import * as iosCleanArchitecture from './bot-template-skills/ios-clean-architecture'
 import * as iosPlanner from './bot-template-skills/ios-planner'
+import * as iosReleaseOps from './bot-template-skills/ios-release-ops'
 import * as iosSecurityWebview from './bot-template-skills/ios-security-webview'
 import * as iosSwiftuiPatterns from './bot-template-skills/ios-swiftui-patterns'
 import * as iosVerificationLoop from './bot-template-skills/ios-verification-loop'
@@ -31,6 +33,7 @@ import * as kotlinCoroutinesFlows from './bot-template-skills/kotlin-coroutines-
 import * as kotlinTddTesting from './bot-template-skills/kotlin-tdd-testing'
 import * as mobileWebBuildResolver from './bot-template-skills/mobile-web-build-resolver'
 import * as mobileWebCodeReview from './bot-template-skills/mobile-web-code-review'
+import * as mobileWebDeployOps from './bot-template-skills/mobile-web-deploy-ops'
 import * as mobileWebDesignA11y from './bot-template-skills/mobile-web-design-a11y'
 import * as mobileWebPatterns from './bot-template-skills/mobile-web-patterns'
 import * as mobileWebPerformancePwa from './bot-template-skills/mobile-web-performance-pwa'
@@ -38,6 +41,18 @@ import * as mobileWebPlanner from './bot-template-skills/mobile-web-planner'
 import * as mobileWebTddTesting from './bot-template-skills/mobile-web-tdd-testing'
 import * as mobileWebVerificationLoop from './bot-template-skills/mobile-web-verification-loop'
 import * as mobileWebWebviewBridge from './bot-template-skills/mobile-web-webview-bridge'
+import * as serverBuildResolver from './bot-template-skills/server-build-resolver'
+import * as serverCodeReviewSecurity from './bot-template-skills/server-code-review-security'
+import * as serverDbJpa from './bot-template-skills/server-db-jpa'
+import * as serverDeployInfra from './bot-template-skills/server-deploy-infra'
+import * as serverOpsMonitoring from './bot-template-skills/server-ops-monitoring'
+import * as designHarness from './bot-template-skills/design-harness'
+import * as serverLegacySystems from './bot-template-skills/server-legacy-systems'
+import * as serverMybatis from './bot-template-skills/server-mybatis'
+import * as serverPlanner from './bot-template-skills/server-planner'
+import * as serverSpringPatterns from './bot-template-skills/server-spring-patterns'
+import * as serverTddTesting from './bot-template-skills/server-tdd-testing'
+import * as serverVerificationLoop from './bot-template-skills/server-verification-loop'
 import * as prReviewChecklist from './bot-template-skills/pr-review-checklist'
 import * as prdAuthoring from './bot-template-skills/prd-authoring'
 import * as productCapability from './bot-template-skills/product-capability'
@@ -72,6 +87,7 @@ const BOT_TEMPLATE_SKILL_MODULES: Record<BotTemplateSkill, SkillModule> = {
   'android-verification-loop': androidVerificationLoop,
   'android-security-webview': androidSecurityWebview,
   'android-java-legacy': androidJavaLegacy,
+  'android-release-ops': androidReleaseOps,
   'bug-reproduction': bugReproduction,
   'ci-failure-triage': ciFailureTriage,
   'dependency-upgrade': dependencyUpgrade,
@@ -94,6 +110,7 @@ const BOT_TEMPLATE_SKILL_MODULES: Record<BotTemplateSkill, SkillModule> = {
   'xcode-build-resolver': xcodeBuildResolver,
   'ios-verification-loop': iosVerificationLoop,
   'ios-security-webview': iosSecurityWebview,
+  'ios-release-ops': iosReleaseOps,
   'mobile-web-planner': mobileWebPlanner,
   'mobile-web-patterns': mobileWebPatterns,
   'mobile-web-design-a11y': mobileWebDesignA11y,
@@ -103,6 +120,19 @@ const BOT_TEMPLATE_SKILL_MODULES: Record<BotTemplateSkill, SkillModule> = {
   'mobile-web-verification-loop': mobileWebVerificationLoop,
   'mobile-web-webview-bridge': mobileWebWebviewBridge,
   'mobile-web-performance-pwa': mobileWebPerformancePwa,
+  'mobile-web-deploy-ops': mobileWebDeployOps,
+  'design-harness': designHarness,
+  'server-planner': serverPlanner,
+  'server-legacy-systems': serverLegacySystems,
+  'server-spring-patterns': serverSpringPatterns,
+  'server-db-jpa': serverDbJpa,
+  'server-mybatis': serverMybatis,
+  'server-tdd-testing': serverTddTesting,
+  'server-code-review-security': serverCodeReviewSecurity,
+  'server-build-resolver': serverBuildResolver,
+  'server-deploy-infra': serverDeployInfra,
+  'server-ops-monitoring': serverOpsMonitoring,
+  'server-verification-loop': serverVerificationLoop,
   'electron-planner': electronPlanner,
   'electron-architecture': electronArchitecture,
   'electron-security': electronSecurity,

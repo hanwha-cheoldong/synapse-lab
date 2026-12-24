@@ -53,6 +53,8 @@ export const BOT_TEMPLATE_SKILL_LINES: Record<BotTemplateSkill, string> = {
     'Transport/E2EE encryption, hardened WebView JS bridge, 11 Device APIs, MDM/MAM, secure keypad, and FCM push.',
   'android-java-legacy':
     'Legacy Android Java maintenance, Java-Kotlin interop, memory leak fixes, JUnit+Mockito tests, and Desugaring.',
+  'android-release-ops':
+    'On-demand Google Play release readiness, version/signing checks, test track and staged rollout plans, release notes, crash/ANR triage, and halt-and-patch recovery.',
   'ios-planner':
     '4-step planning process, Search-First reuse, phased steps, testing strategy, and risk mitigations.',
   'ios-clean-architecture':
@@ -71,6 +73,8 @@ export const BOT_TEMPLATE_SKILL_LINES: Record<BotTemplateSkill, string> = {
     '6-phase verification gate (build, SwiftLint/format, tests/coverage, security grep, diff review, simctl acceptance).',
   'ios-security-webview':
     'Transport/E2EE encryption, hardened WKWebView JS bridge, 11 Device APIs, MDM/MAM, secure keypad, and APNs push.',
+  'ios-release-ops':
+    'On-demand App Store release readiness, version/build/signing checks, TestFlight and 7-day phased release plans, release notes, crash/hang triage, and pause-and-patch recovery.',
   'mobile-web-planner':
     '4-step planning process, Search-First reuse, [MWB] contract intake, WebView bridge alignment, and Red Flags.',
   'mobile-web-patterns':
@@ -89,6 +93,31 @@ export const BOT_TEMPLATE_SKILL_LINES: Record<BotTemplateSkill, string> = {
     'Unified JS bridge client for Android/iOS (11 Device APIs), origin checks, browser fallback, and cross-CoBot sync.',
   'mobile-web-performance-pwa':
     'Core Web Vitals targets, bundle budgets, image/font loading, compositor-only motion, and safe PWA caching.',
+  'mobile-web-deploy-ops':
+    'On-demand deploy readiness, deploy/rollback plans, CI/CD review, baseline post-deploy checks, and read-only incident triage.',
+  'design-harness': 'Share a versioned design contract and review screen states across platforms.',
+  'server-planner':
+    'Plan Spring Boot server tasks, API/DB contracts, rollout steps, and risks before editing code.',
+  'server-legacy-systems':
+    'Safe changes to legacy Java servers: old JDK/Spring XML, eGovFrame, Struts/JSP, external WAS, Oracle, Maven/Ant, EUC-KR, and phased modernization.',
+  'server-spring-patterns':
+    'Kotlin/Java Spring Boot layering, REST API design, error handling, validation, and transactions.',
+  'server-db-jpa':
+    'JPA query performance (N+1, indexing), transaction hygiene, and zero-downtime DB migrations.',
+  'server-mybatis':
+    'MyBatis/iBatis mapper XML, dynamic SQL safety, result maps, procedures, batch writes, transactions, and version compatibility.',
+  'server-tdd-testing':
+    'Unit, slice, and integration tests for Spring Boot using JUnit 5, MockK/Mockito, and Testcontainers.',
+  'server-code-review-security':
+    'Severity-ranked Spring code review for auth/authz, injection, secrets, JPA/MyBatis, and concurrency.',
+  'server-build-resolver':
+    'Minimal-change fixes for Gradle, Maven, or Ant builds, Kotlin/Java compilation, dependency, and static-analysis errors.',
+  'server-deploy-infra':
+    'Docker, CI/CD, and Terraform/IaC authoring with mandatory plan-only review before owner approval.',
+  'server-ops-monitoring':
+    'Metrics, structured logs, alerts, and read-only incident triage separating facts from hypotheses.',
+  'server-verification-loop':
+    'Final verification gate for server build, tests, static analysis, security, and SKIPPED reporting.',
   'electron-planner':
     'Reads repository rules and work-item contracts, reports feasibility questions first, and checks platform, remote, mobile, and folder workspace impact.',
   'electron-architecture':

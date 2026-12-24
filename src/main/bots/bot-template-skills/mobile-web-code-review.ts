@@ -1,6 +1,6 @@
 export const SKILL = `---
 name: mobile-web-code-review
-description: Use for every request to review a diff, change, or pull request in a web project. Severity-ranked Mobile Web review (CRITICAL/HIGH/MEDIUM/LOW) covering XSS/CSP/origin security, form rate limits, React/Vue render performance, WebView bridge parity, 100dvh/safe-area, Core Web Vitals, and accessibility.
+description: Use for every request to review a diff, change, or pull request in a web project. Severity-ranked Mobile Web review (CRITICAL/HIGH/MEDIUM/LOW) covering XSS/CSP/origin security, form rate limits, React/Vue render performance, WebView bridge parity, 100dvh/safe-area, mobile-to-desktop responsive layout, Core Web Vitals, and accessibility.
 ---
 
 # Mobile Web Code Review
@@ -27,6 +27,7 @@ Run the Framework Gate in \`mobile-web-patterns\`: read the guide for the projec
 - **Hook & Render Correctness** (React): Missing effect dependencies or cleanup, stale closures, effects used for derived state, \`key={index}\` on lists that reorder or change, and server-only data crossing into client components.
 - **Semantics & Keyboard**: Click handlers on non-interactive elements, inputs without labels, or color as the only error signal.
 - **Mobile Viewport & Layout Regressions**: Fixed \`100vh\` clipping under mobile keyboards/toolbars instead of \`100dvh\`/\`svh\`; missing \`env(safe-area-inset-*)\` on sticky bars; horizontal overflow at \`320px\`/\`375px\`.
+- **Desktop Layout & Input Defects** (screens where desktop applies): content or actions missing, cut off, or unusable at \`1024px\` and wider; actions available only on hover or swipe, or unreachable by keyboard; form input or an open dialog lost when crossing a breakpoint; layout chosen by User-Agent.
 - **Touch & Input Defects**: Interactive targets smaller than \`44x44px\`, missing \`font-size >= 16px\` on inputs (causing iOS zoom), or missing \`BRIDGE_UNAVAILABLE\` fallback when opened in a standalone mobile browser.
 - **Bridge Contract Drift**: Method names, request/response envelopes, or error codes diverging from the Capability Contract or \`mobile-web-webview-bridge/references/bridge-protocol.md\`.
 - **Error & Network Handling**: Unhandled promise rejections, missing \`AbortController\` cleanup, or missing error/retry states on flaky mobile networks.
@@ -35,6 +36,7 @@ Run the Framework Gate in \`mobile-web-patterns\`: read the guide for the projec
 - **Unnecessary Re-renders** (React): New object, array, or function props passed to memoized children, inline context values, over-broad store subscriptions, and components defined inside components. Use HIGH when it affects long lists or per-keystroke updates. See the framework guide.
 - **Core Web Vitals & Bundle Bloat**: Missing image \`width\`/\`height\` (CLS risk), eager-loading below-the-fold media, importing entire icon/utility libraries without tree-shaking, or animating layout properties (\`top\`/\`left\`/\`width\`) instead of \`transform\`/\`opacity\`.
 - **State & Fetching Anti-Patterns**: Duplicating server state in client stores, parent-child fetch waterfalls, or storing shareable filter/tab state only in local component state instead of URL params.
+- **Stretched Mobile Layout** (screens where desktop applies): no maximum content width, overlong text lines, or a phone layout simply widened on desktop; hover styles outside \`@media (hover: hover)\`; duplicate mobile and desktop markup.
 - **Accessibility Gaps**: Missing accessible names on icon buttons, broken focus traps in modals/sheets, or missing \`prefers-reduced-motion\` support.
 
 ### LOW (Nit / Polish)

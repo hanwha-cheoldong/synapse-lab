@@ -1,6 +1,7 @@
 import type { BotTemplate } from '../bot-templates'
 import { BOT_TEMPLATES_SYNAPSE_LAB_CODING } from './electron-coding'
 import { BOT_TEMPLATES_MOBILE_CODING } from './mobile-coding'
+import { BOT_TEMPLATES_SERVER_CODING } from './server-coding'
 
 const BOT_TEMPLATE_PRODUCT_PLANNING: BotTemplate = {
   id: 'product-planning',
@@ -25,15 +26,44 @@ const BOT_TEMPLATE_PRODUCT_PLANNING: BotTemplate = {
     }
   ],
   events: [],
-  skills: ['product-lens', 'prd-authoring', 'product-capability', 'work-breakdown'],
+  skills: [
+    'product-lens',
+    'prd-authoring',
+    'product-capability',
+    'work-breakdown',
+    'design-harness'
+  ],
   example: [
     'Drafted 3-platform PRD + WebView bridge contract for PIN Lock; sliced [AND], [IOS], and [MWB] work items with DoD.',
     'Synced 2 blocking bridge/UX decisions from Android, iOS, and Mobile Web feasibility reviews before coding started.'
   ]
 }
 
+const BOT_TEMPLATE_DESIGN: BotTemplate = {
+  id: 'ui-ux-design',
+  category: 'synapse-lab',
+  mascot: 'UXD',
+  name: 'UI/UX design',
+  line: 'Designs user flows and reviews screens against an approved project contract.',
+  firstChat:
+    'Share the project brief, platforms and existing screens to draft the first design contract.',
+  watches: 'Requirements, screen states and implementation screenshots',
+  does: 'Defines flows, mockups and design tokens, then reviews usability, accessibility and visual consistency.',
+  reports: 'To the initiating planner after design and each review',
+  connectors: [],
+  schedules: [],
+  events: [],
+  skills: ['design-harness'],
+  example: [
+    'Drafted a list with separate empty and error states.',
+    'Requested a correction because the error screen lacked Retry.'
+  ]
+}
+
 export const BOT_TEMPLATES_SYNAPSE_LAB: readonly BotTemplate[] = [
   BOT_TEMPLATE_PRODUCT_PLANNING,
+  BOT_TEMPLATE_DESIGN,
   ...BOT_TEMPLATES_MOBILE_CODING,
+  ...BOT_TEMPLATES_SERVER_CODING,
   ...BOT_TEMPLATES_SYNAPSE_LAB_CODING
 ]

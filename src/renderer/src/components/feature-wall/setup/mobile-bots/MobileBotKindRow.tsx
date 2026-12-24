@@ -15,13 +15,13 @@ import { useTranslate, type Translate } from '@/i18n/use-translate'
 import type { Bot } from '../../../../../../shared/bot-types'
 import { botTemplateWord } from '../../../../../../shared/bots/bot-template-text'
 import { botTemplate } from '../../../../../../shared/bots/bot-templates'
-import { findMobileBot, type MobileBotKind } from '../../../../../../shared/bots/mobile-bot-setup'
+import { findMobileBot, type SetupBotKind } from '../../../../../../shared/bots/mobile-bot-setup'
 import type { MobileBotUnavailable } from './mobile-bot-setup-draft'
 import type { MobileBotFailure, MobileBotOutcome } from './mobile-bot-setup-install'
 
 const NEW_BOT_VALUE = '__new__'
 
-function mobileBotKindName(kind: MobileBotKind, t: Translate): string {
+function mobileBotKindName(kind: SetupBotKind, t: Translate): string {
   const template = botTemplate(kind)
   return template ? botTemplateWord(template, 'name', t) : kind
 }
@@ -65,7 +65,7 @@ function failureText(failure: MobileBotFailure, t: Translate): string {
 }
 
 export type MobileBotKindRowProps = {
-  kind: MobileBotKind
+  kind: SetupBotKind
   checked: boolean
   /** The listed bots of the picked computer. */
   bots: readonly Bot[]

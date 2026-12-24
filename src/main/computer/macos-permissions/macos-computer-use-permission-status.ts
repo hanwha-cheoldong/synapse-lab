@@ -1,3 +1,4 @@
+import { join } from 'node:path'
 import { runProcess } from '@orca/process-host'
 import type {
   ComputerUsePermissionId,
@@ -5,8 +6,9 @@ import type {
   ComputerUsePermissionStatusResult
 } from '../../../shared/computer/computer-use-permissions-types'
 import {
-  resolveMacOSComputerUseAppPath,
-  resolveMacOSComputerUseExecutablePath
+  inspectMacOSComputerUseApp,
+  MACOS_COMPUTER_USE_MISSING_MESSAGE,
+  MACOS_COMPUTER_USE_STALE_MESSAGE
 } from '../macos-native/macos-native-provider-paths'
 import { RuntimeClientError } from '../runtime-client-error'
 
@@ -39,21 +41,21 @@ async function getComputerUsePermissionStatusAsync(
     }
   }
 
-  const helperAppPath = resolveMacOSComputerUseAppPath()
-  const executablePath = resolveMacOSComputerUseExecutablePath()
-  const unavailableReason = resolveComputerUseHelperUnavailableReason()
-  if (!helperAppPath || !executablePath || unavailableReason) {
+  const inspection = await inspectMacOSComputerUseApp()
+  const unavailableReason = unavailableReasonFromInspection(inspection)
+  if (inspection.state !== 'ready' || unavailableReason) {
     return createUnavailablePermissionStatus(
-      unavailableReason ?? 'Synapse Lab Computer Use.app was not found',
-      helperAppPath
+      unavailableReason ?? MACOS_COMPUTER_USE_MISSING_MESSAGE,
+      inspection.state === 'missing' ? inspection.appPath : inspection.appPath
     )
   }
 
+  const executablePath = join(inspection.appPath, 'Contents', 'MacOS', 'orca-computer-use-macos')
   const raw = await readPermissionStatusFromHelper(executablePath, onHelperSpawn)
 
   return {
     platform: process.platform,
-    helperAppPath,
+    helperAppPath: inspection.appPath,
     helperUnavailableReason: null,
     permissions: [
       { id: 'accessibility', status: raw.accessibility ?? 'not-granted' },
@@ -64,13 +66,20 @@ async function getComputerUsePermissionStatusAsync(
 }
 
 // Answers from the bundle layout alone, without launching the helper.
-export function resolveComputerUseHelperUnavailableReason(): string | null {
-  const helperAppPath = resolveMacOSComputerUseAppPath()
-  if (!helperAppPath) {
-    return 'Synapse Lab Computer Use.app was not found'
+export async function resolveComputerUseHelperUnavailableReason(): Promise<string | null> {
+  return unavailableReasonFromInspection(await inspectMacOSComputerUseApp())
+}
+
+function unavailableReasonFromInspection(
+  inspection: Awaited<ReturnType<typeof inspectMacOSComputerUseApp>>
+): string | null {
+  if (inspection.state === 'stale') {
+    return MACOS_COMPUTER_USE_STALE_MESSAGE
   }
-  if (!resolveMacOSComputerUseExecutablePath()) {
-    return `${helperAppPath}/Contents/MacOS/orca-computer-use-macos was not found`
+  if (inspection.state === 'missing') {
+    return inspection.appPath
+      ? `${inspection.appPath}/Contents/MacOS/orca-computer-use-macos was not found. For local development, run pnpm build:computer-macos and restart Synapse Lab from this worktree.`
+      : MACOS_COMPUTER_USE_MISSING_MESSAGE
   }
   return null
 }

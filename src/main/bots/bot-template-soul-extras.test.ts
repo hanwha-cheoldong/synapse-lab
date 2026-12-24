@@ -8,8 +8,19 @@ import { templateProposalSoul } from './bot-template-soul-extras'
 import { SKILL as WORK_BREAKDOWN_SKILL } from './bot-template-skills/work-breakdown'
 import { SKILL as PRD_AUTHORING_SKILL } from './bot-template-skills/prd-authoring'
 import { SKILL as PRODUCT_CAPABILITY_SKILL } from './bot-template-skills/product-capability'
+import { MOBILE_WEB_THIRD_PARTY_NOTICES } from './bot-template-skills/mobile-web-third-party-notices'
+import { SKILL as MOBILE_WEB_DESIGN_A11Y_SKILL } from './bot-template-skills/mobile-web-design-a11y'
+import { SKILL as MOBILE_WEB_PLANNER_SKILL } from './bot-template-skills/mobile-web-planner'
+import { SKILL as MOBILE_WEB_TDD_TESTING_SKILL } from './bot-template-skills/mobile-web-tdd-testing'
+import { SKILL as MOBILE_WEB_VERIFICATION_LOOP_SKILL } from './bot-template-skills/mobile-web-verification-loop'
 
-const DEV_TEMPLATE_IDS = ['synapse-lab-dev', 'android-dev', 'ios-dev', 'mobile-web-dev'] as const
+const DEV_TEMPLATE_IDS = [
+  'synapse-lab-dev',
+  'android-dev',
+  'ios-dev',
+  'mobile-web-dev',
+  'server-dev'
+] as const
 
 describe('token and quota rules delivery', () => {
   const RULE_PHRASES = [
@@ -146,6 +157,30 @@ describe('bot template owner-question relay rules', () => {
     expect(WORK_BREAKDOWN_SKILL).toContain('orca orchestration reply --id <msg>')
   })
 
+  it('prd-authoring and work-breakdown skills include R1-R4 planning checks', () => {
+    expect(PRD_AUTHORING_SKILL).toContain('## Size the Work First')
+    expect(PRD_AUTHORING_SKILL).toContain('one owner confirmation covers all phases')
+    expect(PRD_AUTHORING_SKILL).toContain(
+      'For **Project** and **Several projects** work, each phase is a single gate'
+    )
+    expect(PRD_AUTHORING_SKILL).toContain('For **Small** work, use one confirmation')
+    expect(PRD_AUTHORING_SKILL).toContain('Look before asking')
+    expect(PRD_AUTHORING_SKILL).toContain('Play it back')
+    expect(PRD_AUTHORING_SKILL).not.toContain(
+      'Restate the idea in one sentence and confirm alignment.'
+    )
+    expect(PRD_AUTHORING_SKILL).toContain('## Request Playback')
+    expect(PRD_AUTHORING_SKILL).toContain('## Approaches')
+    expect(PRD_AUTHORING_SKILL).toContain('| Option | What the user gets | Trade-offs |')
+    expect(PRD_AUTHORING_SKILL).toContain('Chosen: ... / Decided by: ... / Reason: ...')
+    expect(PRD_AUTHORING_SKILL).toContain('1. **R1 [Flow/Requirement]**')
+    expect(PRD_AUTHORING_SKILL).toContain('file paths, and function signatures with dev bots')
+    expect(WORK_BREAKDOWN_SKILL).toContain('## 3. Coverage Check')
+    expect(WORK_BREAKDOWN_SKILL).toContain('| Requirement | Work item | Acceptance criterion |')
+    expect(WORK_BREAKDOWN_SKILL).toContain('Checked — none')
+    expect(WORK_BREAKDOWN_SKILL).toContain('mark it `OPEN`')
+  })
+
   it('writes the updated SOUL.md to disk when creating a new bot home from a template', async () => {
     const root = await mkdtemp(join(tmpdir(), 'orca-bot-relay-home-'))
     const makeBot = (id: string, name: string): Bot => ({
@@ -210,5 +245,111 @@ describe('screen text language rules', () => {
     const soul = templateProposalSoul('Test Bot', { purpose: 'Test purpose' }, 'product-planning')
     expect(soul).toContain('put English and Korean support in its default acceptance criteria')
     expect(soul).toContain('screenshots showing the real screen in Korean and in English')
+  })
+})
+
+describe('template i18n soulDo/soulDont isolation', () => {
+  const MOBILE_WEB_DEPLOY_ONLY_PHRASES = [
+    'mobile-web-deploy-ops',
+    'CDN cache purges',
+    'CDN 캐시 삭제',
+    'no performance regression',
+    '성능 저하 없음'
+  ]
+  const ANDROID_RELEASE_ONLY_PHRASES = [
+    'android-release-ops',
+    'Play Store/test-track uploads',
+    'Play cannot downgrade installed users',
+    'Play 스토어·테스트 트랙 업로드',
+    'Google Play에서 이미 설치된 버전을'
+  ]
+  const IOS_RELEASE_ONLY_PHRASES = [
+    'ios-release-ops',
+    'App Store/TestFlight uploads',
+    'App Store cannot downgrade installed users',
+    'App Store·TestFlight 업로드',
+    '30일 이내 일시 중지'
+  ]
+
+  it.each(DEV_TEMPLATE_IDS)(
+    '%s keeps en.json and ko.json soul keys aligned and isolates deploy/release rules',
+    async (templateId) => {
+      const enTemplates = JSON.parse(
+        await readFile(join(process.cwd(), 'src/renderer/src/i18n/locales/en.json'), 'utf8')
+      ).bots.templates
+      const koTemplates = JSON.parse(
+        await readFile(join(process.cwd(), 'src/renderer/src/i18n/locales/ko.json'), 'utf8')
+      ).bots.templates
+      const mwbSoul =
+        templateProposalSoul('Test Bot', { purpose: 'Test purpose' }, 'mobile-web-dev') ?? ''
+      const andSoul =
+        templateProposalSoul('Test Bot', { purpose: 'Test purpose' }, 'android-dev') ?? ''
+      const iosSoul = templateProposalSoul('Test Bot', { purpose: 'Test purpose' }, 'ios-dev') ?? ''
+
+      for (const section of ['soulDo', 'soulDont'] as const) {
+        const enSection: Record<string, string> = enTemplates[templateId]?.[section] ?? {}
+        const koSection: Record<string, string> = koTemplates[templateId]?.[section] ?? {}
+        expect(Object.keys(koSection)).toEqual(Object.keys(enSection))
+
+        for (const [index, text] of Object.entries(enSection)) {
+          if (templateId === 'mobile-web-dev') {
+            expect(mwbSoul, `${templateId}.${section}.${index}`).toContain(text)
+          } else {
+            for (const phrase of MOBILE_WEB_DEPLOY_ONLY_PHRASES) {
+              expect(text, `en ${templateId}.${section}.${index}`).not.toContain(phrase)
+            }
+          }
+          if (templateId === 'android-dev') {
+            if (Number(index) >= 5) {
+              expect(andSoul, `${templateId}.${section}.${index}`).toContain(text)
+            }
+          } else {
+            for (const phrase of ANDROID_RELEASE_ONLY_PHRASES) {
+              expect(text, `en ${templateId}.${section}.${index}`).not.toContain(phrase)
+            }
+          }
+          if (templateId === 'ios-dev') {
+            if (Number(index) >= 5) {
+              expect(iosSoul, `${templateId}.${section}.${index}`).toContain(text)
+            }
+          } else {
+            for (const phrase of IOS_RELEASE_ONLY_PHRASES) {
+              expect(text, `en ${templateId}.${section}.${index}`).not.toContain(phrase)
+            }
+          }
+        }
+        for (const [index, text] of Object.entries(koSection)) {
+          if (templateId !== 'mobile-web-dev') {
+            for (const phrase of MOBILE_WEB_DEPLOY_ONLY_PHRASES) {
+              expect(text, `ko ${templateId}.${section}.${index}`).not.toContain(phrase)
+            }
+          }
+          if (templateId !== 'android-dev') {
+            for (const phrase of ANDROID_RELEASE_ONLY_PHRASES) {
+              expect(text, `ko ${templateId}.${section}.${index}`).not.toContain(phrase)
+            }
+          }
+          if (templateId !== 'ios-dev') {
+            for (const phrase of IOS_RELEASE_ONLY_PHRASES) {
+              expect(text, `ko ${templateId}.${section}.${index}`).not.toContain(phrase)
+            }
+          }
+        }
+      }
+    }
+  )
+
+  it('mobile-web-dev includes desktop responsive rules (8-11) and Impeccable Apache-2.0 notice', () => {
+    const mwbSoul =
+      templateProposalSoul('Test Bot', { purpose: 'Test purpose' }, 'mobile-web-dev') ?? ''
+    expect(mwbSoul).toContain('Responsive Layout section of `mobile-web-design-a11y`')
+    expect(MOBILE_WEB_DESIGN_A11Y_SKILL).toContain('## 3. Responsive Layout (Mobile to Desktop)')
+    expect(MOBILE_WEB_DESIGN_A11Y_SKILL).toContain('Fit the Container First')
+    expect(MOBILE_WEB_DESIGN_A11Y_SKILL).toContain('In-Between Widths & Orientation')
+    expect(MOBILE_WEB_PLANNER_SKILL).toContain('before coding, list per width what changes')
+    expect(MOBILE_WEB_TDD_TESTING_SKILL).toContain('Screenshots prove layout, not gestures.')
+    expect(MOBILE_WEB_VERIFICATION_LOOP_SKILL).toContain('Responsive Layout (Tablet / Desktop):')
+    expect(MOBILE_WEB_THIRD_PARTY_NOTICES).toContain('Impeccable (commit 35ee6dac)')
+    expect(MOBILE_WEB_THIRD_PARTY_NOTICES).toContain('Apache License 2.0')
   })
 })

@@ -27,7 +27,7 @@ function webpSize(file: string): number[] {
 }
 
 // Added without outfit art; no outfit is ever drawn on them.
-const MASCOTS_WITHOUT_ART: readonly string[] = ['PLN', 'ELC']
+const MASCOTS_WITHOUT_ART: readonly string[] = ['PLN', 'ELC', 'SRV', 'UXD']
 
 function art(file: string): OutfitSheetFile {
   return JSON.parse(readFileSync(join(OUTFITS, file), 'utf8'))

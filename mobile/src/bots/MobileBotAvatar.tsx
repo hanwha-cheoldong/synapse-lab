@@ -59,12 +59,13 @@ export function MobileBotAvatar({
   const color = avatar.color ?? DEFAULT_BOT_AVATAR_COLOR
   // A bundled picture keeps its own pixel size unless told otherwise.
   const layer = { width: size, height: size }
+  const rim = isDarkBotAvatarColor(color) ? mobileBotMascotRimAsset(avatar.id) : null
   const outfit = mobileBotDrawnOutfit(avatar.outfit, avatar.id)
   return (
     <View style={[styles.tile, frame, { backgroundColor: color }]}>
-      {isDarkBotAvatarColor(color) ? (
+      {rim !== null ? (
         <Image
-          source={mobileBotMascotRimAsset(avatar.id)}
+          source={rim}
           style={[StyleSheet.absoluteFill, layer]}
           accessibilityIgnoresInvertColors
         />

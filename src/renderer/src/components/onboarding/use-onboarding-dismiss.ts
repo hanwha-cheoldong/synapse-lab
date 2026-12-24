@@ -1,9 +1,12 @@
 import { useCallback, type Dispatch, type MutableRefObject, type SetStateAction } from 'react'
 import { translate } from '@/i18n/i18n'
-import { ensureOnboardingStarterBots, type StarterBotAgents } from './onboarding-starter-bots'
+import {
+  ensureOnboardingStarterBots,
+  SELECTABLE_STARTER_BOT_TEMPLATES,
+  type StarterBotAgents
+} from './onboarding-starter-bots'
 import type { CloseWith } from './use-onboarding-flow-actions'
 import type { StepNumber } from './use-onboarding-flow-types'
-import { MOBILE_BOT_KINDS } from '../../../../shared/bots/mobile-bot-setup'
 
 export function useOnboardingDismiss({
   canNavigate,
@@ -36,7 +39,9 @@ export function useOnboardingDismiss({
       setError(null)
       setBusyLabel(translate('components.onboarding.flow.actions.continue', 'Continue'))
       return resolveDefaultStarterBotAgents()
-        .then((agents) => ensureOnboardingStarterBots(MOBILE_BOT_KINDS, agents, setError))
+        .then((agents) =>
+          ensureOnboardingStarterBots(SELECTABLE_STARTER_BOT_TEMPLATES, agents, setError)
+        )
         .then(() => closeWith('dismissed', stepNumber, undefined, { durationMs, advancedVia }))
         .finally(() => {
           setBusyLabel(null)

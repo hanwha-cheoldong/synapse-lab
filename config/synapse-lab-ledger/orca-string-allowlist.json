@@ -195,6 +195,61 @@
       "file": "src/renderer/src/i18n/locales/zh.json",
       "contains": "Orca Cloud",
       "reason": "Orca Cloud 서비스명과 @Orca Discord 멘션 핸들은 외부 식별자라 유지"
+    },
+    {
+      "file": "mobile/src/i18n/locales/de.json",
+      "contains": "@Orca",
+      "reason": "@Orca 는 Discord 에서 멘션하는 봇 핸들이라 이름을 바꾸지 않는다"
+    },
+    {
+      "file": "mobile/src/i18n/locales/en.json",
+      "contains": "@Orca",
+      "reason": "@Orca 는 Discord 에서 멘션하는 봇 핸들이라 이름을 바꾸지 않는다"
+    },
+    {
+      "file": "mobile/src/i18n/locales/es.json",
+      "contains": "@Orca",
+      "reason": "@Orca 는 Discord 에서 멘션하는 봇 핸들이라 이름을 바꾸지 않는다"
+    },
+    {
+      "file": "mobile/src/i18n/locales/fr.json",
+      "contains": "@Orca",
+      "reason": "@Orca 는 Discord 에서 멘션하는 봇 핸들이라 이름을 바꾸지 않는다"
+    },
+    {
+      "file": "mobile/src/i18n/locales/ja.json",
+      "contains": "@Orca",
+      "reason": "@Orca 는 Discord 에서 멘션하는 봇 핸들이라 이름을 바꾸지 않는다"
+    },
+    {
+      "file": "mobile/src/i18n/locales/ko.json",
+      "contains": "@Orca",
+      "reason": "@Orca 는 Discord 에서 멘션하는 봇 핸들이라 이름을 바꾸지 않는다"
+    },
+    {
+      "file": "mobile/src/i18n/locales/pt.json",
+      "contains": "@Orca",
+      "reason": "@Orca 는 Discord 에서 멘션하는 봇 핸들이라 이름을 바꾸지 않는다"
+    },
+    {
+      "file": "mobile/src/i18n/locales/ru.json",
+      "contains": "@Orca",
+      "reason": "@Orca 는 Discord 에서 멘션하는 봇 핸들이라 이름을 바꾸지 않는다"
+    },
+    {
+      "file": "mobile/src/i18n/locales/tr.json",
+      "contains": "@Orca",
+      "reason": "@Orca 는 Discord 에서 멘션하는 봇 핸들이라 이름을 바꾸지 않는다"
+    },
+    {
+      "file": "mobile/src/i18n/locales/zh-Hant.json",
+      "contains": "@Orca",
+      "reason": "@Orca 는 Discord 에서 멘션하는 봇 핸들이라 이름을 바꾸지 않는다"
+    },
+    {
+      "file": "mobile/src/i18n/locales/zh.json",
+      "contains": "@Orca",
+      "reason": "@Orca 는 Discord 에서 멘션하는 봇 핸들이라 이름을 바꾸지 않는다"
     }
   ]
 }

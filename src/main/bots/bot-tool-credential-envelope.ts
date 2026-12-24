@@ -12,6 +12,7 @@ export const Entry = lazyZodSchema(() =>
   z.discriminatedUnion('kind', [
     z.object({ kind: z.literal('headers'), url: z.string(), headers: Headers }),
     z.object({ kind: z.literal('source'), url: z.string(), source: z.string(), headers: Headers }),
+    z.object({ kind: z.literal('env'), command: z.string(), env: Headers }),
     z.object({
       kind: z.literal('oauth'),
       url: z.string(),
@@ -49,7 +50,10 @@ export type StoredFile = {
   olderLayout: OlderCredentialsLayout | null
 }
 
-const canSeal = (): boolean => hasSecretStore() && getSecretStore().isEncryptionAvailable()
+export const canSealBotToolSecrets = (): boolean =>
+  hasSecretStore() && getSecretStore().isEncryptionAvailable()
+
+const canSeal = canSealBotToolSecrets
 
 function seal(value: string): string {
   if (canSeal()) {
@@ -72,12 +76,10 @@ function unseal(envelope: string): string {
   return bytes.toString('utf8')
 }
 
-/** Without an OS keyring a sealed value would sit in plaintext the bot's agent can read: refuse it. */
+/** Without an OS keyring a sealed value would sit unencrypted: refuse new writes. */
 export function refuseUnsealedSecrets(hasSecret: boolean): void {
   if (hasSecret && !canSeal()) {
-    throw new Error(
-      'Orca can’t lock saved tool values on this computer because it has no system keyring, so it won’t save them.'
-    )
+    throw new BotFailureError('toolKeyringUnavailable')
   }
 }
 

@@ -148,3 +148,19 @@ export const narrow = (fixture: ComponentFixture): ComponentFixture => ({
   ...fixture,
   width: NARROW
 })
+
+export const nextFrame = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 120))
+
+/** Opens a fold by its label; the button's text also holds its summary or narrow copy. */
+export function expand(frame: HTMLElement, label: string): void {
+  Array.from(frame.querySelectorAll<HTMLButtonElement>('button[aria-expanded]'))
+    .find((button) => button.textContent?.trim().startsWith(label))
+    ?.click()
+}
+
+export async function revealChannel(frame: HTMLElement): Promise<void> {
+  frame
+    .querySelector('[data-settings-group-heading]')
+    ?.dispatchEvent(new MouseEvent('click', { bubbles: true, altKey: true }))
+  await nextFrame()
+}

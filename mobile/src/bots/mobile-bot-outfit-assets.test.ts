@@ -28,7 +28,7 @@ describe('phone outfit sheets', () => {
           expect(index).toBeLessThan(rows * 5)
         }
       }
-      for (const id of ['AND', 'APL', 'MWB', 'PLN', 'ELC'] as const) {
+      for (const id of ['AND', 'APL', 'MWB', 'PLN', 'ELC', 'SRV', 'UXD'] as const) {
         expect(mobileBotDrawnOutfit(outfit, id)).toBeUndefined()
       }
       expect(mobileBotDrawnOutfit(outfit, 'T1')).toBe(outfit)

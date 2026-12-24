@@ -9,6 +9,7 @@ import type {
   NativeChatVisualsLaunch,
   PrepareNativeChatVisuals
 } from '../../../native-chat/conversation-files/native-chat-visuals-delivery'
+import type { StructuredLaunchRequest } from './structured-agent-account-route'
 import type { AgentSessionRecordStore } from '../records/agent-session-record-store'
 import type { LinkedSkills } from '../../../native-chat/native-chat-skill-roots'
 import type { StructuredAgentSessionLogger } from '../../../native-chat/agent-session-wire/host/structured-agent-session-logger'
@@ -68,14 +69,17 @@ export type StructuredAgentLaunchSources = {
 }
 
 /** Resolve each input lazily once in agent-defined order; refusals before directory reads leave floating records unpinned. */
-export type StructuredAgentLaunchBasis = {
+export type StructuredAgentLaunchBasis = Pick<
+  StructuredLaunchRequest,
+  'start' | 'accountFence' | 'targetAccount'
+> & {
   /** Exists, belongs to this agent, runs on this host, and pins what this agent drives. */
   record: AgentSessionRecord
-  start?: StructuredLaunchRequest['start']
   launchDirectory(): Promise<string>
   baseEnvironment(): Promise<Record<string, string>>
   /** The user's overlay for this agent; empty when none. */
   launchEnv(): Record<string, string>
+  sessionEnv?: StructuredAgentLaunchSources['resolveSessionEnv']
   /** The base environment with the user's overlay laid over it. */
   environment(): Promise<Record<string, string>>
   /** Null when the chat gets no visuals. */
@@ -105,19 +109,13 @@ export type StructuredAgentLaunchBasis = {
   toolFree: boolean
 }
 
-export type StructuredLaunchRequest = {
-  identity: AgentSessionJournalIdentity
-  /** The reservation's token, which the seal hands the child. */
-  spawnToken: string
-  start?: { startedFor: string | undefined; passive: boolean; current: () => boolean }
-  permissionMode?: AgentChatPermissionChoice
-}
+export type { StructuredLaunchRequest }
 
 /** What the composition sets on a launch; an agent's part never does. */
 type ComposedLaunchFields = 'cwd' | 'env' | 'envToDelete' | 'commandEnv'
 
 export type StructuredAgentLaunchPart<L> = {
-  launch: Omit<L, ComposedLaunchFields>
+  launch: Omit<L, ComposedLaunchFields> & { release?: () => Promise<void> }
   /** The agent's environment, before the seal names the child. */
   env: Record<string, string>
   /** Agent-specific inherited keys to strip; composition adds the shared pane-identity keys. */

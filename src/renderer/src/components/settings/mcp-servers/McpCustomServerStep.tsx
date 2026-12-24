@@ -4,6 +4,7 @@ import React from 'react'
 import { DialogTitle } from '@/components/ui/dialog'
 import { useTranslate } from '@/i18n/use-translate'
 import { BotToolEditor } from '@/components/bots/BotToolEditor'
+import type { SecretSealing } from '../../../../../shared/secure-storage/secret-store'
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import type { BotToolInput, BotToolServer } from '../../../../../shared/bot-tools'
 import type { McpServerWorkspaces } from '../../../../../shared/mcp-servers/mcp-servers'
@@ -21,6 +22,7 @@ export function McpCustomServerStep({
   onAdded,
   workspaces,
   headerPrefixes = NO_PREFIXES,
+  secretSealing,
   onCancel
 }: {
   target: RuntimeClientTarget
@@ -29,6 +31,7 @@ export function McpCustomServerStep({
   /** The server added, to sign in to or show; none after several. */
   /** Header values a catalog app puts before the token (GitHub's `Bearer `), added when it's left out. */
   headerPrefixes?: Readonly<Record<string, string>>
+  secretSealing?: SecretSealing
   /** Where each added server is on from the start; all workspaces without it. */
   workspaces?: McpServerWorkspaces
   /** The servers added: one, or every one a paste named; only while the dialog shows. */
@@ -75,7 +78,7 @@ export function McpCustomServerStep({
     <div className="scrollbar-sleek min-h-0 space-y-4 overflow-y-auto p-6">
       <DialogTitle>{t('settings.mcpServers.custom.title', 'Custom server')}</DialogTitle>
       <BotToolEditor
-        context={{ platform }}
+        context={{ platform, ...(secretSealing ? { secretSealing } : {}) }}
         host={null}
         initial={initial}
         taken={new Set(servers.map((server) => server.name))}

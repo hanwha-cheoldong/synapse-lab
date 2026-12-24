@@ -63,6 +63,25 @@ describe('a Codex terminal’s -c overrides for the host list', () => {
     }
     expect(codexTerminalMcpArgs([server], 'posix')).toEqual({ args: [], skipped: ['leaky'] })
   })
+
+  it('refuses a command server that carries saved env or a credential reference', () => {
+    const withEnv = {
+      name: 'sonar',
+      command: 'npx',
+      args: ['-y', '@fake/sonar'],
+      env: { SONAR_TOKEN: 'fake-token-never-on-argv' }
+    }
+    const withCred = {
+      name: 'sonar-cred',
+      command: 'npx',
+      args: ['-y', '@fake/sonar'],
+      credential: 'cred-12345678'
+    }
+    expect(codexTerminalMcpArgs([withEnv, withCred], 'posix')).toEqual({
+      args: [],
+      skipped: ['sonar', 'sonar-cred']
+    })
+  })
 })
 
 describe('a WSL terminal’s guest wrapper in Codex overrides', () => {

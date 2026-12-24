@@ -4,6 +4,7 @@ import { botAvatarForHost, pickableBotMascotIds, randomMascotAvatar } from './bo
 // An older host refuses a bots.create or bots.update naming a mascot it doesn't know.
 describe('mascots sent to an older host', () => {
   it('sends the stand-in, and never offers or picks the newer ids', () => {
+    expect(botAvatarForHost('mascot:UXD', false)).toBe('mascot:D1')
     expect(botAvatarForHost('mascot:PLN', false)).toBe('mascot:O1')
     expect(botAvatarForHost('mascot:ELC', false)).toBe('mascot:T1')
     expect(botAvatarForHost('mascot:PLN', true)).toBe('mascot:PLN')

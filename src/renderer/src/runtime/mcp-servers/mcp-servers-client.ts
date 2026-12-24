@@ -2,6 +2,7 @@
 import type { RuntimeClientTarget } from '../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import type { BotToolDetails, BotToolInput, BotToolProblem } from '../../../../shared/bot-tools'
 import type { BotToolSignInAttemptView } from '../../../../shared/bot-tool-sign-in'
+import type { SecretSealing } from '../../../../shared/secure-storage/secret-store'
 import type {
   DiscoveredMcpServer,
   McpAgentFiles,
@@ -28,6 +29,7 @@ export type McpServerList = {
   agentFiles: McpAgentFiles
   agentProblems?: Record<string, McpAgentProblem>
   projectBoundBotHomeKeys?: string[]
+  secretSealing?: SecretSealing
 }
 
 export type McpServerDetails = BotToolDetails & { id: string }
