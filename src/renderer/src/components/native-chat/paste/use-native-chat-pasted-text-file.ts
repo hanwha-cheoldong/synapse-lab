@@ -10,6 +10,8 @@ import {
 import { useCallback } from 'react'
 import { translate } from '@/i18n/i18n'
 import { extractIpcErrorMessage } from '@/runtime/errors/ipc-error'
+import { maskPastedKeys } from './pasted-key/pasted-key-tokens'
+import { pastedKeyOverLimitNotice } from './pasted-key/pasted-key-field'
 import { isNativeChatLongPaste } from '../../../../../shared/native-chat/input/composer/native-chat-long-paste'
 import { structuredAgentSessionBlocksTooLarge } from '../../../../../shared/rpc-contract/structured-agent-session/structured-agent-session-message-params'
 import { structuredAgentSessionSendBody } from '../../../../../shared/agent-session/requests/structured-agent-session-send-mutation'
@@ -92,6 +94,21 @@ export function useNativeChatPastedTextFile(args: {
           reportNativeChatHiddenCharacters(scopeKey, removed)
         }
         return inserted
+      }
+      // A paste holding a key stays in the box with its choices: a file would save the raw value.
+      const masked = maskPastedKeys(text)
+      if (masked !== text) {
+        const combined = input
+          ? `${input.value.slice(0, input.selectionStart ?? 0)}${text}${input.value.slice(input.selectionEnd ?? 0)}`
+          : text
+        const overLimit =
+          (longPasteThreshold !== undefined && combined.length > longPasteThreshold) ||
+          (input ? nativeChatDraftTooLarge(scopeKey, combined) : false)
+        if (overLimit) {
+          setNotice(pastedKeyOverLimitNotice())
+          return true
+        }
+        return landed(insertTypedText(masked))
       }
       if (!scopeEditor || !input?.stagePastedText || input.disabled) {
         return landed(insertTypedText(text))

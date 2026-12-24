@@ -1,5 +1,7 @@
+import { NativeChatPastedKeyChoices } from '../paste/pasted-key/NativeChatPastedKeyChoices'
+import { pastedKeyFieldHandlers } from '../paste/pasted-key/pasted-key-field'
 import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
-import { useId, type RefObject } from 'react'
+import { useId, type RefObject, useRef } from 'react'
 import { Check, Pencil } from 'lucide-react'
 import { cn } from '@/lib/class-names'
 import { NativeChatQuestionAttachButton } from './NativeChatQuestionAttachments'
@@ -49,6 +51,7 @@ export function NativeChatQuestionAnswerField({
   onAttachStart?: () => void
 }): React.JSX.Element {
   const scopeKey = `${useId()}:${step}`
+  const rowRef = useRef<HTMLDivElement>(null)
   const notice = useNativeChatHiddenCharactersNotice(scopeKey, value)
   // Pasted or dropped text loses hidden characters as the composer's does; Enter submits, so a
   // one-line field turns line breaks into spaces. Edits in place so a mid-draft paste keeps the caret.
@@ -67,6 +70,7 @@ export function NativeChatQuestionAnswerField({
   return (
     <>
       <div
+        ref={rowRef}
         className={cn(
           // Sized like an option row; under the options, mt-0.5 plus their pb-1 matches their 6px gap.
           // The ring is inset: the card body's fade mask clips anything drawn outside it.
@@ -102,6 +106,7 @@ export function NativeChatQuestionAnswerField({
             value={value}
             onChange={(e) => take(e.target, false)}
             onClick={onPointerChoose}
+            {...pastedKeyFieldHandlers}
             onPaste={attach?.paste}
             placeholder={placeholder}
             className="scrollbar-sleek max-h-[12lh] min-h-16 min-w-0 flex-1 resize-none overflow-y-auto bg-transparent [field-sizing:content] text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-default disabled:opacity-50"
@@ -119,6 +124,7 @@ export function NativeChatQuestionAnswerField({
             onChange={(e) => take(e.target, true)}
             // Select typed text on click; tabbing toward Submit must not replace a picked option.
             onClick={onPointerChoose}
+            {...pastedKeyFieldHandlers}
             onPaste={attach?.paste}
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
@@ -146,6 +152,11 @@ export function NativeChatQuestionAnswerField({
           />
         ) : null}
       </div>
+      <NativeChatPastedKeyChoices
+        text={value}
+        getField={() => rowRef.current?.querySelector('textarea')}
+        className={cn('mt-2', compact ? 'mx-1.5' : 'mx-3.5')}
+      />
       <NativeChatComposerNotices
         notices={notice ? [notice] : []}
         className={cn('mt-2', compact ? 'mx-1.5' : 'mx-3.5')}

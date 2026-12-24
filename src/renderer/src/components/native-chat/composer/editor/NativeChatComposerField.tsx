@@ -1,3 +1,4 @@
+import { NativeChatPastedKeyChoices } from '../../paste/pasted-key/NativeChatPastedKeyChoices'
 import { NativeChatPromptEditor } from './NativeChatPromptEditor'
 import { notifyNativeChatComposerState } from '../focus/native-chat-composer-mount'
 import type { NativeChatComposerInput } from './native-chat-composer-input'
@@ -300,6 +301,11 @@ export function NativeChatComposerField({
                 ))}
               </div>
             ) : null}
+            <NativeChatPastedKeyChoices
+              text={draft}
+              getField={() => textareaRef.current}
+              className="mb-2"
+            />
             <div className={cn('group/suggestion relative', launch && 'min-w-0 flex-1')}>
               <NativeChatPromptEditor
                 scopeKey={draftScopeKey}

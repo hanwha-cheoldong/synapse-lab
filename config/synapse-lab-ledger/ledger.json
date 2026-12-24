@@ -486,6 +486,162 @@
       ]
     },
     {
+      "id": "A16",
+      "area": "A",
+      "title": "붙여넣은 API 키 감지와 전송 전 확인",
+      "issues": [335],
+      "prs": [],
+      "files": [
+        "src/shared/secrets/pasted-key-detect.ts",
+        "src/renderer/src/components/native-chat/paste/pasted-key/pasted-key-tokens.ts",
+        "src/renderer/src/components/native-chat/paste/pasted-key/pasted-key-field.ts",
+        "src/renderer/src/components/native-chat/paste/pasted-key/NativeChatPastedKeyChoices.tsx",
+        "src/shared/secrets/pasted-key-detect.test.ts",
+        "src/renderer/src/components/native-chat/paste/pasted-key/pasted-key-flow.test.tsx",
+        "src/renderer/src/components/native-chat/composer/editor/native-chat-composer-input.ts",
+        "src/renderer/src/components/native-chat/composer/editor/NativeChatPromptEditor.tsx",
+        "src/renderer/src/components/native-chat/composer/editor/NativeChatComposerField.tsx",
+        "src/renderer/src/components/native-chat/paste/use-native-chat-pasted-text-file.ts",
+        "src/renderer/src/components/native-chat/paste/native-chat-composer-pasted-text-references.ts",
+        "src/renderer/src/components/native-chat/drafts/native-chat-composer-draft-saved-form.ts",
+        "src/renderer/src/components/bots/multi-answer/BotMultiAnswerInput.tsx",
+        "src/renderer/src/components/native-chat/prompts/NativeChatQuestionAnswerField.tsx",
+        "src/renderer/src/components/native-chat/prompts/NativeChatQuestionCard.tsx",
+        "src/renderer/src/components/native-chat/prompts/NativeChatApprovalReplyFooter.tsx",
+        "src/renderer/src/components/native-chat/prompts/use-native-chat-approval-decline-words.ts",
+        "src/renderer/src/components/bots/items/BotItemCommentBox.tsx"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/bots/items/BotItemCommentBox.pasted-key.test.tsx"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/shared/secrets/pasted-key-detect.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/native-chat/paste/pasted-key/pasted-key-tokens.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/native-chat/paste/pasted-key/pasted-key-field.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/native-chat/paste/pasted-key/NativeChatPastedKeyChoices.tsx"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/shared/secrets/pasted-key-detect.test.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/native-chat/paste/pasted-key/pasted-key-flow.test.tsx"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/native-chat/composer/editor/native-chat-composer-input.ts",
+          "text": "maskPastedKeys(toLfPastedText(text))"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/native-chat/composer/editor/NativeChatPromptEditor.tsx",
+          "text": "maskedDroppedText(event.dataTransfer)"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/native-chat/composer/editor/NativeChatComposerField.tsx",
+          "text": "<NativeChatPastedKeyChoices"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/native-chat/paste/use-native-chat-pasted-text-file.ts",
+          "text": "maskPastedKeys(text)"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/native-chat/paste/native-chat-composer-pasted-text-references.ts",
+          "text": "holdSendForPastedKey("
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/native-chat/drafts/native-chat-composer-draft-saved-form.ts",
+          "text": "stripPastedKeyTokens("
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/bots/multi-answer/BotMultiAnswerInput.tsx",
+          "text": "holdSendForPastedKey(text)"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/native-chat/prompts/NativeChatQuestionAnswerField.tsx",
+          "text": "<NativeChatPastedKeyChoices"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/native-chat/prompts/NativeChatQuestionCard.tsx",
+          "text": "holdAnswerForPastedKey("
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/native-chat/prompts/NativeChatApprovalReplyFooter.tsx",
+          "text": "<NativeChatPastedKeyChoices"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/native-chat/prompts/use-native-chat-approval-decline-words.ts",
+          "text": "holdSendForPastedKey(value)"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/bots/items/BotItemCommentBox.tsx",
+          "text": "<NativeChatPastedKeyChoices"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/secrets/pasted-key-detect.ts",
+          "text": "name: 'SendGrid'"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/native-chat/paste/pasted-key/NativeChatPastedKeyChoices.tsx",
+          "text": "'components.native-chat.pastedKey.confirmTitle'"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/ko.json",
+          "path": "components.native-chat.pastedKey.remove",
+          "value": "빼기"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/ko.json",
+          "path": "components.native-chat.pastedKey.pasteAsIs",
+          "value": "그대로 붙여넣기"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/en.json",
+          "path": "components.native-chat.pastedKey.remove",
+          "value": "Remove"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/en.json",
+          "path": "components.native-chat.pastedKey.pasteAsIs",
+          "value": "Paste as is"
+        }
+      ],
+      "tests": [
+        "src/renderer/src/components/bots/items/BotItemCommentBox.pasted-key.test.tsx",
+        "src/shared/secrets/pasted-key-detect.test.ts",
+        "src/renderer/src/components/native-chat/paste/pasted-key/pasted-key-flow.test.tsx"
+      ]
+    },
+    {
       "id": "B1",
       "area": "B",
       "title": "아이콘·로고 교체",

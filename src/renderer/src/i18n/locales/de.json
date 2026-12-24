@@ -25570,6 +25570,14 @@
       },
       "groupMember": {
         "sendInRoom": "Sende Nachrichten im Gruppenchat."
+      },
+      "pastedKey": {
+        "overLimit": "Diese Einfügung überschreitet das Sendelimit und wurde nicht eingefügt. Kürzen Sie sie und fügen Sie sie erneut ein.",
+        "confirmTitle": "Diesen Schlüssel unverändert einfügen?",
+        "confirmDescription": "Der vollständige Wert bleibt im Chatverlauf und wird an den KI-Dienst gesendet. Diese Prüfung erkennt nur bekannte Schlüsselformate.",
+        "pasteAsIs": "Unverändert einfügen",
+        "chooseBeforeSending": "Wählen Sie vor dem Senden für jeden eingefügten Schlüssel „Entfernen“ oder „Unverändert einfügen“.",
+        "remove": "Entfernen"
       }
     },
     "tab": {
