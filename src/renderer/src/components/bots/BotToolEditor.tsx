@@ -24,6 +24,7 @@ import {
 } from '../../../../shared/bots/bot-tool-draft'
 import { BotToolDetailsFields } from './BotToolDetailsFields'
 import { BotToolPastedServers } from './BotToolPastedServers'
+import { BotToolSealingNotice } from './BotToolSealingNotice'
 
 /** The editor outside a bot (Settings › MCP servers): its own words, and no bot facts. */
 export type BotToolEditorWords = {
@@ -51,7 +52,9 @@ export function BotToolEditor({
   initial
 }: {
   heading?: React.ReactNode
-  context: BotToolContext | Pick<BotToolContext, 'platform'>
+  context:
+    | BotToolContext
+    | (Pick<BotToolContext, 'platform'> & Pick<BotToolContext, 'secretSealing'>)
   /** The bot's computer when it is a paired server; null for this one. */
   host: string | null
   saved?: BotToolDetails
@@ -200,6 +203,9 @@ export function BotToolEditor({
               {t('settings.bots.tools.details.workingFolder', 'Working folder:')}{' '}
               <span className="break-all font-mono">{context.folder}</span>
             </p>
+          ) : null}
+          {context.secretSealing && context.secretSealing.kind !== 'os-keychain' ? (
+            <BotToolSealingNotice sealing={context.secretSealing} />
           ) : null}
           {!saved && (!heading || !expanded || pending || pasteError || many) ? (
             <div className="space-y-2">

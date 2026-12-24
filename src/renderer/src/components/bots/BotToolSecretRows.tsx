@@ -56,7 +56,7 @@ export function BotToolSecretRows({
         return (
           <div
             key={row.id}
-            className="grid grid-cols-1 items-center gap-2 sm:grid-cols-[1fr_1fr_auto]"
+            className="grid grid-cols-1 items-center gap-2 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)_auto]"
           >
             <Input
               variant="code"
@@ -105,10 +105,7 @@ export function BotToolSecretRows({
                   saved && dense
                     ? SAVED_DOTS
                     : saved
-                      ? t(
-                          'settings.bots.tools.details.savedPlaceholder',
-                          'Saved value · enter to replace'
-                        )
+                      ? t('settings.bots.tools.details.savedPlaceholder', 'Saved · replace')
                       : t('settings.bots.tools.details.valuePlaceholder', 'Value')
                 }
               />

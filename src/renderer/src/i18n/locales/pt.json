@@ -4117,6 +4117,10 @@
         "protocol": "protocolo de contexto de modelo",
         "tools": "ferramentas",
         "servers": "servidores"
+      },
+      "sealing": {
+        "unavailable": "O chaveiro do sistema está indisponível, portanto variáveis de ambiente e valores de cabeçalho não podem ser salvos aqui. Disponibilize o chaveiro e tente novamente.",
+        "remoteHost": "Os valores salvos neste computador remoto podem ter um nível de proteção diferente do seu computador. Mantenha a conta e os backups do computador remoto seguros."
       }
     },
     "pairedServerAccess": {
@@ -34483,7 +34487,8 @@
       "composioKeyCantCreateSessions": "Esta chave do Composio não consegue criar sessões. Ela precisa de {{permission}}.",
       "composioKeyNeedsPermission": "Esta chave do Composio não tem uma permissão. Ela precisa de {{permission}}.",
       "composioKeyMissingPermission": "Esta chave do Composio não tem uma permissão de que o Synapse Lab precisa.",
-      "itemsReadOnly": "Este Synapse Lab é mais antigo que o que alterou seus itens por último. Atualize o Synapse Lab para editá-los."
+      "itemsReadOnly": "Este Synapse Lab é mais antigo que o que alterou seus itens por último. Atualize o Synapse Lab para editá-los.",
+      "toolKeyringUnavailable": "O chaveiro do sistema está indisponível, portanto variáveis de ambiente e valores de cabeçalho não podem ser salvos aqui. Disponibilize o chaveiro e tente novamente."
     },
     "lookAroundEvery": {
       "every4h": "A cada 4 horas, das 8h às 20h",

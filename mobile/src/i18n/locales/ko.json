@@ -9955,7 +9955,8 @@
       "googleAccountsChanged": "계정 목록을 연 뒤 코봇의 Google 계정이 바뀌었습니다. 확인하고 다시 저장하세요.",
       "composioKeyCantCreateSessions": "이 Composio 키로는 세션을 만들 수 없습니다. {{permission}} 권한이 필요합니다.",
       "composioKeyNeedsPermission": "이 Composio 키에 권한이 하나 빠져 있습니다. {{permission}} 권한이 필요합니다.",
-      "composioKeyMissingPermission": "이 Composio 키에 Synapse Lab에 필요한 권한이 빠져 있습니다."
+      "composioKeyMissingPermission": "이 Composio 키에 Synapse Lab에 필요한 권한이 빠져 있습니다.",
+      "toolKeyringUnavailable": "OS 보안 저장소를 사용할 수 없어 환경 변수와 헤더 값을 저장할 수 없습니다. 보안 저장소를 사용할 수 있게 한 뒤 다시 시도하세요."
     },
     "automations": {
       "couldNotFinish": "완료하지 못함",

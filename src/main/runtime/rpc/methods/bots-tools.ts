@@ -13,6 +13,7 @@ import {
   BotToolProblems
 } from '../../../../shared/rpc-contract/bots-tools-params'
 import { botHomeFolder } from '../../../bots/bot-home'
+import { botToolContextOf } from '../../../bots/bot-tools-env'
 import { resolveBotMcpWorkspaceKey } from '../../../bots/bot-project-session-context'
 import { forgetBotToolCredentialsAsync } from '../../../bots/bot-tool-credentials-async'
 import { revokeBotToolSignIns } from '../../../bots/tool-oauth/bot-tool-oauth-revoke'
@@ -235,10 +236,8 @@ export const BOT_TOOLS_METHODS = [
     name: 'bots.tools.context',
     ...sharedByBot('workspace'),
     params: BotToolsList,
-    handler: async (params, context) => {
-      const cli = await botToolsHome(context.runtime, targetBot(params, context))
-      return { folder: cli.folder, platform: process.platform, agent: cli.agent }
-    }
+    handler: async (params, context) =>
+      botToolContextOf(await botToolsHome(context.runtime, targetBot(params, context)))
   }),
   defineMethod({
     name: 'bots.tools.details',

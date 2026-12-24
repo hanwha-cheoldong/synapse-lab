@@ -2352,7 +2352,7 @@
           "keyPlaceholder": "Name",
           "headerValue": "header value {{index}}",
           "variableValue": "variable value {{index}}",
-          "savedPlaceholder": "Saved value · enter to replace",
+          "savedPlaceholder": "Saved · replace",
           "valuePlaceholder": "Value",
           "removeHeader": "Remove header {{index}}",
           "removeVariable": "Remove variable {{index}}",
@@ -2827,6 +2827,10 @@
       }
     },
     "mcpServers": {
+      "sealing": {
+        "unavailable": "The system keyring is unavailable, so environment variables and header values can’t be saved here. Make the keyring available and try again.",
+        "remoteHost": "Saved values on this remote computer may have a different level of protection than on your computer. Keep the remote computer’s account and backups secure."
+      },
       "custom": {
         "noneChecked": "Check a server to add.",
         "addMany": "Add {{count}} servers",
@@ -34893,6 +34897,7 @@
       "toolCredentialsRaced": "The CoBot’s tool credentials changed in another Synapse Lab. Try again.",
       "toolSourceManaged": "Synapse Lab manages this tool. Change it where you set it up.",
       "toolValuesUnmoved": "A tool still holds its saved values. Reopen the CoBot’s tools to move them.",
+      "toolKeyringUnavailable": "The system keyring is unavailable, so environment variables and header values can’t be saved here. Make the keyring available and try again.",
       "googleAccountsChanged": "Its Google accounts changed since you opened them. Check them and save again.",
       "toolCodexCheckFailed": "Codex could not check or connect the tools. Check its setup and try again.",
       "toolCodexNoThread": "Codex started no thread to check the tools in.",

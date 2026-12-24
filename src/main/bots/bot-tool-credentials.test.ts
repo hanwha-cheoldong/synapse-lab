@@ -137,14 +137,14 @@ describe("a bot's sealed tool credentials", () => {
   it('refuse saved secrets on a computer with no keyring', () => {
     _resetSecretStoreForTests()
     const folder = tempDir('bot-')
-    expect(() => saveLinear(folder)).toThrow('no system keyring')
+    expect(() => saveLinear(folder)).toThrow('The system keyring is unavailable')
     expect(() =>
       commitBotToolOAuth(folder, 'cred-2', () => ({
         url: LINEAR,
         grant: 1,
         record: { resource: LINEAR, tokens: { access_token: 'a', token_type: 'Bearer' } }
       }))
-    ).toThrow('no system keyring')
+    ).toThrow('The system keyring is unavailable')
     // A hub entry holds no value of its own; Orca adds the key per call.
     changeBotToolCredentials(
       folder,

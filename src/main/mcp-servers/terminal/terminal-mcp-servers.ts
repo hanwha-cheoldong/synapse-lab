@@ -75,7 +75,10 @@ function throughOrcaExec(
   cli: { launcher: string; userDataPath: string } | null
 ): BotToolServer | null {
   const { server } = entry
-  if ('url' in server || Object.keys(server.env ?? {}).length === 0) {
+  if (
+    'url' in server ||
+    (Object.keys(server.env ?? {}).length === 0 && server.credential === undefined)
+  ) {
     return server
   }
   if (!entry.id || !cli) {
@@ -128,7 +131,9 @@ export async function terminalServers(
   )
   const shared = (server: BotToolServer): boolean => sharedProcesses.has(server.name)
   const savedEnv = (server: BotToolServer): boolean =>
-    !('url' in server) && !shared(server) && Object.keys(server.env ?? {}).length > 0
+    !('url' in server) &&
+    !shared(server) &&
+    (Object.keys(server.env ?? {}).length > 0 || server.credential !== undefined)
   const relayed = (server: BotToolServer): boolean =>
     'url' in server ? server.credential !== undefined : shared(server)
   const needsOrca = entries.some(({ server }) => savedEnv(server) || (wsl && relayed(server)))

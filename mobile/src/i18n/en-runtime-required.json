@@ -551,6 +551,7 @@
       "toolDestinationChanged": "The credential destination changed. Re-enter saved values or remove their rows.",
       "toolDetailsInvalid": "Tool details are invalid. Check the name, URL or executable and values.",
       "toolGone": "This CoBot no longer has that tool.",
+      "toolKeyringUnavailable": "The system keyring is unavailable, so environment variables and header values can’t be saved here. Make the keyring available and try again.",
       "toolNameTaken": "This CoBot already has a tool named {{name}}.",
       "toolNameTakenByAgent": "Your {{agent}} already has a tool named {{name}}, which this CoBot gets too. Pick another name with --name.",
       "toolNameTakenByCodexStdio": "Codex already has a tool named {{name}}. Rename this CoBot's {{name}} tool.",

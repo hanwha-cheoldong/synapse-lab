@@ -247,6 +247,8 @@ export async function updateBotTool(
   if (taken) {
     throw taken
   }
+  const { readCommandServerForEdit } = await import('./bot-tools-env')
+  const savedEnvBefore = await readCommandServerForEdit(cli.folder, name)
   let updated: BotToolServer | undefined
   await changeBotToolServers(
     cli.folder,
@@ -255,7 +257,11 @@ export async function updateBotTool(
       if (!previous) {
         throw new BotFailureError('toolGone')
       }
-      updated = resolveBotToolInput(input, withSavedBotToolHeaders(cli.folder, previous))
+      const hydrated =
+        'url' in previous
+          ? withSavedBotToolHeaders(cli.folder, previous)
+          : (savedEnvBefore ?? previous)
+      updated = resolveBotToolInput(input, hydrated)
       const replacement = updated
       return servers.map((server) => (server.name === name ? replacement : server))
     },

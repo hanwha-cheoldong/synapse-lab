@@ -39,6 +39,7 @@ export function codexTomlString(value: string, shell: AgentStartupShell): string
 }
 
 const TOML_BARE_KEY = /^[A-Za-z0-9_-]+$/
+const ALLOWED_ARGV_ENV_KEYS = new Set(['ORCA_USER_DATA_PATH'])
 
 /** Variables of Codex's own env each named server is given (`env_vars`): Codex starts a stdio
  *  server with only a fixed list of its own. */
@@ -68,7 +69,12 @@ function serverOverrides(
   }
   const command = str(server.command)
   const args = server.args.map(str)
-  const env = Object.entries(server.env ?? {}).map(([name, value]) => [name, str(value)] as const)
+  const envEntries = Object.entries(server.env ?? {})
+  // Only non-secret wrapper routing env may sit on argv; saved env stays behind `orca mcp exec`.
+  if (server.credential || envEntries.some(([name]) => !ALLOWED_ARGV_ENV_KEYS.has(name))) {
+    return null
+  }
+  const env = envEntries.map(([name, value]) => [name, str(value)] as const)
   if (
     !command ||
     args.some((arg) => arg === null) ||

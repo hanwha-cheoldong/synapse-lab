@@ -3742,7 +3742,8 @@
       "toolSignInManaged": "Synapse Lab signs in to this tool. Sign it in or out instead.",
       "toolSourceManaged": "Synapse Lab manages this tool. Change it where you set it up.",
       "toolValueMissing": "Enter a value for each row, or remove the row.",
-      "toolValuesUnmoved": "A tool still holds its saved values. Reopen the CoBot’s tools to move them."
+      "toolValuesUnmoved": "A tool still holds its saved values. Reopen the CoBot’s tools to move them.",
+      "toolKeyringUnavailable": "The system keyring is unavailable, so environment variables and header values can’t be saved here. Make the keyring available and try again."
     },
     "firstScreen": {
       "projectsNone": "No projects in Synapse Lab yet",

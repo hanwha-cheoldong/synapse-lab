@@ -9,6 +9,14 @@ import { join, resolve } from 'node:path'
 import { writeSecureFile } from '../../shared/secure-storage/secure-file'
 import { announceBotToolCredentialsEnded } from './bot-tool-credential-ended'
 import {
+  envEntryOf,
+  hasSavedSecretValue,
+  sealSavedCredential,
+  type BotToolCredential,
+  type BotToolEnvCredential,
+  type BotToolSavedCredential
+} from './bot-tool-env-credentials'
+import {
   type Entry,
   parseStoredFile,
   refuseUnsealedSecrets,
@@ -23,14 +31,7 @@ import {
   type BotToolOAuthRecord
 } from './tool-oauth/bot-tool-oauth-record'
 
-export type { BotToolOAuthRecord }
-
-/** Where the headers come from: saved values, or a source Orca fills per request (a hub's key). */
-export type BotToolCredential = {
-  url: string
-  headers: Record<string, string>
-  source?: string
-}
+export type { BotToolCredential, BotToolEnvCredential, BotToolSavedCredential, BotToolOAuthRecord }
 
 /**
  * Orca's own sign-in to an app. `grant` names the sign-in: it changes when the account is replaced or
@@ -122,9 +123,8 @@ export function botToolCredentialsTransaction<T>(folder: string, work: () => Pro
 }
 
 /** One header or source credential, opened and checked against its folder and id; null for none or a sign-in. */
-export function readBotToolCredential(folder: string, id: string): BotToolCredential | null {
-  return botToolCredentialsReader(folder).credential(id)
-}
+export const readBotToolCredential = (folder: string, id: string) =>
+  botToolCredentialsReader(folder).credential(id)
 
 /** The sign-in a credential id holds, or null when it holds none or something else. */
 export function readBotToolOAuth(folder: string, id: string): BotToolOAuthEntry | null {
@@ -133,6 +133,7 @@ export function readBotToolOAuth(folder: string, id: string): BotToolOAuthEntry 
 
 export type BotToolCredentialsReader = {
   credential: (id: string) => BotToolCredential | null
+  env: (id: string) => BotToolEnvCredential | null
   oauth: (id: string) => BotToolOAuthEntry | null
   /** An entry is stored under `id` but doesn't open here (sealed under another keychain, or moved). */
   unreadable: (id: string) => boolean
@@ -150,6 +151,7 @@ export function botToolCredentialsReader(folder: string): BotToolCredentialsRead
   const entry = (id: string) => entryOf(store(), id)
   return {
     credential: (id) => credentialOf(entry(id)),
+    env: (id) => envEntryOf(entry(id)),
     oauth: (id) => oauthOf(entry(id)),
     unreadable: (id) => Object.hasOwn(store(), id) && entry(id) === null,
     has: (id) => Object.hasOwn(store(), id)
@@ -157,7 +159,7 @@ export function botToolCredentialsReader(folder: string): BotToolCredentialsRead
 }
 
 function credentialOf(entry: Entry | null): BotToolCredential | null {
-  if (!entry || entry.kind === 'oauth') {
+  if (!entry || entry.kind === 'oauth' || entry.kind === 'env') {
     return null
   }
   return {
@@ -224,10 +226,13 @@ export function botToolCredentialFingerprints(
   }
 }
 
-/** Header names only, for an editor that shows which values are saved. */
+/** Header or environment variable names only, for an editor that shows which values are saved. */
 export function botToolCredentialHeaderNames(folder: string, id: string): string[] {
   const entry = entryOf(readSealed(folder), id)
-  return entry && entry.kind !== 'oauth' ? Object.keys(entry.headers) : []
+  if (!entry || entry.kind === 'oauth') {
+    return []
+  }
+  return Object.keys(entry.kind === 'env' ? entry.env : entry.headers)
 }
 
 const signInManaged = () => new BotFailureError('toolSignInManaged')
@@ -238,15 +243,13 @@ const signInManaged = () => new BotFailureError('toolSignInManaged')
  */
 export function changeBotToolCredentials(
   folder: string,
-  added: ReadonlyMap<string, BotToolCredential>,
+  added: ReadonlyMap<string, BotToolSavedCredential>,
   removed: ReadonlySet<string> = new Set()
 ): BotToolOAuthEntry[] {
   if (added.size === 0 && removed.size === 0) {
     return []
   }
-  refuseUnsealedSecrets(
-    [...added.values()].some((credential) => Object.keys(credential.headers).length > 0)
-  )
+  refuseUnsealedSecrets([...added.values()].some(hasSavedSecretValue))
   const path = botToolCredentialsPath(folder)
   const text = readFileText(path)
   const file = parseStoredFile(folder, text)
@@ -272,14 +275,7 @@ export function changeBotToolCredentials(
     delete current[id]
   }
   for (const [id, credential] of added) {
-    const headers = { ...credential.headers }
-    current[id] = sealEntry(
-      folder,
-      id,
-      credential.source
-        ? { kind: 'source', url: credential.url, source: credential.source, headers }
-        : { kind: 'headers', url: credential.url, headers }
-    )
+    current[id] = sealSavedCredential(folder, id, credential)
   }
   if (added.size === 0 && ended.length === 0) {
     return []

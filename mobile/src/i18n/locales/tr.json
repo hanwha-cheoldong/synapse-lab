@@ -9513,7 +9513,8 @@
       "groupRemoteUnreachableRetry": "{{host}} cihazına ulaşılamadı. {{detail}} Yeniden denemek için tekrar gönderin.",
       "composioKeyCantCreateSessions": "Bu Composio anahtarı oturum oluşturamıyor. {{permission}} izni gerekir.",
       "composioKeyNeedsPermission": "Bu Composio anahtarında bir izin eksik. {{permission}} izni gerekir.",
-      "composioKeyMissingPermission": "Bu Composio anahtarında Synapse Lab'nın ihtiyaç duyduğu bir izin eksik."
+      "composioKeyMissingPermission": "Bu Composio anahtarında Synapse Lab'nın ihtiyaç duyduğu bir izin eksik.",
+      "toolKeyringUnavailable": "Sistem anahtarlığı kullanılamadığından ortam değişkenleri ve üstbilgi değerleri burada kaydedilemiyor. Anahtarlığı kullanılabilir hale getirip yeniden deneyin."
     },
     "automations": {
       "paused": "Duraklatıldı",

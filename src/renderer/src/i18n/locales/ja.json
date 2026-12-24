@@ -1936,6 +1936,10 @@
         "protocol": "モデルコンテキストプロトコル",
         "tools": "ツール",
         "servers": "サーバー"
+      },
+      "sealing": {
+        "unavailable": "システムキーリングを利用できないため、環境変数とヘッダー値をここに保存できません。キーリングを利用可能にしてからもう一度お試しください。",
+        "remoteHost": "このリモートコンピューターに保存された値は、お使いのコンピューターと保護レベルが異なる場合があります。リモートコンピューターのアカウントとバックアップを安全に管理してください。"
       }
     },
     "pairedServerAccess": {
@@ -34357,7 +34361,8 @@
       "composioKeyCantCreateSessions": "この Composio のキーではセッションを作成できません。{{permission}} が必要です。",
       "composioKeyNeedsPermission": "この Composio のキーには権限が不足しています。{{permission}} が必要です。",
       "composioKeyMissingPermission": "この Composio のキーには、Synapse Lab が必要とする権限がありません。",
-      "itemsReadOnly": "この Synapse Lab は、項目を最後に変更した Synapse Lab より古いバージョンです。編集するには Synapse Lab を更新してください。"
+      "itemsReadOnly": "この Synapse Lab は、項目を最後に変更した Synapse Lab より古いバージョンです。編集するには Synapse Lab を更新してください。",
+      "toolKeyringUnavailable": "システムキーリングを利用できないため、環境変数とヘッダー値をここに保存できません。キーリングを利用可能にしてからもう一度お試しください。"
     },
     "lookAroundEvery": {
       "every4h": "8:00〜20:00 の 4 時間ごと",

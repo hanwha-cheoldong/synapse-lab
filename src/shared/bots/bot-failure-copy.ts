@@ -44,6 +44,8 @@ export const BOT_FAILURE_COPY = {
   toolCredentialsRaced: 'The CoBot’s tool credentials changed in another Synapse Lab. Try again.',
   toolSourceManaged: 'Synapse Lab manages this tool. Change it where you set it up.',
   toolValuesUnmoved: 'A tool still holds its saved values. Reopen the CoBot’s tools to move them.',
+  toolKeyringUnavailable:
+    'The system keyring is unavailable, so environment variables and header values can’t be saved here. Make the keyring available and try again.',
   googleAccountsChanged:
     'Its Google accounts changed since you opened them. Check them and save again.',
   toolCodexCheckFailed:

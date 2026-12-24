@@ -9288,7 +9288,8 @@
       "composioKeyCantCreateSessions": "这个 Composio 密钥无法创建会话。它需要 {{permission}}",
       "composioKeyNeedsPermission": "这个 Composio 密钥缺少一项权限。它需要 {{permission}}",
       "composioKeyMissingPermission": "这个 Composio 密钥缺少 Synapse Lab 需要的一项权限",
-      "itemsReadOnly": "当前 Synapse Lab 的版本低于上次更改你的事项时所用的版本。请更新 Synapse Lab 后再编辑。"
+      "itemsReadOnly": "当前 Synapse Lab 的版本低于上次更改你的事项时所用的版本。请更新 Synapse Lab 后再编辑。",
+      "toolKeyringUnavailable": "系统密钥环不可用，因此无法在此保存环境变量和标头值。请先使密钥环可用，然后重试。"
     },
     "setup": {
       "for": "用于 {{name}}",

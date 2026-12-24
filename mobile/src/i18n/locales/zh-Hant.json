@@ -9373,7 +9373,8 @@
       "groupRemoteUnreachableRetry": "無法連線到 {{host}}。{{detail}} 重新發布即可重試。",
       "composioKeyCantCreateSessions": "此 Composio 金鑰無法建立工作階段。它需要 {{permission}}。",
       "composioKeyNeedsPermission": "此 Composio 金鑰缺少一項權限。它需要 {{permission}}。",
-      "composioKeyMissingPermission": "此 Composio 金鑰缺少 Synapse Lab 需要的權限。"
+      "composioKeyMissingPermission": "此 Composio 金鑰缺少 Synapse Lab 需要的權限。",
+      "toolKeyringUnavailable": "系統鑰匙圈無法使用，因此無法在此儲存環境變數與標頭值。請先讓鑰匙圈可用，然後再試一次。"
     },
     "automations": {
       "couldNotFinish": "無法完成",
