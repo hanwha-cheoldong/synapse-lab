@@ -98,22 +98,26 @@ export const BOT_TEMPLATE_SKILL_LINES: Record<BotTemplateSkill, string> = {
   'design-harness': 'Share a versioned design contract and review screen states across platforms.',
   'server-planner':
     'Plan Spring Boot server tasks, API/DB contracts, rollout steps, and risks before editing code.',
+  'server-legacy-systems':
+    'Safe changes to legacy Java servers: old JDK/Spring XML, eGovFrame, Struts/JSP, external WAS, Oracle, Maven/Ant, EUC-KR, and phased modernization.',
   'server-spring-patterns':
     'Kotlin/Java Spring Boot layering, REST API design, error handling, validation, and transactions.',
   'server-db-jpa':
     'JPA query performance (N+1, indexing), transaction hygiene, and zero-downtime DB migrations.',
+  'server-mybatis':
+    'MyBatis/iBatis mapper XML, dynamic SQL safety, result maps, procedures, batch writes, transactions, and version compatibility.',
   'server-tdd-testing':
     'Unit, slice, and integration tests for Spring Boot using JUnit 5, MockK/Mockito, and Testcontainers.',
   'server-code-review-security':
-    'Severity-ranked Spring code review for auth/authz, injection, secrets, JPA, and concurrency.',
+    'Severity-ranked Spring code review for auth/authz, injection, secrets, JPA/MyBatis, and concurrency.',
   'server-build-resolver':
-    'Minimal-change fixes for Gradle, Kotlin/Java compilation, dependency, and static-analysis errors.',
+    'Minimal-change fixes for Gradle, Maven, or Ant builds, Kotlin/Java compilation, dependency, and static-analysis errors.',
   'server-deploy-infra':
     'Docker, CI/CD, and Terraform/IaC authoring with mandatory plan-only review before owner approval.',
   'server-ops-monitoring':
     'Metrics, structured logs, alerts, and read-only incident triage separating facts from hypotheses.',
   'server-verification-loop':
-    'Final verification gate for Spring build, tests, static analysis, security, and SKIPPED reporting.',
+    'Final verification gate for server build, tests, static analysis, security, and SKIPPED reporting.',
   'electron-planner':
     'Reads repository rules and work-item contracts, reports feasibility questions first, and checks platform, remote, mobile, and folder workspace impact.',
   'electron-architecture':
