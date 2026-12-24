@@ -1,4 +1,3 @@
-import { realpathSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
@@ -7,14 +6,6 @@ type IsolatedHomeInput = {
   platform?: NodeJS.Platform
   env?: NodeJS.ProcessEnv
   accountHome?: string
-}
-
-function canonicalPath(candidate: string): string {
-  try {
-    return realpathSync.native(candidate)
-  } catch {
-    return path.resolve(candidate)
-  }
 }
 
 /** The temporary HOME an unpackaged macOS app was launched with, or null on a normal or packaged run. */
@@ -28,7 +19,8 @@ export function getIsolatedDevHome({
   if (isPackaged || platform !== 'darwin' || !env.HOME) {
     return null
   }
-  return canonicalPath(env.HOME) === canonicalPath(accountHome) ? null : env.HOME
+  // Lexical compare: startup must not add synchronous fs calls on the main thread.
+  return path.resolve(env.HOME) === path.resolve(accountHome) ? null : env.HOME
 }
 
 /** Applies the mock keychain to an isolated run and returns its appData directory, else null. */
