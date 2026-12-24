@@ -1,4 +1,5 @@
 import { claudeBotSessionOptions } from './claude-bot-session-options'
+import { claudeLaunchMcpServers } from './claude-structured-launch-mcp'
 import { withSessionMcpToolsEnv } from '../../../mcp-servers/session-mcp-tools'
 import { CHAT_REPLY_LANGUAGE_INSTRUCTION } from '../../../../shared/agent-session/chat-reply-language-instruction'
 import {
@@ -30,12 +31,7 @@ import { withClaudeArtifactChoice } from './claude-artifact-env'
 import { CLAUDE_DEFAULT_SETTING_SOURCES, claudeDiscoveryOptions } from './claude-discovery-options'
 import { claudeInChromeDefaultArgs } from '../../configuration/claude-in-chrome-default'
 import { claudeConfigDirEnvPatch } from './claude-config-dir-pin'
-import { claudeOwnServerNames } from '../../../bots/bot-tools-claude'
-import { forgetClaudeNeedsAuth } from '../../configuration/claude-needs-auth-cache'
-import {
-  deliverHostMcpServers,
-  noteSessionIgnoresHostMcp
-} from '../../../mcp-servers/session-host-mcp-delivery'
+import { noteSessionIgnoresHostMcp } from '../../../mcp-servers/session-host-mcp-delivery'
 import { noteClaudeMcpConfigRefused } from '../../../mcp-servers/mcp-agent-problems'
 import type { ClaudeCliFlagSupport } from '../../cli-capabilities/claude-cli-flag-support'
 import { resolveClaudeLaunchFlags } from './claude-structured-launch-flags'
@@ -263,18 +259,13 @@ export function claudeStructuredLaunchPart(
         claudeConfigDir: launchHome
       })
     }
-    // Refused, no host server reaches Claude, so none is recorded as Orca's or leaks its token.
-    const offered = refused.mcpConfig ? tools.beside(tools.hostNames).tools : tools
-    // The host list's servers the launch account's own Claude config doesn't already name.
-    const delivered = await deliverHostMcpServers(record.sessionId, 'Claude Code', offered, () =>
-      claudeOwnServerNames(launchEnv.CLAUDE_CONFIG_DIR?.trim() || null, cwd)
+    const gate = await claudeLaunchMcpServers(
+      deps.cliFlags,
+      { command, prefixArgs, cwd, env: launchEnv },
+      { sessionId: record.sessionId, configHome: launchHome, refused: refused.mcpConfig },
+      tools
     )
-    if (!refused.mcpConfig) {
-      void forgetClaudeNeedsAuth(
-        launchHome,
-        delivered.servers.map((server) => server.name)
-      )
-    }
+    const delivered = gate.tools
     return {
       launch: {
         pathToClaudeCodeExecutable: command,
@@ -285,7 +276,13 @@ export function claudeStructuredLaunchPart(
           ...CLAUDE_STRUCTURED_BASE_OPTIONS,
           ...permission,
           ...discovery,
-          ...(await claudeBotSessionOptions(basis, linked.projects, delivered, flags)),
+          ...(await claudeBotSessionOptions(
+            basis,
+            linked.projects,
+            delivered,
+            { refused, mcpServersDelivery: gate.delivery ?? flags.mcpServersDelivery },
+            gate.withheld?.servers
+          )),
           ...(promptSuggestions ? { promptSuggestions } : {}),
           extraArgs: {
             ...discovery.extraArgs,
@@ -307,6 +304,7 @@ export function claudeStructuredLaunchPart(
           deps.cliFlags ? deps.cliFlags.check(flag, probeLaunch, ...budget) : 'unknown',
         continuesChain,
         readOnly: basis.readOnly,
+        ...(gate.withheld && !basis.readOnly ? { mcpWithheld: gate.withheld } : {}),
         ...(deps.backgroundCompaction !== undefined
           ? { backgroundCompaction: deps.backgroundCompaction() }
           : {}),

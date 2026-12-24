@@ -2487,6 +2487,10 @@
       },
       "usageLimitActions": {
         "statusUnknown": "Zeitpunkt des Zurücksetzens unbekannt."
+      },
+      "notices": {
+        "mcpCliOutdated": "Nicht verbunden: {{servers}}. Claude Code {{current}} ist hier zu alt für Server mit gespeicherten Schlüsseln ({{required}} oder neuer erforderlich). Aktualisiere mit `claude update` und starte dann einen neuen Chat.",
+        "mcpCliUnverified": "Nicht verbunden: {{servers}}. Die Claude-Code-Version konnte hier nicht geprüft werden; Server mit gespeicherten Schlüsseln benötigen {{required}} oder neuer. Prüfe sie mit `claude --version` und starte dann einen neuen Chat."
       }
     },
     "hostOfflineBanner": {
@@ -8856,7 +8860,9 @@
       "valueSaved": "Gespeichert",
       "hostMcpServers": "Deine MCP-Server",
       "signInNeedsNewerOrca": "Die Anmeldung bei Apps erfordert eine neuere Version.",
-      "lostLogin": "Gespeicherte Anmeldung oder Schlüssel fehlt"
+      "lostLogin": "Gespeicherte Anmeldung oder Schlüssel fehlt",
+      "cliOutdated": "Nicht verbunden: Claude Code {{current}} ist älter als {{required}}. Aktualisiere mit `claude update` und starte dann einen neuen Chat.",
+      "cliUnverified": "Nicht verbunden: Die Claude-Code-Version konnte nicht geprüft werden ({{required}} oder neuer erforderlich). Prüfe sie mit `claude --version` und starte dann einen neuen Chat."
     },
     "handToBot": {
       "title": "{{name}} an einen CoBot übergeben",

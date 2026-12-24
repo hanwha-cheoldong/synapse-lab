@@ -4096,6 +4096,8 @@
       }
     },
     "tools": {
+      "cliOutdated": "Not connected: Claude Code {{current}} is older than {{required}}. Update it with `claude update`, then start a new chat.",
+      "cliUnverified": "Not connected: couldn’t check the Claude Code version ({{required}} or later needed). Check it with `claude --version`, then start a new chat.",
       "signInFailure": {
         "desktopOnly": "Sign in from Synapse Lab on {{host}}."
       }
@@ -4981,6 +4983,8 @@
         "historyItemTooLarge": "This part of the chat was too large to show.",
         "historyRepaired": "Part of this chat's history couldn't be loaded.",
         "idleCompaction": "Context compacted while idle",
+        "mcpCliOutdated": "Not connected: {{servers}}. Claude Code {{current}} here is too old for servers with saved keys, which need {{required}} or later. Update it with `claude update`, then start a new chat.",
+        "mcpCliUnverified": "Not connected: {{servers}}. Couldn’t check the Claude Code version here, and servers with saved keys need {{required}} or later. Check it with `claude --version`, then start a new chat.",
         "modelFallback": "Claude switched models: {{from}} → {{to}}.",
         "orcaStopCanContinue": "You can continue in this conversation.",
         "orcaStopCrash": "Synapse Lab on {{machine}} stopped unexpectedly while this response was in progress.",

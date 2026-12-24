@@ -2251,6 +2251,10 @@
         "all": "All",
         "count_one": "{{count}} run",
         "count_other": "{{count}} runs"
+      },
+      "notices": {
+        "mcpCliOutdated": "Not connected: {{servers}}. Claude Code {{current}} here is too old for servers with saved keys, which need {{required}} or later. Update it with `claude update`, then start a new chat.",
+        "mcpCliUnverified": "Not connected: {{servers}}. Couldn’t check the Claude Code version here, and servers with saved keys need {{required}} or later. Check it with `claude --version`, then start a new chat."
       }
     },
     "hostOfflineBanner": {
@@ -8770,7 +8774,9 @@
       "valueSaved": "Saved",
       "hostMcpServers": "Your MCP servers",
       "signInNeedsNewerOrca": "Signing in to apps needs a newer version.",
-      "lostLogin": "Saved sign-in or key is missing"
+      "lostLogin": "Saved sign-in or key is missing",
+      "cliOutdated": "Not connected: Claude Code {{current}} is older than {{required}}. Update it with `claude update`, then start a new chat.",
+      "cliUnverified": "Not connected: couldn’t check the Claude Code version ({{required}} or later needed). Check it with `claude --version`, then start a new chat."
     },
     "handToBot": {
       "title": "Hand {{name}} to a CoBot",

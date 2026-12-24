@@ -341,6 +341,7 @@ function ownTool(
 export async function readBotLaunchServers(folder: string): Promise<{
   servers: BotToolServer[]
   launched: BotLaunchedTools
+  credentials: ReadonlyMap<string, unknown>
 }> {
   // Read before the file: a write in between makes this launch look stale, never current.
   const epoch = botToolsEpoch(folder)
@@ -349,6 +350,7 @@ export async function readBotLaunchServers(folder: string): Promise<{
     isLaunchServerAuthenticated(server, snapshot.credentials)
   )
   return {
+    credentials: snapshot.credentials,
     servers: await Promise.all(filtered.map((server) => withSavedBotToolEnv(folder, server))),
     launched: { folder, revision: botToolsRevision(snapshot.version, epoch), epoch }
   }

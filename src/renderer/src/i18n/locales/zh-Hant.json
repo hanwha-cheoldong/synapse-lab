@@ -23520,7 +23520,9 @@
         "automaticSwitchOnwardMoved": "{{from}} 尚未登入。已切換至 {{to}}",
         "permissionNextMessage": "{{mode}} 將從你的下一則訊息開始套用。停止目前回覆即可立即套用。",
         "permissionOwnNextMessage": "{{agent}} 設定將從你的下一則訊息開始套用。停止目前回覆即可立即套用。",
-        "codexModelRerouted": "Codex 已切換模型：{{from}} → {{to}}。"
+        "codexModelRerouted": "Codex 已切換模型：{{from}} → {{to}}。",
+        "mcpCliOutdated": "未連線：{{servers}}。此處的 Claude Code {{current}} 版本過舊，無法用於帶有已儲存金鑰的伺服器（需要 {{required}} 以上版本）。請執行 `claude update` 更新，然後開始新聊天。",
+        "mcpCliUnverified": "未連線：{{servers}}。無法檢查此處的 Claude Code 版本，帶有已儲存金鑰的伺服器需要 {{required}} 以上版本。請執行 `claude --version` 檢查，然後開始新聊天。"
       },
       "composer": {
         "planMode": "計畫",
@@ -34530,7 +34532,9 @@
         "expired": "登入已逾期。請再試一次。",
         "couldNotSignIn": "無法登入。請再試一次。"
       },
-      "lostLogin": "缺少已儲存的登入資訊或金鑰"
+      "lostLogin": "缺少已儲存的登入資訊或金鑰",
+      "cliOutdated": "未連線：Claude Code {{current}} 低於 {{required}}。請執行 `claude update` 更新，然後開始新聊天。",
+      "cliUnverified": "未連線：無法檢查 Claude Code 版本（需要 {{required}} 以上版本）。請執行 `claude --version` 檢查，然後開始新聊天。"
     },
     "teamShare": {
       "shareWithTeammates": "與隊友分享…",

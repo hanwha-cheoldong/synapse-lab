@@ -22,6 +22,8 @@ export type McpCommandServer = Extract<BotToolServer, { command: string }>
 
 /** A launch's servers, and which of them are command servers Orca runs once, by name to their id. */
 export type McpLaunchServers = {
+  /** Names of the servers with saved values. */
+  keyed?: string[]
   servers: BotToolServer[]
   sharedProcesses: ReadonlyMap<string, string>
 }

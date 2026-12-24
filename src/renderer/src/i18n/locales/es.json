@@ -23371,7 +23371,9 @@
         "automaticSwitchOnwardMoved": "{{from}} no tiene sesión iniciada. Se cambió a {{to}}",
         "permissionNextMessage": "{{mode}} se aplica a partir de tu próximo mensaje. Detén esta respuesta para aplicarlo ahora.",
         "permissionOwnNextMessage": "La configuración de {{agent}} se aplica a partir de tu próximo mensaje. Detén esta respuesta para aplicarla ahora.",
-        "codexModelRerouted": "Codex cambió de modelo: {{from}} → {{to}}."
+        "codexModelRerouted": "Codex cambió de modelo: {{from}} → {{to}}.",
+        "mcpCliOutdated": "No conectado: {{servers}}. Claude Code {{current}} es demasiado antiguo aquí para servidores con claves guardadas (se necesita {{required}} o posterior). Actualízalo con `claude update` y empieza un chat nuevo.",
+        "mcpCliUnverified": "No conectado: {{servers}}. No se pudo comprobar la versión de Claude Code aquí; los servidores con claves guardadas necesitan {{required}} o posterior. Compruébala con `claude --version` y empieza un chat nuevo."
       },
       "providerFrame": {
         "byteCount_one": "{{count}} byte",
@@ -35243,7 +35245,9 @@
         "expired": "El inicio de sesión caducó. Inténtalo de nuevo.",
         "couldNotSignIn": "No se pudo iniciar sesión. Inténtalo de nuevo."
       },
-      "lostLogin": "Falta el inicio de sesión o la clave guardada"
+      "lostLogin": "Falta el inicio de sesión o la clave guardada",
+      "cliOutdated": "No conectado: Claude Code {{current}} es anterior a {{required}}. Actualízalo con `claude update` y empieza un chat nuevo.",
+      "cliUnverified": "No conectado: no se pudo comprobar la versión de Claude Code (se necesita {{required}} o posterior). Compruébala con `claude --version` y empieza un chat nuevo."
     },
     "teamShare": {
       "shareWithTeammates": "Compartir con compañeros…",

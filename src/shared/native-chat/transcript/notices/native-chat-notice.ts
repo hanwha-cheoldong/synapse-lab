@@ -12,6 +12,10 @@ import {
   type AgentAccountSwitchNotice
 } from './agent-account-switch-notice'
 import {
+  readMcpCliWithheldFrame,
+  type McpCliWithheldNotice
+} from '../../../mcp-servers/mcp-saved-key-cli'
+import {
   readAgentPermissionNextMessageFrame,
   type AgentPermissionNextMessageNotice
 } from './agent-permission-next-message-notice'
@@ -86,6 +90,7 @@ export type NativeChatNoticeLook =
   | { kind: 'model-fallback'; provider: 'claude' | 'codex'; from: string; to: string }
   /** A turn finishing on the account it started on, or a chat that couldn't start on the selected one. */
   | ({ kind: 'account-switch' } & AgentAccountSwitchNotice)
+  | ({ kind: 'mcp-cli-withheld' } & McpCliWithheldNotice)
   /** A permission pick that couldn't apply to the running reply and waits for the next message. */
   | ({ kind: 'permission-next-message' } & AgentPermissionNextMessageNotice)
   /** Faint, as a system row with no notice of its own is. */
@@ -211,6 +216,13 @@ export function nativeChatNoticeLook(
       : null
   if (accountSwitch) {
     return { kind: 'account-switch', ...accountSwitch }
+  }
+  const mcpWithheld =
+    presentation === AGENT_SESSION_TURN_NOTICE_PRESENTATION && !block.failure
+      ? readMcpCliWithheldFrame(block.providerFrame)
+      : null
+  if (mcpWithheld) {
+    return { kind: 'mcp-cli-withheld', ...mcpWithheld }
   }
   const permissionNextMessage =
     presentation === AGENT_SESSION_TURN_NOTICE_PRESENTATION && !block.failure

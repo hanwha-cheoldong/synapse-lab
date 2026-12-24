@@ -1,3 +1,4 @@
+import type { McpCliWithheldNotice } from '../../../../shared/mcp-servers/mcp-saved-key-cli'
 import type { Options as ClaudeAgentSdkOptions } from '@anthropic-ai/claude-agent-sdk'
 import type { ClaudeAccountRecipe } from '../../../../shared/agent-session/lifecycle/accounts/agent-session-acquired-account'
 import type { ReadOnlySessionMode } from '../../../bots/bot-look-around-policy'
@@ -54,6 +55,8 @@ export type ClaudeStructuredLaunch = {
   configuredProgram?: string
   /** Chain head replaced by this rewind fork. */
   forkedFromKey?: string
+  /** MCP servers this launch left out because the CLI can't take their saved values. */
+  mcpWithheld?: McpCliWithheldNotice
   /** The session may only read; its permission requests are refused, never prompted. */
   readOnly?: ReadOnlySessionMode | null
   /** Host opt-in for Claude's native `precomputeCompactionEnabled` flag; false disables it at spawn,

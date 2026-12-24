@@ -25,6 +25,7 @@ import type {
   ClaudeStructuredSessionAdapterDeps
 } from '../claude-structured-session-state'
 import type { ClaudeStructuredSessionEvent } from '../lifecycle/claude-structured-session-event'
+import { CLAUDE_MCP_WITHHELD_NOTE_ID, claudeMcpWithheldRow } from './claude-mcp-withheld-note'
 
 type ClaudeOpenInput = {
   request: StructuredAgentSessionProviderOpenInput
@@ -164,6 +165,14 @@ async function openStartingClaudeSession(
       void applyKeptClaudeModeOwed(session, undefined).catch(() => {})
     }
     input.publishChildWork?.(request.sessionId, session)
+  }
+  const { mcpWithheld } = session.initialization
+  // A kept agent was launched earlier, so this launch's choice isn't what it runs with.
+  if (!kept && mcpWithheld && events) {
+    events.appendItem(CLAUDE_MCP_WITHHELD_NOTE_ID, claudeMcpWithheldRow(mcpWithheld), {
+      turnScope: { kind: 'thread' }
+    })
+    events.publish()
   }
   // With no turn end saved (the first turn never finished here), what came after its prompt.
   const fromFirstPrompt = !leafUuid && origin?.kind !== 'native_copy'

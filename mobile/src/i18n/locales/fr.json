@@ -2554,6 +2554,10 @@
       },
       "usageLimitActions": {
         "statusUnknown": "Heure de réinitialisation inconnue."
+      },
+      "notices": {
+        "mcpCliOutdated": "Non connecté : {{servers}}. Claude Code {{current}} est trop ancien ici pour les serveurs avec des clés enregistrées ({{required}} ou version ultérieure requise). Mettez-le à jour avec `claude update`, puis démarrez une nouvelle discussion.",
+        "mcpCliUnverified": "Non connecté : {{servers}}. Impossible de vérifier la version de Claude Code ici ; les serveurs avec des clés enregistrées exigent la version {{required}} ou ultérieure. Vérifiez avec `claude --version`, puis démarrez une nouvelle discussion."
       }
     },
     "hostOfflineBanner": {
@@ -9057,7 +9061,9 @@
       "valueSaved": "Enregistré",
       "hostMcpServers": "Vos serveurs MCP",
       "signInNeedsNewerOrca": "La connexion aux apps nécessite une version plus récente.",
-      "lostLogin": "Connexion ou clé enregistrée manquante"
+      "lostLogin": "Connexion ou clé enregistrée manquante",
+      "cliOutdated": "Non connecté : Claude Code {{current}} est antérieur à {{required}}. Mettez-le à jour avec `claude update`, puis démarrez une nouvelle discussion.",
+      "cliUnverified": "Non connecté : impossible de vérifier la version de Claude Code ({{required}} ou ultérieure requise). Vérifiez avec `claude --version`, puis démarrez une nouvelle discussion."
     },
     "handToBot": {
       "title": "Transmettre {{name}} à un CoBot",

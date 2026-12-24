@@ -2481,6 +2481,10 @@
       },
       "usageLimitActions": {
         "statusUnknown": "重置时间未知"
+      },
+      "notices": {
+        "mcpCliOutdated": "未连接：{{servers}}。此处的 Claude Code {{current}} 版本过旧，无法用于带有已保存密钥的服务器（需要 {{required}} 或更高版本）。请运行 `claude update` 更新，然后开始新聊天。",
+        "mcpCliUnverified": "未连接：{{servers}}。无法检查此处的 Claude Code 版本，带有已保存密钥的服务器需要 {{required}} 或更高版本。请运行 `claude --version` 检查，然后开始新聊天。"
       }
     },
     "hostOfflineBanner": {
@@ -8890,7 +8894,9 @@
       "valueSaved": "已保存",
       "hostMcpServers": "你的 MCP 服务器",
       "signInNeedsNewerOrca": "登录应用需要更新的版本。",
-      "lostLogin": "已保存的登录信息或密钥缺失"
+      "lostLogin": "已保存的登录信息或密钥缺失",
+      "cliOutdated": "未连接：Claude Code {{current}} 低于 {{required}}。请运行 `claude update` 更新，然后开始新聊天。",
+      "cliUnverified": "未连接：无法检查 Claude Code 版本（需要 {{required}} 或更高版本）。请运行 `claude --version` 检查，然后开始新聊天。"
     },
     "handToBot": {
       "title": "将 {{name}} 交给 CoBot",

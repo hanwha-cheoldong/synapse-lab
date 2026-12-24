@@ -16,11 +16,14 @@ import {
 import {
   botToolEntries,
   botToolsPath,
-  isLaunchServerAuthenticated,
   readBotToolsSnapshot,
   withSavedBotToolEnv,
   type BotToolsSnapshot
 } from '../bots/bot-tools-file'
+import {
+  isLaunchServerAuthenticated,
+  savedValueServerNames
+} from '../bots/bot-tool-launch-authentication'
 import type { BotToolEntry } from '../bots/bot-tool-entry-extras'
 import { mcpHostListFolder } from './mcp-host-list-folder'
 import { sharedIds, type McpLaunchServers } from './mcp-shared-process-servers'
@@ -96,12 +99,17 @@ export async function mcpServersForLaunch(
 }
 
 async function launchServersIn(
-  { all, on }: LaunchEntries,
+  { all, on, snapshot }: LaunchEntries,
   folder: string
 ): Promise<McpLaunchServers> {
   const names = new Set(on.map(({ server }) => server.name))
   const shared = [...sharedIds(all)].filter(([name]) => names.has(name))
+  const keyed = savedValueServerNames(
+    on.map(({ server }) => server),
+    snapshot.credentials
+  )
   return {
+    ...(keyed.length > 0 ? { keyed } : {}),
     servers: await Promise.all(on.map(({ server }) => withSavedBotToolEnv(folder, server))),
     sharedProcesses: new Map(shared)
   }
@@ -119,7 +127,7 @@ export async function mcpServersWithDigestsForLaunch(
   read: McpHostListRead = readBotToolsSnapshot
 ): Promise<McpLaunchServers & { digests: Record<string, string>; configFileMissing: boolean }> {
   const entries = await launchEntries(agent, workspace, folder, read)
-  const { servers, sharedProcesses } = await launchServersIn(entries, folder)
+  const { servers, sharedProcesses, keyed } = await launchServersIn(entries, folder)
   const digests = Object.fromEntries(
     entries.on.map(({ server }) => [
       server.name,
@@ -127,6 +135,7 @@ export async function mcpServersWithDigestsForLaunch(
     ])
   )
   return {
+    ...(keyed ? { keyed } : {}),
     servers,
     sharedProcesses,
     digests,
