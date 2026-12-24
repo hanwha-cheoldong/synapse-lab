@@ -23,6 +23,7 @@ import {
 } from '../../../../../shared/mcp-servers/mcp-server-catalog'
 import { addMcpServer, type McpServerView } from '@/runtime/mcp-servers/mcp-servers-client'
 import type { McpServerWorkspaces } from '../../../../../shared/mcp-servers/mcp-servers'
+import type { SecretSealing } from '../../../../../shared/secure-storage/secret-store'
 import {
   McpServersCatalog,
   mcpCatalogLine,
@@ -145,6 +146,7 @@ function Catalog({
 export function McpServersAddDialog({
   target,
   servers,
+  secretSealing,
   open,
   onOpenChange,
   onSignIn,
@@ -153,6 +155,7 @@ export function McpServersAddDialog({
 }: {
   target: RuntimeClientTarget
   servers: readonly McpServerView[]
+  secretSealing?: SecretSealing
   open: boolean
   onOpenChange: (open: boolean) => void
   onSignIn: (server: McpSignInServer) => void
@@ -222,6 +225,7 @@ export function McpServersAddDialog({
           <McpCustomServerStep
             target={target}
             servers={servers}
+            secretSealing={secretSealing}
             initial={step.initial}
             headerPrefixes={step.headerPrefixes}
             workspaces={workspaces}

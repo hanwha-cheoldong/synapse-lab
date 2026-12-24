@@ -9251,7 +9251,8 @@
       "groupRemoteUnreachableRetry": "No se pudo contactar con {{host}}. {{detail}} Publica de nuevo para reintentarlo.",
       "composioKeyCantCreateSessions": "Esta clave de Composio no puede crear sesiones. Necesita {{permission}}.",
       "composioKeyNeedsPermission": "A esta clave de Composio le falta un permiso. Necesita {{permission}}.",
-      "composioKeyMissingPermission": "A esta clave de Composio le falta un permiso que Synapse Lab necesita."
+      "composioKeyMissingPermission": "A esta clave de Composio le falta un permiso que Synapse Lab necesita.",
+      "toolKeyringUnavailable": "El llavero del sistema no está disponible, por lo que no se pueden guardar variables de entorno ni valores de encabezado aquí. Habilita el llavero e inténtalo de nuevo."
     },
     "automations": {
       "couldNotFinish": "No pudo terminar",

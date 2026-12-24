@@ -9048,7 +9048,8 @@
       "groupRemoteUnreachableRetry": "{{host}} war nicht erreichbar. {{detail}} Poste erneut, um es noch einmal zu versuchen.",
       "composioKeyCantCreateSessions": "Dieser Composio-Schlüssel kann keine Sitzungen erstellen. Er benötigt {{permission}}.",
       "composioKeyNeedsPermission": "Diesem Composio-Schlüssel fehlt eine Berechtigung. Er benötigt {{permission}}.",
-      "composioKeyMissingPermission": "Diesem Composio-Schlüssel fehlt eine Berechtigung, die Synapse Lab benötigt."
+      "composioKeyMissingPermission": "Diesem Composio-Schlüssel fehlt eine Berechtigung, die Synapse Lab benötigt.",
+      "toolKeyringUnavailable": "Der System-Schlüsselbund ist nicht verfügbar, daher können Umgebungsvariablen und Header-Werte hier nicht gespeichert werden. Stelle den Schlüsselbund bereit und versuche es erneut."
     },
     "automations": {
       "couldNotFinish": "Fehlgeschlagen",

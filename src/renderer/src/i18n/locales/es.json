@@ -1951,6 +1951,10 @@
         "protocol": "protocolo de contexto de modelo",
         "tools": "herramientas",
         "servers": "servidores"
+      },
+      "sealing": {
+        "unavailable": "El llavero del sistema no está disponible, por lo que no se pueden guardar variables de entorno ni valores de encabezado aquí. Habilita el llavero e inténtalo de nuevo.",
+        "remoteHost": "Los valores guardados en este equipo remoto pueden tener un nivel de protección distinto al de tu equipo. Mantén seguras la cuenta y las copias de seguridad del equipo remoto."
       }
     },
     "pairedServerAccess": {
@@ -34819,7 +34823,8 @@
       "composioKeyCantCreateSessions": "Esta clave de Composio no puede crear sesiones. Necesita {{permission}}.",
       "composioKeyNeedsPermission": "A esta clave de Composio le falta un permiso. Necesita {{permission}}.",
       "composioKeyMissingPermission": "A esta clave de Composio le falta un permiso que Synapse Lab necesita.",
-      "itemsReadOnly": "Este Synapse Lab es más antiguo que el que modificó tus elementos por última vez. Actualiza Synapse Lab para editarlos."
+      "itemsReadOnly": "Este Synapse Lab es más antiguo que el que modificó tus elementos por última vez. Actualiza Synapse Lab para editarlos.",
+      "toolKeyringUnavailable": "El llavero del sistema no está disponible, por lo que no se pueden guardar variables de entorno ni valores de encabezado aquí. Habilita el llavero e inténtalo de nuevo."
     },
     "lookAroundEvery": {
       "every4h": "Cada 4 horas, de 8:00 a 20:00",

@@ -74,10 +74,11 @@ export async function readRawBotToolsSnapshot(folder: string): Promise<BotToolsS
 export const hasInlineHeaders = (server: BotToolServer): boolean =>
   'url' in server && Object.keys(server.headers ?? {}).length > 0
 
+export const hasInlineEnv = (server: BotToolServer): boolean =>
+  !('url' in server) && Object.keys(server.env ?? {}).length > 0
+
 export const credentialsOf = (servers: readonly BotToolServer[]): Set<string> =>
-  new Set(
-    servers.flatMap((server) => ('url' in server && server.credential ? [server.credential] : []))
-  )
+  new Set(servers.flatMap((server) => (server.credential ? [server.credential] : [])))
 
 /** Each server with its extra keys; `file.servers` and `servers` list the same entries in order. */
 export const botToolEntries = (snapshot: BotToolsSnapshot): BotToolEntry[] =>

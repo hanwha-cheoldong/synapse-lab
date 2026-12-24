@@ -9479,7 +9479,8 @@
       "groupRemoteUnreachableRetry": "Couldn't reach {{host}}. {{detail}} Post again to retry.",
       "composioKeyCantCreateSessions": "This Composio key can’t create sessions. It needs {{permission}}.",
       "composioKeyNeedsPermission": "This Composio key is missing a permission. It needs {{permission}}.",
-      "composioKeyMissingPermission": "This Composio key is missing a permission Synapse Lab needs."
+      "composioKeyMissingPermission": "This Composio key is missing a permission Synapse Lab needs.",
+      "toolKeyringUnavailable": "The system keyring is unavailable, so environment variables and header values can’t be saved here. Make the keyring available and try again."
     },
     "usageLimit": {
       "continuesAt": "Continues at {{time}}",

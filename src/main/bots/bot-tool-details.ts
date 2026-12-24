@@ -31,6 +31,10 @@ export function botToolDetailsOf(
 ): BotToolDetails {
   const masked = (values: Record<string, string> | undefined) =>
     Object.keys(values ?? {}).map((key) => ({ key, configured: true }))
+  const credentialKeys = server.credential
+    ? botToolCredentialHeaderNames(folder, server.credential)
+    : null
+  const maskedFromCredential = credentialKeys?.map((key) => ({ key, configured: true }))
   return {
     version,
     server:
@@ -39,14 +43,14 @@ export function botToolDetailsOf(
             name: server.name,
             url: server.url,
             transport: 'http',
-            headers: server.credential
-              ? botToolCredentialHeaderNames(folder, server.credential).map((key) => ({
-                  key,
-                  configured: true
-                }))
-              : masked(server.headers)
+            headers: maskedFromCredential ?? masked(server.headers)
           }
-        : { name: server.name, command: server.command, args: server.args, env: masked(server.env) }
+        : {
+            name: server.name,
+            command: server.command,
+            args: server.args,
+            env: maskedFromCredential ?? masked(server.env)
+          }
   }
 }
 
