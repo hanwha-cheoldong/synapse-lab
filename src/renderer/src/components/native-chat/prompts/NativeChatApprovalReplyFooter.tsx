@@ -3,6 +3,8 @@ import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
 import { focusAtEnd } from '@/lib/text-input/focus/editable-target'
 import { cn } from '@/lib/class-names'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
+import { NativeChatPastedKeyChoices } from '../paste/pasted-key/NativeChatPastedKeyChoices'
+import { pastedKeyFieldHandlers } from '../paste/pasted-key/pasted-key-field'
 import { useTranslate } from '@/i18n/use-translate'
 import {
   nativeChatEnterAction,
@@ -65,9 +67,15 @@ export function NativeChatApprovalReplyFooter({
         compact ? '-mx-2.5 -mb-2 mt-0.5 py-1.5 pr-2 pl-[30px]' : '-mx-4 -mb-3 mt-1 px-4 py-2'
       )}
     >
+      <NativeChatPastedKeyChoices
+        text={words.value}
+        getField={() => inputRef.current}
+        className={compact ? 'mt-1' : 'mt-1.5'}
+      />
       <div className={cn('flex min-w-[min(100%,12rem)] flex-1', compact ? 'py-0.5' : 'py-1.5')}>
         <ImeTextarea
           ref={inputRef}
+          {...pastedKeyFieldHandlers}
           dir="auto"
           rows={1}
           aria-label={words.placeholder}

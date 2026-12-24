@@ -10,6 +10,7 @@ import {
 import { readBotToolCredentialsReader } from './bot-tool-credentials-async'
 import type { BotToolSavedCredential } from './bot-tool-env-credentials'
 import { botToolsPath } from './bot-tools-path'
+import { recoverInterruptedBotToolsSave } from './bot-tools-save-recovery'
 import { hasInlineEnv, hasInlineHeaders, type BotToolsSnapshot } from './bot-tools-snapshot'
 
 /** How this host currently protects saved tool values, or undefined when unavailable. */
@@ -34,6 +35,7 @@ export async function readMigratedBotToolsSnapshot(
   readRaw: (folder: string) => Promise<BotToolsSnapshot>,
   migrate: (snapshot: BotToolsSnapshot) => void
 ): Promise<BotToolsSnapshot> {
+  await recoverInterruptedBotToolsSave(folder)
   const snapshot = await readRaw(folder)
   const needsHeaderMove = snapshot.servers.some(hasInlineHeaders)
   const needsEnvMove = snapshot.servers.some(hasInlineEnv)

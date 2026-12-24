@@ -3,12 +3,14 @@ import {
   hasUnsavedNativeChatComposerDraftChange
 } from '../../drafts/native-chat-composer-draft-memory'
 import { useNativeChatPromptOpeningState } from './use-native-chat-prompt-opening-state'
+import { maskedDroppedText } from '../../paste/pasted-key/pasted-key-field'
+import { maskPastedKeys } from '../../paste/pasted-key/pasted-key-tokens'
 import { resolveNativeChatPastedText } from '../../paste/native-chat-composer-pasted-text-references'
 import { NativeChatPastedTextScopeProvider } from './native-chat-pasted-text-state'
 import { writeNativeChatDraftDocument } from '../../drafts/native-chat-draft-views'
 import { subscribeToNativeChatComposerDraft } from '../../drafts/native-chat-composer-draft-store'
 
-import { TextSelection } from '@tiptap/pm/state'
+import { TextSelection, Selection } from '@tiptap/pm/state'
 import { memo, useCallback, useLayoutEffect, useMemo, useRef } from 'react'
 import { shallow } from '@/store/shallow'
 import { EditorContent } from '@tiptap/react'
@@ -137,7 +139,9 @@ function NativePromptEditor({
           return false
         }
         const content = editor.schema.nodeFromJSON(
-          promptTextContent(stripNativeChatAddedText(scopeKey, toLfPastedText(text)))
+          promptTextContent(
+            maskPastedKeys(stripNativeChatAddedText(scopeKey, toLfPastedText(text)))
+          )
         )
         if (!content) {
           return false
@@ -146,7 +150,20 @@ function NativePromptEditor({
         return true
       },
       transformPasted: addedSlice.transformPasted,
-      handleDrop: addedSlice.handleDrop,
+      // Dropped text is judged as pasted text is; a drag within the draft stays as it is.
+      handleDrop: (view, event, _slice, moved) => {
+        const masked = moved || view.dragging ? null : maskedDroppedText(event.dataTransfer)
+        if (masked === null) {
+          return addedSlice.handleDrop()
+        }
+        const at = view.posAtCoords({ left: event.clientX, top: event.clientY })
+        if (at) {
+          view.dispatch(view.state.tr.setSelection(Selection.near(view.state.doc.resolve(at.pos))))
+        }
+        pastePromptContent(view, editor.schema.nodeFromJSON(promptTextContent(masked)))
+        event.preventDefault()
+        return true
+      },
       clipboardTextSerializer: (slice) =>
         resolveNativeChatPastedText(
           scopeKey ?? '',
