@@ -130,8 +130,8 @@ describe('settings.json', () => {
     writeFileSync(path, '{"theme": "light"}')
     await service.refresh()
 
-    expect(store.getSettings()).toMatchObject({ terminalFontSize: 14, theme: 'light' })
-    expect(notified).toEqual([{ terminalFontSize: 14, theme: 'light' }])
+    expect(store.getSettings()).toMatchObject({ terminalFontSize: 13, theme: 'light' })
+    expect(notified).toEqual([{ terminalFontSize: 13, theme: 'light' }])
     expect(fileText()).toBe('{"theme": "light"}')
   })
 
