@@ -26,7 +26,7 @@ export function NativeChatPairedServerAccessCard({
   const server = serverName || t('bots.needs.pairedAskThisServer', 'this server')
   const title = t(
     'components.native-chat.pairedServerAsk.accessTitle',
-    'Let {{server}} message your bots?',
+    'Let {{server}} message your CoBots?',
     { server }
   )
   const aboutLabel = t('components.native-chat.pairedServerAsk.about', 'About this request')
@@ -115,7 +115,7 @@ export function NativeChatPairedServerAccessCard({
                   <p>
                     {t(
                       'components.native-chat.pairedServerAsk.aboutBody',
-                      'An agent on {{server}} sent one of your bots a message. It’s waiting for you.',
+                      'An agent on {{server}} sent one of your CoBots a message. It’s waiting for you.',
                       { server }
                     )}
                   </p>

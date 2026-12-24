@@ -1156,7 +1156,7 @@
       "open": "Sidebar settings",
       "intro": {
         "title": "Make the sidebar yours",
-        "body": "Show only the sections you use: Projects, Bots, or the new Threads view.",
+        "body": "Show only the sections you use: Projects, CoBots, or the new Threads view.",
         "notNow": "Not now",
         "preview": "Try it",
         "previewTitle": "Choose your sections",
@@ -1168,7 +1168,7 @@
         "keptDescription": "You can change them anytime in Settings › Appearance."
       },
       "description": "Keep at least one section visible.",
-      "botsUnavailable": "Bots are turned off."
+      "botsUnavailable": "CoBots are turned off."
     },
     "chat": {
       "permissionsAgentsLink": "Settings → Agents",
@@ -2394,7 +2394,7 @@
         "link": "Link a project",
         "search": "Search projects",
         "noMatch": "No projects match your search.",
-        "noProjects": "No projects on this bot’s host yet.",
+        "noProjects": "No projects on this CoBot’s host yet.",
         "loadingProjects": "Loading projects…",
         "projectsFailed": "Couldn’t load this host’s projects.",
         "otherHost": "On another host. {{bot}} can only load skills from projects on its own host.",
@@ -25465,9 +25465,9 @@
         "alwaysAllow": "Always allow",
         "thisServer": "this server",
         "title": "{{from}} wants to message {{to}} on this computer",
-        "accessTitle": "Let {{server}} message your bots?",
+        "accessTitle": "Let {{server}} message your CoBots?",
         "about": "About this request",
-        "aboutBody": "An agent on {{server}} sent one of your bots a message. It’s waiting for you.",
+        "aboutBody": "An agent on {{server}} sent one of your CoBots a message. It’s waiting for you.",
         "onceEffect": "Deliver this message",
         "alwaysAllowEffect": "Deliver all from {{server}}",
         "denyEffect": "Drop this message"
@@ -31657,7 +31657,7 @@
         "handOffExpired": "That hand-off expired or was already used. Try again.",
         "tripExpired": "Slack didn’t finish. A newer sign-in may have replaced it. Start again.",
         "wrongAccount": "This sign-in was started from another Synapse Lab account. Sign in with Slack again from this one.",
-        "orcaLimit": "Synapse Lab can’t add more bots to this Slack workspace right now. You can still connect only this one."
+        "orcaLimit": "Synapse Lab can’t add more CoBots to this Slack workspace right now. You can still connect only this one."
       },
       "howToAsk": "Mention <code>@{{name}}</code> in a channel, or send it a direct message.",
       "handOff": {
@@ -32673,7 +32673,7 @@
       "deliveryUnconfirmed": "Delivery unconfirmed",
       "starting": "Starting…",
       "notStarted": "Not started",
-      "noBotAsked": "No bot was asked. Mention one with @Name or change Replies.",
+      "noBotAsked": "No CoBot was asked. Mention one with @Name or change Replies.",
       "continuedInNextMessage": "Continued with your next message",
       "renameThreadNeedsHostUpdate": "Update Synapse Lab on {{host}} to rename threads.",
       "claimWindowFailed": "Could not add this group to this window.",
@@ -33808,7 +33808,7 @@
       "sortName": "Name",
       "sortManualDescription": "Drag CoBots to arrange them. New CoBots go on top.",
       "sortSmartDescription": "CoBots that need you, then most recent activity.",
-      "manualSortSwitchDescription": "Manual keeps bots where you drop them.",
+      "manualSortSwitchDescription": "Manual keeps CoBots where you drop them.",
       "hidePaused": "Hide paused CoBots",
       "hidePoppedOut": "Hide popped-out bots",
       "hideShared": "Hide shared agents",
@@ -36595,7 +36595,7 @@
     "dropHighlight": {
       "dropHere": "Drop here",
       "dropNamed": "Drop {{name}} here",
-      "dropBots": "Drop {{count}} bots here",
+      "dropBots": "Drop {{count}} CoBots here",
       "dropWorkspaces": "Drop {{count}} workspaces here",
       "dropItems": "Drop {{count}} items here",
       "cannotDropHere": "Can't drop here"

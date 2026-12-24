@@ -4030,7 +4030,6 @@
     },
     "slack": {
       "errors": {
-        "orcaLimit": "Synapse Lab can’t add more bots to this Slack workspace right now. You can still connect only this one.",
         "unknownBot": "Synapse Lab Cloud has not seen this CoBot yet. Try again in a minute.",
         "wrongAccount": "This sign-in was started from another Synapse Lab account. Sign in with Slack again from this one."
       },

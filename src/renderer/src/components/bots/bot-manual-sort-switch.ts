@@ -47,7 +47,7 @@ export function switchBotSortToManualAfterDrop(options?: {
     labelOf: (sortBy) => BOT_SORT_LABELS[sortBy]?.(translate),
     description: translate(
       'bots.options.manualSortSwitchDescription',
-      'Manual keeps bots where you drop them.'
+      'Manual keeps CoBots where you drop them.'
     ),
     onRestore: options?.onRestore
   })

@@ -203,7 +203,7 @@ export function NoHostProjects({ bot }: { bot: BotOnHost }): React.JSX.Element {
   const t = useTranslate()
   const { loading, canRetry, retrying, retry } = useHostProjectsCatalog(botTarget(bot))
   if (!loading) {
-    return <>{t('settings.bots.skills.noProjects', 'No projects on this bot’s host yet.')}</>
+    return <>{t('settings.bots.skills.noProjects', 'No projects on this CoBot’s host yet.')}</>
   }
   if (!canRetry) {
     return <>{t('settings.bots.skills.loadingProjects', 'Loading projects…')}</>

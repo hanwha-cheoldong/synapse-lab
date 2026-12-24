@@ -18,7 +18,7 @@ function dropText(t: ReturnType<typeof useTranslate>, label: WindowDropLabel | u
   const { count } = label
   switch (label.of) {
     case 'bots':
-      return t('window.dropHighlight.dropBots', 'Drop {{count}} bots here', { count })
+      return t('window.dropHighlight.dropBots', 'Drop {{count}} CoBots here', { count })
     case 'workspaces':
       return t('window.dropHighlight.dropWorkspaces', 'Drop {{count}} workspaces here', { count })
     case 'items':

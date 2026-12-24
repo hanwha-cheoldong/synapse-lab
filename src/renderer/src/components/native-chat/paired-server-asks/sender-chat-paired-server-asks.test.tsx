@@ -385,7 +385,7 @@ describe('NativeChatPairedServerAskStack sender-chat behavior', () => {
     sentByButton(makeCard('msg-1'))
     const info = container.querySelector<HTMLButtonElement>('[aria-haspopup="dialog"]')!
     const popover = (): Element | null => document.querySelector('[data-slot="popover-content"]')
-    expect(popover()?.textContent).toContain('dev-linux sent one of your bots a message')
+    expect(popover()?.textContent).toContain('dev-linux sent one of your CoBots a message')
     expect(popover()?.textContent).not.toContain('Design')
     expect(popover()?.classList).toContain('plugin-security-chrome')
     act(() => {

@@ -39,7 +39,7 @@ export function useSidebarSectionControls(
       label: t('bots.section.title', 'CoBots'),
       badge: undefined,
       description: !botsEnabled
-        ? t('settings.sidebarSections.botsUnavailable', 'Bots are turned off.')
+        ? t('settings.sidebarSections.botsUnavailable', 'CoBots are turned off.')
         : undefined,
       checked: bots,
       disabled: !botsEnabled || (!projects && !threads),

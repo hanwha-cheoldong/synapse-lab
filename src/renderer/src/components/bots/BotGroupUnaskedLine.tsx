@@ -31,7 +31,7 @@ export function BotGroupUnaskedLine(): React.JSX.Element {
       data-group-unasked
       className="min-w-0 max-w-full select-text text-sm text-chat-foreground-faint [overflow-wrap:anywhere]"
     >
-      {t('bots.groups.noBotAsked', 'No bot was asked. Mention one with @Name or change Replies.')}
+      {t('bots.groups.noBotAsked', 'No CoBot was asked. Mention one with @Name or change Replies.')}
     </p>
   )
 }

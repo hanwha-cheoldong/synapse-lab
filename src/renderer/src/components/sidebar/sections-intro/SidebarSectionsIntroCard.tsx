@@ -151,7 +151,7 @@ export function SidebarSectionsIntroCard({
             {intro
               ? t(
                   'settings.sidebarSections.intro.body',
-                  'Show only the sections you use: Projects, Bots, or the new Threads view.'
+                  'Show only the sections you use: Projects, CoBots, or the new Threads view.'
                 )
               : t(
                   'settings.sidebarSections.intro.previewBody',
