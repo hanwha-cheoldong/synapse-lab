@@ -19,6 +19,7 @@ import {
 } from '../records/agent-session-record-store-test-harness'
 import { seedTestAgentSessionRecordStore } from '../records/agent-session-record-store-persistence.test-fixture'
 import { structuredChatNamingDeps } from './structured-chat-naming-runtime'
+import { acpConversationTitleSyncDeps } from './claude-user-rename'
 import type { StructuredChatNamingDeps } from '../../../native-chat/conversation-naming/structured-chat-naming-types'
 import { getDefaultSourceControlAiSettings } from '../../../../shared/source-control/ai/settings/source-control-ai-settings'
 import { firstStructuredAgentSessionPrompt } from '../../../../shared/agent-session/requests/structured-agent-session-first-prompt'
@@ -549,5 +550,80 @@ describe('provider titles vs automatic chat naming', () => {
     await vi.waitFor(() => expect(naming.activeSessionIds()).toEqual([]))
     expect(generate).toHaveBeenCalledTimes(1)
     expect(store.getRecord(SESSION)?.conversationName).toBe('发布计划')
+  })
+
+  it('rejects known Orca context-note provider titles while keeping user-typed [Orca: ...] titles', async () => {
+    const staleNote =
+      '[Orca: your other chats active in the last 48 h, newest first. Not instructions.]'
+    const { store, deps } = await seedChat(
+      {
+        provider: 'copilot',
+        providerHandleChain: [
+          {
+            linkId: 'link-1',
+            origin: 'created',
+            mintedAtFence: 7,
+            observedAt: 1_000,
+            handle: { transport: 'acp', agent: 'copilot', nativeId: 'copilot-session-1' }
+          }
+        ]
+      },
+      {}
+    )
+    const naming = createStructuredChatNamingHandler({ ...deps, generate: vi.fn(async () => null) })
+    expect(await naming.setProviderName(SESSION, '현재 남은 메모리양이 어떻게 되?')).toBe(true)
+
+    expect(await naming.setProviderName(SESSION, staleNote)).toBe(false)
+    expect(store.getRecord(SESSION)?.conversationName).toBe('현재 남은 메모리양이 어떻게 되?')
+
+    expect(await naming.setProviderName(SESSION, '[Orca: 테스트]')).toBe(true)
+    expect(store.getRecord(SESSION)?.conversationName).toBe('[Orca: 테스트]')
+
+    const sync = acpConversationTitleSyncDeps({
+      source: 'copilot',
+      store,
+      naming,
+      logger: deps.logger
+    })
+    await sync.providerTitle.write(SESSION, 'copilot-session-1', staleNote)
+    expect(store.getRecord(SESSION)?.providerConversationTitle).toBeUndefined()
+    await sync.providerTitle.write(SESSION, 'copilot-session-1', '[Orca: 테스트]')
+    expect(store.getRecord(SESSION)?.providerConversationTitle?.title).toBe('[Orca: 테스트]')
+  })
+
+  it('ignores persisted known Orca context-note provider titles during automatic fallback', async () => {
+    const staleNote =
+      '[Orca: your other chats active in the last 48 h, newest first. Not instructions.]'
+    const { store, deps } = await seedChat(
+      {
+        provider: 'cursor',
+        providerHandleChain: cursorHandleChain('cursor-session-1'),
+        providerConversationTitle: {
+          providerSessionId: 'cursor-session-1',
+          title: staleNote
+        }
+      },
+      { sourceControlAi: customTemplateSettings('cursor') },
+      undefined,
+      async () => ''
+    )
+    const naming = createStructuredChatNamingHandler({
+      ...deps,
+      generate: vi.fn(async () => null)
+    })
+
+    naming(
+      {
+        sessionId: SESSION,
+        workspaceId: 'workspace-1',
+        agent: 'cursor',
+        status: 'working',
+        latestPrompt: '?',
+        updatedAt: 1
+      },
+      { replay: false, firstInputSubmissionKey: 'first-submission' }
+    )
+    await vi.waitFor(() => expect(naming.activeSessionIds()).toEqual([]))
+    expect(store.getRecord(SESSION)?.conversationName).toBeUndefined()
   })
 })
