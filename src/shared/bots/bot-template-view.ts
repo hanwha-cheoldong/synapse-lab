@@ -96,6 +96,8 @@ export const BOT_TEMPLATE_SKILL_LINES: Record<BotTemplateSkill, string> = {
   'mobile-web-deploy-ops':
     'On-demand deploy readiness, deploy/rollback plans, CI/CD review, baseline post-deploy checks, and read-only incident triage.',
   'design-harness': 'Share a versioned design contract and review screen states across platforms.',
+  'sample-design':
+    'Default design baseline with exact tokens and a mobile supplement, for designing and reviewing screens.',
   'server-planner':
     'Plan Spring Boot server tasks, API/DB contracts, rollout steps, and risks before editing code.',
   'server-legacy-systems':

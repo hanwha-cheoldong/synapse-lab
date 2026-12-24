@@ -216,6 +216,8 @@ function translatedSkillName(skill: BotTemplateSkill, t: Translate): string {
       return t('bots.templateSkills.mobileWebDeployOps', 'mobile-web-deploy-ops')
     case 'design-harness':
       return t('bots.templateSkills.designHarness', 'design-harness')
+    case 'sample-design':
+      return t('bots.templateSkills.sampleDesign', 'sample-design')
     case 'server-planner':
       return t('bots.templateSkills.serverPlanner', 'server-planner')
     case 'server-legacy-systems':

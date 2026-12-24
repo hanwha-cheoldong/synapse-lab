@@ -33745,7 +33745,7 @@
         "example2": "Requested a correction because the error screen lacked Retry.",
         "soulDo": {
           "0": "For UI planning, design, implementation, review or API state questions, apply skills/design-harness/SKILL.md v1 from my bot home. Read it explicitly if needed. Report missing or mismatched guidance as unverified to the initiating planner.",
-          "1": "When designing or reviewing UI, consult the [Zapier design analysis](https://getdesign.md/zapier/design-md) and [component examples](https://getdesign.md/design-md/zapier/preview) as optional references, not an approved mockup. Consider warm cream backgrounds (#FFFEFB, #F8F4F0), dark brown text (#201515), orange for primary actions (#FF4F00), large headings and readable body text, thin borders and contrasting surfaces, 6px input and 12px button and card radii, status badges, a single column on mobile and explanatory illustrations. Prioritize approved mockups, the project design system, platform conventions and accessibility. Check button text contrast in particular. Briefly record which elements you chose and why in the design or review notes."
+          "1": "Load the `sample-design` skill whenever you design, mock up, specify tokens for, or visually review a screen; do not read its reference files for any other work."
         },
         "soulDont": {
           "0": "Never edit code or approve scope, API changes, code changes or merges as the designer."
@@ -35060,7 +35060,8 @@
         "electron-verification-loop": "The repository gate plus diff, execution proof, security, and environment checks; unchecked means unverified.",
         "server-legacy-systems": "Safe changes to legacy Java servers: old JDK/Spring XML, eGovFrame, Struts/JSP, external WAS, Oracle, Maven/Ant, EUC-KR, and phased modernization.",
         "server-mybatis": "MyBatis/iBatis mapper XML, dynamic SQL safety, result maps, procedures, batch writes, transactions, and version compatibility.",
-        "server-korea-si": "Korean SI/SM rules: client source permission, data, closed networks, audit deliverables, finance and public regulations, eGovFrame, JEUS, Tibero, Nexacro."
+        "server-korea-si": "Korean SI/SM rules: client source permission, data, closed networks, audit deliverables, finance and public regulations, eGovFrame, JEUS, Tibero, Nexacro.",
+        "sample-design": "Default design baseline with exact tokens and a mobile supplement, for designing and reviewing screens."
       },
       "androidPlanner": "android-planner",
       "androidCleanArchitecture": "android-clean-architecture",
@@ -35117,7 +35118,8 @@
       "electronBuildResolver": "electron-build-resolver",
       "electronCodeReview": "electron-code-review",
       "electronVerificationLoop": "electron-verification-loop",
-      "serverKoreaSi": "server-korea-si"
+      "serverKoreaSi": "server-korea-si",
+      "sampleDesign": "sample-design"
     },
     "notices": {
       "couldNotFinish": "{{bot}} couldn't finish",
@@ -35785,7 +35787,7 @@
       "new": "New folder",
       "rename": "Rename folder",
       "icon": "Change icon",
-      "add": "Add bots or group chats",
+      "add": "Add CoBots or group chats",
       "delete": "Delete folder",
       "keep": "Delete “{{name}}”? Bots and group chats return to the top level. All conversations are kept.",
       "destination": "Move into",

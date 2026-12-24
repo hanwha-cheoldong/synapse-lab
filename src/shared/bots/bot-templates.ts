@@ -78,6 +78,7 @@ export const BOT_TEMPLATE_SKILLS = [
   'mobile-web-performance-pwa',
   'mobile-web-deploy-ops',
   'design-harness',
+  'sample-design',
   'server-planner',
   'server-legacy-systems',
   'server-spring-patterns',

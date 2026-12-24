@@ -91,7 +91,7 @@ export function BotFolderDialog({
     new: t('bots.folders.new', 'New folder'),
     rename: t('bots.folders.rename', 'Rename folder'),
     icon: t('bots.folders.icon', 'Change icon'),
-    add: t('bots.folders.add', 'Add bots or group chats'),
+    add: t('bots.folders.add', 'Add CoBots or group chats'),
     delete: t('bots.folders.delete', 'Delete folder')
   }[action.kind]
   const submit = async () => {

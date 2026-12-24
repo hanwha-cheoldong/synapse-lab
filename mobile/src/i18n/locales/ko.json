@@ -8726,7 +8726,10 @@
         "does": "흐름, 시안, 디자인 토큰을 정하고 사용성, 접근성과 시각적 일관성을 검수합니다.",
         "reports": "설계와 각 검수를 마친 뒤 요청한 기획 봇에",
         "example1": "빈 결과와 오류 상태를 구분한 목록 시안을 만들었습니다.",
-        "example2": "오류 화면에 다시 시도 버튼이 빠져 수정을 요청했습니다."
+        "example2": "오류 화면에 다시 시도 버튼이 빠져 수정을 요청했습니다.",
+        "soulDo": {
+          "1": "화면을 설계하거나 시안을 만들거나 토큰을 정하거나 화면을 눈으로 검수할 때마다 `sample-design` 스킬을 불러옵니다. 다른 작업에서는 그 참고 파일을 읽지 않습니다."
+        }
       },
       "server-dev": {
         "name": "서버 개발",
@@ -9272,7 +9275,8 @@
         "work-breakdown": "Break foundational specs into [AND]/[IOS]/[MWB] work briefs with dependency ordering and cross-코봇 review synchronization.",
         "server-legacy-systems": "레거시 Java 서버의 안전한 변경: 구버전 JDK·Spring XML, 전자정부프레임워크, Struts/JSP, 외부 WAS, Oracle, Maven/Ant, EUC-KR, 단계적 현대화.",
         "server-mybatis": "MyBatis/iBatis 매퍼 XML, 동적 SQL 안전, 결과 매핑, 프로시저, 대량 쓰기, 트랜잭션, 버전 호환성.",
-        "server-korea-si": "한국 SI/SM 사업 기준: 고객사 소스 처리 허용 확인, 데이터, 폐쇄망, 감리 산출물, 금융·공공 규정, 전자정부프레임워크, JEUS, Tibero, 넥사크로."
+        "server-korea-si": "한국 SI/SM 사업 기준: 고객사 소스 처리 허용 확인, 데이터, 폐쇄망, 감리 산출물, 금융·공공 규정, 전자정부프레임워크, JEUS, Tibero, 넥사크로.",
+        "sample-design": "화면을 설계·검수할 때 쓰는 기본 디자인 기준: 정확한 토큰 값과 모바일 보완 문서."
       },
       "androidPlanner": "안드로이드 플래너",
       "androidCleanArchitecture": "클린 아키텍처",
@@ -9329,7 +9333,8 @@
       "workBreakdown": "work-breakdown",
       "serverLegacySystems": "레거시 시스템",
       "serverMybatis": "MyBatis·iBatis 패턴",
-      "serverKoreaSi": "한국 SI 기준"
+      "serverKoreaSi": "한국 SI 기준",
+      "sampleDesign": "기본 디자인 기준"
     },
     "waits": {
       "cancel": "취소",
