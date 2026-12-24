@@ -35,6 +35,7 @@ export function SettingsSetupGuidePane({
     <div className="h-[min(740px,calc(100vh-14rem))] min-h-[540px] @container/guide">
       <FeatureWallSetupChecklist
         layout="embedded"
+        hideOptionalSteps
         hostScope={hostScope}
         activeStep={activeStep}
         progress={progress}
