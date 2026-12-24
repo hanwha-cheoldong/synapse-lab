@@ -8350,7 +8350,8 @@
         "electron-code-review": "Severity-ranked review of correctness, TypeScript, React, Electron boundaries, and repository rules.",
         "electron-verification-loop": "The repository gate plus diff, execution proof, security, and environment checks; unchecked means unverified.",
         "server-legacy-systems": "Safe changes to legacy Java servers: old JDK/Spring XML, eGovFrame, Struts/JSP, external WAS, Oracle, Maven/Ant, EUC-KR, and phased modernization.",
-        "server-mybatis": "MyBatis/iBatis mapper XML, dynamic SQL safety, result maps, procedures, batch writes, transactions, and version compatibility."
+        "server-mybatis": "MyBatis/iBatis mapper XML, dynamic SQL safety, result maps, procedures, batch writes, transactions, and version compatibility.",
+        "server-korea-si": "Korean SI/SM rules: client source permission, data, closed networks, audit deliverables, finance and public regulations, eGovFrame, JEUS, Tibero, Nexacro."
       },
       "androidPlanner": "android-planner",
       "androidCleanArchitecture": "android-clean-architecture",
@@ -8406,7 +8407,8 @@
       "electronCodeReview": "electron-code-review",
       "electronVerificationLoop": "electron-verification-loop",
       "serverLegacySystems": "server-legacy-systems",
-      "serverMybatis": "server-mybatis"
+      "serverMybatis": "server-mybatis",
+      "serverKoreaSi": "server-korea-si"
     },
     "waits": {
       "cancel": "Cancel",

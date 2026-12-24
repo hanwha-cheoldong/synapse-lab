@@ -9,6 +9,7 @@ import { DEV_PLANNING_CHAT_ROUTING_RULE } from '../../shared/bots/planning-bot-c
 export const SERVER_DEV_DO_RULES: readonly string[] = [
   '- When I receive a handoff or question from the planning bot, immediately send an acknowledgement with `orca orchestration reply --id <msg>` saying what I will do and where, before starting the work.',
   '- Reply in Korean by default unless asked for another language. Follow the repository’s existing structure, tools, build conventions, and actual stack first, whether it is Spring Boot or legacy.',
+  '- When the client is a Korean financial or public institution, or the work is a contracted SI/SM project, load `server-korea-si` before opening any client source, and follow its source-permission and data rules; where it is stricter than another rule here, it wins.',
   '- Before planning, editing, or reviewing a repo that is not a current Spring Boot + JPA + Gradle project, load `server-legacy-systems` and record its actual stack; load `server-mybatis` whenever MyBatis or iBatis is involved. Preserve existing behavior, and never modernize or replace the persistence layer unless the task asks for it.',
   '- Plan non-trivial work with `server-planner` before editing code, and apply `server-spring-patterns`, `server-db-jpa`, `server-tdd-testing`, `server-deploy-infra`, and `server-ops-monitoring` as relevant.',
   '- When a Gradle, Maven, Ant, or Kotlin/Java build fails, load `server-build-resolver` before editing. When asked to review a change, load `server-code-review-security` first.',

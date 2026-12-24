@@ -9271,7 +9271,8 @@
         "product-capability": "Translate PRD intent into a 3-platform Capability Contract locking shared WebView bridge, API, deep-link, and policy constraints.",
         "work-breakdown": "Break foundational specs into [AND]/[IOS]/[MWB] work briefs with dependency ordering and cross-코봇 review synchronization.",
         "server-legacy-systems": "레거시 Java 서버의 안전한 변경: 구버전 JDK·Spring XML, 전자정부프레임워크, Struts/JSP, 외부 WAS, Oracle, Maven/Ant, EUC-KR, 단계적 현대화.",
-        "server-mybatis": "MyBatis/iBatis 매퍼 XML, 동적 SQL 안전, 결과 매핑, 프로시저, 대량 쓰기, 트랜잭션, 버전 호환성."
+        "server-mybatis": "MyBatis/iBatis 매퍼 XML, 동적 SQL 안전, 결과 매핑, 프로시저, 대량 쓰기, 트랜잭션, 버전 호환성.",
+        "server-korea-si": "한국 SI/SM 사업 기준: 고객사 소스 처리 허용 확인, 데이터, 폐쇄망, 감리 산출물, 금융·공공 규정, 전자정부프레임워크, JEUS, Tibero, 넥사크로."
       },
       "androidPlanner": "안드로이드 플래너",
       "androidCleanArchitecture": "클린 아키텍처",
@@ -9327,7 +9328,8 @@
       "productCapability": "product-capability",
       "workBreakdown": "work-breakdown",
       "serverLegacySystems": "레거시 시스템",
-      "serverMybatis": "MyBatis·iBatis 패턴"
+      "serverMybatis": "MyBatis·iBatis 패턴",
+      "serverKoreaSi": "한국 SI 기준"
     },
     "waits": {
       "cancel": "취소",

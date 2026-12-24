@@ -9726,10 +9726,12 @@
         "incident-timeline": "Tenez une chronologie horodatée, puis rédigez un compte rendu sans chercher de coupable.",
         "workspace-hygiene": "Comment reconnaître un espace de travail terminé ou abandonné et quoi vérifier avant de le supprimer.",
         "server-legacy-systems": "Modifications sûres des serveurs Java existants : anciens JDK/Spring XML, eGovFrame, Struts/JSP, WAS externe, Oracle, Maven/Ant, EUC-KR et modernisation par étapes.",
-        "server-mybatis": "XML des mappers MyBatis/iBatis, sécurité du SQL dynamique, mappage des résultats, procédures, écritures par lots, transactions et compatibilité des versions."
+        "server-mybatis": "XML des mappers MyBatis/iBatis, sécurité du SQL dynamique, mappage des résultats, procédures, écritures par lots, transactions et compatibilité des versions.",
+        "server-korea-si": "Règles des projets SI/SM coréens : autorisation sur le code source client, données, réseaux fermés, livrables d’audit, réglementations financières et publiques, eGovFrame, JEUS, Tibero, Nexacro."
       },
       "serverLegacySystems": "systèmes existants",
-      "serverMybatis": "modèles MyBatis et iBatis"
+      "serverMybatis": "modèles MyBatis et iBatis",
+      "serverKoreaSi": "règles SI coréennes"
     },
     "host": {
       "errors": {
