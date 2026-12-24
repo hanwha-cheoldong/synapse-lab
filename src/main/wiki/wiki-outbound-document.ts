@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises'
+import { errnoCodeOrUnknown } from '../../shared/errors/errno-code'
 import { WikiFileError } from '../../shared/wiki/wiki-file-error'
 import { redactWikiDocumentForSending } from '../../shared/wiki/wiki-outbound-redaction'
 import { isWikiPathSendable, normalizeWikiPath } from '../../shared/wiki/wiki-path-rules'
@@ -21,7 +22,7 @@ async function sendableDiskPath(
       : null
   } catch (error) {
     // A link out of the wiki, or a path running through a file, is simply not included.
-    if (error instanceof WikiFileError || (error as NodeJS.ErrnoException).code === 'ENOTDIR') {
+    if (error instanceof WikiFileError || errnoCodeOrUnknown(error) === 'ENOTDIR') {
       return null
     }
     throw error

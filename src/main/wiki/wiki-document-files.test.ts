@@ -66,7 +66,7 @@ describe('wiki document files', () => {
   it('keeps the original whole when a save dies before publishing', async () => {
     await writeFile(join(root, 'notes', 'a.md'), 'original')
     let atCrash: { original: string; others: string[] } | undefined
-    vi.mocked(retry.renameFileWithWindowsRetry).mockImplementationOnce(() => {
+    vi.mocked(retry.renameFileWithWindowsRetryAsync).mockImplementationOnce(() => {
       atCrash = {
         original: readFileSync(join(root, 'notes', 'a.md'), 'utf-8'),
         others: readdirSync(join(root, 'notes')).filter((name) => name !== 'a.md')
@@ -97,6 +97,15 @@ describe('wiki document files', () => {
 
     expect(await readdir(join(root, 'notes'))).toEqual(['a.md'])
     expect(await readFile(join(root, 'notes', 'a.md'), 'utf-8')).toBe('edited elsewhere')
+  })
+
+  it('lets only one of two concurrent saves from the same base win', async () => {
+    await writeFile(join(root, 'notes', 'a.md'), 'base')
+    const results = await Promise.allSettled([
+      writeWikiDocument(root, 'notes/a.md', 'first', 'base'),
+      writeWikiDocument(root, 'notes/a.md', 'second', 'base')
+    ])
+    expect(results.map((result) => result.status).sort()).toEqual(['fulfilled', 'rejected'])
   })
 
   it('keeps unknown front matter and opens files with missing or broken front matter', async () => {

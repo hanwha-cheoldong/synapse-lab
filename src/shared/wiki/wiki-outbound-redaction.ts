@@ -132,6 +132,18 @@ function applyCuts(body: string, cuts: Cut[]): string {
 }
 
 /** undefined means the value is removed. */
+function redactFields(fields: object, isReference: boolean, context: Context): object {
+  return Object.fromEntries(
+    Object.entries(fields).flatMap(([key, item]) => {
+      if (namesHiddenPath(key, context)) {
+        return []
+      }
+      const kept = redactField(item, isReference || REFERENCE_KEY.test(key), context)
+      return kept === undefined ? [] : [[key, kept]]
+    })
+  )
+}
+
 function redactField(value: unknown, isReference: boolean, context: Context): unknown {
   if (Array.isArray(value)) {
     return value
@@ -139,15 +151,7 @@ function redactField(value: unknown, isReference: boolean, context: Context): un
       .filter((item) => item !== undefined)
   }
   if (value !== null && typeof value === 'object') {
-    return Object.fromEntries(
-      Object.entries(value).flatMap(([key, item]) => {
-        if (namesHiddenPath(key, context)) {
-          return []
-        }
-        const kept = redactField(item, isReference || REFERENCE_KEY.test(key), context)
-        return kept === undefined ? [] : [[key, kept]]
-      })
-    )
+    return redactFields(value, isReference, context)
   }
   if (typeof value !== 'string' || value.trim() === '') {
     return value
@@ -180,7 +184,7 @@ export function redactWikiDocumentForSending(
   const text = content.replace(/^\uFEFF/, '')
   const { fields, body } = parseWikiDocument(text)
   if (fields) {
-    const kept = redactField(fields, false, context) as Record<string, unknown>
+    const kept = redactFields(fields, false, context)
     const yaml = Object.keys(kept).length > 0 ? stringify(kept, { lineWidth: 0 }) : ''
     return `${yaml && `---\n${yaml}---\n`}${redactBody(body, context)}`
   }
