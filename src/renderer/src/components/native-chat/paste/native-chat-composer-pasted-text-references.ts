@@ -5,6 +5,7 @@ import {
   readNativeChatComposerDraft,
   updateNativeChatComposerDraft
 } from '../drafts/native-chat-composer-draft-store'
+import { holdSendForPastedKey, pendingPastedKeys } from './pasted-key/pasted-key-tokens'
 import { notifyScope } from '../drafts/native-chat-composer-draft-memory'
 import {
   NATIVE_CHAT_PASTED_TEXT_TOKEN,
@@ -117,9 +118,12 @@ function projectPastedText<T>(
 export function nativeChatPastedTextAdmission(
   scope: string,
   candidate = ''
-): 'saving' | 'unsaved' | null {
-  const states = [readNativeChatComposerDraft(scope).text, candidate]
-    .join('\n')
+): 'saving' | 'unsaved' | 'key' | null {
+  const text = [readNativeChatComposerDraft(scope).text, candidate].join('\n')
+  if (pendingPastedKeys(text).length > 0) {
+    return 'key'
+  }
+  const states = text
     .split(NATIVE_CHAT_PASTED_TEXT_TOKEN)
     .filter((_, index) => index % 2 === 1)
     .map((token) => nativeChatPastedTextState(scope, token))
@@ -132,6 +136,9 @@ export function admitNativeChatPastedText(
   onError: (notice: string) => void
 ): boolean {
   const state = nativeChatPastedTextAdmission(scope, candidate)
+  if (state === 'key') {
+    holdSendForPastedKey([readNativeChatComposerDraft(scope).text, candidate].join('\n'))
+  }
   if (state === 'unsaved') {
     onError(nativeChatPasteNotSavedNotice())
   }

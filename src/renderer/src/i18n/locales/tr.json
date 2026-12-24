@@ -25573,6 +25573,14 @@
       },
       "groupMember": {
         "sendInRoom": "Mesajları grup sohbetinde gönderin."
+      },
+      "pastedKey": {
+        "overLimit": "Bu yapıştırma gönderim sınırını aştığı için eklenmedi. Kısaltıp yeniden yapıştırın.",
+        "confirmTitle": "Bu anahtar olduğu gibi yapıştırılsın mı?",
+        "confirmDescription": "Değerin tamamı sohbet geçmişinde kalır ve yapay zekâ hizmetine gönderilir. Bu denetim yalnızca bilinen anahtar biçimlerini tanır.",
+        "pasteAsIs": "Olduğu gibi yapıştır",
+        "chooseBeforeSending": "Göndermeden önce yapıştırılan her anahtar için Kaldır veya Olduğu gibi yapıştır seçeneğini belirleyin.",
+        "remove": "Kaldır"
       }
     },
     "tab": {

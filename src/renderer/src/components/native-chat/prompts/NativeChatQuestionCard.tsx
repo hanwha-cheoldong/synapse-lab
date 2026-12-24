@@ -9,6 +9,7 @@ import {
   NativeChatQuestionCardHeader,
   nativeChatQuestionCardLabel
 } from './NativeChatQuestionCardHeader'
+import { holdAnswerForPastedKey } from '../paste/pasted-key/pasted-key-tokens'
 import { NativeChatQuestionAnswerField } from './NativeChatQuestionAnswerField'
 import { NativeChatQuestionAttachmentChips } from './NativeChatQuestionAttachments'
 import type { AskAnswerSelection } from '../../../../../shared/native-chat/input/questions/native-chat-ask-answer'
@@ -181,7 +182,7 @@ export function NativeChatQuestionCard({
     const firstEmpty = onCancel && !requiresEveryAnswer ? -1 : answeredSteps.indexOf(false)
     if (firstEmpty !== -1) {
       setIndex(firstEmpty)
-    } else if (answeredSteps.some(Boolean)) {
+    } else if (answeredSteps.some(Boolean) && !holdAnswerForPastedKey(resolved, setIndex)) {
       latchRef.current = true
       // Queued before onAnswer, so even a throwing send commits and releases the latch.
       setAttempt((value) => value + 1)

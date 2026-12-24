@@ -26907,6 +26907,14 @@
       },
       "groupMember": {
         "sendInRoom": "Envie mensagens no chat em grupo."
+      },
+      "pastedKey": {
+        "overLimit": "Esta colagem passa do limite de envio e não foi adicionada. Encurte-a e cole novamente.",
+        "confirmTitle": "Colar esta chave como está?",
+        "confirmDescription": "O valor completo fica no histórico da conversa e é enviado ao serviço de IA. Esta verificação só reconhece formatos de chave conhecidos.",
+        "pasteAsIs": "Colar como está",
+        "chooseBeforeSending": "Antes de enviar, escolha Remover ou Colar como está para cada chave colada.",
+        "remove": "Remover"
       }
     },
     "tab": {

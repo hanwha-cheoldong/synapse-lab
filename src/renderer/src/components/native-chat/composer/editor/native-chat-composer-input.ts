@@ -5,6 +5,7 @@ import {
   type OrchestrationAgentReference
 } from '../../../../../../shared/orchestration/mailbox/orchestration-agent-reference'
 import type { HTMLAttributes, RefObject } from 'react'
+import { maskPastedKeys } from '../../paste/pasted-key/pasted-key-tokens'
 import { linkedSelectionText } from '../../paste/native-chat-pasted-links'
 import { toLfPastedText } from '@/lib/clipboard/clipboard-line-endings'
 import type { MarkdownTextEdit } from '../../../../../../shared/native-chat/input/composer/native-chat-markdown-line-edits'
@@ -96,7 +97,7 @@ export function insertNativeChatPastedText(
   }
   // A paste routed from a hidden terminal or a transcript click must leave the caret in the composer.
   input.focus()
-  const pasted = toLfPastedText(text)
+  const pasted = maskPastedKeys(toLfPastedText(text))
   const { selectionStart, selectionEnd } = input
   const linked =
     selectionStart !== null && selectionEnd !== null && selectionStart < selectionEnd

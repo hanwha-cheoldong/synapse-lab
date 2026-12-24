@@ -25414,6 +25414,14 @@
       },
       "groupMember": {
         "sendInRoom": "Envoyez vos messages dans le chat de groupe."
+      },
+      "pastedKey": {
+        "overLimit": "Ce collage dépasse la limite d’envoi et n’a pas été ajouté. Raccourcissez-le, puis collez-le à nouveau.",
+        "confirmTitle": "Coller cette clé telle quelle ?",
+        "confirmDescription": "La valeur complète reste dans l’historique de la discussion et est envoyée au service d’IA. Cette vérification ne détecte que les formats de clé connus.",
+        "pasteAsIs": "Coller tel quel",
+        "chooseBeforeSending": "Avant d’envoyer, choisissez Retirer ou Coller tel quel pour chaque clé collée.",
+        "remove": "Retirer"
       }
     },
     "tab": {

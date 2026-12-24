@@ -25627,6 +25627,14 @@
       },
       "groupMember": {
         "sendInRoom": "請在群組聊天中傳送訊息。"
+      },
+      "pastedKey": {
+        "overLimit": "這次貼上超過傳送上限，未加入。請縮短後重新貼上。",
+        "confirmTitle": "要照原樣貼上這個金鑰嗎？",
+        "confirmDescription": "完整的值會保留在聊天記錄中，並傳送給 AI 服務。此檢查只能辨識已知的金鑰格式。",
+        "pasteAsIs": "照原樣貼上",
+        "chooseBeforeSending": "傳送前，請為每個貼上的金鑰選擇「移除」或「照原樣貼上」。",
+        "remove": "移除"
       }
     },
     "tab": {

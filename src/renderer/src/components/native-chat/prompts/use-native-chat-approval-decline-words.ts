@@ -1,3 +1,4 @@
+import { holdSendForPastedKey } from '../paste/pasted-key/pasted-key-tokens'
 import { useEffect, useRef } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
 import { approvalDeclineOptionId } from '../../../../../shared/agent-session/requests/prompts/agent-session-approval-decline'
@@ -74,6 +75,9 @@ export function useNativeChatApprovalDeclineWords(
           agent
         ),
     onSend: () => {
+      if (holdSendForPastedKey(value)) {
+        return
+      }
       const text = value.trim()
       // Cleared first: the request can leave the list before its answer returns.
       setWords(null)

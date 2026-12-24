@@ -1,8 +1,11 @@
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { Send, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { NativeChatPastedKeyChoices } from '@/components/native-chat/paste/pasted-key/NativeChatPastedKeyChoices'
+import { pastedKeyFieldHandlers } from '@/components/native-chat/paste/pasted-key/pasted-key-field'
+import { holdSendForPastedKey } from '@/components/native-chat/paste/pasted-key/pasted-key-tokens'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import {
@@ -31,6 +34,7 @@ export function BotMultiAnswerInput({
 }): React.JSX.Element {
   const t = useTranslate()
   const [text, setText] = useState('')
+  const fieldRef = useRef<HTMLTextAreaElement>(null)
   const [selected, setSelected] = useState<readonly string[]>(() =>
     initialSelection.filter((agent) =>
       agents.some((entry) => entry.agent === agent && entry.selectable)
@@ -46,7 +50,7 @@ export function BotMultiAnswerInput({
     )
   const ready = selected.length >= MULTI_ANSWER_MIN_AGENTS && text.trim() !== '' && !busy
   const send = (): void => {
-    if (ready) {
+    if (ready && !holdSendForPastedKey(text)) {
       onSend(text.trim(), selected)
     }
   }
@@ -132,8 +136,11 @@ export function BotMultiAnswerInput({
           {names.join(', ')}: {reasonOf({ agent: '', selectable: false, reason })}
         </p>
       ))}
+      <NativeChatPastedKeyChoices text={text} getField={() => fieldRef.current} />
       <div className="flex items-end gap-2">
         <Textarea
+          ref={fieldRef}
+          {...pastedKeyFieldHandlers}
           value={text}
           disabled={waitingForPick}
           onChange={(event) => setText(event.target.value)}

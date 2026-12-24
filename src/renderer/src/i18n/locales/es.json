@@ -24757,6 +24757,14 @@
       },
       "groupMember": {
         "sendInRoom": "Envía mensajes en el chat de grupo."
+      },
+      "pastedKey": {
+        "overLimit": "Este pegado supera el límite de envío y no se ha añadido. Acórtalo y vuelve a pegarlo.",
+        "confirmTitle": "¿Pegar esta clave tal cual?",
+        "confirmDescription": "El valor completo queda en el historial del chat y se envía al servicio de IA. Esta comprobación solo detecta formatos de clave conocidos.",
+        "pasteAsIs": "Pegar tal cual",
+        "chooseBeforeSending": "Antes de enviar, elige Quitar o Pegar tal cual para cada clave pegada.",
+        "remove": "Quitar"
       }
     },
     "tab": {

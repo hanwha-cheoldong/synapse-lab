@@ -24337,6 +24337,14 @@
       },
       "groupMember": {
         "sendInRoom": "请在群聊中发送消息。"
+      },
+      "pastedKey": {
+        "overLimit": "此次粘贴超出发送上限，未添加。请缩短后重新粘贴。",
+        "confirmTitle": "按原样粘贴此密钥？",
+        "confirmDescription": "完整的值会保留在聊天记录中，并发送给 AI 服务。此检查只能识别已知的密钥格式。",
+        "pasteAsIs": "按原样粘贴",
+        "chooseBeforeSending": "发送前，请为每个粘贴的密钥选择“移除”或“按原样粘贴”。",
+        "remove": "移除"
       }
     },
     "tab": {

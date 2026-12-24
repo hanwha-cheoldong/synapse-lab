@@ -25767,6 +25767,14 @@
       },
       "groupMember": {
         "sendInRoom": "Send messages in the group chat."
+      },
+      "pastedKey": {
+        "overLimit": "This paste is over the send limit, so it wasn’t added. Shorten it, then paste again.",
+        "confirmTitle": "Paste this key as is?",
+        "confirmDescription": "The full value stays in the chat history and is sent to the AI service. This check only catches known key formats.",
+        "pasteAsIs": "Paste as is",
+        "chooseBeforeSending": "Before sending, choose Remove or Paste as is for each pasted key.",
+        "remove": "Remove"
       }
     },
     "tab": {
