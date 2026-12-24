@@ -31440,6 +31440,12 @@
             "action": "Hazırlık notu"
           }
         }
+      },
+      "server-dev": {
+        "line": "Kotlin/Java Spring Boot sunucularını ve eski Java sistemlerini (MyBatis/iBatis, eGovFrame), JPA/veritabanı geçişlerini, Docker/CI/CD, Terraform IaC ve olay ayıklamayı geliştirir, inceler ve işletir.",
+        "firstChat": "Bir Kotlin/Java Spring Boot veya eski Java çalışma alanı gösterin ya da bir görev verin. Planlama, Spring/JPA/MyBatis uygulaması, test, güvenlik incelemesi, Gradle/Maven/Ant düzeltmeleri, Docker/CI/CD/Terraform planları, izleme ve salt okunur olay ayıklamayı kapsar; üretim veya yıkıcı işlemlerden önce her zaman tek seferlik açık onay ister.",
+        "watches": "Verdiğiniz Spring Boot ve eski Java sunucu çalışma alanları, API/veritabanı görevleri, altyapı planları, olaylar ve pull request’ler",
+        "does": "Spring Boot API’leri ve JPA sorguları uygular, eski MyBatis/iBatis kodunu mevcut tarzıyla sürdürür, kesintisiz geçişler planlar, test yazar, Gradle/Maven/Ant derlemelerini düzeltir, Docker/CI/CD/Terraform planları hazırlar ve salt okunur olay ayıklaması yapar."
       }
     },
     "new": {
@@ -34370,8 +34376,12 @@
         "status-brief": "Nelerin değiştiğini, hangi işlerin ilerleyemediğini ve neyin karar beklediğini on satırdan kısa bir özette anlatın.",
         "spec-format": "Tek sayfalık teknik tanım: sorun, karar, kapsam ve açık sorular.",
         "incident-timeline": "Gelişmeleri saatleriyle kaydedin, ardından kişileri suçlamadan süreci açıklayan bir rapor taslağı hazırlayın.",
-        "workspace-hygiene": "Bir çalışma alanının tamamlandığı veya terk edildiği nasıl anlaşılır ve kaldırılmadan önce neler kontrol edilir?"
-      }
+        "workspace-hygiene": "Bir çalışma alanının tamamlandığı veya terk edildiği nasıl anlaşılır ve kaldırılmadan önce neler kontrol edilir?",
+        "server-legacy-systems": "Eski Java sunucularında güvenli değişiklik: eski JDK/Spring XML, eGovFrame, Struts/JSP, harici WAS, Oracle, Maven/Ant, EUC-KR ve aşamalı modernizasyon.",
+        "server-mybatis": "MyBatis/iBatis mapper XML, dinamik SQL güvenliği, sonuç eşleme, prosedürler, toplu yazma, işlemler ve sürüm uyumluluğu."
+      },
+      "serverLegacySystems": "eski sistemler",
+      "serverMybatis": "MyBatis ve iBatis kalıpları"
     },
     "teamShare": {
       "shareWithTeammates": "Ekip arkadaşlarıyla paylaş…",
@@ -35704,7 +35714,7 @@
       "retry": "Yeniden dene",
       "install": "Seçili CoBot’ları yükle",
       "save": "Seçimi kaydet",
-      "legend": "Kurulacak mobil geliştirme CoBot’ları",
+      "legend": "Kurulacak CoBot’lar",
       "originNote": "Bu şablonlardan oluşturulan CoBot’lar otomatik olarak tanınır. Kendiniz oluşturduğunuz veya paylaşılan bir bağlantıdan aldığınız CoBot yalnızca burada seçtiğinizde sayılır.",
       "firstChatNote": "Her yeni CoBot ilk sohbetini kendisi başlatır; bu, ajan kullanımınızdan harcar.",
       "runningStatus": "Seçili CoBot’lar kuruluyor…",
@@ -35727,7 +35737,7 @@
       "createNew": "Yeni CoBot oluştur",
       "useExisting": "{{name}} kullan",
       "stepName": "Mobil geliştirme CoBot’larını kur",
-      "stepDescription": "İstediğiniz Android, iOS ve mobil web CoBot’larını seçin. CoBot’lar şablonlardan oluşturulur; SDK, emülatör veya simülatör yüklenmez.",
+      "stepDescription": "İstediğiniz UI/UX tasarımı, Android, iOS, mobil web ve sunucu geliştirme CoBot’larını seçin. CoBot’lar şablonlardan oluşturulur; SDK, emülatör veya simülatör yüklenmez.",
       "takenByChoice": "Zaten {{kind}} için seçildi",
       "takenByTemplate": "{{kind}} şablonundan oluşturuldu",
       "chosenTaken": "Daha önce seçtiğiniz CoBot artık başka bir türü karşılıyor.",

@@ -32079,6 +32079,12 @@
             "action": "準備メモ"
           }
         }
+      },
+      "server-dev": {
+        "line": "Kotlin/Java Spring Boot サーバーとレガシー Java システム（MyBatis/iBatis、eGovFrame）、JPA/DB マイグレーション、Docker/CI/CD、Terraform IaC、インシデント対応を実装・レビューします。",
+        "firstChat": "Kotlin/Java Spring Boot またはレガシー Java のワークスペースを指定するか、タスクを渡してください。計画、Spring/JPA/MyBatis の実装、テスト、セキュリティレビュー、Gradle/Maven/Ant の修正、Docker/CI/CD/Terraform の計画、監視、読み取り専用のインシデント調査に対応し、本番環境や破壊的な操作の前には必ず一回限りの明示的な承認を求めます。",
+        "watches": "渡された Spring Boot・レガシー Java サーバーのワークスペース、API/DB タスク、インフラ計画、インシデント、プルリクエスト",
+        "does": "Spring Boot API と JPA クエリの実装、レガシー MyBatis/iBatis コードの既存スタイルを保った保守、無停止マイグレーションの計画、テスト作成、Gradle/Maven/Ant ビルドの修正、Docker/CI/CD/Terraform 計画の作成、読み取り専用のインシデント調査を行います。"
       }
     },
     "options": {
@@ -34398,8 +34404,12 @@
         "status-brief": "変更点、進行を妨げている問題、判断が必要な事項を 10 行未満でまとめます。",
         "spec-format": "課題、決定事項、対象範囲、未解決の疑問点を 1 ページにまとめます。",
         "incident-timeline": "時刻付きで経過を記録し、個人の責任を追及しない報告書を下書きします。",
-        "workspace-hygiene": "作業の完了や放置を見分ける基準と、ワークスペースを削除する前の確認事項です。"
-      }
+        "workspace-hygiene": "作業の完了や放置を見分ける基準と、ワークスペースを削除する前の確認事項です。",
+        "server-legacy-systems": "レガシー Java サーバーの安全な変更：旧版 JDK/Spring XML、eGovFrame、Struts/JSP、外部 WAS、Oracle、Maven/Ant、EUC-KR、段階的な近代化。",
+        "server-mybatis": "MyBatis/iBatis のマッパー XML、動的 SQL の安全性、結果マッピング、プロシージャ、一括書き込み、トランザクション、バージョン互換性。"
+      },
+      "serverLegacySystems": "レガシーシステム",
+      "serverMybatis": "MyBatis・iBatis パターン"
     },
     "google": {
       "turnOn": {
@@ -35688,7 +35698,7 @@
       "retry": "再試行",
       "install": "選択したCoBotをインストール",
       "save": "選択を保存",
-      "legend": "設定するモバイル開発CoBot",
+      "legend": "設定するCoBot",
       "originNote": "これらのテンプレートから作成したCoBotは自動的に認識されます。自分で作成したCoBotや共有リンクから受け取ったCoBotは、ここで指定した場合にのみ対象になります。",
       "firstChatNote": "新しいCoBotは最初のチャットを自動で開始し、Agent の利用枠を消費します。",
       "runningStatus": "選択したCoBotを設定しています…",
@@ -35711,7 +35721,7 @@
       "createNew": "新しいCoBotを作成",
       "useExisting": "{{name}} を使う",
       "stepName": "モバイル開発CoBotを設定",
-      "stepDescription": "必要な Android、iOS、モバイル Web のCoBotを選びます。CoBotはテンプレートから作成され、SDK、エミュレータ、シミュレータはインストールされません。",
+      "stepDescription": "必要な UI/UX デザイン、Android、iOS、モバイル Web、サーバー開発のCoBotを選びます。CoBotはテンプレートから作成され、SDK、エミュレータ、シミュレータはインストールされません。",
       "takenByChoice": "{{kind}} に指定済み",
       "takenByTemplate": "{{kind}} テンプレートから作成",
       "chosenTaken": "以前指定したCoBotは、現在は別の種類を担当しています。",

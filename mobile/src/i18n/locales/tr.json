@@ -7464,8 +7464,12 @@
         "status-brief": "Nelerin değiştiğini, hangi işlerin ilerleyemediğini ve neyin karar beklediğini on satırdan kısa bir özette anlatın.",
         "spec-format": "Tek sayfalık teknik tanım: sorun, karar, kapsam ve açık sorular.",
         "incident-timeline": "Gelişmeleri saatleriyle kaydedin, ardından kişileri suçlamadan süreci açıklayan bir rapor taslağı hazırlayın.",
-        "workspace-hygiene": "Bir çalışma alanının tamamlandığı veya terk edildiği nasıl anlaşılır ve kaldırılmadan önce neler kontrol edilir?"
-      }
+        "workspace-hygiene": "Bir çalışma alanının tamamlandığı veya terk edildiği nasıl anlaşılır ve kaldırılmadan önce neler kontrol edilir?",
+        "server-legacy-systems": "Eski Java sunucularında güvenli değişiklik: eski JDK/Spring XML, eGovFrame, Struts/JSP, harici WAS, Oracle, Maven/Ant, EUC-KR ve aşamalı modernizasyon.",
+        "server-mybatis": "MyBatis/iBatis mapper XML, dinamik SQL güvenliği, sonuç eşleme, prosedürler, toplu yazma, işlemler ve sürüm uyumluluğu."
+      },
+      "serverLegacySystems": "eski sistemler",
+      "serverMybatis": "MyBatis ve iBatis kalıpları"
     },
     "host": {
       "errors": {
@@ -8577,7 +8581,13 @@
           }
         }
       },
-      "exampleReply": "Örnek yanıt"
+      "exampleReply": "Örnek yanıt",
+      "server-dev": {
+        "line": "Kotlin/Java Spring Boot sunucularını ve eski Java sistemlerini (MyBatis/iBatis, eGovFrame), JPA/veritabanı geçişlerini, Docker/CI/CD, Terraform IaC ve olay ayıklamayı geliştirir, inceler ve işletir.",
+        "firstChat": "Bir Kotlin/Java Spring Boot veya eski Java çalışma alanı gösterin ya da bir görev verin. Planlama, Spring/JPA/MyBatis uygulaması, test, güvenlik incelemesi, Gradle/Maven/Ant düzeltmeleri, Docker/CI/CD/Terraform planları, izleme ve salt okunur olay ayıklamayı kapsar; üretim veya yıkıcı işlemlerden önce her zaman tek seferlik açık onay ister.",
+        "watches": "Verdiğiniz Spring Boot ve eski Java sunucu çalışma alanları, API/veritabanı görevleri, altyapı planları, olaylar ve pull request’ler",
+        "does": "Spring Boot API’leri ve JPA sorguları uygular, eski MyBatis/iBatis kodunu mevcut tarzıyla sürdürür, kesintisiz geçişler planlar, test yazar, Gradle/Maven/Ant derlemelerini düzeltir, Docker/CI/CD/Terraform planları hazırlar ve salt okunur olay ayıklaması yapar."
+      }
     },
     "tidyUp": {
       "title": "Bellek bakımı",

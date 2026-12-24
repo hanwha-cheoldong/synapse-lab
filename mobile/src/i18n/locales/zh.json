@@ -8002,7 +8002,13 @@
           }
         }
       },
-      "exampleReply": "回复示例"
+      "exampleReply": "回复示例",
+      "server-dev": {
+        "line": "构建、评审和运维 Kotlin/Java Spring Boot 服务器与遗留 Java 系统（MyBatis/iBatis、eGovFrame）、JPA/数据库迁移、Docker/CI/CD、Terraform IaC 以及故障排查。",
+        "firstChat": "指定一个 Kotlin/Java Spring Boot 或遗留 Java 工作区，或交给它一项任务。它涵盖规划、Spring/JPA/MyBatis 实现、测试、安全评审、Gradle/Maven/Ant 修复、Docker/CI/CD/Terraform 计划、监控和只读故障排查；在生产或破坏性操作之前，始终请求一次性的明确批准。",
+        "watches": "你交给它的 Spring Boot 和遗留 Java 服务器工作区、API/数据库任务、基础设施计划、故障和拉取请求",
+        "does": "实现 Spring Boot API 和 JPA 查询，按现有方式维护遗留 MyBatis/iBatis 代码，规划零停机迁移，编写测试，修复 Gradle/Maven/Ant 构建，编写 Docker/CI/CD/Terraform 计划，并执行只读故障排查。"
+      }
     },
     "tidyUp": {
       "nowRunning": "已在整理中",
@@ -8515,8 +8521,12 @@
         "status-brief": "变化、受阻、待决策：不到十行的简报",
         "spec-format": "一页规格说明：问题、决策、范围、待定问题",
         "incident-timeline": "维护带时间戳的时间线，然后起草不追责的事后报告",
-        "workspace-hygiene": "工作区何时算已完成或已废弃，以及移除前要检查什么"
-      }
+        "workspace-hygiene": "工作区何时算已完成或已废弃，以及移除前要检查什么",
+        "server-legacy-systems": "安全修改遗留 Java 服务器：旧版 JDK/Spring XML、eGovFrame、Struts/JSP、外部 WAS、Oracle、Maven/Ant、EUC-KR 以及分阶段现代化。",
+        "server-mybatis": "MyBatis/iBatis 映射 XML、动态 SQL 安全、结果映射、存储过程、批量写入、事务与版本兼容性。"
+      },
+      "serverLegacySystems": "遗留系统",
+      "serverMybatis": "MyBatis 和 iBatis 模式"
     },
     "waits": {
       "cancel": "取消",
