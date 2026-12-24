@@ -157,6 +157,7 @@ describe('onboarding starter bots', () => {
     expect(installMobileBotsMock).toHaveBeenCalledWith({
       hostId: LOCAL_EXECUTION_HOST_ID,
       kinds: ['android-dev', 'ios-dev'],
+      designations: {},
       agentSetup: { agent: 'pi' },
       agentSetupByKind: {
         'android-dev': { agent: 'pi' },

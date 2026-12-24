@@ -5,8 +5,12 @@ import type {
   FeatureWallSetupStep,
   FeatureWallSetupStepId
 } from '../../../../../shared/feature-education/explore/feature-wall-setup-steps'
-import { getFeatureWallSetupStepsForSection } from '../../../../../shared/feature-education/explore/feature-wall-setup-steps'
+import {
+  getFeatureWallSetupStepsForSection,
+  getFirstIncompleteFeatureWallSetupStepId
+} from '../../../../../shared/feature-education/explore/feature-wall-setup-steps'
 import { cn } from '@/lib/class-names'
+import { Badge } from '@/components/ui/badge'
 import { useScrollEdgeFades } from '@/lib/list-interaction/use-scroll-edge-fades'
 import type { FeatureWallSetupProgress } from './feature-wall-setup-progress'
 import { SetupSection } from './FeatureWallSetupStepList'
@@ -17,6 +21,7 @@ import {
   SetupScriptAction,
   WorkspacesAction
 } from './FeatureWallSetupWorkflowActions'
+import { MobileBotsSetupAction } from './mobile-bots/MobileBotsSetupAction'
 import { ConnectIntegrationsList } from './integrations/ConnectIntegrationsList'
 import { BrowserAction } from './browser/FeatureWallBrowserAction'
 import {
@@ -54,6 +59,8 @@ type FeatureWallSetupChecklistProps = {
   layout?: FeatureWallSetupChecklistLayout
   /** Settings > Setup guide passes the page header's Host menu scope; Getting started owns its own. */
   hostScope?: SettingsHostScope
+  /** Settings > Setup guide leaves optional steps to Getting started. */
+  hideOptionalSteps?: boolean
 }
 
 function SelectedStepAction(props: FeatureWallSetupChecklistProps): React.JSX.Element | null {
@@ -90,6 +97,16 @@ function SelectedStepAction(props: FeatureWallSetupChecklistProps): React.JSX.El
   }
   if (activeStep.id === 'setup-script') {
     return <SetupScriptAction />
+  }
+  if (activeStep.id === 'mobile-dev-bots') {
+    return (
+      <MobileBotsSetupAction
+        done={activeDone}
+        onSkip={() =>
+          props.onSelectStep(getFirstIncompleteFeatureWallSetupStepId(props.progress.stepDone))
+        }
+      />
+    )
   }
   return null
 }
@@ -229,6 +246,7 @@ export function FeatureWallSetupChecklist(
     activeStep?.id === 'add-two-repos'
   const setupSteps = getFeatureWallSetupStepsForSection('setup')
   const parallelWorkSteps = getFeatureWallSetupStepsForSection('parallel-work')
+  const optionalSteps = getFeatureWallSetupStepsForSection('optional')
   const visualBreakpoint = isEmbedded ? 'xl' : 'sm'
   const panelFades = useScrollEdgeFades<HTMLDivElement>()
   const visualGridClass =
@@ -273,6 +291,17 @@ export function FeatureWallSetupChecklist(
           progress={progress}
           onSelectStep={onSelectStep}
         />
+        {props.hideOptionalSteps ? null : (
+          <SetupSection
+            title={t('setupGuide.optional', 'Optional')}
+            uncounted
+            steps={optionalSteps}
+            startOrdinal={setupSteps.length + parallelWorkSteps.length + 1}
+            activeStepId={activeStep?.id ?? null}
+            progress={progress}
+            onSelectStep={onSelectStep}
+          />
+        )}
       </div>
 
       <section
@@ -294,6 +323,9 @@ export function FeatureWallSetupChecklist(
                 <h3 className="min-w-0 text-xl font-semibold tracking-tight text-foreground">
                   {getLocalizedFeatureWallSetupChecklistCopy(activeStep).name}
                 </h3>
+                {activeStep.optional && !activeDone ? (
+                  <Badge variant="outline">{t('setupGuide.optional', 'Optional')}</Badge>
+                ) : null}
                 {/* Why: a "not done" pill on every open step is noise; only completion is news. */}
                 {activeDone ? (
                   <span className="flex shrink-0 items-center gap-1.5 text-xs font-medium text-muted-foreground">

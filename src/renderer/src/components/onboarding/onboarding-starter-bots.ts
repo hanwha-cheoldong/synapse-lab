@@ -188,6 +188,7 @@ export async function createOnboardingStarterBots(
       await installMobileBots({
         hostId,
         kinds: mobileKinds,
+        designations: {},
         agentSetup: { agent: agents[PRODUCT_PLANNING_TEMPLATE] },
         agentSetupByKind
       })

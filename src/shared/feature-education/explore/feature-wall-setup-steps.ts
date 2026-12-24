@@ -7,12 +7,15 @@ export type FeatureWallSetupStepId =
   | 'task-sources'
   | 'agent-capabilities'
   | 'setup-script'
+  | 'mobile-dev-bots'
 
+/** Steps that never count toward the checklist's progress. */
+export type FeatureWallSetupOptionalStepId = 'mobile-dev-bots'
 /** Defined steps kept out of the checklist while their feature is unavailable. */
 export type FeatureWallSetupHiddenStepId = 'task-sources'
 export type FeatureWallSetupCoreStepId = Exclude<
   FeatureWallSetupStepId,
-  FeatureWallSetupHiddenStepId
+  FeatureWallSetupOptionalStepId | FeatureWallSetupHiddenStepId
 >
 
 export type FeatureWallSetupStep = {
@@ -20,6 +23,7 @@ export type FeatureWallSetupStep = {
   readonly name: string
   readonly subtitle: string
   readonly description: string
+  readonly optional?: true
   /** Defined but not shown; persisted state for the id stays valid. */
   readonly hidden?: true
 }
@@ -29,7 +33,8 @@ export const FEATURE_WALL_SETUP_PARALLEL_WORK_STEP_IDS = [
   'browser'
 ] as const satisfies readonly FeatureWallSetupStepId[]
 
-export type FeatureWallSetupSectionId = 'parallel-work' | 'setup'
+export type FeatureWallSetupCoreSectionId = 'parallel-work' | 'setup'
+export type FeatureWallSetupSectionId = FeatureWallSetupCoreSectionId | 'optional'
 
 const FEATURE_WALL_SETUP_STEP_DEFINITIONS: readonly FeatureWallSetupStep[] = [
   {
@@ -85,6 +90,14 @@ const FEATURE_WALL_SETUP_STEP_DEFINITIONS: readonly FeatureWallSetupStep[] = [
     subtitle: 'Start work in multiple repos',
     description:
       'Bring your key repos into Synapse Lab so you can start agent work without hunting for folders.'
+  },
+  {
+    id: 'mobile-dev-bots',
+    name: 'Set up mobile dev CoBots',
+    subtitle: 'Set up mobile dev CoBots',
+    description:
+      'Pick the Android, iOS, and mobile web CoBots you want. CoBots are created from templates; no SDK, emulator, or simulator is installed.',
+    optional: true
   }
 ] as const
 
@@ -93,13 +106,18 @@ export const FEATURE_WALL_SETUP_STEPS: readonly FeatureWallSetupStep[] =
 
 export const FEATURE_WALL_SETUP_STEP_IDS = FEATURE_WALL_SETUP_STEPS.map((step) => step.id)
 
+/** The steps progress counts. */
+export const FEATURE_WALL_SETUP_CORE_STEPS = FEATURE_WALL_SETUP_STEPS.filter(
+  (step) => !step.optional
+)
+
 export const FEATURE_WALL_SETUP_CORE_STEP_IDS: readonly FeatureWallSetupCoreStepId[] =
-  FEATURE_WALL_SETUP_STEPS.map((step) => step.id).filter(isFeatureWallSetupCoreStepId)
+  FEATURE_WALL_SETUP_CORE_STEPS.map((step) => step.id).filter(isFeatureWallSetupCoreStepId)
 
 export function isFeatureWallSetupCoreStepId(
   stepId: FeatureWallSetupStepId
 ): stepId is FeatureWallSetupCoreStepId {
-  return stepId !== 'task-sources'
+  return stepId !== 'mobile-dev-bots' && stepId !== 'task-sources'
 }
 
 export function getFeatureWallSetupSteps(): readonly FeatureWallSetupStep[] {
@@ -107,8 +125,17 @@ export function getFeatureWallSetupSteps(): readonly FeatureWallSetupStep[] {
 }
 
 export function getFeatureWallSetupSectionId(
+  stepId: FeatureWallSetupCoreStepId
+): FeatureWallSetupCoreSectionId
+export function getFeatureWallSetupSectionId(
+  stepId: FeatureWallSetupStepId
+): FeatureWallSetupSectionId
+export function getFeatureWallSetupSectionId(
   stepId: FeatureWallSetupStepId
 ): FeatureWallSetupSectionId {
+  if (!isFeatureWallSetupCoreStepId(stepId)) {
+    return 'optional'
+  }
   return FEATURE_WALL_SETUP_PARALLEL_WORK_STEP_IDS.includes(
     stepId as (typeof FEATURE_WALL_SETUP_PARALLEL_WORK_STEP_IDS)[number]
   )

@@ -60,6 +60,8 @@ function SetupStepRow(props: {
 
 export function SetupSection(props: {
   title: string
+  /** An optional section's steps don't count toward anything, so it shows no tally. */
+  uncounted?: boolean
   steps: readonly FeatureWallSetupStep[]
   startOrdinal: number
   activeStepId: FeatureWallSetupStepId | null
@@ -73,9 +75,11 @@ export function SetupSection(props: {
         <h4 className="text-[11px] font-semibold uppercase tracking-[0.05em] text-muted-foreground">
           {props.title}
         </h4>
-        <span className="text-[11px] tabular-nums text-muted-foreground">
-          {doneCount}/{props.steps.length}
-        </span>
+        {props.uncounted ? null : (
+          <span className="text-[11px] tabular-nums text-muted-foreground">
+            {doneCount}/{props.steps.length}
+          </span>
+        )}
       </div>
       <div className="space-y-0.5">
         {props.steps.map((step, index) => (

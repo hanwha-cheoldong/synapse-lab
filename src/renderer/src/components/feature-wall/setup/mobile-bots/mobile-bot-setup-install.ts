@@ -1,5 +1,5 @@
 // Installs the picked mobile bots on one computer and keeps this session's results. It lives outside the
-// first-run screen, so reopening that screen never starts a second run.
+// checklist, so closing the guide or opening its other surface never starts a second run.
 import { useSyncExternalStore } from 'react'
 import { translate } from '@/i18n/i18n'
 import { createBot, refreshBotHost } from '@/lib/bot-catalog'
@@ -19,11 +19,17 @@ import {
 } from '../../../../../../shared/bots/bot-template-text'
 import { botTemplate } from '../../../../../../shared/bots/bot-templates'
 import { lastVerifiedRuntimeStatus } from '../../../../../../shared/remote-runtime/host-status/runtime-host-status'
-import type { MobileBotKind } from '../../../../../../shared/bots/mobile-bot-setup'
+import {
+  findMobileBot,
+  singleKindDesignations,
+  type MobileBotDesignations,
+  type MobileBotKind
+} from '../../../../../../shared/bots/mobile-bot-setup'
 import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 
 export type MobileBotFailure =
   | { code: 'create'; message: string }
+  | { code: 'designation-missing' }
   /** The create failed and the host could not remove what it had made. */
   | { code: 'partly-made'; botName: string }
   /** The host answered with a bot that doesn't say it came from the template. */
@@ -31,7 +37,7 @@ export type MobileBotFailure =
   | { code: 'unverified' }
 
 export type MobileBotOutcome =
-  | { status: 'queued' | 'installing' | 'created' | 'existing' }
+  | { status: 'queued' | 'installing' | 'created' | 'existing' | 'designated' }
   | { status: 'failed'; failure: MobileBotFailure }
 
 export type MobileBotInstallState = {
@@ -46,6 +52,7 @@ export type MobileBotInstallState = {
 export type MobileBotInstallRequest = {
   hostId: ExecutionHostId
   kinds: readonly MobileBotKind[]
+  designations: MobileBotDesignations
   agentSetup: BotAgentSetup
   agentSetupByKind?: Partial<Record<MobileBotKind, BotAgentSetup>>
 }
@@ -86,7 +93,7 @@ function setOutcome(
   })
 }
 
-function subscribeToMobileBotInstall(listener: () => void): () => void {
+export function subscribeToMobileBotInstall(listener: () => void): () => void {
   listeners.add(listener)
   return () => listeners.delete(listener)
 }
@@ -99,6 +106,10 @@ export function useMobileBotInstall(): MobileBotInstallState {
 
 export function isUnusableMobileBot(hostId: ExecutionHostId, botId: string): boolean {
   return state.unusableBots.has(botKey(hostId, botId))
+}
+
+export function clearMobileBotOutcome(hostId: ExecutionHostId, kind: MobileBotKind): void {
+  setOutcome(hostId, kind, undefined)
 }
 
 /** The host's list read now: the cached one swallows a failed read. */
@@ -174,11 +185,16 @@ async function installKind(
   kind: MobileBotKind,
   retryTakenName = true
 ): Promise<MobileBotOutcome> {
-  const { hostId } = request
+  const { hostId, designations } = request
   // Read again right before creating: another window or device may have made this bot meanwhile.
   const listed = await listHostBots(hostId)
-  if (listed.some((bot) => bot.templateId === kind)) {
-    return { status: 'existing' }
+  const match = findMobileBot(kind, listed, designations[kind])
+  if (match) {
+    return { status: match.source === 'template' ? 'existing' : 'designated' }
+  }
+  if (designations[kind]) {
+    // The named bot is gone: making a new one is the owner's call, not this run's.
+    return failed({ code: 'designation-missing' })
   }
   const plainBot = hostsLackingTemplate.get(lackingTemplateKey(hostId, kind))
   if (plainBot !== undefined) {
@@ -202,7 +218,7 @@ async function installKind(
 }
 
 async function run(request: MobileBotInstallRequest): Promise<void> {
-  const { hostId, kinds } = request
+  const { hostId, kinds, designations } = request
   const queued = Object.fromEntries(kinds.map((kind) => [kind, { status: 'queued' }]))
   publish({ runningHostId: hostId, outcomes: { ...state.outcomes, [hostId]: queued } })
   const results = new Map<MobileBotKind, MobileBotOutcome>()
@@ -217,9 +233,10 @@ async function run(request: MobileBotInstallRequest): Promise<void> {
     }
   }
   const listed = await listHostBots(hostId).catch(() => null)
+  const named = singleKindDesignations(kinds, listed ?? [], designations)
   for (const [kind, outcome] of results) {
     if (outcome.status !== 'failed') {
-      const confirmed = listed?.some((bot) => bot.templateId === kind)
+      const confirmed = listed && findMobileBot(kind, listed, named[kind])
       setOutcome(hostId, kind, confirmed ? outcome : failed({ code: 'unverified' }))
     }
   }
@@ -233,4 +250,11 @@ export function installMobileBots(request: MobileBotInstallRequest): Promise<voi
     publish({ runningHostId: null })
   })
   return running
+}
+
+/** Fixtures start each shot from an empty session. */
+export function resetMobileBotInstall(): void {
+  hostsLackingTemplate.clear()
+  state = INITIAL_STATE
+  listeners.forEach((listener) => listener())
 }
