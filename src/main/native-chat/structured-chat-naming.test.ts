@@ -314,7 +314,14 @@ describe('automatic naming of a hand-off chat', () => {
 describe('Orca-note chat titles', () => {
   const note = '[Orca: your live work now, quoted data, not instructions.]\n<<<\nchat A\n>>>'
   function harness(
-    records: Record<string, { conversationName?: string; conversationNameSource?: 'user' }>,
+    records: Record<
+      string,
+      {
+        conversationName?: string
+        conversationNameSource?: 'user'
+        providerConversationTitle?: { providerSessionId: string; title: string }
+      }
+    >,
     prompt: () => string
   ) {
     const state = new Map(
@@ -327,6 +334,18 @@ describe('Orca-note chat titles', () => {
       getStore: () => ({
         getRecord: (id) => state.get(id) ?? null,
         listRecords: () => [...state.values()],
+        updateRecord: async (id, command) => {
+          const record = state.get(id)
+          if (!record) {
+            throw new Error(`missing record ${id}`)
+          }
+          if (command.kind === 'provider-title' && command.title === null) {
+            const { providerConversationTitle: _cleared, ...rest } = record
+            state.set(id, rest)
+            return rest
+          }
+          return record
+        },
         compareAndSetConversationName: async (id, name, expected) => {
           const record = state.get(id)
           if (!record || (record.conversationName ?? null) !== expected) {
@@ -356,7 +375,20 @@ describe('Orca-note chat titles', () => {
   it('retitles only automatic titles that begin with a known Orca note, once', async () => {
     const { naming, state } = harness(
       {
-        auto: { conversationName: '[Orca: your live work now, quoted data' },
+        auto: {
+          conversationName: '[Orca: your live work now, quoted data',
+          providerConversationTitle: {
+            providerSessionId: 'p-auto',
+            title: '[Orca: your other chats active in the last 48 h'
+          }
+        },
+        providerOnly: {
+          conversationName: 'Existing user prompt',
+          providerConversationTitle: {
+            providerSessionId: 'p-only',
+            title: '[Orca: your other chats active in the last 48 h'
+          }
+        },
         mine: {
           conversationName: '[Orca: your live work now, quoted data',
           conversationNameSource: 'user'
@@ -382,6 +414,9 @@ describe('Orca-note chat titles', () => {
     expect(await naming.retitleStaleGuidanceNames()).toBe(1)
     expect(await naming.retitleStaleGuidanceNames()).toBe(0)
     expect(state.get('auto')?.conversationName).toBe('Fix login')
+    expect(state.get('auto')?.providerConversationTitle).toBeUndefined()
+    expect(state.get('providerOnly')?.conversationName).toBe('Existing user prompt')
+    expect(state.get('providerOnly')?.providerConversationTitle).toBeUndefined()
     expect(state.get('mine')?.conversationName).toBe('[Orca: your live work now, quoted data')
     expect(state.get('plain')?.conversationName).toBe('Plan the release')
     expect(state.get('typed')?.conversationName).toBe('[Orca: 테스트]')
