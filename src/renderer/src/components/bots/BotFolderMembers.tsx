@@ -99,7 +99,7 @@ export function BotFolderMembers({
       <div
         ref={setScroll}
         role="group"
-        aria-label={t('bots.folders.add', 'Add bots or group chats')}
+        aria-label={t('bots.folders.add', 'Add CoBots or group chats')}
         className="scrollbar-sleek overflow-y-auto rounded-md border border-border p-1"
         style={{
           height: rows.length * ROW_HEIGHT_PX + LIST_CHROME_PX,

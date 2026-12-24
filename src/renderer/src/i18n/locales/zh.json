@@ -35096,7 +35096,7 @@
       "new": "新建文件夹",
       "rename": "重命名文件夹",
       "icon": "更改图标",
-      "add": "添加 bots 或群聊",
+      "add": "添加 CoBots 或群聊",
       "delete": "删除文件夹",
       "keep": "要删除“{{name}}”吗？bots 和群聊会移回顶层，所有对话都会保留。",
       "destination": "移至",
