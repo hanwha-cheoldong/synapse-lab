@@ -228,11 +228,13 @@ it('opens host paths for owner comments while keeping shared-bot teammates and L
     allowHostFiles: true,
     shareViewer
   })
-  await vi.waitFor(() => expect(teammate.toasts).toEqual(["{{path}} isn't in this bot's folder"]))
+  await vi.waitFor(() => expect(teammate.toasts).toEqual(["{{path}} isn't in this CoBot's folder"]))
   expect(teammate.pushed).toEqual([])
 
   const linksChip = open('/tmp/preview/mock.html:12:4', undefined, client)
-  await vi.waitFor(() => expect(linksChip.toasts).toEqual(["{{path}} isn't in this bot's folder"]))
+  await vi.waitFor(() =>
+    expect(linksChip.toasts).toEqual(["{{path}} isn't in this CoBot's folder"])
+  )
   expect(linksChip.pushed).toEqual([])
   expect(seenParams[1]).toMatchObject({ existenceOnly: true })
   expect(seenParams[2]).toMatchObject({ existenceOnly: true })
@@ -334,7 +336,7 @@ it('limits the attachment-store route to attachment cards and preserves shared p
 
   // Links chips and shared markdown links matching the attachment-store pattern cannot bypass confinement.
   const chip = open(storePath, undefined, client)
-  await vi.waitFor(() => expect(chip.toasts).toEqual(["{{path}} isn't in this bot's folder"]))
+  await vi.waitFor(() => expect(chip.toasts).toEqual(["{{path}} isn't in this CoBot's folder"]))
   expect(chip.pushed).toEqual([])
 
   const sharedMarkdown = open(storePath, undefined, client, {
@@ -342,7 +344,7 @@ it('limits the attachment-store route to attachment cards and preserves shared p
     shareViewer
   })
   await vi.waitFor(() =>
-    expect(sharedMarkdown.toasts).toEqual(["{{path}} isn't in this bot's folder"])
+    expect(sharedMarkdown.toasts).toEqual(["{{path}} isn't in this CoBot's folder"])
   )
   expect(sharedMarkdown.pushed).toEqual([])
   expect(seenParams).toHaveLength(2)
