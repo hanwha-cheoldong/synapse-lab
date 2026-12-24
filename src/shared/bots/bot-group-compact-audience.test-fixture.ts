@@ -64,7 +64,7 @@ export function compactRoom(replyMode: BotGroup['replyMode']): BotGroup {
 /** The Replies control's words when these members compact, by the Replies setting or by name. */
 export function compactLabel(ids: readonly Member[], byReplies: boolean): string {
   if (ids.length === 2) {
-    return byReplies ? 'All bots' : 'All bots \u00b7 2'
+    return byReplies ? 'All CoBots' : 'All CoBots \u00b7 2'
   }
   return ids.length === 0 ? 'Only when mentioned' : ids[0] === 'scout' ? 'Scout' : 'Sage'
 }

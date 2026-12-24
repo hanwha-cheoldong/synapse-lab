@@ -1,4 +1,8 @@
 import { basename } from '@/lib/path'
+import {
+  stripPastedKeyTokens,
+  stripPastedKeyTokensFromDocument
+} from '../paste/pasted-key/pasted-key-tokens'
 import { isNativeChatKeptPastePath } from '../paste/native-chat-image-paste'
 import { isNativeChatPastedImagePath } from '../../../../../shared/native-chat/attachments/native-chat-image-label'
 import { isAgentSessionAttachmentStorePath } from '../../../../../shared/agent-session/agent-session-attachments'
@@ -32,9 +36,17 @@ export function savedForm(record: DraftRecord): StoredNativeChatComposerDraft | 
       ? unavailableNativeChatComposerDraftImage(image)
       : image
   )
-  const text = saved.text === unsavedText ? '' : saved.text
+  // Unchosen pasted keys do not outlive the window that holds their values.
+  const text = stripPastedKeyTokens(saved.text === unsavedText ? '' : saved.text)
+  const document = saved.document && stripPastedKeyTokensFromDocument(saved.document)
   if (text === '' && images.length === 0 && !saved.targetSelection) {
     return null
   }
-  return { ...saved, ...(text !== '' && skillOrigin ? { skillOrigin } : {}), text, images }
+  return {
+    ...saved,
+    ...(document ? { document } : {}),
+    ...(text !== '' && skillOrigin ? { skillOrigin } : {}),
+    text,
+    images
+  }
 }

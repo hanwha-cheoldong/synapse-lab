@@ -59,3 +59,37 @@ it('shows the saved-values note only when a row holds a saved value', () => {
   )
   expect(screen.queryByText(note)).not.toBeNull()
 })
+
+// Both forms: the bot tool editor's rows, and the settings server page's dense, locked rows.
+it.each([
+  ['bot tool editor', {}],
+  ['settings server page', { dense: true, locked: true }]
+])('never shows a saved value again, only a newly typed one (%s)', (_screen, look) => {
+  function Harness(): React.JSX.Element {
+    const [draft, setDraft] = useState(() =>
+      draftFromServer({
+        name: 'sonar',
+        command: 'npx',
+        args: [],
+        env: [{ key: 'SONAR_TOKEN', configured: true }]
+      })
+    )
+    return (
+      <BotToolSecretRows
+        {...look}
+        rows={draft.env}
+        kind="variable"
+        onChange={(env) => setDraft({ ...draft, env })}
+      />
+    )
+  }
+  render(<Harness />)
+  const value = screen.getByLabelText<HTMLInputElement>('variable value 1')
+  expect([value.type, value.value]).toEqual(['password', ''])
+
+  fireEvent.click(screen.getByRole('button', { name: 'Show value' }))
+  expect([value.type, value.value]).toEqual(['text', ''])
+
+  fireEvent.change(value, { target: { value: 'typed-now' } })
+  expect([value.type, value.value]).toEqual(['text', 'typed-now'])
+})

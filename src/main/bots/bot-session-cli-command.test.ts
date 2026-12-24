@@ -44,12 +44,12 @@ async function instructions(
 
 it('gives a plain launcher path only to a local Codex session on macOS and Linux', async () => {
   expect(await instructions(LAUNCHER, 'codex', LOCAL)).toContain(
-    'Run Orca CLI commands as `/opt/Orca/resources/bin/orca` (written `orca` below).'
+    'Run Synapse Lab CLI commands as `/opt/Orca/resources/bin/orca` (written `orca` below).'
   )
 
   const today = await instructions(null, 'codex', LOCAL)
   if (BOT_ORCA_CLI !== 'orca') {
-    expect(today).toContain('Run Orca CLI commands as `"${ORCA_CLI_COMMAND:-orca}"`')
+    expect(today).toContain('Run Synapse Lab CLI commands as `"${ORCA_CLI_COMMAND:-orca}"`')
   }
   expect(await instructions('/Applications/My Orca.app/bin/orca', 'codex', LOCAL)).toBe(today)
   expect(await instructions("/opt/o'r$c(a)/orca", 'codex', LOCAL)).toBe(today)

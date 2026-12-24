@@ -168,7 +168,7 @@ export const MobileHomeBotsList = memo(function MobileHomeBotsList(props: {
         // Without its own heading, the rest would read as more of the section above.
         <MobileHomeSectionHeading
           prominent
-          title={t('home.bots.allBots', 'All bots')}
+          title={t('home.bots.allBots', 'All CoBots')}
           first={false}
         />
       ) : null}

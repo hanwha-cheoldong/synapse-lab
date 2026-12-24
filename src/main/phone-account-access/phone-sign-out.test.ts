@@ -99,6 +99,8 @@ it('leaves an account with the ending sign-in: off the list, its waiting phones 
       },
       fetchImpl
     )
+  // This fork ships no connector origin, so the test names one.
+  vi.stubEnv('ORCA_CONNECTOR_URL', 'https://connector.example.test')
   await leave({})
   expect(requests).toEqual([])
   reply = () => {
@@ -106,7 +108,7 @@ it('leaves an account with the ending sign-in: off the list, its waiting phones 
   }
   await leave({ 'mobile.signInWithPass': true })
   expect(requests.toSorted()).toEqual([
-    'DELETE https://connector.orca.dev/v1/computers/this Bearer mine',
+    'DELETE https://connector.example.test/v1/computers/this Bearer mine',
     'POST https://login.example.test/v1/desktop/auth/sessions/rtf_waiting/revoke Bearer mine'
   ])
 })

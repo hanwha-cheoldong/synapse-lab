@@ -98,7 +98,7 @@ export function homeBotsNotice(
       key: 'unreachable',
       text: t(
         'home.bots.cantReachMany',
-        'Can’t reach {{count}} computers. Their bots show when they’re back.',
+        'Can’t reach {{count}} computers. Their CoBots show when they’re back.',
         { count: away.length }
       )
     })

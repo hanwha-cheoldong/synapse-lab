@@ -134,6 +134,6 @@ describe('settings search all-words fallback', () => {
 describe('workspace cleanup settings search entries', () => {
   it('indexes the finished bot workspace rule under Workspace Cleanup', () => {
     const titles = getWorkspaceCleanupSettingsSearchEntries().map((entry) => entry.title)
-    expect(titles).toContain('Delete finished bot workspaces')
+    expect(titles).toContain('Delete finished CoBot workspaces')
   })
 })
