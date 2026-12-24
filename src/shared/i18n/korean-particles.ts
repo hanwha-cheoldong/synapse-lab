@@ -13,7 +13,7 @@ const PARTICLE_FORMS: Readonly<Record<string, readonly [string, string]>> = {
 
 // A particle right after a placeholder; closing quotes or tags may sit between them.
 const PARTICLE_AFTER_PLACEHOLDER =
-  /\{\{\s*(\w+)\s*\}\}(?:["'`”’]|<\/\w+>)*(은\(는\)|이\(가\)|을\(를\)|과\(와\)|와\(과\)|\(으\)(?=로)|\(이\)(?=라))/g
+  /\{\{\s*(\w+)\s*\}\}(?:["'`\u201D\u2019]|<\/\w+>)*(\uC740\(\uB294\)|\uC774\(\uAC00\)|\uC744\(\uB97C\)|\uACFC\(\uC640\)|\uC640\(\uACFC\)|\(\uC73C\)(?=\uB85C)|\(\uC774\)(?=\uB77C))/g
 
 const FIRST_SYLLABLE = 0xac00
 const LAST_SYLLABLE = 0xd7a3
