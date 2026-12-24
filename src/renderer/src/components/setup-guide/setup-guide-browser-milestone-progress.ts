@@ -53,7 +53,6 @@ export function getSetupGuideBrowserMilestoneAwareProgress(
   if (!browserMilestoneLegacyComplete) {
     return progress
   }
-  // Optional steps keep their real state: finishing the old checklist never made a mobile bot.
   const stepDone = { ...progress.stepDone }
   for (const stepId of FEATURE_WALL_SETUP_CORE_STEP_IDS) {
     stepDone[stepId] = true

@@ -33,7 +33,6 @@ import {
   readSetupScriptProbeCache,
   subscribeSetupScriptProbeCache
 } from './setup-script-probe-cache'
-import { useMobileBotSetupDone } from '../feature-wall/setup/mobile-bots/use-mobile-bot-setup-done'
 import { localPreflightContextKey } from '../../runtime/hosts/preflight/local-preflight-context-key'
 import { appStoreActions } from '@/store/actions'
 
@@ -169,7 +168,6 @@ export function useSetupGuideProgress(
     unavailable: computerUseUnavailable
   } = useSetupGuideComputerUsePermissions(shouldReadComputerUsePermissions)
 
-  const mobileBotSetupDone = useMobileBotSetupDone(shouldRefreshCoreState)
   const taskSourceStatus = deriveIntegrationConnectionStatus({
     preflightStatus,
     preflightStatusChecked,
@@ -228,8 +226,7 @@ export function useSetupGuideProgress(
           : orchestrationSkillInstalled,
         gitRepoCount,
         worktreesByRepo,
-        hasSetupScript: currentSetupScriptProbe.hasSetupScript,
-        mobileBotSetupDone
+        hasSetupScript: currentSetupScriptProbe.hasSetupScript
       }),
     [
       shouldRefreshCoreState,
@@ -246,7 +243,6 @@ export function useSetupGuideProgress(
       featureInteractions,
       gitRepoCount,
       hasConnectedTaskSource,
-      mobileBotSetupDone,
       currentSetupScriptProbe.hasSetupScript,
       orchestrationSkillInstalled,
       settings,

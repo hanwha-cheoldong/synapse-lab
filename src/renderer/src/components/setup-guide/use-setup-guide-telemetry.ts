@@ -51,7 +51,6 @@ export function useSetupGuideOpenCloseTelemetry(args: {
   snapshotRef.current = {
     completedCount,
     totalSteps: FEATURE_WALL_SETUP_CORE_STEP_IDS.length,
-    // Optional steps are outside this funnel.
     activeStepId:
       args.activeStepId && isFeatureWallSetupCoreStepId(args.activeStepId)
         ? args.activeStepId
