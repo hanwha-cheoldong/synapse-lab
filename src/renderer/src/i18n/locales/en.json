@@ -23155,6 +23155,7 @@
         "groupTogether": "Group these CoBots together",
         "groupTogetherDescription": "Create a Mobile Team group in the sidebar.",
         "groupName": "Mobile Team",
+        "folderName": "Mobile Development",
         "groupCreationFailed": "Starter CoBots were created, but grouping them failed. You can create the group later.",
         "uiUxDesign": {
           "title": "UI/UX design",

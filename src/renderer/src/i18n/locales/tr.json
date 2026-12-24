@@ -23044,6 +23044,7 @@
         "groupTogether": "Bu CoBot'ları grupla",
         "groupTogetherDescription": "Kenar çubuğunda Mobil Ekip grubu oluşturun.",
         "groupName": "Mobil Ekip",
+        "folderName": "Mobil Geliştirme",
         "groupCreationFailed": "Başlangıç CoBot'ları oluşturuldu ancak gruplanamadı. Grubu daha sonra oluşturabilirsiniz.",
         "uiUxDesign": {
           "title": "UI/UX tasarımı",

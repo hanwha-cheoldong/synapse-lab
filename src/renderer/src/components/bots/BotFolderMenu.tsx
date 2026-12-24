@@ -72,6 +72,7 @@ import {
   FolderPlus,
   FolderMinus,
   Check,
+  createLucideIcon,
   type LucideIcon
 } from 'lucide-react'
 import {
@@ -85,8 +86,16 @@ import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import type { BotFolder, FolderLayout } from './bot-sidebar-folders'
 
+const SmartphoneCode: LucideIcon = createLucideIcon('SmartphoneCode', [
+  ['rect', { width: '14', height: '20', x: '5', y: '2', rx: '2', ry: '2', key: '1yt0o3' }],
+  ['path', { d: 'M12 18h.01', key: 'mhygvu' }],
+  ['path', { d: 'm10 9-2 2 2 2', key: 'code-l' }],
+  ['path', { d: 'm14 9 2 2-2 2', key: 'code-r' }]
+])
+
 const folderIcons = {
   Layers,
+  SmartphoneCode,
   Megaphone,
   Telescope,
   Settings: Settings2,
