@@ -54,6 +54,13 @@ const paste = (field: HTMLTextAreaElement, text: string): void => {
   fireEvent.paste(field, { clipboardData: { getData: () => text, types: ['text/plain'] } })
 }
 
+function textarea(element: Element): HTMLTextAreaElement {
+  if (!(element instanceof HTMLTextAreaElement)) {
+    throw new Error('expected a textarea')
+  }
+  return element
+}
+
 const confirmAlways = async (): Promise<boolean> => true
 
 function editorInput(onTestFinished: (fn: () => void) => void) {
@@ -180,7 +187,7 @@ it('masks a paste into the several-AIs box and holds Ask until a choice', () => 
       </TooltipProvider>
     </ConfirmationDialogContext.Provider>
   )
-  const field = view.getByRole<HTMLTextAreaElement>('textbox')
+  const field = textarea(view.getByRole('textbox'))
   paste(field, PASTE)
   expect(field.value).not.toContain(KEY)
   fireEvent.keyDown(field, { key: 'Enter' })
@@ -235,7 +242,7 @@ it('masks a paste into the question answer and approval reply fields', () => {
     </ConfirmationDialogContext.Provider>
   )
   for (const placeholder of ['answer', 'reply']) {
-    const field = view.getByPlaceholderText<HTMLTextAreaElement>(placeholder)
+    const field = textarea(view.getByPlaceholderText(placeholder))
     paste(field, PASTE)
     expect(field.value).toContain('please use it')
     expect(field.value).not.toContain(KEY)
