@@ -1314,9 +1314,12 @@
       "id": "C14",
       "area": "C",
       "title": "UI/UX 디자인 봇 및 공통 디자인 계약과 검수",
-      "issues": [317],
+      "issues": [317, 371],
       "prs": [],
       "files": [
+        "src/main/bots/bot-template-skills/sample-design.ts",
+        "src/shared/bots/design-reference-rule.ts",
+        "resources/licenses/sample-design/LICENSE-MIT",
         "src/shared/bots/bot-template-catalog/synapse-lab.ts",
         "src/shared/bots/bot-template-catalog/mobile-coding.ts",
         "src/shared/bots/bot-template-catalog/electron-coding.ts",
@@ -1346,7 +1349,7 @@
         {
           "type": "contains",
           "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
-          "text": "skills: ['design-harness']"
+          "text": "skills: ['design-harness', 'sample-design']"
         },
         {
           "type": "contains",
@@ -1387,6 +1390,26 @@
           "type": "contains",
           "file": "src/main/bots/bot-template-skills/design-harness.ts",
           "text": "name: design-harness"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skill-text.ts",
+          "text": "'sample-design': sampleDesign"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/sample-design.ts",
+          "text": "references/DESIGN.md"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/sample-design-license.ts",
+          "text": "MIT License"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/design-reference-rule.ts",
+          "text": "Load the `sample-design` skill"
         },
         {
           "type": "contains",

@@ -32093,6 +32093,11 @@
         "firstChat": "Kotlin/Java Spring Boot またはレガシー Java のワークスペースを指定するか、タスクを渡してください。計画、Spring/JPA/MyBatis の実装、テスト、セキュリティレビュー、Gradle/Maven/Ant の修正、Docker/CI/CD/Terraform の計画、監視、読み取り専用のインシデント調査に対応し、本番環境や破壊的な操作の前には必ず一回限りの明示的な承認を求めます。",
         "watches": "渡された Spring Boot・レガシー Java サーバーのワークスペース、API/DB タスク、インフラ計画、インシデント、プルリクエスト",
         "does": "Spring Boot API と JPA クエリの実装、レガシー MyBatis/iBatis コードの既存スタイルを保った保守、無停止マイグレーションの計画、テスト作成、Gradle/Maven/Ant ビルドの修正、Docker/CI/CD/Terraform 計画の作成、読み取り専用のインシデント調査を行います。"
+      },
+      "ui-ux-design": {
+        "soulDo": {
+          "1": "画面の設計、モックアップ作成、トークン指定、見た目のレビューを行うときは必ず `sample-design` スキルを読み込みます。それ以外の作業ではその参照ファイルを読みません。"
+        }
       }
     },
     "options": {
@@ -34414,10 +34419,12 @@
         "incident-timeline": "時刻付きで経過を記録し、個人の責任を追及しない報告書を下書きします。",
         "workspace-hygiene": "作業の完了や放置を見分ける基準と、ワークスペースを削除する前の確認事項です。",
         "server-legacy-systems": "レガシー Java サーバーの安全な変更：旧版 JDK/Spring XML、eGovFrame、Struts/JSP、外部 WAS、Oracle、Maven/Ant、EUC-KR、段階的な近代化。",
-        "server-mybatis": "MyBatis/iBatis のマッパー XML、動的 SQL の安全性、結果マッピング、プロシージャ、一括書き込み、トランザクション、バージョン互換性。"
+        "server-mybatis": "MyBatis/iBatis のマッパー XML、動的 SQL の安全性、結果マッピング、プロシージャ、一括書き込み、トランザクション、バージョン互換性。",
+        "sample-design": "画面の設計とレビューに使う基本デザイン基準：正確なトークン値とモバイル補足資料。"
       },
       "serverLegacySystems": "レガシーシステム",
-      "serverMybatis": "MyBatis・iBatis パターン"
+      "serverMybatis": "MyBatis・iBatis パターン",
+      "sampleDesign": "基本デザイン基準"
     },
     "google": {
       "turnOn": {

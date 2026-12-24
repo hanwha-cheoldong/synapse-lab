@@ -8046,6 +8046,11 @@
         "firstChat": "Zeige ihm einen Kotlin/Java-Spring-Boot- oder Legacy-Java-Workspace oder übergib eine Aufgabe. Er deckt Planung, Spring/JPA/MyBatis-Implementierung, Tests, Sicherheitsprüfung, Gradle-/Maven-/Ant-Korrekturen, Docker/CI/CD/Terraform-Pläne, Monitoring und schreibgeschützte Incident-Triage ab und bittet vor Produktions- oder destruktiven Aktionen immer um eine ausdrückliche einmalige Freigabe.",
         "watches": "Spring-Boot- und Legacy-Java-Server-Workspaces, API-/DB-Aufgaben, Infrastrukturpläne, Incidents und Pull Requests, die du übergibst",
         "does": "Implementiert Spring-Boot-APIs und JPA-Abfragen, pflegt Legacy-Code mit MyBatis/iBatis im bestehenden Stil, plant Migrationen ohne Ausfallzeit, schreibt Tests, behebt Gradle-/Maven-/Ant-Builds, verfasst Docker/CI/CD/Terraform-Pläne und führt schreibgeschützte Incident-Triage durch."
+      },
+      "ui-ux-design": {
+        "soulDo": {
+          "1": "Lade den Skill `sample-design`, wann immer du einen Bildschirm entwirfst, ein Mock-up erstellst, Tokens festlegst oder visuell prüfst; lies seine Referenzdateien für keine andere Arbeit."
+        }
       }
     },
     "tidyUp": {
@@ -9519,10 +9524,12 @@
         "incident-timeline": "Halte Ereignisse mit Uhrzeit fest und entwirf danach einen Bericht ohne Schuldzuweisungen.",
         "workspace-hygiene": "Woran du abgeschlossene oder aufgegebene Arbeitsbereiche erkennst und was du vor dem Entfernen prüfst.",
         "server-legacy-systems": "Sichere Änderungen an Java-Altservern: alte JDK/Spring-XML-Stände, eGovFrame, Struts/JSP, externe WAS, Oracle, Maven/Ant, EUC-KR und schrittweise Modernisierung.",
-        "server-mybatis": "MyBatis-/iBatis-Mapper-XML, Sicherheit bei dynamischem SQL, Result-Maps, Prozeduren, Batch-Schreibvorgänge, Transaktionen und Versionskompatibilität."
+        "server-mybatis": "MyBatis-/iBatis-Mapper-XML, Sicherheit bei dynamischem SQL, Result-Maps, Prozeduren, Batch-Schreibvorgänge, Transaktionen und Versionskompatibilität.",
+        "sample-design": "Standard-Designbasis mit genauen Token-Werten und Mobil-Ergänzung zum Entwerfen und Prüfen von Bildschirmen."
       },
       "serverLegacySystems": "Altsysteme",
-      "serverMybatis": "MyBatis- und iBatis-Muster"
+      "serverMybatis": "MyBatis- und iBatis-Muster",
+      "sampleDesign": "Standard-Designbasis"
     },
     "host": {
       "errors": {

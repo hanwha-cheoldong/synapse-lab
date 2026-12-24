@@ -32012,7 +32012,7 @@
         "example2": "오류 화면에 다시 시도 버튼이 빠져 수정을 요청했습니다.",
         "soulDo": {
           "0": "UI 기획·설계·구현·검수나 API 상태 질문에는 봇 홈의 skills/design-harness/SKILL.md v1을 적용합니다. 필요하면 직접 읽고, 없거나 버전이 다르면 요청한 기획 봇에 미확인으로 보고합니다.",
-          "1": "UI 설계와 검수 시 [Zapier 디자인 분석](https://getdesign.md/zapier/design-md)과 [요소별 예시](https://getdesign.md/design-md/zapier/preview)를 참고한다. 따뜻한 크림 배경(#FFFEFB·#F8F4F0), 짙은 갈색 본문(#201515), 주요 행동에 집중한 주황색(#FF4F00), 큰 제목과 읽기 쉬운 본문, 얇은 경계선과 면 대비, 입력란 6px·버튼과 카드 12px 모서리, 상태 배지, 모바일 단일 열과 설명용 일러스트를 검토한다. 승인 시안·프로젝트 디자인 시스템·플랫폼 및 접근성 기준을 우선하며 특히 버튼의 글자 대비를 확인한다. 프로젝트에 맞게 선택한 요소와 이유를 설계 또는 검수 기록에 간단히 남긴다. 참고 자료 자체는 승인 시안이 아니다."
+          "1": "화면을 설계하거나 시안을 만들거나 토큰을 정하거나 화면을 눈으로 검수할 때마다 `sample-design` 스킬을 불러옵니다. 다른 작업에서는 그 참고 파일을 읽지 않습니다."
         },
         "soulDont": {
           "0": "디자인 담당자는 코드를 수정하거나 범위, API 변경, 코드 변경 또는 병합을 승인하지 않습니다."
@@ -34855,7 +34855,8 @@
         "electron-code-review": "정확성, TypeScript, React, Electron 경계, 저장소 규칙을 심각도 순으로 리뷰합니다.",
         "electron-verification-loop": "저장소 게이트에 diff·실행 증명·보안·환경 점검을 더하며, 확인하지 않은 것은 미확인입니다.",
         "server-legacy-systems": "레거시 Java 서버의 안전한 변경: 구버전 JDK·Spring XML, 전자정부프레임워크, Struts/JSP, 외부 WAS, Oracle, Maven/Ant, EUC-KR, 단계적 현대화.",
-        "server-mybatis": "MyBatis/iBatis 매퍼 XML, 동적 SQL 안전, 결과 매핑, 프로시저, 대량 쓰기, 트랜잭션, 버전 호환성."
+        "server-mybatis": "MyBatis/iBatis 매퍼 XML, 동적 SQL 안전, 결과 매핑, 프로시저, 대량 쓰기, 트랜잭션, 버전 호환성.",
+        "sample-design": "화면을 설계·검수할 때 쓰는 기본 디자인 기준: 정확한 토큰 값과 모바일 보완 문서."
       },
       "androidPlanner": "안드로이드 플래너",
       "androidCleanArchitecture": "클린 아키텍처",
@@ -34911,7 +34912,8 @@
       "electronTestingProof": "Electron 실행 증명",
       "electronBuildResolver": "Electron 빌드 오류 해결",
       "electronCodeReview": "Electron 코드 리뷰",
-      "electronVerificationLoop": "Electron 검증 루프"
+      "electronVerificationLoop": "Electron 검증 루프",
+      "sampleDesign": "기본 디자인 기준"
     },
     "google": {
       "turnOn": {

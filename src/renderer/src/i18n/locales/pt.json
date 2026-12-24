@@ -32366,6 +32366,11 @@
         "firstChat": "Aponte para um workspace Kotlin/Java Spring Boot ou Java legado, ou entregue uma tarefa. Cobre planejamento, implementação com Spring/JPA/MyBatis, testes, revisão de segurança, correções de Gradle/Maven/Ant, planos de Docker/CI/CD/Terraform, monitoramento e triagem de incidentes somente leitura, sempre pedindo aprovação explícita de uso único antes de ações em produção ou destrutivas.",
         "watches": "Workspaces de servidores Spring Boot e Java legados, tarefas de API/BD, planos de infraestrutura, incidentes e pull requests que você entregar",
         "does": "Implementa APIs Spring Boot e consultas JPA, mantém código legado MyBatis/iBatis no estilo existente, planeja migrações sem indisponibilidade, escreve testes, corrige builds Gradle/Maven/Ant, elabora planos de Docker/CI/CD/Terraform e faz triagem de incidentes somente leitura."
+      },
+      "ui-ux-design": {
+        "soulDo": {
+          "1": "Carregue a skill `sample-design` sempre que projetar, criar mockups, especificar tokens ou revisar visualmente uma tela; não leia seus arquivos de referência para nenhum outro trabalho."
+        }
       }
     },
     "new": {
@@ -35148,7 +35153,8 @@
         "status-brief": "Alterado, bloqueado, precisa de uma decisão: um briefing em menos de dez linhas.",
         "workspace-hygiene": "Quando um espaço de trabalho está concluído ou abandonado, e o que verificar antes de removê-lo.",
         "server-legacy-systems": "Alterações seguras em servidores Java legados: JDK/Spring XML antigos, eGovFrame, Struts/JSP, WAS externo, Oracle, Maven/Ant, EUC-KR e modernização em fases.",
-        "server-mybatis": "XML de mappers MyBatis/iBatis, segurança de SQL dinâmico, mapeamento de resultados, procedures, gravações em lote, transações e compatibilidade de versões."
+        "server-mybatis": "XML de mappers MyBatis/iBatis, segurança de SQL dinâmico, mapeamento de resultados, procedures, gravações em lote, transações e compatibilidade de versões.",
+        "sample-design": "Base de design padrão com tokens exatos e um suplemento móvel, para projetar e revisar telas."
       },
       "nameWithFolder": "{{name}} ({{folder}})",
       "prReviewChecklist": "Checklist de revisão de pull request",
@@ -35159,7 +35165,8 @@
       "statusBrief": "Resumo de status",
       "workspaceHygiene": "Manutenção de espaços de trabalho",
       "serverLegacySystems": "sistemas legados",
-      "serverMybatis": "padrões MyBatis e iBatis"
+      "serverMybatis": "padrões MyBatis e iBatis",
+      "sampleDesign": "Base de design padrão"
     },
     "teamShare": {
       "shareWithTeammates": "Compartilhar com colegas…",

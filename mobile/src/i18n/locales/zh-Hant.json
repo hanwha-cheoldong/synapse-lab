@@ -8117,6 +8117,11 @@
         "firstChat": "指定一個 Kotlin/Java Spring Boot 或舊版 Java 工作區，或交給它一項任務。它涵蓋規劃、Spring/JPA/MyBatis 實作、測試、安全審查、Gradle/Maven/Ant 修復、Docker/CI/CD/Terraform 計畫、監控與唯讀事故排查；在正式環境或破壞性操作之前，一律請求一次性的明確核准。",
         "watches": "你交給它的 Spring Boot 與舊版 Java 伺服器工作區、API/資料庫任務、基礎架構計畫、事故與提取要求",
         "does": "實作 Spring Boot API 與 JPA 查詢，依現有方式維護舊版 MyBatis/iBatis 程式碼，規劃零停機遷移，撰寫測試，修復 Gradle/Maven/Ant 建置，撰寫 Docker/CI/CD/Terraform 計畫，並執行唯讀事故排查。"
+      },
+      "ui-ux-design": {
+        "soulDo": {
+          "1": "在設計畫面、製作原型、指定設計權杖或對畫面做視覺審查時，載入 `sample-design` 技能；其他工作不讀取其參考檔案。"
+        }
       }
     },
     "tidyUp": {
@@ -8632,10 +8637,12 @@
         "incident-timeline": "按時間記錄進展，再草擬不究責的報告。",
         "workspace-hygiene": "如何判斷工作區已完成或已擱置，以及移除前要確認什麼。",
         "server-legacy-systems": "安全修改舊版 Java 伺服器：舊版 JDK/Spring XML、eGovFrame、Struts/JSP、外部 WAS、Oracle、Maven/Ant、EUC-KR 以及分階段現代化。",
-        "server-mybatis": "MyBatis/iBatis 對應 XML、動態 SQL 安全、結果對應、預存程序、批次寫入、交易與版本相容性。"
+        "server-mybatis": "MyBatis/iBatis 對應 XML、動態 SQL 安全、結果對應、預存程序、批次寫入、交易與版本相容性。",
+        "sample-design": "用於設計與審查畫面的預設設計基準：精確的設計權杖值和行動版補充文件。"
       },
       "serverLegacySystems": "舊版系統",
-      "serverMybatis": "MyBatis 與 iBatis 模式"
+      "serverMybatis": "MyBatis 與 iBatis 模式",
+      "sampleDesign": "基礎設計基準"
     },
     "waits": {
       "cancel": "取消",
