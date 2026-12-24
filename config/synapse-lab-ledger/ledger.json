@@ -1274,6 +1274,168 @@
         "src/shared/bots/bot-template-text.test.ts",
         "src/shared/bots/bot-skill-allowlist.test.ts"
       ]
+    },
+    {
+      "id": "C15",
+      "area": "C",
+      "title": "MCP 서버 환경 변수 값 암호화 저장",
+      "issues": [334, 351],
+      "prs": [342],
+      "files": [
+        "src/main/bots/bot-tool-env-credentials.ts",
+        "src/main/bots/bot-tools-env.ts",
+        "src/main/bots/bot-tools-file.ts",
+        "src/main/bots/bot-tools-save-recovery.ts",
+        "src/main/mcp-servers/mcp-host-list-launch.ts",
+        "src/main/mcp-servers/mcp-host-list.ts",
+        "src/main/mcp-servers/mcp-server-connection.ts",
+        "src/main/mcp-servers/terminal/codex-terminal-mcp-args.ts",
+        "src/main/mcp-servers/terminal/terminal-mcp-servers.ts",
+        "src/renderer/src/components/bots/BotToolEditor.tsx",
+        "src/renderer/src/components/bots/BotToolSealingNotice.tsx",
+        "src/renderer/src/components/settings/mcp-servers/McpServerLaunchGroup.tsx",
+        "src/renderer/src/components/settings/mcp-servers/McpServersPaneBanners.tsx",
+        "src/renderer/src/i18n/locales/en.json",
+        "src/renderer/src/i18n/locales/ko.json"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-tools-env.ts",
+          "text": "added.set(id, { command: server.command, env })"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-tools-file.ts",
+          "text": "...resolveCommandServerForWrite("
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-tools-env.ts",
+          "text": "const needsEnvMove = snapshot.servers.some(hasInlineEnv)"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-tool-env-credentials.ts",
+          "text": "kind: 'env',"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/mcp-servers/mcp-host-list.ts",
+          "text": "changeBotToolEntries(folder, (entries) => change(withIds(entries).entries), options)"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/mcp-servers/mcp-host-list-launch.ts",
+          "text": "on.map(({ server }) => withSavedBotToolEnv(folder, server))"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/mcp-servers/mcp-server-connection.ts",
+          "text": "await withSavedBotToolEnv(folder, server)"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-tools-file.ts",
+          "text": "filtered.map((server) => withSavedBotToolEnv(folder, server))"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/mcp-servers/terminal/codex-terminal-mcp-args.ts",
+          "text": "server.credential || envEntries.some(([name]) => !ALLOWED_ARGV_ENV_KEYS.has(name))"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/mcp-servers/terminal/terminal-mcp-servers.ts",
+          "text": ": throughOrcaExec(entry, { agent, workspaceId }, cli)"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-tools-env.ts",
+          "text": "await recoverInterruptedBotToolsSave(folder)"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-tools-save-recovery.ts",
+          "text": "await publishOrDrop(claim, target)"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-tools-save-recovery.ts",
+          "text": "await isBeingSaved(path, pid)"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/bots/BotToolEditor.tsx",
+          "text": "<BotToolSealingNotice sealing={context.secretSealing} />"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/settings/mcp-servers/McpServersPaneBanners.tsx",
+          "text": "<BotToolSealingNotice sealing={secretSealing} />"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/settings/mcp-servers/McpServerLaunchGroup.tsx",
+          "text": "<BotToolSecretRows"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/bots/BotToolSealingNotice.tsx",
+          "text": "'settings.mcpServers.sealing.unavailable'"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/bots/BotToolSealingNotice.tsx",
+          "text": "'settings.mcpServers.sealing.remoteHost'"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/en.json",
+          "path": "settings.mcpServers.sealing.unavailable",
+          "value": "The system keyring is unavailable, so environment variables and header values can’t be saved here. Make the keyring available and try again."
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/ko.json",
+          "path": "settings.mcpServers.sealing.unavailable",
+          "value": "OS 보안 저장소를 사용할 수 없어 환경 변수와 헤더 값을 저장할 수 없습니다. 보안 저장소를 사용할 수 있게 한 뒤 다시 시도하세요."
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/en.json",
+          "path": "settings.mcpServers.sealing.remoteHost",
+          "value": "Saved values on this remote computer may have a different level of protection than on your computer. Keep the remote computer’s account and backups secure."
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/ko.json",
+          "path": "settings.mcpServers.sealing.remoteHost",
+          "value": "이 원격 컴퓨터에 저장된 값은 내 컴퓨터와 보호 수준이 다를 수 있습니다. 원격 컴퓨터의 계정과 백업을 안전하게 관리하세요."
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/en.json",
+          "path": "bots.failures.toolKeyringUnavailable",
+          "value": "The system keyring is unavailable, so environment variables and header values can’t be saved here. Make the keyring available and try again."
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/ko.json",
+          "path": "bots.failures.toolKeyringUnavailable",
+          "value": "OS 보안 저장소를 사용할 수 없어 환경 변수와 헤더 값을 저장할 수 없습니다. 보안 저장소를 사용할 수 있게 한 뒤 다시 시도하세요."
+        }
+      ],
+      "tests": [
+        "src/main/bots/bot-tools-env-encryption.test.ts",
+        "src/main/mcp-servers/mcp-host-list-env-encryption.test.ts",
+        "src/main/bots/bot-tools-save-recovery.test.ts",
+        "src/main/mcp-servers/terminal/codex-terminal-mcp-args.test.ts",
+        "src/main/mcp-servers/terminal/terminal-mcp-launch.test.ts",
+        "src/cli/mcp/mcp-exec.test.ts",
+        "src/renderer/src/components/bots/BotToolSecretRows.test.tsx",
+        "src/renderer/src/components/bots/BotToolSealingNotice.test.tsx"
+      ]
     }
   ]
 }
