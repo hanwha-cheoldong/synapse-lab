@@ -2607,6 +2607,10 @@
         "protocol": "protocole de contexte de modèle",
         "tools": "outils",
         "servers": "serveurs"
+      },
+      "sealing": {
+        "unavailable": "Le trousseau du système est indisponible ; les variables d’environnement et les valeurs d’en-tête ne peuvent pas être enregistrées ici. Rendez le trousseau disponible et réessayez.",
+        "remoteHost": "Les valeurs enregistrées sur cet ordinateur distant peuvent bénéficier d’un niveau de protection différent de celui de votre ordinateur. Protégez le compte et les sauvegardes de l’ordinateur distant."
       }
     },
     "pairedServerAccess": {

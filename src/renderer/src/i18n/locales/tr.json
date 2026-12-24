@@ -2982,6 +2982,10 @@
         "protocol": "model bağlam protokolü",
         "tools": "araçlar",
         "servers": "sunucular"
+      },
+      "sealing": {
+        "unavailable": "Sistem anahtarlığı kullanılamadığından ortam değişkenleri ve üstbilgi değerleri burada kaydedilemiyor. Anahtarlığı kullanılabilir hale getirip yeniden deneyin.",
+        "remoteHost": "Bu uzak bilgisayarda kayıtlı değerler, kendi bilgisayarınızdan farklı bir koruma düzeyine sahip olabilir. Uzak bilgisayarın hesabını ve yedeklemelerini güvende tutun."
       }
     },
     "pairedServerAccess": {

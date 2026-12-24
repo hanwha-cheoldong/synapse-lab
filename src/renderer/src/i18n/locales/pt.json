@@ -4106,6 +4106,10 @@
         "protocol": "protocolo de contexto de modelo",
         "tools": "ferramentas",
         "servers": "servidores"
+      },
+      "sealing": {
+        "unavailable": "O chaveiro do sistema está indisponível, portanto variáveis de ambiente e valores de cabeçalho não podem ser salvos aqui. Disponibilize o chaveiro e tente novamente.",
+        "remoteHost": "Os valores salvos neste computador remoto podem ter um nível de proteção diferente do seu computador. Mantenha a conta e os backups do computador remoto seguros."
       }
     },
     "pairedServerAccess": {

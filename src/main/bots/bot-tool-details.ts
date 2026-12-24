@@ -8,6 +8,7 @@ import {
   type BotToolServer
 } from '../../shared/bot-tools'
 import { readBotToolsSnapshot } from './bot-tools-file'
+import { botToolCredentialEnvNames, readBotToolEnv } from './bot-tool-env-credentials'
 import {
   botToolCredentialHeaderNames,
   readBotToolCredential,
@@ -46,7 +47,17 @@ export function botToolDetailsOf(
                 }))
               : masked(server.headers)
           }
-        : { name: server.name, command: server.command, args: server.args, env: masked(server.env) }
+        : {
+            name: server.name,
+            command: server.command,
+            args: server.args,
+            env: server.credential
+              ? botToolCredentialEnvNames(folder, server.credential).map((key) => ({
+                  key,
+                  configured: true
+                }))
+              : masked(server.env)
+          }
   }
 }
 
@@ -116,7 +127,15 @@ export function resolveBotToolInput(
  * credential id only for Orca's own sign-in, which the edit keeps.
  */
 export function withSavedBotToolHeaders(folder: string, server: BotToolServer): BotToolServer {
-  if (!('url' in server) || !server.credential) {
+  if (!('url' in server)) {
+    if (!server.credential) {
+      return server
+    }
+    const { credential, ...rest } = server
+    const saved = readBotToolEnv(folder, credential)
+    return saved ? { ...rest, env: saved.env } : rest
+  }
+  if (!server.credential) {
     return server
   }
   if (readBotToolOAuth(folder, server.credential)) {

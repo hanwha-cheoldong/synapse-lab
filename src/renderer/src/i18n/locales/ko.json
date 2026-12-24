@@ -1683,6 +1683,10 @@
       "keywordSupplyChain": "공급망"
     },
     "mcpServers": {
+      "sealing": {
+        "unavailable": "OS 보안 저장소를 사용할 수 없어 환경 변수와 헤더 값을 저장할 수 없습니다. 보안 저장소를 사용할 수 있게 한 뒤 다시 시도하세요.",
+        "remoteHost": "이 원격 컴퓨터에 저장된 값은 내 컴퓨터와 보호 수준이 다를 수 있습니다. 원격 컴퓨터의 계정과 백업을 안전하게 관리하세요."
+      },
       "custom": {
         "noneChecked": "추가할 서버를 선택하세요.",
         "addMany": "서버 {{count}}개 추가",
@@ -34459,6 +34463,7 @@
       "toolCredentialsRaced": "다른 Synapse Lab에서 코봇의 도구 자격 증명이 바뀌었습니다. 다시 시도하세요.",
       "toolSourceManaged": "이 도구는 Synapse Lab이 관리합니다. 설정한 곳에서 변경하세요.",
       "toolValuesUnmoved": "저장된 값을 아직 가진 도구가 있습니다. 코봇의 도구를 다시 열어 옮기세요.",
+      "toolKeyringUnavailable": "OS 보안 저장소를 사용할 수 없어 새 값을 저장할 수 없습니다. 암호화를 사용할 수 있을 때까지 기존 서버는 계속 동작합니다.",
       "googleAccountsChanged": "계정 목록을 연 뒤 코봇의 Google 계정이 바뀌었습니다. 확인하고 다시 저장하세요.",
       "toolCodexCheckFailed": "Codex가 도구를 확인하거나 연결하지 못했습니다. 설정을 확인하고 다시 시도하세요.",
       "toolCodexNoThread": "Codex가 도구를 확인할 스레드를 시작하지 않았습니다.",

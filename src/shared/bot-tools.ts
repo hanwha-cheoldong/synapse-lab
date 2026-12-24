@@ -5,6 +5,7 @@ import type { BotToolSignInStatus } from './bot-tool-sign-in'
 import type { BotAgent } from './bot-types'
 import { englishTranslate, type CopyTranslate } from './i18n/english-translate'
 import { lazyZodSchema } from './schema/lazy-zod-schema'
+import type { SecretSealing } from './secure-storage/secret-store'
 
 export const BOT_TOOL_NAME_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/
 const BotToolName = lazyZodSchema(() => z.string().regex(BOT_TOOL_NAME_PATTERN))
@@ -78,7 +79,12 @@ export const BotToolServerSchema = lazyZodSchema(() =>
       name: BotToolName,
       command: Executable,
       args: z.array(Text).max(64),
-      env: z.record(z.string().regex(BOT_TOOL_ENV_NAME_PATTERN), Text).optional()
+      env: z.record(z.string().regex(BOT_TOOL_ENV_NAME_PATTERN), Text).optional(),
+      /** Its env values, kept by the host outside the bot's folder. */
+      credential: z
+        .string()
+        .regex(/^[A-Za-z0-9_-]{8,64}$/)
+        .optional()
     })
   ])
 )
@@ -160,6 +166,7 @@ export type BotToolContext = {
   folder: string
   platform: NodeJS.Platform
   agent: BotAgent
+  secretSealing?: SecretSealing
 }
 
 /** What a row says is wrong; a working tool shows nothing. */

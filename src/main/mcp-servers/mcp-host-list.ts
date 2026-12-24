@@ -27,6 +27,8 @@ import { mcpHostListFolder } from './mcp-host-list-folder'
 import { McpServersError } from './mcp-servers-error'
 import { assertNotFromPlugin, pluginViewOf } from './mcp-plugin-server-mark'
 import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
+import type { SecretSealing } from '../../shared/secure-storage/secret-store'
+import { botToolSecretSealing } from '../bots/bot-tools-env'
 
 const AgentFilesSchema = lazyZodSchema(() => z.record(z.string(), z.unknown()))
 const ID_PATTERN = /^[A-Za-z0-9_-]{8,64}$/
@@ -141,7 +143,7 @@ export async function storedView(folder: string, id: string): Promise<McpServer>
 
 /** The server's own settings and saved values, never its switches. */
 function serverVersion(folder: string, server: BotToolServer): string {
-  const credential = 'url' in server ? server.credential : undefined
+  const credential = server.credential
   return createHash('sha256')
     .update(JSON.stringify(server))
     .update(botToolCredentialsFingerprint(folder, new Set(credential ? [credential] : [])))
@@ -155,12 +157,14 @@ export async function listMcpServers(folder = mcpHostListFolder()): Promise<McpS
 /** What mcpServers.list answers: the servers, and the agents whose own file Orca may keep them in. */
 export async function readMcpHostList(
   folder = mcpHostListFolder()
-): Promise<{ servers: McpServer[]; agentFiles: McpAgentFiles }> {
+): Promise<{ servers: McpServer[]; agentFiles: McpAgentFiles; secretSealing?: SecretSealing }> {
   const { entries, file } = await readHostEntries(folder)
   const tools = await listedHostTools(entries, folder)
+  const secretSealing = botToolSecretSealing()
   return {
     servers: entries.map((entry, i) => viewOf(entry, tools[i]!)),
-    agentFiles: agentFilesOf(file)
+    agentFiles: agentFilesOf(file),
+    ...(secretSealing ? { secretSealing } : {})
   }
 }
 

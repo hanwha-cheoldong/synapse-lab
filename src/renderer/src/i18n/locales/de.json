@@ -2982,6 +2982,10 @@
         "protocol": "Model-Context-Protokoll",
         "tools": "Werkzeuge",
         "servers": "Server"
+      },
+      "sealing": {
+        "unavailable": "Der System-Schlüsselbund ist nicht verfügbar, daher können Umgebungsvariablen und Header-Werte hier nicht gespeichert werden. Stelle den Schlüsselbund bereit und versuche es erneut.",
+        "remoteHost": "Auf diesem entfernten Computer gespeicherte Werte haben möglicherweise ein anderes Schutzniveau als auf deinem Computer. Halte das Konto und die Backups des entfernten Computers sicher."
       }
     },
     "pairedServerAccess": {

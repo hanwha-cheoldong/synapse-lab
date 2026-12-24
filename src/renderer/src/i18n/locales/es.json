@@ -1951,6 +1951,10 @@
         "protocol": "protocolo de contexto de modelo",
         "tools": "herramientas",
         "servers": "servidores"
+      },
+      "sealing": {
+        "unavailable": "El llavero del sistema no está disponible, por lo que no se pueden guardar variables de entorno ni valores de encabezado aquí. Habilita el llavero e inténtalo de nuevo.",
+        "remoteHost": "Los valores guardados en este equipo remoto pueden tener un nivel de protección distinto al de tu equipo. Mantén seguras la cuenta y las copias de seguridad del equipo remoto."
       }
     },
     "pairedServerAccess": {
