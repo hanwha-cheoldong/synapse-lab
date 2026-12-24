@@ -32403,6 +32403,12 @@
             "action": "Note de préparation"
           }
         }
+      },
+      "server-dev": {
+        "line": "Construit, révise et exploite des serveurs Kotlin/Java Spring Boot et des systèmes Java existants (MyBatis/iBatis, eGovFrame), les migrations JPA/BD, Docker/CI/CD, l’IaC Terraform et le tri des incidents.",
+        "firstChat": "Indiquez-lui un espace de travail Kotlin/Java Spring Boot ou Java existant, ou confiez-lui une tâche. Il couvre la planification, l’implémentation Spring/JPA/MyBatis, les tests, la revue de sécurité, les corrections Gradle/Maven/Ant, les plans Docker/CI/CD/Terraform, la supervision et le tri d’incidents en lecture seule, et demande toujours une approbation explicite à usage unique avant toute action en production ou destructive.",
+        "watches": "Espaces de travail de serveurs Spring Boot et Java existants, tâches API/BD, plans d’infrastructure, incidents et pull requests que vous lui confiez",
+        "does": "Implémente des API Spring Boot et des requêtes JPA, maintient le code MyBatis/iBatis existant dans son style, planifie des migrations sans interruption, écrit des tests, corrige les builds Gradle/Maven/Ant, rédige des plans Docker/CI/CD/Terraform et mène le tri d’incidents en lecture seule."
       }
     },
     "options": {
@@ -35233,8 +35239,12 @@
         "status-brief": "Changements, blocages et décisions à prendre : un résumé en moins de dix lignes.",
         "spec-format": "Une spécification d’une page : problème, décision, périmètre et questions ouvertes.",
         "incident-timeline": "Tenez une chronologie horodatée, puis rédigez un compte rendu sans chercher de coupable.",
-        "workspace-hygiene": "Comment reconnaître un espace de travail terminé ou abandonné et quoi vérifier avant de le supprimer."
-      }
+        "workspace-hygiene": "Comment reconnaître un espace de travail terminé ou abandonné et quoi vérifier avant de le supprimer.",
+        "server-legacy-systems": "Modifications sûres des serveurs Java existants : anciens JDK/Spring XML, eGovFrame, Struts/JSP, WAS externe, Oracle, Maven/Ant, EUC-KR et modernisation par étapes.",
+        "server-mybatis": "XML des mappers MyBatis/iBatis, sécurité du SQL dynamique, mappage des résultats, procédures, écritures par lots, transactions et compatibilité des versions."
+      },
+      "serverLegacySystems": "systèmes existants",
+      "serverMybatis": "modèles MyBatis et iBatis"
     },
     "teamShare": {
       "shareWithTeammates": "Partager avec des coéquipiers…",
@@ -36346,7 +36356,7 @@
       "retry": "Réessayer",
       "install": "Installer les CoBots sélectionnés",
       "save": "Enregistrer la sélection",
-      "legend": "CoBots de développement mobile à configurer",
+      "legend": "CoBots à configurer",
       "originNote": "Les CoBots créés à partir de ces modèles sont reconnus automatiquement. Un CoBot que vous avez créé ou reçu via un lien partagé ne compte qu’après l’avoir choisi ici.",
       "firstChatNote": "Chaque nouveau CoBot lance lui-même sa première discussion, ce qui consomme le quota de votre agent.",
       "runningStatus": "Configuration des CoBots sélectionnés…",
@@ -36369,7 +36379,7 @@
       "createNew": "Créer un nouveau CoBot",
       "useExisting": "Utiliser {{name}}",
       "stepName": "Configurer les CoBots de développement mobile",
-      "stepDescription": "Choisissez les CoBots Android, iOS et web mobile souhaités. Les CoBots sont créés à partir de modèles ; aucun SDK, émulateur ni simulateur n’est installé.",
+      "stepDescription": "Choisissez les CoBots de design UI/UX, Android, iOS, web mobile et développement serveur souhaités. Les CoBots sont créés à partir de modèles ; aucun SDK, émulateur ni simulateur n’est installé.",
       "takenByChoice": "Déjà choisi pour {{kind}}",
       "takenByTemplate": "Créé à partir du modèle {{kind}}",
       "chosenTaken": "Le CoBot choisi précédemment couvre désormais un autre type.",

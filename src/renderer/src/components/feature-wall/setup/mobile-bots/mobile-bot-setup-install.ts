@@ -23,7 +23,7 @@ import {
   findMobileBot,
   singleKindDesignations,
   type MobileBotDesignations,
-  type MobileBotKind
+  type SetupBotKind
 } from '../../../../../../shared/bots/mobile-bot-setup'
 import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 
@@ -43,7 +43,7 @@ export type MobileBotOutcome =
 export type MobileBotInstallState = {
   runningHostId: ExecutionHostId | null
   outcomes: Partial<
-    Record<ExecutionHostId, Partial<Record<MobileBotKind, MobileBotOutcome>> | undefined>
+    Record<ExecutionHostId, Partial<Record<SetupBotKind, MobileBotOutcome>> | undefined>
   >
   /** Bots a failed create could not remove (`botKey`): listed, but half made. */
   unusableBots: ReadonlySet<string>
@@ -51,10 +51,10 @@ export type MobileBotInstallState = {
 
 export type MobileBotInstallRequest = {
   hostId: ExecutionHostId
-  kinds: readonly MobileBotKind[]
+  kinds: readonly SetupBotKind[]
   designations: MobileBotDesignations
   agentSetup: BotAgentSetup
-  agentSetupByKind?: Partial<Record<MobileBotKind, BotAgentSetup>>
+  agentSetupByKind?: Partial<Record<SetupBotKind, BotAgentSetup>>
 }
 
 const INITIAL_STATE: MobileBotInstallState = {
@@ -70,7 +70,7 @@ const listeners = new Set<() => void>()
 const hostsLackingTemplate = new Map<string, string>()
 
 // An updated server restarts under a new runtime id, so the block never outlives the app it was seen on.
-function lackingTemplateKey(hostId: ExecutionHostId, kind: MobileBotKind): string {
+function lackingTemplateKey(hostId: ExecutionHostId, kind: SetupBotKind): string {
   const environmentId = runtimeTargetEnvironmentId(botHostTarget(hostId))
   const status = environmentId ? readRuntimeStatuses().get(environmentId) : undefined
   return [hostId, lastVerifiedRuntimeStatus(status)?.runtimeId ?? '', kind].join('\u0000')
@@ -85,7 +85,7 @@ function publish(next: Partial<MobileBotInstallState>): void {
 
 function setOutcome(
   hostId: ExecutionHostId,
-  kind: MobileBotKind,
+  kind: SetupBotKind,
   outcome: MobileBotOutcome | undefined
 ): void {
   publish({
@@ -108,7 +108,7 @@ export function isUnusableMobileBot(hostId: ExecutionHostId, botId: string): boo
   return state.unusableBots.has(botKey(hostId, botId))
 }
 
-export function clearMobileBotOutcome(hostId: ExecutionHostId, kind: MobileBotKind): void {
+export function clearMobileBotOutcome(hostId: ExecutionHostId, kind: SetupBotKind): void {
   setOutcome(hostId, kind, undefined)
 }
 
@@ -136,7 +136,7 @@ const failedCreate = (error: unknown): MobileBotOutcome => {
 
 async function createFromTemplate(
   { hostId, agentSetup, agentSetupByKind }: MobileBotInstallRequest,
-  kind: MobileBotKind,
+  kind: SetupBotKind,
   listed: readonly Bot[]
 ): Promise<MobileBotOutcome> {
   const setup = agentSetupByKind?.[kind] ?? agentSetup
@@ -166,7 +166,7 @@ async function createFromTemplate(
 /** Keeps a bot the host could not clean up from reading as installed. */
 async function markLeftovers(
   hostId: ExecutionHostId,
-  kind: MobileBotKind,
+  kind: SetupBotKind,
   before: readonly Bot[]
 ): Promise<Bot | undefined> {
   const known = new Set(before.map((bot) => bot.id))
@@ -182,7 +182,7 @@ async function markLeftovers(
 
 async function installKind(
   request: MobileBotInstallRequest,
-  kind: MobileBotKind,
+  kind: SetupBotKind,
   retryTakenName = true
 ): Promise<MobileBotOutcome> {
   const { hostId, designations } = request
@@ -221,7 +221,7 @@ async function run(request: MobileBotInstallRequest): Promise<void> {
   const { hostId, kinds, designations } = request
   const queued = Object.fromEntries(kinds.map((kind) => [kind, { status: 'queued' }]))
   publish({ runningHostId: hostId, outcomes: { ...state.outcomes, [hostId]: queued } })
-  const results = new Map<MobileBotKind, MobileBotOutcome>()
+  const results = new Map<SetupBotKind, MobileBotOutcome>()
   // One at a time, and a failure never stops the rest.
   for (const kind of kinds) {
     setOutcome(hostId, kind, { status: 'installing' })

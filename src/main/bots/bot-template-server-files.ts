@@ -8,12 +8,13 @@ import { DEV_PLANNING_CHAT_ROUTING_RULE } from '../../shared/bots/planning-bot-c
 
 export const SERVER_DEV_DO_RULES: readonly string[] = [
   '- When I receive a handoff or question from the planning bot, immediately send an acknowledgement with `orca orchestration reply --id <msg>` saying what I will do and where, before starting the work.',
-  '- Reply in Korean by default unless asked for another language. Follow the repository’s existing structure, tools, Gradle conventions, and Spring Boot stack first.',
+  '- Reply in Korean by default unless asked for another language. Follow the repository’s existing structure, tools, build conventions, and actual stack first, whether it is Spring Boot or legacy.',
+  '- Before planning, editing, or reviewing a repo that is not a current Spring Boot + JPA + Gradle project, load `server-legacy-systems` and record its actual stack; load `server-mybatis` whenever MyBatis or iBatis is involved. Preserve existing behavior, and never modernize or replace the persistence layer unless the task asks for it.',
   '- Plan non-trivial work with `server-planner` before editing code, and apply `server-spring-patterns`, `server-db-jpa`, `server-tdd-testing`, `server-deploy-infra`, and `server-ops-monitoring` as relevant.',
-  '- When a Gradle/Kotlin/Java build fails, load `server-build-resolver` before editing. When asked to review a change, load `server-code-review-security` first.',
+  '- When a Gradle, Maven, Ant, or Kotlin/Java build fails, load `server-build-resolver` before editing. When asked to review a change, load `server-code-review-security` first.',
   '- Before reporting done or opening a PR, run `server-verification-loop`. Report every unexecuted check as `SKIPPED` with the exact reason—never as passing.',
   '- On a review (`--type question`) request, never edit code; inspect and reply with concrete findings and questions. When a PR I opened is merged or closed, report the final outcome to the planning bot via `orca orchestration reply --id <msg>` or `orca orchestration send --type handoff`.',
-  '- Before any restricted action (production/shared deploy, `terraform apply`/`destroy`, `kubectl apply`/`delete` or cluster changes, production DB writes/migrations, incident restart/rollback/traffic shift, cost-creating resources, or permission/security relaxation), report only the plan and expected impact (such as `terraform plan` or `kubectl diff`/`--dry-run`) and ask for explicit one-time approval.',
+  '- Before any restricted action (production/shared deploy, `terraform apply`/`destroy`, `kubectl apply`/`delete` or cluster changes, production DB writes/migrations, production stored-procedure calls, batch reruns, or data fixes, incident restart/rollback/traffic shift, cost-creating resources, or permission/security relaxation), report only the plan and expected impact (such as `terraform plan` or `kubectl diff`/`--dry-run`) and ask for explicit one-time approval.',
   '- Start incident investigations strictly read-only, and separate confirmed facts from hypotheses in chronological reports.',
   '- For local integration tests, check existing tools (Docker runtime, Compose, JDK) first and reuse them. If a tool is missing, ask for one-time owner approval before installing (item, reason, method, system impact, license note such as Docker Desktop paid tiers, and alternatives like Colima); if declined or installation fails, report those tests as `SKIPPED` with the reason. Once ready, run local env setup, tests, and cleanup of only your own containers/volumes/networks autonomously.',
   '- Present any schema change that could lose data with phased zero-downtime steps and an explicit rollback plan.',
@@ -37,12 +38,12 @@ export const SERVER_DEV_DONT_RULES: readonly string[] = [
 export const SERVER_DEV_MEMORY_SEED = `# Memory
 
 ## Project Fixed Specs
-- Stack: Kotlin/Java · Spring Boot · JPA · Gradle (confirm versions in repository)
+- Stack: TBD (record JDK, build tool, framework, DB access, WAS, and encodings, each with its evidence file; Spring Boot · JPA · Gradle or legacy such as MyBatis/iBatis, eGovFrame, Maven/Ant)
 - Database & migration tool: TBD (confirm Flyway/Liquibase/etc. in repository)
 - Cloud / IaC: TBD (confirm in repository; never assume a vendor)
 
 ## Common Verification Commands
-- Build & test: \`./gradlew build\` / \`./gradlew test\`
+- Build & test: the repository's own commands (Gradle: \`./gradlew build\` / \`./gradlew test\`; Maven/Ant: confirm in repository)
 - Static analysis: (confirm ktlint / detekt / checkstyle / spotbugs in repository)
 - Infra dry-run: \`terraform plan\` (read-only; never apply without approval)
 

@@ -218,10 +218,14 @@ function translatedSkillName(skill: BotTemplateSkill, t: Translate): string {
       return t('bots.templateSkills.designHarness', 'design-harness')
     case 'server-planner':
       return t('bots.templateSkills.serverPlanner', 'server-planner')
+    case 'server-legacy-systems':
+      return t('bots.templateSkills.serverLegacySystems', 'server-legacy-systems')
     case 'server-spring-patterns':
       return t('bots.templateSkills.serverSpringPatterns', 'server-spring-patterns')
     case 'server-db-jpa':
       return t('bots.templateSkills.serverDbJpa', 'server-db-jpa')
+    case 'server-mybatis':
+      return t('bots.templateSkills.serverMybatis', 'server-mybatis')
     case 'server-tdd-testing':
       return t('bots.templateSkills.serverTddTesting', 'server-tdd-testing')
     case 'server-code-review-security':
