@@ -416,6 +416,76 @@
       ]
     },
     {
+      "id": "A15",
+      "area": "A",
+      "title": "첫 구동 시작 봇·그룹 '모바일 개발' 폴더 정리 및 SmartphoneCode 아이콘",
+      "issues": [333, 343],
+      "prs": [341],
+      "files": [
+        "src/renderer/src/components/onboarding/onboarding-starter-bot-folder.ts",
+        "src/renderer/src/components/onboarding/onboarding-starter-bots.ts",
+        "src/renderer/src/components/onboarding/use-onboarding-flow-actions.ts",
+        "src/renderer/src/components/onboarding/use-onboarding-dismiss.ts",
+        "src/renderer/src/components/bots/BotFolderMenu.tsx",
+        "src/renderer/src/i18n/locales/ko.json",
+        "src/renderer/src/i18n/locales/en.json"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/onboarding/onboarding-starter-bot-folder.ts"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/onboarding/onboarding-starter-bot-folder.ts",
+          "text": "export async function placeStarterEntriesInFolder"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/onboarding/onboarding-starter-bot-folder.ts",
+          "text": "ONBOARDING_STARTER_BOT_FOLDER_ID = 'starter-mobile-dev'"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/onboarding/onboarding-starter-bots.ts",
+          "text": "placeStarterEntriesInFolder("
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/onboarding/use-onboarding-flow-actions.ts",
+          "text": "ensureOnboardingStarterBots("
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/onboarding/use-onboarding-dismiss.ts",
+          "text": "ensureOnboardingStarterBots("
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/bots/BotFolderMenu.tsx",
+          "text": "SmartphoneCode,"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/ko.json",
+          "path": "components.onboarding.starterBots.folderName",
+          "value": "모바일 개발"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/en.json",
+          "path": "components.onboarding.starterBots.folderName",
+          "value": "Mobile Development"
+        }
+      ],
+      "tests": [
+        "src/renderer/src/components/onboarding/onboarding-starter-bots.test.ts",
+        "src/renderer/src/components/onboarding/onboarding-starter-bot-folder-paths.test.tsx",
+        "src/renderer/src/components/bots/BotFolderMenu.test.tsx",
+        "src/renderer/src/components/onboarding/onboarding-flow-state.test.ts"
+      ]
+    },
+    {
       "id": "B1",
       "area": "B",
       "title": "아이콘·로고 교체",
