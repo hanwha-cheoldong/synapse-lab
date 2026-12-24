@@ -35782,7 +35782,7 @@
       "new": "New folder",
       "rename": "Rename folder",
       "icon": "Change icon",
-      "add": "Add bots or group chats",
+      "add": "Add CoBots or group chats",
       "delete": "Delete folder",
       "keep": "Delete “{{name}}”? Bots and group chats return to the top level. All conversations are kept.",
       "destination": "Move into",

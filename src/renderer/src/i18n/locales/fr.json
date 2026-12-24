@@ -35825,7 +35825,7 @@
       "new": "Nouveau dossier",
       "rename": "Renommer le dossier",
       "icon": "Changer l’icône",
-      "add": "Ajouter des bots ou des chats de groupe",
+      "add": "Ajouter des CoBots ou des chats de groupe",
       "delete": "Supprimer le dossier",
       "keep": "Supprimer « {{name}} » ? Les bots et les chats de groupe reviennent au niveau supérieur. Toutes les conversations sont conservées.",
       "destination": "Déplacer vers",
