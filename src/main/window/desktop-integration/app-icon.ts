@@ -24,7 +24,9 @@ const isMac = process.platform === 'darwin'
 
 // The -mac variants sit in Apple's 824/1024 icon tile; Windows and Linux keep their larger tiles (#5357).
 const APP_ICON_PATHS = {
-  dark: app.isPackaged ? classicIcon : isMac ? classicDevMacIcon : classicDevIcon,
+  get dark() {
+    return app.isPackaged ? classicIcon : isMac ? classicDevMacIcon : classicDevIcon
+  },
   light: isMac ? lightMacIcon : lightIcon
 } satisfies Record<BuiltInAppIconId, string>
 

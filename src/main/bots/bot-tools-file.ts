@@ -49,6 +49,8 @@ const stale = () =>
   new Error('Tools changed since this editor opened. Close and reopen it before saving.')
 
 export { botToolsPath }
+import { isLaunchServerAuthenticated } from './bot-tool-launch-authentication'
+export { isLaunchServerAuthenticated }
 export { botToolEntries, type BotToolsSnapshot } from './bot-tools-snapshot'
 
 /**
@@ -332,15 +334,6 @@ function ownTool(
     ...(signIn ? { signIn } : {}),
     ...(fix === 'key' ? { keyMissing: true as const } : {})
   }
-}
-
-/** True unless the server has an Orca OAuth fingerprint (`['oauth', url, grant]`) with `grant === 0`. */
-export function isLaunchServerAuthenticated(
-  server: BotToolServer,
-  credentials: ReadonlyMap<string, unknown>
-): boolean {
-  const fp = 'url' in server && server.credential ? credentials.get(server.credential) : undefined
-  return !Array.isArray(fp) || fp[0] !== 'oauth' || (typeof fp[2] === 'number' && fp[2] > 0)
 }
 
 /** A bot's own servers for a launch in its home folder. `launched` comes from the same read, so a

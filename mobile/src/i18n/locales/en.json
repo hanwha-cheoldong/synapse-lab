@@ -1066,8 +1066,8 @@
       "discoveryFailed": "Couldn’t load the servers on {{host}}.",
       "readFailed": "Couldn’t load bots on {{host}}.",
       "invites": "Invites",
-      "cantReachMany": "Can’t reach {{count}} computers. Their bots show when they’re back.",
-      "allBots": "All bots"
+      "cantReachMany": "Can’t reach {{count}} computers. Their CoBots show when they’re back.",
+      "allBots": "All CoBots"
     },
     "computers": {
       "pairComputer": "Pair a computer"
@@ -8847,7 +8847,7 @@
         "wrongWorkspace": "This CoBot’s Slack app is in another workspace. Remove it from Slack first.",
         "notInstalled": "Add this CoBot to Slack first.",
         "unreachable": "Orca Cloud could not be reached. Check your connection and try again.",
-        "orcaLimit": "Synapse Lab can’t add more bots to this Slack workspace right now. You can still connect only this one."
+        "orcaLimit": "Synapse Lab can’t add more CoBots to this Slack workspace right now. You can still connect only this one."
       },
       "setup": {
         "checking": "Checking Slack…",

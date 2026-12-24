@@ -3727,6 +3727,7 @@
       "toolDestinationChanged": "The credential destination changed. Re-enter saved values or remove their rows.",
       "toolDetailsInvalid": "Tool details are invalid. Check the name, URL or executable and values.",
       "toolGone": "This CoBot no longer has that tool.",
+      "toolKeyringUnavailable": "The system keyring is unavailable, so environment variables and header values can’t be saved here. Make the keyring available and try again.",
       "toolNameTaken": "This CoBot already has a tool named {{name}}.",
       "toolNameTakenByAgent": "Your {{agent}} already has a tool named {{name}}, which this CoBot gets too. Pick another name with --name.",
       "toolNameTakenByCodexStdio": "Codex already has a tool named {{name}}. Rename this CoBot's {{name}} tool.",
@@ -3742,8 +3743,7 @@
       "toolSignInManaged": "Synapse Lab signs in to this tool. Sign it in or out instead.",
       "toolSourceManaged": "Synapse Lab manages this tool. Change it where you set it up.",
       "toolValueMissing": "Enter a value for each row, or remove the row.",
-      "toolValuesUnmoved": "A tool still holds its saved values. Reopen the CoBot’s tools to move them.",
-      "toolKeyringUnavailable": "The system keyring is unavailable, so environment variables and header values can’t be saved here. Make the keyring available and try again."
+      "toolValuesUnmoved": "A tool still holds its saved values. Reopen the CoBot’s tools to move them."
     },
     "firstScreen": {
       "projectsNone": "No projects in Synapse Lab yet",
