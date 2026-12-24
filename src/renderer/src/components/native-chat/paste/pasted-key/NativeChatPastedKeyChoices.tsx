@@ -99,15 +99,23 @@ function PastedKeyList({
           }}
         >
           <KeyRound aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
-          <span className="min-w-0 flex-1 truncate font-mono text-foreground">{key.label}</span>
-          <Button type="button" size="xs" variant="outline" onClick={() => replace(key.token, '')}>
-            {t('components.native-chat.pastedKey.remove', 'Remove')}
-          </Button>
-          {pastedKeyValue(key.id) === null ? null : (
-            <Button type="button" size="xs" variant="ghost" onClick={() => void pasteAsIs(key)}>
-              {t('components.native-chat.pastedKey.pasteAsIs', 'Paste as is')}
+          <span className="flex-1 whitespace-nowrap font-mono text-foreground">{key.label}</span>
+          {/* Kept together, so a narrow box wraps both buttons under the key. */}
+          <div className="ml-auto flex gap-2">
+            <Button
+              type="button"
+              size="xs"
+              variant="outline"
+              onClick={() => replace(key.token, '')}
+            >
+              {t('components.native-chat.pastedKey.remove', 'Remove')}
             </Button>
-          )}
+            {pastedKeyValue(key.id) === null ? null : (
+              <Button type="button" size="xs" variant="ghost" onClick={() => void pasteAsIs(key)}>
+                {t('components.native-chat.pastedKey.pasteAsIs', 'Paste as is')}
+              </Button>
+            )}
+          </div>
         </div>
       ))}
     </div>

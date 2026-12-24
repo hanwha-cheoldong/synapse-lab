@@ -514,6 +514,10 @@
       "checks": [
         {
           "type": "file-exists",
+          "file": "src/renderer/src/components/bots/items/BotItemCommentBox.pasted-key.test.tsx"
+        },
+        {
+          "type": "file-exists",
           "file": "src/shared/secrets/pasted-key-detect.ts"
         },
         {
@@ -632,6 +636,7 @@
         }
       ],
       "tests": [
+        "src/renderer/src/components/bots/items/BotItemCommentBox.pasted-key.test.tsx",
         "src/shared/secrets/pasted-key-detect.test.ts",
         "src/renderer/src/components/native-chat/paste/pasted-key/pasted-key-flow.test.tsx"
       ]
