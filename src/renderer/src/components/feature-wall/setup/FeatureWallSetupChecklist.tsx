@@ -59,6 +59,8 @@ type FeatureWallSetupChecklistProps = {
   layout?: FeatureWallSetupChecklistLayout
   /** Settings > Setup guide passes the page header's Host menu scope; Getting started owns its own. */
   hostScope?: SettingsHostScope
+  /** Settings > Setup guide leaves optional steps to Getting started. */
+  hideOptionalSteps?: boolean
 }
 
 function SelectedStepAction(props: FeatureWallSetupChecklistProps): React.JSX.Element | null {
@@ -289,15 +291,17 @@ export function FeatureWallSetupChecklist(
           progress={progress}
           onSelectStep={onSelectStep}
         />
-        <SetupSection
-          title={t('setupGuide.optional', 'Optional')}
-          uncounted
-          steps={optionalSteps}
-          startOrdinal={setupSteps.length + parallelWorkSteps.length + 1}
-          activeStepId={activeStep?.id ?? null}
-          progress={progress}
-          onSelectStep={onSelectStep}
-        />
+        {props.hideOptionalSteps ? null : (
+          <SetupSection
+            title={t('setupGuide.optional', 'Optional')}
+            uncounted
+            steps={optionalSteps}
+            startOrdinal={setupSteps.length + parallelWorkSteps.length + 1}
+            activeStepId={activeStep?.id ?? null}
+            progress={progress}
+            onSelectStep={onSelectStep}
+          />
+        )}
       </div>
 
       <section
