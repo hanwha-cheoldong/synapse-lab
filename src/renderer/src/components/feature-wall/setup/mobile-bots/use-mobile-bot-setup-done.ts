@@ -1,7 +1,10 @@
 import { useSyncExternalStore } from 'react'
 import { readHostBots, subscribeToBotCatalog, useBotsEnabled } from '@/lib/bot-catalog'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { isMobileBotSetupDone } from '../../../../../../shared/bots/mobile-bot-setup'
+import {
+  isMobileBotSetupDone,
+  savedBotSelection
+} from '../../../../../../shared/bots/mobile-bot-setup'
 import {
   isUnusableMobileBot,
   readMobileBotInstall,
@@ -20,7 +23,7 @@ export function useMobileBotSetupDone(enabled: boolean): boolean {
     if (!active) {
       return false
     }
-    const selection = setup?.selection
+    const selection = savedBotSelection(setup)
     if (selection) {
       const { runningHostId, outcomes } = readMobileBotInstall()
       // A run still going, or a failure it reported, outranks a bot the list already shows.
