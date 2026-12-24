@@ -21,7 +21,8 @@ export function buildHeadlessAutomationWorkspaceNaming(
 ): { name: string; displayName?: string; displayNameKind?: 'user' } {
   const foldedTitle = foldLatinAccents(run.title)
   // Bound names for branch/path displays while retaining a deterministic run timestamp.
-  const slug = foldedTitle.normalize('NFC')
+  const slug = foldedTitle
+    .normalize('NFC')
     .toLowerCase()
     .replace(/[^a-z0-9\p{Script=Hangul}]+/gu, '-')
     .replace(/^-|-$/g, '')

@@ -148,7 +148,10 @@ const SidebarNav = React.memo(function SidebarNav({
                   project: projectName
                 })
               : botsEnabled
-                ? t('bots.palette.sidebarSearchLabel', 'Search CoBots, workspaces, and browser tabs')
+                ? t(
+                    'bots.palette.sidebarSearchLabel',
+                    'Search CoBots, workspaces, and browser tabs'
+                  )
                 : t(
                     'auto.components.sidebar.SidebarNav.0c3395fd32',
                     'Search worktrees and browser tabs'

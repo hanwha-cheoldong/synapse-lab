@@ -18,11 +18,11 @@ import {
 } from '../../../../shared/agent-hook-listener/configuration/agent-hook-consent'
 import { isAgentHookEditWanted } from '../../../../shared/agent-hook-listener/configuration/agent-status-hooks-setting'
 import type { AgentHookEdit } from '../../../../shared/agent-hook-listener/configuration/agent-hook-notice'
-import type { AgentHookInstallStatus } from '../../../../shared/agent-hook-listener/configuration/agent-hook-types'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 import { isTuiAgentEnabled } from '../../../../shared/agent-launch/catalog/tui-agent-selection'
 import { getSettingsTitleTargetId } from '../settings/section-layout/settings-target-highlight'
 import { getAgentStatusHooksTitle } from '../settings/agents/behavior/agent-status-hooks-copy'
+import { failureCause, type FailedAgentHook } from './agent-hook-failure-cause'
 
 const NOTICE_TOAST_ID = 'agent-hooks-on'
 const CARD_TOAST = { duration: Infinity, closeButton: false, unstyled: true } as const
@@ -80,9 +80,6 @@ function CliHooksOnCard(): React.JSX.Element {
     </div>
   )
 }
-
-/** Main's result for an agent, or only the agent when the edit itself did not save. */
-type FailedAgentHook = { agent: TuiAgent } & Partial<Omit<AgentHookInstallStatus, 'agent'>>
 
 /** Nothing failed by name when the main switch did not save before any agent was detected. */
 type AgentHookFailure = Omit<AgentHookEdit, 'agents'> & { failed: FailedAgentHook[] }
@@ -239,27 +236,6 @@ function CopySettingsPaths({
   )
 }
 
-type FailureCause = 'parse' | 'read' | 'version' | 'permission' | 'disk_full' | 'not_found' | 'save'
-
-const ERROR_CODE_CAUSES = new Map<string | undefined, FailureCause>([
-  ['EACCES', 'permission'],
-  ['EPERM', 'permission'],
-  ['EROFS', 'permission'],
-  ['ENOSPC', 'disk_full'],
-  ['EDQUOT', 'disk_full']
-])
-
-function failureCause(failed: FailedAgentHook): FailureCause | undefined {
-  const { state, failureKind, skipReason, errorCode } = failed
-  if (!state) {
-    return 'save'
-  }
-  if (failureKind === 'parse' || failureKind === 'read' || failureKind === 'version') {
-    return failureKind
-  }
-  return skipReason === 'cli_not_found' ? 'not_found' : ERROR_CODE_CAUSES.get(errorCode)
-}
-
 /** One sentence when every agent failed for the same known cause; otherwise the title stands alone. */
 function failureBody(failed: FailedAgentHook[], vars: { agent: string }, t: Translate) {
   const [cause, ...otherCauses] = new Set(failed.map(failureCause))
@@ -275,7 +251,11 @@ function failureBody(failed: FailedAgentHook[], vars: { agent: string }, t: Tran
     case 'disk_full':
       return t('agentHooks.failedDiskFull', 'Your disk is full.')
     case 'not_found':
-      return t('agentHooks.failedNotFound', 'Synapse Lab couldn’t find {{agent}} on this computer.', vars)
+      return t(
+        'agentHooks.failedNotFound',
+        'Synapse Lab couldn’t find {{agent}} on this computer.',
+        vars
+      )
     case 'version':
       return t(
         'agentHooks.failedVersion',
@@ -306,8 +286,14 @@ function failureBody(failed: FailedAgentHook[], vars: { agent: string }, t: Tran
       break
     case 'read':
       fileSentence = many
-        ? t('agentHooks.failedReadMany', 'Synapse Lab couldn’t read their <file>settings files</file>.')
-        : t('agentHooks.failedRead', 'Synapse Lab couldn’t read the <file>{{agent}} settings file</file>.')
+        ? t(
+            'agentHooks.failedReadMany',
+            'Synapse Lab couldn’t read their <file>settings files</file>.'
+          )
+        : t(
+            'agentHooks.failedRead',
+            'Synapse Lab couldn’t read the <file>{{agent}} settings file</file>.'
+          )
       break
   }
   const paths = failed.flatMap(({ configPath }) => configPath || [])

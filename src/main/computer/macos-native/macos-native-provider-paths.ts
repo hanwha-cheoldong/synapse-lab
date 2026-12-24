@@ -120,9 +120,7 @@ export function macOSComputerUseAppCandidates(): string[] {
     : []
   // Resolve dev builds from the bundle dir (never process.cwd()), and omit them in packaged builds.
   const checkoutRoot = resolveDevCheckoutRoot(layout)
-  const dev = checkoutRoot
-    ? [join(checkoutRoot, DEV_HELPER_REL)]
-    : []
+  const dev = checkoutRoot ? [join(checkoutRoot, DEV_HELPER_REL)] : []
   return [...(override ? [override] : []), ...packaged, ...dev]
 }
 

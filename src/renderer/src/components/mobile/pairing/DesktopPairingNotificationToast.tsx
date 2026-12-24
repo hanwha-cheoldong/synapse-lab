@@ -222,12 +222,12 @@ export function DesktopPairingNotificationCard({
           <Button
             type="button"
             variant="ghost-muted"
-          size="sm-notice"
-          disabled={isRevoking}
-          onClick={onManage}
-        >
-          {t('auto.components.mobile.DesktopPairingNotificationToast.manage', 'Manage')}
-        </Button>
+            size="sm-notice"
+            disabled={isRevoking}
+            onClick={onManage}
+          >
+            {t('auto.components.mobile.DesktopPairingNotificationToast.manage', 'Manage')}
+          </Button>
         ) : null}
         <Button
           type="button"

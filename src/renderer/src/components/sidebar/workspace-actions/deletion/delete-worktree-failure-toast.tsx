@@ -170,7 +170,10 @@ function DeleteWorktreeFailureToastBody({
               onRemoveFromOrca()
             }}
           >
-            {t('auto.components.sidebar.ForgetSshWorkspaceDialog.forget', 'Remove from Synapse Lab')}
+            {t(
+              'auto.components.sidebar.ForgetSshWorkspaceDialog.forget',
+              'Remove from Synapse Lab'
+            )}
           </Button>
         ) : null}
         {canWaiveArchiveHook ? (
