@@ -4,9 +4,8 @@ import {
   readMobileBotInstall
 } from '../feature-wall/setup/mobile-bots/mobile-bot-setup-install'
 
-const host = vi.hoisted(() => ({
-  bots: [] as { id: string; name: string; templateId?: string }[]
-}))
+type Host = { bots: { id: string; name: string; templateId?: string }[] }
+const host = vi.hoisted((): Host => ({ bots: [] }))
 vi.mock('@/runtime/rpc/calls/runtime-rpc-call', () => ({
   callRuntimeRpc: async () => ({ bots: [...host.bots] })
 }))
