@@ -16,7 +16,12 @@ export type StructuredChatNamingDeps = {
         AgentSessionRecordStore,
         'getRecord' | 'compareAndSetConversationName' | 'setUserConversationName'
       > &
-        Partial<Pick<AgentSessionRecordStore, 'listRecords'>>)
+        Partial<Pick<AgentSessionRecordStore, 'listRecords'>> & {
+          updateRecord?: (
+            sessionId: string,
+            command: { kind: 'provider-title'; title: null; provider: string; now: number }
+          ) => Promise<unknown>
+        })
     | null
   getSettings: () => Pick<
     GlobalSettings,

@@ -1,6 +1,7 @@
 import { normalizeAgentSessionConversationName } from '../../../shared/agent-session/conversation-naming/agent-session-conversation-name'
 import type { AgentSessionRecord } from '../../../shared/agent-session/lifecycle/agent-session-record'
 import { agentSessionProviderHandleChainHead } from '../../../shared/agent-session/lifecycle/provider-handles/agent-session-provider-handle'
+import { startsWithKnownOrcaContextLabel } from '../../../shared/agent-session/view/messages/antigravity-orca-context-prefix'
 import { keepsAutomaticGeneration } from './structured-chat-automatic-generation'
 import type { StructuredChatNamingDeps } from './structured-chat-naming-types'
 
@@ -19,7 +20,8 @@ function persistedProviderTitle(record: AgentSessionRecord): string | null {
   if (!head || head.nativeId !== stored.providerSessionId) {
     return null
   }
-  return normalizeAgentSessionConversationName(stored.title)
+  const normalized = normalizeAgentSessionConversationName(stored.title)
+  return normalized !== null && startsWithKnownOrcaContextLabel(normalized) ? null : normalized
 }
 
 function rememberBounded<K, V>(map: Map<K, V>, key: K, value: V, limit: number): void {
@@ -79,7 +81,7 @@ export function createStructuredChatProviderNamer(
       const normalized = normalizeAgentSessionConversationName(name)
       const store = deps.getStore()
       const record = normalized === null ? null : store?.getRecord(sessionId)
-      if (!store || !record || normalized === null) {
+      if (!store || !record || normalized === null || startsWithKnownOrcaContextLabel(normalized)) {
         return false
       }
       const settings = deps.getSettings()

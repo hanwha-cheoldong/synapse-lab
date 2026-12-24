@@ -1314,9 +1314,12 @@
       "id": "C14",
       "area": "C",
       "title": "UI/UX 디자인 봇 및 공통 디자인 계약과 검수",
-      "issues": [317],
+      "issues": [317, 371],
       "prs": [],
       "files": [
+        "src/main/bots/bot-template-skills/sample-design.ts",
+        "src/shared/bots/design-reference-rule.ts",
+        "resources/licenses/sample-design/LICENSE-MIT",
         "src/shared/bots/bot-template-catalog/synapse-lab.ts",
         "src/shared/bots/bot-template-catalog/mobile-coding.ts",
         "src/shared/bots/bot-template-catalog/electron-coding.ts",
@@ -1346,7 +1349,7 @@
         {
           "type": "contains",
           "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
-          "text": "skills: ['design-harness']"
+          "text": "skills: ['design-harness', 'sample-design']"
         },
         {
           "type": "contains",
@@ -1387,6 +1390,26 @@
           "type": "contains",
           "file": "src/main/bots/bot-template-skills/design-harness.ts",
           "text": "name: design-harness"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skill-text.ts",
+          "text": "'sample-design': sampleDesign"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/sample-design.ts",
+          "text": "references/DESIGN.md"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/sample-design-license.ts",
+          "text": "MIT License"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/design-reference-rule.ts",
+          "text": "Load the `sample-design` skill"
         },
         {
           "type": "contains",
@@ -1591,6 +1614,76 @@
         "src/cli/mcp/mcp-exec.test.ts",
         "src/renderer/src/components/bots/BotToolSecretRows.test.tsx",
         "src/renderer/src/components/bots/BotToolSealingNotice.test.tsx"
+      ]
+    },
+    {
+      "id": "A17",
+      "area": "A",
+      "title": "LLM Wiki 파일 접근 기반 (위키 폴더 한정·안전 저장·외부 AI 전송 판단)",
+      "issues": [360, 355],
+      "prs": [],
+      "files": [
+        "src/main/wiki/wiki-path-resolution.ts",
+        "src/main/wiki/wiki-document-files.ts",
+        "src/main/wiki/wiki-outbound-document.ts",
+        "src/shared/wiki/wiki-path-rules.ts",
+        "src/shared/wiki/wiki-outbound-redaction.ts",
+        "src/shared/wiki/wiki-document-frontmatter.ts",
+        "src/shared/wiki/wiki-link-target.ts",
+        "src/shared/wiki/wiki-file-error.ts"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/main/wiki/wiki-path-resolution.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/main/wiki/wiki-document-files.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/main/wiki/wiki-outbound-document.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/shared/wiki/wiki-path-rules.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/shared/wiki/wiki-outbound-redaction.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/shared/wiki/wiki-document-frontmatter.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/shared/wiki/wiki-link-target.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/shared/wiki/wiki-file-error.ts"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/wiki/wiki-path-resolution.ts",
+          "text": "throw new WikiFileError('outside-wiki', logical)"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/wiki/wiki-outbound-document.ts",
+          "text": "isWikiPathSendable(resolved.realRelativePath, selection)"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/wiki/wiki-path-rules.ts",
+          "text": "isWikiHistoryPath(target)"
+        }
+      ],
+      "tests": [
+        "src/main/wiki/wiki-document-files.test.ts",
+        "src/main/wiki/wiki-outbound-document.test.ts"
       ]
     },
     {

@@ -31618,6 +31618,11 @@
         "firstChat": "指定一个 Kotlin/Java Spring Boot 或遗留 Java 工作区，或交给它一项任务。它涵盖规划、Spring/JPA/MyBatis 实现、测试、安全评审、Gradle/Maven/Ant 修复、Docker/CI/CD/Terraform 计划、监控和只读故障排查；在生产或破坏性操作之前，始终请求一次性的明确批准。",
         "watches": "你交给它的 Spring Boot 和遗留 Java 服务器工作区、API/数据库任务、基础设施计划、故障和拉取请求",
         "does": "实现 Spring Boot API 和 JPA 查询，按现有方式维护遗留 MyBatis/iBatis 代码，规划零停机迁移，编写测试，修复 Gradle/Maven/Ant 构建，编写 Docker/CI/CD/Terraform 计划，并执行只读故障排查。"
+      },
+      "ui-ux-design": {
+        "soulDo": {
+          "1": "在设计界面、制作原型、指定设计令牌或对界面做视觉评审时，加载 `sample-design` 技能；其他工作中不读取其参考文件。"
+        }
       }
     },
     "new": {
@@ -32548,10 +32553,12 @@
         "incident-timeline": "维护带时间戳的时间线，然后起草不追责的事后报告",
         "workspace-hygiene": "工作区何时算已完成或已废弃，以及移除前要检查什么",
         "server-legacy-systems": "安全修改遗留 Java 服务器：旧版 JDK/Spring XML、eGovFrame、Struts/JSP、外部 WAS、Oracle、Maven/Ant、EUC-KR 以及分阶段现代化。",
-        "server-mybatis": "MyBatis/iBatis 映射 XML、动态 SQL 安全、结果映射、存储过程、批量写入、事务与版本兼容性。"
+        "server-mybatis": "MyBatis/iBatis 映射 XML、动态 SQL 安全、结果映射、存储过程、批量写入、事务与版本兼容性。",
+        "sample-design": "用于设计和评审界面的默认设计基准：精确的设计令牌值和移动端补充文档。"
       },
       "serverLegacySystems": "遗留系统",
-      "serverMybatis": "MyBatis 和 iBatis 模式"
+      "serverMybatis": "MyBatis 和 iBatis 模式",
+      "sampleDesign": "基础设计基准"
     },
     "firstScreen": {
       "namesMore": "{{names}} 以及另外 {{count}} 个",
@@ -35108,7 +35115,7 @@
       "new": "新建文件夹",
       "rename": "重命名文件夹",
       "icon": "更改图标",
-      "add": "添加 bots 或群聊",
+      "add": "添加 CoBots 或群聊",
       "delete": "删除文件夹",
       "keep": "要删除“{{name}}”吗？bots 和群聊会移回顶层，所有对话都会保留。",
       "destination": "移至",

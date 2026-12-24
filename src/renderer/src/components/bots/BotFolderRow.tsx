@@ -49,7 +49,7 @@ function FolderActions({ row, context = false }: { row: FolderRow<Entry>; contex
     <>
       <Item onSelect={() => edit({ kind: 'add', folder })}>
         <Plus />
-        {t('bots.folders.add', 'Add bots or group chats')}
+        {t('bots.folders.add', 'Add CoBots or group chats')}
       </Item>
       <Item onSelect={() => edit({ kind: 'icon', folder })}>
         <Palette />
@@ -265,7 +265,7 @@ export function BotFolderRow({
               onClick={() => menu?.edit({ kind: 'add', folder })}
             >
               <Plus className="size-3.5" />
-              {t('bots.folders.add', 'Add bots or group chats')}
+              {t('bots.folders.add', 'Add CoBots or group chats')}
             </Button>
           )}
         </div>
