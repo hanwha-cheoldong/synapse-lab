@@ -60,12 +60,11 @@ export function sameStringRecord(a: unknown, b: Record<string, string>): boolean
   if (!a || typeof a !== 'object' || Array.isArray(a)) {
     return false
   }
-  const prev = a as Record<string, unknown>
-  const prevKeys = Object.keys(prev)
+  const prevEntries = Object.entries(a)
   const nextKeys = Object.keys(b)
   return (
-    prevKeys.length === nextKeys.length &&
-    nextKeys.every((key) => Object.hasOwn(prev, key) && prev[key] === b[key])
+    prevEntries.length === nextKeys.length &&
+    prevEntries.every(([key, value]) => Object.hasOwn(b, key) && value === b[key])
   )
 }
 
