@@ -35019,6 +35019,9 @@
     "chatAgentSwitch": {
       "thisChatOnly": "Yalnızca bu sohbet",
       "defaultStays": "{{name}} için varsayılan ajan {{agent}} olarak kalır. Değiştirmek için Ana sohbette geçiş yapın."
+    },
+    "soul": {
+      "readOnlyStart": "Sahibim izin verene kadar hiçbir şeyi değiştirmem (yorumlar, etiketler, pull request’ler, burası dışında herhangi bir yerdeki paylaşımlar). Başlangıçta yalnızca okur ve raporlarım."
     }
   },
   "plugins": {

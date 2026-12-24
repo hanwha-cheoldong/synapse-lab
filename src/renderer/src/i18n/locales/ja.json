@@ -35296,6 +35296,9 @@
     "chatAgentSwitch": {
       "thisChatOnly": "このチャットのみ",
       "defaultStays": "{{name}} のデフォルトは {{agent}} のままです。変更するにはホームチャットで切り替えてください。"
+    },
+    "soul": {
+      "readOnlyStart": "所有者が許可するまで、何も変更しません（コメント、ラベル、プルリクエスト、ここ以外への投稿を含みます）。最初は読み取りと報告だけを行います。"
     }
   },
   "speechModelUpdate": {

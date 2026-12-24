@@ -35190,6 +35190,9 @@
     "chatAgentSwitch": {
       "thisChatOnly": "僅限此聊天",
       "defaultStays": "{{name}} 的預設代理程式仍為 {{agent}}。若要變更，請在主聊天中切換。"
+    },
+    "soul": {
+      "readOnlyStart": "在擁有者允許之前，我不變更任何內容（留言、標籤、拉取請求，以及此處以外任何地方的貼文）。起初我只閱讀和回報。"
     }
   },
   "plugins": {

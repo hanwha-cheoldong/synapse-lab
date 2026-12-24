@@ -35797,6 +35797,9 @@
     "chatAgentSwitch": {
       "thisChatOnly": "Somente este chat",
       "defaultStays": "O padrão de {{name}} continua sendo {{agent}}. Troque no Home Chat para alterá-lo."
+    },
+    "soul": {
+      "readOnlyStart": "Não altero nada (comentários, rótulos, pull requests, publicações em qualquer lugar que não seja aqui) até que meu proprietário permita. No começo, apenas leio e relato."
     }
   },
   "speechModelUpdate": {
