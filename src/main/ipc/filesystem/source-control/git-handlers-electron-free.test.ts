@@ -138,7 +138,7 @@ it('loads all 16 git handler modules without Electron and runs status, stage, di
   registerFilesystemGitPullRequestGenerationHandlers(context, registrar)
   registerFilesystemGitUrlHandlers(context, registrar)
 
-  expect(handlers.size).toBe(51)
+  expect(handlers.size).toBe(52)
 
   const { event, destroy } = makeSenderEvent(42)
   try {
