@@ -61,7 +61,7 @@ describe('buildUpdateCardErrorModel', () => {
     )
     expect(model).toEqual({
       title: 'Install blocked',
-      summary: 'Your team manages Orca updates.'
+      summary: 'Your team manages Synapse Lab updates.'
     })
   })
 
