@@ -115,7 +115,7 @@ function makeTerminalTab(id: string, worktreeId: string, ptyId: string): Termina
 const decline = async (): Promise<boolean> => false
 const FIXED_NOW = 1_700_000_000_000
 
-describe('bot window shortcut targets match rendered rows (renderer#4)', () => {
+describe('CoBot window shortcut targets match rendered rows (renderer#4)', () => {
   beforeEach(() => {
     vi.useFakeTimers()
     vi.setSystemTime(FIXED_NOW)
@@ -132,7 +132,7 @@ describe('bot window shortcut targets match rendered rows (renderer#4)', () => {
     vi.restoreAllMocks()
   })
 
-  it('uses smart-sort order, hides sleeping workers, and omits folded bot workers', async () => {
+  it('uses smart-sort order, hides sleeping workers, and omits folded CoBot workers', async () => {
     const bot1 = makeBot('ada', 'Ada', 'fw-ada')
     const bot2 = makeBot('bea', 'Bea', 'fw-bea')
     const home1 = makeFolderWorkspace({ id: 'fw-ada', folderPath: '/bots/ada' })
@@ -172,7 +172,14 @@ describe('bot window shortcut targets match rendered rows (renderer#4)', () => {
         hideSleepingBots: false,
         hideSleepingWorkers: true,
         hideSharedBots: false,
-        hidePoppedOutBots: false
+        hidePoppedOutBots: false,
+        workerDisplay: {
+          projectBadge: false,
+          projectName: false,
+          agentIcon: true,
+          timestamp: true,
+          status: true
+        }
       },
       // Mark wWorking as working (smart-sorts above wIdle), wIdle & wBea as awake, and wSleep as sleeping (no live PTY).
       tabsByWorktree: {
@@ -321,7 +328,14 @@ describe('bot window shortcut targets match rendered rows (renderer#4)', () => {
         hideSleepingBots: false,
         hideSleepingWorkers: true,
         hideSharedBots: false,
-        hidePoppedOutBots: false
+        hidePoppedOutBots: false,
+        workerDisplay: {
+          projectBadge: false,
+          projectName: false,
+          agentIcon: true,
+          timestamp: true,
+          status: true
+        }
       },
       tabsByWorktree: {
         [wWorking.id]: [makeTerminalTab('tab-parent', wWorking.id, 'pty-parent')],
@@ -479,7 +493,14 @@ describe('bot window shortcut targets match rendered rows (renderer#4)', () => {
         hideSleepingBots: false,
         hideSleepingWorkers: true,
         hideSharedBots: false,
-        hidePoppedOutBots: false
+        hidePoppedOutBots: false,
+        workerDisplay: {
+          projectBadge: false,
+          projectName: false,
+          agentIcon: true,
+          timestamp: true,
+          status: true
+        }
       },
       tabsByWorktree: {
         [wWorking.id]: [makeTerminalTab('tab-chat-parent', wWorking.id, 'pty-chat-parent')],

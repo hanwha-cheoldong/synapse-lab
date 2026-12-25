@@ -39,7 +39,7 @@ vi.mock('@/lib/window-activity/window-park-visibility', () => ({
   subscribeWindowParkVisibility: () => () => {}
 }))
 
-import { BotAvatar } from '../BotAvatar'
+import { BotAvatar } from '../avatars/BotAvatar'
 import { BotGroupPanelHeader } from '../BotGroupPanelHeader'
 import { BotItemRowFace } from './BotItemRowFace'
 import { BotGroupFacePicturesContext, useBotGroupFacePictures } from './bot-group-face-pictures'
@@ -72,7 +72,7 @@ function onHost<T extends { hostId: string }>(stored: T, hostId: ExecutionHostId
 
 const storedBot: Bot = {
   id: 'seeded-bot',
-  name: 'Seeded bot',
+  name: 'Seeded CoBot',
   // A host stores its own bots as `local`; the listing stamps the server that read them.
   hostId: 'local',
   folder: 'seeded-bot',

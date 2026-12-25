@@ -45,7 +45,10 @@ const Full = lazyWithPreload(
 
 // Already lazy inside; this keeps its wrapper out of the empty section's chunk too.
 const CreationDialog = lazyWithPreload(
-  () => import('./lazy-bot-dialogs').then((module) => ({ default: module.LazyBotCreationDialog })),
+  () =>
+    import('./create/lazy-bot-dialogs').then((module) => ({
+      default: module.LazyBotCreationDialog
+    })),
   { reloadKey: 'lazy-bot-dialogs' }
 )
 
@@ -69,10 +72,10 @@ function getFocusedBotsHeaderSelector(): string | null {
   }
   // Check aria-haspopup first because Radix menu triggers also carry aria-expanded.
   if (active.hasAttribute('aria-haspopup')) {
-    return '[data-sidebar-section-header="bots"] button[aria-haspopup="menu"]'
+    return '[data-sidebar-section-header="CoBots"] button[aria-haspopup="menu"]'
   }
   if (active.hasAttribute('aria-expanded')) {
-    return '[data-sidebar-section-header="bots"] button[aria-expanded]:not([aria-haspopup])'
+    return '[data-sidebar-section-header="CoBots"] button[aria-expanded]:not([aria-haspopup])'
   }
   return null
 }
@@ -136,7 +139,7 @@ export function SidebarBotsSectionGate({
         active.closest('[role="menu"], [data-radix-menu-content]') !== null)
     ) {
       restoreFocusSelectorRef.current =
-        '[data-sidebar-section-header="bots"] button[aria-haspopup="menu"]'
+        '[data-sidebar-section-header="CoBots"] button[aria-haspopup="menu"]'
     }
   }
 
@@ -264,7 +267,7 @@ export function SidebarBotsSectionGate({
           fallback={null}
           mode={creation}
           onClose={() => setCreation(null)}
-          onCreated={props.onOpenBot}
+          onOpened={props.onOpenBot}
           onImport={() => setCreation('import')}
         />
       ) : null}

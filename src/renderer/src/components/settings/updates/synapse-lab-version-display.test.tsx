@@ -130,7 +130,7 @@ describe('Synapse Lab version display (issue #152)', () => {
         changelog={null}
         prefersReducedMotion={false}
         mediaFailed={false}
-        mediaLoaded={true}
+        mediaLoaded
         onMediaError={() => {}}
         onMediaLoad={() => {}}
         onCollapse={() => {}}

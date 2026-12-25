@@ -5,6 +5,7 @@ import {
   LEGACY_REPO_CONFIG_FILE_NAME,
   PREFERRED_REPO_CONFIG_FILE_NAME
 } from '../../shared/workspace-setup/repo-config-file'
+import { errorMessage } from '../../shared/errors/error-message'
 import {
   check,
   PROBE_TIMEOUT_MS,
@@ -65,7 +66,7 @@ export async function checkSetup(
       .catch((error: unknown): EnvironmentDoctorCommandResult => ({
         code: null,
         stdout: '',
-        stderr: error instanceof Error ? error.message : String(error),
+        stderr: errorMessage(error),
         timedOut: false
       }))
     if (result.code === 0) {

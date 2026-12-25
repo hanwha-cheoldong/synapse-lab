@@ -8,7 +8,7 @@ import {
   countIo,
   expectIoAtScale
 } from '../../../../../../src/shared/testing/operation-count.test-support'
-import { hostBotsKey } from '../../../../bots/host-bots-read'
+import { hostBotsKey } from '../../../../bots/core/host-bots-read'
 import {
   createFakeRpcClient,
   rpcSuccess,
@@ -124,7 +124,7 @@ function mountRows(args: {
   }
 }
 
-describe('phone bot question refresh operation-count contracts (STA-33553 / STA-33554)', () => {
+describe('phone CoBot question refresh operation-count contracts (STA-33553 / STA-33554)', () => {
   afterEach(() => {
     vi.useRealTimers()
     vi.restoreAllMocks()

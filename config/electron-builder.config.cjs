@@ -391,6 +391,7 @@ module.exports = {
     '!src{,/**/*}',
     '!out/desktop-bun-aot{,/**/*}',
     '!out/desktop-bun-aot-core{,/**/*}',
+    '!out/desktop-daemon-jit{,/**/*}',
     '!out/orcad{,/**/*}',
     // Never in app.asar: the template ships via orcadTemplateExtraResource; prebuilds are build inputs.
     '!out/orcad-*{,/**/*}',
@@ -943,7 +944,7 @@ module.exports = {
         context.packager
       )
       await packageMacTerminalHost(join(resourcesDir, '..', '..'), context)
-      if (!isMacRelease && 'false' === process.env.CSC_IDENTITY_AUTO_DISCOVERY) {
+      if (!isMacRelease && process.env.CSC_IDENTITY_AUTO_DISCOVERY === 'false') {
         const appPath = join(context.appOutDir, `${context.packager.appInfo.productFilename}.app`)
         const entitlementsPath = resolve(__dirname, '../resources/build/entitlements.mac.plist')
         const identity = process.env.CSC_NAME ?? findInstalledMacSigningIdentity() ?? '-'
@@ -1032,6 +1033,8 @@ module.exports = {
     ]
   },
   nsis: {
+    // Assisted for the folder page; orca-install-directory.nsh owns it (never allowToChangeInstallationDirectory).
+    oneClick: false,
     artifactName: getWindowsInstallerArtifactName(),
     shortcutName: '${productName}',
     uninstallDisplayName: '${productName}',
@@ -1083,13 +1086,15 @@ module.exports = {
       '/Contents/MacOS/orca-(notification-status|keyboard-layout|process-footprint|socket-owner|provider-exec|process-query)$',
       ...macTerminalHostSignIgnore
     ],
-    extendInfo: macUsageDescriptions,
+    // Assets.car lets macOS 26+ render the layered icon; icon.icns alone freezes in an old bevel.
+    extendInfo: { ...macUsageDescriptions, CFBundleIconName: 'icon' },
     // Local macOS builds need no release credentials; hardening/notarization stay on explicit release paths.
     hardenedRuntime: isMacRelease,
     // Dev notarization preserves TCC identifier/team identity across cdhash changes; unticketed hourly updates otherwise lose folder grants with EPERM and no prompt.
     notarize: isMacRelease,
     extraResources: [
       ...commonExtraResources,
+      { from: 'resources/build/Assets.car', to: 'Assets.car' },
       browserRelayResource,
       worktreeCowCloneExtraResource,
       ...createPlatformRustHelperResources('darwin'),
@@ -1434,7 +1439,7 @@ function codesignArgs(identity, targetPath) {
 }
 
 function findInstalledMacSigningIdentity(keychainFile) {
-  if (!isMacRelease && '-' === process.env.CSC_NAME) {
+  if (!isMacRelease && process.env.CSC_NAME === '-') {
     return null
   }
   try {

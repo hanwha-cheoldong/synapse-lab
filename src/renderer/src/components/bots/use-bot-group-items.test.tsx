@@ -18,7 +18,7 @@ const LARGE_BOT_COUNT = 18
 
 const largeBots: readonly Bot[] = Array.from({ length: LARGE_BOT_COUNT }, (_, i) => ({
   id: `group-bot-${i}`,
-  name: `Bot ${i}`,
+  name: `CoBot ${i}`,
   hostId: 'local',
   folder: `bot-${i}`,
   folderWorkspaceId: `w-group-${i}`,
@@ -336,7 +336,7 @@ it('settles under StrictMode, deletes removed members from state, and bails out 
   expect(consoleError).not.toHaveBeenCalled()
 })
 
-it('routes Done and Cancel for a local item to the local host when a paired member shares the same bot id', async () => {
+it('routes Done and Cancel for a local item to the local host when a paired member shares the same CoBot id', async () => {
   const localBot: Bot = { ...largeBots[0], id: 'shared-bot', name: 'Kestrel', hostId: 'local' }
   const pairedBot: Bot = stampBotHost('runtime:env-1', {
     ...largeBots[0],
@@ -436,7 +436,7 @@ it('routes Done and Cancel for a local item to the local host when a paired memb
     })
   ])
 
-  // N2(a): a newly paged Closed item resolves to its read's host, not the later paired twin in botById.
+  // A newly paged Closed item resolves to its read's host, not the later paired twin in botById.
   const localPagedClosed = makeTestBotItem(3, {
     uid: 'item-local-closed',
     status: 'done',

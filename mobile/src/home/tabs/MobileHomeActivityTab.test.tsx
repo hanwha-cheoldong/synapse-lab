@@ -7,7 +7,7 @@ import { LOCAL_EXECUTION_HOST_ID } from '../../../../src/shared/execution-host/e
 import { activityBotItemsQuery } from '../../activity/activity-bot-items-query'
 import type { ActivityEntry } from '../../activity/activity-entries'
 import type { AgentListRowHandlers } from '../../agents/MobileAgentListRows'
-import type { PhoneBot } from '../../bots/host-bots-operations'
+import type { PhoneBot } from '../../bots/core/host-bots-operations'
 import {
   createFakeRpcClient,
   rpcSuccess,
@@ -78,7 +78,7 @@ vi.mock('../../activity/MobileActivityUnreadToggle', () => ({
 vi.mock('../../activity/use-activity-projects', () => ({
   useActivityProjects: () => () => null
 }))
-vi.mock('../../bots/use-open-bot-home', () => ({
+vi.mock('../../bots/chats/use-open-bot-home', () => ({
   botPlaceClient: (client: unknown) => client,
   useOpenBotHome: () => () => {}
 }))
@@ -129,7 +129,7 @@ const agentHandlers: AgentListRowHandlers = {
 function makePhoneBot(id: string): PhoneBot {
   return {
     id,
-    name: `Bot ${id}`,
+    name: `CoBot ${id}`,
     folder: id,
     folderWorkspaceId: `fw-${id}`,
     avatar: null,
@@ -155,7 +155,7 @@ function makeBotRow(hostId: string, botId: string): HomeBotRow {
     pairedHostId: hostId,
     executionHost: LOCAL_EXECUTION_HOST_ID,
     hostLabel: hostId,
-    title: `Bot ${botId}`,
+    title: `CoBot ${botId}`,
     bot: makePhoneBot(botId),
     dot: 'active',
     line: null,
@@ -174,7 +174,7 @@ function makeQuestionItem(botId: string, uid: string, questionText: string): Bot
   return {
     uid,
     number: 1,
-    owner: { botId, name: `Bot ${botId}` },
+    owner: { botId, name: `CoBot ${botId}` },
     title: `Item for ${botId}`,
     description: null,
     doneMeans: null,
@@ -240,7 +240,7 @@ async function flushTimers(): Promise<void> {
   }
 }
 
-describe('MobileHomeActivityTab bot item revalidation (STA-32777)', () => {
+describe('MobileHomeActivityTab CoBot item revalidation (STA-32777)', () => {
   afterEach(() => {
     renderedEntries.length = 0
     loadingShown = false
@@ -248,7 +248,7 @@ describe('MobileHomeActivityTab bot item revalidation (STA-32777)', () => {
     vi.restoreAllMocks()
   })
 
-  it('revalidates a replaced same-count bot question on reopen within 60 s without flashing loading, scoped to pickedHost', async () => {
+  it('revalidates a replaced same-count CoBot question on reopen within 60 s without flashing loading, scoped to pickedHost', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'setInterval', 'Date'] })
     vi.setSystemTime(NOW)
 

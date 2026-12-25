@@ -27,7 +27,7 @@ import type { useBotPictureSetting } from '../settings/bots/use-bot-picture-sett
 import { copyPathText } from '@/lib/clipboard/copy-path-text'
 import { botErrorMessage } from './bot-presentation'
 import { setBotSettingsPlace } from './settings-view/bot-settings-place'
-import { BotPictureButton } from './BotPictureButton'
+import { BotPictureButton } from './avatars/BotPictureButton'
 import { BotPanelHostLine } from './BotPanelHostLine'
 import { BotRowLineText, useBotRowLine } from './BotRowActivityLine'
 import { BotShareFlow } from './sharing/BotShareFlow'
@@ -198,7 +198,7 @@ export function BotPanelHeader({
           avatarClassName="size-9 rounded-[9px] text-base"
           className="rounded-[9px]"
         >
-          {/* A down server's bot shows no live state, as its sidebar row doesn't. */}
+          {/* A down server's CoBot shows no live state, as its sidebar row doesn't. */}
           {bot.paused || offline || working ? null : (
             <span className="absolute -bottom-1 -right-1 flex size-3.5 items-center justify-center rounded-full bg-sidebar">
               {now.needsYou > 0 || !home ? (

@@ -1,6 +1,7 @@
-import type { UISlice, UISliceSet } from './ui-slice-contract'
+import type { AppStoreSet } from '../../types'
+import type { UISlice } from './ui-slice-contract'
 
-export function createMobileBotSetupActions(set: UISliceSet): Partial<UISlice> {
+export function createMobileBotSetupActions(set: AppStoreSet): Partial<UISlice> {
   return {
     mobileBotSetup: null,
     setMobileBotSetup: (setup) =>

@@ -152,9 +152,10 @@ export function useSourceControlFileListing({
     return entries
   }, [visibleSelectionEntries])
 
+  const scopeCommitOid = changeScope.kind === 'commit' ? changeScope.commit.id : null
   const visibleBranchPaths = useMemo(() => {
     const paths = new Set<string>()
-    if (collapsedSections.has('branch') || changeScope.kind === 'commit') {
+    if (collapsedSections.has(scopeCommitOid ? 'commit' : 'branch')) {
       return paths
     }
     if (sourceControlViewMode === 'tree') {
@@ -170,7 +171,7 @@ export function useSourceControlFileListing({
     }
     return paths
   }, [
-    changeScope.kind,
+    scopeCommitOid,
     collapsedSections,
     sourceControlViewMode,
     visibleBranchTreeRows,
@@ -185,7 +186,8 @@ export function useSourceControlFileListing({
       worktreePath,
       flatEntriesByKey,
       visibleBranchPaths,
-      branchSummary
+      branchSummary,
+      scopeCommitOid
     })
 
   const shouldOpenAsSplit = useSplitModifier(isMac)
@@ -214,7 +216,7 @@ export function useSourceControlFileListing({
 
   const {
     isExecutingBulk,
-    setIsExecutingBulk,
+    bulkOperation,
     bulkStagePaths,
     bulkUnstagePaths,
     selectedKeySet,
@@ -292,7 +294,7 @@ export function useSourceControlFileListing({
     resolveSplitTargetGroupId,
     selectedKeySet,
     selectedKeys,
-    setIsExecutingBulk,
+    bulkOperation,
     submoduleStatusByKey,
     toggleSubmodule,
     unfilteredDisplaySectionsById,

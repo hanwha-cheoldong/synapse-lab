@@ -102,7 +102,7 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename
   const version = process.env.ORCA_LOCAL_BUILD_VERSION?.trim() || identity.version
   console.log(`[build:mac] local update version ${version}`)
   const passedArgs = process.argv.slice(2)
-  const extraArgs = 0 < passedArgs.length ? passedArgs : ['dmg', 'zip', '--arm64']
+  const extraArgs = passedArgs.length > 0 ? passedArgs : ['dmg', 'zip', '--arm64']
   execFileSync(
     process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm',
     buildMacLocalElectronBuilderArgs({ extraArgs }),
@@ -117,7 +117,7 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename
     }
   )
 
-  if ('darwin' === process.platform) {
+  if (process.platform === 'darwin') {
     const signingIdentity = findLocalSigningIdentity()
     if (signingIdentity) {
       const distDir = resolve('dist')

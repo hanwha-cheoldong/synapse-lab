@@ -11,7 +11,7 @@ import SidebarNav from '../sidebar/chrome/SidebarNav'
 import SidebarHeader from '../sidebar/chrome/SidebarHeader'
 import SidebarToolbar from '../sidebar/chrome/SidebarToolbar'
 import { SidebarBotsSection } from './SidebarBotsSection'
-import { setBotPurpose } from './bot-purpose-cache'
+import { setBotPurpose } from './create/bot-purpose-cache'
 import { makeWorktree } from '@/store/slices/worktrees/worktree.test-fixture'
 import { useRef } from 'react'
 import type { VirtualizedScrollAnchor } from '@/lib/list-interaction/virtualized-scrolling/useVirtualizedScrollAnchor'
@@ -50,7 +50,7 @@ const BOTS = [
   bot('reviewer', 'Eng - Reviewer', 'D1', 0),
   bot('ux', 'UX Designer', 'K2', 1),
   bot('release', 'Release manager', 'H1', 2),
-  bot('triage', 'Triage bot', 'F1', 3),
+  bot('triage', 'Triage CoBot', 'F1', 3),
   bot('docs', 'Docs writer', 'H2', 4),
   bot('sleepy', 'Old reviewer', 'M1', 5, true)
 ]
@@ -235,7 +235,7 @@ export const noMatches = defineFixture({ width: 300, ...searching('zzz') })
 export const narrow = defineFixture({ width: 180, ...searching('release') })
 
 const MANY_BOTS: Bot[] = Array.from({ length: 18 }, (_, index) =>
-  bot(`bot-${index}`, index === 0 ? "Carol's CoS" : `Bot ${index + 1}`, 'D1', index)
+  bot(`bot-${index}`, index === 0 ? "Carol's CoS" : `CoBot ${index + 1}`, 'D1', index)
 )
 
 /** Eighteen bots in the height-capped split under a Projects list: the field takes its own row above them. */
@@ -364,7 +364,7 @@ function capped(
         await settle()
       }
       for (const owner of owners.filter((_, index) => index % 2 === 1)) {
-        setBotPurpose(`local/${owner.id}`, 'Keeps bot projects in step with the team')
+        setBotPurpose(`local/${owner.id}`, 'Keeps CoBot projects in step with the team')
       }
       const field = await openSearch(frame)
       if (query) {

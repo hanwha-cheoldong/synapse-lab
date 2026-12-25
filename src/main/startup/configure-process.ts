@@ -13,8 +13,9 @@ import { getVersionManagerBinPaths } from '../codex-cli/command'
 import { isWindowsAppendOnlySeedDir } from '../../shared/shell/command-resolution/windows-append-only-seed-dirs'
 import { applyWindowsAppPath } from '../pty/environment/windows-app-path'
 import { getMainE2EConfig } from './testing/e2e-config'
+import { isDesktopCoreOwnerBackend } from '../../shared/backend/desktop-core-owner-switch'
+import { disabledChromiumFeatures } from './chromium-policy/disabled-chromium-features'
 import { applyIsolatedHomeKeychain } from './profile-startup/isolated-home-keychain'
-import { DISABLED_CHROMIUM_FEATURES } from './chromium-policy/disabled-chromium-features'
 import { readHttp1CompatibilityMarker } from './network-compatibility/http1-compatibility-marker'
 import { checkServeUserDataPath } from './serve-launch/serve-user-data-path-guard'
 import { stampRuntimeSourceEnv } from '../../shared/remote-runtime/host-catalog/runtime-source-env'
@@ -91,7 +92,7 @@ export function configureElectronNetworkCompatibility(
 
 export function configureDisabledChromiumFeatures(): void {
   const existing = app.commandLine.getSwitchValue('disable-features')
-  let features: readonly string[] = DISABLED_CHROMIUM_FEATURES
+  let features = disabledChromiumFeatures(isDesktopCoreOwnerBackend())
   if (existing) {
     const extra = existing
       .split(',')
