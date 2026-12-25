@@ -22,6 +22,7 @@ import {
 } from './bot-tools-file'
 import { resolveBotToolInput, withSavedBotToolHeaders } from './bot-tool-details'
 import { claudeBotToolProblems } from './bot-tools-claude-check'
+import { claudeSavedKeyProblems } from './bot-tools-claude-saved-key-problems'
 import { acpLaunchSpecFor } from '../acp/launch/acp-launch-registry'
 import { redactBotToolProblems } from './bot-tool-redaction'
 import { cliWithLaunchTools, withRelayProblems } from './bot-launch-tools'
@@ -124,10 +125,13 @@ export async function botToolProblems(
   // A tool Orca signs in to has its state from Orca's own store; checking it would start it. One
   // whose saved login is lost is known without a check, which would only meet the relay's refusal.
   signal?.throwIfAborted()
-  const reader = await readBotToolCredentialsReader(cli.folder, scoped)
+  const reader = await readBotToolCredentialsReader(cli.folder, own)
   const lost = lostBotToolLoginProblems(scoped, await lostBotToolLogins(reader, scoped, signal))
   signal?.throwIfAborted()
-  const taken = { ...lost, ...codexTakenToolProblems(scoped, ownerStdioNames) }
+  // Every saved-value server, a command one included even in a check that starts no command.
+  const outdated = await claudeSavedKeyProblems(cli, own, reader)
+  signal?.throwIfAborted()
+  const taken = { ...outdated, ...lost, ...codexTakenToolProblems(scoped, ownerStdioNames) }
   const skipCred = (id: string | undefined) =>
     Boolean(id && (reader.oauth(id) || reader.unreadable(id)))
   const servers = scoped.filter(

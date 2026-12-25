@@ -627,7 +627,9 @@
       "harnessSwitched": "{{from}} から {{to}} に切り替えました",
       "changedFromCli": "コマンドラインから変更 · {{when}}",
       "changedInChat": "このチャットで変更 · {{when}}",
-      "changedAt": "変更 · {{when}}"
+      "changedAt": "変更 · {{when}}",
+      "mcpCliOutdated": "未接続: {{servers}}。ここの Claude Code {{current}} は、保存されたキーを持つサーバーには古すぎます（{{required}} 以降が必要）。`claude update` で更新してから、新しいチャットを開始してください。",
+      "mcpCliUnverified": "未接続: {{servers}}。ここの Claude Code のバージョンを確認できませんでした。保存されたキーを持つサーバーには {{required}} 以降が必要です。`claude --version` で確認してから、新しいチャットを開始してください。"
     },
     "ciResultLine": {
       "failingLead": "CI 失敗:",

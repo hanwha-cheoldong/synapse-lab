@@ -235,6 +235,7 @@ export type ClaudeSession = {
     claudeConfigDir: string
     cwd: string
     mcpServers?: ClaudeStructuredLaunch['options']['mcpServers']
+    mcpWithheld?: ClaudeStructuredLaunch['mcpWithheld']
     history: { leafUuid: string | null; covered: boolean; contextActivity: number }
     onLateRefusal: (error: Error) => void
     startup: ClaudeStartupOutcome

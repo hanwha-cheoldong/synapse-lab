@@ -23036,7 +23036,9 @@
         "codexModelRerouted": "Codex가 모델을 전환했습니다: {{from}} → {{to}}.",
         "configurationWarning": "{{agent}} 구성 경고. 자세히 보기.",
         "deprecationNotice": "{{agent}} 지원 중단 안내. 자세히 보기.",
-        "dshSandboxKept": "이 채팅은 DeepSeek Harness 샌드박스를 켠 상태로 저장되어 명령과 파일 변경이 샌드박스에서 시작됩니다. 전체 액세스에서는 Synapse Lab이 샌드박스 밖 실행 요청을 자동으로 승인합니다. 샌드박스 없이 작업하려면 새 채팅을 시작하세요."
+        "dshSandboxKept": "이 채팅은 DeepSeek Harness 샌드박스를 켠 상태로 저장되어 명령과 파일 변경이 샌드박스에서 시작됩니다. 전체 액세스에서는 Synapse Lab이 샌드박스 밖 실행 요청을 자동으로 승인합니다. 샌드박스 없이 작업하려면 새 채팅을 시작하세요.",
+        "mcpCliOutdated": "연결하지 않음: {{servers}}. 여기의 Claude Code {{current}}은(는) 저장된 키가 있는 서버를 쓰기에 오래된 버전입니다({{required}} 이상 필요). `claude update`로 업데이트한 뒤 새 채팅을 시작하세요.",
+        "mcpCliUnverified": "연결하지 않음: {{servers}}. 여기의 Claude Code 버전을 확인하지 못했습니다. 저장된 키가 있는 서버는 {{required}} 이상이 필요합니다. `claude --version`으로 확인한 뒤 새 채팅을 시작하세요."
       },
       "providerFrame": {
         "byteCount_one": "{{count}}바이트",
@@ -35171,7 +35173,9 @@
         "expired": "로그인이 만료되었습니다. 다시 시도하세요.",
         "couldNotSignIn": "로그인할 수 없습니다. 다시 시도하세요."
       },
-      "lostLogin": "저장된 로그인 정보 또는 키가 없습니다"
+      "lostLogin": "저장된 로그인 정보 또는 키가 없습니다",
+      "cliOutdated": "연결하지 않음: Claude Code {{current}}은(는) {{required}}보다 낮은 버전입니다. `claude update`로 업데이트한 뒤 새 채팅을 시작하세요.",
+      "cliUnverified": "연결하지 않음: Claude Code 버전을 확인하지 못했습니다({{required}} 이상 필요). `claude --version`으로 확인한 뒤 새 채팅을 시작하세요."
     },
     "teamShare": {
       "shareWithTeammates": "팀원과 공유…",

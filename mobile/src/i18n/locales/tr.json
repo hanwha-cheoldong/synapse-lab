@@ -628,7 +628,9 @@
       "harnessSwitched": "{{from}} → {{to}} geçildi",
       "changedFromCli": "Komut satırından değiştirildi · {{when}}",
       "changedInChat": "Bu sohbette değiştirildi · {{when}}",
-      "changedAt": "Değiştirildi · {{when}}"
+      "changedAt": "Değiştirildi · {{when}}",
+      "mcpCliOutdated": "Bağlanmadı: {{servers}}. Buradaki Claude Code {{current}}, kayıtlı anahtarı olan sunucular için çok eski ({{required}} veya üstü gerekir). `claude update` ile güncelleyip yeni bir sohbet başlatın.",
+      "mcpCliUnverified": "Bağlanmadı: {{servers}}. Buradaki Claude Code sürümü kontrol edilemedi; kayıtlı anahtarı olan sunucular {{required}} veya üstünü gerektirir. `claude --version` ile kontrol edip yeni bir sohbet başlatın."
     },
     "ciResultLine": {
       "failingLead": "CI başarısız:",

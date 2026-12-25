@@ -5,6 +5,7 @@ import { BoundedMap } from '../../shared/collections/bounded-map'
 import { mcpServerWorkspaceKeyOf } from '../../shared/mcp-servers/mcp-servers'
 import type { Bot } from '../../shared/bot-types'
 import { currentBotToolsRevision, readBotLaunchServers } from '../bots/bot-tools-file'
+import { savedValueServerNames } from '../bots/bot-tool-launch-authentication'
 import { botToolsEpoch, type BotLaunchedTools } from '../bots/bot-tools-revision'
 import './mcp-host-list-epoch-sync'
 import { botToolRelay, type BotToolRelay } from '../bots/tool-relay/bot-tool-relay'
@@ -53,7 +54,7 @@ async function hostServersFor(
   // Read before the list: a write in between makes this launch look stale, never current.
   const epoch = botToolsEpoch(folder)
   try {
-    const { servers, sharedProcesses, digests, configFileMissing } =
+    const { servers, sharedProcesses, keyed, digests, configFileMissing } =
       await mcpServersWithDigestsForLaunch(
         agent,
         workspace,
@@ -61,7 +62,7 @@ async function hostServersFor(
         read ? (listFolder) => read(listFolder, epoch) : undefined
       )
     return {
-      host: { folder, servers, sharedProcesses },
+      host: { folder, servers, sharedProcesses, ...(keyed ? { keyed } : {}) },
       launched: { folder, agent, workspace, digests, epoch },
       configFileMissing
     }
@@ -133,7 +134,11 @@ export async function sessionMcpLaunchTools(
         ...keep,
         ...(hostGen === undefined ? {} : { hostRevocationGeneration: hostGen })
       },
-      { own: own.servers, ...(host ? { host } : {}) }
+      {
+        own: own.servers,
+        ownKeyed: savedValueServerNames(own.servers, own.credentials),
+        ...(host ? { host } : {})
+      }
     )
     return {
       tools,

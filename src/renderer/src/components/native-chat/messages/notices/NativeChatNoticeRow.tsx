@@ -6,7 +6,7 @@ import { NativeChatInSubagentSheet } from '../../subagents/native-chat-subagent-
 import { BotTidyUpLine } from '@/components/bots/BotTidyUpLine'
 import { BotTurnedOffLine } from '@/components/bots/BotTurnedOffLine'
 import { nativeChatBotCard } from '../../native-chat-bot-cards'
-import { nativeChatSwitchNoticeText } from './native-chat-switch-notice-text'
+import * as switchNotice from './native-chat-switch-notice-text'
 import { NativeChatPermissionNextMessageRow } from './NativeChatPermissionNextMessageRow'
 import { AlertCircle, AlertTriangle, Globe, Info, Notebook } from 'lucide-react'
 import { NativeChatForkedFromRow } from './NativeChatForkedFromRow'
@@ -183,10 +183,10 @@ export function NativeChatNoticeRow({
   if (look.kind === 'host-status') {
     return <NativeChatHostStatusLine presentation={look.presentation} tone={block.tone} />
   }
-  if (look.kind === 'account-switch' || look.kind === 'model-fallback') {
+  if (switchNotice.isNativeChatSwitchNotice(look)) {
     return (
       <p className="min-w-0 max-w-full select-text text-sm text-chat-foreground-faint [overflow-wrap:anywhere]">
-        {nativeChatSwitchNoticeText(look, t)}
+        {switchNotice.nativeChatSwitchNoticeText(look, t)}
       </p>
     )
   }

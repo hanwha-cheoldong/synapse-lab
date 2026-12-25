@@ -628,7 +628,9 @@
       "harnessSwitched": "Von {{from}} zu {{to}} gewechselt",
       "changedFromCli": "Über die Befehlszeile geändert · {{when}}",
       "changedInChat": "In diesem Chat geändert · {{when}}",
-      "changedAt": "Geändert · {{when}}"
+      "changedAt": "Geändert · {{when}}",
+      "mcpCliOutdated": "Nicht verbunden: {{servers}}. Claude Code {{current}} ist hier zu alt für Server mit gespeicherten Schlüsseln ({{required}} oder neuer erforderlich). Aktualisiere mit `claude update` und starte dann einen neuen Chat.",
+      "mcpCliUnverified": "Nicht verbunden: {{servers}}. Die Claude-Code-Version konnte hier nicht geprüft werden; Server mit gespeicherten Schlüsseln benötigen {{required}} oder neuer. Prüfe sie mit `claude --version` und starte dann einen neuen Chat."
     },
     "ciResultLine": {
       "failingLead": "CI fehlgeschlagen bei",

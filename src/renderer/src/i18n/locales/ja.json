@@ -22884,7 +22884,9 @@
         "automaticSwitchOnwardMoved": "{{from}} にサインインしていません。{{to}} に切り替えました",
         "permissionNextMessage": "{{mode}} は次のメッセージから適用されます。今すぐ適用するにはこの応答を停止してください。",
         "permissionOwnNextMessage": "{{agent}} の設定は次のメッセージから適用されます。今すぐ適用するにはこの応答を停止してください。",
-        "codexModelRerouted": "Codex がモデルを切り替えました：{{from}} → {{to}}。"
+        "codexModelRerouted": "Codex がモデルを切り替えました：{{from}} → {{to}}。",
+        "mcpCliOutdated": "未接続: {{servers}}。ここの Claude Code {{current}} は、保存されたキーを持つサーバーには古すぎます（{{required}} 以降が必要）。`claude update` で更新してから、新しいチャットを開始してください。",
+        "mcpCliUnverified": "未接続: {{servers}}。ここの Claude Code のバージョンを確認できませんでした。保存されたキーを持つサーバーには {{required}} 以降が必要です。`claude --version` で確認してから、新しいチャットを開始してください。"
       },
       "providerFrame": {
         "byteCount_other": "{{count}} バイト",
@@ -34674,7 +34676,9 @@
         "expired": "サインインの有効期限が切れました。もう一度お試しください。",
         "couldNotSignIn": "サインインできませんでした。もう一度お試しください。"
       },
-      "lostLogin": "保存されたサインイン情報またはキーがありません"
+      "lostLogin": "保存されたサインイン情報またはキーがありません",
+      "cliOutdated": "未接続: Claude Code {{current}} は {{required}} より古いバージョンです。`claude update` で更新してから、新しいチャットを開始してください。",
+      "cliUnverified": "未接続: Claude Code のバージョンを確認できませんでした（{{required}} 以降が必要）。`claude --version` で確認してから、新しいチャットを開始してください。"
     },
     "teamShare": {
       "shareWithTeammates": "チームメイトと共有…",

@@ -28,6 +28,8 @@ export type SessionHostMcpServers = {
   servers: readonly BotToolServer[]
   /** The command servers among them Orca runs once on the host, by name to their id. */
   sharedProcesses?: ReadonlyMap<string, string>
+  /** Names of those with saved values. */
+  keyed?: readonly string[]
 }
 
 const relayed = (server: BotToolServer): server is BotToolServer & { credential: string } =>
@@ -69,7 +71,9 @@ export class SessionMcpTools {
     /** Owning bot id when these tools belong to a bot session; null for non-bot sessions. */
     readonly botId: string | null,
     /** True only when the non-bot host MCP config file and `.orca` directory are absent (`ENOENT`). */
-    readonly hostMcpConfigAbsent: boolean = false
+    readonly hostMcpConfigAbsent: boolean = false,
+    /** Which of `servers` hold saved values, directly or behind the relay. */
+    readonly keyedNames: ReadonlySet<string> = new Set()
   ) {}
 
   /**
@@ -89,11 +93,19 @@ export class SessionMcpTools {
       keepFor?: ToolRelayKeep
       hostRevocationGeneration?: number
     },
-    sources: { own?: readonly BotToolServer[]; host?: SessionHostMcpServers | undefined }
+    sources: {
+      own?: readonly BotToolServer[]
+      ownKeyed?: readonly string[] | undefined
+      host?: SessionHostMcpServers | undefined
+    }
   ): Promise<SessionMcpTools> {
     const own = sources.own ?? []
     const ownNames = new Set(own.map((server) => server.name))
     const host = (sources.host?.servers ?? []).filter((server) => !ownNames.has(server.name))
+    const keyed = new Set([
+      ...(sources.ownKeyed ?? []),
+      ...(sources.host?.keyed ?? []).filter((name) => !ownNames.has(name))
+    ])
     if ([...own, ...host].some((server) => 'url' in server && hasHeaders(server))) {
       // Header values live in the credential store; one here was never migrated, so it never launches.
       throw new BotFailureError('toolValuesUnmoved')
@@ -112,7 +124,9 @@ export class SessionMcpTools {
             false,
             new Set(host.map((server) => server.name)),
             null,
-            null
+            null,
+            false,
+            keyed
           )
     }
     // A bot that takes the host list keeps its reach to it even while none of its servers is relayed.
@@ -166,7 +180,9 @@ export class SessionMcpTools {
       own.some(relayed) || hostRelayed,
       new Set(host.map((server) => server.name)),
       front ?? null,
-      launch.bot?.botId ?? null
+      launch.bot?.botId ?? null,
+      false,
+      keyed
     )
   }
 
@@ -195,7 +211,15 @@ export class SessionMcpTools {
    */
   beside(taken: Iterable<string>): { tools: SessionMcpTools; skipped: string[] } {
     const names = new Set(taken)
-    const skipped = new Set([...this.hostNames].filter((name) => names.has(name)))
+    return this.without(new Set([...this.hostNames].filter((name) => names.has(name))))
+  }
+
+  /** Without every server that holds saved values, the bot's own included. */
+  withoutKeyed(): { tools: SessionMcpTools; skipped: string[] } {
+    return this.without(this.keyedNames)
+  }
+
+  private without(skipped: ReadonlySet<string>): { tools: SessionMcpTools; skipped: string[] } {
     if (skipped.size === 0) {
       return { tools: this, skipped: [] }
     }
@@ -218,7 +242,9 @@ export class SessionMcpTools {
         nextRelayed,
         new Set([...this.hostNames].filter((name) => !skipped.has(name))),
         this.front,
-        this.botId
+        this.botId,
+        false,
+        new Set([...this.keyedNames].filter((name) => !skipped.has(name)))
       ),
       skipped: [...skipped]
     }

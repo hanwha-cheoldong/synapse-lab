@@ -4,6 +4,7 @@
 import { i18n } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { ANTIGRAVITY_NATIVE_ACCOUNT_CHANGED } from '../../../../../../shared/agent-accounts/antigravity/antigravity-launch-messages'
+import { mcpCliWithheldText } from '../../../../../../shared/mcp-servers/mcp-saved-key-cli'
 import { agentPermissionSettingsSourceName } from '../../../../../../shared/agent-launch/permissions/agent-permission-settings-source'
 import * as Fallback from '../../../../../../shared/native-chat/transcript/notices/claude-model-fallback'
 import * as CodexReroute from '../../../../../../shared/native-chat/transcript/notices/codex-model-reroute'
@@ -29,13 +30,28 @@ const UNKNOWN_ACCOUNT_KEYS: Record<AgentAccountUnknownCopy, string> = {
   accountNotMovedToUnknown: 'components.native-chat.notices.accountNotMovedToUnknown'
 }
 
+/** The notices drawn as one quiet line. */
+export function isNativeChatSwitchNotice(
+  look: NativeChatNoticeLook
+): look is Extract<
+  NativeChatNoticeLook,
+  { kind: 'account-switch' | 'model-fallback' | 'mcp-cli-withheld' }
+> {
+  return ['account-switch', 'model-fallback', 'mcp-cli-withheld'].includes(look.kind)
+}
+
 export function nativeChatSwitchNoticeText(
   look: Extract<
     NativeChatNoticeLook,
-    { kind: 'account-switch' | 'model-fallback' | 'permission-next-message' }
+    {
+      kind: 'account-switch' | 'model-fallback' | 'permission-next-message' | 'mcp-cli-withheld'
+    }
   >,
   t: Translate
 ): string {
+  if (look.kind === 'mcp-cli-withheld') {
+    return mcpCliWithheldText(look, t)
+  }
   if (look.kind === 'account-switch') {
     const values =
       'reason' in look && look.reason === ANTIGRAVITY_NATIVE_ACCOUNT_CHANGED

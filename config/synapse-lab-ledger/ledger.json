@@ -1685,6 +1685,70 @@
         "src/main/wiki/wiki-document-files.test.ts",
         "src/main/wiki/wiki-outbound-document.test.ts"
       ]
+    },
+    {
+      "id": "C16",
+      "area": "C",
+      "title": "지원 기준 미만 Claude CLI에서 저장된 키가 있는 MCP 서버 연결 제외와 안내",
+      "issues": [352],
+      "prs": [],
+      "files": [
+        "src/main/claude/structured/launch/claude-mcp-saved-key-gate.ts",
+        "src/main/claude/structured/launch/claude-structured-launch-resolution.ts",
+        "src/main/claude/structured/launch/claude-structured-launch-mcp.ts",
+        "src/main/claude/structured/startup/claude-mcp-withheld-note.ts",
+        "src/main/claude/structured/startup/claude-structured-session-open.ts",
+        "src/main/bots/bot-tools-claude-saved-key-problems.ts",
+        "src/main/bots/bot-tools-host.ts",
+        "src/shared/mcp-servers/mcp-saved-key-cli.ts",
+        "src/renderer/src/components/native-chat/messages/notices/native-chat-switch-notice-text.ts",
+        "src/renderer/src/i18n/locales/en.json",
+        "src/renderer/src/i18n/locales/ko.json"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/main/claude/structured/launch/claude-structured-launch-resolution.ts",
+          "text": "await claudeLaunchMcpServers("
+        },
+        {
+          "type": "contains",
+          "file": "src/main/claude/structured/launch/claude-structured-launch-mcp.ts",
+          "text": "await gateClaudeSavedKeyServers("
+        },
+        {
+          "type": "contains",
+          "file": "src/main/claude/structured/startup/claude-structured-session-open.ts",
+          "text": "claudeMcpWithheldRow(mcpWithheld)"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-tools-host.ts",
+          "text": "await claudeSavedKeyProblems(cli, own, reader)"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/native-chat/messages/notices/native-chat-switch-notice-text.ts",
+          "text": "mcpCliWithheldText(look, t)"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/ko.json",
+          "path": "components.native-chat.notices.mcpCliOutdated",
+          "value": "연결하지 않음: {{servers}}. 여기의 Claude Code {{current}}은(는) 저장된 키가 있는 서버를 쓰기에 오래된 버전입니다({{required}} 이상 필요). `claude update`로 업데이트한 뒤 새 채팅을 시작하세요."
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/ko.json",
+          "path": "bots.tools.cliUnverified",
+          "value": "연결하지 않음: Claude Code 버전을 확인하지 못했습니다({{required}} 이상 필요). `claude --version`으로 확인한 뒤 새 채팅을 시작하세요."
+        }
+      ],
+      "tests": [
+        "src/main/claude/structured/launch/claude-mcp-saved-key-launch.test.ts",
+        "src/main/bots/bot-tools-claude-saved-key-problems.test.ts",
+        "src/shared/mcp-servers/mcp-saved-key-cli.test.ts"
+      ]
     }
   ]
 }

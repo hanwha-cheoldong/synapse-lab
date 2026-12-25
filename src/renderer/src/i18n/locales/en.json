@@ -23660,7 +23660,9 @@
         "changedAt": "Changed · {{when}}",
         "compactionTokens": "{{before}} → {{after}} tokens",
         "compactionTokensBefore": "from {{before}} tokens",
-        "compactionTokensAfter": "now {{after}} tokens"
+        "compactionTokensAfter": "now {{after}} tokens",
+        "mcpCliOutdated": "Not connected: {{servers}}. Claude Code {{current}} here is too old for servers with saved keys, which need {{required}} or later. Update it with `claude update`, then start a new chat.",
+        "mcpCliUnverified": "Not connected: {{servers}}. Couldn’t check the Claude Code version here, and servers with saved keys need {{required}} or later. Check it with `claude --version`, then start a new chat."
       },
       "composer": {
         "send": "Send",
@@ -35163,7 +35165,9 @@
         "expired": "The sign-in expired. Try again.",
         "couldNotSignIn": "Couldn’t sign in. Try again."
       },
-      "lostLogin": "Saved sign-in or key is missing"
+      "lostLogin": "Saved sign-in or key is missing",
+      "cliOutdated": "Not connected: Claude Code {{current}} is older than {{required}}. Update it with `claude update`, then start a new chat.",
+      "cliUnverified": "Not connected: couldn’t check the Claude Code version ({{required}} or later needed). Check it with `claude --version`, then start a new chat."
     },
     "teamShare": {
       "addLabel": "Add people",

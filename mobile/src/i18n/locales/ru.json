@@ -644,7 +644,9 @@
       "harnessSwitched": "Переключено: {{from}} → {{to}}",
       "changedFromCli": "Изменено из командной строки · {{when}}",
       "changedInChat": "Изменено в этом чате · {{when}}",
-      "changedAt": "Изменено · {{when}}"
+      "changedAt": "Изменено · {{when}}",
+      "mcpCliOutdated": "Не подключено: {{servers}}. Claude Code {{current}} здесь слишком старый для серверов с сохранёнными ключами (нужна версия {{required}} или новее). Обновите командой `claude update` и начните новый чат.",
+      "mcpCliUnverified": "Не подключено: {{servers}}. Не удалось проверить здесь версию Claude Code, а серверам с сохранёнными ключами нужна {{required}} или новее. Проверьте командой `claude --version` и начните новый чат."
     },
     "ciResultLine": {
       "failingLead": "CI с ошибками в",

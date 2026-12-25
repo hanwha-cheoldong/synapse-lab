@@ -24,7 +24,9 @@ export async function claudeBotSessionOptions(
   },
   linked: readonly LinkedSkillProject[],
   tools: SessionMcpTools,
-  { refused, mcpServersDelivery }: Pick<ClaudeLaunchFlags, 'refused' | 'mcpServersDelivery'>
+  { refused, mcpServersDelivery }: Pick<ClaudeLaunchFlags, 'refused' | 'mcpServersDelivery'>,
+  /** Servers left out because this CLI can't take their saved values. */
+  withheld: readonly string[] = []
 ): Promise<
   Pick<ClaudeAgentSdkOptions, 'systemPrompt' | 'mcpServers' | 'mcpServersDelivery'> &
     ClaudeReadOnlyOptions
@@ -35,11 +37,13 @@ export async function claudeBotSessionOptions(
   const toolsOff = tools.servers.length > 0 && refused.mcpConfig
   // Only a bot's own tools are announced off; the host list's go quietly (its settings page says why).
   const ownOff = toolsOff && tools.servers.length > tools.hostNames.size
-  const instructions = ownOff
-    ? [own, botToolsOffInstruction("your organization's Claude Code managed settings refuse them")]
-        .filter(Boolean)
-        .join('\n\n')
-    : own
+  const off = ownOff
+    ? botToolsOffInstruction("your organization's Claude Code managed settings refuse them")
+    : // A read-only session never had them to lose.
+      withheld.length > 0 && !basis.readOnly
+      ? `These MCP servers are not connected in this session because the Claude Code version here can't take their saved keys: ${withheld.join(', ')}. Don't say you have them or try to use them.`
+      : null
+  const instructions = off ? [own, off].filter(Boolean).join('\n\n') : own
   return {
     // This replaces the base launch's systemPrompt, so the reply language is carried over.
     ...(instructions
