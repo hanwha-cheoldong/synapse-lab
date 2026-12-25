@@ -616,7 +616,7 @@ describe('Telegram reply drain', () => {
     } as ConversationEvent)
     await expect
       .poll(() => h.fake.recordedCalls.find((c) => c.method === 'editMessageText')?.body)
-      .toMatchObject({ text: expect.stringContaining('✓ Allow in Orca') })
+      .toMatchObject({ text: expect.stringContaining('✓ Allow in Synapse Lab') })
     const edit = h.fake.recordedCalls.find((c) => c.method === 'editMessageText')!
     expect(edit.body.reply_markup).toBeUndefined()
     bridge.stopWatching()

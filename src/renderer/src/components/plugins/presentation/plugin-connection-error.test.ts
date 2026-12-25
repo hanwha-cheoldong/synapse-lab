@@ -61,7 +61,7 @@ describe('plugin Git connection errors', () => {
     ['invalid manifest', 'invalid manifest: id', 'orca-plugin.json is invalid'],
     [
       'version',
-      'plugin requires Synapse Lab 9.0.0',
+      'plugin requires Orca 9.0.0',
       'This plugin requires a different Synapse Lab version'
     ],
     ['unsafe path', 'symlink escapes the plugin', 'The plugin contains an unsafe file path'],
@@ -71,7 +71,7 @@ describe('plugin Git connection errors', () => {
       "The plugin exceeds Synapse Lab's"
     ],
     ['moved', 'plugin Git ref moved after it was checked', 'The repository changed after'],
-    ['reserved', 'reserved for official Synapse Lab plugins', 'This plugin uses a name reserved']
+    ['reserved', 'reserved for official Orca plugins', 'This plugin uses a name reserved']
   ])('keeps the refusal over a connection line: %s', (_name, refusal, message) => {
     expect(download(`${refusal}\n${NO_HOST}`)).toContain(message)
   })

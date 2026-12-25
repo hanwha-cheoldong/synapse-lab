@@ -18,7 +18,7 @@ import {
 afterEach(() => cleanup())
 
 const SENT_BOT_SELECTOR =
-  '[data-native-chat-message-author="user"] [data-native-chat-user-bubble] [data-orca-mention="CoBot"]'
+  '[data-native-chat-message-author="user"] [data-native-chat-user-bubble] [data-orca-mention="bot"]'
 
 const SLACK_PEOPLE = new Map([['U1', 'Alex']])
 const MENTION_NAMES = ["Maya's CoS", 'Eng - Review Desk'] as const
@@ -64,7 +64,7 @@ function renderSentMessage(
   )
 }
 
-it('marks only sent CoBot mentions (including apostrophes and spaces) with data-orca-mention="CoBot" while leaving @everyone, Slack mentions, and inline code separate', () => {
+it('marks only sent CoBot mentions (including apostrophes and spaces) with data-orca-mention="bot" while leaving @everyone, Slack mentions, and inline code separate', () => {
   const text =
     "[Bot: Maya's CoS](bot:b-1) and @Maya's CoS please check [Bot: Eng - Review Desk](bot-chat:b-2/c12345), @everyone, <@U1>, and `@Maya's CoS`."
 

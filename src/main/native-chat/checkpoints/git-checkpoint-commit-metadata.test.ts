@@ -112,10 +112,10 @@ describe('git-checkpoint capture-time LFS filter metadata (STA-23556)', () => {
     const ref = 'refs/orca/checkpoints/identity/t1'
     await captureGitCheckpoint({ cwd: repo }, ref)
     expect(await git(repo, ['log', '-1', '--format=%an <%ae>', ref])).toBe(
-      'Synapse Lab <checkpoints@orca.local>'
+      'Orca <checkpoints@orca.local>'
     )
     expect(await git(repo, ['log', '-1', '--format=%cn <%ce>', ref])).toBe(
-      'Synapse Lab <checkpoints@orca.local>'
+      'Orca <checkpoints@orca.local>'
     )
   })
 
@@ -155,8 +155,8 @@ describe('git-checkpoint capture-time LFS filter metadata (STA-23556)', () => {
 
     const signedCommit = [
       'tree 4b825dc642cb6eb9a060e54bf8d69288fbee4904',
-      'author Synapse Lab <checkpoints@orca.local> 1700000000 +0000',
-      'committer Synapse Lab <checkpoints@orca.local> 1700000000 +0000',
+      'author Orca <checkpoints@orca.local> 1700000000 +0000',
+      'committer Orca <checkpoints@orca.local> 1700000000 +0000',
       'gpgsig -----BEGIN PGP SIGNATURE-----',
       ' ',
       ' iQIzBAABCAAdFiEEexample',

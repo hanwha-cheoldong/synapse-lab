@@ -66,7 +66,7 @@ describe('the owner’s share line', () => {
   })
 })
 
-it('sits whole right after the name, which shortens, then the muted bell', async () => {
+it('sits whole after the name, which shortens, and the agent badge, then the muted bell', async () => {
   await cloudTakesShares(true)
   const name = 'Neighbourhood newsletter and events editor'
   useAppStore.setState({ notificationsMutedByWorktree: { [folderWorkspaceKey('fw-1')]: true } })
@@ -84,7 +84,9 @@ it('sits whole right after the name, which shortens, then the muted bell', async
   )
   const title = screen.getByText(name)
   const mark = screen.getByRole('img', { name: 'Shared with Mara' })
-  expect(title.nextElementSibling).toBe(mark)
+  const agent = screen.getByRole('img', { name: 'Agent: Codex' })
+  expect(title.nextElementSibling).toBe(agent)
+  expect(agent.nextElementSibling).toBe(mark)
   expect(mark.nextElementSibling).toBe(screen.getByRole('img', { name: 'Notifications muted' }))
   expect([...title.classList]).toEqual(expect.arrayContaining(['min-w-0', 'truncate']))
   expect(mark.classList.contains('shrink-0')).toBe(true)

@@ -74,7 +74,7 @@ export async function applyBotPackage(
   } catch (error) {
     await deps.bots.delete({ botId: bot.id, deleteFolder: true }).catch((cleanup: unknown) => {
       throw new Error(
-        `${errorMessage(error)} Orca ${BOT_PARTLY_MADE_KEPT_WORDS} "${bot.name}" (${errorMessage(cleanup)}). Delete it from Bots to try again.`,
+        `${errorMessage(error)} Synapse Lab ${BOT_PARTLY_MADE_KEPT_WORDS} "${bot.name}" (${errorMessage(cleanup)}). Delete it from Bots to try again.`,
         { cause: error }
       )
     })

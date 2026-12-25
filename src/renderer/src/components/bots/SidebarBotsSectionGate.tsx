@@ -72,10 +72,10 @@ function getFocusedBotsHeaderSelector(): string | null {
   }
   // Check aria-haspopup first because Radix menu triggers also carry aria-expanded.
   if (active.hasAttribute('aria-haspopup')) {
-    return '[data-sidebar-section-header="CoBots"] button[aria-haspopup="menu"]'
+    return '[data-sidebar-section-header="bots"] button[aria-haspopup="menu"]'
   }
   if (active.hasAttribute('aria-expanded')) {
-    return '[data-sidebar-section-header="CoBots"] button[aria-expanded]:not([aria-haspopup])'
+    return '[data-sidebar-section-header="bots"] button[aria-expanded]:not([aria-haspopup])'
   }
   return null
 }
@@ -139,7 +139,7 @@ export function SidebarBotsSectionGate({
         active.closest('[role="menu"], [data-radix-menu-content]') !== null)
     ) {
       restoreFocusSelectorRef.current =
-        '[data-sidebar-section-header="CoBots"] button[aria-haspopup="menu"]'
+        '[data-sidebar-section-header="bots"] button[aria-haspopup="menu"]'
     }
   }
 

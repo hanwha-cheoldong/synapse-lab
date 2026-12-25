@@ -82,13 +82,13 @@ export async function postTelegramPrompt(
   // Outside a private chat an Orca-raised prompt shows neither its text nor its option labels.
   const masked = prompt.raisedBy === 'orca' && !isPrivateTelegramChatId(target.chatId)
   const text = masked
-    ? 'Needs attention in Orca.'
+    ? 'Needs attention in Synapse Lab.'
     : isApproval
       ? prompt.summary
         ? `${prompt.tool}\n\n${prompt.summary}`
         : `Approve ${prompt.tool}?`
       : prompt.kind === 'unsupported'
-        ? (prompt.text ?? 'Needs attention in Orca.')
+        ? (prompt.text ?? 'Needs attention in Synapse Lab.')
         : prompt.header
           ? `${prompt.header}\n\n${prompt.question}`
           : prompt.question
@@ -133,8 +133,8 @@ export async function retireTelegramPrompts(
           ? '✓ Answered here'
           : `✓ ${
               why.answeredWith
-                ? `${entry.isApproval ? '' : 'Selected: '}${why.answeredWith} in Orca`
-                : 'Answered in Orca'
+                ? `${entry.isApproval ? '' : 'Selected: '}${why.answeredWith} in Synapse Lab`
+                : 'Answered in Synapse Lab'
             }`
     await client
       .editMessageText({

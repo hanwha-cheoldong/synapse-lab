@@ -26,7 +26,7 @@ function DialogDraft(): React.JSX.Element {
   const [open, setOpen] = useState(true)
   return (
     <TooltipProvider>
-      <button onClick={() => setOpen(true)}>Open new bot</button>
+      <button onClick={() => setOpen(true)}>Open new CoBot</button>
       <NewBotDialog open={open} onOpenChange={setOpen} />
     </TooltipProvider>
   )

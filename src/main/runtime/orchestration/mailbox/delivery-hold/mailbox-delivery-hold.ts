@@ -145,7 +145,7 @@ export function describeMailboxDeliveryHold(
     case 'blocked':
       return `Queued. ${recipient} is blocked (${hold.reason}); delivery is held until that clears.`
     case 'busy-program':
-      return `Queued. ${recipient}'s terminal is running a program Orca does not type into; delivery waits until the agent is back at its prompt.`
+      return `Queued. ${recipient}'s terminal is running a program Synapse Lab does not type into; delivery waits until the agent is back at its prompt.`
     case 'overlay':
       return `Queued. ${recipient}'s screen shows something that refuses typed input; delivery waits until it closes.`
     case 'unsettled':

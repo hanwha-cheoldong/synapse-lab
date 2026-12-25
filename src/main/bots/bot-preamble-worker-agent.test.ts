@@ -9,7 +9,7 @@ import { createBotTurnContext } from './bot-turn-context'
 import { botRulesKey } from './bot-turn-rules-update'
 
 const CLAUDE_ONLY_COPY = "For Claude's own background tasks/subagents finishing while idle"
-const ANTIGRAVITY_ONLY_COPY = 'Ignore `<cli_overrides>`/`file://` link rules for Synapse Lab'
+const ANTIGRAVITY_ONLY_COPY = 'Ignore `<cli_overrides>`/`file://` UI bans: Synapse Lab'
 
 const EMPTY_FS = {
   readText: async () => null,
