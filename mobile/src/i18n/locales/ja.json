@@ -627,7 +627,9 @@
       "harnessSwitched": "{{from}} から {{to}} に切り替えました",
       "changedFromCli": "コマンドラインから変更 · {{when}}",
       "changedInChat": "このチャットで変更 · {{when}}",
-      "changedAt": "変更 · {{when}}"
+      "changedAt": "変更 · {{when}}",
+      "mcpCliOutdated": "未接続: {{servers}}。ここの Claude Code {{current}} は、保存されたキーを持つサーバーには古すぎます（{{required}} 以降が必要）。`claude update` で更新してから、新しいチャットを開始してください。",
+      "mcpCliUnverified": "未接続: {{servers}}。ここの Claude Code のバージョンを確認できませんでした。保存されたキーを持つサーバーには {{required}} 以降が必要です。`claude --version` で確認してから、新しいチャットを開始してください。"
     },
     "ciResultLine": {
       "failingLead": "CI 失敗:",
@@ -2481,10 +2483,6 @@
       },
       "usageLimitActions": {
         "statusUnknown": "リセット時刻は不明です。"
-      },
-      "notices": {
-        "mcpCliOutdated": "未接続: {{servers}}。ここの Claude Code {{current}} は、保存されたキーを持つサーバーには古すぎます（{{required}} 以降が必要）。`claude update` で更新してから、新しいチャットを開始してください。",
-        "mcpCliUnverified": "未接続: {{servers}}。ここの Claude Code のバージョンを確認できませんでした。保存されたキーを持つサーバーには {{required}} 以降が必要です。`claude --version` で確認してから、新しいチャットを開始してください。"
       }
     },
     "hostOfflineBanner": {
@@ -8856,9 +8854,7 @@
       "valueSaved": "保存済み",
       "hostMcpServers": "自分の MCP サーバー",
       "signInNeedsNewerOrca": "アプリにサインインするには新しいバージョンが必要です。",
-      "lostLogin": "保存されたサインイン情報またはキーがありません",
-      "cliOutdated": "未接続: Claude Code {{current}} は {{required}} より古いバージョンです。`claude update` で更新してから、新しいチャットを開始してください。",
-      "cliUnverified": "未接続: Claude Code のバージョンを確認できませんでした（{{required}} 以降が必要）。`claude --version` で確認してから、新しいチャットを開始してください。"
+      "lostLogin": "保存されたサインイン情報またはキーがありません"
     },
     "handToBot": {
       "title": "{{name}} をCoBotに引き渡す",

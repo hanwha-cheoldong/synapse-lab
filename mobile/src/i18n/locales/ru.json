@@ -644,7 +644,9 @@
       "harnessSwitched": "Переключено: {{from}} → {{to}}",
       "changedFromCli": "Изменено из командной строки · {{when}}",
       "changedInChat": "Изменено в этом чате · {{when}}",
-      "changedAt": "Изменено · {{when}}"
+      "changedAt": "Изменено · {{when}}",
+      "mcpCliOutdated": "Не подключено: {{servers}}. Claude Code {{current}} здесь слишком старый для серверов с сохранёнными ключами (нужна версия {{required}} или новее). Обновите командой `claude update` и начните новый чат.",
+      "mcpCliUnverified": "Не подключено: {{servers}}. Не удалось проверить здесь версию Claude Code, а серверам с сохранёнными ключами нужна {{required}} или новее. Проверьте командой `claude --version` и начните новый чат."
     },
     "ciResultLine": {
       "failingLead": "CI с ошибками в",
@@ -2597,10 +2599,6 @@
       },
       "usageLimitActions": {
         "statusUnknown": "Время сброса неизвестно."
-      },
-      "notices": {
-        "mcpCliOutdated": "Не подключено: {{servers}}. Claude Code {{current}} здесь слишком старый для серверов с сохранёнными ключами (нужна версия {{required}} или новее). Обновите командой `claude update` и начните новый чат.",
-        "mcpCliUnverified": "Не подключено: {{servers}}. Не удалось проверить здесь версию Claude Code, а серверам с сохранёнными ключами нужна {{required}} или новее. Проверьте командой `claude --version` и начните новый чат."
       }
     },
     "pullDownMenu": {
@@ -9060,9 +9058,7 @@
       "addVariable": "Добавить переменную",
       "nameTaken": "Инструмент с именем {{name}} уже есть. Выберите другое имя.",
       "signInNeedsNewerOrca": "Для входа в приложения нужна более новая версия.",
-      "lostLogin": "Сохранённые данные для входа или ключ отсутствуют",
-      "cliOutdated": "Не подключено: Claude Code {{current}} старее {{required}}. Обновите командой `claude update` и начните новый чат.",
-      "cliUnverified": "Не подключено: не удалось проверить версию Claude Code (нужна {{required}} или новее). Проверьте командой `claude --version` и начните новый чат."
+      "lostLogin": "Сохранённые данные для входа или ключ отсутствуют"
     },
     "handToBot": {
       "title": "Передать {{name}} CoBot",

@@ -986,7 +986,9 @@
       "harnessSwitched": "{{from}}에서 {{to}}(으)로 전환됨",
       "changedFromCli": "명령줄에서 변경됨 · {{when}}",
       "changedInChat": "이 채팅에서 변경됨 · {{when}}",
-      "changedAt": "변경됨 · {{when}}"
+      "changedAt": "변경됨 · {{when}}",
+      "mcpCliOutdated": "연결하지 않음: {{servers}}. 여기의 Claude Code {{current}}은(는) 저장된 키가 있는 서버를 쓰기에 오래된 버전입니다({{required}} 이상 필요). `claude update`로 업데이트한 뒤 새 채팅을 시작하세요.",
+      "mcpCliUnverified": "연결하지 않음: {{servers}}. 여기의 Claude Code 버전을 확인하지 못했습니다. 저장된 키가 있는 서버는 {{required}} 이상이 필요합니다. `claude --version`으로 확인한 뒤 새 채팅을 시작하세요."
     },
     "ciResultLine": {
       "failingLead": "CI 실패:",
@@ -2577,10 +2579,6 @@
       },
       "usageLimitActions": {
         "statusUnknown": "초기화 시각을 알 수 없습니다."
-      },
-      "notices": {
-        "mcpCliOutdated": "연결하지 않음: {{servers}}. 여기의 Claude Code {{current}}은(는) 저장된 키가 있는 서버를 쓰기에 오래된 버전입니다({{required}} 이상 필요). `claude update`로 업데이트한 뒤 새 채팅을 시작하세요.",
-        "mcpCliUnverified": "연결하지 않음: {{servers}}. 여기의 Claude Code 버전을 확인하지 못했습니다. 저장된 키가 있는 서버는 {{required}} 이상이 필요합니다. `claude --version`으로 확인한 뒤 새 채팅을 시작하세요."
       }
     },
     "hostOfflineBanner": {
@@ -9700,9 +9698,7 @@
       "valueSaved": "저장됨",
       "hostMcpServers": "내 MCP 서버",
       "signInNeedsNewerOrca": "앱에 로그인하려면 더 최신 버전이 필요합니다.",
-      "lostLogin": "저장된 로그인 정보 또는 키가 없습니다",
-      "cliOutdated": "연결하지 않음: Claude Code {{current}}은(는) {{required}}보다 낮은 버전입니다. `claude update`로 업데이트한 뒤 새 채팅을 시작하세요.",
-      "cliUnverified": "연결하지 않음: Claude Code 버전을 확인하지 못했습니다({{required}} 이상 필요). `claude --version`으로 확인한 뒤 새 채팅을 시작하세요."
+      "lostLogin": "저장된 로그인 정보 또는 키가 없습니다"
     },
     "handToBot": {
       "title": "{{name}}을(를) 코봇에게 넘기기",
