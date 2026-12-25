@@ -1,3 +1,4 @@
+import { NativeChatPastedKeyChoices } from '../../paste/pasted-key/NativeChatPastedKeyChoices'
 import { NativeChatPromptEditor } from './NativeChatPromptEditor'
 import { notifyNativeChatComposerState } from '../focus/native-chat-composer-mount'
 import type { NativeChatComposerInput } from './native-chat-composer-input'
@@ -22,6 +23,7 @@ import {
   insertNativeChatPromptSuggestion
 } from './native-chat-prompt-suggestion-accept'
 import { NativeChatPromptSuggestionBadge } from './NativeChatPromptSuggestionBadge'
+import { noteComposerKey } from '../../prompts/native-chat-prompt-card-draft-handoff'
 import { useNativeChatDockJoinedCard } from '../../pane/dock/native-chat-dock-joined-card'
 
 function noop(): void {}
@@ -142,6 +144,7 @@ export function NativeChatComposerField({
     placeholderHint == null &&
     suggestion == null
   const editorKeyDownCapture = useLatestHandler((event: React.KeyboardEvent<HTMLDivElement>) => {
+    noteComposerKey(event)
     if (
       !imeEnterGesture.ownsKeyDown(event) &&
       !acceptNativeChatPromptSuggestion(
@@ -300,6 +303,11 @@ export function NativeChatComposerField({
                 ))}
               </div>
             ) : null}
+            <NativeChatPastedKeyChoices
+              text={draft}
+              getField={() => textareaRef.current}
+              className="mb-2"
+            />
             <div className={cn('group/suggestion relative', launch && 'min-w-0 flex-1')}>
               <NativeChatPromptEditor
                 scopeKey={draftScopeKey}

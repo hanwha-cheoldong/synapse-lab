@@ -1,9 +1,18 @@
 // @protected-copy: install refusals and trust-event errors.
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
+import { errorMessage } from '../../../../../shared/errors/error-message'
 
 function errorText(cause: unknown): string {
-  return (cause instanceof Error ? cause.message : String(cause)).toLowerCase()
+  return errorMessage(cause).toLowerCase()
+}
+
+// Lines Git and SSH print only when no connection was made.
+const GIT_CONNECTION_FAILURE_LINE =
+  /^(?:fatal: unable to access '[^'\n]*': (?:could not resolve (?:host|proxy): |failed to connect to )|ssh: (?:could not resolve hostname |connect to host \S+ port \d+: ))/im
+
+export function isPluginGitConnectionFailure(detail: string): boolean {
+  return GIT_CONNECTION_FAILURE_LINE.test(detail)
 }
 
 export function pluginInstallErrorMessage(cause: unknown): string {
@@ -23,7 +32,7 @@ export function pluginInstallErrorMessage(cause: unknown): string {
   if (detail.includes('requires orca')) {
     return translate(
       'auto.components.settings.pluginError.incompatible',
-      'This plugin requires a different Orca version.'
+      'This plugin requires a different Synapse Lab version.'
     )
   }
   if (/(symlink|outside|absolute|path traversal|drive prefix)/.test(detail)) {
@@ -54,6 +63,13 @@ export function pluginInstallErrorMessage(cause: unknown): string {
     return translate(
       'auto.components.settings.pluginError.installReservedIdentity',
       'This plugin uses a name reserved for official Synapse Lab plugins, which install only from Synapse Lab’s catalog. For your own copy or fork, change "id" in synapse-lab-plugin.json (or orca-plugin.json) so it doesn’t start with "synapse-lab-" or "orca-", and set "publisher" to your own name.'
+    )
+  }
+  // Why before the Git heuristic: SSH follows a failed connection with a line about access rights.
+  if (isPluginGitConnectionFailure(detail)) {
+    return translate(
+      'auto.components.settings.pluginInstallAction.downloadFailed',
+      'Couldn’t download. Check your connection.'
     )
   }
   if (/(git|repository|fetch|clone|checkout|remote)/.test(detail)) {
@@ -103,7 +119,7 @@ export function invalidPluginErrorMessage(
   if (detail.includes('requires orca')) {
     return t(
       'auto.components.settings.pluginError.incompatible',
-      'This plugin requires a different Orca version.'
+      'This plugin requires a different Synapse Lab version.'
     )
   }
   return t(

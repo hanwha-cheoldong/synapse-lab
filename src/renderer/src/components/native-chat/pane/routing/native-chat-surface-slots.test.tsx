@@ -66,7 +66,7 @@ afterEach(() => {
 })
 
 describe('assignNativeChatSurfaceSlots', () => {
-  it('never mounts more slots than visible chat panes and reuses slots across workspaces and bot switches', () => {
+  it('never mounts more slots than visible chat panes and reuses slots across workspaces and CoBot switches', () => {
     let state = EMPTY_NATIVE_CHAT_SURFACE_SLOT_STATE
     const seenSlotIds = new Set<string>()
     for (let i = 0; i < 25; i += 1) {
@@ -144,6 +144,24 @@ describe('assignNativeChatSurfaceSlots', () => {
     const afterHostChange = state.slots[0]!.slotId
     state = assignNativeChatSurfaceSlots(state, [makeEntry('d', { groupId: 'g4', owner: 'local' })])
     expect(state.slots[0]!.slotId).toBe(afterHostChange)
+  })
+
+  it('never gives two split chats of one handoff the same slot id', () => {
+    const handoff = (id: string, handoffId: string | null = 'create-1') =>
+      makeEntry(id, { groupId: `g-${id}`, worktreeId: 'wt-new', hasSplitGroups: true, handoffId })
+    const slotIds = (state: ReturnType<typeof assignNativeChatSurfaceSlots>) =>
+      state.slots.map((slot) => slot.slotId)
+
+    let state = assignNativeChatSurfaceSlots(EMPTY_NATIVE_CHAT_SURFACE_SLOT_STATE, [handoff('a')])
+    expect(slotIds(state)).toEqual(['handoff:create-1'])
+
+    // A new split listed first must not take the id the first chat still holds.
+    state = assignNativeChatSurfaceSlots(state, [handoff('b'), handoff('a')])
+    expect(slotIds(state)).toEqual(['handoff:create-1:tab-b', 'handoff:create-1'])
+
+    // Creation finishes: both keep their instances.
+    state = assignNativeChatSurfaceSlots(state, [handoff('b', null), handoff('a', null)])
+    expect(slotIds(state)).toEqual(['handoff:create-1:tab-b', 'handoff:create-1'])
   })
 })
 

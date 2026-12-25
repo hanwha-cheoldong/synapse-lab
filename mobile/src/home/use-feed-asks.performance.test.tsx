@@ -10,7 +10,7 @@ import type { BotItem } from '../../../src/shared/bots/bot-items'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../src/shared/execution-host/execution-host'
 import { countIo, expectIoAtScale } from '../../../src/shared/testing/operation-count.test-support'
 import { useActivityBotCount, useActivityBotItems } from '../activity/use-activity-bot-items'
-import type { PhoneBot } from '../bots/host-bots-operations'
+import type { PhoneBot } from '../bots/core/host-bots-operations'
 import {
   createFakeRpcClient,
   rpcSuccess,
@@ -35,7 +35,7 @@ const NOW = Date.UTC(2026, 3, 1, 12, 0, 0)
 function makePhoneBot(id: string): PhoneBot {
   return {
     id,
-    name: `Bot ${id}`,
+    name: `CoBot ${id}`,
     folder: id,
     folderWorkspaceId: `fw-${id}`,
     avatar: null,
@@ -80,7 +80,7 @@ function makeWaitingBotRows(count: number, itemsPerBot = 2): HomeBotRow[] {
       pairedHostId: 'host-1',
       executionHost: LOCAL_EXECUTION_HOST_ID,
       hostLabel: 'Mac',
-      title: `Bot ${index}`,
+      title: `CoBot ${index}`,
       bot: makePhoneBot(id),
       dot: 'active' as const,
       line: null,
@@ -100,7 +100,7 @@ function makeBotItems(botId: string, count: number, generation = 1): BotItem[] {
   return Array.from({ length: count }, (_, idx) => ({
     uid: generation === 1 ? `${botId}-item-${idx}` : `${botId}-item-${idx}-g${generation}`,
     number: idx + 1,
-    owner: { botId, name: `Bot ${botId}` },
+    owner: { botId, name: `CoBot ${botId}` },
     title: `Item ${idx} for ${botId}`,
     description: null,
     doneMeans: null,
@@ -256,13 +256,13 @@ function createFeedAsksHarness(
   }
 }
 
-describe('Home feed bot items operation-count contract (STA-32673 / #76593)', () => {
+describe('Home feed CoBot items operation-count contract (STA-32673 / #76593)', () => {
   afterEach(() => {
     vi.useRealTimers()
     vi.restoreAllMocks()
   })
 
-  it('bounds Feed bot item-list RPCs to 3 at N=10 and 10N=100 waiting bots while Activity and Bots tab still read all', async () => {
+  it('bounds Feed CoBot item-list RPCs to 3 at N=10 and 10N=100 waiting CoBots while Activity and CoBots tab still read all', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'setInterval'] })
     const io = countIo()
     try {
@@ -374,7 +374,7 @@ describe('Home feed bot items operation-count contract (STA-32673 / #76593)', ()
     }
   })
 
-  it('keeps cleared bots out of the 3 Feed slots and drops cleared past-cap bots at N=10 and 10N=100 without extra RPCs', async () => {
+  it('keeps cleared CoBots out of the 3 Feed slots and drops cleared past-cap CoBots at N=10 and 10N=100 without extra RPCs', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'setInterval'] })
     const io = countIo()
     try {
@@ -453,7 +453,7 @@ describe('Home feed bot items operation-count contract (STA-32673 / #76593)', ()
     }
   })
 
-  it('reuses cached past-cap bot items across Bots <-> Feed revisits at N=10 and 10N=100 without re-fetching', async () => {
+  it('reuses cached past-cap CoBot items across CoBots <-> Feed revisits at N=10 and 10N=100 without re-fetching', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'setInterval', 'Date'] })
     vi.setSystemTime(NOW)
     const io = countIo()
@@ -506,7 +506,7 @@ describe('Home feed bot items operation-count contract (STA-32673 / #76593)', ()
     }
   })
 
-  it('re-reads only the bot named by botsChanged on revisit to Bots without fetching on Feed', async () => {
+  it('re-reads only the CoBot named by botsChanged on revisit to CoBots without fetching on Feed', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'setInterval', 'Date'] })
     vi.setSystemTime(NOW)
     const io = countIo()

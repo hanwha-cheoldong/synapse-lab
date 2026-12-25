@@ -14,9 +14,9 @@ import { MOBILE_RELAY_HOSTS_LIST_METHOD } from '../../../../src/shared/remote-ru
 import { composeWorktreeHostIdentity } from '../../../../src/shared/worktree/host-qualified-identity'
 import { folderWorkspaceKey } from '../../../../src/shared/workspace/identity/workspace-scope'
 import { buildHostBotSections } from '../../bots/host-bot-sections'
-import { hostBotsKey } from '../../bots/host-bots-read'
-import { phoneBotSchema, type PhoneBot } from '../../bots/host-bots-operations'
-import type { KeptComputerBots } from '../../bots/kept-computer-bots'
+import { hostBotsKey } from '../../bots/core/host-bots-read'
+import { phoneBotSchema, type PhoneBot } from '../../bots/core/host-bots-operations'
+import type { KeptComputerBots } from '../../bots/hosts/kept-computer-bots'
 import { NO_HOST_LIST_INPUT, HOST_LIST_TARGET } from '../../host-screen/catalog/host-list-queries'
 import type { Translate } from '../../i18n/mobile-i18n'
 import { createFakeRpcClient } from '../../mobile-web-shell/test-support/bridge-host-test-fakes'
@@ -107,8 +107,8 @@ function makeFolderRow(worktreeId: string, hostId?: ExecutionHostId): Worktree {
   }
 }
 
-describe('relayed bot groups across Home and Host lists', () => {
-  it('lists relayed server bot groups alongside local groups on Home and deduplicates direct+relayed installs', () => {
+describe('relayed CoBot groups across Home and Host lists', () => {
+  it('lists relayed server CoBot groups alongside local groups on Home and deduplicates direct+relayed installs', () => {
     const localBot = makeBot('b-local', 'LocalBot', 'fw-b-local')
     const serverBot = makeBot('b-srv', 'ServerBot', 'fw-b-srv')
     const localGroup = makeGroup('g-local', 'Local Room', 'fw-g-local', ['b-local'])
@@ -342,7 +342,7 @@ describe('relayed bot groups across Home and Host lists', () => {
     expect(removedFold.groupsByKey[serverKey]).toBeUndefined()
   })
 
-  it('lists a relayed server group in the Host screen Bots section with server pill and hides its folder home', () => {
+  it('lists a relayed server group in the Host screen CoBots section with server pill and hides its folder home', () => {
     const serverBot = makeBot('b-srv', 'ServerBot', 'fw-b-srv')
     const serverGroup = makeGroup('g-srv', 'Studio Room', 'fw-g-srv', ['b-srv'])
     const botHomeRow = makeFolderRow(folderWorkspaceKey('fw-b-srv'), SERVER)
@@ -382,7 +382,7 @@ describe('relayed bot groups across Home and Host lists', () => {
     ).toBe(true)
   })
 
-  it('publishes paired computer bots and local groups without calling relayed bots.groups.list', async () => {
+  it('publishes paired computer CoBots and local groups without calling relayed bots.groups.list', async () => {
     const localBot = makeBot('b-local', 'LocalBot', 'fw-b-local')
     const serverBot = makeBot('b-srv', 'ServerBot', 'fw-b-srv')
     const localGroup = makeGroup('g-local', 'Local Room', 'fw-g-local', ['b-local'])
@@ -640,7 +640,7 @@ describe('relayed bot groups across Home and Host lists', () => {
     ])
   })
 
-  it('fetches relayed bot groups with bounded timeout, signals only on relayHostsChanged, and merges resolved rooms into Home rows', async () => {
+  it('fetches relayed CoBot groups with bounded timeout, signals only on relayHostsChanged, and merges resolved rooms into Home rows', async () => {
     expect(homeRelayedBotGroupsQuery.signal?.events).toEqual(['relayHostsChanged'])
     expect(homeRelayedBotGroupsQuery.retry).toBe(false)
 

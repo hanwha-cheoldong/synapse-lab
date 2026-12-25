@@ -17,7 +17,7 @@ import type { BotItem } from '../../../src/shared/bots/bot-items'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../src/shared/execution-host/execution-host'
 import { countIo, expectIoAtScale } from '../../../src/shared/testing/operation-count.test-support'
 import { useActivityBotItems } from '../activity/use-activity-bot-items'
-import type { PhoneBot } from '../bots/host-bots-operations'
+import type { PhoneBot } from '../bots/core/host-bots-operations'
 import {
   HOST_LIST_TARGET,
   homeWorktreeCountsKey,
@@ -49,7 +49,7 @@ const NOW = Date.UTC(2026, 3, 1, 12, 0, 0)
 function makePhoneBot(id: string): PhoneBot {
   return {
     id,
-    name: `Bot ${id}`,
+    name: `CoBot ${id}`,
     folder: id,
     folderWorkspaceId: `fw-${id}`,
     avatar: null,
@@ -94,7 +94,7 @@ function makeWaitingBotRows(count: number, hostId: string): HomeBotRow[] {
       pairedHostId: hostId,
       executionHost: LOCAL_EXECUTION_HOST_ID,
       hostLabel: hostId === 'host-1' ? 'Mac' : `Host ${hostId}`,
-      title: `Bot ${index}`,
+      title: `CoBot ${index}`,
       bot: makePhoneBot(id),
       dot: 'active' as const,
       line: null,
@@ -115,7 +115,7 @@ function makeBotItems(botId: string, generation: number): BotItem[] {
     {
       uid: generation === 1 ? `${botId}-item-0` : `${botId}-item-0-g${generation}`,
       number: 1,
-      owner: { botId, name: `Bot ${botId}` },
+      owner: { botId, name: `CoBot ${botId}` },
       title: `Item 0 for ${botId}`,
       description: null,
       doneMeans: null,
@@ -340,7 +340,7 @@ describe('Home pull-to-refresh scoping perf contract (STA-32776 / #77764)', () =
     }
   })
 
-  it('scopes Activity refresh to the picked computer (or all computers) while Feed still retries failed bot reads and stales past-cap items', async () => {
+  it('scopes Activity refresh to the picked computer (or all computers) while Feed still retries failed CoBot reads and stales past-cap items', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'setInterval', 'Date'] })
     vi.setSystemTime(NOW)
     const h = createRefreshHarness(10, new Set(['bot-0']))

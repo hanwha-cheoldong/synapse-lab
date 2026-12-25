@@ -404,7 +404,9 @@
     "card": {
       "savedForLater": "{{what}} · 나중에 볼 수 있도록 저장됨",
       "moreOptions": "추가 옵션",
-      "notNow": "나중에"
+      "notNow": "나중에",
+      "copyLink": "링크 복사",
+      "paste": "붙여넣기"
     },
     "botContext": {
       "soulUpdated": "소울 업데이트됨",
@@ -471,8 +473,6 @@
         "template": "템플릿",
         "dismiss": "닫기",
         "notSent": "코봇에 보내지 못했습니다. 다시 시도하세요.",
-        "notNow": "나중에",
-        "heading": "새 코봇",
         "runsOn": "{{agent}}에서 실행",
         "runsOnLike": "{{bot}}처럼 {{agent}}에서 실행",
         "asksFor": "{{agent}} 요청",
@@ -482,7 +482,9 @@
         "agentOff": "{{computer}}의 에이전트 설정에서 꺼져 있음",
         "cantRunOn": "{{computer}}에서 실행할 수 없음",
         "respondOnDesktop": "응답하려면 데스크톱에서 이 채팅을 여세요.",
-        "updateAndRespondOnDesktop": "제안한 서버를 업데이트하고 데스크톱에서 이 채팅을 여세요."
+        "updateAndRespondOnDesktop": "제안한 서버를 업데이트하고 데스크톱에서 이 채팅을 여세요.",
+        "fallbackTitle": "새 코봇 제안",
+        "createdCapsule": "{{name}} 생성됨"
       },
       "toolAdded": {
         "added": "추가됨",
@@ -502,8 +504,15 @@
         "noCalls": "아직 호출 없음",
         "lastCall": "마지막 호출 {{ago}}",
         "copied": "복사됨",
-        "copyUrl": "URL 복사",
-        "copyFailed": "복사 다시 시도"
+        "copyFailed": "복사 다시 시도",
+        "named": "웹훅 “{{name}}”",
+        "urlInSettings": "{{bot}} 설정의 웹훅에 있습니다",
+        "urlOnComputer": "컴퓨터의 Synapse Lab에서 URL을 복사하세요",
+        "linkTitle": "웹훅 링크",
+        "keyHidden": "여기서는 키가 숨겨져 있습니다. 링크 복사에는 키가 포함됩니다.",
+        "ready": "{{name}} 준비됨",
+        "gettingLink": "링크 가져오는 중…",
+        "pasteLink": "이 웹훅을 호출할 서비스에 링크를 붙여넣으세요."
       },
       "memory": {
         "added": "추가됨",
@@ -513,18 +522,15 @@
         "openMemory": "메모리 열기"
       },
       "google": {
-        "receipt": {
-          "change": "변경"
-        },
         "path": {
           "title": "어떻게 설정할까요?",
           "doIt": "대신 해 주기",
           "guideHere": "여기서 안내받기",
           "guideBrowser": "브라우저에서 안내받기",
           "doItNote": "{{bot}}이(가) 대신 클릭합니다",
-          "stays": "로그인 정보는 내 컴퓨터에만 남습니다.",
+          "guideBrowserHow": "여기 안내를 보며 한 단계씩 직접 클릭",
           "guideHereHow": "Synapse Lab에서 직접 클릭",
-          "guideBrowserHow": "여기 안내를 보며 한 단계씩 직접 클릭"
+          "stays": "로그인 정보는 내 컴퓨터에만 남습니다."
         },
         "progress": {
           "heading": "Google 설정 중",
@@ -533,11 +539,11 @@
         "continue": "계속",
         "connect": {
           "signIn": "Google에 로그인",
+          "finish": "로그인해서 마무리",
           "inOrca": "컴퓨터의 Synapse Lab에서",
-          "whichAccount": "{{bot}}이(가) 어떤 계정을 사용할까요?",
-          "signedInAs": "{{email}}(으)로 로그인했습니다.",
           "orOnComputer": "{{email}}을(를) 사용하려면 컴퓨터에서 로그인하세요.",
-          "finish": "로그인해서 마무리"
+          "signedInAs": "{{email}}(으)로 로그인했습니다.",
+          "whichAccount": "{{bot}}이(가) 어떤 계정을 사용할까요?"
         },
         "connected": {
           "heading": "Google 연결됨"
@@ -574,8 +580,7 @@
         "choice": {
           "gmail": "Gmail",
           "calendar": "캘린더",
-          "files": "드라이브, 문서, 스프레드시트",
-          "drive": "Drive"
+          "files": "드라이브, 문서, 스프레드시트"
         },
         "notes": {
           "project": {
@@ -601,13 +606,13 @@
             "download": "<b>JSON 다운로드</b>를 클릭하세요. 키는 Synapse Lab이 저장합니다."
           },
           "branding": {
-            "begin": "<b>Get started</b> 클릭",
+            "accept": "<b>I agree</b>를 체크한 뒤 <b>Create</b>",
             "app": "앱 이름 <b>Synapse Lab</b>",
+            "begin": "<b>Get started</b> 클릭",
             "emails": "<b>support</b>와 <b>contact</b>에 내 이메일 입력",
-            "isExternal": "Audience <b>External</b>",
-            "isInternal": "Audience <b>Internal</b>",
             "isEither": "Audience는 Gmail이면 <b>External</b>, 회사 계정이면 <b>Internal</b>",
-            "accept": "<b>I agree</b>를 체크한 뒤 <b>Create</b>"
+            "isExternal": "대상 <b>외부</b>",
+            "isInternal": "대상 <b>내부</b>"
           }
         },
         "blocker": {
@@ -626,123 +631,108 @@
           "pausedHere": "여기에서 일시 중지했습니다. 지금까지의 내용은 저장되었습니다."
         },
         "adminRequest": "Google 관리 콘솔(보안 › API 제어 › 서드 파티 앱 액세스 관리)에서 이 Google 앱을 ‘신뢰할 수 있음’으로 설정해 주세요: {{clientId}}",
-        "fallbackTitle": "Google 설정",
-        "endedCapsule": "Google 설정 종료됨",
-        "changeServices": "{{bot}}이(가) 사용할 항목 변경",
-        "changeAccount": "다른 Google 계정 사용",
-        "connectTitle": "Google 연결",
-        "connectHow": "{{bot}}이(가) Google Cloud에서 대신 설정합니다.",
-        "dontSetUp": "Google 설정 안 함",
         "account": {
           "which": "어떤 Google 계정인가요?"
         },
+        "capsule": {
+          "stopped": "Google 설정 중단됨"
+        },
+        "changeAccount": "다른 Google 계정 사용",
+        "changeServices": "{{bot}}이(가) 사용할 항목 변경",
+        "connectHow": "{{bot}}이(가) Google Cloud에서 대신 설정합니다.",
+        "connectTitle": "Google 연결",
+        "dontSetUp": "Google 설정 안 함",
+        "endedCapsule": "Google 설정 종료됨",
+        "fallbackTitle": "Google 설정",
+        "keepChatting": "계속 대화해도 됩니다.",
+        "letBot": "{{bot}}에게 맡기기",
+        "paused": "Google 설정이 일시 중지됨",
+        "savedSoFar": "지금까지의 내용은 저장되었습니다.",
         "services": {
           "canUse": "{{bot}}이(가) 무엇을 사용할 수 있나요?",
           "changesToo": "선택한 항목은 읽고 변경할 수 있습니다.",
           "findsNames": "연락처에서 이름도 찾습니다."
         },
-        "keepChatting": "계속 대화해도 됩니다.",
-        "paused": "Google 설정이 일시 중지됨",
-        "savedSoFar": "지금까지의 내용은 저장되었습니다.",
-        "letBot": "{{bot}}에게 맡기기",
-        "capsule": {
-          "stopped": "Google 설정 중단됨"
-        },
         "stopSetup": "설정 중단"
       },
       "importDone": {
-        "heading": "가져오기 완료",
         "title": "{{app}}에서 {{name}}을(를) 가져왔습니다",
-        "open": "열기",
-        "stayed": "{{app}}에 남은 항목: {{things}}. {{app}}에서는 아무것도 변경되지 않았습니다.",
         "unchanged": "{{app}}에서는 아무것도 변경되지 않았습니다.",
-        "paused": "중복 실행을 막기 위해 자동화를 일시 중지했습니다. {{app}}에서 이전 코봇을 끈 뒤에 켜세요.",
-        "soulOnComputer": "소울과 메모리는 컴퓨터의 Synapse Lab에서 여세요."
-      },
-      "importPlan": {
-        "comes": "가져옴",
-        "changed": "변경하여 가져옴",
-        "already": "이미 있음",
-        "stays": "{{app}}에 남음",
-        "fromAgain": "{{app}}에서 다시",
-        "from": "{{app}}에서",
-        "selected": "{{total}}개 중 {{chosen}}개 선택됨 · 키와 로그인 정보는 복사하지 않습니다",
-        "importOne": "항목 1개 가져오기",
-        "importMany": "항목 {{count}}개 가져오기",
-        "askedOne": "항목 1개 가져오기를 요청함",
-        "askedMany": "항목 {{count}}개 가져오기를 요청함"
+        "soulOnComputer": "소울과 메모리는 컴퓨터의 Synapse Lab에서 여세요.",
+        "automations_one": "자동화 {{count}}개",
+        "automations_other": "자동화 {{count}}개",
+        "pausedTitle": "{{things}} 일시 중지됨",
+        "pausedWhy": "이전 {{name}}을(를) 끈 뒤 켜세요.",
+        "openAutomations": "자동화 열기",
+        "stayedUnchanged": "{{things}}은(는) 변경 없이 {{app}}에 남아 있습니다."
       },
       "composio": {
-        "heading": "Composio",
-        "step": "{{total}}단계 중 {{index}}단계",
         "setUpTitle": "{{app}}은(는) Composio에서 한 번 설정해야 합니다",
-        "setUpDeveloperApp": "{{app}} 개발자 사이트에서 개발자 앱을 만드세요. 방법은 Composio의 {{app}} 페이지에 나와 있습니다.",
         "setUpAuthConfig": "Composio에서 Auth Configs를 열고 {{app}}용 항목을 추가한 뒤 개발자 앱의 키를 붙여넣으세요.",
-        "setUpCheckAgain": "여기로 돌아와 다시 확인을 선택하세요.",
-        "setUpNotYet": "Composio에 아직 {{app}}용 Auth Config가 없습니다.",
         "openAuthConfigs": "Auth Configs 열기",
         "appGuide": "{{app}} 페이지",
         "checkAgain": "다시 확인",
         "connectTitle": "{{app}} 연결",
         "connecting": "브라우저에서 로그인을 마칠 때까지 기다리는 중",
-        "connectKeyNote": "Composio를 열어 {{app}} API 키를 입력합니다. 키는 Synapse Lab이 아니라 Composio가 보관합니다.",
-        "connectNote": "브라우저에서 Composio를 통해 {{app}} 로그인 페이지를 엽니다. 이 로그인 정보는 Synapse Lab이 아니라 Composio가 보관합니다.",
-        "signInOnComposio": "Composio 페이지에서 {{app}}에 로그인하세요.",
         "openAgain": "다시 열기",
-        "cancel": "취소",
         "keyFirst": "먼저 Composio 키를 추가하세요.",
-        "connect": "{{app}} 연결",
-        "byHandCopy": "{{bot}}의 주소를 복사하세요.",
-        "byHandPaste": "Composio에서 프로젝트 설정의 Webhooks를 열고 붙여넣으세요.",
         "byHandOpen": "Composio 열기",
         "byHandDone": "완료",
-        "byHandDoneNote": "그러면 Synapse Lab이 {{trigger}}을(를) 켜고 Composio의 서명 시크릿을 저장합니다.",
-        "eventsTitle": "{{trigger}} 발생 시 Composio가 {{bot}}을(를) 호출하도록 설정",
-        "eventsReplaceNote": "Composio 프로젝트가 이미 다른 주소로 이벤트를 보내고 있습니다. 이렇게 설정하면 이벤트가 대신 여기로 오고, 기존 주소로는 더 이상 가지 않습니다.",
-        "eventsOneAddressNote": "Synapse Lab이 내 연결 계정에 {{trigger}} 트리거를 켭니다. Composio 프로젝트의 이벤트는 하나의 주소로 Synapse Lab에 도착하고, 각 이벤트는 해당하는 코봇에게 전달됩니다.",
-        "eventsDone": "✓ 설정됨",
-        "eventsChosenByHand": "Composio에서 직접 설정",
         "eventsReplace": "교체하고 설정",
-        "eventsSetUp": "설정하기",
-        "eventsByHand": "직접 설정",
-        "keyAdded": "✓ 키 추가됨",
-        "declined": "요청 닫음",
         "keyRejectedTitle": "Composio 키 교체",
         "keyTitle": "Composio 키 추가",
         "keyRejectedNote": "Composio가 저장된 키를 더 이상 받지 않습니다. Composio의 Settings › API Keys에서 새 키를 만드세요.",
         "keyLabel": "Composio API 키",
         "keyPlaceholder": "키를 붙여넣으세요",
-        "keyPurposeOnHost": "Composio 프로젝트 키가 있으면 {{host}}의 코봇이 Composio에 연결한 앱을 사용할 수 있습니다. 키는 {{host}}에만 보관되며 코봇은 키를 볼 수 없습니다.",
-        "keyPurpose": "Composio 프로젝트 키가 있으면 코봇이 Composio에 연결한 앱을 사용할 수 있습니다. 키는 내 컴퓨터에만 보관되며 코봇은 키를 볼 수 없습니다.",
-        "checking": "확인 중…",
         "replaceKey": "키 교체",
         "addKey": "키 추가",
         "getKey": "키 발급받기",
-        "dismiss": "닫기",
-        "goneHeading": "설정 필요",
-        "ready": "준비됨",
         "goneTitle": "{{bot}}이(가) 지금은 {{app}}을(를) 사용할 수 없습니다",
         "readyTitle": "이제 {{bot}}이(가) {{app}}을(를) 사용할 수 있습니다",
         "goneDetail": "코봇의 도구에서 다시 설정하세요.",
         "readyAs": "{{label}}(으)로 연결되었습니다. 앱 로그인 정보는 Composio가 보관합니다.",
         "custody": "앱 로그인 정보는 Composio가 보관합니다.",
         "browseOnComputer": "더 많은 앱은 컴퓨터의 Synapse Lab에서 코봇의 도구를 열어 찾아보세요.",
-        "browse": "더 많은 앱 찾아보기"
+        "browse": "더 많은 앱 찾아보기",
+        "setUpFirst": "Composio에서 {{app}} 설정",
+        "notSetUpYet": "아직 설정되지 않음",
+        "setUpOnce": "한 번만 하면 됩니다",
+        "setUpMakeApp": "{{app}}용 개발자 앱을 만드세요. 방법은 Composio의 <b>{{app}} 페이지</b>에 있습니다",
+        "setUpAddConfig": "Composio의 <b>Auth Configs</b>에서 해당 앱의 키로 {{app}}용 항목을 추가하세요",
+        "appGuideDoes": "개발자 앱을 만드는 방법",
+        "finishInBrowser": "브라우저에서 완료하세요",
+        "connectKept": "로그인 정보는 Synapse Lab이 아닌 Composio가 보관합니다.",
+        "stopWaiting": "그만 기다리기",
+        "capsule": {
+          "connected": "{{app}} 연결됨",
+          "eventsDone": "{{trigger}} 발생 시 Composio가 {{bot}}을(를) 호출합니다",
+          "keyAdded": "Composio 키 추가됨",
+          "keyAddedChange": "Composio 키 추가됨, 변경"
+        },
+        "eventsStart": "“{{trigger}}” 발생 시 {{bot}} 시작",
+        "eventsTakesOver": "지금은 Composio가 다른 주소로 이벤트를 보냅니다. 변경하면 그 주소는 더 이상 이벤트를 받지 않습니다.",
+        "eventsWhy": "발생할 때마다 Composio가 {{bot}}에게 알립니다.",
+        "replaceShort": "교체",
+        "setUpShort": "설정",
+        "byHandCopyLink": "<b>링크 복사</b>를 탭하세요",
+        "byHandPasteUrl": "Composio 설정의 <b>Webhooks</b>에 붙여넣으세요",
+        "byHandFinish": "돌아와서 <b>완료</b>를 탭하세요",
+        "eventsUseButtons": "Synapse Lab에 설정 맡기기",
+        "setUpByHand": "직접 설정",
+        "yourComputer": "내 컴퓨터",
+        "keyForAll": "모든 코봇이 함께 사용합니다. {{host}}에만 보관됩니다.",
+        "keyStopped": "이전 키가 더 이상 작동하지 않습니다",
+        "fallbackTitle": "Composio 설정"
       },
       "webhookSetup": {
-        "heading": "웹훅 설정",
-        "on": "켜짐",
-        "hint": "서비스가 이 URL을 호출하도록 설정하세요",
-        "gettingUrl": "URL 가져오는 중…",
-        "keyAndSecret": "키와 서명 시크릿",
         "headerKey": "헤더 키",
         "copy": "복사",
         "signingSecret": "서명 시크릿",
-        "noSecret": "없음",
         "sampleCall": "샘플 호출",
-        "sampleNote": "실제 실행이 시작됩니다",
         "send": "보내기",
-        "copiedReceipt": "✓ URL 복사됨"
+        "keysShort": "키와 시크릿",
+        "notSet": "없음",
+        "startsRealRun": "실제 실행을 시작합니다"
       },
       "tool": {
         "needsSignIn": "{{tool}} 로그인 필요",
@@ -753,7 +743,20 @@
         "unsupported": "{{tool}}은(는) 아직 지원하지 않습니다",
         "updateNeeded": "{{tool}}을(를) 쓰려면 최신 Synapse Lab이 필요합니다"
       },
-      "finishOnComputer": "컴퓨터의 Synapse Lab에서 마무리하세요"
+      "finishOnComputer": "컴퓨터의 Synapse Lab에서 마무리하세요",
+      "importPlan": {
+        "leftOutTitle": "제외됨",
+        "alreadyTitle": "이미 있음",
+        "staysTitle": "{{app}}에 유지",
+        "bringing": "{{name}} 가져오는 중",
+        "bringAgain": "{{app}}에서 {{name}} 다시 가져오기",
+        "bring": "{{app}}에서 {{name}} 가져오기",
+        "things": "{{count}}개를 가져옵니다.",
+        "nothingPicked": "선택한 항목이 없습니다.",
+        "pick": "가져올 항목 선택",
+        "bringOver": "가져오기",
+        "neverCopied": "키와 로그인 정보는 복사하지 않습니다."
+      }
     },
     "pairedServerAsk": {
       "title": "{{from}}이(가) 이 컴퓨터의 {{to}}에게 메시지를 보내려고 합니다",
@@ -947,7 +950,7 @@
     },
     "notice": {
       "configurationWarning": "{{agent}} 설정 경고. 세부 정보 보기.",
-      "deprecationNotice": "{{agent}}: 지원 중단 예정 알림. 세부 정보 보기.",
+      "deprecationNotice": "{{agent}}에서 보낸 사용 중단 권고 알림. 세부 정보 보기.",
       "compaction": "컨텍스트가 압축됨",
       "contextCleared": "컨텍스트 지워짐",
       "plan": "계획",
@@ -1342,11 +1345,6 @@
       "switchAccount": "계정 전환",
       "accounts": "계정",
       "accountUnavailable": "이 채팅을 다른 계정으로 옮길 수 없습니다. 다른 에이전트에게 인계하세요.",
-      "title": "사용량 한도",
-      "titleSession": "세션 한도",
-      "titleWeekly": "주간 한도",
-      "titleWeeklyModel": "모델별 주간 한도",
-      "titleCredits": "추가 사용량 한도",
       "metaReset": "초기화됨",
       "metaResets": "{{time}}에 초기화",
       "metaLimitedAccount": "{{account}} · {{time}}",
@@ -1447,9 +1445,9 @@
       "chip": "목표",
       "exitMode": "목표 모드 종료",
       "placeholder": "목표를 설명하고, 최상의 결과를 위해 측정 가능한 결과를 정의하세요.",
-      "pursuing": "목표 추구 중",
-      "set": "목표 설정됨",
-      "paused": "일시 중지된 목표",
+      "pursuing": "목표",
+      "set": "목표",
+      "paused": "목표 일시 중지됨",
       "blocked": "목표 차단됨",
       "limited": "목표 제한됨",
       "clear": "목표 지우기",
@@ -1755,7 +1753,27 @@
       "taskCount_one": "작업 {{count}}개",
       "taskCount_other": "작업 {{count}}개",
       "workerCount_one": "워커 {{count}}개",
-      "workerCount_other": "워커 {{count}}개"
+      "workerCount_other": "워커 {{count}}개",
+      "workflow": "워크플로",
+      "doneCount": "{{count}}개 완료",
+      "endedTitle": "완료됨",
+      "workflowsSection": "워크플로",
+      "workflowFailed": "실패",
+      "workflowRunning": "실행 중",
+      "workflowQueued": "대기 중",
+      "workflowStopped": "중지됨",
+      "workflowUnknown": "상태 알 수 없음",
+      "workflowNotRun": "실행되지 않음",
+      "workflowDone": "완료",
+      "workflowAgents": "에이전트",
+      "workflowMore": "+{{count}}개 더",
+      "workflowRunFailed": "실행 실패",
+      "workflowProgress": "배정된 에이전트 {{total}}개 중 {{done}}개 완료",
+      "workflowCount_one": "워크플로 {{count}}개",
+      "workflowCount_other": "워크플로 {{count}}개",
+      "workflowPhaseNumber": "{{number}}단계",
+      "workflowNotListed": "{{count}}개 더 표시되지 않음",
+      "workflowPhasePosition": "{{position}}/{{phases}}단계"
     },
     "liveLine": {
       "waitingOnCommands_one": "명령어 {{count}}개가 끝나기를 기다리는 중",
@@ -2428,7 +2446,8 @@
         "permissionAcceptEditsDescription": "파일 편집과 파일 명령은 승인하고, 나머지는 묻습니다",
         "permissionAutoDescription": "승인 요청을 대신 검토합니다",
         "permissionFullAccessCodexDescription": "묻지 않습니다. 모든 파일을 편집하고 네트워크를 사용할 수 있습니다",
-        "permissionFullAccessDescription": "편집이나 명령 전에 묻지 않습니다",
+        "permissionFullAccessDescription": "묻지 않습니다. 채팅에서는 ask 규칙이나 훅이 요청해도 묻지 않습니다",
+        "permissionFullAccessSharedDescription": "편집이나 명령 전에 묻지 않습니다",
         "permissionAgentSettings": "{{agent}} 설정",
         "permissionFromAgentSettings": "{{mode}}, {{agent}} 설정에서",
         "mcpSkillConnecting": "연결 중… 준비되면 스킬이 표시됩니다.",
@@ -3174,7 +3193,12 @@
       "readFailed": "{{host}}의 봇을 불러오지 못했습니다.",
       "invites": "초대",
       "cantReachMany": "컴퓨터 {{count}}대에 연결할 수 없습니다. 다시 연결되면 코봇이 표시됩니다.",
-      "allBots": "모든 코봇"
+      "allBots": "모든 코봇",
+      "listedElsewhere": "별도로 표시됨: {{names}}",
+      "pinPlace": "고정됨, {{count}}개 중 {{position}}번째",
+      "pinsNotSaved": "고정 항목을 저장하지 못했습니다",
+      "pinnedOne": "{{name}} 고정됨",
+      "unpinnedOne": "{{name}} 고정 해제됨"
     },
     "computers": {
       "pairComputer": "컴퓨터 페어링"
@@ -3468,7 +3492,8 @@
       "ignoredNamesCount": "{{names}} 외 {{value0}}개",
       "ignoredUnchecked": "무시된 파일을 모두 확인하지 못했습니다",
       "removeTitle": "워크스페이스 제거",
-      "removeFolderMessage": "Synapse Lab에서 \"{{name}}\"을(를) 제거하시겠습니까? 디스크의 폴더는 그대로 유지됩니다."
+      "removeFolderMessage": "Synapse Lab에서 \"{{name}}\"을(를) 제거하시겠습니까? 디스크의 폴더는 그대로 유지됩니다.",
+      "archiveHookOnlyInCheckout": "아카이브 스크립트가 실행되지 않습니다. 스크립트는 체크아웃의 orca.yaml에 있지만 프로젝트 루트에는 orca.yaml이 없습니다."
     },
     "hostScreenOverlays": {
       "deleteConfirmMessage": "\"{{name}}\" ({{branch}})을(를) 삭제하시겠습니까?",
@@ -3488,7 +3513,8 @@
       "status": "상태",
       "handOff": "넘기기",
       "handOffToAgent": "에이전트에게",
-      "handOffToBot": "코봇에게"
+      "handOffToBot": "코봇에게",
+      "workspaceKept": "\"{{name}}\" 유지됨"
     },
     "workspaceDetailsSheet": {
       "checksFailing": "체크: 실패",
@@ -3602,7 +3628,9 @@
       "removeHostFailed": "호스트를 제거할 수 없습니다. 다시 시도하세요."
     },
     "worktreeDelete": {
-      "trustArchiveScriptFailed": "아카이브 스크립트를 신뢰하도록 설정하지 못했습니다."
+      "trustArchiveScriptFailed": "아카이브 스크립트를 신뢰하도록 설정하지 못했습니다.",
+      "keptUnconfirmed": "Git에서 확인하지 못해 Synapse Lab이 워크스페이스를 유지했습니다.",
+      "keptListed": "Git에 이 경로의 체크아웃이 등록되어 있어 Synapse Lab이 워크스페이스를 유지했습니다."
     }
   },
   "navigation": {
@@ -3833,8 +3861,7 @@
       "stateClosed": "닫힘",
       "stateDraft": "초안",
       "stateMerged": "병합됨",
-      "stateOpen": "열림",
-      "unavailable": "체크를 사용할 수 없습니다."
+      "stateOpen": "열림"
     },
     "prSidebarCreateEmptyState": {
       "branchRequired": "PR을 만들기 전에 브랜치를 체크아웃하세요.",
@@ -4134,17 +4161,6 @@
     "backgroundTask": {
       "agent": "백그라운드 에이전트",
       "command": "백그라운드 명령",
-      "countAgents_one": "에이전트 {{count}}개",
-      "countAgents_other": "에이전트 {{count}}개",
-      "countMonitors_one": "모니터 {{count}}개",
-      "countMonitors_other": "모니터 {{count}}개",
-      "countShellCommandOne": "셸 명령 1개",
-      "countShell_one": "셸 {{count}}개",
-      "countShell_other": "셸 {{count}}개",
-      "countTasks_one": "작업 {{count}}개",
-      "countTasks_other": "작업 {{count}}개",
-      "countWorkflows_one": "워크플로 {{count}}개",
-      "countWorkflows_other": "워크플로 {{count}}개",
       "detailsUnavailable": "이 세션에서는 작업 세부정보를 사용할 수 없습니다.",
       "outputFile": "출력: {{value0}}",
       "groupAgents": "에이전트",
@@ -4152,35 +4168,17 @@
       "groupShell": "셸",
       "groupTasks": "작업",
       "groupWorkflows": "워크플로",
-      "headerTotalCount_one": "백그라운드 작업 {{count}}개",
-      "headerTotalCount_other": "백그라운드 작업 {{count}}개",
       "monitor": "백그라운드 모니터",
-      "monitoring": "백그라운드 작업 모니터링",
       "reasonBlocked": "실패함",
       "reasonWaiting": "승인이 필요합니다",
       "stateBlocked": "막힘",
-      "stateBlockedCount_one": "차단됨: {{value0}}",
-      "stateBlockedCount_other": "차단됨: {{value0}}",
       "stateDone": "완료",
-      "stateDoneCount_one": "완료: {{value0}}",
-      "stateDoneCount_other": "완료: {{value0}}",
       "stateIdle": "중지됨",
-      "stateIdleCount_one": "중지됨: {{value0}}",
-      "stateIdleCount_other": "중지됨: {{value0}}",
       "stateMonitoring": "모니터링",
-      "stateMonitoringCount_one": "모니터링 중: {{value0}}",
-      "stateMonitoringCount_other": "모니터링 중: {{value0}}",
       "stateUnverifiable": "상태를 확인할 수 없음",
-      "stateUnverifiableCount_one": "상태 확인 불가: {{value0}}",
-      "stateUnverifiableCount_other": "상태 확인 불가: {{value0}}",
       "stateWaiting": "대기 중",
-      "stateWaitingCount_one": "대기 중: {{value0}}",
-      "stateWaitingCount_other": "대기 중: {{value0}}",
       "stateWorking": "작업 중",
-      "stateWorkingCount_one": "작업 중: {{value0}}",
-      "stateWorkingCount_other": "작업 중: {{value0}}",
       "stop": "중지",
-      "stopAll": "백그라운드 작업 중지",
       "stopTask": "{{value0}} 중지",
       "task": "백그라운드 작업",
       "workflow": "백그라운드 워크플로"
@@ -4397,7 +4395,9 @@
       "codexSystemHomeMissing": "이 채팅을 시작할 때 Codex의 시스템 기본 폴더가 없었습니다. 이 채팅을 실행하는 컴퓨터에서 이 채팅과 같은 HOME을 쓰는 터미널을 열고, 지원되는 같은 Codex 설치본으로 `cd \"$HOME\" && env -u CODEX_HOME -u CODEX_SQLITE_HOME codex app-server`를 실행하세요. Codex가 ~/.codex를 만들면 명령을 중지하고 채팅을 다시 시도하세요.",
       "conversationOpenElsewhere": "다른 Codex 창, 터미널 또는 채팅에서 이 대화가 열려 있습니다. 그쪽에서 닫은 뒤 다시 시도하세요.",
       "permissionCheckUnavailable": "{{agent}}이(가) 도구 권한을 확인하지 못했습니다. 일부 작업이 실행되지 않았습니다. 이 채팅에서 계속할 수 있습니다.",
-      "antigravityAuthUnreachable": "Antigravity가 Google에 연결하지 못해 로그인을 확인할 수 없습니다."
+      "antigravityAuthUnreachable": "Antigravity가 Google에 연결하지 못해 로그인을 확인할 수 없습니다.",
+      "hostDiskFull": "이 채팅을 실행 중인 컴퓨터의 디스크가 가득 차서 {{agent}}이(가) 중단되었습니다.",
+      "conversationHeldByOrcaServer": "Synapse Lab의 자체 Codex 서버가 아직 이 대화를 사용 중입니다. 다른 Codex 채팅을 닫고 2분 정도 기다린 뒤 다시 시도하세요."
     },
     "fileReader": {
       "copyReviewNotes": "리뷰 메모 복사",
@@ -4456,7 +4456,7 @@
       "workspaceFile": "워크스페이스 파일"
     },
     "nativeChatCliFork": {
-      "continueInTerminal": "터미널에서 계속"
+      "continueInTerminal": "터미널에서 복사본 열기"
     },
     "nativeChatFloatingControls": {
       "scrollToLatest": "최신 내용으로 스크롤"
@@ -5064,7 +5064,7 @@
     },
     "terminalChatContinuation": {
       "busy": "다른 채팅이나 터미널을 여는 중입니다. 잠시 후 다시 시도하세요.",
-      "continueInChat": "채팅에서 계속",
+      "continueInChat": "새 채팅에서 재개",
       "failed": "채팅에서 계속할 수 없습니다. {{detail}}",
       "failedAfterClose": "채팅에서 계속할 수 없습니다. {{detail}} 대화는 에이전트 기록에 있습니다.",
       "otherJob": "이 터미널에서 {{process}}이(가) 실행 중입니다. 종료한 뒤 채팅에서 계속하세요.",
@@ -5074,11 +5074,6 @@
       "uncheckable": "Synapse Lab이 이 터미널에서 실행 중인 항목을 확인하지 못했습니다. 다시 시도하세요.",
       "unconfirmed": "Synapse Lab이 채팅이 열렸는지 확인하지 못했습니다. 다시 시도하기 전에 탭을 확인하세요.",
       "workerTaskOpen": "이 터미널에 아직 열린 워커 작업이 있습니다. 작업이 끝난 뒤 다시 시도하세요."
-    },
-    "textSizeSheet": {
-      "chatTitle": "채팅 텍스트",
-      "size": "크기",
-      "moreChat": "추가 텍스트 설정"
     },
     "terminalToolbar": {
       "directionPad": "방향 패드",
@@ -5364,6 +5359,7 @@
         "keptMany": "다른 채팅이 덮어쓴 {{count}}줄 유지",
         "keptOne": "다른 채팅이 덮어쓴 줄 유지",
         "owner": "나(설정에서)",
+        "cli": "Synapse Lab CLI에서",
         "secret": "{{author}} · 실행 취소할 수 없음: 비밀 정보 포함",
         "tidied_other": "{{count}}줄 정리",
         "tidied_one": "{{count}}줄 정리",
@@ -5472,7 +5468,8 @@
     },
     "commitRunners": {
       "actionFailed": "소스 제어 작업에 실패했습니다.",
-      "commitFailed": "커밋 실패"
+      "commitFailed": "커밋 실패",
+      "unconfirmed": "확인되지 않았습니다. 다시 커밋하기 전에 커밋 목록을 확인하세요."
     },
     "conflictAbort": {
       "abortMerge": "병합 중단",
@@ -5636,6 +5633,7 @@
       "discardButton": "버리기",
       "discardConfirmMessage": "\"{{path}}\"의 변경 사항을 버리시겠습니까? 이 작업은 되돌릴 수 없습니다.",
       "discardTitle": "변경 사항 버리기",
+      "loadBranchesFailed": "브랜치를 불러오지 못했습니다",
       "openPrMessage": "브라우저에서 여시겠습니까?",
       "openPrWithWarning": "브라우저에서 여시겠습니까?\n\n{{warning}}",
       "prCreatedTitle": "PR 생성 완료",
@@ -6555,6 +6553,7 @@
     "listErrors": {
       "connectJiraFailed": "Jira에 연결하지 못했습니다",
       "connectLinearFailed": "Linear에 연결하지 못했습니다",
+      "createIssueUnconfirmed": "확인되지 않았습니다. 다시 만들기 전에 이슈를 확인하세요.",
       "createLinearIssueFailed": "Linear 이슈를 만들지 못했습니다",
       "createProviderIssueFailed": "{{provider}} 이슈를 만들지 못했습니다",
       "createTaskFailed": "작업을 만들지 못했습니다",
@@ -7062,7 +7061,9 @@
         "approval": "에이전트가 작업을 승인하기를 기다리고 있습니다.",
         "signIn": "에이전트가 로그인하기를 기다리고 있습니다.",
         "prompt": "에이전트가 응답이 필요한 프롬프트에서 멈췄습니다."
-      }
+      },
+      "precheckExitLine": "종료 코드 {{exitCode}} · {{line}}",
+      "agentStoppedOnError": "{{agent}}이(가) 이번 실행을 마치기 전에 오류로 중단되었습니다."
     },
     "botTarget": {
       "fieldLabel": "코봇 또는 프로젝트",
@@ -7204,6 +7205,11 @@
                 "message": "Codex 사용량은 다음에 Codex를 실행할 때 업데이트됩니다."
               }
             },
+            "muse": {
+              "notReported": {
+                "label": "이 기간에는 아직 사용량 없음"
+              }
+            },
             "1804cd8c3f": "로그인 새로고침 중",
             "bf2e739f18": "로그인할 수 없음",
             "f8f0f9d8cc": "네트워크 문제",
@@ -7255,6 +7261,9 @@
           },
           "StatusBar": {
             "c676918adc": "시스템 기본값"
+          },
+          "UsageRosterPanel": {
+            "earlierReading": "{{time}}에 확인한 이전 값"
           }
         }
       }
@@ -7355,6 +7364,7 @@
           "museApiKeySignIn": "Muse 사용량을 확인할 수 없습니다. Muse는 구독이 아니라 API 키로 로그인되어 있습니다.",
           "museNoAllowance": "Muse 사용량을 확인할 수 없습니다. 이 계정에는 Muse 구독 할당량이 없습니다.",
           "museAllowanceNotReported": "Muse 사용량을 확인할 수 없습니다. Muse가 구독 할당량을 보고하지 않았습니다.",
+          "museUsageNotReported": "Muse가 이 기간의 사용량을 아직 보고하지 않았습니다. 다음에 Muse를 사용하면 표시됩니다.",
           "opencodeGoFailedStatus": "OpenCode Go 사용량 요청 실패 ({{status}})",
           "opencodeGoFailedNetwork": "OpenCode Go 사용량 요청 실패 (네트워크 오류)",
           "opencodeGoFailedErrorName": "OpenCode Go 사용량 요청 실패 ({{errorName}})",
@@ -7379,6 +7389,7 @@
           "antigravityNoQuotaReported": "Antigravity 사용량을 확인할 수 없습니다. Antigravity CLI가 할당량을 보고하지 않았습니다.",
           "antigravityNoQuotaReportedExit": "Antigravity 사용량을 확인할 수 없습니다. Antigravity CLI가 할당량을 보고하지 않았습니다(종료 코드 {{code}}).",
           "antigravitySignedOut": "Antigravity 사용량을 확인할 수 없습니다. 이 계정의 할당량을 보고하려면 `agy`로 로그인하세요.",
+          "antigravityAccountUnconfirmed": "Antigravity 사용량을 확인할 수 없습니다. Synapse Lab가 어느 계정의 사용량인지 확인하지 못했습니다. 사용량을 새로고침하여 다시 시도하세요.",
           "antigravityRefreshCancelled": "Antigravity 사용량 새로고침이 취소되었습니다.",
           "antigravityCliTooOld": "Antigravity 사용량을 확인하려면 agy {{minVersion}} 이상이 필요합니다(감지된 버전: {{detectedVersion}}). 상태 표시줄에 할당량을 표시하려면 agy CLI를 업데이트하세요.",
           "antigravityCliVersionUnreadable": "agy CLI 버전을 읽을 수 없어 Antigravity 사용량을 확인할 수 없습니다. agy를 {{minVersion}} 이상으로 업데이트하세요.",
@@ -7739,6 +7750,13 @@
         "continue": "Slack에서 계속",
         "adding": "{{name}}을(를) Slack에 추가하는 중…",
         "ownApproval": "Slack에서 {{name}}을(를) 따로 승인해야 합니다."
+      },
+      "admin": {
+        "ask": "관리자에게 요청",
+        "asked": "Slack 관리자에게 알렸습니다.",
+        "check": "다시 확인",
+        "denied": "Slack에서 허용하지 않았습니다. Slack 관리자만 변경할 수 있습니다.",
+        "noAnswer": "Slack 관리자가 아직 답변하지 않았습니다."
       }
     },
     "connectors": {
@@ -8124,17 +8142,20 @@
       "footer": "읽기 전용입니다. 둘러볼 때마다 에이전트 요금제 사용량이 듭니다."
     },
     "connectorOffer": {
-      "connected": "연결됨",
       "paused": "{{host}}에서 Synapse Lab에 로그인할 때까지 일시 중지됩니다.",
-      "onComputer": "컴퓨터에서 Synapse Lab을 열고 이 채팅의 카드에서 연결하세요.",
-      "addGitHubAccess": "컴퓨터에서 Synapse Lab을 열고 이 채팅의 카드에서 저장소 또는 조직을 추가하세요.",
-      "addWorkspace": "컴퓨터에서 Synapse Lab을 열고 이 채팅의 카드에서 다른 워크스페이스를 추가하세요.",
-      "slack": "Slack 채널과 다이렉트 메시지에서 코봇과 채팅하세요.",
-      "google": "코봇이 Gmail, 캘린더, Drive에서 작업하게 하고, 새 메일로 자동화를 시작하세요.",
-      "linear": "코봇을 @멘션하거나 할당해 이슈를 맡기고, Linear 이벤트로 자동화를 시작하세요.",
-      "github": "코봇을 @멘션해 작업을 맡기고, GitHub 이벤트로 자동화를 시작하세요.",
-      "heading": "서비스 연결",
-      "connect": "{{service}} 연결"
+      "connect": "{{service}} 연결",
+      "slackWhy": "Slack에서 {{bot}}에게 메시지를 보냅니다.",
+      "googleWhy": "{{bot}}이(가) 메일, 캘린더, 파일을 사용할 수 있게 합니다.",
+      "linearWhy": "Linear에서 {{bot}}에게 이슈를 맡깁니다.",
+      "githubWhy": "이슈와 풀 리퀘스트에서 {{bot}}을(를) 멘션합니다.",
+      "ghSignedOut": "{{host}}에서 GitHub에 로그인되어 있지 않습니다",
+      "ghRunLogin": "그 컴퓨터에서 gh auth login을 실행하세요.",
+      "copyCommand": "명령 복사",
+      "addAccess": "액세스 추가",
+      "addMore": "{{bot}}에게 {{service}} 액세스 추가",
+      "moreGitHub": "저장소 또는 조직 추가",
+      "moreWorkspaces": "다른 워크스페이스",
+      "connectedCapsule": "{{service}} 연결됨"
     },
     "section": {
       "title": "코봇",
@@ -8726,7 +8747,10 @@
         "does": "흐름, 시안, 디자인 토큰을 정하고 사용성, 접근성과 시각적 일관성을 검수합니다.",
         "reports": "설계와 각 검수를 마친 뒤 요청한 기획 봇에",
         "example1": "빈 결과와 오류 상태를 구분한 목록 시안을 만들었습니다.",
-        "example2": "오류 화면에 다시 시도 버튼이 빠져 수정을 요청했습니다."
+        "example2": "오류 화면에 다시 시도 버튼이 빠져 수정을 요청했습니다.",
+        "soulDo": {
+          "1": "화면을 설계하거나 시안을 만들거나 토큰을 정하거나 화면을 눈으로 검수할 때마다 `sample-design` 스킬을 불러옵니다. 다른 작업에서는 그 참고 파일을 읽지 않습니다."
+        }
       },
       "server-dev": {
         "name": "서버 개발",
@@ -8797,7 +8821,8 @@
           "itemsAdded_one": "{{count}}개 항목 추가됨",
           "itemsDone_one": "{{count}}개 항목 완료됨",
           "itemsUpdated_one": "{{count}}개 항목 업데이트됨",
-          "stateWith": "{{state}} · {{context}}"
+          "stateWith": "{{state}} · {{context}}",
+          "fromChat": "‘{{chat}}’에서"
         },
         "opensInItems": "항목에서 열립니다",
         "marked": "완료로 표시함: {{items}}",
@@ -9271,7 +9296,8 @@
         "product-capability": "Translate PRD intent into a 3-platform Capability Contract locking shared WebView bridge, API, deep-link, and policy constraints.",
         "work-breakdown": "Break foundational specs into [AND]/[IOS]/[MWB] work briefs with dependency ordering and cross-코봇 review synchronization.",
         "server-legacy-systems": "레거시 Java 서버의 안전한 변경: 구버전 JDK·Spring XML, 전자정부프레임워크, Struts/JSP, 외부 WAS, Oracle, Maven/Ant, EUC-KR, 단계적 현대화.",
-        "server-mybatis": "MyBatis/iBatis 매퍼 XML, 동적 SQL 안전, 결과 매핑, 프로시저, 대량 쓰기, 트랜잭션, 버전 호환성."
+        "server-mybatis": "MyBatis/iBatis 매퍼 XML, 동적 SQL 안전, 결과 매핑, 프로시저, 대량 쓰기, 트랜잭션, 버전 호환성.",
+        "sample-design": "화면을 설계·검수할 때 쓰는 기본 디자인 기준: 정확한 토큰 값과 모바일 보완 문서."
       },
       "androidPlanner": "안드로이드 플래너",
       "androidCleanArchitecture": "클린 아키텍처",
@@ -9327,7 +9353,8 @@
       "productCapability": "product-capability",
       "workBreakdown": "work-breakdown",
       "serverLegacySystems": "레거시 시스템",
-      "serverMybatis": "MyBatis·iBatis 패턴"
+      "serverMybatis": "MyBatis·iBatis 패턴",
+      "sampleDesign": "기본 디자인 기준"
     },
     "waits": {
       "cancel": "취소",
@@ -9677,7 +9704,9 @@
         "desktopOnly": "{{host}}의 Synapse Lab에서 로그인하세요.",
         "denied": "액세스가 허용되지 않았습니다.",
         "expired": "로그인이 만료되었습니다. 다시 시도하세요.",
-        "couldNotSignIn": "로그인할 수 없습니다. 다시 시도하세요."
+        "couldNotSignIn": "로그인할 수 없습니다. 다시 시도하세요.",
+        "privateSignInServer": "이 앱의 로그인 서버({{origin}})가 비공개 주소에 있습니다. Synapse Lab은 공개 주소에 있는 앱에 대해 이를 차단합니다.",
+        "noKeyring": "이 컴퓨터에 시스템 키링이 없어 Synapse Lab이 로그인 정보를 저장할 수 없습니다."
       },
       "trust": "신뢰할 수 있는 소프트웨어만 추가하세요.",
       "argument": "인수",
@@ -10807,6 +10836,18 @@
       "placeholder": "이메일",
       "title": "회사 이메일을 입력하세요",
       "unknownCompany": "이 이메일은 회사 로그인이 설정되어 있지 않습니다."
+    }
+  },
+  "github": {
+    "hiddenComment": {
+      "abuse": "악용으로 표시된 {{author}}의 댓글",
+      "duplicate": "중복으로 표시된 {{author}}의 댓글",
+      "lowQuality": "품질이 낮은 것으로 표시된 {{author}}의 댓글",
+      "offTopic": "주제에서 벗어난 것으로 표시된 {{author}}의 댓글",
+      "outdated": "오래된 것으로 표시된 {{author}}의 댓글",
+      "resolved": "해결됨으로 표시된 {{author}}의 댓글",
+      "spam": "스팸으로 표시된 {{author}}의 댓글",
+      "hidden": "{{author}}의 숨겨진 댓글"
     }
   }
 }

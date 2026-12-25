@@ -5,6 +5,7 @@ import {
   parseRoutableExecutionHostId,
   type ExecutionHostId
 } from '../../../shared/execution-host/execution-host'
+import type { RpcMethodName } from '../../../shared/rpc-contract/rpc-params-catalog.generated'
 import { botHostKey } from '../../../shared/bots/bot-host-key'
 import type { RuntimeClientTarget } from '../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
@@ -48,7 +49,7 @@ function targetFor(hostId: ExecutionHostId): RuntimeClientTarget {
     return { kind: 'environment', environmentId: parsed.environmentId }
   }
   // This app serves no SSH route, so an SSH-hosted bot has no host to call yet.
-  throw new Error(`No bot host at ${hostId}`)
+  throw new Error(`No CoBot host at ${hostId}`)
 }
 
 /** The transport to a host that runs bots: this app's own runtime, or a paired server's. */
@@ -69,7 +70,7 @@ export function botTarget(bot: BotOnHost): RuntimeClientTarget {
 /** A runtime call about one bot, on the host that runs it. */
 export function callBotRpc<TResult>(
   bot: BotOnHost,
-  method: string,
+  method: RpcMethodName,
   ...rest: [params?: unknown, options?: Parameters<typeof callRuntimeRpc>[3]]
 ): Promise<TResult> {
   return callRuntimeRpc<TResult>(botTarget(bot), method, ...rest)

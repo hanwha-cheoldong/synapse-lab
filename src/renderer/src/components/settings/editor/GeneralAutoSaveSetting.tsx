@@ -1,4 +1,4 @@
-import { translateSearchKeyword } from '../search/settings-search-keywords'
+import { searchKeywords } from '../search/settings-search-keywords'
 import { GENERAL_SETTING_ANCHORS } from '../general/general-setting-anchors'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { translate } from '@/i18n/i18n'
@@ -10,30 +10,15 @@ export function getAutoSaveSearchEntry(t: Translate = translate) {
   return {
     title: t('settings.general.autoSave.title', 'Auto save'),
     description: t('settings.general.autoSave.description', 'Save edits after a short pause.'),
-    keywords: [
-      ...translateSearchKeyword(
-        'settings.general.search.keywords.auto_save',
-        'auto save',
-        undefined,
-        t
-      ),
-      ...translateSearchKeyword(
-        'auto.components.settings.general.search.86f54575c7',
-        'autosave',
-        undefined,
-        t
-      ),
-      ...translateSearchKeyword(
-        'auto.components.settings.general.search.4469b6fa4e',
-        'save',
-        undefined,
-        t
-      ),
+    keywords: searchKeywords([
+      ['settings.general.search.keywords.auto_save', 'auto save'],
+      ['auto.components.settings.general.search.86f54575c7', 'autosave'],
+      ['auto.components.settings.general.search.4469b6fa4e', 'save'],
       t(
         'auto.components.settings.GeneralEditorSettingsSection.a37865966c',
         'Save files automatically'
       )
-    ]
+    ])
   }
 }
 

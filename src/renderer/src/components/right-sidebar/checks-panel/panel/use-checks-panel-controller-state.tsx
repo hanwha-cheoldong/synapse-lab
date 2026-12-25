@@ -119,9 +119,7 @@ export function useChecksPanelControllerState(target: ChecksPanelHostTarget) {
   const [isCreatingPr, setIsCreatingPr] = useState(false)
   const [createPrError, setCreatePrError] = useState<string | null>(null)
   const [isPublishingBranch, setIsPublishingBranch] = useState(false)
-  const [isSyncingBranch, setIsSyncingBranch] = useState(false)
   const isResolvingConflictsWithAI = false
-  const [isFixingChecksWithAI, setIsFixingChecksWithAI] = useState(false)
   const [agentComposerState, setAgentComposerState] = useState<ChecksAgentComposerState | null>(
     null
   )
@@ -285,11 +283,7 @@ export function useChecksPanelControllerState(target: ChecksPanelHostTarget) {
     setCreatePrError,
     isPublishingBranch,
     setIsPublishingBranch,
-    isSyncingBranch,
-    setIsSyncingBranch,
     isResolvingConflictsWithAI,
-    isFixingChecksWithAI,
-    setIsFixingChecksWithAI,
     agentComposerState,
     setAgentComposerState,
     pendingCommentResolutionRef,

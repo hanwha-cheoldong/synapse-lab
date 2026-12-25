@@ -14,6 +14,11 @@ CI runs everything on every push, and this machine is shared with other agents. 
 - While iterating, run only what you touched: `pnpm test <file> --maxWorkers=2`, `pnpm tc:node|tc:web|tc:cli`, `oxlint`/`oxfmt` on your files. Never run the full suite or tests for code you didn't change. That's CI's job ([details](.github/CONTRIBUTING.md#targeting-local-tests)).
 - If a check fails, fix the cause before re-running. If it fails twice, stop and report.
 - **Never run raw `tsc`** (`tsc`, `npx tsc`, `node_modules/.bin/tsc`, `pnpm exec tsc`). Use `pnpm tc:node|tc:web|tc:cli` (or `node config/scripts/typecheck/project-execution/run-typecheck-projects-in-parallel.mjs --project=...` when avoiding `pnpm`), which runs incremental `bun check`.
+- **Never run raw `vitest`** (`npx vitest`, `node_modules/.bin/vitest`, `node node_modules/vitest/vitest.mjs`, `pnpm exec vitest`): it silently runs on Node. Use `pnpm test <file>` (or `node config/scripts/test-runtime/execution-policy/run-vitest.mjs run --config config/vitest.config.ts <file>` when avoiding `pnpm`), which uses the pinned Bun and the transform cache.
+
+# Architecture
+
+[`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) maps the processes, what each owns, and where new code goes.
 
 # Repo Rules
 
@@ -35,6 +40,7 @@ All UI work — layout, color, typography, spacing, component selection, UX beha
 - Always run tests and agent-launched apps in the background with `ORCA_BACKGROUND_LAUNCH=1`.
 - Never steal monitor focus or reveal test windows: no `show()`, `showInactive()`, `bringToFront()`, `app.focus()`, or OS activation. Use CDP screenshots of hidden renderers.
 - Keep native-focus and visible-window tests paused on the user's desktop; run them on an isolated display or CI.
+- Isolating with a temporary `HOME` (macOS): unpackaged builds switch to a mock keychain by themselves. Keep userData under that `HOME` or a temp dir, never a real profile. Such runs don't count for tests of real keychain behavior ([details](docs/development.md#temporary-home-and-the-macos-keychain)).
 - Rebuild modified launch-policy code before running an app (stale build wrappers are not safe).
 - Use the `$electron` skill and Playwright CDP for rendered Orca UI checks. Do not use computer-use for Orca UI validation.
 - Rendered UI E2E checks need an explicit, reproducible viewport and state.

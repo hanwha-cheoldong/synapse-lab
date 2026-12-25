@@ -253,6 +253,14 @@ export function clearIdleCreatePrIntentNotice(store: WorktreeOperationStore): vo
   }
 }
 
+/** Supersedes the last remote action's error and an idle PR-intent notice; returns the new action's number. */
+export function beginRemoteActionSequence(store: WorktreeOperationStore): number {
+  const sequence = store.getState().remoteActionSequence + 1
+  clearIdleCreatePrIntentNotice(store)
+  store.setState({ remoteActionSequence: sequence, remoteActionError: null })
+  return sequence
+}
+
 /** A landed switch clears errors that belonged to the previous branch. */
 export function clearLandedBranchSwitchError(store: WorktreeOperationStore): void {
   const { commitError, remoteActionError } = store.getState()

@@ -2,7 +2,7 @@
   "expo": {
     "name": "Synapse Lab",
     "slug": "orca-mobile",
-    "version": "0.0.73",
+    "version": "0.0.83",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -30,6 +30,7 @@
       "backgroundColor": "#0A0F1D"
     },
     "ios": {
+      "icon": "../resources/icon-source/icon.icon",
       "deploymentTarget": "16.4",
       "supportsTablet": true,
       "bundleIdentifier": "com.hanwha.synapselab.mobile",
@@ -91,7 +92,7 @@
         "android.permission.USE_FINGERPRINT"
       ],
       "package": "com.hanwha.synapselab.mobile",
-      "versionCode": 42,
+      "versionCode": 47,
       "googleServicesFile": "./google-services.json"
     },
     "plugins": [

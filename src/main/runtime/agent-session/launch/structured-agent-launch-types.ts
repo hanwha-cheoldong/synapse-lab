@@ -10,6 +10,7 @@ import type {
   PrepareNativeChatVisuals
 } from '../../../native-chat/conversation-files/native-chat-visuals-delivery'
 import type { StructuredLaunchRequest } from './structured-agent-account-route'
+import type { SessionEnvResolver } from './structured-session-env-resolver'
 import type { AgentSessionRecordStore } from '../records/agent-session-record-store'
 import type { LinkedSkills } from '../../../native-chat/native-chat-skill-roots'
 import type { StructuredAgentSessionLogger } from '../../../native-chat/agent-session-wire/host/structured-agent-session-logger'
@@ -25,7 +26,7 @@ export type StructuredAgentLaunchSources = {
   /** The base environment with the user's overlay for `agent` laid over it. */
   resolveAgentEnvironment: (agent: string) => Promise<Record<string, string>>
   resolveAgentLaunchEnv?: (agent: string) => Record<string, string>
-  resolveSessionEnv?: (record: AgentSessionRecord) => Promise<Record<string, string>>
+  resolveSessionEnv?: SessionEnvResolver
   /** Selected managed Codex account home for non-Codex chat spawns; null leaves CODEX_HOME untouched. */
   prepareSelectedCodexHomeForChat?: () => Promise<string | null>
   logger?: Pick<StructuredAgentSessionLogger, 'warn'>
@@ -118,6 +119,8 @@ export type StructuredAgentLaunchPart<L> = {
   launch: Omit<L, ComposedLaunchFields> & { release?: () => Promise<void> }
   /** The agent's environment, before the seal names the child. */
   env: Record<string, string>
+  /** See `SessionEnvLaunch`. */
+  configDir?: string
   /** Agent-specific inherited keys to strip; composition adds the shared pane-identity keys. */
   inheritedEnvToDelete: readonly string[]
   /** See `sealStructuredSessionChild`. */
@@ -135,6 +138,8 @@ export type StructuredAgentLaunchPartResolver<L> = (
 export type ComposedStructuredLaunch<L> = Omit<L, ComposedLaunchFields> & {
   cwd: string
   env: Record<string, string>
+  /** See `SessionEnvLaunch`. */
+  configDir?: string
   envToDelete: string[]
   /** See `SealedStructuredSessionChild`; absent from a read, which seals no child. */
   commandEnv?: Record<string, string>

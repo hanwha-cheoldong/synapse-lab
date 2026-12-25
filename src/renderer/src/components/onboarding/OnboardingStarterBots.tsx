@@ -1,7 +1,7 @@
 import { useId, useMemo } from 'react'
 import { AgentLaunchPicker } from '@/components/agent/AgentLaunchPicker'
 import { useAgentLaunchPickerInventory } from '@/components/agent/use-agent-launch-picker-inventory'
-import { BotAvatar } from '@/components/bots/BotAvatar'
+import { BotAvatar } from '@/components/bots/avatars/BotAvatar'
 import { BotTemplateMascot } from '@/components/bots/templates/BotTemplateMascot'
 import {
   isUnusableMobileBot,

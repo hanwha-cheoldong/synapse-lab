@@ -88,19 +88,19 @@ function listing(
   }
 }
 
-describe('bots on a paired machine’s own WSL host', () => {
-  it('lists the host live while its machine relays to it and it serves bots', () => {
+describe('CoBots on a paired machine’s own WSL host', () => {
+  it('lists the host live while its machine relays to it and it serves CoBots', () => {
     expect(listing(view(), statuses([BOTS_MOBILE_RUNTIME_CAPABILITY]))).toEqual({
       state: 'live',
       updateNeeded: false
     })
   })
 
-  it('never reads a stopped or unrelayable host, even one whose last status served bots', () => {
+  it('never reads a stopped or unrelayable host, even one whose last status served CoBots', () => {
     const stale = statuses([BOTS_MOBILE_RUNTIME_CAPABILITY])
     expect(listing(view({ stopped: true }), stale, true).state).toBe('offline')
     expect(listing(view({ relay: 'unavailable' }), stale, true).state).toBe('offline')
-    // Idle-stopped: a bot read would wake it, booting the distro with no one asking (E9).
+    // Idle-stopped: a bot read would wake it, booting the distro with no one asking.
     expect(listing(view({ idle: true }), stale, true).state).toBe('offline')
     expect(listing(view(), statuses([BOTS_MOBILE_RUNTIME_CAPABILITY], false), true).state).toBe(
       'offline'
@@ -136,7 +136,7 @@ describe('bots on a paired machine’s own WSL host', () => {
   })
 })
 
-describe('a WSL host’s kept bots across restarts', () => {
+describe('a WSL host’s kept CoBots across restarts', () => {
   const saved = new Map<string, string>()
   const stops: (() => void)[] = []
 
@@ -298,7 +298,7 @@ describe('a relayed WSL host this client also pairs directly', () => {
     expect(listing(asleep, both, false, [machine, direct]).state).toBe('offline')
   })
 
-  it('never restores a folded host’s kept bots as an offline row of its own', () => {
+  it('never restores a folded host’s kept CoBots as an offline row of its own', () => {
     const both = new Map([
       ...statuses([BOTS_MOBILE_RUNTIME_CAPABILITY]),
       [DIRECT, withIdentity(DIRECT, INSTALLATION)]

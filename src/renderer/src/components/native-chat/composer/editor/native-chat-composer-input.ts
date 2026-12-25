@@ -5,6 +5,9 @@ import {
   type OrchestrationAgentReference
 } from '../../../../../../shared/orchestration/mailbox/orchestration-agent-reference'
 import type { HTMLAttributes, RefObject } from 'react'
+import type { NativeChatPickerItem } from '../../../../../../shared/native-chat/input/composer/native-chat-picker-items'
+import { applyPickerSuggestion } from '../../../../../../shared/native-chat/input/composer/native-chat-picker-triggers'
+import { maskPastedKeys } from '../../paste/pasted-key/pasted-key-tokens'
 import { linkedSelectionText } from '../../paste/native-chat-pasted-links'
 import { toLfPastedText } from '@/lib/clipboard/clipboard-line-endings'
 import type { MarkdownTextEdit } from '../../../../../../shared/native-chat/input/composer/native-chat-markdown-line-edits'
@@ -96,7 +99,7 @@ export function insertNativeChatPastedText(
   }
   // A paste routed from a hidden terminal or a transcript click must leave the caret in the composer.
   input.focus()
-  const pasted = toLfPastedText(text)
+  const pasted = maskPastedKeys(toLfPastedText(text))
   const { selectionStart, selectionEnd } = input
   const linked =
     selectionStart !== null && selectionEnd !== null && selectionStart < selectionEnd
@@ -115,6 +118,25 @@ export function writeNativeChatComposerText(
   input.value = text
   input.setSelectionRange(caret, caret)
   input.focus()
+}
+
+/** The draft past a picked command's name, which running the command must not delete. */
+export function textAfterPickedCommand(
+  input: NativeChatComposerInput | null,
+  command: Extract<NativeChatPickerItem, { kind: 'command' }>
+): string {
+  if (!input) {
+    return ''
+  }
+  const { value } = input
+  // The caret can sit anywhere in the typed name (`/|comp`), which is still only the command.
+  const typed = value.split(/\s/, 1)[0]
+  const name = typed.slice(1).toLowerCase()
+  if ([command.name, ...(command.aliases ?? [])].some((own) => own.toLowerCase().includes(name))) {
+    return value.slice(typed.length)
+  }
+  const completed = applyPickerSuggestion(value, input.selectionStart ?? value.length, command)
+  return completed.draft.slice(completed.caret)
 }
 
 /** What a picked `@` member puts in: its token (a bot's, a room's `@Name`), or an orchestration

@@ -18,7 +18,7 @@ import {
 } from '../../../../../shared/execution-host/execution-host'
 import { ConfirmationDialogProvider } from '../../dismiss/confirmation/confirmation-dialog'
 import { SidebarBotsSection } from '../SidebarBotsSection'
-import { SharedBotPendingPage } from '../SharedBotPendingPage'
+import { SharedBotPendingPage } from './SharedBotPendingPage'
 import { BotChatsTab } from '../BotChatsPanel'
 
 function ownBot(id: string, name: string, mascot: BotMascotId, createdAt: number): Bot {
@@ -42,7 +42,10 @@ function ownBot(id: string, name: string, mascot: BotMascotId, createdAt: number
   }
 }
 
-const OWN = [ownBot('docs', 'Docs CoBot', 'D1', 2_000), ownBot('triage', 'Triage bot', 'K2', 1_000)]
+const OWN = [
+  ownBot('docs', 'Docs CoBot', 'D1', 2_000),
+  ownBot('triage', 'Triage CoBot', 'K2', 1_000)
+]
 
 const REQUEST: SharedBotRequestView = {
   shareId: 'share-release',

@@ -26,10 +26,10 @@ vi.mock(
   () => new Proxy({}, { get: (_, name) => String(name), has: () => true })
 )
 vi.mock('../platform/haptics/haptics', () => ({ triggerError: vi.fn() }))
-vi.mock('../bots/MobileBotAvatar', () => ({ MobileBotAvatar: () => null }))
+vi.mock('../bots/avatars/MobileBotAvatar', () => ({ MobileBotAvatar: () => null }))
 vi.mock('../components/icons/MobileAgentIcon', () => ({ MobileAgentIcon: () => null }))
 vi.mock('./use-session-route-request', () => ({ useSessionRouteRequest: () => null }))
-vi.mock('../bots/use-route-bot', () => ({ useRouteBot: () => mockRouteBot }))
+vi.mock('../bots/panel/use-route-bot', () => ({ useRouteBot: () => mockRouteBot }))
 vi.mock('../worktree/execution-hosts/use-workspace-client', () => ({
   useRouteCapability: () => true
 }))
@@ -111,7 +111,7 @@ const TAPPABLE = undefined
 // What New bot offers there includes agents that would install first; + offers only enabled ones.
 const NEW_BOT_AGENTS = ['claude', 'codex', 'antigravity', 'grok', 'copilot', 'kimi', 'goose']
 
-it("lists only the agents the host's + menu offers, the bot's own first and tappable", async () => {
+it("lists only the agents the host's + menu offers, the CoBot's own first and tappable", async () => {
   expect(
     await sideChatsAfter(
       ok({
@@ -160,7 +160,7 @@ it('lists only the agents an older host can start now when it sends no + menu li
 })
 
 it.each(['check-failed', 'too-old', 'not-installed'])(
-  "keeps the bot's own agent on an older host that says it is %s",
+  "keeps the CoBot's own agent on an older host that says it is %s",
   async (reason) => {
     expect(
       await sideChatsAfter(
@@ -173,7 +173,7 @@ it.each(['check-failed', 'too-old', 'not-installed'])(
   }
 )
 
-it("leaves out the bot's own agent when an older host says it is turned off", async () => {
+it("leaves out the CoBot's own agent when an older host says it is turned off", async () => {
   expect(await sideChatsAfter(ok({ agents: ['codex'], unavailable: { claude: 'off' } }))).toEqual([
     { id: 'codex', disabled: TAPPABLE }
   ])
@@ -184,11 +184,11 @@ const OWN_AGENT_ONLY: [string, RpcResponse][] = [
   ['the read fails', { id: 'rpc-1', ok: false, error: { code: 'internal', message: 'boom' } }]
 ]
 
-it.each(OWN_AGENT_ONLY)("offers only the bot's own agent when %s", async (_, reply) => {
+it.each(OWN_AGENT_ONLY)("offers only the CoBot's own agent when %s", async (_, reply) => {
   expect(await sideChatsAfter(reply)).toEqual([{ id: 'claude', disabled: TAPPABLE }])
 })
 
-it("never shows a list read for another bot's host until that bot's own answer lands", async () => {
+it("never shows a list read for another CoBot's host until that CoBot's own answer lands", async () => {
   const first = createFakeRpcClient()
   const sheet = mountSideChats(first)
   await answer(first, 0, ok({ newChatAgents: [{ agent: 'claude' }, { agent: 'grok' }] }))

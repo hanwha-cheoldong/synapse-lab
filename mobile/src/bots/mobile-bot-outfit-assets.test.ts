@@ -6,7 +6,7 @@ import {
   mobileBotDrawnOutfit,
   OUTFIT_SHEET_COLUMNS,
   OUTFIT_SHEET_ROWS
-} from './mobile-bot-outfit-assets'
+} from './avatars/mobile-bot-outfit-assets'
 
 /** Canvas size from a WebP's extended (VP8X) header. */
 function sheetSize(outfit: string): [number, number] {

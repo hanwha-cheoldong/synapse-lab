@@ -20,13 +20,9 @@ import {
   type StoredAntigravityUsage
 } from './native-account-usage-reading'
 import { sanitizeDriftingAccountIds } from './native-account-drift'
-import {
-  isAccount,
-  isRecord,
-  isVerifiedLogin,
-  sanitizeStoredDisplayName
-} from './native-account-guards'
+import { isAccount, isVerifiedLogin, sanitizeStoredDisplayName } from './native-account-guards'
 import { sanitizeRemovedLoginGrants } from './native-account-removed-logins'
+import { isPlainRecord } from '../../shared/validation/plain-record'
 
 export type { StoredAntigravityUsage }
 
@@ -106,15 +102,15 @@ async function ensureVaultProtection(
   secrets: SecretStore,
   timeoutMs: number
 ): Promise<AsyncSecretProtectionAdapter | null> {
-  if (process.platform === 'darwin' && secrets.asyncProtection) {
-    const available = await withVaultCryptoDeadline(
-      secrets.asyncProtection.isProtectedAsync(),
-      timeoutMs
-    ).catch(() => false)
+  const adapter = process.platform === 'darwin' ? secrets.asyncProtection : undefined
+  if (adapter) {
+    const available = await withVaultCryptoDeadline(adapter.isProtectedAsync(), timeoutMs).catch(
+      () => false
+    )
     if (!available) {
-      throw new Error(PROTECTION_UNAVAILABLE_ERROR)
+      throw new Error(`${PROTECTION_UNAVAILABLE_ERROR} ${adapter.describeRefusal()}`)
     }
-    return secrets.asyncProtection
+    return adapter
   }
   // A gap alone is not a refusal: a headless server seals with a key kept beside its credential
   // directory and always reports that gap, so gating on the gap makes saving impossible there (#50266).
@@ -168,7 +164,7 @@ export function createEncryptedAntigravityAccountStore(
           const value: unknown = JSON.parse(decrypted)
           stage = 'accountValidation'
           if (
-            !isRecord(value) ||
+            !isPlainRecord(value) ||
             !Array.isArray(value.accounts) ||
             !value.accounts.every(isAccount) ||
             (value.selectedAccountId !== null && typeof value.selectedAccountId !== 'string')

@@ -10,7 +10,7 @@ import {
   applyBotPackage,
   type BotPackageApply,
   type BotPackageApplyDeps
-} from './bot-package-apply'
+} from './sharing/bot-package-apply'
 import {
   SYNAPSE_LAB_DEV_AUTOMATIONS_DOC,
   SYNAPSE_LAB_DEV_MEMORY_SEED

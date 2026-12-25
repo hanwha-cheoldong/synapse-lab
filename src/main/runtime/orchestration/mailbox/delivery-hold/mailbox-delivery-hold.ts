@@ -1,4 +1,4 @@
-import { orchestrationCheckRunFlag } from '../formatting/message-formatting'
+import { orchestrationCheckMailboxFlag } from '../formatting/message-formatting'
 import type { OrchestrationCliCommand } from '../../workers/launch/orchestration-cli-command'
 import type { AgentSessionUsageLimitContinue } from '../../../../../shared/agent-session/lifecycle/stopping/agent-session-usage-limit-continue-wire'
 import { TERMINAL_TURN_STOP_HOLD_MS } from '../../../terminal/stop/terminal-turn-stops'
@@ -83,7 +83,7 @@ export type MailboxDeliveryHoldReaders = {
   chatSessionFor: (mailbox: string) => string | null
   readChatAdmit: (sessionId: string) => Promise<ChatMailAdmitFacts | null>
   /** The hold of the terminal a mailbox's pointer is typed into; null when none holds it or none would. */
-  readTerminalHold: (mailbox: string) => MailboxDeliveryHold | null
+  readTerminalHold: (mailbox: string) => Promise<MailboxDeliveryHold | null>
 }
 
 /** The chat pointer's own admission order: no fence or no attachment parks, a refusal parks, and an
@@ -145,13 +145,13 @@ export function describeMailboxDeliveryHold(
     case 'blocked':
       return `Queued. ${recipient} is blocked (${hold.reason}); delivery is held until that clears.`
     case 'busy-program':
-      return `Queued. ${recipient}'s terminal is running a program Orca does not type into; delivery waits until the agent is back at its prompt.`
+      return `Queued. ${recipient}'s terminal is running a program Synapse Lab does not type into; delivery waits until the agent is back at its prompt.`
     case 'overlay':
       return `Queued. ${recipient}'s screen shows something that refuses typed input; delivery waits until it closes.`
     case 'unsettled':
       return `Queued. ${recipient} has not settled at its prompt (an open request or question, or output still arriving); delivery waits until it does.`
     case 'unverified':
-      return `Queued. Orca can't notify the agent in ${hold.terminal} right now with the evidence it has. The agent in ${hold.terminal} can read it by running \`${receiverCli} orchestration check${orchestrationCheckRunFlag(recipient)} --terminal ${hold.terminal}\` in its own terminal; don't run this yourself or type into its terminal. Orca will notify it once it can verify the agent accepts input; if it needs the message sooner, tell the user.`
+      return `Queued. Synapse Lab can't notify the agent in ${hold.terminal} right now with the evidence it has. The agent in ${hold.terminal} can read it by running \`${receiverCli} orchestration check${orchestrationCheckMailboxFlag(recipient)} --terminal ${hold.terminal}\` in its own terminal; don't run this yourself or type into its terminal. Synapse Lab will notify it once it can verify the agent accepts input; if it needs the message sooner, tell the user.`
     case 'unreachable':
       return `Queued for ${hold.terminal}, but it can't be read in that terminal: it only reads its Task's mail. Message its coordinator instead.`
     case 'not-read':

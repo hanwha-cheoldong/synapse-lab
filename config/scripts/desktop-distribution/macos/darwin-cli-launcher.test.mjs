@@ -13,9 +13,9 @@ function runLauncherWithoutWrites(minimumSystemVersion) {
   onTestFinished(() => rmSync(home, { recursive: true, force: true }))
   const contents = join(home, 'Orca.app', 'Contents')
   const launcher = join(contents, 'Resources', 'bin', 'orca')
-  const electron = join(contents, 'MacOS', 'Orca')
-  const agentsContents = join(contents, 'Helpers', 'Orca Agents.app', 'Contents')
-  const agents = join(agentsContents, 'MacOS', 'Orca Agents')
+  const electron = join(contents, 'MacOS', 'Synapse Lab')
+  const agentsContents = join(contents, 'Helpers', 'Synapse Lab Agents.app', 'Contents')
+  const agents = join(agentsContents, 'MacOS', 'Synapse Lab Agents')
   for (const file of [launcher, electron, agents]) {
     mkdirSync(dirname(file), { recursive: true })
   }

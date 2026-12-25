@@ -166,14 +166,14 @@ vi.mock('../../agents/presentation/AgentStateDot', () => ({
   }
 }))
 
-vi.mock('../../bots/MobileBotAvatar', () => ({
+vi.mock('../../bots/avatars/MobileBotAvatar', () => ({
   MobileBotAvatar: () => {
     counts.avatarRenders += 1
     return createElement('bot-avatar', null)
   }
 }))
 
-vi.mock('../../bots/MobileBotFaceStack', () => ({
+vi.mock('../../bots/avatars/MobileBotFaceStack', () => ({
   MobileBotFaceStack: () => {
     counts.avatarRenders += 1
     return createElement('bot-face-stack', null)
@@ -227,8 +227,8 @@ import { DEFAULT_BOT_SIDEBAR_VIEW } from '../../../../src/shared/bots/bot-sideba
 import type { ConnectorAccessRequest } from '../../../../src/shared/connector-bot-access-contract'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../src/shared/execution-host/execution-host'
 import type { RuntimeWorktreeAgentRow } from '../../../../src/shared/worktree/catalog/runtime-worktree-contracts'
-import { botHomeWorktreeId, hostBotsKey } from '../../bots/host-bots-read'
-import { phoneBotSchema, type PhoneBot } from '../../bots/host-bots-operations'
+import { botHomeWorktreeId, hostBotsKey } from '../../bots/core/host-bots-read'
+import { phoneBotSchema, type PhoneBot } from '../../bots/core/host-bots-operations'
 import { HOST_LIST_TARGET, NO_HOST_LIST_INPUT } from '../../host-screen/catalog/host-list-queries'
 import type { Translate } from '../../i18n/mobile-i18n'
 import { hostObserverOptions } from '../../query/host-query'
@@ -249,7 +249,7 @@ function makeBot(index: number): PhoneBot {
   const id = `bot-${String(index).padStart(3, '0')}`
   return phoneBotSchema.parse({
     id,
-    name: `Bot ${String(index).padStart(3, '0')}`,
+    name: `CoBot ${String(index).padStart(3, '0')}`,
     folder: id,
     folderWorkspaceId: `fw-${id}`,
     chatSessionId: `chat-${id}`,
@@ -388,7 +388,7 @@ afterEach(() => {
 })
 
 describe('MobileHomeBotStrip virtualization and 30 s clock perf contract', () => {
-  it('mounts a bounded horizontal FlatList window for 200 bots and re-renders 0 tiles on 30 s ticks', () => {
+  it('mounts a bounded horizontal FlatList window for 200 CoBots and re-renders 0 tiles on 30 s ticks', () => {
     const bots = Array.from({ length: 200 }, (_, index) => makeBot(index))
     // Bot 0 finished just now (age rolls every minute); others finished hours ago.
     const agents = bots.map((bot, index) =>
@@ -408,7 +408,7 @@ describe('MobileHomeBotStrip virtualization and 30 s clock perf contract', () =>
       ],
       formerSessionIds: [],
       replyMode: { kind: 'all' },
-      latest: { authorName: 'Bot 000', text: 'Ready', at: BASE_NOW - 30_000 }
+      latest: { authorName: 'CoBot 000', text: 'Ready', at: BASE_NOW - 30_000 }
     }
     const opened: HomeBotRow[] = []
     const onOpen = (row: HomeBotRow) => opened.push(row)

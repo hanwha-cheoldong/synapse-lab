@@ -16,7 +16,12 @@ export type StructuredChatNamingDeps = {
         AgentSessionRecordStore,
         'getRecord' | 'compareAndSetConversationName' | 'setUserConversationName'
       > &
-        Partial<Pick<AgentSessionRecordStore, 'listRecords'>>)
+        Partial<Pick<AgentSessionRecordStore, 'listRecords'>> & {
+          updateRecord?: (
+            sessionId: string,
+            command: { kind: 'provider-title'; title: null; provider: string; now: number }
+          ) => Promise<unknown>
+        })
     | null
   getSettings: () => Pick<
     GlobalSettings,
@@ -29,6 +34,8 @@ export type StructuredChatNamingDeps = {
   workerTaskTitle: (record: AgentSessionRecord) => { title: string } | null
   isWorkerChat?: (record: AgentSessionRecord) => boolean
   isBotHomeChat?: (record: AgentSessionRecord) => boolean
+  /** A Home name Orca gave in this chat's bot home, which a replaced Home's provider still reports. */
+  isBotHomeName?: (record: AgentSessionRecord, name: string) => boolean
   generate: (
     record: AgentSessionRecord,
     firstPrompt: string,

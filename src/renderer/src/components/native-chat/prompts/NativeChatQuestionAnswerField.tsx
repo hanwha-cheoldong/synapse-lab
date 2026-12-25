@@ -1,6 +1,8 @@
+import { NativeChatPastedKeyChoices } from '../paste/pasted-key/NativeChatPastedKeyChoices'
+import { pastedKeyFieldHandlers } from '../paste/pasted-key/pasted-key-field'
 import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
-import { useId, type RefObject } from 'react'
-import { Check, Pencil } from 'lucide-react'
+import { useId, type RefObject, useRef } from 'react'
+import { Pencil } from 'lucide-react'
 import { cn } from '@/lib/class-names'
 import { NativeChatQuestionAttachButton } from './NativeChatQuestionAttachments'
 import type { NativeChatQuestionAttachments } from './use-native-chat-question-attachments'
@@ -11,11 +13,12 @@ import { NativeChatComposerNotices } from '../composer/controls/NativeChatCompos
 
 const LINE_BREAKS = /[\r\n\u2028\u2029]/g
 
-/** The typed answer, filled like the option tiles; focus never changes its height, so the card holds still. */
+/** The typed answer row; pencil shares the radio column, and single-question cards place Skip/Submit at its right end. */
 export function NativeChatQuestionAnswerField({
   step,
   multiline,
   compact,
+  inline = false,
   value,
   chosen,
   disabled,
@@ -33,8 +36,10 @@ export function NativeChatQuestionAnswerField({
   multiline: boolean
   /** No options above: no marker, and the text sits on the card's question edge. */
   compact: boolean
+  /** Single-question compact layout: sits in the pinned footer beside Skip/Submit. */
+  inline?: boolean
   value: string
-  /** The typed text is the chosen answer: the marker turns into the picked check. */
+  /** The typed text is the chosen answer. */
   chosen: boolean
   disabled: boolean
   /** The card has no options, so opening it focuses this field. */
@@ -49,6 +54,7 @@ export function NativeChatQuestionAnswerField({
   onAttachStart?: () => void
 }): React.JSX.Element {
   const scopeKey = `${useId()}:${step}`
+  const rowRef = useRef<HTMLDivElement>(null)
   const notice = useNativeChatHiddenCharactersNotice(scopeKey, value)
   // Pasted or dropped text loses hidden characters as the composer's does; Enter submits, so a
   // one-line field turns line breaks into spaces. Edits in place so a mid-draft paste keeps the caret.
@@ -64,31 +70,22 @@ export function NativeChatQuestionAnswerField({
     }
     onChange(next)
   }
+  const pinnedCap = inline ? 'max-h-36 overflow-y-auto scrollbar-sleek' : 'overflow-y-hidden'
   return (
     <>
       <div
+        ref={rowRef}
         className={cn(
-          // Sized like an option row; under the options, mt-0.5 plus their pb-1 matches their 6px gap.
-          // The ring is inset: the card body's fade mask clips anything drawn outside it.
-          'mt-2 flex shrink-0 gap-2.5 rounded-[10px] bg-foreground/5 py-2.5 -outline-offset-[1.5px] [.native-chat-question-card-options+&]:mt-0.5 outline-foreground/45 has-[textarea:focus-visible]:outline-[1.5px] has-[textarea:focus-visible]:outline-solid',
-          compact ? 'mx-1.5 px-2' : 'mx-3.5 px-3',
-          multiline ? 'items-start' : 'items-center'
+          'flex items-start gap-2.5 rounded-lg px-2 transition-colors hover:bg-foreground/5 has-[textarea:focus-visible]:ring-2 has-[textarea:focus-visible]:ring-ring has-[textarea:focus-visible]:ring-inset',
+          inline ? 'min-w-32 flex-1 py-1.5' : 'mx-2 mt-0.5 shrink-0 py-1.75'
         )}
       >
         {compact ? null : (
-          <span
-            aria-hidden
-            className={cn(
-              'flex size-5.5 shrink-0 items-center justify-center rounded-md',
-              chosen ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'
-            )}
-          >
-            {chosen ? (
-              <Check className="size-3.5" strokeWidth={3} />
-            ) : (
-              <Pencil className="size-3.5" />
-            )}
-          </span>
+          <Pencil
+            aria-hidden="true"
+            data-native-chat-question-pencil
+            className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+          />
         )}
         {/* Deliver free text verbatim as a tool result; composer slash commands and autocomplete do not apply. */}
         {multiline ? (
@@ -102,9 +99,13 @@ export function NativeChatQuestionAnswerField({
             value={value}
             onChange={(e) => take(e.target, false)}
             onClick={onPointerChoose}
+            {...pastedKeyFieldHandlers}
             onPaste={attach?.paste}
             placeholder={placeholder}
-            className="scrollbar-sleek max-h-[12lh] min-h-16 min-w-0 flex-1 resize-none overflow-y-auto bg-transparent [field-sizing:content] text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-default disabled:opacity-50"
+            className={cn(
+              'min-h-16 min-w-0 flex-1 resize-none bg-transparent [field-sizing:content] text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-default disabled:opacity-50',
+              pinnedCap
+            )}
           />
         ) : (
           <ImeTextarea
@@ -119,6 +120,7 @@ export function NativeChatQuestionAnswerField({
             onChange={(e) => take(e.target, true)}
             // Select typed text on click; tabbing toward Submit must not replace a picked option.
             onClick={onPointerChoose}
+            {...pastedKeyFieldHandlers}
             onPaste={attach?.paste}
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
@@ -131,7 +133,8 @@ export function NativeChatQuestionAnswerField({
             }}
             placeholder={placeholder}
             className={cn(
-              'scrollbar-sleek max-h-[6lh] min-h-[1lh] min-w-0 flex-1 resize-none overflow-y-auto bg-transparent text-sm outline-none [field-sizing:content] placeholder:text-muted-foreground disabled:cursor-default disabled:opacity-50',
+              'min-h-[1lh] min-w-0 flex-1 resize-none bg-transparent text-sm outline-none [field-sizing:content] placeholder:text-muted-foreground disabled:cursor-default disabled:opacity-50',
+              pinnedCap,
               chosen || !value ? 'text-foreground' : 'text-muted-foreground'
             )}
           />
@@ -146,9 +149,14 @@ export function NativeChatQuestionAnswerField({
           />
         ) : null}
       </div>
+      <NativeChatPastedKeyChoices
+        text={value}
+        getField={() => rowRef.current?.querySelector('textarea')}
+        className={cn('mt-2', compact ? 'mx-1.5' : 'mx-3.5')}
+      />
       <NativeChatComposerNotices
         notices={notice ? [notice] : []}
-        className={cn('mt-2', compact ? 'mx-1.5' : 'mx-3.5')}
+        className={cn('mt-2', inline ? 'order-last mx-2 basis-full' : 'mx-4')}
       />
     </>
   )

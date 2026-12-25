@@ -1,6 +1,6 @@
 import { randomMascotAvatar } from '../../../src/shared/bot-avatar'
 import { mobileBotAvatarSource } from './host-bot-row-facts'
-import { NewBotPicture } from './MobileNewBotPickers'
+import { NewBotPicture } from './create/MobileNewBotPickers'
 
 /** The new CoBot's picture; shuffling draws another mascot the chosen computer can show. */
 export function NewBotShufflePicture(props: {
