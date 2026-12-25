@@ -35990,6 +35990,9 @@
     "chatAgentSwitch": {
       "thisChatOnly": "Solo este chat",
       "defaultStays": "El agente predeterminado de {{name}} sigue siendo {{agent}}. Cámbialo en el Home Chat para modificarlo."
+    },
+    "soul": {
+      "readOnlyStart": "No cambio nada (comentarios, etiquetas, pull requests ni publicaciones en ningún sitio que no sea este) hasta que mi propietario me lo permita. Al principio solo leo e informo."
     }
   },
   "plugins": {

@@ -35229,6 +35229,9 @@
     "chatAgentSwitch": {
       "thisChatOnly": "Nur dieser Chat",
       "defaultStays": "Der Standard von {{name}} bleibt {{agent}}. Wechsle im Home-Chat, um ihn zu ändern."
+    },
+    "soul": {
+      "readOnlyStart": "Ich ändere nichts (Kommentare, Labels, Pull Requests, Beiträge irgendwo außer hier), bevor mein Besitzer es erlaubt. Anfangs lese und berichte ich nur."
     }
   },
   "plugins": {

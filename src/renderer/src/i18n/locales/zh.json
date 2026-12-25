@@ -35478,6 +35478,9 @@
     "chatAgentSwitch": {
       "thisChatOnly": "仅限此聊天",
       "defaultStays": "{{name}} 的默认智能体仍为 {{agent}}。如需更改，请在主聊天中切换。"
+    },
+    "soul": {
+      "readOnlyStart": "在所有者允许之前，我不更改任何内容（评论、标签、拉取请求，以及此处以外任何地方的发帖）。起初我只阅读和汇报。"
     }
   },
   "speechModelUpdate": {
