@@ -15,10 +15,7 @@ export function SlackQuestionCardsExperimentalSetting({
   hostAvailable: boolean
 }): React.JSX.Element {
   const t = useTranslate()
-  const title = t(
-    'settings.experimental.slackQuestionCards.title',
-    'Slack question cards for Bots'
-  )
+  const title = t('settings.experimental.slackQuestionCards.title', 'Slack question cards for Bots')
   const description = t(
     'settings.experimental.slackQuestionCards.description',
     'Bots ask in Slack with a card when an item needs your answer.'
