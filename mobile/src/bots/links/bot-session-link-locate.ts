@@ -143,7 +143,7 @@ function locateOnComputers(
               signal: stageSignal,
               beforeSend: () => {
                 if (!current() || stageSignal.aborted) {
-                  throw new Error('CoBot link lookup cancelled')
+                  throw new Error('Bot link lookup cancelled')
                 }
               }
             }

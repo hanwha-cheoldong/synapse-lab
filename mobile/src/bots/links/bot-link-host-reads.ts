@@ -62,7 +62,7 @@ export async function readBotLinkComputerAnswers(
           budgetSpansConnect: true,
           beforeSend: () => {
             if (signal.aborted || hostConnectionEpoch(client) !== epoch) {
-              throw new Error('CoBot link discovery superseded')
+              throw new Error('Bot link discovery superseded')
             }
           }
         }

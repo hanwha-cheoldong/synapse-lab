@@ -12,7 +12,7 @@ export async function readWhileBotLinkConnected<T>(
   const disconnected = new Promise<never>((_resolve, reject) => {
     const fail = () => {
       abort.abort()
-      reject(new Error('CoBot link host is unreachable'))
+      reject(new Error('Bot link host is unreachable'))
     }
     release = client.onStateChange((state) => {
       if (state !== 'connected') {
@@ -33,7 +33,7 @@ export async function readWhileBotLinkConnected<T>(
   try {
     return await Promise.race([
       abort.signal.aborted
-        ? Promise.reject(new Error('CoBot link read cancelled'))
+        ? Promise.reject(new Error('Bot link read cancelled'))
         : read(abort.signal),
       disconnected
     ])

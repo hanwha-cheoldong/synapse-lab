@@ -342,9 +342,6 @@
           "name": "Name",
           "size": "Size"
         },
-        "ArtifactPublishButton": {
-          "accountTitle": "Synapse Lab account"
-        },
         "ArtifactsPage": {
           "deleteBatchStopped_one": "Could not delete “{{name}}”. {{count}} more was not deleted.",
           "deleteBatchStopped_other": "Could not delete “{{name}}”. {{count}} more were not deleted.",
@@ -883,7 +880,6 @@
       },
       "onboarding": {
         "AgentStep": {
-          "agentNotOnPath": "<agent>{{agent}}</agent> isn't on your PATH yet. Synapse Lab will set it as your default and you can install it any time.",
           "showMoreAgents": "Show {{value0}} more agents →",
           "showMoreAgents_one": "Show {{count}} more agent →",
           "showMoreAgents_other": "Show {{count}} more agents →"
@@ -1296,9 +1292,6 @@
         "AgentsPane": {
           "codexSessionSourceTooltip": "While history is shared across accounts, Synapse Lab copies this Codex home's conversations into ~/.codex so /resume lists them. Turns added in this folder after a conversation is copied don't reach the copy."
         },
-        "AppearancePane": {
-          "b707773a0d": "Close the window to keep Synapse Lab running in the tray. On Linux without a detected tray, Synapse Lab minimizes."
-        },
         "BrowserLinkRoutingModifierSetting": {
           "descriptionOrca": "Use {{chord}}+click to open a link in Synapse Lab instead of your system browser.",
           "titleOrca": "Hold Shift to open in Synapse Lab"
@@ -1345,10 +1338,6 @@
           "nativeChat": {
             "resumeCopy": "Continue interrupted chats when Synapse Lab restarts. After this computer reboots, also reopen supported terminal agents and ask those that were working to continue."
           }
-        },
-        "GeneralEditorSettingsSection": {
-          "1bec6d8318": "How long Synapse Lab waits after your last edit before saving automatically.",
-          "8112cd6dcf": "How long Synapse Lab waits after your last edit before saving automatically. First launch defaults to"
         },
         "GeneralRemoteServerUpdates": {
           "description": "Check and update paired Synapse Lab servers from this client.",
@@ -1440,9 +1429,6 @@
         },
         "PluginDetailPage": {
           "bundled": "Bundled with Synapse Lab",
-          "invalidTitle": "Synapse Lab can’t load this plugin",
-          "needsOrcaBody": "You have Synapse Lab {{value0}}.",
-          "needsOrcaTitle": "Needs Synapse Lab {{value0}} or later",
           "requiresValue": "Synapse Lab {{value0}} or later"
         },
         "PluginDetailSections": {
@@ -1608,8 +1594,7 @@
           "accessLinkHelp": "Paste this into Add server on the other Synapse Lab.",
           "f7cafdc9f3": "Browser link unavailable in this build. The pairing URL still works for Synapse Lab clients.",
           "f8500e134a": "Share this Synapse Lab server",
-          "localLinkHelp": "This link only works in a browser or Synapse Lab client running on this computer.",
-          "localOnlyHelp": "A browser or Synapse Lab client on this computer"
+          "localLinkHelp": "This link only works in a browser or Synapse Lab client running on this computer."
         },
         "RuntimeRepairDialog": {
           "descriptionShareComputer": "{{name}} no longer accepts this computer. On {{name}}, open Settings → Remote Synapse Lab Servers → Share this computer, create a link for another Synapse Lab, then paste it here."
@@ -1843,7 +1828,6 @@
           "languageIncomplete": "{{value0}}% translated, too incomplete to use as Synapse Lab’s language"
         },
         "pluginError": {
-          "incompatible": "This plugin requires a different Synapse Lab version.",
           "installGitMoved": "The repository changed after Synapse Lab checked it. Try again.",
           "installLimit": "The plugin exceeds Synapse Lab's install size or file-count limits.",
           "installedManifestUnloadable": "This version can't load in this Synapse Lab. Update or reinstall it."
@@ -3576,14 +3560,9 @@
       "showMoreWorkers_other": "Show {{count}} more workers"
     },
     "cloudSignIn": {
-      "accessRequests": "Access requests need Synapse Lab sign-in.",
       "automationPaused": "Paused while signed out of Synapse Lab",
       "automationScheduledOnly": "Runs on its schedule only: its events are paused while signed out of Synapse Lab",
-      "botOff": "Signed out of Synapse Lab · Slack, events, sharing off",
-      "github": "GitHub connects through Orca Cloud. Sign in to Synapse Lab to continue.",
-      "linear": "Linear connects through Orca Cloud. Sign in to Synapse Lab to continue.",
-      "signedIn": "Signed in to Synapse Lab",
-      "slack": "Slack connects through Orca Cloud. Sign in to Synapse Lab to continue."
+      "signedIn": "Signed in to Synapse Lab"
     },
     "composio": {
       "byHand": {
@@ -3594,15 +3573,9 @@
       },
       "signInsUnreadNote": "Synapse Lab couldn’t ask Composio which apps {{bot}} uses."
     },
-    "connectorBrowser": {
-      "localOrcaSignIn": "{{service}} sign-in in Synapse Lab on this computer.",
-      "pairedOrcaBrowser": "Synapse Lab browser on {{host}}",
-      "pairedOrcaSignIn": "{{service}} sign-in in Synapse Lab for {{host}}."
-    },
     "connectors": {
       "needYou_one": "{{count}} needs you",
-      "needYou_other": "{{count}} need you",
-      "signInChanged": "This computer’s Synapse Lab sign-in changed. Sign in again to reconnect."
+      "needYou_other": "{{count}} need you"
     },
     "deepLink": {
       "itemNotOwner": "This work is tracked in its owner's Synapse Lab. Only the agent's owner can open it."
@@ -3826,15 +3799,6 @@
         "accountChangedHere": "This computer’s Synapse Lab sign-in changed. Start again.",
         "notRouted": "{{service}}’s page has to open in Synapse Lab’s browser for {{host}}. Reconnect {{host}}, then start again."
       },
-      "notice": {
-        "cantSaveNext": "Unlock or set up a keychain on {{host}} and restart Synapse Lab there, then sign it in here.",
-        "lapsed": "{{host}}’s Synapse Lab sign-in for {{email}} changed.",
-        "lapsedNoEmail": "{{host}}’s Synapse Lab sign-in changed.",
-        "linksBelongElsewhere": "{{name}}’s connectors belong to another Synapse Lab account.",
-        "signedOut": "{{host}} is signed out of Synapse Lab.",
-        "signedOutFirst": "{{host}} is signed out of Synapse Lab, so {{name}} can’t use Slack, Linear or GitHub yet.",
-        "updateNeeded": "Update Synapse Lab on {{host}} to set up {{name}}’s connectors from here."
-      },
       "signIn": {
         "unconfigured": "Synapse Lab on {{host}} was built without Orca Cloud sign-in. Install Synapse Lab’s release build there to sign it in.",
         "unread": "Couldn’t read {{host}}’s Synapse Lab sign-in.",
@@ -3915,7 +3879,6 @@
         "automations_other": "{{count}} automations",
         "needsApps_one": "Needs {{count}} app",
         "needsApps_other": "Needs {{count}} apps",
-        "olderHost": "{{host}} needs an Synapse Lab update to add skills and schedules",
         "schedules_one": "{{count}} schedule",
         "schedules_other": "{{count}} schedules",
         "skillsKept_one": "{{kept}}/{{count}} skill",
@@ -3995,7 +3958,6 @@
     "share": {
       "error": {
         "avatarRefused": "Synapse Lab Cloud refused the CoBot's picture. Pick another picture, then try again.",
-        "newerSchema": "Update Synapse Lab to open this shared bot.",
         "unavailable": "Synapse Lab Cloud doesn't accept CoBot shares yet."
       },
       "openFailed": "Synapse Lab could not open this file.",
@@ -4445,7 +4407,6 @@
           "title": "Trust this folder?",
           "trust": "Trust folder"
         },
-        "needsNewerOrca": "This request needs a newer version of Synapse Lab.",
         "no": "No",
         "plan": {
           "approve": "Approve plan",
@@ -5459,12 +5420,6 @@
       }
     },
     "terminalPane": {
-      "TerminalContextMenu": {
-        "copyOrcaSessionId": "Copy Synapse Lab Session ID",
-        "orcaSessionIdCopied": "Synapse Lab session ID copied",
-        "orcaSessionIdCopyFailed": "Unable to copy Synapse Lab session ID",
-        "orcaSessionIdTooltip": "Synapse Lab's ID for this agent, separate from the agent CLI's own session ID. Agents use it to refer to each other through Synapse Lab."
-      },
       "hostFile": {
         "updateHostForOutsideFiles": "Update Synapse Lab on {{value0}} to open files outside its workspaces"
       }
@@ -7111,9 +7066,6 @@
     "compact": {
       "linkedAndScannedCount_one": "{{size}} in linked worktrees · {{count}} workspace",
       "linkedAndScannedCount_other": "{{size}} in linked worktrees · {{count}} workspaces"
-    },
-    "delete": {
-      "unmanaged": "This workspace is no longer managed by Synapse Lab."
     }
   },
   "worktree": {
