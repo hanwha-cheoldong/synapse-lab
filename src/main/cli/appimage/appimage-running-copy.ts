@@ -91,7 +91,7 @@ async function register(root: string, extraction?: Promise<boolean>): Promise<st
       return undefined
     }
     const lease = await leaseAppImageGenerationForCurrentProcess({
-      execPath: join(dir, 'orca-ide')
+      execPath: join(dir, 'synapse-lab')
     })
     return lease ? dir : undefined
   })

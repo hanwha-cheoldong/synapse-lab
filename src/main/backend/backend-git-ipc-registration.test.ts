@@ -100,7 +100,7 @@ afterEach(() => {
 it('runs status, diff, stage, commit, and path refusal through real ports with identical results and errors to default mode', async () => {
   const fixture = await createRealPortGitBackend('backend-git-crud-')
   try {
-    expect(BACKEND_GIT_IPC_INVOKE_CHANNELS).toHaveLength(51)
+    expect(BACKEND_GIT_IPC_INVOKE_CHANNELS).toHaveLength(52)
     expect(fixture.registered).toEqual(new Set(BACKEND_FILESYSTEM_IPC_INVOKE_CHANNELS))
 
     const repoPath = join(fixture.dir, 'repo')
