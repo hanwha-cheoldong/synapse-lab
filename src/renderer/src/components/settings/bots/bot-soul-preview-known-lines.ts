@@ -296,5 +296,9 @@ export const KNOWN_LINES: ReadonlyMap<string, { key: string; fallback: string }>
   entry(
     'bots.templates.product-planning.soulDo.8',
     'Every handoff to a dev bot must state in its spec: "When the PR is merged or closed, report the result to the planning bot with `orca orchestration reply --id <msg>` or `orca orchestration send --type handoff`; this report is required, and also report if the work is blocked or dropped." Nothing wakes me about a PR on GitHub: when my owner asks about a PR, check it with `gh` (`gh pr view`, `gh pr checks`) instead of waiting for an event. When delegating to a dev bot, write my own id address (`bot:<id>`) in the delegation body so it can contact me.'
+  ),
+  entry(
+    'bots.templates.server-dev.soulDo.6',
+    'When the client is a Korean financial or public institution, or the work is a contracted SI/SM project, load `server-korea-si` before opening any client source, and follow its source-permission and data rules; where it is stricter than another rule here, it wins.'
   )
 ])

@@ -35103,10 +35103,12 @@
         "workspace-hygiene": "Cómo saber si un espacio de trabajo está terminado o abandonado y qué comprobar antes de eliminarlo.",
         "server-legacy-systems": "Cambios seguros en servidores Java heredados: JDK/Spring XML antiguos, eGovFrame, Struts/JSP, WAS externo, Oracle, Maven/Ant, EUC-KR y modernización por fases.",
         "server-mybatis": "XML de mappers MyBatis/iBatis, seguridad del SQL dinámico, mapeo de resultados, procedimientos, escrituras por lotes, transacciones y compatibilidad de versiones.",
+        "server-korea-si": "Reglas para proyectos SI/SM en Corea: permiso sobre el código del cliente, datos, redes cerradas, entregables de auditoría, normativa financiera y pública, eGovFrame, JEUS, Tibero, Nexacro.",
         "sample-design": "Base de diseño predeterminada con tokens exactos y un suplemento móvil, para diseñar y revisar pantallas."
       },
       "serverLegacySystems": "sistemas heredados",
       "serverMybatis": "patrones MyBatis e iBatis",
+      "serverKoreaSi": "reglas SI de Corea",
       "sampleDesign": "Base de diseño predeterminada"
     },
     "google": {

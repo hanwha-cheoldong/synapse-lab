@@ -8699,10 +8699,12 @@
         "workspace-hygiene": "如何判斷工作區已完成或已擱置，以及移除前要確認什麼。",
         "server-legacy-systems": "安全修改舊版 Java 伺服器：舊版 JDK/Spring XML、eGovFrame、Struts/JSP、外部 WAS、Oracle、Maven/Ant、EUC-KR 以及分階段現代化。",
         "server-mybatis": "MyBatis/iBatis 對應 XML、動態 SQL 安全、結果對應、預存程序、批次寫入、交易與版本相容性。",
+        "server-korea-si": "韓國 SI/SM 專案規範：客戶原始碼處理許可、資料、封閉網路、監理交付物、金融與公部門法規、eGovFrame、JEUS、Tibero、Nexacro。",
         "sample-design": "用於設計與審查畫面的預設設計基準：精確的設計權杖值和行動版補充文件。"
       },
       "serverLegacySystems": "舊版系統",
       "serverMybatis": "MyBatis 與 iBatis 模式",
+      "serverKoreaSi": "韓國 SI 規範",
       "sampleDesign": "基礎設計基準"
     },
     "waits": {

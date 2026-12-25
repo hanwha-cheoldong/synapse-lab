@@ -9691,10 +9691,12 @@
         "workspace-hygiene": "Comment reconnaître un espace de travail terminé ou abandonné et quoi vérifier avant de le supprimer.",
         "server-legacy-systems": "Modifications sûres des serveurs Java existants : anciens JDK/Spring XML, eGovFrame, Struts/JSP, WAS externe, Oracle, Maven/Ant, EUC-KR et modernisation par étapes.",
         "server-mybatis": "XML des mappers MyBatis/iBatis, sécurité du SQL dynamique, mappage des résultats, procédures, écritures par lots, transactions et compatibilité des versions.",
+        "server-korea-si": "Règles des projets SI/SM coréens : autorisation sur le code source client, données, réseaux fermés, livrables d’audit, réglementations financières et publiques, eGovFrame, JEUS, Tibero, Nexacro.",
         "sample-design": "Base de design par défaut avec des tokens précis et un supplément mobile, pour concevoir et relire des écrans."
       },
       "serverLegacySystems": "systèmes existants",
       "serverMybatis": "modèles MyBatis et iBatis",
+      "serverKoreaSi": "règles SI coréennes",
       "sampleDesign": "Base de design par défaut"
     },
     "host": {

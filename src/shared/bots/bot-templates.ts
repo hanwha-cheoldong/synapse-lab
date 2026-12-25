@@ -84,6 +84,7 @@ export const BOT_TEMPLATE_SKILLS = [
   'server-spring-patterns',
   'server-db-jpa',
   'server-mybatis',
+  'server-korea-si',
   'server-tdd-testing',
   'server-code-review-security',
   'server-build-resolver',
