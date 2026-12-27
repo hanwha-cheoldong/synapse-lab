@@ -34533,10 +34533,12 @@
         "workspace-hygiene": "作業の完了や放置を見分ける基準と、ワークスペースを削除する前の確認事項です。",
         "server-legacy-systems": "レガシー Java サーバーの安全な変更：旧版 JDK/Spring XML、eGovFrame、Struts/JSP、外部 WAS、Oracle、Maven/Ant、EUC-KR、段階的な近代化。",
         "server-mybatis": "MyBatis/iBatis のマッパー XML、動的 SQL の安全性、結果マッピング、プロシージャ、一括書き込み、トランザクション、バージョン互換性。",
+        "server-korea-si": "韓国のSI/SM案件の基準: 顧客ソースの処理許可、データ、閉域網、監理成果物、金融・公共の規定、eGovFrame、JEUS、Tibero、Nexacro。",
         "sample-design": "画面の設計とレビューに使う基本デザイン基準：正確なトークン値とモバイル補足資料。"
       },
       "serverLegacySystems": "レガシーシステム",
       "serverMybatis": "MyBatis・iBatis パターン",
+      "serverKoreaSi": "韓国SI基準",
       "sampleDesign": "基本デザイン基準"
     },
     "google": {

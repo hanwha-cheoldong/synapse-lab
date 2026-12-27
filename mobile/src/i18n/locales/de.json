@@ -9496,10 +9496,12 @@
         "workspace-hygiene": "Woran du abgeschlossene oder aufgegebene Arbeitsbereiche erkennst und was du vor dem Entfernen prüfst.",
         "server-legacy-systems": "Sichere Änderungen an Java-Altservern: alte JDK/Spring-XML-Stände, eGovFrame, Struts/JSP, externe WAS, Oracle, Maven/Ant, EUC-KR und schrittweise Modernisierung.",
         "server-mybatis": "MyBatis-/iBatis-Mapper-XML, Sicherheit bei dynamischem SQL, Result-Maps, Prozeduren, Batch-Schreibvorgänge, Transaktionen und Versionskompatibilität.",
+        "server-korea-si": "Regeln für koreanische SI/SM-Projekte: Freigabe von Kundenquellcode, Daten, abgeschottete Netze, Audit-Unterlagen, Vorschriften für Finanz- und öffentlichen Sektor, eGovFrame, JEUS, Tibero, Nexacro.",
         "sample-design": "Standard-Designbasis mit genauen Token-Werten und Mobil-Ergänzung zum Entwerfen und Prüfen von Bildschirmen."
       },
       "serverLegacySystems": "Altsysteme",
       "serverMybatis": "MyBatis- und iBatis-Muster",
+      "serverKoreaSi": "Regeln für koreanische SI-Projekte",
       "sampleDesign": "Standard-Designbasis"
     },
     "host": {

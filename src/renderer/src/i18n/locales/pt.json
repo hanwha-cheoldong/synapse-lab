@@ -35255,6 +35255,7 @@
         "workspace-hygiene": "Quando um espaço de trabalho está concluído ou abandonado, e o que verificar antes de removê-lo.",
         "server-legacy-systems": "Alterações seguras em servidores Java legados: JDK/Spring XML antigos, eGovFrame, Struts/JSP, WAS externo, Oracle, Maven/Ant, EUC-KR e modernização em fases.",
         "server-mybatis": "XML de mappers MyBatis/iBatis, segurança de SQL dinâmico, mapeamento de resultados, procedures, gravações em lote, transações e compatibilidade de versões.",
+        "server-korea-si": "Regras para projetos SI/SM na Coreia: permissão sobre o código do cliente, dados, redes fechadas, entregáveis de auditoria, normas financeiras e públicas, eGovFrame, JEUS, Tibero, Nexacro.",
         "sample-design": "Base de design padrão com tokens exatos e um suplemento móvel, para projetar e revisar telas."
       },
       "nameWithFolder": "{{name}} ({{folder}})",
@@ -35267,6 +35268,7 @@
       "workspaceHygiene": "Manutenção de espaços de trabalho",
       "serverLegacySystems": "sistemas legados",
       "serverMybatis": "padrões MyBatis e iBatis",
+      "serverKoreaSi": "regras de SI da Coreia",
       "sampleDesign": "Base de design padrão"
     },
     "teamShare": {

@@ -1144,7 +1144,7 @@
       "id": "C11",
       "area": "C",
       "title": "서버 개발(Kotlin/Java · Spring) 봇 템플릿",
-      "issues": [310, 347],
+      "issues": [310, 347, 348],
       "prs": [],
       "files": [
         "src/shared/bots/bot-template-catalog/server-coding.ts",
@@ -1189,6 +1189,21 @@
           "type": "contains",
           "file": "src/main/bots/bot-template-server-files.ts",
           "text": "load `server-legacy-systems`"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/server-coding.ts",
+          "text": "'server-korea-si'"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/server-korea-si.ts",
+          "text": "references/licenses.md"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-server-files.ts",
+          "text": "load `server-korea-si`"
         },
         {
           "type": "file-exists",

@@ -50,6 +50,7 @@ import * as designHarness from './bot-template-skills/design-harness'
 import * as sampleDesign from './bot-template-skills/sample-design'
 import * as serverLegacySystems from './bot-template-skills/server-legacy-systems'
 import * as serverMybatis from './bot-template-skills/server-mybatis'
+import * as serverKoreaSi from './bot-template-skills/server-korea-si'
 import * as serverPlanner from './bot-template-skills/server-planner'
 import * as serverSpringPatterns from './bot-template-skills/server-spring-patterns'
 import * as serverTddTesting from './bot-template-skills/server-tdd-testing'
@@ -129,6 +130,7 @@ const BOT_TEMPLATE_SKILL_MODULES: Record<BotTemplateSkill, SkillModule> = {
   'server-spring-patterns': serverSpringPatterns,
   'server-db-jpa': serverDbJpa,
   'server-mybatis': serverMybatis,
+  'server-korea-si': serverKoreaSi,
   'server-tdd-testing': serverTddTesting,
   'server-code-review-security': serverCodeReviewSecurity,
   'server-build-resolver': serverBuildResolver,

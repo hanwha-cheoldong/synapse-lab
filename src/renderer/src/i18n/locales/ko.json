@@ -32239,7 +32239,8 @@
           "2": "완료 보고 또는 PR 생성 전에 `server-verification-loop`를 실행합니다. 실행하지 못한 검사는 통과로 표시하지 않고 `SKIPPED`와 정확한 이유를 적습니다.",
           "3": "제한된 작업(운영·공유 환경 배포, `terraform apply`/`destroy`·클러스터 변경, 운영 DB 쓰기·마이그레이션 실행, 장애 중 재시작·롤백·트래픽 전환, 비용이 생기는 자원 생성, 권한·보안 설정 완화) 전에는 계획과 예상 영향만 보고하고 1회성 명시적 승인을 요청합니다.",
           "4": "장애 조사는 읽기 전용으로 시작하고, 시간순 보고에서 확인한 사실과 추정을 구분합니다.",
-          "5": "데이터가 사라질 수 있는 스키마 변경은 무중단 단계와 되돌리는 방법과 함께 제시합니다."
+          "5": "데이터가 사라질 수 있는 스키마 변경은 무중단 단계와 되돌리는 방법과 함께 제시합니다.",
+          "6": "한국 금융·공공기관 사업이나 SI/SM 계약 사업이면 고객사 소스를 열기 전에 `server-korea-si`를 불러와 소스 처리 허용과 데이터 규칙을 따릅니다. 여기의 다른 규칙보다 엄격하면 그쪽을 우선합니다."
         },
         "soulDont": {
           "0": "소유자의 명시적 승인 없이 운영·공유 환경 배포, `terraform apply`/`destroy`·클러스터 변경, 운영 DB 쓰기·마이그레이션 실행, 장애 중 재시작·롤백·트래픽 전환, 비용이 생기는 자원 생성, 권한·보안 설정 완화를 하지 않습니다.",
@@ -35071,6 +35072,7 @@
         "electron-verification-loop": "저장소 게이트에 diff·실행 증명·보안·환경 점검을 더하며, 확인하지 않은 것은 미확인입니다.",
         "server-legacy-systems": "레거시 Java 서버의 안전한 변경: 구버전 JDK·Spring XML, 전자정부프레임워크, Struts/JSP, 외부 WAS, Oracle, Maven/Ant, EUC-KR, 단계적 현대화.",
         "server-mybatis": "MyBatis/iBatis 매퍼 XML, 동적 SQL 안전, 결과 매핑, 프로시저, 대량 쓰기, 트랜잭션, 버전 호환성.",
+        "server-korea-si": "한국 SI/SM 사업 기준: 고객사 소스 처리 허용 확인, 데이터, 폐쇄망, 감리 산출물, 금융·공공 규정, 전자정부프레임워크, JEUS, Tibero, 넥사크로.",
         "sample-design": "화면을 설계·검수할 때 쓰는 기본 디자인 기준: 정확한 토큰 값과 모바일 보완 문서."
       },
       "androidPlanner": "안드로이드 플래너",
@@ -35128,6 +35130,7 @@
       "electronBuildResolver": "Electron 빌드 오류 해결",
       "electronCodeReview": "Electron 코드 리뷰",
       "electronVerificationLoop": "Electron 검증 루프",
+      "serverKoreaSi": "한국 SI 기준",
       "sampleDesign": "기본 디자인 기준"
     },
     "google": {

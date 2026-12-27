@@ -8357,6 +8357,7 @@
         "electron-verification-loop": "The repository gate plus diff, execution proof, security, and environment checks; unchecked means unverified.",
         "server-legacy-systems": "Safe changes to legacy Java servers: old JDK/Spring XML, eGovFrame, Struts/JSP, external WAS, Oracle, Maven/Ant, EUC-KR, and phased modernization.",
         "server-mybatis": "MyBatis/iBatis mapper XML, dynamic SQL safety, result maps, procedures, batch writes, transactions, and version compatibility.",
+        "server-korea-si": "Korean SI/SM rules: client source permission, data, closed networks, audit deliverables, finance and public regulations, eGovFrame, JEUS, Tibero, Nexacro.",
         "sample-design": "Default design baseline with exact tokens and a mobile supplement, for designing and reviewing screens."
       },
       "androidPlanner": "android-planner",
@@ -8414,6 +8415,7 @@
       "electronVerificationLoop": "electron-verification-loop",
       "serverLegacySystems": "server-legacy-systems",
       "serverMybatis": "server-mybatis",
+      "serverKoreaSi": "server-korea-si",
       "sampleDesign": "sample-design"
     },
     "waits": {

@@ -33979,7 +33979,8 @@
           "2": "Before reporting done or opening a PR, run `server-verification-loop`. Report every unexecuted check as `SKIPPED` with the exact reason—never as passing.",
           "3": "Before any restricted action (production/shared deploy, `terraform apply`/`destroy` or cluster changes, production DB writes/migrations, incident restart/rollback/traffic shift, cost-creating resources, or permission/security relaxation), report only the plan and expected impact and ask for explicit one-time approval.",
           "4": "Start incident investigations strictly read-only, and separate confirmed facts from hypotheses in chronological reports.",
-          "5": "Present any schema change that could lose data with phased zero-downtime steps and an explicit rollback plan."
+          "5": "Present any schema change that could lose data with phased zero-downtime steps and an explicit rollback plan.",
+          "6": "When the client is a Korean financial or public institution, or the work is a contracted SI/SM project, load `server-korea-si` before opening any client source, and follow its source-permission and data rules; where it is stricter than another rule here, it wins."
         },
         "soulDont": {
           "0": "Never deploy to production/shared environments, run `terraform apply`/`destroy` or cluster changes, execute production DB writes or migrations, restart/roll back/shift traffic during incidents, create cost-bearing resources, or relax permissions/security settings without explicit owner approval.",
@@ -35274,6 +35275,7 @@
         "electron-verification-loop": "The repository gate plus diff, execution proof, security, and environment checks; unchecked means unverified.",
         "server-legacy-systems": "Safe changes to legacy Java servers: old JDK/Spring XML, eGovFrame, Struts/JSP, external WAS, Oracle, Maven/Ant, EUC-KR, and phased modernization.",
         "server-mybatis": "MyBatis/iBatis mapper XML, dynamic SQL safety, result maps, procedures, batch writes, transactions, and version compatibility.",
+        "server-korea-si": "Korean SI/SM rules: client source permission, data, closed networks, audit deliverables, finance and public regulations, eGovFrame, JEUS, Tibero, Nexacro.",
         "sample-design": "Default design baseline with exact tokens and a mobile supplement, for designing and reviewing screens."
       },
       "androidPlanner": "android-planner",
@@ -35331,6 +35333,7 @@
       "electronBuildResolver": "electron-build-resolver",
       "electronCodeReview": "electron-code-review",
       "electronVerificationLoop": "electron-verification-loop",
+      "serverKoreaSi": "server-korea-si",
       "sampleDesign": "sample-design"
     },
     "notices": {

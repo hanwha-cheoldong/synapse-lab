@@ -7446,10 +7446,12 @@
         "workspace-hygiene": "Bir çalışma alanının tamamlandığı veya terk edildiği nasıl anlaşılır ve kaldırılmadan önce neler kontrol edilir?",
         "server-legacy-systems": "Eski Java sunucularında güvenli değişiklik: eski JDK/Spring XML, eGovFrame, Struts/JSP, harici WAS, Oracle, Maven/Ant, EUC-KR ve aşamalı modernizasyon.",
         "server-mybatis": "MyBatis/iBatis mapper XML, dinamik SQL güvenliği, sonuç eşleme, prosedürler, toplu yazma, işlemler ve sürüm uyumluluğu.",
+        "server-korea-si": "Kore SI/SM projesi kuralları: müşteri kaynak kodu izni, veri, kapalı ağlar, denetim teslimatları, finans ve kamu mevzuatı, eGovFrame, JEUS, Tibero, Nexacro.",
         "sample-design": "Ekran tasarlamak ve incelemek için kesin token değerleri ve mobil ek içeren varsayılan tasarım temeli."
       },
       "serverLegacySystems": "eski sistemler",
       "serverMybatis": "MyBatis ve iBatis kalıpları",
+      "serverKoreaSi": "Kore SI kuralları",
       "sampleDesign": "Varsayılan tasarım temeli"
     },
     "host": {

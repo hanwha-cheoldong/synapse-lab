@@ -8590,10 +8590,12 @@
         "workspace-hygiene": "工作区何时算已完成或已废弃，以及移除前要检查什么",
         "server-legacy-systems": "安全修改遗留 Java 服务器：旧版 JDK/Spring XML、eGovFrame、Struts/JSP、外部 WAS、Oracle、Maven/Ant、EUC-KR 以及分阶段现代化。",
         "server-mybatis": "MyBatis/iBatis 映射 XML、动态 SQL 安全、结果映射、存储过程、批量写入、事务与版本兼容性。",
+        "server-korea-si": "韩国 SI/SM 项目规范：客户源代码处理许可、数据、封闭网络、监理交付物、金融与公共部门法规、eGovFrame、JEUS、Tibero、Nexacro。",
         "sample-design": "用于设计和评审界面的默认设计基准：精确的设计令牌值和移动端补充文档。"
       },
       "serverLegacySystems": "遗留系统",
       "serverMybatis": "MyBatis 和 iBatis 模式",
+      "serverKoreaSi": "韩国 SI 规范",
       "sampleDesign": "基础设计基准"
     },
     "waits": {
