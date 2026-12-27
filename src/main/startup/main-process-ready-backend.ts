@@ -48,6 +48,7 @@ import * as activation from '../window/activation/foreground-activation-policy'
 import { mainWindow } from '../window/app-window-registry'
 import { logStartupMilestone } from './diagnostics/startup-diagnostics'
 import { registerBackendNativeIpc } from './backend-native-ipc'
+import { registerLazyWikiHandlers } from '../wiki/lazy-wiki-ipc'
 import {
   clearDesktopCoreOwnerPendingBootOnCleanQuit,
   disableDesktopCoreOwnerAfterBackendUnavailable,
@@ -194,6 +195,7 @@ export async function initializeBackendOwnedMainProcessReady(
   const disposeUiChromeBridge = registerBackendUiChromeBridge({ coreIpcForwarder, nativeSettings })
   const disposeNativeSettingsEffects = installBackendNativeSettingsEffects(nativeSettings)
   registerBackendRepoPickers(mainWindow, coreIpcForwarder)
+  registerLazyWikiHandlers()
   const disposeBackendNativeIpc = registerBackendNativeIpc({
     nativeSettings,
     canonicalUserDataPath,
