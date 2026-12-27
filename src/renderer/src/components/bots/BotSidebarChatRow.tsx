@@ -4,16 +4,14 @@ import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { openBotHomeTab } from '@/lib/bot-catalog'
 import { cn } from '@/lib/class-names'
 import type { Bot } from '../../../../shared/bot-types'
-import {
-  botSidebarWorkerPagingLabel,
-  type BotSidebarChatView
-} from '../../../../shared/bots/bot-sidebar-tree'
+import type { BotSidebarChatView } from '../../../../shared/bots/bot-sidebar-tree'
 import type { Worktree } from '../../../../shared/worktree/types'
 import { BotChatStatusSlot, useBotChatLabel } from './BotChatOriginIcon'
 import type { BotChatCompletion } from '../../../../shared/bots/bot-chat-completion'
 import { BotChatCompletionMark, useBotChatCompletionLabel } from './BotChatCompletionMark'
-import { BotChatPaging, botChatTrailingText, useBotChatPress } from './BotChatRowControls'
+import { botChatTrailingText, useBotChatPress } from './BotChatRowControls'
 import { BOT_ROW_END_CLASS_NAME, BotRowText } from './BotRowText'
+import { BotWorkerPaging } from './BotWorkerPaging'
 import type { BotWorkerLines } from './use-bot-worker-lines'
 import { BotChatContextMenu, BotChatMoreButton, botChatHasMenu } from './BotChatRowMenu'
 import { openBotSession } from './bot-session-open'
@@ -139,20 +137,9 @@ export function BotSidebarChat({
             {...workerLines}
             onOpen={onOpen}
           />
-          <BotChatPaging
-            more={
-              paging
-                ? [
-                    {
-                      label: botSidebarWorkerPagingLabel(t, paging),
-                      onClick: () => onStep(steps + 1)
-                    }
-                  ]
-                : []
-            }
-            onFewer={steps > 0 ? () => onStep(0) : null}
-            className="pr-2 pb-1 pl-8.75"
-          />
+          {paging || steps > 0 ? (
+            <BotWorkerPaging lines={lines} paging={paging} steps={steps} onStep={onStep} />
+          ) : null}
         </div>
       ) : null}
     </div>

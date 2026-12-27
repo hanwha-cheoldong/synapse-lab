@@ -10,8 +10,8 @@ import {
   type ExecutionHostId
 } from '../../../../src/shared/execution-host/execution-host'
 import type { RuntimeWorktreeAgentRow } from '../../../../src/shared/worktree/catalog/runtime-worktree-contracts'
-import { botHomeWorktreeId, hostBotsKey } from '../../bots/host-bots-read'
-import { phoneBotSchema, type PhoneBot } from '../../bots/host-bots-operations'
+import { botHomeWorktreeId, hostBotsKey } from '../../bots/core/host-bots-read'
+import { phoneBotSchema, type PhoneBot } from '../../bots/core/host-bots-operations'
 import type { Translate } from '../../i18n/mobile-i18n'
 import type { HomeAgentEntry } from '../../worktree/catalog/home-worktree-info'
 import { homeBotRows } from './home-bot-rows'
@@ -111,25 +111,25 @@ function dots(agents: HomeAgentEntry[], bots: PhoneBot[]): Record<string, unknow
   )
 }
 
-describe('Home bot dots by host-qualified home', () => {
+describe('Home CoBot dots by host-qualified home', () => {
   const desktopBot = makeBot('desk-bot', 'fw-shared')
   // The same folder workspace id on the paired server: its home has the same worktree id.
   const serverBot = makeBot('server-bot', 'fw-shared')
   const home = botHomeWorktreeId(desktopBot)
 
-  it("keeps a relayed server's agents out of the desktop bot whose home shares their worktree id", () => {
+  it("keeps a relayed server's agents out of the desktop CoBot whose home shares their worktree id", () => {
     const quiet = dots([], [desktopBot, serverBot])
     const serverBusy = dots([working(home, 'pane-1', true)], [desktopBot, serverBot])
     expect(serverBusy['desk-bot']).toEqual(quiet['desk-bot'])
   })
 
-  it("still finds a relayed host's bot home agents (a WSL host's or a server's)", () => {
+  it("still finds a relayed host's CoBot home agents (a WSL host's or a server's)", () => {
     expect(dots([working(home, 'pane-1', true)], [desktopBot, serverBot])['server-bot']).toBe(
       'working'
     )
   })
 
-  it("keeps the desktop's own agents out of the relayed host's bot", () => {
+  it("keeps the desktop's own agents out of the relayed host's CoBot", () => {
     const desktopBusy = dots([working(home, 'pane-1')], [desktopBot, serverBot])
     expect(desktopBusy['desk-bot']).toBe('working')
     expect(desktopBusy['server-bot']).toEqual(dots([], [desktopBot, serverBot])['server-bot'])

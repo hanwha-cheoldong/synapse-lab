@@ -18,6 +18,7 @@ import {
   localPluginPublisher,
   withPluginPublisher
 } from '../../../shared/plugins/installation/plugin-publisher-derivation'
+import { errorMessage } from '../../../shared/errors/error-message'
 import { callPlugins } from '../plugin-runtime'
 import { enclosingPluginFolder } from './plugin-shot-default-dir'
 import type { PluginShotReply, PluginShotSaved } from './plugin-view'
@@ -64,7 +65,7 @@ async function readManifest(dir: string): Promise<PluginManifest> {
   } catch (error) {
     throw refuse(
       'invalid_argument',
-      `${dir} has no readable ${PLUGIN_MANIFEST_FILENAMES.join(' or ')}: ${error instanceof Error ? error.message : String(error)}`
+      `${dir} has no readable ${PLUGIN_MANIFEST_FILENAMES.join(' or ')}: ${errorMessage(error)}`
     )
   }
   const parsed = parsePluginManifest(raw)
@@ -171,7 +172,7 @@ export async function takePluginScenarioShot(
   // Lazy: the check pulls in the declarative tree validator and the Node selection.
   const check = await import('../authoring/plugin-panel-check.js')
   const names = await check.readPluginCheckScenarioNames(dir, panel.entry).catch((error) => {
-    throw refuse('invalid_argument', error instanceof Error ? error.message : String(error))
+    throw refuse('invalid_argument', errorMessage(error))
   })
   if (!names.includes(request.scenario)) {
     throw refuse(

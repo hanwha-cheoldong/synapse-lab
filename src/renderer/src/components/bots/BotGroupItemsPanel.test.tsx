@@ -129,6 +129,7 @@ vi.mock('./use-bot-group-items', () => ({
 }))
 
 afterEach(() => {
+  vi.unstubAllGlobals()
   mockedGroups = []
   mockedItems = [planned]
   cleanup()
@@ -164,11 +165,12 @@ it('hides rows from another group under group scope and labels them under Everyw
   const cinderItem = makeTestBotItem(9, {
     status: 'needs_you',
     title: 'Pick retention window for Cinder logs',
-    owner: { botId: 'a', name: 'Release bot' },
+    owner: { botId: 'a', name: 'Release CoBot' },
     chat: { kind: 'chat', id: 'room-cinder-a', title: 'Cinder' }
   })
   mockedGroups = [harbor, cinder]
   mockedItems = [cinderItem]
+  vi.stubGlobal('api', { ui: { set: async () => {} } })
 
   render(<BotGroupItemsPanel group={harbor} />, { wrapper: TooltipProvider })
   expect(screen.queryByText('Pick retention window for Cinder logs')).toBeNull()
@@ -179,14 +181,14 @@ it('hides rows from another group under group scope and labels them under Everyw
   expect(screen.getByText('Cinder')).toBeTruthy()
 })
 
-const paired = { ...first, id: 'p', name: 'Paired bot', hostId: 'runtime:env-1' }
+const paired = { ...first, id: 'p', name: 'Paired CoBot', hostId: 'runtime:env-1' }
 const remote = {
   environmentId: 'env-1',
   botId: 'p',
   chatSessionId: 'chat-p',
   computer: 'Studio',
   joinedAfter: 0,
-  name: 'Paired bot',
+  name: 'Paired CoBot',
   avatar: null,
   agent: 'claude' as const
 }
@@ -269,7 +271,7 @@ it('opens an older closed item outside loaded pages using the note owner without
         note={{
           noteId: 'old-closed',
           by: 'bot',
-          owner: { botId: 'b', name: 'Docs bot' },
+          owner: { botId: 'b', name: 'Docs CoBot' },
           entries: [
             {
               uid: 'older-closed-uid',
@@ -304,7 +306,7 @@ it('resolves an unowned closed item via on-demand RPC in parallel without blocki
           item: makeTestBotItem(88, {
             uid: 'rpc-resolved-uid',
             status: 'done',
-            owner: { botId: 'b', name: 'Docs bot' }
+            owner: { botId: 'b', name: 'Docs CoBot' }
           })
         })
   render(

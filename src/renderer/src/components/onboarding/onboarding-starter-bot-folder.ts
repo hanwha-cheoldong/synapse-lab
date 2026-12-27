@@ -56,7 +56,9 @@ export async function placeStarterEntriesInFolder(
   }
   const folderName = translate('components.onboarding.starterBots.folderName', 'Mobile Development')
   try {
-    await saveFolders((layout) => addStarterEntriesToFolder(layout, entryKeys, folderName), true)
+    await saveFolders((layout) => addStarterEntriesToFolder(layout, entryKeys, folderName), {
+      recoverOnCreate: true
+    })
   } catch {
     // Folder placement must not block starter bots or onboarding completion.
   }

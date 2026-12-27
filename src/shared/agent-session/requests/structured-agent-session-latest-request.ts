@@ -24,6 +24,7 @@ import {
   commandTurnsOf,
   isStructuredAgentSessionCommandEntry,
   isStructuredAgentSessionCommandRow,
+  structuredAgentSessionCommandTurnItemIds,
   type AgentJournalBodyLookup
 } from './structured-agent-session-command-entry'
 import type { NativeChatBlock } from '../../native-chat/native-chat-types'
@@ -32,6 +33,7 @@ import { tookOverPrompt } from '../../native-chat/took-over-notice'
 import { BOT_CREATED_STATUS_LABEL } from '../../bot-created-kickoff'
 import { stripQuietBotMarker } from '../../bot-quiet-result'
 import { antigravityUserDisplayText } from '../view/messages/antigravity-orca-context-prefix'
+import { claudeSavedPromptBlocks } from '../view/messages/claude-saved-prompt'
 
 export { rootAssistantProse }
 
@@ -216,7 +218,8 @@ export function latestStructuredAgentSessionPrompt(
     }
     return agyUser !== undefined
       ? agyUser
-      : (tookOverPrompt(item.body) ?? messageProse(connectorMessageShownBlocks(item.body)))
+      : (tookOverPrompt(item.body) ??
+          messageProse(claudeSavedPromptBlocks(item) ?? connectorMessageShownBlocks(item.body)))
   }
   return ''
 }
@@ -253,10 +256,15 @@ export function latestStructuredAgentSessionFailure(
     )
     return readAgentSessionFailureFact(submission?.rejection)
   }
+  const commandTurns = structuredAgentSessionCommandTurnItemIds(items)
   for (let index = items.length - 1; index >= 0; index -= 1) {
     const item = items[index]
     const body = item?.body
-    if (!item || !isRootAgentJournalItem(item)) {
+    if (
+      !item ||
+      !isRootAgentJournalItem(item) ||
+      isStructuredAgentSessionCommandRow(item, commandTurns)
+    ) {
       continue
     }
     if (body?.kind === 'message' && body.role === 'user') {

@@ -11,7 +11,7 @@ import {
 import { withSavedBotToolEnv } from './bot-tools-env'
 import { readBotToolDetails } from './bot-tool-details'
 import { redactBotToolProblems, redactBotToolText } from './bot-tool-redaction'
-import { claudeLaunchServers } from './bot-tools-claude'
+import { claudeServerConfigs } from './bot-tools-claude'
 import { codexBotToolsThreadConfig } from './bot-tools-codex'
 import { SessionMcpTools } from '../mcp-servers/session-mcp-tools'
 import { makeTestBot } from '../../shared/bots/bot.test-fixture'
@@ -312,7 +312,7 @@ describe('a bot chat and its failures', () => {
 
       const config =
         agent === 'claude'
-          ? claudeLaunchServers(tools).sonar
+          ? (await claudeServerConfigs(tools.servers)).sonar
           : codexBotToolsThreadConfig(tools, new Set())
       expect(config).toMatchObject(
         agent === 'claude'

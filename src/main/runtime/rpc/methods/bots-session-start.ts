@@ -2,7 +2,10 @@ import { SHARE_BY_BOT } from '../../../../shared/bots/bot-share-rpc-methods'
 import { OWNER_ACTS_FOR } from '../../../../shared/bots/bot-acts-for'
 import { BotSessionStart } from '../../../../shared/rpc-contract/bots-params'
 import { botOnAgent, startBotSession } from '../../../bots/bot-chat-session'
-import { openEmptyBotChat, runtimeBotChatTreeHost } from '../../../bots/bot-chat-tree-host'
+import {
+  openEmptyBotChat,
+  runtimeBotChatTreeHost
+} from '../../../bots/chat-tree/bot-chat-tree-host'
 import { showBotSessionTab } from '../../../bots/bot-session-tab-show'
 import { botShareScopeOf, emptyChatReusableBy } from '../../../bots/team-share/bot-share-chats'
 import { startBotShareSession } from '../../../bots/team-share/bot-share-session-start'

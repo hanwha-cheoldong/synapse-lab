@@ -52,7 +52,7 @@ const bots: readonly Bot[] = [
 const LARGE_BOT_COUNT = 18
 const largeBots: readonly Bot[] = Array.from({ length: LARGE_BOT_COUNT }, (_, i) => ({
   id: `large-bot-${i}`,
-  name: `Bot ${i}`,
+  name: `CoBot ${i}`,
   hostId: 'local',
   folder: `bot-${i}`,
   folderWorkspaceId: `w-large-${i}`,
@@ -318,11 +318,11 @@ it('settles without React #185 for a thread room while loading and on repeated i
   expect(consoleError).not.toHaveBeenCalled()
 })
 
-it('does not throw React #185 when mounting a group with many bots emitting staggered SyncLane store updates', async () => {
+it('does not throw React #185 when mounting a group with many CoBots emitting staggered SyncLane store updates', async () => {
   readerMode.mode = 'real'
   const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
   const view = render(
-    <BotGroupChat roomId="large-group" tabId="tab-large" isVisible={true} isFocusedGroup={true} />
+    <BotGroupChat roomId="large-group" tabId="tab-large" isVisible isFocusedGroup />
   )
   await waitFor(() => {
     expect(readerMode.sessionListeners.size).toBe(LARGE_BOT_COUNT)

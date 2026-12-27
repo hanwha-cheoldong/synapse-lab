@@ -20,19 +20,22 @@ vi.mock('@/lib/bot-catalog', () => ({
   uploadBotAvatar: mocks.uploadBotAvatar,
   readBotAvatarPng: mocks.readBotAvatarPng
 }))
-vi.mock('@/components/bots/bot-avatar-image', () => ({
+vi.mock('@/components/bots/avatars/bot-avatar-image', () => ({
   useBotAvatarLook: () => mocks.look
 }))
 vi.mock('@/lib/bot-host-refresh', () => ({ beginBotHostUpdate: () => () => {} }))
 vi.mock('sonner', () => ({ toast: { error: vi.fn() } }))
 
 import { BOT_PICTURE_SAVE_DELAY_MS, useBotPictureSetting } from './use-bot-picture-setting'
-import { subscribeBotPictureEvents, type BotPictureEvent } from '@/components/bots/bot-picture-ops'
+import {
+  subscribeBotPictureEvents,
+  type BotPictureEvent
+} from '@/components/bots/avatars/bot-picture-ops'
 import {
   resetAvatarRequestsForTests,
   setWaitingPicture,
   useWaitingPicture
-} from '@/components/bots/avatar-generation-requests'
+} from '@/components/bots/avatars/avatar-generation-requests'
 
 const A = PICKABLE_BOT_MASCOT_IDS[0]
 const B = PICKABLE_BOT_MASCOT_IDS[1]
@@ -139,7 +142,7 @@ describe('useBotPictureSetting', () => {
     expect(mocks.readBotAvatarPng).not.toHaveBeenCalled()
   })
 
-  it('lets a waiting picture go only once that picture is saved for that bot', async () => {
+  it('lets a waiting picture go only once that picture is saved for that CoBot', async () => {
     const OTHER = 'local\u0000b2'
     const made = { png: 'TkVX', description: 'a fox' }
     const newer = { png: 'TkVYVA', description: 'a fox' }

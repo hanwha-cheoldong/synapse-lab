@@ -12,7 +12,7 @@ import {
 import type { FolderWorkspace } from '../../../shared/folder-workspaces/folder-workspace-types'
 import { installSharedBotHostCatalog } from '@/runtime/hosts/shared-bot-hosts/shared-bot-host-catalog'
 import { getHostKeyedBotSidebarEntries } from '@/components/bots/bot-sidebar-entry-keys'
-import { SharedBotPendingPage } from '@/components/bots/SharedBotPendingPage'
+import { SharedBotPendingPage } from '@/components/bots/sharing/SharedBotPendingPage'
 import { activateAndRevealFolderWorkspace } from './workspace/activation/worktree-activation'
 import { openBotHomeTab } from './bot-catalog'
 import { RUNTIME_PROTOCOL_VERSION } from '../../../shared/remote-runtime/protocol/protocol-version'
@@ -197,7 +197,7 @@ describe('a shared agent right after Accept', () => {
     ])
   })
 
-  it('keeps no place it was never given: a share accepted before sorts as its bot was made', async () => {
+  it('keeps no place it was never given: a share accepted before sorts as its CoBot was made', async () => {
     // Accepted before, or on another device: no row of its own while it connects, so nothing jumps.
     await mainPublishes({
       hosts: [{ ...accepted, placedAt: undefined }],

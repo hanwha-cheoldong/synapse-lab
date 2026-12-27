@@ -187,7 +187,7 @@ it('closes Telegram prompt cards when answered elsewhere, superseded, or their t
   h.emit(GROUP, { kind: 'prompt', prompt: approval('p-g', 'masked', 'orca') })
   h.emit(GROUP, { kind: 'prompt', prompt: approval('p-g', 'masked', 'orca') })
   await vi.waitFor(() => expect(h.sent('first summary')).toHaveLength(1))
-  await vi.waitFor(() => expect(h.sent('Needs attention in Orca.')).toHaveLength(1))
+  await vi.waitFor(() => expect(h.sent('Needs attention in Synapse Lab.')).toHaveLength(1))
 
   h.emit(DM, { kind: 'prompt', prompt: approval('p-2', 'second') })
   await vi.waitFor(() =>
@@ -224,8 +224,40 @@ it('closes Telegram prompt cards when answered elsewhere, superseded, or their t
     answeredWith: 'Allow'
   })
   await vi.waitFor(() =>
-    expect(h.edits('third summary')).toEqual(['third\n\nthird summary\n\n✓ Allow in Orca'])
+    expect(h.edits('third summary')).toEqual(['third\n\nthird summary\n\n✓ Allow in Synapse Lab'])
   )
+})
+
+it('posts a prompt only Synapse Lab can answer once, without its words in a group Synapse Lab raised it in', async () => {
+  const h = await createHarness()
+  const event = (raisedBy: 'conversation' | 'orca') => {
+    const text = 'Checks\nRun <lint> & which tests?\nUnit\nE2E'
+    const prompt: ConnectorPrompt = { promptId: 'p-orca', kind: 'unsupported', text, raisedBy }
+    return { kind: 'prompt', prompt }
+  }
+  // An approval that offers no choice isn't one of them, and is not posted.
+  h.emit('telegram:100001001:500002:dm', {
+    kind: 'prompt',
+    prompt: { ...approval('p-empty', 'empty'), options: [] }
+  })
+  h.emit(DM, event('conversation'))
+  h.emit(DM, event('conversation'))
+  h.emit(GROUP, event('orca'))
+  h.emit(GROUP, event('orca'))
+  await vi.waitFor(() => expect(h.sent('Needs attention in Synapse Lab.')).toHaveLength(1))
+  h.emit(DM, { ...event('conversation'), answered: true, answeredWith: 'Unit, E2E' })
+
+  const asked = 'Checks\nRun &lt;lint&gt; &amp; which tests?\nUnit\nE2E'
+  await vi.waitFor(() =>
+    expect(h.edits(asked)).toEqual([`${asked}\n\n✓ Selected: Unit, E2E in Synapse Lab`])
+  )
+  expect(h.sent('').map(({ body }) => [body.chat_id, body.text, body.reply_markup])).toEqual(
+    expect.arrayContaining([
+      [500001, `${asked}\n\nAnswer in Synapse Lab to continue.`, undefined],
+      [-100500, 'Needs attention in Synapse Lab.', undefined]
+    ])
+  )
+  expect(h.sent('')).toHaveLength(2)
 })
 
 it('refuses a stale Telegram tap without reopening the card', async () => {
@@ -269,7 +301,7 @@ it('closes a Telegram card whose prompt was answered while the card was still po
   release()
 
   await vi.waitFor(() =>
-    expect(h.edits('race summary')).toEqual(['race\n\nrace summary\n\n✓ Allow in Orca'])
+    expect(h.edits('race summary')).toEqual(['race\n\nrace summary\n\n✓ Allow in Synapse Lab'])
   )
 })
 
@@ -361,7 +393,7 @@ it('never rewrites a settled Telegram card on double tap, two people, or after O
   })
   await vi.waitFor(() => expect(h.edits('Edit summary')).toHaveLength(1))
   await h.tap('Edit summary')
-  expect(h.edits('Edit summary')).toEqual(['Edit\n\nEdit summary\n\n✓ Allow in Orca'])
+  expect(h.edits('Edit summary')).toEqual(['Edit\n\nEdit summary\n\n✓ Allow in Synapse Lab'])
 })
 
 it('handles pre-restart Telegram taps and closes typed answers as Answered here', async () => {

@@ -38,7 +38,12 @@ function rememberBounded<K, V>(map: Map<K, V>, key: K, value: V, limit: number):
 export function createStructuredChatProviderNamer(
   deps: Pick<
     StructuredChatNamingDeps,
-    'getStore' | 'getSettings' | 'workerTaskTitle' | 'isWorkerChat' | 'isBotHomeChat'
+    | 'getStore'
+    | 'getSettings'
+    | 'workerTaskTitle'
+    | 'isWorkerChat'
+    | 'isBotHomeChat'
+    | 'isBotHomeName'
   >,
   forget: (sessionId: string) => void,
   refresh: (workspaceId: string, sessionId: string) => void,
@@ -49,11 +54,13 @@ export function createStructuredChatProviderNamer(
 
   const isDisallowed = (
     settings: ReturnType<StructuredChatNamingDeps['getSettings']>,
-    record: AgentSessionRecord
+    record: AgentSessionRecord,
+    name: string
   ): boolean =>
     settings.nativeChatAutoName === false ||
     record.conversationNameSource === 'user' ||
     deps.isBotHomeChat?.(record) === true ||
+    deps.isBotHomeName?.(record, name) === true ||
     deps.isWorkerChat?.(record) === true ||
     Boolean(!record.providerContextBoundary && deps.workerTaskTitle(record))
 
@@ -85,7 +92,7 @@ export function createStructuredChatProviderNamer(
         return false
       }
       const settings = deps.getSettings()
-      if (isDisallowed(settings, record)) {
+      if (isDisallowed(settings, record, normalized)) {
         return false
       }
       const context = contextId(record)
@@ -130,7 +137,7 @@ export function createStructuredChatProviderNamer(
         candidate === null ||
         current.conversationName !== undefined ||
         contextId(current) !== context ||
-        isDisallowed(deps.getSettings(), current)
+        isDisallowed(deps.getSettings(), current, candidate)
       ) {
         if (deferred && deferredTitles.get(record.sessionId) === deferred) {
           deferredTitles.delete(record.sessionId)

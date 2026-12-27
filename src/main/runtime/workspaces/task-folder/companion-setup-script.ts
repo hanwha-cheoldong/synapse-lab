@@ -28,7 +28,8 @@ import type { SetupScriptRunner } from '../../../workspace-hooks/worktree-runner
 import { getEffectiveSetupRunPolicy } from '../../../workspace-hooks/effective-hook-config'
 import { readNodeFileWithinLimit } from '../../../../shared/file-content/node-bounded-file-reader'
 import { MAX_ORCA_YAML_BYTES } from '../../../../shared/workspace-setup/orca-yaml-file-limit'
-import { parseOrcaYaml } from '../../../../shared/workspace-setup/orca-yaml'
+import { parseRepoConfigFile } from '../../../../shared/workspace-setup/orca-yaml'
+import { findWorkspaceConfigFile } from '../../../workspace-hooks/repo-config-read'
 import { getSetupPathEnv } from '../../../workspace-hooks/setup-hook-env-vars'
 import { hashOrcaHookTrustContent } from '../../../workspace-hooks/created-worktree-setup-trust'
 
@@ -60,7 +61,11 @@ function windowsCmdQuote(value: string): string {
 
 async function readCompanionHooks(checkoutPath: string) {
   try {
-    const file = path.join(checkoutPath, 'orca.yaml')
+    const config = await findWorkspaceConfigFile(checkoutPath)
+    if (!config) {
+      return null
+    }
+    const file = config.path
     const entry = await fs.lstat(file)
     if (!entry.isFile()) {
       return null
@@ -69,7 +74,7 @@ async function readCompanionHooks(checkoutPath: string) {
       regularFileOnly: true
     })
     return entry.dev === stats.dev && entry.ino === stats.ino
-      ? parseOrcaYaml(buffer.toString('utf8'))
+      ? parseRepoConfigFile(buffer.toString('utf8'), config.fileName)
       : null
   } catch {
     return null

@@ -13,12 +13,14 @@ import type { SourceControlOperationTarget } from '../listing/operation-target'
 import type { SourceControlFileListing } from '../listing/use-file-listing'
 import type { SourceControlStoreActions } from '../listing/use-store-actions'
 import type { SourceControlWorktreeContext } from '../listing/use-worktree-context'
-import { clearIdleCreatePrIntentNotice } from '../panel/worktree-operation-store'
+import { beginRemoteActionSequence } from '../panel/worktree-operation-store'
 import type { SourceControlWorktreeOperationState } from '../panel/use-worktree-operation-state'
 import { refreshSourceControlAfterRemoteAction, resolveRemoteActionError } from './remote-refresh'
 import { orcaRebaseMarkerFromResult } from './orca-rebase-marker'
 import type { SourceControlStatusRefresh } from './use-status-refresh'
 import { runWithFinally } from '@/lib/run-with-finally'
+import { errorMessage } from '../../../../../../shared/errors/error-message'
+import { runGitRemoteOutcome } from '@/diagnostics/telemetry/workflow-outcomes'
 
 export type SourceControlRemoteActionKind =
   | 'push'
@@ -113,9 +115,7 @@ export function useSourceControlRemoteActionRunner({
       ) {
         return { status: 'skipped' }
       }
-      const sequence = operationStore.getState().remoteActionSequence + 1
-      clearIdleCreatePrIntentNotice(operationStore)
-      operationStore.setState({ remoteActionSequence: sequence, remoteActionError: null })
+      const sequence = beginRemoteActionSequence(operationStore)
       const targetIsActiveWorktree = target.worktreeId === activeWorktreeId
       const entries = targetIsActiveWorktree
         ? [...grouped.staged, ...grouped.unstaged, ...grouped.untracked]
@@ -134,25 +134,27 @@ export function useSourceControlRemoteActionRunner({
           try {
             if (kind === 'publish' || kind === 'push' || kind === 'force_push') {
               if (memberPush && memberReview) {
+                const op = kind === 'force_push' ? 'force_push' : 'push'
                 const end = appStoreActions.beginRemoteOperation(kind, target.worktreeId)
-                await runWithFinally(async () => {
-                  const proof = options?.memberProof ?? memberReview.capture?.()
-                  if (proof && !options?.target && !options?.memberProof) {
-                    await verifyMemberProof(proof, target, head, branchName, entries, {
-                      kind: 'push',
-                      upstream: displayedUpstream
-                    })
-                  }
-                  await memberReview.push(
-                    {
+                const tel = () => useAppStore.getState().settings?.telemetry
+                await runGitRemoteOutcome(tel, op, (markPush) =>
+                  runWithFinally(async () => {
+                    const proof = options?.memberProof ?? memberReview.capture?.()
+                    if (proof && !options?.target && !options?.memberProof) {
+                      const opts = { kind: 'push' as const, upstream: displayedUpstream }
+                      await verifyMemberProof(proof, target, head, branchName, entries, opts)
+                    }
+                    const forceWithLease =
+                      kind === 'force_push' ? reviewedPushLease(displayedUpstream) : false
+                    markPush()
+                    const req = {
                       pushTarget: target.pushTarget,
-                      forceWithLease:
-                        kind === 'force_push' ? reviewedPushLease(displayedUpstream) : false,
+                      forceWithLease,
                       setUpstream: kind === 'publish'
-                    },
-                    proof
-                  )
-                }, end)
+                    }
+                    await memberReview.push(req, proof)
+                  }, end)
+                )
               } else {
                 await pushBranch(
                   target.worktreeId,
@@ -253,7 +255,7 @@ export function useSourceControlRemoteActionRunner({
             const actionError: SourceControlActionError = {
               kind,
               message: resolveRemoteActionError(kind, error),
-              rawError: error instanceof Error ? error.message : String(error),
+              rawError: errorMessage(error),
               syncPushStage: kind === 'sync' ? isSyncPushStageError(error) : false,
               branchName: failureBranchName,
               worktreePath: target.worktreePath,

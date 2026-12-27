@@ -2,7 +2,7 @@ import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import { createElement } from 'react'
 import { act, create, type ReactTestRenderer } from 'react-test-renderer'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { MobileBotAvatar } from '../../bots/MobileBotAvatar'
+import { MobileBotAvatar } from '../../bots/avatars/MobileBotAvatar'
 import { MobileAgentIcon } from '../../components/icons/MobileAgentIcon'
 import { MobileSessionTabMark } from './MobileSessionTabMark'
 import type { MobileSessionTabSummary } from './mobile-session-tab-rows'
@@ -23,7 +23,7 @@ vi.mock('../../i18n/use-mobile-translation', () => {
   const translate = (key: string, fallback?: string) => fallback ?? key
   return { useMobileTranslation: () => translate }
 })
-vi.mock('../../bots/MobileBotAvatar', () => ({
+vi.mock('../../bots/avatars/MobileBotAvatar', () => ({
   MobileBotAvatar: () => null
 }))
 vi.mock('../../components/icons/MobileAgentIcon', () => ({
@@ -142,12 +142,12 @@ it('previews only the active, unnamed pre-work chat and preserves fork and renam
 })
 
 describe('Mobile Home chat tab mark', () => {
-  it('marks the bot Home chat with the bot avatar instead of the agent harness icon', () => {
+  it('marks the CoBot Home chat with the CoBot avatar instead of the agent harness icon', () => {
     const [summary] = renderSummaries(
       [agentTab('tab-home', 'sess-home', 'antigravity', 'Chat')],
       {
         id: 'bot-1',
-        name: 'Main Bot',
+        name: 'Main CoBot',
         avatar: 'mascot:A1',
         avatarColor: '#3b82f6',
         chatSessionId: 'sess-home'
@@ -165,10 +165,10 @@ describe('Mobile Home chat tab mark', () => {
     expect(root.findAllByType(MobileAgentIcon)).toHaveLength(0)
   })
 
-  it('falls back to the bot initial when no custom avatar is set on the Home chat', () => {
+  it('falls back to the CoBot initial when no custom avatar is set on the Home chat', () => {
     const [summary] = renderSummaries([agentTab('tab-home', 'sess-home', 'antigravity', 'Chat')], {
       id: 'bot-2',
-      name: 'Main Bot',
+      name: 'Main CoBot',
       avatar: null,
       chatSessionId: 'sess-home'
     })
@@ -186,7 +186,7 @@ describe('Mobile Home chat tab mark', () => {
       [agentTab('tab-side', 'sess-side', 'codex', 'Refactor parser')],
       {
         id: 'bot-1',
-        name: 'Main Bot',
+        name: 'Main CoBot',
         avatar: 'mascot:A1',
         chatSessionId: 'sess-home'
       }

@@ -1144,7 +1144,7 @@
       "id": "C11",
       "area": "C",
       "title": "서버 개발(Kotlin/Java · Spring) 봇 템플릿",
-      "issues": [310, 347],
+      "issues": [310, 347, 348],
       "prs": [],
       "files": [
         "src/shared/bots/bot-template-catalog/server-coding.ts",
@@ -1189,6 +1189,21 @@
           "type": "contains",
           "file": "src/main/bots/bot-template-server-files.ts",
           "text": "load `server-legacy-systems`"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/server-coding.ts",
+          "text": "'server-korea-si'"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/server-korea-si.ts",
+          "text": "references/licenses.md"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-server-files.ts",
+          "text": "load `server-korea-si`"
         },
         {
           "type": "file-exists",
@@ -1470,9 +1485,9 @@
         "src/main/mcp-servers/mcp-server-connection.ts",
         "src/main/mcp-servers/terminal/codex-terminal-mcp-args.ts",
         "src/main/mcp-servers/terminal/terminal-mcp-servers.ts",
-        "src/renderer/src/components/bots/BotToolEditor.tsx",
+        "src/renderer/src/components/bots/tools/BotToolEditor.tsx",
         "src/renderer/src/components/bots/BotToolSealingNotice.tsx",
-        "src/renderer/src/components/settings/mcp-servers/McpServerLaunchGroup.tsx",
+        "src/renderer/src/components/settings/mcp-servers/McpServerDraftFields.tsx",
         "src/renderer/src/components/settings/mcp-servers/McpServersPaneBanners.tsx",
         "src/renderer/src/i18n/locales/en.json",
         "src/renderer/src/i18n/locales/ko.json"
@@ -1545,7 +1560,7 @@
         },
         {
           "type": "contains",
-          "file": "src/renderer/src/components/bots/BotToolEditor.tsx",
+          "file": "src/renderer/src/components/bots/tools/BotToolEditor.tsx",
           "text": "<BotToolSealingNotice sealing={context.secretSealing} />"
         },
         {
@@ -1555,7 +1570,7 @@
         },
         {
           "type": "contains",
-          "file": "src/renderer/src/components/settings/mcp-servers/McpServerLaunchGroup.tsx",
+          "file": "src/renderer/src/components/settings/mcp-servers/McpServerDraftFields.tsx",
           "text": "<BotToolSecretRows"
         },
         {
@@ -1612,7 +1627,7 @@
         "src/main/mcp-servers/terminal/codex-terminal-mcp-args.test.ts",
         "src/main/mcp-servers/terminal/terminal-mcp-launch.test.ts",
         "src/cli/mcp/mcp-exec.test.ts",
-        "src/renderer/src/components/bots/BotToolSecretRows.test.tsx",
+        "src/renderer/src/components/bots/tools/BotToolSecretRows.test.tsx",
         "src/renderer/src/components/bots/BotToolSealingNotice.test.tsx"
       ]
     },

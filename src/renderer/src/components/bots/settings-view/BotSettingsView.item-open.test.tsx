@@ -17,7 +17,7 @@ const guard = vi.hoisted((): { current: BotSettingsLeaveGuard | null } => ({ cur
 vi.mock('@/store', () => ({
   useAppStore: { getState: () => ({ setRightSidebarTab: () => {}, setRightSidebarOpen: () => {} }) }
 }))
-vi.mock('../bot-connector-page', () => ({ useResetOtherBotConnectorPage: () => {} }))
+vi.mock('../connectors/bot-connector-page', () => ({ useResetOtherBotConnectorPage: () => {} }))
 vi.mock('@/lib/bot-host-views', () => ({ useBotHostOffline: () => false }))
 vi.mock('../../settings/bots/use-bot-home-file', () => ({ useBotHome: () => null }))
 vi.mock('./BotComputerPage', () => ({ useBotComputerName: () => 'Mac' }))
@@ -52,7 +52,7 @@ function renderPanel(): void {
   )
 }
 
-describe('BotSettingsView in the panel when an item opens for its bot', () => {
+describe('BotSettingsView in the panel when an item opens for its CoBot', () => {
   beforeEach(() => {
     guard.current = null
     setBotSettingsPlace('panel', { botId: 'bot-a', page: 'memory' })
@@ -100,7 +100,7 @@ describe('BotSettingsView in the panel when an item opens for its bot', () => {
     expect(readBotSettingsPlace('panel')).toEqual({ botId: 'bot-a', page: 'soul' })
   })
 
-  it("stays for another bot's item", async () => {
+  it("stays for another CoBot's item", async () => {
     renderPanel()
     await act(async () => openBotItem(otherBot, 'item-3'))
     expect(readBotSettingsPlace('panel')).toEqual({ botId: 'bot-a', page: 'memory' })

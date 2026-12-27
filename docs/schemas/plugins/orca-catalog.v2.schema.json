@@ -14,7 +14,7 @@
     "catalogVersion": {
       "type": "number",
       "const": 2,
-      "description": "Catalog format. Raised only for a change older Orca cannot ignore; a newer Orca reads this one.",
+      "description": "Catalog format. Raised only for a change older Synapse Lab cannot ignore; a newer Synapse Lab reads this one.",
       "x-orca-since": "1.4.245"
     },
     "name": {
@@ -71,7 +71,7 @@
           "$ref": "#/$defs/CatalogGitSource"
         },
         "ownerId": {
-          "description": "GitHub's numeric id of the repository owner, recorded the first time the plugin was listed. Names can be renamed or re-registered; this id cannot. Informational: Orca does not read it yet, and older Orca ignores it.",
+          "description": "GitHub's numeric id of the repository owner, recorded the first time the plugin was listed. Names can be renamed or re-registered; this id cannot. Informational: Synapse Lab does not read it yet, and older Synapse Lab ignores it.",
           "x-orca-since": "1.4.246",
           "examples": [
             1234567
@@ -101,7 +101,7 @@
           }
         },
         "releases": {
-          "description": "Installable releases, newest first. Orca installs the first one whose `minimumOrca` it meets, so keep older releases listed when you raise `engines.orca`. At most 32.",
+          "description": "Installable releases, newest first. Synapse Lab installs the first one whose `minimumOrca` it meets, so keep older releases listed when you raise `engines.orca`. At most 32.",
           "x-orca-since": "1.4.245",
           "minItems": 1,
           "maxItems": 32,
@@ -207,7 +207,7 @@
         "minimumOrca": {
           "type": "string",
           "pattern": "^\\d+\\.\\d+\\.\\d+$",
-          "description": "The manifest's `engines.orca` without `>=`. Older Orca lists the plugin but will not install it.",
+          "description": "The manifest's `engines.orca` without `>=`. Older Synapse Lab lists the plugin but will not install it.",
           "x-orca-since": "1.4.245",
           "examples": [
             "1.4.245"

@@ -12,8 +12,8 @@ import { holdSidebarBotsHeightForSearch } from '@/components/sidebar/SidebarBots
 import type { Bot } from '../../../../shared/bot-types'
 import type { BotGroup } from '../../../../shared/bots/bot-group'
 import { createBotSidebarSearchIndex } from '../../../../shared/bots/bot-sidebar-search'
-import { getBotPurpose, useBotPurposeReader } from './bot-purpose-cache'
-import { refreshBotPurposes, useKnownBotPurposes } from './use-bot-purposes'
+import { getBotPurpose, useBotPurposeReader } from './create/bot-purpose-cache'
+import { refreshBotPurposes, useKnownBotPurposes } from './create/use-bot-purposes'
 import {
   BotSearchResultRow,
   useBotSearchMenuActions,
@@ -274,7 +274,7 @@ function BotSidebarSearchPanel({
       )}
       data-bot-sidebar-search={entries.length <= 1 ? 'single-row' : 'multiple-rows'}
     >
-      {/* Insets match the list's and a row's, so the field's glyph sits over the bots' pictures.
+      {/* Insets match the list's and a row's, so the field's glyph sits over the CoBots' pictures.
           The gap below separates the field from the first row. */}
       <div className="relative shrink-0 px-2 pt-1 pb-1.5">
         <Search className="pointer-events-none absolute top-1/2 left-[22px] size-3.5 -translate-y-1/2 text-muted-foreground" />

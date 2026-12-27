@@ -7,6 +7,7 @@ import { NativeChatSideChat } from './native-chat-side-chat-node'
 import { NativeChatPastedKeyDecorations } from '../../paste/pasted-key/native-chat-pasted-key-decorations'
 import { NativeChatUnkernedRunDecorations } from './native-chat-unkerned-run-decorations'
 import { NativeChatHardBreakParagraphs } from './native-chat-hard-break-paragraphs'
+import { NativeChatImeCommitSelection } from './native-chat-ime-commit-selection'
 import { NativeChatComposerMarkdown } from './markdown/native-chat-composer-markdown'
 import { NativeChatComposerUndoGroups } from './markdown/native-chat-composer-undo-groups'
 
@@ -44,6 +45,7 @@ export function nativeChatPromptExtensions(): Extensions {
     NativeChatUnkernedRunDecorations,
     NativeChatPastedKeyDecorations,
     NativeChatHardBreakParagraphs,
+    NativeChatImeCommitSelection,
     NativeChatComposerMarkdown,
     NativeChatComposerUndoGroups
   ]

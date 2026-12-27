@@ -12,7 +12,7 @@ import { stubAwaitedQuestion } from '../../component-fixtures/awaited-question-s
 import type { BotActivity, BotWorkerRow } from '../../../../shared/bots/bot-activity-model'
 import type { BotItem } from '../../../../shared/bots/bot-items'
 import { makeTestBotItem } from '../../../../shared/bots/bot-item.test-fixture'
-import type { BotConnectorEntry } from './bot-connector-entries'
+import type { BotConnectorEntry } from './connectors/bot-connector-entries'
 import { BotNeedsYouSection } from './BotNeedsYouSection'
 import type { BotNeedView } from './use-bot-now'
 
@@ -62,13 +62,13 @@ function working(number: number, title: string, dispatch?: string): BotItem {
 const PAIRED = needsYou(
   1,
   'Paired server: connector sign-in opens on the server, not the client',
-  'Two calls: (a) OK to build fix 1 (server bots’ sign-in pages always render on the client)…',
+  'Two calls: (a) OK to build fix 1 (server CoBots’ sign-in pages always render on the client)…',
   16 * 60
 )
 const WAKE_ROOT = needsYou(
   2,
   'Wake the item’s chat when a linked PR merges or closes',
-  'Root cause of item 18 staying open: nothing tells a bot when a linked PR merges…',
+  'Root cause of item 18 staying open: nothing tells a CoBot when a linked PR merges…',
   18 * 60
 )
 const RENAME = {

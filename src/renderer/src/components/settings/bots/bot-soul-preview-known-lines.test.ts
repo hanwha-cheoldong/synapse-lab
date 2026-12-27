@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { templateProposalSoul } from '../../../../../main/bots/bot-template-soul-extras'
 import { BOT_TEMPLATES } from '../../../../../shared/bots/bot-templates'
+import { KNOWN_LINES } from './bot-soul-preview-known-lines'
 import { translateSoulListItem } from './bot-soul-preview-text'
 
 const loadLocale = (name: 'en' | 'ko'): unknown =>
@@ -63,6 +64,14 @@ describe('bot soul preview translations', () => {
       }
     }
     expect(mismatches).toEqual([])
+  })
+
+  // These keys reach t() through a map, so the localization scanners never report them missing.
+  it('has a catalog entry for every known line in English and Korean', () => {
+    const missing = [...KNOWN_LINES.values()]
+      .map((known) => known.key)
+      .filter((key) => !lookup(en, key) || !lookup(ko, key))
+    expect(missing).toEqual([])
   })
 
   it('translates the shared acknowledgement rule without mapping it to AGENTS.md', () => {

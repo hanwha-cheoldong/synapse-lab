@@ -192,3 +192,14 @@ export async function resolveBotClaudeSkillPolicy(
     extraSkillDirs: wantedSkills.length > 0 ? [mountRoot] : []
   }
 }
+
+/** The launch's policy lookup: null for a session that is not a bot's. */
+export function botClaudeSkillPolicyResolver<R>(
+  botOf: (record: R) => Bot | null | undefined,
+  homeOf: (bot: Bot) => string
+): (record: R, claudeConfigDir: string | null) => Promise<BotClaudeSkillPolicy | null> {
+  return async (record, claudeConfigDir) => {
+    const bot = botOf(record)
+    return bot ? resolveBotClaudeSkillPolicy(bot, homeOf(bot), claudeConfigDir) : null
+  }
+}

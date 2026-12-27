@@ -1,6 +1,6 @@
 import type { BotOfferAgentCheck } from '../../../../../../src/shared/bots/bot-create-offer-view'
 import type { BotAgent } from '../../../../../../src/shared/bot-types'
-import type { NewBotAgentChoices } from '../../../../bots/new-bot-host-reads'
+import type { NewBotAgentChoices } from '../../../../bots/create/new-bot-host-reads'
 import type { Translate } from '../../../../i18n/mobile-i18n'
 
 /** Whether `host` can run the agent a card asks for, from its New bot answer; a failed read is

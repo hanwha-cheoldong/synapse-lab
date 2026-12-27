@@ -18,7 +18,7 @@ import {
 } from '../../../../shared/rpc-contract/bot-avatar-params'
 import { readSharedBotActivity } from '../../../bots/bot-activity-host'
 import { runtimeBotChats } from '../../../bots/bot-chat-session'
-import { readPairedBotRosters, withPairedBotRosters } from '../../../bots/paired-bot-rosters'
+import { readPairedBotRosters, withPairedBotRosters } from '../../../bots/hosts/paired-bot-rosters'
 import { connectedClientRosters } from '../../orchestration/federation/client-asks/client-ask-listeners'
 import { clientAskCallerBotId } from '../../orchestration/federation/client-asks/client-ask-root-session'
 import { botOfSession } from '../../../bots/bot-session-tabs'
@@ -35,6 +35,7 @@ import { BOT_KICKOFF_METHODS } from './bots-kickoff'
 import { newHomeChatOf } from './bots-caller-home'
 import { createChatOrcaSessionIdResolver } from '../../orchestration/addressing/session-lineage/canonical-orca-session-id'
 import { namedOrCallerBot } from './bots-caller-bot'
+import { ownerOnly } from './bots-caller-gates'
 import { deleteBotHandler } from './bots-delete-cleanup'
 import { defineMethod, type RpcContext, notShared } from '../core'
 import { botSkillProjectViews } from '../../../bots/bot-skill-projects'
@@ -223,7 +224,10 @@ export const BOT_METHODS = [
     name: 'bots.delete',
     ...notShared('workspace'),
     params: BotDelete,
-    handler: (params, { runtime }) => deleteBotHandler(params, runtime)
+    handler: (params, context) => {
+      ownerOnly(context, 'Only your owner deletes a bot, in Synapse Lab.')
+      return deleteBotHandler(params, context.runtime)
+    }
   }),
   ...BOT_KICKOFF_METHODS,
   defineMethod({

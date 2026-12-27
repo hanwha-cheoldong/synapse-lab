@@ -153,7 +153,7 @@ describe('BotLarkSetupDialog manual-finish polling', () => {
     view.rerender(
       <TooltipProvider>
         <ConfirmationDialogProvider>
-          <BotLarkSetupDialog bot={BOT} open={true} onOpenChange={vi.fn()} />
+          <BotLarkSetupDialog bot={BOT} open onOpenChange={vi.fn()} />
         </ConfirmationDialogProvider>
       </TooltipProvider>
     )
@@ -702,7 +702,7 @@ describe('BotLarkSetupDialog duplicate App ID refusal', () => {
     expect(screen.getByLabelText('App ID').getAttribute('aria-invalid')).toBe('true')
   })
 
-  it('allows the same bot re-connecting its own App ID on the same computer (manual and replaceApp)', async () => {
+  it('allows the same CoBot re-connecting its own App ID on the same computer (manual and replaceApp)', async () => {
     const botWithApp: Bot = {
       ...BOT,
       larkApps: [{ appId: DUP_APP_ID, region: 'feishu' }]

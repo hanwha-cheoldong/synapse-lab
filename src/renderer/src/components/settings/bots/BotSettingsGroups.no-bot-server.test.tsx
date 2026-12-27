@@ -202,20 +202,21 @@ const buttonLabels = (): string[] =>
 const count = (text: string, labels: string[]): number =>
   labels.filter((label) => label === text).length
 
-describe('Settings › Bots for a paired server', () => {
-  it('with no bot, says once to create one there and offers no sign-in that would fail', async () => {
+describe('Settings › CoBots for a paired server', () => {
+  it('with no CoBot, says once to create one there and offers no sign-in that would fail', async () => {
     await showServer()
     expect(container.textContent?.split(LINE).length).toBe(2)
     const labels = buttonLabels()
     expect(labels).not.toContain('Connect Google')
     expect(labels).not.toContain('Finish setup')
-    expect(labels).not.toContain('Reconnect')
+    // Slack's alone: a pasted token needs no page.
+    expect(count('Reconnect', labels)).toBe(1)
     // What needs no page stays.
     expect(count('Unlink', labels)).toBe(3)
     expect(labels).toContain('Forget')
   })
 
-  it('follows the server’s bots live: buttons once it has one, the line again once it has none', async () => {
+  it('follows the server’s CoBots live: buttons once it has one, the line again once it has none', async () => {
     await showServer()
     expect(container.textContent).toContain(LINE)
 
@@ -232,10 +233,10 @@ describe('Settings › Bots for a paired server', () => {
     labels = buttonLabels()
     expect(labels).not.toContain('Connect Google')
     expect(labels).not.toContain('Finish setup')
-    expect(labels).not.toContain('Reconnect')
+    expect(count('Reconnect', labels)).toBe(1)
   })
 
-  it('with no bot, a Google account Google signed out offers no Reconnect', async () => {
+  it('with no CoBot, a Google account Google signed out adds no Reconnect', async () => {
     GOOGLE_ACCOUNTS.push({
       email: 'alex@acme.dev',
       status: 'reconnect',
@@ -244,14 +245,14 @@ describe('Settings › Bots for a paired server', () => {
     })
     await showServer()
     expect(container.textContent).toContain('alex@acme.dev')
-    expect(buttonLabels()).not.toContain('Reconnect')
+    expect(count('Reconnect', buttonLabels())).toBe(1)
 
     await serverBotsBecome([botOn(SERVER, 'server-bot')])
     // Slack, Linear, both GitHub users, and the Google account.
     expect(count('Reconnect', buttonLabels())).toBe(5)
   })
 
-  it('says nothing about a missing bot until the server’s list has answered', async () => {
+  it('says nothing about a missing CoBot until the server’s list has answered', async () => {
     let answer = (): void => {}
     serverListed = new Promise((resolve) => {
       answer = resolve

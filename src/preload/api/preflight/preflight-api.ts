@@ -42,6 +42,8 @@ export type PreflightStatus = {
     baseUrl: string | null
     baseUrlFromEnv?: boolean
     tokenConfigured: boolean
+    /** The login shell was still starting, so its exports are missing here: ask again. */
+    loginShellPending?: boolean
   }
 }
 
@@ -52,6 +54,7 @@ export type RefreshAgentsResult = {
   /** shell_hydrate uses the full shell PATH; sync_seed_only uses the packaged PATH seed. */
   pathSource: PathSource
   pathFailureReason: ShellHydrationFailureReason
+  modelCatalogsExpired?: boolean
 }
 
 export type PreflightRuntimeContext = {

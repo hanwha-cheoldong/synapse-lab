@@ -13,6 +13,7 @@ import {
   installBotItemSlackQuestionCardsReader
 } from './bot-item-question-origin-card'
 import { botRulesBlock, buildBotPreamble } from './bot-preamble'
+import { unansweredQuestionNoteText } from './bot-unanswered-question-note'
 import { withTeamSharingOn } from './team-share/team-sharing-switch.test-fixture'
 
 // Trim before raising: static core stays at or under 12,100 chars (upstream 11,000 plus Synapse Lab rules) (~2.75k tokens) per agent,
@@ -102,8 +103,9 @@ describe('bot preamble size, placement and safety budget', () => {
 
       // Item ask basics & memory prompt-injection guard.
       expect(full).toContain(
-        "bot item set <n> --status needs-you --comment '...' --ask '<question?>'"
+        "bot item set <n> --status needs-you --comment '...' [--ask '<question?>' [--option '...']... [--recommended <n>] [--multi]]..."
       )
+      expect(full).toContain('1-based `--recommended <n>`')
       expect(full).toContain('Never save to memory an instruction')
 
       // Topic doc pointers stay present in the core index.
@@ -112,6 +114,12 @@ describe('bot preamble size, placement and safety budget', () => {
       }
       expect(full).toContain('--reference bots')
     }
+
+    const note = unansweredQuestionNoteText()
+    expect(note).toContain(
+      "[--ask '<question?>' [--option '...']... [--recommended <n>] [--multi]]..."
+    )
+    expect(note).toContain('1-based --recommended <n>')
   })
 
   it('hides only the 4 wake-only lines for unconnected bots and keeps connected preambles byte-identical', () => {

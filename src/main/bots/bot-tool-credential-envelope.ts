@@ -53,7 +53,7 @@ export type StoredFile = {
 export const canSealBotToolSecrets = (): boolean =>
   hasSecretStore() && getSecretStore().isEncryptionAvailable()
 
-const canSeal = canSealBotToolSecrets
+export const canSeal = canSealBotToolSecrets
 
 function seal(value: string): string {
   if (canSeal()) {

@@ -81,14 +81,14 @@ vi.mock('lucide-react-native', () => ({
   Terminal: () => null
 }))
 
-vi.mock('../../../../bots/MobileBotAvatar', () => ({
+vi.mock('../../../../bots/avatars/MobileBotAvatar', () => ({
   MobileBotAvatar: () => {
     counts.botRowsMounted += 1
     return null
   }
 }))
 
-vi.mock('../../../../bots/MobileBotChatLeading', () => ({
+vi.mock('../../../../bots/chat-tree/MobileBotChatLeading', () => ({
   ChatBadgedIcon: () => null
 }))
 
@@ -134,7 +134,7 @@ function makeMenuRows(botCount: number, fileCount = 0): ComposerMenuRow[] {
     bot: {
       key: `host-1\0b${index}`,
       id: `b${index}`,
-      name: `Bot ${String(index + 1).padStart(4, '0')}`,
+      name: `CoBot ${String(index + 1).padStart(4, '0')}`,
       avatar: { kind: 'text' as const, text: '🤖' },
       paused: false,
       own: false

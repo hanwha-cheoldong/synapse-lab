@@ -2,8 +2,8 @@ import { createElement } from 'react'
 import { act, create, type ReactTestRenderer } from 'react-test-renderer'
 import { afterEach, expect, it, vi } from 'vitest'
 import type { NativeChatMessage } from '../../../../../../src/shared/native-chat/native-chat-types'
-import { phoneBotSchema } from '../../../../bots/host-bots-operations'
-import type { RouteBot } from '../../../../bots/use-route-bot'
+import { phoneBotSchema } from '../../../../bots/core/host-bots-operations'
+import type { RouteBot } from '../../../../bots/panel/use-route-bot'
 import { MobileNativeChatBotIdentityContext } from '../../mobile-native-chat-bot-identity'
 import { MobileSessionBotIdentity } from '../../MobileSessionBotIdentity'
 import { useMobileNativeChatQuietAnswers } from './use-mobile-native-chat-quiet-answers'
@@ -95,14 +95,14 @@ function mount(inBotChat: boolean) {
   })
 }
 
-it("leaves out a bot's marker-only answer, so its turn's calls stay one live run", () => {
+it("leaves out a CoBot's marker-only answer, so its turn's calls stay one live run", () => {
   mount(true)
   expect([...result!.undrawnRows]).toEqual([2])
   expect(result!.runs).toEqual([['build', 'test']])
   expect(result!.trailingRunIndex).toBe(3)
 })
 
-it("leaves out a bot's marker-only answer in another chat of its workspace", () => {
+it("leaves out a CoBot's marker-only answer in another chat of its workspace", () => {
   const bot = phoneBotSchema.parse({
     id: 'bot-1',
     name: 'Scout',
@@ -149,7 +149,7 @@ it("leaves out a bot's marker-only answer in another chat of its workspace", () 
   expect([...result!.undrawnRows]).toEqual([2])
 })
 
-it('draws an agent row as written outside a bot chat', () => {
+it('draws an agent row as written outside a CoBot chat', () => {
   mount(false)
   expect(result!.undrawnRows.size).toBe(0)
   // The marker splits the calls, and a lone call is no run.

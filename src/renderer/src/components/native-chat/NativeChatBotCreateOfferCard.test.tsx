@@ -25,7 +25,7 @@ import {
   NativeChatBotKickoffContext,
   type NativeChatBotKickoffView
 } from './native-chat-bot-kickoff-view'
-import '../bots/NewBotDialog'
+import '../bots/create/NewBotDialog'
 import { NativeChatBotCreateOfferCard } from './NativeChatBotCreateOfferCard'
 
 const catalog = vi.hoisted(() => {
@@ -253,7 +253,7 @@ function card(input?: BotCreateOfferRecord | string) {
   const sessionId = typeof input === 'string' ? input : undefined
   const content = (
     <TooltipProvider>
-      <NativeChatBotCreateOfferCard offer={record} messageId="card" fallback="A bot offer" />
+      <NativeChatBotCreateOfferCard offer={record} messageId="card" fallback="A CoBot offer" />
     </TooltipProvider>
   )
   const kickoff = sessionId ? kickoffContext(sessionId) : null
@@ -402,7 +402,7 @@ it('settles a reservation left pending from the destination receipt instead of c
   ).toBe(false)
 })
 
-it('shows the owner Create bot and Edit without Not now', async () => {
+it('shows the owner Create CoBot and Edit without Not now', async () => {
   card('owner-home')
   const create = screen.getByRole<HTMLButtonElement>('button', { name: 'Create CoBot' })
   await waitFor(() => expect(create.disabled).toBe(false))

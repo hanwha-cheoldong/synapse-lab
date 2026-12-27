@@ -1,7 +1,7 @@
 import { defineFixture } from '../../component-fixtures/component-fixture'
 import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
 import { i18n, loadRendererUiLanguage } from '@/i18n/i18n'
-import { BotToolEditor } from './BotToolEditor'
+import { BotToolEditor } from './tools/BotToolEditor'
 import type { BotToolDetails } from '../../../../shared/bot-tools'
 
 const savedCommand: BotToolDetails = {

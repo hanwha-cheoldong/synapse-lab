@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Bot } from '../../../../shared/bot-types'
 import type * as BotHomeOpenModule from '@/lib/bot-home-open'
+import type * as LazyWithRetryModule from '@/app-shell/startup/lazy-with-retry'
 import type * as SharedBotChatOpenModule from '@/lib/agent-session/open/shared-bot-chat-open'
 import type {
   SharedBotHostsState,
@@ -29,6 +30,7 @@ const mocks = vi.hoisted(() => {
     revealHome: vi.fn(),
     openSharedBotChat: vi.fn(),
     openBotWorkspacePromises,
+    openerLoad: { waiting: false, until: Promise.resolve() },
     dialHeldNow: vi.fn(async () => {})
   }
 })
@@ -64,10 +66,22 @@ vi.mock('@/lib/agent-session/open/shared-bot-chat-open', async (importOriginal) 
     }
   }
 })
+vi.mock('@/app-shell/startup/lazy-with-retry', async (importOriginal) => {
+  const actual = await importOriginal<typeof LazyWithRetryModule>()
+  const loadChunkWithRetry: typeof actual.loadChunkWithRetry = async (factory, options) => {
+    if (options?.reloadKey === 'shared-bot-chat-open') {
+      mocks.openerLoad.waiting = true
+      await mocks.openerLoad.until
+    }
+    return actual.loadChunkWithRetry(factory, options)
+  }
+  return { ...actual, loadChunkWithRetry }
+})
 vi.mock('sonner', () => ({ toast: { error: mocks.error } }))
 vi.mock('./BotHoverNeedsYou', () => ({ revealBotHome: mocks.revealHome }))
 
 import { openBotFromSidebar } from './BotRow'
+import { openBotHomeTab } from '@/lib/bot-home-open'
 import { setWindowOwnershipSnapshot } from '@/lib/workspace/ownership/window-ownership-client'
 
 const HOME_ID = 'bot-home-1'
@@ -130,7 +144,7 @@ afterEach(() => {
   clearRuntimeCompatibilityCache()
 })
 
-describe('connecting shared bot placeholder hand-off', () => {
+describe('connecting shared CoBot placeholder hand-off', () => {
   const SHARED_ENV_ID = 'shared-env-1'
   const SHARED_HOST = toRuntimeExecutionHostId(SHARED_ENV_ID)
   const SHARED_HOME_ID = 'shared-home-1'
@@ -308,7 +322,7 @@ describe('connecting shared bot placeholder hand-off', () => {
     expect(mocks.dialHeldNow.mock.calls).toEqual([[{ environmentId: SHARED_ENV_ID }]])
   })
 
-  it('opens the shared bot Home chat when its folder is already in the catalog with 0 tabs', async () => {
+  it('opens the shared CoBot Home chat when its folder is already in the catalog with 0 tabs', async () => {
     mockSharedBotRpc()
 
     publishHosts({ hosts: [acceptedShare], sharing: true, requests: [] })
@@ -334,7 +348,7 @@ describe('connecting shared bot placeholder hand-off', () => {
     expect(useAppStore.getState().getActiveTab(SHARED_HOME_KEY)?.entityId).toBe(SHARED_SESSION_ID)
   })
 
-  it('aborts the handed-off open when a new pending open for another shared bot starts mid-flight', async () => {
+  it('aborts the handed-off open when a new pending open for another shared CoBot starts mid-flight', async () => {
     const openChat = Promise.withResolvers<{ sessionId: string }>()
     mockSharedBotRpc(openChat.promise)
 
@@ -375,7 +389,7 @@ describe('connecting shared bot placeholder hand-off', () => {
     expect(readSharedBotPendingOpen()).toEqual({ hostId: SECOND_HOST, botId: 'shared-bot-2' })
   })
 
-  it('stays aborted when a competing connecting shared bot goes offline before the first open resolves', async () => {
+  it('stays aborted when a competing connecting shared CoBot goes offline before the first open resolves', async () => {
     const openChat = Promise.withResolvers<{ sessionId: string }>()
     mockSharedBotRpc(openChat.promise)
 
@@ -421,5 +435,30 @@ describe('connecting shared bot placeholder hand-off', () => {
 
     expect(mocks.openSharedBotChat).not.toHaveBeenCalled()
     expect(useAppStore.getState().unifiedTabsByWorktree[SHARED_HOME_KEY] ?? []).toHaveLength(0)
+  })
+
+  it('keeps the chat picked while the Home opener was still loading', async () => {
+    mockSharedBotRpc()
+    publishHosts({
+      hosts: [{ ...acceptedShare, link: 'live', accepting: false }],
+      sharing: true,
+      requests: []
+    })
+    publishBots([hostSharedBot], LIST_META, SHARED_HOST)
+    const load = Promise.withResolvers<void>()
+    mocks.openerLoad.waiting = false
+    mocks.openerLoad.until = load.promise
+
+    const opening = openBotHomeTab(readHostBots(SHARED_HOST)[0]!)
+    await vi.waitFor(() => expect(mocks.openerLoad.waiting).toBe(true))
+    useAppStore.getState().createUnifiedTab(SHARED_HOME_KEY, 'agent-session', {
+      entityId: 'picked-thread',
+      label: 'Picked',
+      activate: true
+    })
+    load.resolve()
+
+    await expect(opening).resolves.toBe(false)
+    expect(useAppStore.getState().getActiveTab(SHARED_HOME_KEY)?.entityId).toBe('picked-thread')
   })
 })

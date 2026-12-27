@@ -21,7 +21,9 @@ export async function probeHostedReviewProviderAuth(
   previous?: HostedReviewProviderAuth | null
 ): Promise<HostedReviewProviderAuth> {
   if (previous) {
-    const { bitbucket, bitbucketDataCenter, azureDevOps, gitea } = previous
+    const { bitbucket, bitbucketDataCenter, azureDevOps } = previous
+    // A login shell still starting may yet bring the Gitea token.
+    const gitea = previous.gitea?.loginShellPending ? await getGiteaAuthStatus() : previous.gitea
     return { bitbucket, bitbucketDataCenter, azureDevOps, gitea }
   }
   const [bitbucket, bitbucketDataCenter, azureDevOps, gitea] = await Promise.all([

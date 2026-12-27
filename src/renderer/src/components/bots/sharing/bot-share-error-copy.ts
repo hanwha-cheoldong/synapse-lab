@@ -64,7 +64,10 @@ function copyFor(code: BotShareErrorCode): string {
         "Couldn't reach Orca Cloud. Check your connection and try again."
       )
     case BOT_SHARE_ERRORS.newerSchema:
-      return translate('bots.share.error.newerSchema', 'Update Orca to open this shared bot.')
+      return translate(
+        'bots.share.error.newerSchema',
+        'Update Synapse Lab to open this shared bot.'
+      )
     case BOT_SHARE_ERRORS.packageInvalid:
       return translate(
         'bots.share.error.packageInvalid',

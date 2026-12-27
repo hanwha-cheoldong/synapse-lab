@@ -43,7 +43,7 @@
     },
     "publisher": {
       "deprecated": true,
-      "description": "Deprecated: leave it out. Orca derives the publisher from where the plugin comes from, the way a Go module is named by its repository path: the repository owner for the official and community catalogs and for Git URL installs (`acme` for `github.com/acme/gleam-syntax`), and `local` for a folder. A value here is ignored for catalog and Git installs. Leaving it out needs `engines.orca` of at least `>=1.4.246`, because older Orca requires it; if you keep it for older Orca, it must equal the repository owner. Reserved owners (`stablyai`, `official`, `anthropic`, `openai`, `github` and any starting `orca`) and ids starting `orca-` install only from Orca's official catalog.",
+      "description": "Deprecated: leave it out. Synapse Lab derives the publisher from where the plugin comes from, the way a Go module is named by its repository path: the repository owner for the official and community catalogs and for Git URL installs (`acme` for `github.com/acme/gleam-syntax`), and `local` for a folder. A value here is ignored for catalog and Git installs. Leaving it out needs `engines.orca` of at least `>=1.4.246`, because older Synapse Lab requires it; if you keep it for older Synapse Lab, it must equal the repository owner. Reserved owners (`stablyai`, `official`, `anthropic`, `openai`, `github` and any starting `orca`) and ids starting `orca-` install only from Synapse Lab's official catalog.",
       "x-orca-since": "1.4.160",
       "examples": [
         "acme"
@@ -155,7 +155,7 @@
           "type": "string",
           "maxLength": 64,
           "pattern": "^>=\\d+\\.\\d+\\.\\d+$",
-          "description": "Oldest Orca release this plugin runs on, as `>=x.y.z`. Raise it to the newest \"Since\" of any field you use; a format 2 manifest needs at least `>=1.4.245`, because older Orca cannot read format 2.",
+          "description": "Oldest Synapse Lab release this plugin runs on, as `>=x.y.z`. Raise it to the newest \"Since\" of any field you use; a format 2 manifest needs at least `>=1.4.245`, because older Synapse Lab cannot read format 2.",
           "x-orca-since": "1.4.160",
           "examples": [
             ">=1.4.245"
@@ -834,7 +834,7 @@
           }
         },
         "onError": {
-          "description": "What Orca does when this plugin's hook throws, times out, crashes or does not start: `pass` (the default) carries on as if it passed; `deny` refuses the action, naming the plugin, so a guard fails closed. Ignored for hooks that only observe.",
+          "description": "What Synapse Lab does when this plugin's hook throws, times out, crashes or does not start: `pass` (the default) carries on as if it passed; `deny` refuses the action, naming the plugin, so a guard fails closed. Ignored for hooks that only observe.",
           "x-orca-since": "1.4.248",
           "type": "string",
           "enum": [

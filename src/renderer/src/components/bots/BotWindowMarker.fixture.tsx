@@ -40,7 +40,7 @@ function makeBot(id: string, name: string, fields: Partial<Bot> = {}): Bot {
 }
 
 const layoutOwner = makeBot('layout-owner', 'Layout owner', { updatedAt: now - 5_000 })
-const botBuilder = makeBot('bot-builder', 'Bot builder', { updatedAt: now - 3 * MIN })
+const botBuilder = makeBot('bot-builder', 'CoBot builder', { updatedAt: now - 3 * MIN })
 const releaseBot = makeBot('release-manager', 'Release manager', { updatedAt: now - 45 * MIN })
 
 function makeHome(bot: Bot, unread = false) {
@@ -195,7 +195,7 @@ export const markerRowBeforeAfter = defineFixture({
             <BotRow
               bot={layoutOwner}
               home={makeHome(layoutOwner)}
-              isActive={true}
+              isActive
               fold={FOLD}
               onOpen={() => {}}
             />

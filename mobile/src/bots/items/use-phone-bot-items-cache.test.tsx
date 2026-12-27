@@ -7,7 +7,7 @@ import {
 } from '../../test-support/rpc-recording/react-mounting/hook-mount'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import type { RpcResponse } from '../../transport/rpc/rpc-wire-types'
-import { hostBotsKey } from '../host-bots-read'
+import { hostBotsKey } from '../core/host-bots-read'
 import { botItemsFamily, usePhoneBotItems, type PhoneBotItems } from './use-phone-bot-items'
 
 const reply = (uids: number[], more: Record<string, unknown> = {}): RpcResponse => ({
@@ -104,7 +104,7 @@ it('keeps the cached list and reports the error when the refresh on reopen fails
 it.each([
   ['another paired host', { hostKey: hostBotsKey('paired-2'), botId: 'bot-a' }],
   ['a server the host relays', { hostKey: hostBotsKey('paired-1', 'ssh:box'), botId: 'bot-a' }],
-  ['another bot', { hostKey: hostBotsKey('paired-1'), botId: 'bot-b' }]
+  ['another CoBot', { hostKey: hostBotsKey('paired-1'), botId: 'bot-b' }]
 ])('never shows one list under %s', async (_name, other) => {
   page.mount()
   await port.answer(reply([1]))

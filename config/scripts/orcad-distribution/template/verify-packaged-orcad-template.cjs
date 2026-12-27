@@ -274,7 +274,7 @@ function verifyPackagedOrcadTemplate(resourcesDir, targets) {
   const manifest = requireRecord(readManifest(templateDir), 'manifest')
   if (!targets) {
     targets =
-      '1' === process.env.ORCA_REQUIRE_ORCAD_TEMPLATE
+      process.env.ORCA_REQUIRE_ORCAD_TEMPLATE === '1'
         ? ORCAD_TEMPLATE_TARGETS
         : Object.keys(requireRecord(manifest.targets, 'targets')).filter((target) => {
             return !COMPAT_SERVER_TARGETS.includes(target)
@@ -339,7 +339,7 @@ function verifyPackagedOrcadTemplate(resourcesDir, targets) {
   }
 
   const manifestTargets = requireRecord(manifest.targets, 'targets')
-  // Compat targets (design D6 rung B) are optional: a build without the compat slot omits them.
+  // Compat targets are optional: a build without the compat slot omits them.
   const compatTargets = COMPAT_SERVER_TARGETS.filter((target) =>
     Object.hasOwn(manifestTargets, target)
   )

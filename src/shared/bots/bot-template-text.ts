@@ -228,6 +228,8 @@ function translatedSkillName(skill: BotTemplateSkill, t: Translate): string {
       return t('bots.templateSkills.serverDbJpa', 'server-db-jpa')
     case 'server-mybatis':
       return t('bots.templateSkills.serverMybatis', 'server-mybatis')
+    case 'server-korea-si':
+      return t('bots.templateSkills.serverKoreaSi', 'server-korea-si')
     case 'server-tdd-testing':
       return t('bots.templateSkills.serverTddTesting', 'server-tdd-testing')
     case 'server-code-review-security':

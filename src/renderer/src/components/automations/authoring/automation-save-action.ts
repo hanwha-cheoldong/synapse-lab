@@ -195,5 +195,3 @@ export function createAutomationSaveAction(context: AutomationSaveContext) {
     }
   }
 }
-
-export type AutomationSaveAction = ReturnType<typeof createAutomationSaveAction>

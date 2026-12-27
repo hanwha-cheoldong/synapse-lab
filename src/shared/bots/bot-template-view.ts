@@ -108,6 +108,8 @@ export const BOT_TEMPLATE_SKILL_LINES: Record<BotTemplateSkill, string> = {
     'JPA query performance (N+1, indexing), transaction hygiene, and zero-downtime DB migrations.',
   'server-mybatis':
     'MyBatis/iBatis mapper XML, dynamic SQL safety, result maps, procedures, batch writes, transactions, and version compatibility.',
+  'server-korea-si':
+    'Korean SI/SM rules: client source permission, data, closed networks, audit deliverables, finance and public regulations, eGovFrame, JEUS, Tibero, Nexacro.',
   'server-tdd-testing':
     'Unit, slice, and integration tests for Spring Boot using JUnit 5, MockK/Mockito, and Testcontainers.',
   'server-code-review-security':

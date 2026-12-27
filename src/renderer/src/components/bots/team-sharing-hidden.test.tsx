@@ -28,7 +28,7 @@ import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
 import { SESSION_TABS_PERSON_LIST_RUNTIME_CAPABILITY } from '../../../../shared/remote-runtime/protocol/session-tabs-runtime-capabilities'
 import { BotSharedFromSchema } from '../../../../shared/bots/bot-shared-from'
 import type { Bot } from '../../../../shared/bot-types'
-import { useBotPeoplePick } from './BotPersonPickItems'
+import { useBotPeoplePick } from './access/BotPersonPickItems'
 import { BotPanelHeader } from './BotPanelHeader'
 import { BotSidebarOptionsMenu } from './BotSidebarOptionsMenu'
 import { BotSharedFromLine } from './settings-view/BotSharedFromLine'
@@ -137,7 +137,7 @@ it('leaves a teammate’s workspace for the owner’s own when sharing is switch
   expect(useAppStore.getState().activeWorktreeId).toBe('folder:home-1')
 })
 
-it('hides Ask before removing access in Settings › Bots until team sharing is offered', async () => {
+it('hides Ask before removing access in Settings › CoBots until team sharing is offered', async () => {
   render(
     <TooltipProvider>
       <ConfirmationDialogProvider>

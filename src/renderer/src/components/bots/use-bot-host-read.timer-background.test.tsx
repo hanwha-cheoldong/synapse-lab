@@ -24,7 +24,7 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-it('sends a bot view’s timer re-read of a relayed WSL host as background', async () => {
+it('sends a CoBot view’s timer re-read of a relayed WSL host as background', async () => {
   vi.useFakeTimers()
   vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible')
   vi.stubGlobal('navigator', { userActivation: { isActive: false } })
@@ -52,7 +52,7 @@ it('sends a bot view’s timer re-read of a relayed WSL host as background', asy
     { hostId: toRuntimeExecutionHostId(RELAYED) }
   )
   const read = createBotHostRead<number>(
-    'test.chatTree',
+    'bots.chatTree',
     () => 0,
     'test read failed',
     ['items'],

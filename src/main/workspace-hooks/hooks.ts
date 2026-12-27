@@ -3,13 +3,16 @@ import { windowsComSpec } from '@orca/process-host/windows-system-binary'
 import { wslBridgeOfflineDistroOfPath } from '../wsl/host-lifecycle/wsl-bridge-offline'
 import { access } from 'node:fs/promises'
 import { join } from 'node:path'
-import { parseRepoConfigFile } from '../../shared/workspace-setup/orca-yaml'
+import { readNodeFileWithinLimit } from '../../shared/file-content/node-bounded-file-reader'
+import { MAX_ORCA_YAML_BYTES } from '../../shared/workspace-setup/orca-yaml-file-limit'
+import { isENOENT } from '../filesystem/local-file-io/filesystem-path-containment'
+import { parseOrcaYamlFile, parseRepoConfigFile } from '../../shared/workspace-setup/orca-yaml'
 import {
   selectRepoConfigFileName,
   type RepoConfigFileName
 } from '../../shared/workspace-setup/repo-config-file'
 import { isDefinitiveAbsence } from '../../shared/errors/definitive-filesystem-absence'
-import { readWorkspaceRepoConfig } from './repo-config-read'
+import { findWorkspaceConfigFile } from './repo-config-read'
 import { windowsFsPath } from '../wsl/filesystem/wsl-unc-drive-fs-path'
 import { resolveHookCommandSourcePolicy } from '../../shared/workspace-setup/hooks/hook-command-source-policy'
 import { getEffectiveHooksFromConfig } from './effective-hook-config'
@@ -70,7 +73,7 @@ async function getHookShell(): Promise<string> {
 }
 
 export function loadHooks(repoPath: string): OrcaHooks | null {
-  // An offline bridge project's orca.yaml is reached only over 9P (slice 10): it has no hooks now.
+  // An offline bridge project's orca.yaml is reached only over 9P: it has no hooks now.
   if (wslBridgeOfflineDistroOfPath(repoPath)) {
     return null
   }
@@ -96,25 +99,38 @@ export function loadHooks(repoPath: string): OrcaHooks | null {
 
 /** Single async read returning both presence and parsed hooks; only definitive absence means no file. */
 export async function readHooksFileAsync(
-  repoPath: string
-): Promise<{ exists: boolean; hooks: OrcaHooks | null }> {
+  repoPath: string,
+  beforeOpen?: () => void,
+  invalidVersion?: string
+) {
   if (wslBridgeOfflineDistroOfPath(repoPath)) {
     return { exists: false, hooks: null }
   }
-  const config = await readWorkspaceRepoConfig(repoPath)
-  return { exists: config !== null, hooks: config?.hooks ?? null }
+  const file = await findWorkspaceConfigFile(repoPath)
+  if (!file) {
+    return { exists: false, hooks: null }
+  }
+  try {
+    const { buffer, stats } = await readNodeFileWithinLimit(file.path, MAX_ORCA_YAML_BYTES, {
+      regularFileOnly: true,
+      beforeOpen
+    })
+    const version = [file.fileName, stats.ino, stats.size, stats.mtimeMs, stats.ctimeMs].join(':')
+    const hooks =
+      invalidVersion === version ? undefined : parseOrcaYamlFile(buffer.toString('utf-8'))
+    return hooks === undefined
+      ? { exists: true, hooks: null, unreadable: true as const, invalidVersion: version }
+      : { exists: true, hooks: hooks && { ...hooks, configFileName: file.fileName } }
+  } catch (error) {
+    return isENOENT(error)
+      ? { exists: false, hooks: null }
+      : { exists: true, hooks: null, unreadable: true as const }
+  }
 }
 
 /** `loadHooks` off the main thread's sync fs: a missing or unreadable file is no hooks either way. */
 export async function loadHooksAsync(repoPath: string): Promise<OrcaHooks | null> {
   return (await readHooksFileAsync(repoPath)).hooks
-}
-
-export function getEffectiveHooks(
-  repo: WorkspaceHookOwner,
-  worktreePath?: string
-): OrcaHooks | null {
-  return getEffectiveHooksFromConfig(repo, loadHooks(worktreePath ?? repo.path))
 }
 
 export async function getEffectiveHooksAsync(
@@ -140,13 +156,6 @@ function resolveSetupCommandSource(
     return { source: 'both', command: `${yamlSetup}\n${localSetup}` }
   }
   return yamlSetup ? { source: 'yaml', command: yamlSetup } : null
-}
-
-export function getSetupCommandSource(
-  repo: WorkspaceHookOwner,
-  worktreePath?: string
-): { source: 'yaml' | 'local' | 'both'; command: string } | null {
-  return resolveSetupCommandSource(repo, loadHooks(worktreePath ?? repo.path))
 }
 
 export async function getSetupCommandSourceAsync(
