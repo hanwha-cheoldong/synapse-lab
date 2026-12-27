@@ -10,17 +10,19 @@ export function useWikiSettings(): {
   const [view, setView] = useState<WikiSettingsView | null>(null)
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
-  const run = useCallback(async (request: () => Promise<WikiSettingsView>) => {
+  // Promise chaining: React Compiler cannot compile try/finally.
+  const run = useCallback((request: () => Promise<WikiSettingsView>): Promise<void> => {
     setBusy(true)
-    try {
-      setView(await request())
-      setFailed(false)
-    } catch (error) {
-      console.error('[wiki-settings] request failed', error)
-      setFailed(true)
-    } finally {
-      setBusy(false)
-    }
+    return request()
+      .then((next) => {
+        setView(next)
+        setFailed(false)
+      })
+      .catch((error) => {
+        console.error('[wiki-settings] request failed', error)
+        setFailed(true)
+      })
+      .finally(() => setBusy(false))
   }, [])
   useEffect(() => {
     void run(() => window.api.wiki.read())

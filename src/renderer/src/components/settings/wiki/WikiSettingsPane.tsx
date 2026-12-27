@@ -1,4 +1,4 @@
-import { translate } from '@/i18n/i18n'
+import { useTranslate } from '@/i18n/use-translate'
 import type { WikiSettingsView } from '../../../../../shared/wiki/wiki-settings'
 import { Button } from '../../ui/button'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
@@ -15,12 +15,13 @@ import { wikiFolderProblem, wikiSkippedReason } from './wiki-settings-text'
 type Run = ReturnType<typeof useWikiSettings>['run']
 
 export function WikiSettingsPane(): React.JSX.Element {
+  const t = useTranslate()
   const { view, busy, failed, run } = useWikiSettings()
   return (
     <div className="space-y-6">
       {failed ? (
         <p role="alert" className="text-sm text-destructive">
-          {translate('settings.wiki.requestFailed', 'The wiki settings request failed. Try again.')}
+          {t('settings.wiki.requestFailed', 'The wiki settings request failed. Try again.')}
         </p>
       ) : null}
       {view ? <WikiSettingsContent view={view} busy={busy} run={run} /> : null}
@@ -37,13 +38,14 @@ function WikiSettingsContent({
   busy: boolean
   run: Run
 }): React.JSX.Element {
+  const t = useTranslate()
   const choose = (): void => void run(() => window.api.wiki.chooseFolder())
   if (view.status === 'settings-unreadable') {
     return (
       <SettingsGroup bodyClassName="py-4">
         <div className="flex flex-col items-start gap-3">
           <p role="alert" className="text-sm text-destructive">
-            {translate(
+            {t(
               'settings.wiki.unreadableSettings',
               'The saved wiki settings cannot be read, so nothing is sent to external AI. Reset them to set up the wiki again. Your documents are not touched.'
             )}
@@ -53,7 +55,7 @@ function WikiSettingsContent({
             disabled={busy}
             onClick={() => void run(() => window.api.wiki.resetSettings())}
           >
-            {translate('settings.wiki.reset', 'Reset wiki settings')}
+            {t('settings.wiki.reset', 'Reset wiki settings')}
           </Button>
         </div>
       </SettingsGroup>
@@ -64,19 +66,19 @@ function WikiSettingsContent({
       <SettingsGroup bodyClassName="py-4">
         <div className="flex flex-col items-start gap-3">
           <p className="text-sm">
-            {translate(
+            {t(
               'settings.wiki.intro.what',
               'The wiki keeps plans, decisions, work results and references as plain Markdown files, so you can find them again with their sources.'
             )}
           </p>
           <p className="text-sm text-muted-foreground">
-            {translate(
+            {t(
               'settings.wiki.intro.where',
               'The files are stored in a folder on this computer that you choose, and any editor can open them. Existing files are not moved, renamed or changed. Nothing is included for external AI until you pick it.'
             )}
           </p>
           <Button disabled={busy} onClick={choose}>
-            {translate('settings.wiki.chooseFolder', 'Choose or create a folder')}
+            {t('settings.wiki.chooseFolder', 'Choose or create a folder')}
           </Button>
         </div>
       </SettingsGroup>
@@ -86,8 +88,8 @@ function WikiSettingsContent({
   return (
     <>
       <SettingsGroup
-        title={translate('settings.wiki.folder.title', 'Wiki folder')}
-        description={translate(
+        title={t('settings.wiki.folder.title', 'Wiki folder')}
+        description={t(
           'settings.wiki.folder.description',
           'Changing or disconnecting the folder leaves its files where they are. A new folder starts with nothing included.'
         )}
@@ -103,11 +105,11 @@ function WikiSettingsContent({
           <div className="flex flex-wrap gap-2">
             {problem ? (
               <Button disabled={busy} onClick={choose}>
-                {translate('settings.wiki.reconnect', 'Reconnect')}
+                {t('settings.wiki.reconnect', 'Reconnect')}
               </Button>
             ) : (
               <Button variant="outline" disabled={busy} onClick={choose}>
-                {translate('settings.wiki.changeFolder', 'Change folder')}
+                {t('settings.wiki.changeFolder', 'Change folder')}
               </Button>
             )}
             <Button
@@ -115,14 +117,14 @@ function WikiSettingsContent({
               disabled={busy}
               onClick={() => void run(() => window.api.wiki.read())}
             >
-              {translate('settings.wiki.refresh', 'Refresh')}
+              {t('settings.wiki.refresh', 'Refresh')}
             </Button>
             <Button
               variant="ghost"
               disabled={busy}
               onClick={() => void run(() => window.api.wiki.disconnect())}
             >
-              {translate('settings.wiki.disconnect', 'Disconnect')}
+              {t('settings.wiki.disconnect', 'Disconnect')}
             </Button>
           </div>
         </div>
@@ -141,6 +143,7 @@ function WikiIncludeSettings({
   busy: boolean
   run: Run
 }): React.JSX.Element {
+  const t = useTranslate()
   const rootPath = view.rootPath ?? ''
   const setIncluded = (kind: 'folder' | 'file', path: string, included: boolean): void =>
     void run(() => window.api.wiki.setIncluded({ rootPath, kind, path, included }))
@@ -148,8 +151,8 @@ function WikiIncludeSettings({
   return (
     <>
       <SettingsGroup
-        title={translate('settings.wiki.include.title', 'Included for external AI')}
-        description={translate(
+        title={t('settings.wiki.include.title', 'Included for external AI')}
+        description={t(
           'settings.wiki.include.description',
           'Including a folder also includes its subfolders and files added later. Files at the top of the wiki folder are picked one by one.'
         )}
@@ -157,14 +160,14 @@ function WikiIncludeSettings({
       >
         <div className="flex flex-col items-start gap-3">
           <p className="text-sm font-medium" aria-live="polite">
-            {translate('settings.wiki.include.count', 'Included files: {{included}} of {{total}}', {
+            {t('settings.wiki.include.count', 'Included files: {{included}} of {{total}}', {
               included: countIncludedFiles(view),
               total: countListedFiles(view)
             })}
           </p>
           {view.truncated ? (
             <p className="text-xs text-muted-foreground">
-              {translate(
+              {t(
                 'settings.wiki.include.truncated',
                 'This folder is too large to list completely. Counts and the list are partial.'
               )}
@@ -181,31 +184,31 @@ function WikiIncludeSettings({
           </div>
           <ul className="list-disc space-y-1 pl-4 text-xs text-muted-foreground">
             <li>
-              {translate(
+              {t(
                 'settings.wiki.notice.history',
                 'The change history folder (history) is never sent.'
               )}
             </li>
             <li>
-              {translate(
+              {t(
                 'settings.wiki.notice.parentNames',
                 'When you pick single files, the names of the folders above them may be sent too.'
               )}
             </li>
             <li>
-              {translate(
+              {t(
                 'settings.wiki.notice.revoke',
                 'Clearing a selection stops later requests. What was already sent cannot be taken back.'
               )}
             </li>
             <li>
-              {translate(
+              {t(
                 'settings.wiki.notice.typedTitles',
                 'Links to documents that are not included are removed, but a title typed into the text is not filtered out.'
               )}
             </li>
             <li>
-              {translate(
+              {t(
                 'settings.wiki.notice.botAccess',
                 'A CoBot with file permission can open the wiki folder directly. These choices do not stop that.'
               )}
@@ -215,8 +218,8 @@ function WikiIncludeSettings({
       </SettingsGroup>
       {missing.length > 0 ? (
         <SettingsGroup
-          title={translate('settings.wiki.missing.title', 'Not found')}
-          description={translate(
+          title={t('settings.wiki.missing.title', 'Not found')}
+          description={t(
             'settings.wiki.missing.description',
             'These choices are kept. Something that appears at the same path is included again.'
           )}
@@ -231,7 +234,7 @@ function WikiIncludeSettings({
                 disabled={busy}
                 onClick={() => setIncluded(entry.kind, entry.path, false)}
               >
-                {translate('settings.wiki.missing.remove', 'Remove')}
+                {t('settings.wiki.missing.remove', 'Remove')}
               </Button>
             </div>
           ))}
@@ -239,7 +242,7 @@ function WikiIncludeSettings({
       ) : null}
       {view.skipped.length > 0 ? (
         <SettingsGroup
-          title={translate('settings.wiki.skipped.title', 'Skipped')}
+          title={t('settings.wiki.skipped.title', 'Skipped')}
           bodyClassName="divide-y divide-border"
         >
           {view.skipped.map((entry) => (

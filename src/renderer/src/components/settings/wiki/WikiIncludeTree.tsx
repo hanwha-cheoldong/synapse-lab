@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ChevronDown, ChevronRight, FileText, Folder } from 'lucide-react'
-import { translate } from '@/i18n/i18n'
+import { useTranslate } from '@/i18n/use-translate'
 import type { WikiSendSelection } from '../../../../../shared/wiki/wiki-path-rules'
 import { Button } from '../../ui/button'
 import { Checkbox } from '../../ui/checkbox'
@@ -27,6 +27,7 @@ export function WikiIncludeTree({
   inherited = false,
   depth = 0
 }: TreeProps): React.JSX.Element {
+  const t = useTranslate()
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set())
   const [limit, setLimit] = useState(PAGE)
   return (
@@ -49,7 +50,7 @@ export function WikiIncludeTree({
                   variant="ghost"
                   size="icon-xs"
                   aria-expanded={expanded}
-                  aria-label={translate('settings.wiki.tree.toggle', 'Show what is in {{name}}', {
+                  aria-label={t('settings.wiki.tree.toggle', 'Show what is in {{name}}', {
                     name: node.name
                   })}
                   onClick={() => {
@@ -68,7 +69,7 @@ export function WikiIncludeTree({
               <Checkbox
                 checked={checked}
                 disabled={busy || inherited}
-                aria-label={translate('settings.wiki.tree.include', 'Include {{name}}', {
+                aria-label={t('settings.wiki.tree.include', 'Include {{name}}', {
                   name: node.path
                 })}
                 onCheckedChange={(value) => onToggle(node, value === true)}
@@ -82,8 +83,8 @@ export function WikiIncludeTree({
               {node.kind === 'folder' ? (
                 <span className="ml-auto shrink-0 text-xs text-muted-foreground">
                   {node.planned
-                    ? translate('settings.wiki.tree.planned', 'Not created yet')
-                    : translate('settings.wiki.tree.fileCount', 'Files: {{count}}', {
+                    ? t('settings.wiki.tree.planned', 'Not created yet')
+                    : t('settings.wiki.tree.fileCount', 'Files: {{count}}', {
                         count: node.fileCount
                       })}
                 </span>
@@ -105,7 +106,7 @@ export function WikiIncludeTree({
       {nodes.length > limit ? (
         <li style={{ paddingLeft: `${depth * 1.25}rem` }}>
           <Button variant="link" size="xs" onClick={() => setLimit(limit + PAGE)}>
-            {translate('settings.wiki.tree.more', 'Show more ({{count}} left)', {
+            {t('settings.wiki.tree.more', 'Show more ({{count}} left)', {
               count: nodes.length - limit
             })}
           </Button>

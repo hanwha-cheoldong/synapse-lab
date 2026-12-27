@@ -52,9 +52,10 @@ export function buildWikiTree(view: WikiSettingsView): WikiTreeNode[] {
       }
     }
   }
+  const standardNames: readonly string[] = WIKI_STANDARD_FOLDERS
   // Standard folders first in their usual order, then other folders, then files.
   const rank = (node: WikiTreeNode): number => {
-    const standard = (WIKI_STANDARD_FOLDERS as readonly string[]).indexOf(node.path.toLowerCase())
+    const standard = standardNames.indexOf(node.path.toLowerCase())
     if (node.kind === 'file') {
       return WIKI_STANDARD_FOLDERS.length + 1
     }

@@ -1,10 +1,13 @@
-import { readFile } from 'node:fs/promises'
+import { randomUUID } from 'node:crypto'
+import { mkdir, readFile, rm } from 'node:fs/promises'
+import { dirname } from 'node:path'
 import { z } from 'zod'
 import { isDefinitiveAbsence } from '../../shared/errors/definitive-filesystem-absence'
+import { renameFileWithWindowsRetryAsync } from '../../shared/file-write/windows-retry-file-operations'
 import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
 import { isWikiHistoryPath, normalizeWikiPath } from '../../shared/wiki/wiki-path-rules'
 import type { WikiIncludeChange } from '../../shared/wiki/wiki-settings'
-import { writeFileAtomically } from '../filesystem/atomic-file-publication'
+import { writeTempFileDurable } from '../filesystem/durable-file-write'
 
 export type WikiSettings = {
   rootPath: string | null
@@ -71,7 +74,7 @@ export class WikiSettingsStore {
 
   /** The only write allowed over an unreadable file, at the person's request. */
   reset(): Promise<void> {
-    return this.enqueue(async () => this.write(EMPTY))
+    return this.enqueue(() => this.write(EMPTY))
   }
 
   private change(next: (current: WikiSettings) => WikiSettings): Promise<void> {
@@ -82,13 +85,20 @@ export class WikiSettingsStore {
       }
       const updated = next(current)
       if (updated !== current) {
-        this.write(updated)
+        await this.write(updated)
       }
     })
   }
 
-  private write(settings: WikiSettings): void {
-    writeFileAtomically(this.file, JSON.stringify(settings))
+  private async write(settings: WikiSettings): Promise<void> {
+    await mkdir(dirname(this.file), { recursive: true })
+    const tempPath = `${this.file}.${randomUUID()}.tmp`
+    try {
+      await writeTempFileDurable(tempPath, JSON.stringify(settings))
+      await renameFileWithWindowsRetryAsync(tempPath, this.file)
+    } finally {
+      await rm(tempPath, { force: true })
+    }
   }
 
   private enqueue(task: () => Promise<void>): Promise<void> {
