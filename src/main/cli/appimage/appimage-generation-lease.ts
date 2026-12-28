@@ -80,7 +80,7 @@ function ownExecPath(): string {
   // A daemon outside the copy still starts its terminal hosts from it.
   const boundRoot = process.env[ORCA_APPIMAGE_GENERATION_ROOT_ENV]
   if (boundRoot) {
-    return join(boundRoot, 'orca-ide')
+    return join(boundRoot, 'synapse-lab')
   }
   const resourcesPath = isBunStandaloneRuntime() ? process.env[ORCA_APP_RESOURCES_PATH_ENV] : null
   return resourcesPath ? join(resourcesPath, ...APPIMAGE_NODE_RUNTIME_SEGMENTS) : process.execPath
