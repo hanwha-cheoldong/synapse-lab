@@ -130,6 +130,13 @@ export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
     members: ['artifacts', 'shared-links']
   },
   {
+    id: 'wiki',
+    group: 'workspace',
+    titleKey: 'settings.wiki.title',
+    titleDefault: 'Wiki',
+    members: ['wiki']
+  },
+  {
     id: 'workspaces-input',
     group: 'workspace',
     titleKey: 'settings.pages.workspacesInput',

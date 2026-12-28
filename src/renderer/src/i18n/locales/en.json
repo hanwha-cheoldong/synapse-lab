@@ -3594,6 +3594,70 @@
     "openIn": {
       "labelRequired": "Enter a menu label to save this app.",
       "commandRequired": "Enter a terminal command to save this app."
+    },
+    "wiki": {
+      "title": "Wiki",
+      "description": "The wiki folder on this computer and what external AI may receive from it.",
+      "folder": {
+        "title": "Wiki folder",
+        "description": "Changing or disconnecting the folder leaves its files where they are. A new folder starts with nothing included."
+      },
+      "include": {
+        "title": "Included for external AI",
+        "description": "Including a folder also includes its subfolders and files added later. Files at the top of the wiki folder are picked one by one.",
+        "count": "Included files: {{included}} of {{total}}",
+        "truncated": "This folder is too large to list completely. Counts and the list are partial."
+      },
+      "tree": {
+        "toggle": "Show what is in {{name}}",
+        "include": "Include {{name}}",
+        "planned": "Not created yet",
+        "fileCount": "Files: {{count}}",
+        "more": "Show more ({{count}} left)"
+      },
+      "requestFailed": "The wiki settings request failed. Try again.",
+      "unreadableSettings": "The saved wiki settings cannot be read, so nothing is sent to external AI. Reset them to set up the wiki again. Your documents are not touched.",
+      "reset": "Reset wiki settings",
+      "intro": {
+        "what": "The wiki keeps plans, decisions, work results and references as plain Markdown files, so you can find them again with their sources.",
+        "where": "The files are stored in a folder on this computer that you choose, and any editor can open them. Existing files are not moved, renamed or changed. Nothing is included for external AI until you pick it."
+      },
+      "chooseFolder": "Choose or create a folder",
+      "reconnect": "Reconnect",
+      "changeFolder": "Change folder",
+      "refresh": "Refresh",
+      "disconnect": "Disconnect",
+      "notice": {
+        "history": "The change history folder (history) is never sent.",
+        "parentNames": "When you pick single files, the names of the folders above them may be sent too.",
+        "revoke": "Clearing a selection stops later requests. What was already sent cannot be taken back.",
+        "typedTitles": "Links to documents that are not included are removed, but a title typed into the text is not filtered out.",
+        "botAccess": "A CoBot with file permission can open the wiki folder directly. These choices do not stop that."
+      },
+      "missing": {
+        "title": "Not found",
+        "description": "These choices are kept. Something that appears at the same path is included again.",
+        "remove": "Remove"
+      },
+      "skipped": {
+        "title": "Skipped",
+        "unreadable": "Cannot be read",
+        "link": "Shortcut, not listed",
+        "linkOutside": "Shortcut leaving the wiki folder"
+      },
+      "folders": {
+        "plans": "Plans",
+        "notes": "Notes",
+        "records": "Work records",
+        "sources": "Source material"
+      },
+      "problem": {
+        "missing": "The folder cannot be found. It may have been moved or deleted, or its drive is not connected.",
+        "notDirectory": "This path is no longer a folder.",
+        "noPermission": "Synapse Lab does not have permission to read this folder. Check the folder permissions, then reconnect.",
+        "moved": "This path now leads to a different place. Choose the folder again.",
+        "unavailable": "The folder cannot be read right now."
+      }
     }
   },
   "menu": {

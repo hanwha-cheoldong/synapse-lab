@@ -64,6 +64,8 @@ function renderSettingsHeaderHostPicker(context: SettingsRenderContext): React.R
   const { model, view } = context
   if (
     isBotsSettingsSection(model.activeSectionId) ||
+    // The wiki folder is always on this computer.
+    model.activeSectionId === 'wiki' ||
     model.activeSectionId === PROJECT_SETTINGS_SECTION_ID
   ) {
     return null

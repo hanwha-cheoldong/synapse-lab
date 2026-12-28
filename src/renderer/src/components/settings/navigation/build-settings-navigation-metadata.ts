@@ -12,6 +12,7 @@ import {
   buildBotSettingsSections,
   buildBotsPageSettingsSections
 } from './settings-navigation-bots-sections'
+import { buildWikiSettingsSections } from './settings-navigation-wiki-sections'
 import type { SettingsNavigationBuildOptions } from './settings-navigation-build-options'
 import {
   buildCapabilitySettingsSections,
@@ -126,6 +127,7 @@ export function buildSettingsNavigationMetadata(
     ...buildSetupSettingsSections(options, t),
     ...buildBotsPageSettingsSections(options),
     ...buildWorkflowSettingsSections(options, terminalPaneSearchEntries, t),
+    ...buildWikiSettingsSections(options),
     ...buildInterfaceSettingsSections(options, t),
     ...buildRemoteSettingsSections(options, runtimeEnvironmentsSearchEntry, t),
     // Directly above Projects, as bots sit above the projects in the sidebar.
