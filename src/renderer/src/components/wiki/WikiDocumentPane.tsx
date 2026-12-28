@@ -7,6 +7,7 @@ import { Badge } from '../ui/badge'
 import { Button } from '../ui/button'
 import { WikiDocumentBody } from './WikiDocumentBody'
 import { WikiDocumentInfo } from './WikiDocumentInfo'
+import { WikiFileActionsMenu } from './file-actions/WikiFileActionsMenu'
 import { openWikiEdit } from './editing/wiki-edit-open'
 import { wikiRichBlockedReason } from './editing/wiki-rich-availability'
 
@@ -17,11 +18,13 @@ export function WikiDocumentPane({
   selectedPath,
   document,
   documentPaths,
+  listIsPartial,
   onOpenDocument
 }: {
   selectedPath: string | null
   document: WikiDocumentView | null
   documentPaths: ReadonlySet<string>
+  listIsPartial: boolean
   onOpenDocument: (path: string) => void
 }): React.JSX.Element {
   const t = useTranslate()
@@ -90,6 +93,9 @@ export function WikiDocumentPane({
                   <Info />
                 </Button>
               ) : null}
+              {shown || (document && !document.ok && document.reason !== 'not-found') ? (
+                <WikiFileActionsMenu path={selectedPath} />
+              ) : null}
             </div>
             {blocked ? (
               <p className="shrink-0 border-b border-border px-4 py-1.5 text-xs text-muted-foreground">
@@ -102,7 +108,7 @@ export function WikiDocumentPane({
             >
               {narrow && infoOpen && shown ? (
                 <div className="mb-4 border-b border-border pb-3">
-                  <WikiDocumentInfo document={shown} />
+                  <WikiDocumentInfo document={shown} onOpenDocument={onOpenDocument} />
                 </div>
               ) : null}
               {shown ? (
@@ -112,6 +118,7 @@ export function WikiDocumentPane({
                   format={shown.format}
                   body={shown.body}
                   documentPaths={documentPaths}
+                  listIsPartial={listIsPartial}
                   onOpenDocument={onOpenDocument}
                 />
               ) : document && !document.ok ? (
@@ -132,7 +139,7 @@ export function WikiDocumentPane({
       </section>
       {!narrow && shown ? (
         <aside className="scrollbar-sleek w-56 shrink-0 overflow-y-auto border-l border-border p-3">
-          <WikiDocumentInfo document={shown} />
+          <WikiDocumentInfo document={shown} onOpenDocument={onOpenDocument} />
         </aside>
       ) : null}
     </div>

@@ -1971,6 +1971,69 @@
       ]
     },
     {
+      "id": "A21",
+      "area": "A",
+      "title": "LLM Wiki 이름 변경·이동·삭제와 연결 문서",
+      "issues": [368, 355],
+      "prs": [],
+      "files": [
+        "src/shared/wiki/wiki-link-references.ts",
+        "src/main/wiki/wiki-file-changes.ts",
+        "src/main/wiki/wiki-backlinks.ts",
+        "src/renderer/src/components/wiki/file-actions/WikiFileActionDialogs.tsx",
+        "src/renderer/src/components/wiki/file-actions/WikiLinkedDocuments.tsx"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/main/wiki/wiki-file-changes.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/main/wiki/wiki-backlinks.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/wiki/file-actions/WikiFileActionDialogs.tsx"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/wiki/wiki-ipc.ts",
+          "text": "handleFromApp('wiki:applyFileChange'"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/wiki/wiki-ipc.ts",
+          "text": "shell.trashItem(diskPath)"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/wiki/wiki-file-changes.ts",
+          "text": "withFileSelection(root, from"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/wiki/WikiPage.tsx",
+          "text": "<WikiFileActionDialogs"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/wiki/WikiDocumentPane.tsx",
+          "text": "<WikiFileActionsMenu"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/wiki/WikiDocumentInfo.tsx",
+          "text": "<WikiLinkedDocuments"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/wiki/WikiDocumentBody.tsx",
+          "text": "isBrokenWikiLink("
+        }
+      ]
+    },
+    {
       "id": "C16",
       "area": "C",
       "title": "지원 기준 미만 Claude CLI에서 저장된 키가 있는 MCP 서버 연결 제외와 안내",

@@ -35,6 +35,17 @@ export class WikiDraftStore {
     return this.update((drafts) => drafts.filter((draft) => !same(draft, key)))
   }
 
+  async find(key: Pick<WikiDraft, 'rootKey' | 'path'>): Promise<WikiDraft | undefined> {
+    return (await this.list(key.rootKey)).find((draft) => same(draft, key))
+  }
+
+  /** Keeps the unsaved text with a document that was renamed or moved. */
+  move(rootKey: string, from: string, to: string): Promise<void> {
+    return this.update((drafts) =>
+      drafts.map((draft) => (same(draft, { rootKey, path: from }) ? { ...draft, path: to } : draft))
+    )
+  }
+
   private update(change: (drafts: WikiDraft[]) => WikiDraft[]): Promise<void> {
     const result = this.queue.then(async () => {
       const next = change(await this.load()).slice(0, MAX_DRAFTS)

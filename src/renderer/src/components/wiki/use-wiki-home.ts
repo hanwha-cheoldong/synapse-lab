@@ -6,7 +6,7 @@ export type WikiHomeState = {
   failed: boolean
   selectedPath: string | null
   document: WikiDocumentView | null
-  select: (path: string) => void
+  select: (path: string | null) => void
   /** Reads the list and the open document again. */
   refresh: () => void
 }
@@ -66,7 +66,7 @@ export function useWikiHome(initialPath: string | null): WikiHomeState {
     }
   }, [selectedPath, revision, documentRevision])
 
-  const select = useCallback((path: string) => {
+  const select = useCallback((path: string | null) => {
     setSelectedPath(path)
     // Picking a row is also how the reader retries or refreshes it.
     setDocumentRevision((value) => value + 1)

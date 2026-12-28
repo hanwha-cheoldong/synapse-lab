@@ -22,7 +22,7 @@ export async function connectedWikiRoot(store: WikiSettingsStore): Promise<strin
   return rootPath && (await readWikiFolderStatus(rootPath)) === 'ready' ? rootPath : null
 }
 
-async function resolveDocument(root: string, path: string) {
+export async function resolveDocument(root: string, path: string) {
   if (!DOCUMENT_NAME.test(path) || !isShownInWikiHome(path)) {
     return null
   }

@@ -11,6 +11,7 @@ import { wikiFolderProblem } from '../settings/wiki/wiki-settings-text'
 import { Button } from '../ui/button'
 import { useWikiHome, type WikiHomeState } from './use-wiki-home'
 import { WikiDocumentPane } from './WikiDocumentPane'
+import { WikiFileActionDialogs } from './file-actions/WikiFileActionDialogs'
 import WikiEditorPane from './editing/WikiEditorPane'
 import { WikiNavigator } from './WikiNavigator'
 import { openWikiEdit } from './editing/wiki-edit-open'
@@ -159,6 +160,14 @@ export default function WikiPage(): React.JSX.Element {
           </p>
         </RailPageBody>
       </div>
+      <WikiFileActionDialogs
+        onChanged={(from, to) => {
+          refresh()
+          if (state.selectedPath === from) {
+            select(to)
+          }
+        }}
+      />
       {creating ? (
         <WikiNewDocumentDialog
           title={t('wiki.edit.new.title', 'New document')}
@@ -252,6 +261,7 @@ function WikiPageBody({
             selectedPath={state.selectedPath}
             document={state.document}
             documentPaths={documentPaths}
+            listIsPartial={home.truncated}
             onOpenDocument={onSelect}
           />
         )}

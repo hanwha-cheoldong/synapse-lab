@@ -5,6 +5,13 @@ import type {
   WikiWriteRequest,
   WikiWriteResult
 } from '../../shared/wiki/wiki-editing'
+import type {
+  WikiBacklinks,
+  WikiFileChangeApply,
+  WikiFileChangePlan,
+  WikiFileChangeRequest,
+  WikiFileChangeResult
+} from '../../shared/wiki/wiki-file-change'
 import type { WikiDocumentView, WikiHomeView } from '../../shared/wiki/wiki-home'
 import type { WikiIncludeChange, WikiSettingsView } from '../../shared/wiki/wiki-settings'
 
@@ -22,6 +29,11 @@ export type WikiApi = {
   readDrafts: () => Promise<WikiDraft[]>
   saveDraft: (draft: Omit<WikiDraft, 'updatedAt'>) => Promise<void>
   clearDraft: (key: Pick<WikiDraft, 'rootKey' | 'path'>) => Promise<void>
+  readBacklinks: (path: string) => Promise<WikiBacklinks>
+  /** Checks a rename, move or delete and counts the links, without changing anything. */
+  planFileChange: (request: WikiFileChangeRequest) => Promise<WikiFileChangePlan>
+  applyFileChange: (apply: WikiFileChangeApply) => Promise<WikiFileChangeResult>
+  retryLinkUpdate: (planId: string) => Promise<WikiFileChangeResult>
   /** Opens the wiki folder. Resolves false when it is not connected. */
   reveal: () => Promise<boolean>
 }
@@ -40,5 +52,9 @@ export const wikiApi: WikiApi = {
   writeDocument: (request) => ipcRenderer.invoke('wiki:writeDocument', request),
   readDrafts: () => ipcRenderer.invoke('wiki:readDrafts'),
   saveDraft: (draft) => ipcRenderer.invoke('wiki:saveDraft', draft),
-  clearDraft: (key) => ipcRenderer.invoke('wiki:clearDraft', key)
+  clearDraft: (key) => ipcRenderer.invoke('wiki:clearDraft', key),
+  readBacklinks: (path) => ipcRenderer.invoke('wiki:readBacklinks', path),
+  planFileChange: (request) => ipcRenderer.invoke('wiki:planFileChange', request),
+  applyFileChange: (apply) => ipcRenderer.invoke('wiki:applyFileChange', apply),
+  retryLinkUpdate: (planId) => ipcRenderer.invoke('wiki:retryLinkUpdate', planId)
 }
