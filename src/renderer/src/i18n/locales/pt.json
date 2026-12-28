@@ -24602,7 +24602,9 @@
         "automaticSwitchOnwardMoved": "{{from}} está desconectado. Alternado para {{to}}",
         "permissionNextMessage": "{{mode}} se aplica a partir da sua próxima mensagem. Interrompa esta resposta para aplicar agora.",
         "permissionOwnNextMessage": "As configurações de {{agent}} se aplicam a partir da sua próxima mensagem. Interrompa esta resposta para aplicá-las agora.",
-        "codexModelRerouted": "O Codex trocou de modelo: {{from}} → {{to}}."
+        "codexModelRerouted": "O Codex trocou de modelo: {{from}} → {{to}}.",
+        "mcpCliOutdated": "Não conectado: {{servers}}. O Claude Code {{current}} aqui é antigo demais para servidores com chaves salvas (é necessário {{required}} ou mais recente). Atualize com claude update e inicie um novo chat.",
+        "mcpCliUnverified": "Não conectado: {{servers}}. Não foi possível verificar a versão do Claude Code aqui; servidores com chaves salvas precisam da {{required}} ou mais recente. Verifique com claude --version e inicie um novo chat."
       },
       "composer": {
         "planMode": "Planejar",
@@ -35283,7 +35285,11 @@
         "expired": "O login expirou. Tente novamente.",
         "couldNotSignIn": "Não foi possível fazer login. Tente novamente."
       },
-      "lostLogin": "O login ou a chave salvos estão ausentes"
+      "lostLogin": "O login ou a chave salvos estão ausentes",
+      "cliOutdated": "Não conectado: o Claude Code {{current}} aqui é antigo demais para servidores com chaves salvas (é necessário {{required}} ou mais recente). Atualize com claude update e inicie um novo chat.",
+      "cliUnverified": "Não conectado: não foi possível verificar a versão do Claude Code aqui; servidores com chaves salvas precisam da {{required}} ou mais recente. Verifique com claude --version e inicie um novo chat.",
+      "cliOutdatedShort": "Não conectado · Atualize o Claude Code",
+      "cliUnverifiedShort": "Não conectado · Verifique a versão do Claude Code"
     },
     "connect": {
       "signOut": {
@@ -35687,7 +35693,12 @@
         "server-legacy-systems": "Alterações seguras em servidores Java legados: JDK/Spring XML antigos, eGovFrame, Struts/JSP, WAS externo, Oracle, Maven/Ant, EUC-KR e modernização em fases.",
         "server-mybatis": "XML de mappers MyBatis/iBatis, segurança de SQL dinâmico, mapeamento de resultados, procedures, gravações em lote, transações e compatibilidade de versões.",
         "server-korea-si": "Regras para projetos SI/SM na Coreia: permissão sobre o código do cliente, dados, redes fechadas, entregáveis de auditoria, normas financeiras e públicas, eGovFrame, JEUS, Tibero, Nexacro.",
-        "sample-design": "Base de design padrão com tokens exatos e um suplemento móvel, para projetar e revisar telas."
+        "korea-si": "Regras para projetos SI/SM da Coreia em apps, web, desktop e design: permissão sobre material do cliente, dados, redes fechadas, entregáveis de auditoria, normas financeiras e públicas, KWCAG, KRDS.",
+        "korea-si-planning": "Regras de planejamento para projetos SI/SM da Coreia: permissão sobre material do cliente, escopo do contrato e pedidos de mudança, rastreabilidade de requisitos, cronograma de auditoria e verificação do app, repasse aos bots de desenvolvimento.",
+        "sample-design": "Base de design padrão com tokens exatos e um suplemento móvel, para projetar e revisar telas.",
+        "web-design-craft": "Completa o sample-design em telas web: primeira tela por tipo de página, movimento, imagens, textos e verificação final.",
+        "product-research": "Pesquisa de mercado e concorrentes com fontes verificadas e poucos subagentes, apenas quando você pede uma pesquisa aprofundada.",
+        "generate-icons": "Desenha um conjunto de ícones SVG originais alinhado ao design system do projeto, com uma amostra para aprovar antes. As verificações exigem Python 3.8+."
       },
       "nameWithFolder": "{{name}} ({{folder}})",
       "prReviewChecklist": "Checklist de revisão de pull request",
@@ -35700,7 +35711,12 @@
       "serverLegacySystems": "sistemas legados",
       "serverMybatis": "padrões MyBatis e iBatis",
       "serverKoreaSi": "regras de SI da Coreia",
-      "sampleDesign": "Base de design padrão"
+      "koreaSi": "Regras de SI da Coreia (app e design)",
+      "koreaSiPlanning": "Regras de planejamento SI da Coreia",
+      "sampleDesign": "Base de design padrão",
+      "webDesignCraft": "Complemento de design web",
+      "productResearch": "Pesquisa de produto",
+      "generateIcons": "Criação de ícones"
     },
     "teamShare": {
       "shareWithTeammates": "Compartilhar com colegas…",
@@ -36353,7 +36369,12 @@
       "defaultStays": "O padrão de {{name}} continua sendo {{agent}}. Troque no Home Chat para alterá-lo."
     },
     "soul": {
-      "readOnlyStart": "Não altero nada (comentários, rótulos, pull requests, publicações em qualquer lugar que não seja aqui) até que meu proprietário permita. No começo, apenas leio e relato."
+      "readOnlyStart": "Não altero nada (comentários, rótulos, pull requests, publicações em qualquer lugar que não seja aqui) até que meu proprietário permita. No começo, apenas leio e relato.",
+      "koreaSiClient": "Se o cliente for uma instituição financeira ou pública da Coreia, ou o trabalho for um projeto SI/SM contratado, carregue `korea-si` antes de abrir código-fonte, arquivos de design ou capturas de tela do cliente e siga as regras de permissão e dados. Isso vem antes de qualquer outra regra que mande ler ou pesquisar o repositório e prevalece quando for mais rigorosa.",
+      "koreaSiPlanning": "Se o cliente for uma instituição financeira ou pública da Coreia, ou o trabalho for um projeto SI/SM contratado, carregue `korea-si-planning` antes de abrir documentos, código-fonte ou designs do cliente e siga as regras de permissão, escopo e repasse; elas prevalecem quando forem mais rigorosas.",
+      "webDesignCraft": "Ao desenhar ou revisar visualmente uma tela de site ou aplicativo web (não de app nativo), carregue também `web-design-craft` (skills/web-design-craft/SKILL.md na minha pasta de bot) depois de `sample-design`. Ele só preenche lacunas em primeira tela, movimento, imagens, textos e verificação final; quando divergirem, `sample-design` prevalece.",
+      "productResearch": "Use `product-research` (skills/product-research/SKILL.md na minha pasta de bot) somente quando meu dono pedir explicitamente uma pesquisa aprofundada; esse pedido permite os subagentes limitados. Caso contrário, nunca a inicie: mantenha o desconhecido como `TBD` e ofereça a pesquisa quando a evidência importar.",
+      "generateIcons": "Carregue `generate-icons` (skills/generate-icons/SKILL.md na minha pasta de bot) somente quando pedirem para criar ou substituir ícones, e siga primeiro a seção \"Rules for this bot\". Não a carregue para design ou revisão comum de telas."
     }
   },
   "speechModelUpdate": {

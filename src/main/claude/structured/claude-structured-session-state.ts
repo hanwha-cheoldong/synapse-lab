@@ -226,15 +226,13 @@ export type ClaudeSession = ClaudeHeldSendState & {
   usesExternalAuth?: boolean
   /** Says an environment credential won over the saved account; taken by the first turn. */
   accountOverrideNotice?: ClaudeAccountOverrideNotice | null
-  initialization: {
+  initialization: Pick<ClaudeStructuredLaunch, 'account' | 'accountRecipe' | 'mcpWithheld'> & {
     facts?: Promise<ClaudeInitializeFacts>
     proof: ClaudeInitProof
-    account: ClaudeStructuredLaunch['account']
     /** The launch env's ANTHROPIC_CUSTOM_HEADERS carry a credential Claude sends without a login. */
     launchSendsCustomAuthHeader: boolean
     /** Launch-time non-secret external-auth flags; settings env overrides once read. */
     launchExternalAuth: ClaudeLaunchExternalAuth
-    accountRecipe?: ClaudeStructuredLaunch['accountRecipe']
     resumesTranscript: boolean
     /** The account home the child writes its transcript in, pinned at launch. */
     claudeConfigDir: string

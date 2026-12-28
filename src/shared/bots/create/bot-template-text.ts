@@ -218,6 +218,14 @@ function translatedSkillName(skill: BotTemplateSkill, t: Translate): string {
       return t('bots.templateSkills.designHarness', 'design-harness')
     case 'sample-design':
       return t('bots.templateSkills.sampleDesign', 'sample-design')
+    case 'web-design-craft':
+      return t('bots.templateSkills.webDesignCraft', 'web-design-craft')
+    case 'generate-icons':
+      return t('bots.templateSkills.generateIcons', 'generate-icons')
+    case 'korea-si':
+      return t('bots.templateSkills.koreaSi', 'korea-si')
+    case 'korea-si-planning':
+      return t('bots.templateSkills.koreaSiPlanning', 'korea-si-planning')
     case 'server-planner':
       return t('bots.templateSkills.serverPlanner', 'server-planner')
     case 'server-legacy-systems':
@@ -258,6 +266,8 @@ function translatedSkillName(skill: BotTemplateSkill, t: Translate): string {
       return t('bots.templateSkills.electronCodeReview', 'electron-code-review')
     case 'electron-verification-loop':
       return t('bots.templateSkills.electronVerificationLoop', 'electron-verification-loop')
+    case 'product-research':
+      return t('bots.templateSkills.productResearch', 'product-research')
     case 'product-lens':
       return t('bots.templateSkills.productLens', 'product-lens')
     case 'prd-authoring':

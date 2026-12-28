@@ -23089,7 +23089,9 @@
         "permissionNextMessage": "{{mode}}은(는) 다음 메시지부터 적용됩니다. 지금 적용하려면 이 응답을 중지하세요.",
         "permissionOwnNextMessage": "{{agent}} 설정은 다음 메시지부터 적용됩니다. 지금 적용하려면 이 응답을 중지하세요.",
         "codexModelRerouted": "Codex가 모델을 전환했습니다: {{from}} → {{to}}.",
-        "dshSandboxKept": "이 채팅은 DeepSeek Harness 샌드박스를 켠 상태로 저장되어 명령과 파일 변경이 샌드박스에서 시작됩니다. 전체 액세스에서는 Synapse Lab이 샌드박스 밖 실행 요청을 자동으로 승인합니다. 샌드박스 없이 작업하려면 새 채팅을 시작하세요."
+        "dshSandboxKept": "이 채팅은 DeepSeek Harness 샌드박스를 켠 상태로 저장되어 명령과 파일 변경이 샌드박스에서 시작됩니다. 전체 액세스에서는 Synapse Lab이 샌드박스 밖 실행 요청을 자동으로 승인합니다. 샌드박스 없이 작업하려면 새 채팅을 시작하세요.",
+        "mcpCliOutdated": "{{servers}} 서버를 연결하지 않았습니다. 해당 컴퓨터의 Claude Code {{current}} 버전에서는 저장된 키가 있는 서버를 쓸 수 없습니다({{required}} 이상 필요). claude update로 업데이트한 뒤 새 채팅을 시작하세요.",
+        "mcpCliUnverified": "{{servers}} 서버를 연결하지 않았습니다. 해당 컴퓨터의 Claude Code 버전을 확인하지 못했습니다(저장된 키가 있는 서버는 {{required}} 이상 필요). claude --version으로 확인한 뒤 새 채팅을 시작하세요."
       },
       "providerFrame": {
         "byteCount_one": "{{count}}바이트",
@@ -35350,7 +35352,12 @@
         "server-legacy-systems": "레거시 Java 서버의 안전한 변경: 구버전 JDK·Spring XML, 전자정부프레임워크, Struts/JSP, 외부 WAS, Oracle, Maven/Ant, EUC-KR, 단계적 현대화.",
         "server-mybatis": "MyBatis/iBatis 매퍼 XML, 동적 SQL 안전, 결과 매핑, 프로시저, 대량 쓰기, 트랜잭션, 버전 호환성.",
         "server-korea-si": "한국 SI/SM 사업 기준: 고객사 소스 처리 허용 확인, 데이터, 폐쇄망, 감리 산출물, 금융·공공 규정, 전자정부프레임워크, JEUS, Tibero, 넥사크로.",
-        "sample-design": "화면을 설계·검수할 때 쓰는 기본 디자인 기준: 정확한 토큰 값과 모바일 보완 문서."
+        "korea-si": "앱·웹·데스크톱·디자인 작업의 한국 SI/SM 사업 기준: 고객사 자료 처리 허용 확인, 데이터, 폐쇄망, 감리 산출물, 금융·공공 규정, KWCAG, KRDS.",
+        "korea-si-planning": "한국 SI/SM 사업 기획 기준: 고객사 자료 처리 허용 확인, 계약 범위와 변경 요청, 요구사항 추적, 감리·앱 검증 일정, 개발 봇 인계.",
+        "sample-design": "화면을 설계·검수할 때 쓰는 기본 디자인 기준: 정확한 토큰 값과 모바일 보완 문서.",
+        "web-design-craft": "sample-design이 다루지 않는 웹 화면 기준: 페이지 종류별 첫 화면, 움직임, 이미지, 문구, 완성 전 점검.",
+        "product-research": "심층 조사를 요청할 때만 실행하는 시장·경쟁 제품 조사: 제한된 하위 에이전트와 출처 확인.",
+        "generate-icons": "프로젝트 디자인 시스템에 맞는 SVG 아이콘 세트를 직접 그리고 샘플 승인을 먼저 받습니다. 자동 검사에는 Python 3.8 이상이 필요합니다."
       },
       "androidPlanner": "안드로이드 플래너",
       "androidCleanArchitecture": "클린 아키텍처",
@@ -35408,7 +35415,12 @@
       "electronCodeReview": "Electron 코드 리뷰",
       "electronVerificationLoop": "Electron 검증 루프",
       "serverKoreaSi": "한국 SI 기준",
-      "sampleDesign": "기본 디자인 기준"
+      "koreaSi": "한국 SI 기준 (앱·디자인)",
+      "koreaSiPlanning": "한국 SI 기획 기준",
+      "sampleDesign": "기본 디자인 기준",
+      "webDesignCraft": "웹 화면 디자인 보완",
+      "productResearch": "제품 심층 조사",
+      "generateIcons": "아이콘 제작"
     },
     "google": {
       "turnOn": {
@@ -35668,7 +35680,11 @@
         "privateSignInServer": "이 앱의 로그인 서버({{origin}})가 비공개 주소에 있습니다. Synapse Lab은 공개 주소에 있는 앱에 대해 이를 차단합니다.",
         "noKeyring": "이 컴퓨터에 시스템 키링이 없어 Synapse Lab이 로그인 정보를 저장할 수 없습니다."
       },
-      "lostLogin": "저장된 로그인 정보 또는 키가 없습니다"
+      "lostLogin": "저장된 로그인 정보 또는 키가 없습니다",
+      "cliOutdated": "연결하지 않았습니다. 해당 컴퓨터의 Claude Code {{current}} 버전에서는 저장된 키가 있는 서버를 쓸 수 없습니다({{required}} 이상 필요). claude update로 업데이트한 뒤 새 채팅을 시작하세요.",
+      "cliUnverified": "연결하지 않았습니다. 해당 컴퓨터의 Claude Code 버전을 확인하지 못했습니다(저장된 키가 있는 서버는 {{required}} 이상 필요). claude --version으로 확인한 뒤 새 채팅을 시작하세요.",
+      "cliOutdatedShort": "연결 안 됨 · Claude Code 업데이트 필요",
+      "cliUnverifiedShort": "연결 안 됨 · Claude Code 버전 확인 필요"
     },
     "teamShare": {
       "shareWithTeammates": "팀원과 공유…",
@@ -35746,7 +35762,12 @@
         "reports": "보고",
         "automations": "소유자 동의 후 설정할 자동화"
       },
-      "readOnlyStart": "소유자가 허락하기 전에는 아무것도(댓글, 라벨, 풀 리퀘스트, 여기가 아닌 곳에 올리는 글 포함) 바꾸지 않습니다. 처음에는 읽고 보고하는 일만 합니다."
+      "readOnlyStart": "소유자가 허락하기 전에는 아무것도(댓글, 라벨, 풀 리퀘스트, 여기가 아닌 곳에 올리는 글 포함) 바꾸지 않습니다. 처음에는 읽고 보고하는 일만 합니다.",
+      "koreaSiClient": "한국 금융·공공기관 사업이나 SI/SM 계약 사업이면 고객사 소스·디자인 파일·화면 캡처를 열기 전에 `korea-si`를 불러와 처리 허용과 데이터 규칙을 따릅니다. 저장소를 읽거나 검색하라는 다른 규칙보다 먼저 확인하며, 여기의 다른 규칙보다 엄격하면 그쪽을 우선합니다.",
+      "koreaSiPlanning": "한국 금융·공공기관 사업이나 SI/SM 계약 사업이면 고객사 문서·소스·디자인을 열기 전에 `korea-si-planning`을 불러와 처리 허용, 범위, 인계 규칙을 따릅니다. 여기의 다른 규칙보다 엄격하면 그쪽을 우선합니다.",
+      "webDesignCraft": "웹사이트나 웹 앱 화면(네이티브 앱 화면은 제외)을 설계하거나 시각 검수할 때는 `sample-design` 다음에 `web-design-craft`(봇 홈의 skills/web-design-craft/SKILL.md)도 불러옵니다. 첫 화면, 움직임, 이미지, 문구, 최종 점검의 빈 곳만 채우며, 두 기준이 다르면 `sample-design`이 우선합니다.",
+      "productResearch": "`product-research`(봇 홈의 skills/product-research/SKILL.md)는 소유자가 심층 조사를 분명히 요청할 때만 사용하며, 그 요청은 제한된 하위 에이전트 사용을 허용합니다. 그 밖에는 시작하지 않습니다. 모르는 내용은 `TBD`로 두고 근거가 중요할 때 조사를 제안합니다.",
+      "generateIcons": "아이콘 제작이나 교체를 요청받았을 때만 `generate-icons`(봇 홈의 skills/generate-icons/SKILL.md)를 불러와 \"Rules for this bot\" 절을 먼저 따릅니다. 일반 화면 설계와 검수에서는 불러오지 않습니다."
     },
     "discord": {
       "errors": {
@@ -37624,6 +37645,193 @@
       "gitMissing": "Git for Windows가 설치되어 있지 않습니다. git-scm.com에서 설치한 후 다시 확인하세요.",
       "recordsUnreadable": "Synapse Lab가 {{path}}에서 이 저장소의 워크트리 기록을 읽을 수 없습니다. 폴더에 접근할 수 있는지 확인한 후 다시 확인하세요.",
       "failed": "Synapse Lab가 이 프로젝트에 WSL 안의 워크스페이스가 있는지 확인하지 못했습니다."
+    }
+  },
+  "wiki": {
+    "home": {
+      "title": "위키",
+      "setting": {
+        "title": "위키 버튼 표시",
+        "description": "왼쪽 사이드바나 앱 레일에 위키 버튼을 표시합니다.",
+        "keyword": "위키"
+      },
+      "document": {
+        "image": "이미지: {{name}}",
+        "brokenLink": "이 링크는 위키 문서로 연결되지 않습니다.",
+        "label": "문서 미리보기",
+        "pick": "읽을 문서를 선택하세요.",
+        "sharedBadge": "외부 AI 포함",
+        "tooLarge": "2MB를 넘는 문서라 여기에 표시하지 않습니다.",
+        "notFound": "이 문서를 더 이상 찾을 수 없습니다.",
+        "unreadable": "이 문서를 읽을 수 없습니다."
+      },
+      "info": {
+        "source": "출처",
+        "date": "날짜",
+        "tags": "태그",
+        "type": "종류",
+        "author": "작성자",
+        "title": "문서 정보",
+        "externalAi": "외부 AI",
+        "included": "포함",
+        "excluded": "포함 안 함",
+        "unreadableFrontMatter": "머리말을 읽을 수 없습니다."
+      },
+      "navigator": {
+        "label": "위키 문서",
+        "folders": "폴더",
+        "recent": "최근"
+      },
+      "settings": "위키 설정",
+      "folder": "위키 폴더: {{path}}",
+      "close": "위키 닫기",
+      "botAccess": "파일 권한이 있는 코봇은 위키 폴더를 직접 열 수 있습니다.",
+      "failed": "위키를 읽지 못했습니다.",
+      "failedDetail": "위키를 다시 열면 다시 시도합니다.",
+      "empty": "아직 문서가 없습니다",
+      "emptyDetail": "이 폴더에 .md 또는 .txt 파일을 넣으면 여기에 나타납니다.",
+      "truncated": "폴더가 너무 커서 전부 표시하지 못합니다. 목록이 일부입니다.",
+      "chooseAgain": "위키 설정에서 다시 고르기",
+      "unset": "아직 연결한 위키 폴더가 없습니다",
+      "unsetDetail": "이 컴퓨터의 폴더를 골라 위키를 시작하세요.",
+      "unreadableSettings": "저장된 위키 설정을 읽을 수 없습니다",
+      "unreadableSettingsDetail": "위키 설정에서 초기화하세요.",
+      "missing": "위키 폴더를 찾을 수 없습니다",
+      "unavailable": "위키 폴더를 열 수 없습니다"
+    },
+    "edit": {
+      "error": {
+        "tooLarge": "문서가 2MB를 넘어 저장하지 않았습니다.",
+        "disconnected": "위키 폴더 연결이 끊겼습니다.",
+        "exists": "같은 이름의 문서가 이미 있습니다.",
+        "invalid": "이 이름은 사용할 수 없습니다.",
+        "failed": "문서를 저장하지 못했습니다.",
+        "open": "이 문서는 편집할 수 없습니다."
+      },
+      "blocked": {
+        "text": ".txt 파일은 리치 편집을 사용할 수 없습니다.",
+        "size": "600KB를 넘는 문서는 리치 편집을 사용할 수 없습니다.",
+        "footnotes": "각주가 있는 문서라서 리치 편집을 사용할 수 없습니다. 소스 편집을 사용하세요.",
+        "referenceLinks": "참조 방식 링크가 있는 문서라서 리치 편집을 사용할 수 없습니다. 소스 편집을 사용하세요.",
+        "html": "이 문서의 HTML을 유지할 수 없어 리치 편집을 사용할 수 없습니다. 소스 편집을 사용하세요.",
+        "encoding": "UTF-8 파일이 아니라서 여기에서 편집할 수 없습니다."
+      },
+      "noImages": "위키 편집기에서는 이미지를 추가할 수 없습니다.",
+      "reformats": "리치 편집에서 저장하면 이 문서의 서식 일부가 바뀔 수 있습니다.",
+      "useSource": "소스로 편집",
+      "changes": {
+        "title": "저장할 때 바뀌는 부분",
+        "description": "왼쪽은 저장된 파일, 오른쪽은 저장하면 기록될 내용입니다.",
+        "toSource": "소스 편집으로",
+        "save": "이대로 저장"
+      },
+      "cancel": "취소",
+      "close": "닫기",
+      "conflict": {
+        "saveAs": "다른 이름으로 저장",
+        "deletedTitle": "파일이 삭제되었습니다",
+        "title": "파일이 위키 밖에서 바뀌었습니다",
+        "deletedDescription": "오른쪽이 내 편집 내용입니다. 아직 아무것도 저장하지 않았습니다.",
+        "description": "왼쪽은 디스크의 파일, 오른쪽은 내 편집 내용입니다. 아직 아무것도 저장하지 않았습니다.",
+        "later": "나중에",
+        "useDisk": "디스크 내용 쓰기",
+        "recreate": "새 파일로 저장",
+        "overwrite": "내 편집으로 덮어쓰기",
+        "compare": "비교"
+      },
+      "discard": "편집 버리기",
+      "leave": {
+        "title": "변경 내용을 저장할까요?",
+        "description": "{{path}}에 저장하지 않은 변경이 있습니다.",
+        "stay": "계속 편집",
+        "discard": "저장 안 함"
+      },
+      "save": "저장",
+      "new": {
+        "description": "위키 폴더에 .md 파일을 만듭니다.",
+        "folder": "폴더",
+        "root": "위키 폴더",
+        "name": "이름",
+        "create": "만들기",
+        "title": "새 문서"
+      },
+      "mode": {
+        "source": "소스",
+        "rich": "리치 텍스트",
+        "label": "편집 방식"
+      },
+      "label": "문서 편집기",
+      "unsaved": "저장 안 됨",
+      "saved": "저장됨",
+      "showChanges": "바뀔 부분 보기",
+      "finish": "편집 끝내기",
+      "recovered": "이전에 저장하지 않은 편집을 복구했습니다.",
+      "sourceEdit": "소스 편집",
+      "richEdit": "리치 편집"
+    },
+    "file": {
+      "brokenLink": "끊어진 링크",
+      "renameTitle": "문서 이름 바꾸기",
+      "moveTitle": "문서 이동",
+      "deleteTitle": "휴지통으로 이동할까요?",
+      "newName": "새 이름",
+      "destination": "옮길 폴더",
+      "pickFolder": "폴더 선택",
+      "saveFirst": "저장하지 않은 내용이 있어 먼저 저장합니다.",
+      "saveAndContinue": "저장하고 계속",
+      "continue": "계속",
+      "linkingDocuments": "이 문서를 연결한 문서: {{documents}}개",
+      "linkingLinks": "이 문서를 연결한 링크: {{links}}개 (문서 {{documents}}개)",
+      "ownLinks": "이 문서 안에서 함께 바뀔 상대 링크: {{links}}개",
+      "ai": {
+        "removed": "이 문서는 외부 AI에 보낼 대상에서 빠집니다.",
+        "added": "이 작업 뒤에는 외부 AI가 이 문서를 받을 수 있습니다.",
+        "lost": "이 작업 뒤에는 외부 AI가 이 문서를 받지 않습니다."
+      },
+      "partial": "일부 문서는 확인하지 못했습니다.",
+      "discardWarning": "저장하지 않은 내용이 있습니다. 버리면 되돌릴 수 없습니다.",
+      "discardAndTrash": "저장 안 한 내용 버리고 휴지통",
+      "saveAndTrash": "저장 후 휴지통",
+      "delete": "휴지통으로 이동",
+      "keepLinks": "링크는 그대로 두기",
+      "updateLinks": "링크도 수정",
+      "rename": "이름 바꾸기",
+      "move": "이동",
+      "report": {
+        "title": "일부 링크를 고치지 못했습니다",
+        "summary": "고친 링크: {{fixed}}개, 못 고친 문서: {{failed}}개",
+        "retry": "남은 문서 다시 시도"
+      },
+      "menu": "파일 작업",
+      "resolveFirst": "먼저 파일 충돌을 해결하세요.",
+      "linked": {
+        "title": "이 문서를 연결한 문서",
+        "loading": "찾는 중…",
+        "failed": "확인하지 못했습니다.",
+        "none": "없음"
+      },
+      "done": {
+        "trashed": "휴지통으로 옮겼습니다.",
+        "moved": "완료했습니다. 고친 링크: {{count}}개",
+        "plain": "완료했습니다."
+      },
+      "error": {
+        "notFound": "문서를 찾을 수 없습니다.",
+        "conflict": "저장하지 않은 내용이 파일과 충돌합니다. 문서를 열어 먼저 해결하세요.",
+        "changed": "파일이 위키 밖에서 바뀌어 아무것도 하지 않았습니다.",
+        "draft": "저장하지 않은 내용이 있습니다. 다시 시도해 처리 방법을 고르세요.",
+        "trash": "휴지통으로 옮기지 못했습니다. 삭제하지 않았습니다.",
+        "expired": "요청이 오래되었습니다. 다시 시작하세요.",
+        "failed": "작업을 마치지 못했습니다."
+      },
+      "linkFailure": {
+        "changed": "위키 밖에서 바뀌었습니다",
+        "draft": "저장하지 않은 내용이 있습니다",
+        "encoding": "UTF-8 파일이 아닙니다",
+        "tooLarge": "2MB를 넘습니다",
+        "verify": "링크를 안전하게 바꿀 수 없습니다",
+        "failed": "저장하지 못했습니다"
+      }
     }
   }
 }

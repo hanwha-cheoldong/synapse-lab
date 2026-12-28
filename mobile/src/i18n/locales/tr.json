@@ -687,7 +687,9 @@
       "changedInChat": "Bu sohbette değiştirildi · {{when}}",
       "changedAt": "Değiştirildi · {{when}}",
       "botOfflineSkillsInWsl": "Çevrimdışı WSL projelerinden beceriler yüklenmedi: {{projects}}. Bunları kullanmak için beceri klasörlerini bilgisayarda {{bot}} botunun ayarlarındaki kendi becerilerine kopyalayın.",
-      "botOfflineSkillsOnDrive": "Windows sürücüsündeki çevrimdışı projelerden beceriler yüklenmedi: {{projects}}. Her projenin nasıl açılacağını bilgisayardaki kenar çubuğunda görün, ardından yeni bir sohbet başlatın."
+      "botOfflineSkillsOnDrive": "Windows sürücüsündeki çevrimdışı projelerden beceriler yüklenmedi: {{projects}}. Her projenin nasıl açılacağını bilgisayardaki kenar çubuğunda görün, ardından yeni bir sohbet başlatın.",
+      "mcpCliOutdated": "Bağlanmadı: {{servers}}. Buradaki Claude Code {{current}}, kayıtlı anahtarı olan sunucular için çok eski ({{required}} veya üstü gerekir). claude update ile güncelleyip yeni bir sohbet başlatın.",
+      "mcpCliUnverified": "Bağlanmadı: {{servers}}. Buradaki Claude Code sürümü kontrol edilemedi; kayıtlı anahtarı olan sunucular {{required}} veya üstünü gerektirir. claude --version ile kontrol edip yeni bir sohbet başlatın."
     },
     "ciResultLine": {
       "failingLead": "CI başarısız:",
@@ -7638,12 +7640,22 @@
         "server-legacy-systems": "Eski Java sunucularında güvenli değişiklik: eski JDK/Spring XML, eGovFrame, Struts/JSP, harici WAS, Oracle, Maven/Ant, EUC-KR ve aşamalı modernizasyon.",
         "server-mybatis": "MyBatis/iBatis mapper XML, dinamik SQL güvenliği, sonuç eşleme, prosedürler, toplu yazma, işlemler ve sürüm uyumluluğu.",
         "server-korea-si": "Kore SI/SM projesi kuralları: müşteri kaynak kodu izni, veri, kapalı ağlar, denetim teslimatları, finans ve kamu mevzuatı, eGovFrame, JEUS, Tibero, Nexacro.",
-        "sample-design": "Ekran tasarlamak ve incelemek için kesin token değerleri ve mobil ek içeren varsayılan tasarım temeli."
+        "korea-si": "Uygulama, web, masaüstü ve tasarım işleri için Kore SI/SM proje kuralları: müşteri materyali izni, veri, kapalı ağlar, denetim çıktıları, finans ve kamu mevzuatı, KWCAG, KRDS.",
+        "korea-si-planning": "Kore SI/SM projeleri için planlama kuralları: müşteri materyali izni, sözleşme kapsamı ve değişiklik talepleri, gereksinim izleme, denetim ve uygulama doğrulama takvimi, geliştirme botlarına devir.",
+        "sample-design": "Ekran tasarlamak ve incelemek için kesin token değerleri ve mobil ek içeren varsayılan tasarım temeli.",
+        "web-design-craft": "Web ekranlarında sample-design boşluklarını doldurur: sayfa türüne göre ilk ekran, hareket, görseller, metin ve son kontrol.",
+        "product-research": "Yalnızca derinlemesine araştırma istediğinizde, sınırlı alt aracılarla kaynakları doğrulanmış pazar ve rakip araştırması.",
+        "generate-icons": "Projenin tasarım sistemine uyan özgün bir SVG simge seti çizer, önce örneği onaya sunar. Denetimler için Python 3.8+ gerekir."
       },
       "serverLegacySystems": "eski sistemler",
       "serverMybatis": "MyBatis ve iBatis kalıpları",
       "serverKoreaSi": "Kore SI kuralları",
-      "sampleDesign": "Varsayılan tasarım temeli"
+      "koreaSi": "Kore SI kuralları (uygulama ve tasarım)",
+      "koreaSiPlanning": "Kore SI planlama kuralları",
+      "sampleDesign": "Varsayılan tasarım temeli",
+      "webDesignCraft": "Web tasarımı tamamlayıcısı",
+      "productResearch": "Ürün araştırması",
+      "generateIcons": "Simge üretimi"
     },
     "host": {
       "errors": {

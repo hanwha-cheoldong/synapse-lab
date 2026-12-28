@@ -26,6 +26,7 @@ import { isMobileUiEnabled } from '../../../../../shared/feature-gates/mobile-ui
 import { useCurrentWindowProjectClaim } from '@/lib/workspace/ownership/window-ownership-client'
 import { findProjectWindowRepo } from '@/lib/workspace/creation/project-window-create-target'
 import { appStoreActions } from '@/store/actions'
+import { SidebarWikiNavButton } from './SidebarWikiNavButton'
 
 export function shouldShowMobileButton(
   settings: Partial<Pick<GlobalSettings, 'showMobileButton'>> | null | undefined
@@ -197,6 +198,7 @@ const SidebarNav = React.memo(function SidebarNav({
               <LazySidebarTaskNavButton />
             </React.Suspense>
           )}
+          {appRailVisible ? null : <SidebarWikiNavButton />}
           {showArtifactsButton && !appRailVisible ? (
             <ContextMenu>
               <ContextMenuTrigger asChild>

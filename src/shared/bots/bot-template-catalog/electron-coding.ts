@@ -33,7 +33,8 @@ export const BOT_TEMPLATES_SYNAPSE_LAB_CODING: readonly BotTemplate[] = [
       'electron-testing-proof',
       'electron-build-resolver',
       'electron-code-review',
-      'electron-verification-loop'
+      'electron-verification-loop',
+      'korea-si'
     ],
     example: [
       'Reported two feasibility questions on a work item before editing, then proved each done criterion with a hidden background run; Windows and SSH: unverified.',

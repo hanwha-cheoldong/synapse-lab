@@ -48,9 +48,14 @@ import * as serverDeployInfra from './server-deploy-infra'
 import * as serverOpsMonitoring from './server-ops-monitoring'
 import * as designHarness from './design-harness'
 import * as sampleDesign from './sample-design'
+import * as webDesignCraft from './web-design-craft'
+import * as productResearch from './product-research'
+import * as generateIcons from './generate-icons'
 import * as serverLegacySystems from './server-legacy-systems'
 import * as serverMybatis from './server-mybatis'
 import * as serverKoreaSi from './server-korea-si'
+import * as koreaSi from './korea-si'
+import * as koreaSiPlanning from './korea-si-planning'
 import * as serverPlanner from './server-planner'
 import * as serverSpringPatterns from './server-spring-patterns'
 import * as serverTddTesting from './server-tdd-testing'
@@ -125,6 +130,10 @@ const BOT_TEMPLATE_SKILL_MODULES: Record<BotTemplateSkill, SkillModule> = {
   'mobile-web-deploy-ops': mobileWebDeployOps,
   'design-harness': designHarness,
   'sample-design': sampleDesign,
+  'web-design-craft': webDesignCraft,
+  'generate-icons': generateIcons,
+  'korea-si': koreaSi,
+  'korea-si-planning': koreaSiPlanning,
   'server-planner': serverPlanner,
   'server-legacy-systems': serverLegacySystems,
   'server-spring-patterns': serverSpringPatterns,
@@ -146,6 +155,7 @@ const BOT_TEMPLATE_SKILL_MODULES: Record<BotTemplateSkill, SkillModule> = {
   'electron-code-review': electronCodeReview,
   'electron-verification-loop': electronVerificationLoop,
   'product-lens': productLens,
+  'product-research': productResearch,
   'prd-authoring': prdAuthoring,
   'product-capability': productCapability,
   'work-breakdown': workBreakdown

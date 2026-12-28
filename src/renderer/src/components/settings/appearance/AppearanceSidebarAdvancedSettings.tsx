@@ -10,7 +10,11 @@ import {
 import type { SettingsSearchEntry } from '../search/settings-search'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
 import { SettingsGroupSubsection } from '../section-layout/SettingsGroup'
-import { getShowPinnedWorktreesInGroupsEntry, getSidebarEntries } from './appearance-sidebar-search'
+import {
+  getShowPinnedWorktreesInGroupsEntry,
+  getShowWikiButtonEntry,
+  getSidebarEntries
+} from './appearance-sidebar-search'
 
 export function AppearanceSidebarAdvancedSettings({
   settings,
@@ -25,6 +29,7 @@ export function AppearanceSidebarAdvancedSettings({
   const t = useTranslate()
   const sidebarEntries = getSidebarEntries(t)
   const pinnedInGroupsEntry = getShowPinnedWorktreesInGroupsEntry(t)
+  const wikiEntry = getShowWikiButtonEntry(t)
 
   return (
     <SettingsGroupSubsection
@@ -79,6 +84,18 @@ export function AppearanceSidebarAdvancedSettings({
           onChange={() =>
             updateSettings({ showTasksButton: !(settings.showTasksButton !== false) })
           }
+        />
+      </SearchableSetting>
+
+      <SearchableSetting
+        title={wikiEntry.title}
+        description={wikiEntry.description}
+        keywords={wikiEntry.keywords}
+      >
+        <SettingsSwitchRow
+          label={wikiEntry.title}
+          checked={settings.showWikiButton !== false}
+          onChange={() => updateSettings({ showWikiButton: !(settings.showWikiButton !== false) })}
         />
       </SearchableSetting>
 

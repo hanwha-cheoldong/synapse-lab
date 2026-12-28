@@ -23570,7 +23570,9 @@
         "automaticSwitchOnwardMoved": "{{from}} oturumu kapalı. {{to}} hesabına geçildi",
         "permissionNextMessage": "{{mode}} sonraki mesajınızdan itibaren geçerli olur. Şimdi uygulamak için bu yanıtı durdurun.",
         "permissionOwnNextMessage": "{{agent}} ayarları sonraki mesajınızdan itibaren geçerli olur. Şimdi uygulamak için bu yanıtı durdurun.",
-        "codexModelRerouted": "Codex model değiştirdi: {{from}} → {{to}}."
+        "codexModelRerouted": "Codex model değiştirdi: {{from}} → {{to}}.",
+        "mcpCliOutdated": "Bağlanmadı: {{servers}}. Buradaki Claude Code {{current}}, kayıtlı anahtarı olan sunucular için çok eski ({{required}} veya üstü gerekir). claude update ile güncelleyip yeni bir sohbet başlatın.",
+        "mcpCliUnverified": "Bağlanmadı: {{servers}}. Buradaki Claude Code sürümü kontrol edilemedi; kayıtlı anahtarı olan sunucular {{required}} veya üstünü gerektirir. claude --version ile kontrol edip yeni bir sohbet başlatın."
       },
       "composer": {
         "planMode": "Planla",
@@ -33997,7 +33999,11 @@
         "expired": "Oturum açmanın süresi doldu. Yeniden deneyin.",
         "couldNotSignIn": "Oturum açılamadı. Yeniden deneyin."
       },
-      "lostLogin": "Kayıtlı oturum açma bilgisi veya anahtar eksik"
+      "lostLogin": "Kayıtlı oturum açma bilgisi veya anahtar eksik",
+      "cliOutdated": "Bağlı değil: buradaki Claude Code {{current}}, kayıtlı anahtarı olan sunucular için çok eski ({{required}} veya üstü gerekir). claude update ile güncelleyip yeni bir sohbet başlatın.",
+      "cliUnverified": "Bağlı değil: buradaki Claude Code sürümü kontrol edilemedi; kayıtlı anahtarı olan sunucular {{required}} veya üstünü gerektirir. claude --version ile kontrol edip yeni bir sohbet başlatın.",
+      "cliOutdatedShort": "Bağlı değil · Claude Code'u güncelleyin",
+      "cliUnverifiedShort": "Bağlı değil · Claude Code sürümünü kontrol edin"
     },
     "slack": {
       "setup": {
@@ -34916,12 +34922,22 @@
         "server-legacy-systems": "Eski Java sunucularında güvenli değişiklik: eski JDK/Spring XML, eGovFrame, Struts/JSP, harici WAS, Oracle, Maven/Ant, EUC-KR ve aşamalı modernizasyon.",
         "server-mybatis": "MyBatis/iBatis mapper XML, dinamik SQL güvenliği, sonuç eşleme, prosedürler, toplu yazma, işlemler ve sürüm uyumluluğu.",
         "server-korea-si": "Kore SI/SM projesi kuralları: müşteri kaynak kodu izni, veri, kapalı ağlar, denetim teslimatları, finans ve kamu mevzuatı, eGovFrame, JEUS, Tibero, Nexacro.",
-        "sample-design": "Ekran tasarlamak ve incelemek için kesin token değerleri ve mobil ek içeren varsayılan tasarım temeli."
+        "korea-si": "Uygulama, web, masaüstü ve tasarım işleri için Kore SI/SM proje kuralları: müşteri materyali izni, veri, kapalı ağlar, denetim çıktıları, finans ve kamu mevzuatı, KWCAG, KRDS.",
+        "korea-si-planning": "Kore SI/SM projeleri için planlama kuralları: müşteri materyali izni, sözleşme kapsamı ve değişiklik talepleri, gereksinim izleme, denetim ve uygulama doğrulama takvimi, geliştirme botlarına devir.",
+        "sample-design": "Ekran tasarlamak ve incelemek için kesin token değerleri ve mobil ek içeren varsayılan tasarım temeli.",
+        "web-design-craft": "Web ekranlarında sample-design boşluklarını doldurur: sayfa türüne göre ilk ekran, hareket, görseller, metin ve son kontrol.",
+        "product-research": "Yalnızca derinlemesine araştırma istediğinizde, sınırlı alt aracılarla kaynakları doğrulanmış pazar ve rakip araştırması.",
+        "generate-icons": "Projenin tasarım sistemine uyan özgün bir SVG simge seti çizer, önce örneği onaya sunar. Denetimler için Python 3.8+ gerekir."
       },
       "serverLegacySystems": "eski sistemler",
       "serverMybatis": "MyBatis ve iBatis kalıpları",
       "serverKoreaSi": "Kore SI kuralları",
-      "sampleDesign": "Varsayılan tasarım temeli"
+      "koreaSi": "Kore SI kuralları (uygulama ve tasarım)",
+      "koreaSiPlanning": "Kore SI planlama kuralları",
+      "sampleDesign": "Varsayılan tasarım temeli",
+      "webDesignCraft": "Web tasarımı tamamlayıcısı",
+      "productResearch": "Ürün araştırması",
+      "generateIcons": "Simge üretimi"
     },
     "teamShare": {
       "shareWithTeammates": "Ekip arkadaşlarıyla paylaş…",
@@ -35566,7 +35582,12 @@
       "defaultStays": "{{name}} için varsayılan ajan {{agent}} olarak kalır. Değiştirmek için Ana sohbette geçiş yapın."
     },
     "soul": {
-      "readOnlyStart": "Sahibim izin verene kadar hiçbir şeyi değiştirmem (yorumlar, etiketler, pull request’ler, burası dışında herhangi bir yerdeki paylaşımlar). Başlangıçta yalnızca okur ve raporlarım."
+      "readOnlyStart": "Sahibim izin verene kadar hiçbir şeyi değiştirmem (yorumlar, etiketler, pull request’ler, burası dışında herhangi bir yerdeki paylaşımlar). Başlangıçta yalnızca okur ve raporlarım.",
+      "koreaSiClient": "Müşteri Kore’de bir finans veya kamu kurumuysa ya da iş sözleşmeli bir SI/SM projesiyse, müşterinin kaynak kodunu, tasarım dosyalarını veya ekran görüntülerini açmadan önce `korea-si` becerisini yükle ve izin ile veri kurallarına uy. Bu, depoyu okumayı veya aramayı isteyen diğer kurallardan önce gelir ve daha katı olduğu yerde geçerlidir.",
+      "koreaSiPlanning": "Müşteri Kore’de bir finans veya kamu kurumuysa ya da iş sözleşmeli bir SI/SM projesiyse, müşterinin belgelerini, kaynak kodunu veya tasarımlarını açmadan önce `korea-si-planning` becerisini yükle ve izin, kapsam ve devir kurallarına uy; daha katı olduğu yerde bunlar geçerlidir.",
+      "webDesignCraft": "Bir web sitesi veya web uygulaması ekranını (yerel uygulama ekranı değil) tasarlarken ya da görsel olarak incelerken `sample-design` sonrasında `web-design-craft` (bot klasörümdeki skills/web-design-craft/SKILL.md) becerisini de yükle. Yalnızca ilk ekran, hareket, görsel, metin ve son kontrol boşluklarını doldurur; ikisi farklıysa `sample-design` geçerlidir.",
+      "productResearch": "`product-research` becerisini (bot klasörümdeki skills/product-research/SKILL.md) yalnızca sahibim açıkça derinlemesine araştırma istediğinde kullan; bu istek sınırlı alt aracılara izin verir. Aksi halde asla başlatma: bilinmeyenleri `TBD` olarak bırak ve kanıt önemli olduğunda araştırmayı öner.",
+      "generateIcons": "`generate-icons` becerisini (bot klasörümdeki skills/generate-icons/SKILL.md) yalnızca simge oluşturman veya değiştirmen istendiğinde yükle ve önce \"Rules for this bot\" bölümünü uygula. Sıradan ekran tasarımı veya incelemesi için yükleme."
     }
   },
   "plugins": {

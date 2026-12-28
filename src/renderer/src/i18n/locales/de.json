@@ -23574,7 +23574,9 @@
         "automaticSwitchOnwardMoved": "{{from}} ist abgemeldet. Gewechselt zu {{to}}",
         "permissionNextMessage": "{{mode}} gilt ab deiner nächsten Nachricht. Stoppe diese Antwort, um den Modus sofort anzuwenden.",
         "permissionOwnNextMessage": "Die Einstellungen von {{agent}} gelten ab deiner nächsten Nachricht. Stoppe diese Antwort, um sie sofort anzuwenden.",
-        "codexModelRerouted": "Codex hat das Modell gewechselt: {{from}} → {{to}}."
+        "codexModelRerouted": "Codex hat das Modell gewechselt: {{from}} → {{to}}.",
+        "mcpCliOutdated": "Nicht verbunden: {{servers}}. Claude Code {{current}} ist hier zu alt für Server mit gespeicherten Schlüsseln ({{required}} oder neuer erforderlich). Aktualisiere mit claude update und starte dann einen neuen Chat.",
+        "mcpCliUnverified": "Nicht verbunden: {{servers}}. Die Claude-Code-Version konnte hier nicht geprüft werden; Server mit gespeicherten Schlüsseln benötigen {{required}} oder neuer. Prüfe sie mit claude --version und starte dann einen neuen Chat."
       },
       "composer": {
         "send": "Senden",
@@ -34780,12 +34782,22 @@
         "server-legacy-systems": "Sichere Änderungen an Java-Altservern: alte JDK/Spring-XML-Stände, eGovFrame, Struts/JSP, externe WAS, Oracle, Maven/Ant, EUC-KR und schrittweise Modernisierung.",
         "server-mybatis": "MyBatis-/iBatis-Mapper-XML, Sicherheit bei dynamischem SQL, Result-Maps, Prozeduren, Batch-Schreibvorgänge, Transaktionen und Versionskompatibilität.",
         "server-korea-si": "Regeln für koreanische SI/SM-Projekte: Freigabe von Kundenquellcode, Daten, abgeschottete Netze, Audit-Unterlagen, Vorschriften für Finanz- und öffentlichen Sektor, eGovFrame, JEUS, Tibero, Nexacro.",
-        "sample-design": "Standard-Designbasis mit genauen Token-Werten und Mobil-Ergänzung zum Entwerfen und Prüfen von Bildschirmen."
+        "korea-si": "Regeln für koreanische SI/SM-Projekte bei App-, Web-, Desktop- und Designarbeit: Freigabe von Kundenmaterial, Daten, abgeschottete Netze, Audit-Unterlagen, Finanz- und Behördenvorgaben, KWCAG, KRDS.",
+        "korea-si-planning": "Planungsregeln für koreanische SI/SM-Projekte: Freigabe von Kundenmaterial, Vertragsumfang und Änderungsanträge, Anforderungsverfolgung, Termine für Audit und App-Prüfung, Übergabe an Entwicklungs-Bots.",
+        "sample-design": "Standard-Designbasis mit genauen Token-Werten und Mobil-Ergänzung zum Entwerfen und Prüfen von Bildschirmen.",
+        "web-design-craft": "Ergänzt sample-design für Web-Oberflächen: erster Bildschirm je Seitentyp, Bewegung, Bilder, Texte und Abschlussprüfung.",
+        "product-research": "Quellengeprüfte Markt- und Wettbewerbsrecherche mit wenigen Subagenten, nur wenn du eine gründliche Recherche anforderst.",
+        "generate-icons": "Zeichnet ein eigenes SVG-Icon-Set passend zum Designsystem des Projekts und holt zuerst die Freigabe eines Musters ein. Die Prüfungen brauchen Python 3.8+."
       },
       "serverLegacySystems": "Altsysteme",
       "serverMybatis": "MyBatis- und iBatis-Muster",
       "serverKoreaSi": "Regeln für koreanische SI-Projekte",
-      "sampleDesign": "Standard-Designbasis"
+      "koreaSi": "Koreanische SI-Regeln (App & Design)",
+      "koreaSiPlanning": "Koreanische SI-Planungsregeln",
+      "sampleDesign": "Standard-Designbasis",
+      "webDesignCraft": "Webdesign-Ergänzung",
+      "productResearch": "Produktrecherche",
+      "generateIcons": "Icon-Erstellung"
     },
     "google": {
       "turnOn": {
@@ -35037,7 +35049,11 @@
         "expired": "Die Anmeldung ist abgelaufen. Versuche es erneut.",
         "couldNotSignIn": "Anmeldung nicht möglich. Versuche es erneut."
       },
-      "lostLogin": "Gespeicherte Anmeldung oder Schlüssel fehlt"
+      "lostLogin": "Gespeicherte Anmeldung oder Schlüssel fehlt",
+      "cliOutdated": "Nicht verbunden: Claude Code {{current}} ist hier zu alt für Server mit gespeicherten Schlüsseln ({{required}} oder neuer erforderlich). Aktualisiere mit claude update und starte dann einen neuen Chat.",
+      "cliUnverified": "Nicht verbunden: Die Claude-Code-Version konnte hier nicht geprüft werden; Server mit gespeicherten Schlüsseln benötigen {{required}} oder neuer. Prüfe sie mit claude --version und starte dann einen neuen Chat.",
+      "cliOutdatedShort": "Nicht verbunden · Claude Code aktualisieren",
+      "cliUnverifiedShort": "Nicht verbunden · Claude Code-Version prüfen"
     },
     "teamShare": {
       "shareWithTeammates": "Mit Teammitgliedern teilen…",
@@ -35682,7 +35698,12 @@
       "defaultStays": "Der Standard von {{name}} bleibt {{agent}}. Wechsle im Home-Chat, um ihn zu ändern."
     },
     "soul": {
-      "readOnlyStart": "Ich ändere nichts (Kommentare, Labels, Pull Requests, Beiträge irgendwo außer hier), bevor mein Besitzer es erlaubt. Anfangs lese und berichte ich nur."
+      "readOnlyStart": "Ich ändere nichts (Kommentare, Labels, Pull Requests, Beiträge irgendwo außer hier), bevor mein Besitzer es erlaubt. Anfangs lese und berichte ich nur.",
+      "koreaSiClient": "Ist der Kunde eine koreanische Finanz- oder Behördeneinrichtung oder ist es ein beauftragtes SI/SM-Projekt, lade `korea-si`, bevor du Quellcode, Designdateien oder Screenshots des Kunden öffnest, und befolge die Freigabe- und Datenregeln. Das gilt vor jeder anderen Regel, die zum Lesen oder Durchsuchen des Repositorys auffordert, und hat Vorrang, wo es strenger ist.",
+      "koreaSiPlanning": "Ist der Kunde eine koreanische Finanz- oder Behördeneinrichtung oder ist es ein beauftragtes SI/SM-Projekt, lade `korea-si-planning`, bevor du Dokumente, Quellcode oder Designs des Kunden öffnest, und befolge die Regeln zu Freigabe, Umfang und Übergabe; wo sie strenger sind, haben sie Vorrang.",
+      "webDesignCraft": "Beim Entwerfen oder visuellen Prüfen einer Website- oder Web-App-Oberfläche (keine native App) nach `sample-design` auch `web-design-craft` (skills/web-design-craft/SKILL.md in meinem Bot-Ordner) laden. Es füllt nur Lücken bei erstem Bildschirm, Bewegung, Bildern, Texten und Abschlussprüfung; bei Abweichungen gilt `sample-design`.",
+      "productResearch": "`product-research` (skills/product-research/SKILL.md in meinem Bot-Ordner) nur verwenden, wenn mein Eigentümer ausdrücklich eine gründliche Recherche verlangt; diese Anfrage erlaubt die begrenzten Subagenten. Sonst nie starten: Unbekanntes als `TBD` belassen und die Recherche anbieten, wenn die Belege wichtig sind.",
+      "generateIcons": "`generate-icons` (skills/generate-icons/SKILL.md in meinem Bot-Ordner) nur laden, wenn ich Icons erstellen oder ersetzen soll, und zuerst den Abschnitt \"Rules for this bot\" befolgen. Nicht für gewöhnliches Screen-Design oder Reviews laden."
     }
   },
   "plugins": {

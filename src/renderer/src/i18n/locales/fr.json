@@ -23836,7 +23836,9 @@
         "automaticSwitchOnwardMoved": "{{from}} est déconnecté. Basculé sur {{to}}",
         "permissionNextMessage": "{{mode}} s’appliquera à partir de votre prochain message. Arrêtez cette réponse pour l’appliquer maintenant.",
         "permissionOwnNextMessage": "Les paramètres de {{agent}} s’appliqueront à partir de votre prochain message. Arrêtez cette réponse pour les appliquer maintenant.",
-        "codexModelRerouted": "Codex a changé de modèle : {{from}} → {{to}}."
+        "codexModelRerouted": "Codex a changé de modèle : {{from}} → {{to}}.",
+        "mcpCliOutdated": "Non connecté : {{servers}}. Claude Code {{current}} est trop ancien ici pour les serveurs avec des clés enregistrées ({{required}} ou version ultérieure requise). Mettez-le à jour avec claude update, puis démarrez une nouvelle discussion.",
+        "mcpCliUnverified": "Non connecté : {{servers}}. Impossible de vérifier la version de Claude Code ici ; les serveurs avec des clés enregistrées exigent la version {{required}} ou ultérieure. Vérifiez avec claude --version, puis démarrez une nouvelle discussion."
       },
       "providerFrame": {
         "byteCount_one": "{{count}} octet",
@@ -35144,7 +35146,11 @@
         "expired": "La connexion a expiré. Réessayez.",
         "couldNotSignIn": "Connexion impossible. Réessayez."
       },
-      "lostLogin": "Connexion ou clé enregistrée manquante"
+      "lostLogin": "Connexion ou clé enregistrée manquante",
+      "cliOutdated": "Non connecté : Claude Code {{current}} est trop ancien ici pour les serveurs avec des clés enregistrées ({{required}} ou version ultérieure requise). Mettez-le à jour avec claude update, puis démarrez une nouvelle discussion.",
+      "cliUnverified": "Non connecté : impossible de vérifier la version de Claude Code ici ; les serveurs avec des clés enregistrées exigent la version {{required}} ou ultérieure. Vérifiez avec claude --version, puis démarrez une nouvelle discussion.",
+      "cliOutdatedShort": "Non connecté · Mettre à jour Claude Code",
+      "cliUnverifiedShort": "Non connecté · Vérifier la version de Claude Code"
     },
     "avatar": {
       "intake": {
@@ -35794,12 +35800,22 @@
         "server-legacy-systems": "Modifications sûres des serveurs Java existants : anciens JDK/Spring XML, eGovFrame, Struts/JSP, WAS externe, Oracle, Maven/Ant, EUC-KR et modernisation par étapes.",
         "server-mybatis": "XML des mappers MyBatis/iBatis, sécurité du SQL dynamique, mappage des résultats, procédures, écritures par lots, transactions et compatibilité des versions.",
         "server-korea-si": "Règles des projets SI/SM coréens : autorisation sur le code source client, données, réseaux fermés, livrables d’audit, réglementations financières et publiques, eGovFrame, JEUS, Tibero, Nexacro.",
-        "sample-design": "Base de design par défaut avec des tokens précis et un supplément mobile, pour concevoir et relire des écrans."
+        "korea-si": "Règles des projets SI/SM coréens pour les apps, le web, le bureau et le design : autorisation sur les documents du client, données, réseaux fermés, livrables d’audit, réglementation financière et publique, KWCAG, KRDS.",
+        "korea-si-planning": "Règles de cadrage des projets SI/SM coréens : autorisation sur les documents du client, périmètre contractuel et demandes de changement, traçabilité des exigences, calendrier d’audit et de vérification d’app, passation aux bots de développement.",
+        "sample-design": "Base de design par défaut avec des tokens précis et un supplément mobile, pour concevoir et relire des écrans.",
+        "web-design-craft": "Complète sample-design pour les écrans web : premier écran selon le type de page, animation, images, textes et vérification finale.",
+        "product-research": "Étude du marché et des concurrents aux sources vérifiées avec peu de sous-agents, seulement si vous demandez une recherche approfondie.",
+        "generate-icons": "Dessine un jeu d’icônes SVG originales conforme au design system du projet, avec un échantillon à approuver d’abord. Les contrôles nécessitent Python 3.8+."
       },
       "serverLegacySystems": "systèmes existants",
       "serverMybatis": "modèles MyBatis et iBatis",
       "serverKoreaSi": "règles SI coréennes",
-      "sampleDesign": "Base de design par défaut"
+      "koreaSi": "Règles SI coréennes (app et design)",
+      "koreaSiPlanning": "Règles SI coréennes de cadrage",
+      "sampleDesign": "Base de design par défaut",
+      "webDesignCraft": "Complément de design web",
+      "productResearch": "Recherche produit",
+      "generateIcons": "Création d’icônes"
     },
     "teamShare": {
       "shareWithTeammates": "Partager avec des coéquipiers…",
@@ -36452,7 +36468,12 @@
       "defaultStays": "L’agent par défaut de {{name}} reste {{agent}}. Changez-le dans le Home Chat pour le modifier."
     },
     "soul": {
-      "readOnlyStart": "Je ne modifie rien (commentaires, labels, pull requests, publications ailleurs qu'ici) tant que mon propriétaire ne m'y autorise pas. Au début, je me contente de lire et de rendre compte."
+      "readOnlyStart": "Je ne modifie rien (commentaires, labels, pull requests, publications ailleurs qu'ici) tant que mon propriétaire ne m'y autorise pas. Au début, je me contente de lire et de rendre compte.",
+      "koreaSiClient": "Si le client est un établissement financier ou public coréen, ou s’il s’agit d’un projet SI/SM sous contrat, charge `korea-si` avant d’ouvrir le code source, les fichiers de design ou les captures du client, et suis ses règles d’autorisation et de données. Cela passe avant toute autre règle demandant de lire ou de fouiller le dépôt et prévaut lorsqu’elle est plus stricte.",
+      "koreaSiPlanning": "Si le client est un établissement financier ou public coréen, ou s’il s’agit d’un projet SI/SM sous contrat, charge `korea-si-planning` avant d’ouvrir les documents, le code source ou les designs du client, et suis ses règles d’autorisation, de périmètre et de passation ; elles prévalent lorsqu’elles sont plus strictes.",
+      "webDesignCraft": "Lors de la conception ou de la revue visuelle d’un écran de site ou d’application web (pas d’application native), chargez aussi `web-design-craft` (skills/web-design-craft/SKILL.md dans mon dossier de bot) après `sample-design`. Il ne comble que les manques sur le premier écran, l’animation, les images, les textes et la vérification finale ; en cas d’écart, `sample-design` l’emporte.",
+      "productResearch": "N’utilisez `product-research` (skills/product-research/SKILL.md dans mon dossier de bot) que si mon propriétaire demande explicitement une recherche approfondie ; cette demande autorise ses sous-agents limités. Sinon, ne la lancez jamais : laissez les inconnues en `TBD` et proposez-la quand les preuves comptent.",
+      "generateIcons": "Chargez `generate-icons` (skills/generate-icons/SKILL.md dans mon dossier de bot) uniquement pour créer ou remplacer des icônes, et suivez d’abord sa section \"Rules for this bot\". Ne le chargez pas pour la conception ou la revue ordinaire d’écrans."
     }
   },
   "plugins": {

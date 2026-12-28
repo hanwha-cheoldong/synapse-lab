@@ -84,6 +84,7 @@ const PORTABLE_SETTINGS = {
   showTitlebarAppName: setting('appearance.showAppNameInTitleBar', bool),
   showTasksButton: setting('sidebar.showTasks', bool),
   showAutomationsButton: setting('sidebar.showAutomations', bool),
+  showWikiButton: setting('sidebar.showWiki', bool),
   showArtifactsButton: setting('sidebar.showArtifacts', bool),
   showSkillsButton: setting('sidebar.showSkills', bool),
   showPinnedWorktreesInGroups: setting('sidebar.keepPinnedInLists', bool),

@@ -28,10 +28,12 @@ const BOT_TEMPLATE_PRODUCT_PLANNING: BotTemplate = {
   events: [],
   skills: [
     'product-lens',
+    'product-research',
     'prd-authoring',
     'product-capability',
     'work-breakdown',
-    'design-harness'
+    'design-harness',
+    'korea-si-planning'
   ],
   example: [
     'Drafted 3-platform PRD + WebView bridge contract for PIN Lock; sliced [AND], [IOS], and [MWB] work items with DoD.',
@@ -53,7 +55,7 @@ const BOT_TEMPLATE_DESIGN: BotTemplate = {
   connectors: [],
   schedules: [],
   events: [],
-  skills: ['design-harness', 'sample-design'],
+  skills: ['design-harness', 'sample-design', 'web-design-craft', 'generate-icons', 'korea-si'],
   example: [
     'Drafted a list with separate empty and error states.',
     'Requested a correction because the error screen lacked Retry.'

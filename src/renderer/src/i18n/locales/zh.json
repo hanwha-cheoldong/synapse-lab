@@ -22808,7 +22808,9 @@
         "harnessSwitched": "已从 {{from}} 切换到 {{to}}",
         "changedFromCli": "已从命令行更改 · {{when}}",
         "changedInChat": "已在此聊天中更改 · {{when}}",
-        "changedAt": "已更改 · {{when}}"
+        "changedAt": "已更改 · {{when}}",
+        "mcpCliOutdated": "未连接：{{servers}}。此处的 Claude Code {{current}} 版本过旧，无法用于带有已保存密钥的服务器（需要 {{required}} 或更高版本）。请运行 claude update 更新，然后开始新聊天。",
+        "mcpCliUnverified": "未连接：{{servers}}。无法检查此处的 Claude Code 版本，带有已保存密钥的服务器需要 {{required}} 或更高版本。请运行 claude --version 检查，然后开始新聊天。"
       },
       "providerFrame": {
         "byteCount_other": "{{count}} 字节",
@@ -33047,12 +33049,22 @@
         "server-legacy-systems": "安全修改遗留 Java 服务器：旧版 JDK/Spring XML、eGovFrame、Struts/JSP、外部 WAS、Oracle、Maven/Ant、EUC-KR 以及分阶段现代化。",
         "server-mybatis": "MyBatis/iBatis 映射 XML、动态 SQL 安全、结果映射、存储过程、批量写入、事务与版本兼容性。",
         "server-korea-si": "韩国 SI/SM 项目规范：客户源代码处理许可、数据、封闭网络、监理交付物、金融与公共部门法规、eGovFrame、JEUS、Tibero、Nexacro。",
-        "sample-design": "用于设计和评审界面的默认设计基准：精确的设计令牌值和移动端补充文档。"
+        "korea-si": "适用于应用、网页、桌面和设计工作的韩国 SI/SM 项目标准：客户资料处理许可、数据、封闭网络、监理交付物、金融与公共法规、KWCAG、KRDS。",
+        "korea-si-planning": "韩国 SI/SM 项目规划标准：客户资料处理许可、合同范围与变更请求、需求追踪、监理与应用验证日程、向开发机器人交接。",
+        "sample-design": "用于设计和评审界面的默认设计基准：精确的设计令牌值和移动端补充文档。",
+        "web-design-craft": "补充 sample-design 未涵盖的网页界面规则：按页面类型设计首屏、动效、图像、文案和交付前检查。",
+        "product-research": "仅在您要求深度调研时执行的市场与竞品调研：使用数量受限的子代理并核实来源。",
+        "generate-icons": "绘制与项目设计系统一致的原创 SVG 图标集，先提交样例供审批。自动检查需要 Python 3.8 或更高版本。"
       },
       "serverLegacySystems": "遗留系统",
       "serverMybatis": "MyBatis 和 iBatis 模式",
       "serverKoreaSi": "韩国 SI 规范",
-      "sampleDesign": "基础设计基准"
+      "koreaSi": "韩国 SI 标准（应用与设计）",
+      "koreaSiPlanning": "韩国 SI 规划标准",
+      "sampleDesign": "基础设计基准",
+      "webDesignCraft": "网页界面设计补充",
+      "productResearch": "产品深度调研",
+      "generateIcons": "图标制作"
     },
     "firstScreen": {
       "namesMore": "{{names}} 以及另外 {{count}} 个",
@@ -35073,7 +35085,11 @@
         "expired": "登录已过期。请重试",
         "couldNotSignIn": "无法登录。请重试"
       },
-      "lostLogin": "已保存的登录信息或密钥缺失"
+      "lostLogin": "已保存的登录信息或密钥缺失",
+      "cliOutdated": "未连接：此处的 Claude Code {{current}} 版本过旧，无法用于带有已保存密钥的服务器（需要 {{required}} 或更高版本）。请运行 claude update 更新，然后开始新聊天。",
+      "cliUnverified": "未连接：无法检查此处的 Claude Code 版本，带有已保存密钥的服务器需要 {{required}} 或更高版本。请运行 claude --version 检查，然后开始新聊天。",
+      "cliOutdatedShort": "未连接 · 请更新 Claude Code",
+      "cliUnverifiedShort": "未连接 · 请检查 Claude Code 版本"
     },
     "teamShare": {
       "shareWithTeammates": "与队友分享…",
@@ -35701,7 +35717,12 @@
       "defaultStays": "{{name}} 的默认智能体仍为 {{agent}}。如需更改，请在主聊天中切换。"
     },
     "soul": {
-      "readOnlyStart": "在所有者允许之前，我不更改任何内容（评论、标签、拉取请求，以及此处以外任何地方的发帖）。起初我只阅读和汇报。"
+      "readOnlyStart": "在所有者允许之前，我不更改任何内容（评论、标签、拉取请求，以及此处以外任何地方的发帖）。起初我只阅读和汇报。",
+      "koreaSiClient": "当客户是韩国金融机构或公共机构，或工作是承包的 SI/SM 项目时，在打开任何客户源代码、设计文件或屏幕截图之前加载 `korea-si`，并遵守其许可和数据规则。此检查先于任何要求读取或搜索仓库的其他规则；当它比这里的其他规则更严格时，以它为准。",
+      "koreaSiPlanning": "当客户是韩国金融机构或公共机构，或工作是承包的 SI/SM 项目时，在打开任何客户文档、源代码或设计之前加载 `korea-si-planning`，并遵守其许可、范围和交接规则；当它比这里的其他规则更严格时，以它为准。",
+      "webDesignCraft": "设计或视觉审查网站或 Web 应用界面（不含原生应用界面）时，在 `sample-design` 之后同时加载 `web-design-craft`（机器人主目录中的 skills/web-design-craft/SKILL.md）。它只填补首屏、动效、图像、文案和最终检查方面的空白；两者不一致时以 `sample-design` 为准。",
+      "productResearch": "仅当所有者明确要求深度调研时使用 `product-research`（机器人主目录中的 skills/product-research/SKILL.md）；该请求即允许使用数量受限的子代理。否则绝不启动：未知事项保留为 `TBD`，并在证据重要时提议调研。",
+      "generateIcons": "仅当被要求创建或替换图标时，才加载 `generate-icons`（机器人主目录中的 skills/generate-icons/SKILL.md），并先遵循其 \"Rules for this bot\" 一节。普通界面设计或审查时不要加载。"
     },
     "pins": {
       "saveFailed": "无法在此设备上保存置顶。",

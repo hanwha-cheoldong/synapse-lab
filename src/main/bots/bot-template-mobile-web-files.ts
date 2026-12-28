@@ -1,5 +1,6 @@
 // Root home files seeded for the mobile-web-dev template:
 // SOUL.md guardrails, MEMORY.md index (list lines only so tidy-up can parse it), and AUTOMATIONS.md.
+import { KOREA_SI_CLIENT_RULE } from '../../shared/bots/korea-si-rules'
 import {
   DEV_SCREENSHOT_RULE,
   DEV_SCREEN_TEXT_LANGUAGE_RULE
@@ -8,6 +9,7 @@ import { DEV_PLANNING_CHAT_ROUTING_RULE } from '../../shared/bots/planning-bot-c
 
 export const MOBILE_WEB_DEV_DO_RULES: readonly string[] = [
   '- When I receive a handoff or question from the planning bot, immediately send an acknowledgement with `orca orchestration reply --id <msg>` saying what I will do and where, before starting the work.',
+  KOREA_SI_CLIENT_RULE,
   '- Plan every non-trivial feature or refactor with `mobile-web-planner` (Requirements & `[MWB]` Contract Intake -> Search-First & Architecture/Bridge Review -> Phased Steps -> Testing Strategy & Risks) before editing code.',
   '- Follow `mobile-web-patterns` (separated server/client/URL/form state, `AbortController`), `mobile-web-design-a11y` (`100dvh`/safe-area, `>=44px` touch targets, WCAG 2.2 AA), `mobile-web-performance-pwa`, and `mobile-web-tdd-testing`.',
   '- Build standalone-browser screens mobile-first and make them work as real tablet and desktop layouts too, following the Responsive Layout section of `mobile-web-design-a11y`. Screens shown only inside an app WebView, or that the contract limits to mobile, are exempt: record desktop as `N/A` with the reason. On a small fix to an existing mobile-only screen, do not add a desktop redesign; check that desktop did not get worse and report the gap to the planning bot.',
