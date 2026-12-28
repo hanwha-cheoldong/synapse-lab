@@ -82,6 +82,7 @@ export const BOT_TEMPLATE_SKILLS = [
   'design-harness',
   'sample-design',
   'web-design-craft',
+  'generate-icons',
   'korea-si',
   'korea-si-planning',
   'server-planner',

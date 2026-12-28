@@ -148,6 +148,8 @@ export const BOT_TEMPLATE_SKILL_LINES: Record<BotTemplateSkill, string> = {
     'The repository gate plus diff, execution proof, security, and environment checks; unchecked means unverified.',
   'web-design-craft':
     'Web screen craft that fills gaps in sample-design: opening screen by page type, motion, imagery, copy, and final checks.',
+  'generate-icons':
+    'Draws an original SVG icon set that matches the project design system, with a sample for approval first. Needs Python 3.8+ for its checks.',
   'product-research':
     'Source-checked market and competitor research with limited subagents, only when you ask for in-depth research.',
   'product-lens':

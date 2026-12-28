@@ -7455,7 +7455,8 @@
         "web-design-craft": "Web ekranlarında sample-design boşluklarını doldurur: sayfa türüne göre ilk ekran, hareket, görseller, metin ve son kontrol.",
         "product-research": "Yalnızca derinlemesine araştırma istediğinizde, sınırlı alt aracılarla kaynakları doğrulanmış pazar ve rakip araştırması.",
         "android-compose-performance": "Takılma ve aşırı yeniden bileşim için isteğe bağlı Jetpack Compose performans denetimi: yayın derlemelerinde ölç, teşhis et, düzelt, doğrula.",
-        "android-material3": "İsteğe bağlı Material 3 Compose belirteçleri, bileşenleri ve uyumluluk denetimi; projenin tasarım sistemi önceliklidir."
+        "android-material3": "İsteğe bağlı Material 3 Compose belirteçleri, bileşenleri ve uyumluluk denetimi; projenin tasarım sistemi önceliklidir.",
+        "generate-icons": "Projenin tasarım sistemine uyan özgün bir SVG simge seti çizer, önce örneği onaya sunar. Denetimler için Python 3.8+ gerekir."
       },
       "serverLegacySystems": "eski sistemler",
       "serverMybatis": "MyBatis ve iBatis kalıpları",
@@ -7466,7 +7467,8 @@
       "webDesignCraft": "Web tasarımı tamamlayıcısı",
       "productResearch": "Ürün araştırması",
       "androidComposePerformance": "Compose performans denetimi",
-      "androidMaterial3": "Material 3 tasarımı"
+      "androidMaterial3": "Material 3 tasarımı",
+      "generateIcons": "Simge üretimi"
     },
     "host": {
       "errors": {

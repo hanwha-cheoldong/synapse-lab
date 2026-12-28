@@ -9306,7 +9306,8 @@
         "korea-si-planning": "한국 SI/SM 사업 기획 기준: 고객사 자료 처리 허용 확인, 계약 범위와 변경 요청, 요구사항 추적, 감리·앱 검증 일정, 개발 봇 인계.",
         "sample-design": "화면을 설계·검수할 때 쓰는 기본 디자인 기준: 정확한 토큰 값과 모바일 보완 문서.",
         "web-design-craft": "sample-design이 다루지 않는 웹 화면 기준: 페이지 종류별 첫 화면, 움직임, 이미지, 문구, 완성 전 점검.",
-        "product-research": "심층 조사를 요청할 때만 실행하는 시장·경쟁 제품 조사: 제한된 하위 에이전트와 출처 확인."
+        "product-research": "심층 조사를 요청할 때만 실행하는 시장·경쟁 제품 조사: 제한된 하위 에이전트와 출처 확인.",
+        "generate-icons": "프로젝트 디자인 시스템에 맞는 SVG 아이콘 세트를 직접 그리고 샘플 승인을 먼저 받습니다. 자동 검사에는 Python 3.8 이상이 필요합니다."
       },
       "androidPlanner": "안드로이드 플래너",
       "androidCleanArchitecture": "클린 아키텍처",
@@ -9370,7 +9371,8 @@
       "koreaSiPlanning": "한국 SI 기획 기준",
       "sampleDesign": "기본 디자인 기준",
       "webDesignCraft": "웹 화면 디자인 보완",
-      "productResearch": "제품 심층 조사"
+      "productResearch": "제품 심층 조사",
+      "generateIcons": "아이콘 제작"
     },
     "waits": {
       "cancel": "취소",

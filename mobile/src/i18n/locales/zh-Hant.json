@@ -8708,7 +8708,8 @@
         "web-design-craft": "補充 sample-design 未涵蓋的網頁畫面規則：依頁面類型設計首屏、動效、圖像、文案與交付前檢查。",
         "product-research": "僅在您要求深度研究時執行的市場與競品研究：使用數量受限的子代理並查證來源。",
         "android-compose-performance": "僅在出現卡頓或過度重組時載入的 Jetpack Compose 效能稽核：在發行版本上量測、診斷、修正、驗證。",
-        "android-material3": "視需要載入的 Material 3 Compose 權杖、元件與合規稽核；以專案的設計系統為優先。"
+        "android-material3": "視需要載入的 Material 3 Compose 權杖、元件與合規稽核；以專案的設計系統為優先。",
+        "generate-icons": "繪製符合專案設計系統的原創 SVG 圖示組，先提交樣本供核准。自動檢查需要 Python 3.8 以上版本。"
       },
       "serverLegacySystems": "舊版系統",
       "serverMybatis": "MyBatis 與 iBatis 模式",
@@ -8719,7 +8720,8 @@
       "webDesignCraft": "網頁畫面設計補充",
       "productResearch": "產品深度研究",
       "androidComposePerformance": "Compose 效能稽核",
-      "androidMaterial3": "Material 3 設計"
+      "androidMaterial3": "Material 3 設計",
+      "generateIcons": "圖示製作"
     },
     "waits": {
       "cancel": "取消",

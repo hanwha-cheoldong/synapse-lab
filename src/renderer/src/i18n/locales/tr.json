@@ -34515,7 +34515,8 @@
         "web-design-craft": "Web ekranlarında sample-design boşluklarını doldurur: sayfa türüne göre ilk ekran, hareket, görseller, metin ve son kontrol.",
         "product-research": "Yalnızca derinlemesine araştırma istediğinizde, sınırlı alt aracılarla kaynakları doğrulanmış pazar ve rakip araştırması.",
         "android-compose-performance": "Takılma ve aşırı yeniden bileşim için isteğe bağlı Jetpack Compose performans denetimi: yayın derlemelerinde ölç, teşhis et, düzelt, doğrula.",
-        "android-material3": "İsteğe bağlı Material 3 Compose belirteçleri, bileşenleri ve uyumluluk denetimi; projenin tasarım sistemi önceliklidir."
+        "android-material3": "İsteğe bağlı Material 3 Compose belirteçleri, bileşenleri ve uyumluluk denetimi; projenin tasarım sistemi önceliklidir.",
+        "generate-icons": "Projenin tasarım sistemine uyan özgün bir SVG simge seti çizer, önce örneği onaya sunar. Denetimler için Python 3.8+ gerekir."
       },
       "serverLegacySystems": "eski sistemler",
       "serverMybatis": "MyBatis ve iBatis kalıpları",
@@ -34526,7 +34527,8 @@
       "webDesignCraft": "Web tasarımı tamamlayıcısı",
       "productResearch": "Ürün araştırması",
       "androidComposePerformance": "Compose performans denetimi",
-      "androidMaterial3": "Material 3 tasarımı"
+      "androidMaterial3": "Material 3 tasarımı",
+      "generateIcons": "Simge üretimi"
     },
     "teamShare": {
       "shareWithTeammates": "Ekip arkadaşlarıyla paylaş…",
@@ -35159,7 +35161,8 @@
       "webDesignCraft": "Bir web sitesi veya web uygulaması ekranını (yerel uygulama ekranı değil) tasarlarken ya da görsel olarak incelerken `sample-design` sonrasında `web-design-craft` (bot klasörümdeki skills/web-design-craft/SKILL.md) becerisini de yükle. Yalnızca ilk ekran, hareket, görsel, metin ve son kontrol boşluklarını doldurur; ikisi farklıysa `sample-design` geçerlidir.",
       "productResearch": "`product-research` becerisini (bot klasörümdeki skills/product-research/SKILL.md) yalnızca sahibim açıkça derinlemesine araştırma istediğinde kullan; bu istek sınırlı alt aracılara izin verir. Aksi halde asla başlatma: bilinmeyenleri `TBD` olarak bırak ve kanıt önemli olduğunda araştırmayı öner.",
       "androidComposePerformance": "Yalnızca arayüz takılmasını, düşen kareleri veya aşırı yeniden bileşimi incelerken ya da Compose performans denetimi yaparken `android-compose-performance` yükle (bot klasöründeki skills/android-compose-performance/SKILL.md); ilgisiz görevlere performans denetimi ekleme.",
-      "androidMaterial3": "Yalnızca Material Design 3 (MD3) yönergelerine uyulması, MD3 tema belirteçlerinin tanımlanması veya MD3 uyumluluğunun denetlenmesi açıkça istendiğinde `android-material3` yükle (bot klasöründeki skills/android-material3/SKILL.md); rutin Compose ekran görevlerinde yükleme ve projenin kendi tasarım sistemi veya onaylı sözleşme belirteçleri varsa projenin tasarım sistemi geçerlidir."
+      "androidMaterial3": "Yalnızca Material Design 3 (MD3) yönergelerine uyulması, MD3 tema belirteçlerinin tanımlanması veya MD3 uyumluluğunun denetlenmesi açıkça istendiğinde `android-material3` yükle (bot klasöründeki skills/android-material3/SKILL.md); rutin Compose ekran görevlerinde yükleme ve projenin kendi tasarım sistemi veya onaylı sözleşme belirteçleri varsa projenin tasarım sistemi geçerlidir.",
+      "generateIcons": "`generate-icons` becerisini (bot klasörümdeki skills/generate-icons/SKILL.md) yalnızca simge oluşturman veya değiştirmen istendiğinde yükle ve önce \"Rules for this bot\" bölümünü uygula. Sıradan ekran tasarımı veya incelemesi için yükleme."
     }
   },
   "plugins": {

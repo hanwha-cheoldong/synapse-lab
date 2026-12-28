@@ -9703,7 +9703,8 @@
         "web-design-craft": "Completa sample-design en pantallas web: primera pantalla según el tipo de página, movimiento, imágenes, textos y revisión final.",
         "product-research": "Investigación de mercado y competencia con fuentes verificadas y pocos subagentes, solo cuando pides una investigación a fondo.",
         "android-compose-performance": "Auditoría de rendimiento de Jetpack Compose a demanda para tirones y recomposición excesiva: medir, diagnosticar, corregir y verificar en compilaciones de lanzamiento.",
-        "android-material3": "Tokens, componentes y auditoría de cumplimiento de Material 3 para Compose a demanda; el sistema de diseño del proyecto tiene prioridad."
+        "android-material3": "Tokens, componentes y auditoría de cumplimiento de Material 3 para Compose a demanda; el sistema de diseño del proyecto tiene prioridad.",
+        "generate-icons": "Dibuja un conjunto de iconos SVG originales acorde al sistema de diseño del proyecto, con una muestra para aprobar primero. Las comprobaciones requieren Python 3.8+."
       },
       "serverLegacySystems": "sistemas heredados",
       "serverMybatis": "patrones MyBatis e iBatis",
@@ -9714,7 +9715,8 @@
       "webDesignCraft": "Complemento de diseño web",
       "productResearch": "Investigación de producto",
       "androidComposePerformance": "Auditoría de rendimiento Compose",
-      "androidMaterial3": "Diseño Material 3"
+      "androidMaterial3": "Diseño Material 3",
+      "generateIcons": "Creación de iconos"
     },
     "host": {
       "errors": {

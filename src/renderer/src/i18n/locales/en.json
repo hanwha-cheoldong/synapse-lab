@@ -35348,7 +35348,8 @@
         "korea-si-planning": "Korean SI/SM planning rules: client material permission, contract scope and change requests, requirement tracing, audit and app-verification schedule, handoff to dev bots.",
         "sample-design": "Default design baseline with exact tokens and a mobile supplement, for designing and reviewing screens.",
         "web-design-craft": "Web screen craft that fills gaps in sample-design: opening screen by page type, motion, imagery, copy, and final checks.",
-        "product-research": "Source-checked market and competitor research with limited subagents, only when you ask for in-depth research."
+        "product-research": "Source-checked market and competitor research with limited subagents, only when you ask for in-depth research.",
+        "generate-icons": "Draws an original SVG icon set that matches the project design system, with a sample for approval first. Needs Python 3.8+ for its checks."
       },
       "androidPlanner": "android-planner",
       "androidCleanArchitecture": "android-clean-architecture",
@@ -35412,7 +35413,8 @@
       "koreaSiPlanning": "korea-si-planning",
       "sampleDesign": "sample-design",
       "webDesignCraft": "web-design-craft",
-      "productResearch": "product-research"
+      "productResearch": "product-research",
+      "generateIcons": "generate-icons"
     },
     "notices": {
       "couldNotFinish": "{{bot}} couldn't finish",
@@ -35701,7 +35703,8 @@
       "webDesignCraft": "When designing or visually reviewing a website or web app screen (not a native app screen), also load `web-design-craft` (skills/web-design-craft/SKILL.md in my bot home) after `sample-design`. It only fills gaps in opening screens, motion, imagery, copy and final checks; where the two differ, `sample-design` wins.",
       "productResearch": "Use `product-research` (skills/product-research/SKILL.md in my bot home) only when my owner explicitly asks for in-depth research (심층 조사); that request permits its limited subagents. Otherwise never start it: keep unknowns `TBD` and offer it when the evidence matters.",
       "androidComposePerformance": "Only when investigating UI jank, dropped frames, excessive recomposition, or doing a Compose performance audit, load `android-compose-performance` (skills/android-compose-performance/SKILL.md in my bot home); do not add perf audits to unrelated tasks.",
-      "androidMaterial3": "Only when explicitly asked to follow Material Design 3 (MD3) guidelines, define MD3 theme tokens, or audit MD3 compliance, load `android-material3` (skills/android-material3/SKILL.md in my bot home); do not load it for routine Compose screen tasks, and if the project has its own design system or approved contract tokens, the project's design system wins."
+      "androidMaterial3": "Only when explicitly asked to follow Material Design 3 (MD3) guidelines, define MD3 theme tokens, or audit MD3 compliance, load `android-material3` (skills/android-material3/SKILL.md in my bot home); do not load it for routine Compose screen tasks, and if the project has its own design system or approved contract tokens, the project's design system wins.",
+      "generateIcons": "Only when asked to create or replace icons, load `generate-icons` (skills/generate-icons/SKILL.md in my bot home) and follow its \"Rules for this bot\" section first. Do not load it for ordinary screen design or review."
     },
     "telegram": {
       "setup": {

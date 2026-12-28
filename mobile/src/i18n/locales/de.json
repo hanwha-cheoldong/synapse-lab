@@ -9505,7 +9505,8 @@
         "web-design-craft": "Ergänzt sample-design für Web-Oberflächen: erster Bildschirm je Seitentyp, Bewegung, Bilder, Texte und Abschlussprüfung.",
         "product-research": "Quellengeprüfte Markt- und Wettbewerbsrecherche mit wenigen Subagenten, nur wenn du eine gründliche Recherche anforderst.",
         "android-compose-performance": "Jetpack-Compose-Leistungsaudit bei Bedarf gegen Ruckeln und übermäßige Rekomposition: in Release-Builds messen, diagnostizieren, beheben, verifizieren.",
-        "android-material3": "Material-3-Tokens, -Komponenten und Konformitätsprüfung für Compose bei Bedarf; das Designsystem des Projekts hat Vorrang."
+        "android-material3": "Material-3-Tokens, -Komponenten und Konformitätsprüfung für Compose bei Bedarf; das Designsystem des Projekts hat Vorrang.",
+        "generate-icons": "Zeichnet ein eigenes SVG-Icon-Set passend zum Designsystem des Projekts und holt zuerst die Freigabe eines Musters ein. Die Prüfungen brauchen Python 3.8+."
       },
       "serverLegacySystems": "Altsysteme",
       "serverMybatis": "MyBatis- und iBatis-Muster",
@@ -9516,7 +9517,8 @@
       "webDesignCraft": "Webdesign-Ergänzung",
       "productResearch": "Produktrecherche",
       "androidComposePerformance": "Compose-Leistungsaudit",
-      "androidMaterial3": "Material-3-Design"
+      "androidMaterial3": "Material-3-Design",
+      "generateIcons": "Icon-Erstellung"
     },
     "host": {
       "errors": {

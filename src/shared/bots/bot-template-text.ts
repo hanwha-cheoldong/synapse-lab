@@ -224,6 +224,8 @@ function translatedSkillName(skill: BotTemplateSkill, t: Translate): string {
       return t('bots.templateSkills.sampleDesign', 'sample-design')
     case 'web-design-craft':
       return t('bots.templateSkills.webDesignCraft', 'web-design-craft')
+    case 'generate-icons':
+      return t('bots.templateSkills.generateIcons', 'generate-icons')
     case 'korea-si':
       return t('bots.templateSkills.koreaSi', 'korea-si')
     case 'korea-si-planning':

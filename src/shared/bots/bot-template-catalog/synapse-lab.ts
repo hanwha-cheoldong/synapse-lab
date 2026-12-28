@@ -55,7 +55,7 @@ const BOT_TEMPLATE_DESIGN: BotTemplate = {
   connectors: [],
   schedules: [],
   events: [],
-  skills: ['design-harness', 'sample-design', 'web-design-craft', 'korea-si'],
+  skills: ['design-harness', 'sample-design', 'web-design-craft', 'generate-icons', 'korea-si'],
   example: [
     'Drafted a list with separate empty and error states.',
     'Requested a correction because the error screen lacked Retry.'

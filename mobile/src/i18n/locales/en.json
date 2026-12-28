@@ -8366,7 +8366,8 @@
         "korea-si-planning": "Korean SI/SM planning rules: client material permission, contract scope and change requests, requirement tracing, audit and app-verification schedule, handoff to dev bots.",
         "sample-design": "Default design baseline with exact tokens and a mobile supplement, for designing and reviewing screens.",
         "web-design-craft": "Web screen craft that fills gaps in sample-design: opening screen by page type, motion, imagery, copy, and final checks.",
-        "product-research": "Source-checked market and competitor research with limited subagents, only when you ask for in-depth research."
+        "product-research": "Source-checked market and competitor research with limited subagents, only when you ask for in-depth research.",
+        "generate-icons": "Draws an original SVG icon set that matches the project design system, with a sample for approval first. Needs Python 3.8+ for its checks."
       },
       "androidPlanner": "android-planner",
       "androidCleanArchitecture": "android-clean-architecture",
@@ -8430,7 +8431,8 @@
       "koreaSiPlanning": "korea-si-planning",
       "sampleDesign": "sample-design",
       "webDesignCraft": "web-design-craft",
-      "productResearch": "product-research"
+      "productResearch": "product-research",
+      "generateIcons": "generate-icons"
     },
     "waits": {
       "cancel": "Cancel",
