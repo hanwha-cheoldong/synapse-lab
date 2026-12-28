@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { toast } from 'sonner'
 import { useTranslate } from '@/i18n/use-translate'
+import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 import { resolveWikiLinkTarget } from '../../../../shared/wiki/wiki-link-target'
 import { wikiSearchCopy } from '../../../../shared/wiki/wiki-path-rules'
 import type { CommentMarkdownExtension } from '../comment-markdown/CommentMarkdown'
@@ -36,7 +37,7 @@ export function WikiDocumentBody({
               onClick={(event) => {
                 event.preventDefault()
                 event.stopPropagation()
-                void window.api.shell.openUrl(src)
+                openAppHttpLink(src, { localSource: true, event })
               }}
               onAuxClick={(event) => event.preventDefault()}
             >
@@ -64,7 +65,7 @@ export function WikiDocumentBody({
     }
     const target = resolveWikiLinkTarget(path, href)
     if (target === 'external') {
-      void window.api.shell.openUrl(href)
+      openAppHttpLink(href, { localSource: true, event })
     } else if (target !== 'anchor') {
       const linked = target.path && wikiSearchCopy(target.path)
       if (linked && documentPaths.has(linked)) {
