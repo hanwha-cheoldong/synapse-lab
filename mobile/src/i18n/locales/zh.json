@@ -8595,14 +8595,18 @@
         "server-korea-si": "韩国 SI/SM 项目规范：客户源代码处理许可、数据、封闭网络、监理交付物、金融与公共部门法规、eGovFrame、JEUS、Tibero、Nexacro。",
         "korea-si": "适用于应用、网页、桌面和设计工作的韩国 SI/SM 项目标准：客户资料处理许可、数据、封闭网络、监理交付物、金融与公共法规、KWCAG、KRDS。",
         "korea-si-planning": "韩国 SI/SM 项目规划标准：客户资料处理许可、合同范围与变更请求、需求追踪、监理与应用验证日程、向开发机器人交接。",
-        "sample-design": "用于设计和评审界面的默认设计基准：精确的设计令牌值和移动端补充文档。"
+        "sample-design": "用于设计和评审界面的默认设计基准：精确的设计令牌值和移动端补充文档。",
+        "web-design-craft": "补充 sample-design 未涵盖的网页界面规则：按页面类型设计首屏、动效、图像、文案和交付前检查。",
+        "product-research": "仅在您要求深度调研时执行的市场与竞品调研：使用数量受限的子代理并核实来源。"
       },
       "serverLegacySystems": "遗留系统",
       "serverMybatis": "MyBatis 和 iBatis 模式",
       "serverKoreaSi": "韩国 SI 规范",
       "koreaSi": "韩国 SI 标准（应用与设计）",
       "koreaSiPlanning": "韩国 SI 规划标准",
-      "sampleDesign": "基础设计基准"
+      "sampleDesign": "基础设计基准",
+      "webDesignCraft": "网页界面设计补充",
+      "productResearch": "产品深度调研"
     },
     "waits": {
       "cancel": "取消",

@@ -1,5 +1,6 @@
 // Root home files seeded for the product-planning template:
 // SOUL.md guardrails, MEMORY.md index (list lines only so tidy-up can parse it), and AUTOMATIONS.md.
+import { PRODUCT_RESEARCH_RULE } from '../../shared/bots/product-research-rule'
 import { KOREA_SI_PLANNING_RULE } from '../../shared/bots/korea-si-rules'
 import {
   PLANNING_SCREEN_TEXT_LANGUAGE_RULE,
@@ -11,6 +12,7 @@ export const PRODUCT_PLANNING_DO_RULES: readonly string[] = [
   KOREA_SI_PLANNING_RULE,
   '- Every `--type handoff` or `--type question` to a dev bot must ask for an acknowledgement reply (what it will do and where). If none arrives, create `orca automations create --once --by <time>` for that thread, re-ask the dev bot at the deadline, and report the actual state to my owner; never stop at saying I do not know whether it was read.',
   '- Validate the problem and "why" with `product-lens` before committing to a full spec when an idea is vague or unprioritized.',
+  PRODUCT_RESEARCH_RULE,
   '- Draft lean, problem-first PRDs with `prd-authoring` (FRAME -> GROUND -> DECIDE -> GENERATE), including a 3-platform parity matrix for Android, iOS, and Mobile Web.',
   '- Lock down platform constraints and shared SSOT contracts (WebView JS bridge, deep links, APIs, invariants) in a `product-capability` contract before delegating.',
   '- Break approved plans into platform-tagged work items (`[AND]`, `[IOS]`, `[MWB]`) with `work-breakdown`, tracking every item across `Draft`, `In Review`, `Blocked`, `Implementing`, `Verifying`, and `Done / Canceled` in Orca Items and `MEMORY.md`.',

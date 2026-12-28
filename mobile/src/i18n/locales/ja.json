@@ -9492,14 +9492,18 @@
         "server-korea-si": "韓国のSI/SM案件の基準: 顧客ソースの処理許可、データ、閉域網、監理成果物、金融・公共の規定、eGovFrame、JEUS、Tibero、Nexacro。",
         "korea-si": "アプリ・Web・デスクトップ・デザイン向けの韓国SI/SM案件の基準: 顧客資料の処理許可、データ、閉域網、監理成果物、金融・公共の規定、KWCAG、KRDS。",
         "korea-si-planning": "韓国SI/SM案件の企画基準: 顧客資料の処理許可、契約範囲と変更要求、要件追跡、監理とアプリ検証の日程、開発ボットへの引き継ぎ。",
-        "sample-design": "画面の設計とレビューに使う基本デザイン基準：正確なトークン値とモバイル補足資料。"
+        "sample-design": "画面の設計とレビューに使う基本デザイン基準：正確なトークン値とモバイル補足資料。",
+        "web-design-craft": "sample-design が扱わないWeb画面の基準：ページ種別ごとのファーストビュー、モーション、画像、文言、仕上げ前の確認。",
+        "product-research": "詳細な調査を依頼したときだけ実行する市場・競合調査：限られたサブ Agentと出典確認。"
       },
       "serverLegacySystems": "レガシーシステム",
       "serverMybatis": "MyBatis・iBatis パターン",
       "serverKoreaSi": "韓国SI基準",
       "koreaSi": "韓国SI基準（アプリ・デザイン）",
       "koreaSiPlanning": "韓国SI企画基準",
-      "sampleDesign": "基本デザイン基準"
+      "sampleDesign": "基本デザイン基準",
+      "webDesignCraft": "Web画面デザイン補完",
+      "productResearch": "製品の詳細調査"
     },
     "host": {
       "errors": {
