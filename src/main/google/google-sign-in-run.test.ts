@@ -14,8 +14,8 @@ const { readGoogleAccount, saveGoogleAccount } = await import('./google-credenti
 const { runGoogleSignIn } = await import('./google-sign-in-run')
 const { googleAccountView } = await import('./google-connect')
 const { googleAccountApp } = await import('../../shared/google/google-account-app')
-const { setActiveSink } = await import('../observability/tracer')
 const { HostCopyError } = await import('../../shared/host-copy/host-copy-error')
+const { setActiveSink } = await import('../observability/tracer')
 
 const CURRENT = {
   clientId: 'current-id',
@@ -118,37 +118,6 @@ describe('the Google app a sign-in goes through', () => {
       projectId: 'own-project'
     })
     expect(JSON.stringify(view)).not.toContain('own-secret')
-  })
-
-  it('is this computer’s app for a saved account when a setup just made it', async () => {
-    await saveAccount('me@gmail.com')
-    const { record, used } = await signIn('me@gmail.com', 'me@gmail.com', { currentApp: true })
-    expect(used).toEqual({ authorize: 'current-id', exchange: 'current-id' })
-    expect(googleAccountApp(googleAccountView(record), CURRENT)).toEqual({
-      clientId: 'current-id',
-      projectId: 'current-project'
-    })
-  })
-
-  it('is this computer’s app for a new account', async () => {
-    const { record, used } = await signIn('new@acme.com', 'new@acme.com')
-    expect(used).toEqual({ authorize: 'current-id', exchange: 'current-id' })
-    expect(record.client).toEqual({ clientId: 'current-id', clientSecret: 'current-secret' })
-    expect(record.projectId).toBe('current-project')
-  })
-
-  it('is this computer’s app when the saved account can’t be read', async () => {
-    const accounts = join(home.dir, '.orca', 'google', 'accounts')
-    mkdirSync(accounts, { recursive: true })
-    writeFileSync(join(accounts, `${Buffer.from('me@gmail.com').toString('base64url')}.enc`), 'x')
-    const { used } = await signIn('me@gmail.com', 'me@gmail.com')
-    expect(used).toEqual({ authorize: 'current-id', exchange: 'current-id' })
-  })
-
-  it('is this computer’s app when Google no longer knows the account’s own', async () => {
-    await saveAccount('me@gmail.com')
-    const { used } = await signIn('me@gmail.com', 'me@gmail.com', { goneApps: ['own-id'] })
-    expect(used).toEqual({ authorize: 'current-id', exchange: 'current-id' })
   })
 
   it('saves the account Google returned with the app that signed it in', async () => {

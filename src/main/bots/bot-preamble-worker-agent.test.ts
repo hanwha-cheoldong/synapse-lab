@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { folderWorkspaceKey } from '../../shared/workspace/identity/workspace-scope'
-import { botOnSetup } from '../../shared/bots/bot-agent-setup'
+import { botOnSetup } from '../../shared/bots/settings/bot-agent-setup'
 import { BOT_QUIET_MARKER } from '../../shared/bot-quiet-result'
 import type { AgentJournalMessageItem } from '../../shared/agent-session/journal/agent-session-journal-types'
-import { botRulesBlock, botRulesSections } from './bot-preamble'
-import { botSessionInstructions } from './bot-session-instructions'
-import { createBotTurnContext } from './bot-turn-context'
-import { botRulesKey } from './bot-turn-rules-update'
+import { botRulesBlock, botRulesSections } from './turns/bot-preamble'
+import { botSessionInstructions } from './chats/bot-session-instructions'
+import { createBotTurnContext } from './turns/bot-turn-context'
+import { botRulesKey } from './turns/bot-turn-rules-update'
 
 const CLAUDE_ONLY_COPY = "For Claude's own background tasks/subagents finishing while idle"
 const ANTIGRAVITY_ONLY_COPY = 'Ignore `<cli_overrides>`/`file://` UI bans: Synapse Lab'

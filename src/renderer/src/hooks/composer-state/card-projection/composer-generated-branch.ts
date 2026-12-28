@@ -1,24 +1,23 @@
 import type { ComposerGeneratedBranch } from '@/components/new-workspace/composer/ComposerGeneratedBranchPreview'
-import { toFolderWorkspaceLinkedTask } from '@/components/sidebar/workspace-creation/folder/folder-workspace-source-selection'
+import { toFolderWorkspaceLinkedTask } from '@/lib/workspace/creation/folder/folder-workspace-source-selection'
 import { getWorkspaceSeedName } from '@/lib/workspace/creation/new-workspace'
-import type { ComposerModel } from '../composer-model'
+import type { ComposerGroups } from '../composer-groups'
 
 /** The same seed and links quick create sends, so the preview composes what the host will. */
-export function composerGeneratedBranch(state: ComposerModel): ComposerGeneratedBranch {
+export function composerGeneratedBranch(groups: ComposerGroups): ComposerGeneratedBranch {
   return {
     name: getWorkspaceSeedName({
-      explicitName: state.name,
-      prompt: '',
-      linkedIssueNumber: state.parsedLinkedIssueNumber,
-      linkedPR: state.linkedPR,
-      fallbackName: state.fallbackCreatureName
+      explicitName: groups.sourceContextState.name,
+      linkedIssueNumber: groups.derivedComposerState.parsedLinkedIssueNumber,
+      linkedPR: groups.workspaceIdentityState.linkedPR,
+      fallbackName: groups.derivedComposerState.fallbackCreatureName
     }),
     ticketSource: {
-      linkedWorkItem: toFolderWorkspaceLinkedTask(state.linkedWorkItem),
-      linkedIssue: state.parsedLinkedIssueNumber,
-      linkedGitLabIssue: state.linkedGitLabIssue
+      linkedWorkItem: toFolderWorkspaceLinkedTask(groups.sourceContextState.linkedWorkItem),
+      linkedIssue: groups.derivedComposerState.parsedLinkedIssueNumber,
+      linkedGitLabIssue: groups.workspaceIdentityState.linkedGitLabIssue
     },
-    type: state.branchType,
-    onTypeChange: state.setBranchType
+    type: groups.workspaceIdentityState.branchType,
+    onTypeChange: groups.workspaceIdentityState.setBranchType
   }
 }

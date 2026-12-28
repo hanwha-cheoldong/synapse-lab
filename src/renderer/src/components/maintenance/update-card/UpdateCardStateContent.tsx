@@ -108,6 +108,7 @@ export function UpdateCardStateContent({
               })()
             : t('auto.components.UpdateCard.ea2a41adbe', "You're on the latest version.")
         }
+        wrap={Boolean(unsupported)}
       />
     )
   }

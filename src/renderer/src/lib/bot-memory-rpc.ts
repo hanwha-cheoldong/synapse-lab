@@ -1,4 +1,4 @@
-import type { BotMemoryHistoryView } from '../../../shared/bots/bot-memory-history'
+import type { BotMemoryHistoryView } from '../../../shared/bots/soul-memory/bot-memory-history'
 import { callBotRpc, type BotRef } from './bot-hosts'
 
 /** Takes every line stating the words of the fact on `line` out of the bot's MEMORY.md on its

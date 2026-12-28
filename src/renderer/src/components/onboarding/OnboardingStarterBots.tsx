@@ -13,10 +13,10 @@ import { useTranslate } from '@/i18n/use-translate'
 import { useHostBots } from '@/lib/bot-catalog'
 import { cn } from '@/lib/class-names'
 import { isBotAgent, type Bot, type BotAgent } from '../../../../shared/bot-types'
-import { botTemplate } from '../../../../shared/bots/bot-templates'
+import { botTemplate } from '../../../../shared/bots/create/bot-templates'
 import { MOBILE_BOT_KINDS } from '../../../../shared/bots/mobile-bot-setup'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
-import type { BotAgentMenu } from '../bots/use-bot-agent-choices'
+import type { BotAgentMenu } from '../bots/settings-view/use-bot-agent-choices'
 import {
   isMobileBotKind,
   PRODUCT_PLANNING_TEMPLATE,

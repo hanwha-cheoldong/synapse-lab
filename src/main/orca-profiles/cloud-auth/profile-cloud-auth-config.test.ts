@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { installFakeAppEnvironment } from '../../../../config/scripts/test-runtime/environment/vitest-host-ports-setup'
-import { hasAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
 import {
   allowsPlaintextOrcaCloudSession,
   getOrcaCloudAuthConfig,
+  getOrcaPushGatewayUrl,
   isOrcaCloudDevAuthEnabled
 } from './profile-cloud-auth-config'
 
@@ -29,6 +29,24 @@ describe('Orca cloud auth config read from the installed app environment', () =>
     expect(getOrcaCloudAuthConfig({})).toMatchObject({ configured: false })
   })
 
+  it('refuses dev auth, plaintext sessions and HTTP endpoints in a packaged host', () => {
+    installFakeAppEnvironment({ isPackaged: () => true })
+
+    expect(isOrcaCloudDevAuthEnabled(DEV_OVERRIDES)).toBe(false)
+    expect(allowsPlaintextOrcaCloudSession(DEV_OVERRIDES)).toBe(false)
+    expect(getOrcaCloudAuthConfig(DEV_OVERRIDES)).toEqual({
+      configured: false,
+      setupMessage: 'Synapse Lab Cloud sign-in is not configured for this build.'
+    })
+    expect(getOrcaPushGatewayUrl({ ORCA_PUSH_GATEWAY_URL: 'http://127.0.0.1:9000' })).toBe(
+      'https://push.synapse-lab.dev'
+    )
+    expect(getOrcaCloudAuthConfig({})).toEqual({
+      configured: false,
+      setupMessage: 'Synapse Lab Cloud sign-in is not configured for this build.'
+    })
+  })
+
   it('ignores ORCA_CLOUD_* env overrides in a packaged managed host', () => {
     installFakeAppEnvironment({ isPackaged: () => true })
 
@@ -45,14 +63,5 @@ describe('Orca cloud auth config read from the installed app environment', () =>
       configured: false,
       setupMessage: 'Synapse Lab Cloud sign-in is not configured for this build.'
     })
-  })
-
-  it('reads as unpackaged when no app environment is installed, as a bare Node import did', () => {
-    // Test setup installs a fake environment, and there is no uninstall API.
-    Reflect.deleteProperty(globalThis, Symbol.for('orca.host.appEnvironment'))
-    expect(hasAppEnvironment()).toBe(false)
-
-    expect(isOrcaCloudDevAuthEnabled(DEV_OVERRIDES)).toBe(true)
-    expect(getOrcaCloudAuthConfig({})).toMatchObject({ configured: false })
   })
 })

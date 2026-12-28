@@ -1,4 +1,4 @@
-import type { BotOfferAgentCheck } from '../../../../../../src/shared/bots/bot-create-offer-view'
+import type { BotOfferAgentCheck } from '../../../../../../src/shared/bots/create/bot-create-offer-view'
 import type { BotAgent } from '../../../../../../src/shared/bot-types'
 import type { NewBotAgentChoices } from '../../../../bots/create/new-bot-host-reads'
 import type { Translate } from '../../../../i18n/mobile-i18n'

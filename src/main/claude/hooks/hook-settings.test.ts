@@ -5,12 +5,12 @@ import type {
   HooksConfig
 } from '../../agent-hooks/installation/configuration/hook-config-schema'
 import { toCmdPathArgument } from '../../agent-hooks/installation/commands/windows-native-hook-guard-command'
-import { claudeAcceptsExecFormHooks } from '../cli-capabilities/claude-hook-event-versions'
 import {
   getInstalledManagedEventHookForms,
   getManagedEventHook,
   getPosixManagedEventHook
 } from './claude-managed-event-hook'
+import { claudeAcceptsExecFormHooks } from '../cli-capabilities/claude-hook-event-versions'
 import { getClaudeManagedHookPlan } from './claude-managed-hook-events'
 import {
   applyManagedHooks,
@@ -22,7 +22,7 @@ import {
 } from './hook-settings'
 
 const isHooksConfig = (value: unknown): value is HooksConfig =>
-  typeof value === 'object' && value !== null && !Array.isArray(value)
+  typeof value === 'object' && value !== null
 
 const hostPlatform = Object.getOwnPropertyDescriptor(process, 'platform')
 const plan = getClaudeManagedHookPlan('2.1.139')

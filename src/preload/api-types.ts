@@ -72,6 +72,7 @@ import type { agentCliAutoUpdateApi } from './api/preferences/settings-bridge'
 import type { KeybindingsApi, SettingsApi } from './api/preferences/settings-api'
 import type { ShellApi } from './api/terminal/shell-api'
 import type { BotChangesApi } from './api/bot-changes-api'
+import type { WikiApi } from './api/wiki-bridge'
 import type { GoogleSetupApi } from './api/google-setup-api'
 import type { OauthLoopbackApi } from '../shared/oauth-loopback-ipc'
 import type { SlackHandOffApi } from './api/slack-hand-off-api'
@@ -82,12 +83,7 @@ import type { MarkdownTranslateApi } from './api/markdown-translate/markdown-tra
 import type { SshApi } from './api/ssh/ssh-api'
 import type { PlainSshTerminalApi } from './api/terminal/plain-ssh-terminal-bridge'
 import type { LegacyRelayBridgeApi } from './api/mobile/legacy-relay-bridge-api'
-import type {
-  DiagnosticsApi,
-  MemoryApi,
-  StatsApi,
-  TelemetryApi
-} from './api/diagnostics/telemetry-api'
+import type { DiagnosticsApi, MemoryApi, TelemetryApi } from './api/diagnostics/telemetry-api'
 import type { UiCommandEventApi } from './api/window-ui/ui-command-event-api'
 import type { HistorySwipeUiApi } from './api/window-ui/ui-history-swipe-api'
 import type { StartupDraftUiApi } from './api/window-ui/ui-startup-draft-api'
@@ -100,7 +96,6 @@ import type {
   LocalhostWorktreeLabelsApi,
   WorkspacePortsApi
 } from './api/workspaces/workspace-port-api'
-import type { LinkPreviewApi } from './api/link-preview/link-preview-api'
 import type { WorkspaceSessionApi } from './api/workspaces/workspace-session-api'
 import type {
   FolderWorkspacesApi,
@@ -125,7 +120,6 @@ export type PreloadApi = {
   workspaceCleanup: WorkspaceCleanupApi
   workspaceSpace: WorkspaceSpaceApi
   workspacePorts: WorkspacePortsApi
-  linkPreview: LinkPreviewApi
   pty: PtyApi
   feedback: FeedbackApi
   crashReports: CrashReportsApi
@@ -144,6 +138,7 @@ export type PreloadApi = {
   telemetryGetConsentState: TelemetryApi['telemetryGetConsentState']
   telemetryAssignBrowserExtensionsBanner: TelemetryApi['telemetryAssignBrowserExtensionsBanner']
   telemetryAcknowledgeBanner: TelemetryApi['telemetryAcknowledgeBanner']
+  telemetryCountOpen?: TelemetryApi['telemetryCountOpen']
   agentCliAutoUpdate: typeof agentCliAutoUpdateApi
   settings: SettingsApi
   agentAwake: AgentAwakeApi
@@ -167,6 +162,7 @@ export type PreloadApi = {
   computerUsePermissions: ComputerUsePermissionsApi
   shell: ShellApi
   botChanges: BotChangesApi
+  wiki: WikiApi
   googleSetup: GoogleSetupApi
   /** Desktop only: catches local loopback OAuth redirects and relays them to remote hosts. */
   oauthLoopback?: OauthLoopbackApi
@@ -187,7 +183,6 @@ export type PreloadApi = {
   updater: UpdaterApi
   notebook: FilesystemApi['notebook']
   docPreview: DocPreviewApi['docPreview']
-  stats: StatsApi
   memory: MemoryApi
   claudeUsage: ClaudeUsageApi
   codexUsage: CodexUsageApi
@@ -228,8 +223,6 @@ export type PreloadApi = {
   wslMove: WslMoveApi
   wslDriveProject: WslDriveProjectApi
   wslDriveUnc: WslDriveUncConversionApi
-  pwsh: RuntimeApi['pwsh']
-  gitBash: RuntimeApi['gitBash']
   plugins: PluginsApi
   agentStatus: AgentStatusApi
   mobile: MobileApi

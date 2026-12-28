@@ -21,6 +21,7 @@ type SettingsSectionGroupId =
   | 'advanced'
   | 'project'
   | 'bots'
+  | 'wiki'
 
 const CAPABILITY_SECTIONS = new Set([
   'agents',
@@ -196,6 +197,14 @@ const LazyBotsGroup = lazyWithPreload(() =>
   }))
 )
 
+const LazyWikiGroup = lazyWithPreload(() =>
+  import('../wiki/settings-wiki-section-renderer').then((m) => ({
+    default: function WikiSettingsGroup({ context }: SectionGroupProps) {
+      return <>{m.renderWikiSettingsSection(context)}</>
+    }
+  }))
+)
+
 const GROUP_COMPONENTS: Record<SettingsSectionGroupId, typeof LazyCapabilityGroup> = {
   capability: LazyCapabilityGroup,
   'setup-workflow': LazySetupWorkflowGroup,
@@ -205,7 +214,8 @@ const GROUP_COMPONENTS: Record<SettingsSectionGroupId, typeof LazyCapabilityGrou
   'remote-security': LazyRemoteSecurityGroup,
   advanced: LazyAdvancedGroup,
   project: LazyProjectGroup,
-  bots: LazyBotsGroup
+  bots: LazyBotsGroup,
+  wiki: LazyWikiGroup
 }
 
 export function resolveSettingsSectionGroup(sectionId: string): SettingsSectionGroupId {
@@ -236,6 +246,9 @@ export function resolveSettingsSectionGroup(sectionId: string): SettingsSectionG
   }
   if (isBotsSettingsSection(sectionId)) {
     return 'bots'
+  }
+  if (sectionId === 'wiki') {
+    return 'wiki'
   }
   return 'advanced'
 }

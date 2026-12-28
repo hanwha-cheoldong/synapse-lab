@@ -5,7 +5,7 @@ import { link, lstat, readdir, rename, rm, stat } from 'node:fs/promises'
 import { basename, dirname, join } from 'node:path'
 import { getGuardedOperationHeldPath } from '../filesystem/atomic-file-publication'
 import { isHardLinkUnsupported } from '../filesystem/hard-link-unsupported-error'
-import { botToolsPath } from './bot-tools-path'
+import { botToolsPath } from './tools/bot-tools-path'
 
 // A save takes milliseconds, so an older scratch file is left over even if its pid was reused.
 const SAVE_STALE_MS = 60_000

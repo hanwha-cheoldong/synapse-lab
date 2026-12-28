@@ -7,11 +7,11 @@ import {
   hasSecretStore,
   type SecretSealing
 } from '../../shared/secure-storage/secret-store'
-import { readBotToolCredentialsReader } from './bot-tool-credentials-async'
+import { readBotToolCredentialsReader } from './tools/bot-tool-credentials-async'
 import type { BotToolSavedCredential } from './bot-tool-env-credentials'
-import { botToolsPath } from './bot-tools-path'
+import { botToolsPath } from './tools/bot-tools-path'
 import { recoverInterruptedBotToolsSave } from './bot-tools-save-recovery'
-import { hasInlineEnv, hasInlineHeaders, type BotToolsSnapshot } from './bot-tools-snapshot'
+import { hasInlineEnv, hasInlineHeaders, type BotToolsSnapshot } from './tools/bot-tools-snapshot'
 
 /** How this host currently protects saved tool values, or undefined when unavailable. */
 export function botToolSecretSealing(): SecretSealing | undefined {

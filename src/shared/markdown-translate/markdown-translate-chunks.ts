@@ -61,7 +61,7 @@ export function splitMarkdownForTranslation(text: string, limit: number): Markdo
   let current: MarkdownChunk | null = null
   for (const unit of units) {
     if (current) {
-      const joined = current.body + current.separator + unit.body
+      const joined: string = current.body + current.separator + unit.body
       const breakAtHeading = HEADING.test(unit.body) && current.body.length >= limit / 2
       if (joined.length <= limit && !breakAtHeading) {
         current = { body: joined, separator: unit.separator }

@@ -1,4 +1,4 @@
-import { cleanCloudServiceOrigin } from '../../shared/network/cloud-service-url'
+import { cleanCloudServiceOrigin } from '#shared/network/cloud-service-url'
 
 export const DEFAULT_CONNECTOR_ORIGIN = ''
 

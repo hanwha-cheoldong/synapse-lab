@@ -1,6 +1,6 @@
 // .orca/issue-command is local; the repo config file supplies the tracked project default.
 import { createHash } from 'node:crypto'
-import { readFileSync, existsSync, mkdirSync, rmSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs'
 import { lstat, readFile, realpath, writeFile } from 'node:fs/promises'
 import { isAbsolute, join, relative, sep } from 'node:path'
 import { replaceLocalFileBytesIfUnchanged } from '../filesystem/local-file-io/local-disk-bytes-replace'
@@ -131,7 +131,7 @@ async function readIssueCommandAsync(repoPath: string): Promise<ResolvedIssueCom
 }
 
 /**
- * `readIssueCommand` that never starts a stopped WSL distro for a background read: its
+ * Reads the issue command but never starts a stopped WSL distro for a background read: its
  * `\\wsl.localhost` touch is refused with the unreachable result. `wakeWslDistro` is a launch, a
  * user act that may start it.
  */
@@ -285,21 +285,20 @@ async function isIssueCommandIgnoredByGit(
 async function ensureOrcaDirIgnored(repoPath: string): Promise<void> {
   const gitignorePath = join(repoPath, '.gitignore')
   try {
-    const current = await readFile(gitignorePath).catch(() => null)
-    const content = current?.toString('utf8') ?? ''
-    if (current && /^\.orca\/?$/m.test(content)) {
+    const current = await readFile(gitignorePath).catch(() => Buffer.alloc(0))
+    const content = current.toString('utf8')
+    if (/^\.orca\/?$/m.test(content)) {
       return
     }
-    const separator = current && !content.endsWith('\n') ? '\n' : ''
+    const separator = current.length > 0 && !content.endsWith('\n') ? '\n' : ''
+    // Git patterns can contain non-UTF-8 bytes. Encode only the new rule.
+    const updated = Buffer.concat([current, Buffer.from(`${separator}.orca\n`)])
     // A partial in-place write would truncate the repo's .gitignore; swap a complete temp file in instead.
     const written = await replaceLocalFileBytesIfUnchanged(
       gitignorePath,
-      (tempPath, createOptions) =>
-        writeFile(tempPath, `${content}${separator}.orca\n`, createOptions),
+      (tempPath, createOptions) => writeFile(tempPath, updated, createOptions),
       {
-        expectedSha256: createHash('sha256')
-          .update(current ?? '')
-          .digest('hex'),
+        expectedSha256: createHash('sha256').update(current).digest('hex'),
         allowMissing: true
       }
     )

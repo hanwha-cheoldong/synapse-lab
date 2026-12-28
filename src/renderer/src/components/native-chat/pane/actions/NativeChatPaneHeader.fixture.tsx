@@ -7,7 +7,7 @@ import type {
   BotItem,
   BotItemLinkView,
   BotItemStatus
-} from '../../../../../../shared/bots/bot-items'
+} from '../../../../../../shared/bots/items/bot-items'
 import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 import type { Tab } from '../../../../../../shared/workspace-layout/tab-groups/tab-types'
 import { BOTS_HOME_PIN_RUNTIME_CAPABILITY } from '../../../../../../shared/bot-runtime-capabilities'

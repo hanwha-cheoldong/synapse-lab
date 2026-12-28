@@ -109,7 +109,8 @@ async function createTaskFolder(
         state: 'working',
         prompt: 'add a test file',
         assistantMessage: undefined,
-        isReplay: false
+        isReplay: false,
+        agentType: undefined
       },
       deps
     )
@@ -180,8 +181,9 @@ describe('first-work branch rename in a multi-repo task folder', () => {
     expect(task.notifiedRepoIds).toEqual(['repo-b', 'repo-a'])
   })
 
-  it('renames a companion created from its remote base branch', async () => {
-    const task = await createTaskFolder(['repo-b'], ['repo-b'])
+  it('renames the anchor and readable companions when one companion checkout is gone', async () => {
+    const task = await createTaskFolder(['repo-b', 'repo-c'])
+    await fs.rm(task.checkout('repo-c'), { recursive: true })
 
     await task.rename()
 
@@ -189,7 +191,8 @@ describe('first-work branch rename in a multi-repo task folder', () => {
     expect(task.branchOf('repo-b')).toBe('feat/add-test-file')
     expect(task.meta.taskFolderMembers.map((entry) => entry.branch)).toEqual([
       'feat/add-test-file',
-      'feat/add-test-file'
+      'feat/add-test-file',
+      'nautilus'
     ])
   })
 

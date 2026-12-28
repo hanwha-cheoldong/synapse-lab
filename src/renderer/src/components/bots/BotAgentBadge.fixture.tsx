@@ -5,7 +5,7 @@ import { ConfirmationDialogProvider } from '../dismiss/confirmation/confirmation
 import { makeFolderWorkspace } from '@/store/folder-workspaces/folder-workspace.test-fixture'
 import { publishBots } from '@/lib/bot-catalog-snapshot'
 import type { Bot } from '../../../../shared/bot-types'
-import { BotRow } from './BotRow'
+import { BotRow } from './sidebar/rows/BotRow'
 
 function makeBot(id: string, name: string, fields: Partial<Bot> = {}): Bot {
   return {

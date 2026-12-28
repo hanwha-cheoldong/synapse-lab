@@ -448,12 +448,13 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ steps.app_token.outputs.token }}
+          DEV_REPO: hanwha-cheoldong/${{ steps.vetted.outputs.repo_name }}
         run: |
           set -euo pipefail
           shopt -s nullglob
           assets=(.build/bun-aot-runtime/orca-runtime-*)
           if (( ${#assets[@]} > 0 )); then
-            gh release upload "$TAG" "${assets[@]}" --repo "stablyai/orca-$CHANNEL" --clobber
+            gh release upload "$TAG" "${assets[@]}" --repo "$DEV_REPO" --clobber
           fi
 
       - name: Validate staged Windows artifacts

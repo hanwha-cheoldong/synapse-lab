@@ -6,7 +6,7 @@ import {
   observeStructuredSend,
   type StructuredSendObservationHost
 } from '../native-chat/agent-session-wire/delivery/structured-agent-session-send-observation'
-import type { BotRunSend } from './bot-run-turn-watch'
+import type { BotRunSend } from './runs/bot-run-turn-watch'
 
 /** A read-only refusal as the agent's tool result words it. */
 const BLOCKED_MARK = /can only read|no one can give|only replies/i

@@ -1,4 +1,4 @@
-import type { BotTemplate } from '../bot-templates'
+import type { BotTemplate } from '../create/bot-templates'
 
 export const BOT_TEMPLATES_SERVER_CODING: readonly BotTemplate[] = [
   {
@@ -23,6 +23,7 @@ export const BOT_TEMPLATES_SERVER_CODING: readonly BotTemplate[] = [
       'server-spring-patterns',
       'server-db-jpa',
       'server-mybatis',
+      'server-korea-si',
       'server-tdd-testing',
       'server-code-review-security',
       'server-build-resolver',

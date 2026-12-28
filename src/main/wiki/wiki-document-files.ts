@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import type { Dirent } from 'node:fs'
 import { lstat, mkdir, readdir, readFile, rename, rm, stat } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { isDefinitiveAbsence } from '../../shared/errors/definitive-filesystem-absence'
@@ -23,14 +24,46 @@ export async function readWikiDocument(root: string, path: string): Promise<stri
   return readFile(diskPath, 'utf-8')
 }
 
+export type WikiListingOptions = {
+  onFolder?: (path: string) => void
+  onLink?: (path: string) => void
+  /** Keeps listing past a subfolder that cannot be read. */
+  onUnreadableFolder?: (path: string) => void
+  /** Stops after this many directory entries and reports it. */
+  maxEntries?: number
+  onTruncated?: () => void
+}
+
 /** NFC paths of the documents really stored under the root; links are not followed. */
-export async function listWikiDocuments(root: string): Promise<string[]> {
+export async function listWikiDocuments(
+  root: string,
+  options: WikiListingOptions = {}
+): Promise<string[]> {
   const found = new Set<string>()
+  let remaining = options.maxEntries ?? Number.POSITIVE_INFINITY
   const visit = async (directory: string, prefix: string): Promise<void> => {
-    for (const entry of await readdir(directory, { withFileTypes: true })) {
+    let entries: Dirent[]
+    try {
+      entries = await readdir(directory, { withFileTypes: true })
+    } catch (error) {
+      if (!prefix || !options.onUnreadableFolder) {
+        throw error
+      }
+      options.onUnreadableFolder(prefix.slice(0, -1))
+      return
+    }
+    for (const entry of entries) {
+      if (remaining <= 0) {
+        options.onTruncated?.()
+        return
+      }
+      remaining -= 1
       const path = `${prefix}${wikiSearchCopy(entry.name)}`
       if (entry.isDirectory()) {
+        options.onFolder?.(path)
         await visit(join(directory, entry.name), `${path}/`)
+      } else if (entry.isSymbolicLink()) {
+        options.onLink?.(path)
       } else if (entry.isFile() && /\.(?:md|txt)$/i.test(path) && !isWikiTempFile(entry.name)) {
         found.add(path)
       }

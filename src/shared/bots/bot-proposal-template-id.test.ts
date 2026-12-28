@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { proposalCreateParams, type BotProposal } from './bot-proposal'
+import { proposalCreateParams, type BotProposal } from './create/bot-proposal'
 
 const proposal: BotProposal = { name: 'Dev', purpose: 'Builds', templateId: 'android-dev' }
 

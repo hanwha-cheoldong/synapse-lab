@@ -11,10 +11,8 @@ import { createHostEnvironmentDoctorDeps } from '../environment-doctor/environme
 import { checkSetup } from '../environment-doctor/environment-doctor-setup'
 import { RuntimeRepositoryHooksCommands } from '../runtime/repositories/runtime-repository-hooks-commands'
 import { prepareRuntimeLocalWorktreeSetup } from '../runtime/workspaces/creation/runtime-local-worktree-setup'
-import {
-  readCreateSourceSetupHooks,
-  type CreateSourceSetupHooksRuntime
-} from './create-source-setup-hooks'
+import { readCreateSourceSetupHooks } from './create-source-setup-hooks'
+import type { RemoteTrackingBaseProbes as CreateSourceSetupHooksRuntime } from '../workspaces/creation/local-worktree-create-base'
 import { hashOrcaHookTrustContent } from './created-worktree-setup-trust'
 import { loadHooks, runHook } from './hooks'
 import { readIssueCommand } from './issue-command-file'

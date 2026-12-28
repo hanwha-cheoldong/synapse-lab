@@ -1,7 +1,7 @@
 import React from 'react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { isTuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent-config'
-import { botAgentLabel } from '../bot-presentation'
+import { botAgentLabel } from '../core/bot-presentation'
 
 export function multiAnswerAgentLabel(agent: string): string {
   return isTuiAgent(agent) ? botAgentLabel(agent) : agent

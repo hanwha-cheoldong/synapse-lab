@@ -1,4 +1,5 @@
 import type { Repo } from '../../../../shared/repository/repo-types'
+import { withStoredBranchPrefixCase } from '../../../workspaces/creation/stored-branch-prefix'
 import { WorktreeCreateCollisionError } from '../../../../shared/new-workspace/worktree-create-collision'
 import { getLocalGitHubPrForBranch } from '../../../github/client/lookup/local-worktree-branch-pr'
 import {
@@ -55,6 +56,7 @@ export async function resolveRuntimeLocalWorktreeCreateCandidate(args: {
   worktreePathSettings: ReturnType<typeof getWorktreePathSettings>
   workspaceRoot: string
   username: string
+  hasGitCompanion?: boolean
   store?: RuntimeStore
   baseBranch: string
   remoteTrackingBase?: RemoteTrackingBase | null
@@ -77,11 +79,9 @@ export async function resolveRuntimeLocalWorktreeCreateCandidate(args: {
     args.request.nameWasGenerated === true && isGeneratedWorktreeCreateName(sanitizedName)
   const exactName = args.request.branchIntent === 'create-exact'
   const retiredNameRegistry =
-    shouldRetireGeneratedName &&
-    args.store?.getRetiredWorktreeNameRegistry &&
-    args.store.mergeRetiredWorktreeNames
+    shouldRetireGeneratedName && args.store
       ? await getRetiredNameRegistryForRepo(
-          args.store as Parameters<typeof getRetiredNameRegistryForRepo>[0],
+          args.store,
           args.repo,
           args.store.getRepos(),
           args.settings
@@ -119,6 +119,12 @@ export async function resolveRuntimeLocalWorktreeCreateCandidate(args: {
     checkoutExistingBranch = explicitReuse.checkoutExistingBranch
     selectedReuseBranchName = branchName
   }
+  const branchSettings = await withStoredBranchPrefixCase(
+    args.repo.path,
+    args.localWorktreeGitOptions,
+    args.settings,
+    args.username
+  )
   const pathIsAvailable = async (): Promise<boolean> => {
     worktreePath = ensurePathWithinWorkspace(
       computeWorktreePath(effectiveSanitizedName, args.repo.path, args.worktreePathSettings),
@@ -170,23 +176,37 @@ export async function resolveRuntimeLocalWorktreeCreateCandidate(args: {
       }
       continue
     }
+    const branchOverride =
+      selectedExistingLocalBranchName ??
+      getBranchNameOverrideCandidate(args.request.branchNameOverride, suffix)
+    const branchLeaf = {
+      ...branchSeed,
+      description: shouldRetireGeneratedName
+        ? effectiveSanitizedName
+        : getWorktreeCreateCandidate(branchSeed.description, suffix)
+    }
     branchName = await resolveCreateBranchName(
       args.repo.path,
-      selectedExistingLocalBranchName ??
-        getBranchNameOverrideCandidate(args.request.branchNameOverride, suffix),
-      {
-        ...branchSeed,
-        description: shouldRetireGeneratedName
-          ? effectiveSanitizedName
-          : getWorktreeCreateCandidate(branchSeed.description, suffix)
-      },
-      args.settings,
+      branchOverride,
+      branchLeaf,
+      branchSettings,
       args.username,
       args.localWorktreeGitOptions
     )
     const resolvedBranch = await resolveCandidateBranchConflict({
       repoPath: args.repo.path,
       branchName,
+      configuredBranchName:
+        branchSettings === args.settings
+          ? branchName
+          : await resolveCreateBranchName(
+              args.repo.path,
+              branchOverride,
+              branchLeaf,
+              args.settings,
+              args.username,
+              args.localWorktreeGitOptions
+            ),
       baseBranch: args.baseBranch,
       exactName,
       preferExistingBranch: Boolean(

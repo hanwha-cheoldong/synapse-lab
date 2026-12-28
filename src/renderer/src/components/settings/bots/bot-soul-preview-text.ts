@@ -1,5 +1,5 @@
 // Translates known template/proposal SOUL.md headings and lines for the read-only preview.
-import { botTemplateText } from '../../../../../shared/bots/bot-template-text'
+import { botTemplateText } from '../../../../../shared/bots/create/bot-template-text'
 import { KNOWN_LINES } from './bot-soul-preview-known-lines'
 
 type Translate = (key: string, fallback: string, values?: Record<string, unknown>) => string

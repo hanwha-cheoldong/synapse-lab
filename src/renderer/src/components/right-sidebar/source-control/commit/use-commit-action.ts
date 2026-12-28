@@ -20,6 +20,7 @@ import { clearIdleCreatePrIntentNotice } from '../panel/worktree-operation-store
 import type { SourceControlWorktreeOperationState } from '../panel/use-worktree-operation-state'
 import type { SourceControlStatusRefresh } from '../sync/use-status-refresh'
 import { runWithFinally } from '@/lib/run-with-finally'
+import { recordSentCommit } from './sent-commit'
 
 /** Explicit targets keep Create PR commits on their starting worktree after navigation. */
 export function useSourceControlCommitAction({
@@ -97,7 +98,13 @@ export function useSourceControlCommitAction({
         return false
       }
       clearIdleCreatePrIntentNotice(operationStore)
-      operationStore.setState({ isCommitting: true, commitError: null })
+      // Create PR stages and refreshes after this render, so read the status it ended with.
+      const { observedStatus } = operationStore.getState()
+      operationStore.setState({
+        isCommitting: true,
+        commitError: null,
+        sentCommit: observedStatus && recordSentCommit(message, observedStatus)
+      })
       return runWithFinally(
         async () => {
           try {

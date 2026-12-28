@@ -20,11 +20,16 @@ vi.mock('@/store/use-app-store-keys', () => {
     useAppStoreEntry: () => undefined,
     useAppStoreKey: (key: string, selector?: (value: unknown) => unknown) =>
       selector ? selector(state[key]) : state[key],
-    useAppStoreFields: (_keys: string[], selector: (value: unknown) => unknown) => selector(state)
+    useAppStoreFields: (_keys: string[], selector: (value: unknown) => unknown) => selector(state),
+    useAppStoreFieldsWhen: (
+      _when: boolean,
+      _keys: string[],
+      selector: (value: unknown) => unknown
+    ) => selector(state)
   }
 })
 
-vi.mock('../../../bots/bot-workspace', () => ({
+vi.mock('@/lib/bots/workspaces/bot-workspace', () => ({
   useBotForChatTab: () => ({
     id: 'bot-1',
     name: 'Atlas',
