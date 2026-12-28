@@ -30,7 +30,7 @@ import { withClaudeArtifactChoice } from './claude-artifact-env'
 import { CLAUDE_DEFAULT_SETTING_SOURCES, claudeDiscoveryOptions } from './claude-discovery-options'
 import { claudeInChromeDefaultArgs } from '../../configuration/claude-in-chrome-default'
 import { claudeConfigDirEnvPatch } from './claude-config-dir-pin'
-import { claudeOwnServerNames } from '../../../bots/bot-tools-claude'
+import { claudeOwnServerNames } from '../../../bots/tools/bot-tools-claude'
 import { forgetClaudeNeedsAuth } from '../../configuration/claude-needs-auth-cache'
 import {
   deliverHostMcpServers,
@@ -80,8 +80,6 @@ export type ClaudeStructuredLaunchPartDeps = {
   resolveAuthPolicy: () => Promise<ClaudeStructuredAuthPolicy> | ClaudeStructuredAuthPolicy
   /** This host's setting for Claude's Artifact tool, read at each spawn; absent means off. */
   artifactTool?: () => boolean
-  /** Host attachment store outside the workspace, granted to the agent at launch. */
-  attachmentDirectory?: string
   /** Omit version-gated flags when support cannot be checked. */
   cliFlags?: Pick<ClaudeCliFlagSupport, 'check'>
   /** This host's setting for suggested next prompts, read at each spawn; absent means off. */
@@ -238,7 +236,6 @@ export function claudeStructuredLaunchPart(
     const skillPolicy = (await basis.claudeSkillPolicy?.(launchHome)) ?? null
     const discovery = claudeDiscoveryOptions({
       configuredArgs: launchArgs,
-      ...(deps.attachmentDirectory ? { attachmentDirectory: deps.attachmentDirectory } : {}),
       visuals: visuals && {
         pluginDir: visuals.pluginDir,
         scratchDirectory: visuals.visuals.folder
@@ -287,13 +284,14 @@ export function claudeStructuredLaunchPart(
           ...CLAUDE_STRUCTURED_BASE_OPTIONS,
           ...permission,
           ...discovery,
-          ...(await claudeBotSessionOptions(basis, linked.projects, delivered, flags)),
+          ...(await claudeBotSessionOptions(basis, linked, delivered, flags)),
           ...(promptSuggestions ? { promptSuggestions } : {}),
           extraArgs: {
+            // Before the user's Arguments for Claude, so their own --thinking-display wins.
+            ...thinkingDisplayArgs,
             ...discovery.extraArgs,
             ...CLAUDE_STRUCTURED_BASE_OPTIONS.extraArgs,
             ...permission.extraArgs,
-            ...thinkingDisplayArgs,
             ...chromeArgs
           },
           // Claude owns where a resumed conversation continues; the stored leaf is Orca's bookkeeping.

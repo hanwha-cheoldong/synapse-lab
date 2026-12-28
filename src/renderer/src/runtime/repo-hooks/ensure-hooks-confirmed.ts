@@ -34,7 +34,7 @@ import {
   type HookTrustContext,
   type SkippedSetupReview
 } from './hook-script-confirmation'
-export type { HookTrustApproval, SkippedSetupReview } from './hook-script-confirmation'
+export type { HookTrustApproval } from './hook-script-confirmation'
 import {
   getRepoExecutionHostId,
   type ExecutionHostId

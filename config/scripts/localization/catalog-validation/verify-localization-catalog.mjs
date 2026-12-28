@@ -1,3 +1,4 @@
+import { hash } from 'node:crypto'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -11,6 +12,8 @@ import {
   flattenCatalogEntries,
   syncKoreanCatalogFromEnglish
 } from './catalog-entry-sync.mjs'
+import { analysisSignature } from '../../static-analysis/clone-result-cache/analysis-signature.mjs'
+import { openCloneResultCache } from '../../static-analysis/clone-result-cache/clone-result-cache.mjs'
 import { LOCALIZATION_SURFACES, readLocalizationSurface } from './localization-surfaces.mjs'
 import {
   collectGenericTermRegressions,
@@ -39,6 +42,8 @@ import * as rawElements from './verify-localization-catalog-raw-elements.mjs'
 const SOURCE_EXTENSIONS = new Set(['.ts', '.tsx', '.js', '.jsx', '.mts', '.cts'])
 const SKIP_PATH_PARTS = new Set(['.git', 'dist', 'node_modules', 'out', '__snapshots__', 'assets'])
 const LOCALIZATION_FUNCTION_NAMES = new Set(['t', 'translate', 'translateMain'])
+// Every translator, hook, alias import and searchKeywords() call spells one of these names.
+const LOCALIZATION_NAME_RE = /\bt\b|[tT]ranslat|searchKeywords/
 const PLACEHOLDER_RE = /\{\{[^}]+\}\}/g
 export const LOCALIZATION_SOURCE_ROOTS = LOCALIZATION_SURFACES.desktop.sourceRoots
 
@@ -117,6 +122,9 @@ export function collectLocalizationKeyReferences(
   rawElementViolations
 ) {
   const references = []
+  if (!LOCALIZATION_NAME_RE.test(sourceText)) {
+    return references
+  }
   const searchKeywordNames = createSearchKeywordNames()
 
   rawElements.scanSourceFileWithRawElementGuard(ts, filePath, sourceText, root, {
@@ -457,20 +465,36 @@ export async function collectLocalizationReferences(root, roots = LOCALIZATION_S
   const sourceRoots = roots.map((sourceRoot) => path.join(root, sourceRoot))
   const references = []
   const rawElementViolations = []
+  const cache = openCloneResultCache(root, {
+    name: 'localization-references-v1',
+    disableVariable: 'ORCA_LOCALIZATION_REFERENCES_CACHE',
+    signature: () => analysisSignature(import.meta.filename, ['typescript-api']),
+    maxEntries: 40_000
+  })
 
   for (const sourceRoot of sourceRoots) {
     const files = await collectSourceFiles(root, sourceRoot)
     for (const filePath of files) {
-      references.push(
-        ...collectLocalizationKeyReferences(
-          filePath,
-          await fs.readFile(filePath, 'utf8'),
-          root,
-          rawElementViolations
-        )
-      )
+      const sourceText = await fs.readFile(filePath, 'utf8')
+      if (!LOCALIZATION_NAME_RE.test(sourceText)) {
+        continue
+      }
+      // Results name the file, so the path is part of the key.
+      const key = hash('sha256', `${normalizePath(root, filePath)}\0${sourceText}`)
+      let found = cache.get(key)
+      if (!found) {
+        const violations = []
+        found = {
+          references: collectLocalizationKeyReferences(filePath, sourceText, root, violations),
+          violations
+        }
+        cache.set(key, found)
+      }
+      references.push(...found.references)
+      rawElementViolations.push(...found.violations)
     }
   }
+  cache.save()
 
   rawElements.attachRawElementScanViolations(references, rawElementViolations)
   return references

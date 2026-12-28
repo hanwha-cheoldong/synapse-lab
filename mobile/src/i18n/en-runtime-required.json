@@ -26,7 +26,8 @@
     },
     "sessionHistoryList": {
       "messages_one": "{{count}} message",
-      "messages_other": "{{count}} messages"
+      "messages_other": "{{count}} messages",
+      "orcaWorker": "Synapse Lab worker"
     }
   },
   "agents": {
@@ -239,7 +240,9 @@
       "catchUpHours_other": "Within {{count}} hours",
       "catchUpMinutes_one": "Within {{count}} minute",
       "catchUpMinutes_other": "Within {{count}} minutes",
-      "hostUnavailable": "Automations are unavailable on this host. Update Synapse Lab on that host and reconnect."
+      "hostUnavailable": "Automations are unavailable on this host. Update Synapse Lab on that host and reconnect.",
+      "wslBridgeOffline": "Projects in {{distro}} opened from Windows are offline. On your computer, move them to the {{distro}} host, or remove them from Synapse Lab. If {{distro}} uses WSL 1, convert it there first: {{command}}",
+      "wslBridgeOfflineDrive": "Windows-drive projects opened through {{distro}} are offline. On your computer, open them at their Windows drive path, or remove them from Synapse Lab."
     },
     "orphanIssues": {
       "hostReselection": "Edit this automation and reselect its host before running it.",
@@ -300,8 +303,6 @@
       "unevaluableSchedule": "Synapse Lab could not evaluate this automation and skipped the occurrence.",
       "watchTimedOut": "Synapse Lab stopped watching this run after 6h without a completion signal.",
       "workspaceHostAmbiguous": "The automation workspace spans more than one host, so Synapse Lab cannot tell which one to run it on.",
-      "wslBridgeOffline": "Projects in {{distro}} opened from Windows are offline. Move them to the {{distro}} host, or remove them from Synapse Lab.",
-      "wslBridgeOfflineDrive": "Windows-drive projects opened through {{distro}} are offline. Open them at their Windows drive path, or remove them from Synapse Lab.",
       "wslDistroStopped": "The WSL distro {{distro}} is stopped, so this scheduled run did not start it. Start the distro or use Run now; later runs go ahead while it runs.",
       "wslMoveInProgress": "This automation's project is moving to its WSL host, so Synapse Lab skipped this run. Runs resume when the move finishes.",
       "wslMoveOwnedByHost": "This automation's project now runs on its WSL host, which runs this automation there. Synapse Lab no longer runs this local copy."
@@ -466,9 +467,6 @@
       "finishOnHost": "Finish connecting {{service}} in Synapse Lab on {{host}}.",
       "opensOnHost": "Opens in Synapse Lab’s browser on {{host}}."
     },
-    "connectorOffer": {
-      "paused": "Paused until {{host}} signs in to Synapse Lab."
-    },
     "failures": {
       "attachmentExpired": "{{names}}: this attachment expired. Attach it again.",
       "attachmentTooLarge": "{{name}} is over {{maxMb}} MB.",
@@ -578,7 +576,8 @@
         "readsOnly": "Synapse Lab only reads your GitHub username and id."
       },
       "connection": {
-        "removeNote": "People can no longer ask it on GitHub, and its GitHub people are cleared. The Synapse Lab app stays installed."
+        "removeNote": "People can no longer ask it on GitHub, and its GitHub people are cleared. The Synapse Lab app stays installed.",
+        "removeOrgNote": "People in {{org}} can no longer ask it on GitHub, and its GitHub people there are cleared. The Synapse Lab app stays installed there."
       },
       "errors": {
         "alreadyLinked": "This Synapse Lab account is linked to another GitHub user. Unlink it from ⋯ on the GitHub page first.",
@@ -612,6 +611,7 @@
       "membersHere_other": "{{names}} are here.",
       "moreCount_one": "{{count}} more",
       "moreCount_other": "{{count}} more",
+      "peerFollowedUp": "{{bot}} followed up",
       "remoteOnComputer": "Add or remove CoBots from other computers in Synapse Lab on {{host}}.",
       "workingCount_one": "{{count}} working",
       "workingCount_other": "{{count}} working"
@@ -680,8 +680,7 @@
       "unreachableUnnamed": "Couldn’t reach your computer. Make sure Synapse Lab is running there, then try again.",
       "unreachableUnnamedMany": "Couldn’t reach your computers. Make sure Synapse Lab is running on one, then try again.",
       "updateNeeded": "Update Synapse Lab on {{names}} to open this link.",
-      "updateNeededUnnamed": "Update Synapse Lab on your computer to open this link.",
-      "updateOrca": "Update Synapse Lab"
+      "updateNeededUnnamed": "Update Synapse Lab on your computer to open this link."
     },
     "list": {
       "showMoreBots_one": "Show {{count}} more CoBot",
@@ -694,7 +693,6 @@
       "topicLines_other": "{{count}} lines"
     },
     "new": {
-      "otherAccount": "{{host}} uses its own Synapse Lab account ({{email}}). Its CoBots post and connect as that account.",
       "updateDesktopFirst": "Update Synapse Lab on {{host}} first"
     },
     "panel": {
@@ -711,11 +709,8 @@
     "settings": {
       "memoryFiles_one": "{{count}} file",
       "memoryFiles_other": "{{count}} files",
-      "orcaAccount": "Synapse Lab account",
       "requests_one": "{{count}} request",
-      "requests_other": "{{count}} requests",
-      "signInChanged": "Synapse Lab sign-in changed",
-      "signedOut": "Signed out of Synapse Lab"
+      "requests_other": "{{count}} requests"
     },
     "share": {
       "review": {
@@ -746,7 +741,6 @@
       }
     },
     "templates": {
-      "byOrca": "{{category}} · by Synapse Lab",
       "originTemplateNamed": "From the {{template}} template"
     },
     "tidyUp": {
@@ -813,9 +807,6 @@
       "yes": "Yes"
     },
     "botCards": {
-      "composio": {
-        "browseOnComputer": "Browse more apps from the CoBot’s Tools in Synapse Lab on your computer."
-      },
       "google": {
         "action": {
           "orOnComputer": "{{action}} in Synapse Lab on your computer"
@@ -838,8 +829,7 @@
       },
       "importDone": {
         "automations_one": "{{count}} automation",
-        "automations_other": "{{count}} automations",
-        "soulOnComputer": "Open the soul and memory in Synapse Lab on your computer."
+        "automations_other": "{{count}} automations"
       },
       "memory": {
         "added": "Added",
@@ -982,9 +972,13 @@
     },
     "rewind": {
       "fileRestoreFailed": "Synapse Lab could not restore the workspace files for this message. Nothing was changed.",
+      "folderChanged": "Synapse Lab can't confirm this drive letter still leads to the folder the snapshot was taken in. Nothing was changed.",
+      "folderUnverified": "Synapse Lab couldn't check where this drive leads. Nothing was changed. Try again. If this keeps happening, restart or update Synapse Lab.",
       "outcomeUnknown": "Synapse Lab couldn't confirm whether the conversation went back to an earlier message. It checks before your next message is sent.",
       "outcomeUnknownReturned": "Synapse Lab couldn't confirm whether the conversation went back to this message. Your message is back in the composer, and Synapse Lab checks the conversation before your next message is sent.",
-      "refused": "Synapse Lab couldn't go back to this message. Check the conversation before continuing."
+      "refused": "Synapse Lab couldn't go back to this message. Check the conversation before continuing.",
+      "unavailableFolderChanged": "Synapse Lab can't confirm this drive letter still leads to the folder the snapshot was taken in.",
+      "unavailableFolderUnverified": "Synapse Lab couldn't check where this drive leads. Try again. If this keeps happening, restart or update Synapse Lab."
     },
     "subagentGroup": {
       "ran_one": "Ran {{count}} subagent",
@@ -1260,6 +1254,9 @@
     "fileMediaPreview": {
       "updateRequired": "Update Synapse Lab Mobile to play media in this workspace"
     },
+    "filePreviewShare": {
+      "videoHostOutdated": "Update Synapse Lab where this workspace runs to save videos"
+    },
     "pdfPreview": {
       "updateRequired": "Update Synapse Lab Mobile to open PDFs"
     }
@@ -1339,6 +1336,9 @@
     "antigravityKeychainUnanswered": "The keychain didn't answer. Unlock it and try again.",
     "antigravityMultipleSignInRequests": "Antigravity started more than one Google sign-in request.",
     "antigravitySigningInSelectLater": "Antigravity is signing in. Select an account after it finishes.",
+    "claudeAccountAlreadyAdded": "This Claude account is already added.",
+    "claudeLoginAlreadyUsed": "You signed in as {{login}}, which another Claude account already uses. Sign in again as {{account}}.",
+    "claudeLoginMismatch": "You signed in as {{login}}, not {{account}}. Sign in again as {{account}}, or add it as a new account.",
     "claudeUnrenderableContent": "Claude sent content Synapse Lab cannot display yet",
     "commandNotStarted": "The command has not started yet.",
     "desktopClientSteps": "In Google Cloud Console, open Credentials ({{page}}), choose Create credentials › OAuth client ID › Desktop app, then click Download JSON in the \"OAuth client created\" dialog.",
@@ -1557,7 +1557,8 @@
       "providerUnavailable": "{{agent}} couldn't respond because the service is busy. Pick another model, or wait a little and send again.",
       "runtimeNotInstalled": "{{agent}} isn't installed on the computer running this chat. Install it from the chat in a current version of Synapse Lab.",
       "selectedModel": "the selected model",
-      "writeFailed": "Synapse Lab couldn't hand this message to the agent, so it was not sent."
+      "writeFailed": "Synapse Lab couldn't hand this message to the agent, so it was not sent.",
+      "wslDriveWorkspaceOffline": "This workspace is inside {{distro}}, which Synapse Lab no longer opens from Windows. On your computer, remove it from Synapse Lab (its files stay in {{distro}}), or open it from a WSL terminal."
     },
     "fileReader": {
       "reviewNotes_one": "{{count}} review note",
@@ -1769,6 +1770,7 @@
     },
     "jiraConnect": {
       "serverNeedsUpdate": "This server needs an Synapse Lab update first. Connect Jira in Synapse Lab desktop instead.",
+      "tasksComputerStorageHint": "Your token is stored on the computer Synapse Lab uses for Tasks.",
       "updateHost": "Update Synapse Lab on this host to browse Jira on mobile."
     },
     "pickerProjection": {
@@ -1796,6 +1798,9 @@
       "count_other": "{{count}} repositories",
       "partialLoadFailed_one": "{{failed}} of {{count}} repository failed to load.",
       "partialLoadFailed_other": "{{failed}} of {{count}} repositories failed to load."
+    },
+    "tasksCreateDrawers": {
+      "tasksComputerKeyHint": "Your key is stored on the computer Synapse Lab uses for Tasks."
     },
     "workspaceTrustDrawers": {
       "directories_one": "{{count}} directory",

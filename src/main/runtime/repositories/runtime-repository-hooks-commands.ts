@@ -24,7 +24,7 @@ import {
 import { isENOENT } from '../../filesystem/local-file-io/filesystem-path-containment'
 import { isFolderRepo } from '../../../shared/repository/repo-kind'
 import { inspectSetupScriptImportCandidates } from '../../../shared/workspace-setup/setup-script-imports'
-import { joinWorktreeRelativePath } from '../files/paths/runtime-relative-paths'
+import { joinWorktreeRelativePath } from '../../filesystem/runtime-relative-paths'
 import { blockedWslDistroForPath } from '../../wsl/filesystem/wsl-unc-access-gate'
 import { hashOrcaHookTrustContent } from '../../workspace-hooks/created-worktree-setup-trust'
 import type { SetupHooksCreateSource } from '../../../shared/worktree/setup-hooks-create-source'
@@ -104,7 +104,7 @@ export class RuntimeRepositoryHooksCommands<TRepo extends WorkspaceHookOwner = R
       hooks,
       setupRunPolicy: getEffectiveSetupRunPolicy(repo),
       // A wire identifier shipped clients compare; configFileName names the file actually read.
-      source: hasFile ? LEGACY_REPO_CONFIG_FILE_NAME : hooks ? ('legacy' as const) : null,
+      source: hasFile ? (LEGACY_REPO_CONFIG_FILE_NAME as 'orca.yaml') : hooks ? ('legacy' as const) : null,
       ...(config ? { configFileName: config.fileName } : {}),
       // Why: `hooks` drops defaultTabs, so clients gate the setup choice on this instead.
       setupConfig,

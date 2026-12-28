@@ -7,8 +7,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { _resetSecretStoreForTests, setSecretStore } from '../../shared/secure-storage/secret-store'
 import { mcpServersForLaunch } from '../mcp-servers/mcp-host-list-launch'
 import { listMcpServers } from '../mcp-servers/mcp-host-list'
-import { useBotToolCredentialsRoot } from './bot-tool-credentials'
-import { botToolsPath, readBotLaunchServers } from './bot-tools-file'
+import { useBotToolCredentialsRoot } from './tools/bot-tool-credentials'
+import { botToolsPath, readBotLaunchServers } from './tools/bot-tools-file'
 
 type Hook = { after?: (call: 'rename' | 'link', from: string, to: string) => void }
 const hook = vi.hoisted((): Hook => ({}))

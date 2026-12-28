@@ -1,22 +1,23 @@
-import { SHARE_BY_BOT } from '../../../../shared/bots/bot-share-rpc-methods'
-import { OWNER_ACTS_FOR } from '../../../../shared/bots/bot-acts-for'
+import { SHARE_BY_BOT } from '../../../../shared/bots/sharing/bot-share-rpc-methods'
+import { OWNER_ACTS_FOR } from '../../../../shared/bots/access/bot-acts-for'
 import { BotSessionStart } from '../../../../shared/rpc-contract/bots-params'
-import { botOnAgent, startBotSession } from '../../../bots/bot-chat-session'
+import { botOnAgent, startBotSession } from '../../../bots/chats/bot-chat-session'
 import {
   openEmptyBotChat,
   runtimeBotChatTreeHost
 } from '../../../bots/chat-tree/bot-chat-tree-host'
-import { showBotSessionTab } from '../../../bots/bot-session-tab-show'
+import { showBotSessionTab } from '../../../bots/chats/bot-session-tab-show'
 import { botShareScopeOf, emptyChatReusableBy } from '../../../bots/team-share/bot-share-chats'
 import { startBotShareSession } from '../../../bots/team-share/bot-share-session-start'
 import { defineMethod } from '../core'
-import { hostOffersNewChatAgent } from './bots-agent-choices'
+import { hostOffersNewChatAgent } from './bots/roster/agent-choices'
 
 export const BOT_SESSION_START_METHOD = defineMethod({
   // A new conversation beside the Chat, started the way the bot's thread sessions are.
   name: 'bots.session.start',
   permission: 'workspace',
   share: SHARE_BY_BOT,
+  callers: { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
   params: BotSessionStart,
   handler: async (params, context) => {
     const { runtime } = context
@@ -48,7 +49,7 @@ export const BOT_SESSION_START_METHOD = defineMethod({
     if (empty === null) {
       return { sessionId: await startBotSession(runtime, onAgent, { actsFor }) }
     }
-    await showBotSessionTab(runtime, onAgent, empty).catch((error: unknown) =>
+    await showBotSessionTab(runtime.parts.chats, onAgent, empty).catch((error: unknown) =>
       console.error('[bots] reused chat tab was not opened:', error)
     )
     return { sessionId: empty }

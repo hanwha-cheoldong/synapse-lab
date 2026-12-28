@@ -8,16 +8,16 @@ import { botHostTarget } from '@/lib/bot-hosts'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
 import { runtimeTargetEnvironmentId } from '@/runtime/rpc/targets/runtime-client-target'
 import { readRuntimeStatuses } from '@/store/slices/runtime-status/views/runtime-status-owner'
-import { botErrorMessage, botErrorText } from '@/components/bots/bot-presentation'
-import type { BotAgentSetup } from '@/components/bots/BotAgentLaunchPicker'
+import { botErrorMessage, botErrorText } from '@/components/bots/core/bot-presentation'
+import type { BotAgentSetup } from '@/components/bots/chats/BotAgentLaunchPicker'
 import type { Bot } from '../../../../../../shared/bot-types'
 import { BOT_PARTLY_MADE_KEPT_WORDS } from '../../../../../../shared/bots/bot-partly-made'
-import { proposalCreateParams, templateProposal } from '../../../../../../shared/bots/bot-proposal'
+import { proposalCreateParams, templateProposal } from '../../../../../../shared/bots/create/bot-proposal'
 import {
   botTemplateBotName,
   botTemplateWord
-} from '../../../../../../shared/bots/bot-template-text'
-import { botTemplate } from '../../../../../../shared/bots/bot-templates'
+} from '../../../../../../shared/bots/create/bot-template-text'
+import { botTemplate } from '../../../../../../shared/bots/create/bot-templates'
 import { lastVerifiedRuntimeStatus } from '../../../../../../shared/remote-runtime/host-status/runtime-host-status'
 import {
   findMobileBot,

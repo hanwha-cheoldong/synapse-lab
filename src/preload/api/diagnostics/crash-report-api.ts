@@ -6,15 +6,15 @@ import type {
   CrashReportSubmitResult,
   ReactErrorBoundaryReportArgs,
   ReactErrorBoundaryReportResult
-} from '../../../shared/crash-reporting/crash-reporting'
+} from '#shared/crash-reporting/crash-reporting'
 import type {
   FeedbackGitHubIssueSubmitArgs,
   FeedbackGitHubIssueSubmitResult,
   FeedbackSubmitArgs,
   FeedbackSubmitResult
-} from '../../../shared/feedback/feedback-submit-contract'
-import type { RendererHeapStatistics } from '../../../shared/crash-reporting/renderer-heap-statistics'
-import type { RendererProcessMemory } from '../../../shared/crash-reporting/renderer-process-memory'
+} from '#shared/feedback/feedback-submit-contract'
+import type { RendererHeapStatistics } from '#shared/crash-reporting/renderer-heap-statistics'
+import type { RendererProcessMemory } from '#shared/crash-reporting/renderer-process-memory'
 
 export type CrashReportsApi = {
   getLatestPending: () => Promise<CrashReportRecord | null>

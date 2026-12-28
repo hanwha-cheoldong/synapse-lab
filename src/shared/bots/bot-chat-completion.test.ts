@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import type { BotItemLinkView, BotItemStatus } from './bot-items'
+import type { BotItemLinkView, BotItemStatus } from './items/bot-items'
 import { botChatCompletion, botChatCompletions } from './bot-chat-completion'
 
 const issue = (state: 'open' | 'closed'): BotItemLinkView => ({

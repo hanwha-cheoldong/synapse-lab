@@ -6,8 +6,8 @@ import {
   fixtureCos,
   stubBotPanel
 } from '../../component-fixtures/fixture-bot-panel'
-import type { BotActivity } from '../../../../shared/bots/bot-activity-model'
-import type { BotItem, BotItemLinkView, BotItemStatus } from '../../../../shared/bots/bot-items'
+import type { BotActivity } from '../../../../shared/bots/work/bot-activity-model'
+import type { BotItem, BotItemLinkView, BotItemStatus } from '../../../../shared/bots/items/bot-items'
 
 const now = Date.now()
 const bot = { ...fixtureCos, name: 'Bot builder' }

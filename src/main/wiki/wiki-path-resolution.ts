@@ -33,7 +33,7 @@ export async function resolveWikiPath(root: string, path: string): Promise<Resol
   let diskPath = realRoot
   let exists = true
   for (const segment of logical.split('/')) {
-    const name = exists ? await diskName(diskPath, segment) : null
+    const name: string | null = exists ? await diskName(diskPath, segment) : null
     exists = name !== null
     diskPath = join(diskPath, name ?? segment)
     if (exists && (await lstat(diskPath)).isSymbolicLink()) {

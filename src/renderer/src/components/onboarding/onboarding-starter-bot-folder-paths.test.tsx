@@ -57,7 +57,7 @@ vi.mock('@/store', () => ({
   }
 }))
 
-import type { FolderLayout } from '../bots/bot-sidebar-folders'
+import type { FolderLayout } from '../bots/folders/bot-sidebar-folders'
 import type * as OnboardingFlowStateModule from './onboarding-flow-state'
 import { ONBOARDING_STARTER_BOT_FOLDER_ICON } from './onboarding-starter-bot-folder'
 import {

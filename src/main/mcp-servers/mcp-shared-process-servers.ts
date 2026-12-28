@@ -6,12 +6,12 @@ import {
   botToolsPath,
   readBotToolsSnapshot,
   withSavedBotToolEnv
-} from '../bots/bot-tools-file'
+} from '../bots/tools/bot-tools-file'
 import {
   createIntegrationStateFileCache,
   type IntegrationStateFileCache
 } from '../credentials/integration-state-file-cache'
-import type { BotToolEntry } from '../bots/bot-tool-entry-extras'
+import type { BotToolEntry } from '../bots/tools/bot-tool-entry-extras'
 import { mcpHostListFolder } from './mcp-host-list-folder'
 
 /** A host list entry's id; also what names a shared server on the relay. */

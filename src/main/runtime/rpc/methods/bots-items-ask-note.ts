@@ -1,5 +1,5 @@
-import type { BotItemAsk } from '../../../../shared/bots/bot-item-ask'
-import type { botItemAskAdvice } from '../../../../shared/bots/bot-item-ask-advice'
+import type { BotItemAsk } from '../../../../shared/bots/items/bot-item-ask'
+import type { botItemAskAdvice } from '../../../../shared/bots/items/bot-item-ask-advice'
 
 /** A hint when a needs-you ask lacks the options that make quick-reply buttons. */
 export function botItemAskNote(

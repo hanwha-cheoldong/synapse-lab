@@ -1,5 +1,5 @@
 import type { WorktreeCreationRequest } from '@/lib/workspace/creation/pending-worktree-creation'
-import type { QuickCreationExecutionInput } from '../composer-model'
+import type { ComposerGroups } from '../composer-groups'
 
 type EphemeralVmRecipe = NonNullable<WorktreeCreationRequest['ephemeralVmRecipe']>
 
@@ -7,7 +7,7 @@ export function resolveQuickEphemeralVmRecipe(args: {
   repoId: string
   recipeId: string | null
   recipes: readonly { id: string; checkoutMode?: EphemeralVmRecipe['checkoutMode'] }[]
-  target: QuickCreationExecutionInput['selectedWorkspaceTarget']
+  target: ComposerGroups['runtimeTargetSelection']['selectedWorkspaceTarget']
 }): WorktreeCreationRequest['ephemeralVmRecipe'] {
   if (!args.recipeId || args.target.status !== 'ready') {
     return undefined

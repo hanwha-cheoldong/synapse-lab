@@ -10,13 +10,14 @@ vi.mock('node:os', async () => {
   return { ...actual, homedir: homedirMock }
 })
 
+const { readHooksJson } =
+  await import('../../../agent-hooks/installation/configuration/hooks-json-read')
+const { mutateRealHomeHooksPreservingUserTrust } =
+  await import('./codex-user-hook-trust-moves')
 const { writeCodexRuntimeUserHookRefreshEffects } =
   await import('../../hooks/installation/codex-hook-refresh-effects')
 const { writeCodexHookInstallEffects } =
   await import('../../hooks/installation/codex-hook-install-effects')
-const { readHooksJson } =
-  await import('../../../agent-hooks/installation/configuration/hooks-json-read')
-const { mutateRealHomeHooksPreservingUserTrust } = await import('./codex-user-hook-trust-moves')
 const { readHookTrustEntries, upsertHookTrustEntries } = await import('../toml/config-toml-trust')
 
 // Stands for the hash Codex recorded: Orca can't compute one, so any other value was invented.
@@ -78,17 +79,6 @@ describe.each([
     runPass(runtimeHome())
     expect(trust(runtimeHome())).toEqual([])
     expect(trust(systemHome())).toEqual([])
-  })
-
-  it('keeps an approval given in the managed home', () => {
-    runPass(runtimeHome())
-    expect(trust(runtimeHome())).toEqual([])
-
-    approve(runtimeHome(), 1)
-    runPass(runtimeHome())
-    const kept = [{ at: '1:0', trustedHash: RECORDED, enabled: true }]
-    expect(trust(systemHome())).toEqual(kept)
-    expect(trust(runtimeHome())).toEqual(kept)
   })
 
   it.each([

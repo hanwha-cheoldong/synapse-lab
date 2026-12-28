@@ -67,6 +67,7 @@ async function composedPart<L>(
   const refresh = sources.refreshAfterMissingProgram
   const readOnly = sources.readOnlySession?.(record.sessionId) ?? null
   const toolFree = toolFreeSession(readOnly)
+  const { suggestFromLook } = sources
   const basis: StructuredAgentLaunchBasis = {
     record,
     start,
@@ -136,6 +137,9 @@ async function composedPart<L>(
     // Ask, whatever the chat chose: the agent's part answers its asks from the read-only allow-list.
     ...(readOnly ? { permissionMode: 'ask' as const } : permissionMode ? { permissionMode } : {}),
     readOnly,
+    ...(readOnly === 'look-around' && suggestFromLook
+      ? { suggest: (input) => suggestFromLook(record.sessionId, input) }
+      : {}),
     toolFree
   }
   // A launch that resolves no tools leaves no earlier launch's pin behind.
@@ -233,6 +237,7 @@ export function structuredAgentLaunchSources(
       ? { resolveInstructions: deps.resolveSessionInstructions }
       : {}),
     ...(deps.readOnlySession ? { readOnlySession: deps.readOnlySession } : {}),
+    ...(deps.suggestFromLook ? { suggestFromLook: deps.suggestFromLook } : {}),
     ...(deps.resolveSessionToolServers
       ? { resolveToolServers: deps.resolveSessionToolServers }
       : {}),

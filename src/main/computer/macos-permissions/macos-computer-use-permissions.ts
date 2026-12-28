@@ -4,18 +4,18 @@ import { RuntimeClientError } from '../runtime-client-error'
 import {
   COMPUTER_ERROR_CODES,
   COMPUTER_SCREEN_LOCKED_MESSAGE
-} from '../../../shared/computer/computer-use-runtime-types'
-import { isHostShuttingDown } from '../../startup/quit/host-shutdown-state'
+} from '#shared/computer/computer-use-runtime-types'
+import { isHostShuttingDown } from '../../host/host-shutdown-state'
 import { readMacosBundleId } from '../../macos-permissions/macos-tcc-reset'
-import {
-  closeExistingPermissionHelpers,
-  resetTccPermission
-} from './macos-computer-use-tcc-actions'
 import {
   inspectMacOSComputerUseApp,
   MACOS_COMPUTER_USE_MISSING_MESSAGE,
   MACOS_COMPUTER_USE_STALE_MESSAGE
 } from '../macos-native/macos-native-provider-paths'
+import {
+  closeExistingPermissionHelpers,
+  resetTccPermission
+} from './macos-computer-use-tcc-actions'
 import { resolveComputerUseHelperUnavailableReason } from './macos-computer-use-permission-status'
 import { computerUsePermissionStatusGate } from './macos-computer-use-permission-status-gate'
 import type {
@@ -23,7 +23,7 @@ import type {
   ComputerUsePermissionResetResult,
   ComputerUsePermissionSetupResult,
   ComputerUsePermissionStatusResult
-} from '../../../shared/computer/computer-use-permissions-types'
+} from '#shared/computer/computer-use-permissions-types'
 
 const DEFAULT_COMPUTER_USE_BUNDLE_ID = 'com.hanwha.synapselab.computer-use'
 

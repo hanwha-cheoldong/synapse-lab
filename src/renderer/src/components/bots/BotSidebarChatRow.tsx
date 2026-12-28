@@ -4,17 +4,18 @@ import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { openBotHomeTab } from '@/lib/bot-catalog'
 import { cn } from '@/lib/class-names'
 import type { Bot } from '../../../../shared/bot-types'
-import type { BotSidebarChatView } from '../../../../shared/bots/bot-sidebar-tree'
+import type { BotSidebarChatView } from '../../../../shared/bots/sidebar/bot-sidebar-tree'
 import type { Worktree } from '../../../../shared/worktree/types'
-import { BotChatStatusSlot, useBotChatLabel } from './BotChatOriginIcon'
+import { BotChatStatusSlot, useBotChatLabel } from './chats/BotChatOriginIcon'
 import type { BotChatCompletion } from '../../../../shared/bots/bot-chat-completion'
 import { BotChatCompletionMark, useBotChatCompletionLabel } from './BotChatCompletionMark'
-import { botChatTrailingText, useBotChatPress } from './BotChatRowControls'
-import { BOT_ROW_END_CLASS_NAME, BotRowText } from './BotRowText'
-import { BotWorkerPaging } from './BotWorkerPaging'
-import type { BotWorkerLines } from './use-bot-worker-lines'
-import { BotChatContextMenu, BotChatMoreButton, botChatHasMenu } from './BotChatRowMenu'
-import { openBotSession } from './bot-session-open'
+import { botChatTrailingText, useBotChatPress } from './chat-tree/BotChatRowControls'
+import { BOT_ROW_END_CLASS_NAME, BotRowText } from './sidebar/rows/BotRowText'
+import { BotWorkerPaging } from './work/BotWorkerPaging'
+import type { BotWorkerLines } from './work/use-bot-worker-lines'
+import { BotChatContextMenu, BotChatMoreButton, botChatHasMenu } from './chat-tree/BotChatRowMenu'
+import type { BotOthersWorkScope } from '../../../../shared/bots/sharing/bot-others-work'
+import { openBotSession } from './chats/bot-session-open'
 
 export function BotSidebarChat({
   bot,
@@ -26,12 +27,14 @@ export function BotSidebarChat({
   lineageChildrenByParentIdentity,
   onStep,
   onOpen,
-  completion
+  completion,
+  others: _others
 }: {
   bot: Bot
   view: BotSidebarChatView<Worktree>
   /** All its items and issues ended. */
   completion: BotChatCompletion | null
+  others?: BotOthersWorkScope | null
   /** Listed under "Hide older". */
   folded: boolean
   /** The chat's tab is the one in front of the bot's home. */
@@ -49,7 +52,8 @@ export function BotSidebarChat({
   const { toggle, highlight } = useBotChatPress(bot, chat.chatId)
   const title = chat.origin === 'home' ? t('bots.chats.home', 'Home Chat') : chat.title
   const label = useBotChatLabel(chat, title)
-  const trailing = botChatTrailingText(t, view.trailing, intlLocale)
+  const [now] = React.useState(() => Date.now())
+  const trailing = botChatTrailingText(t, view.trailing, intlLocale, now)
   const completionLabel = useBotChatCompletionLabel(completion ?? 'done')
   // A press only switches to the chat; only the chevron shows or hides its workers. Pressed while
   // its chat is already in front, it flashes that chat's pane so the press visibly lands.

@@ -1,42 +1,6 @@
-import type { ComposerModel } from '../composer-model'
+import type { ComposerGroups } from '../composer-groups'
 import { getProjectGroupingSettings } from '../../../../../shared/project/grouping/project-grouping-settings'
 
-type TargetChangeActionsInput = Pick<
-  ComposerModel,
-  | 'baseBranch'
-  | 'branchNameOverride'
-  | 'branchAutoNameRef'
-  | 'folderSourceRepos'
-  | 'hostOptions'
-  | 'linkedWorkItem'
-  | 'projectHostSetupOptions'
-  | 'repoId'
-  | 'selectedRepoProjectId'
-  | 'setBaseBranch'
-  | 'setBranchNameOverride'
-  | 'setBranchNameOverridePreservesNameEdits'
-  | 'setCompareBaseRef'
-  | 'setForkPushWarning'
-  | 'setLinkedGitLabIssue'
-  | 'setLinkedGitLabMR'
-  | 'setLinkedIssue'
-  | 'setLinkedPR'
-  | 'setLinkedTaskSourceContext'
-  | 'setLinkedWorkItem'
-  | 'setProjectError'
-  | 'setPushTarget'
-  | 'setRepoId'
-  | 'setReuseEligibleBranch'
-  | 'setReuseSelectedBranch'
-  | 'setSelectedProjectHostSetupOverrideId'
-  | 'setSelectedProjectHostSetupOverrideHostId'
-  | 'setSparseDirectories'
-  | 'setSparseEnabled'
-  | 'setSparseSelectedPresetId'
-  | 'setStartFromResetHint'
-  | 'smartSourceSelectionRef'
-  | 'userSelectedHostRef'
->
 
 import { useCallback } from 'react'
 import { isLinearLinkedWorkItem } from '@/lib/work-items/linear/linear-linked-work-item'
@@ -52,17 +16,32 @@ import { useAppStore } from '@/store/index'
 import { getNewWorkspaceDialogEligibleRepos } from '../../../../../shared/new-workspace/new-workspace-dialog-repo'
 import { retargetGitHubPrStartPointSelection } from '../composer-decisions'
 
-export function useTargetChangeActions(input: TargetChangeActionsInput) {
+export function useTargetChangeActions(
+  groups: Pick<
+    ComposerGroups,
+    | 'composerTargetStore'
+    | 'initialTargetState'
+    | 'runtimeTargetSelection'
+    | 'sourceContextState'
+    | 'workspaceIdentityState'
+    | 'asyncComposerState'
+  >
+) {
+  const { hostOptions } = groups.composerTargetStore
+  const {
+    setProjectError,
+    setSelectedProjectHostSetupOverrideId,
+    setSelectedProjectHostSetupOverrideHostId,
+    userSelectedHostRef
+  } = groups.initialTargetState
+  const { folderSourceRepos, projectHostSetupOptions, repoId, selectedRepoProjectId } =
+    groups.runtimeTargetSelection
+  const { linkedWorkItem, setLinkedTaskSourceContext, setLinkedWorkItem, setRepoId } =
+    groups.sourceContextState
   const {
     baseBranch,
     branchNameOverride,
-    branchAutoNameRef,
-    folderSourceRepos,
-    hostOptions,
-    linkedWorkItem,
-    projectHostSetupOptions,
-    repoId,
-    selectedRepoProjectId,
+
     setBaseBranch,
     setBranchNameOverride,
     setBranchNameOverridePreservesNameEdits,
@@ -72,22 +51,18 @@ export function useTargetChangeActions(input: TargetChangeActionsInput) {
     setLinkedGitLabMR,
     setLinkedIssue,
     setLinkedPR,
-    setLinkedTaskSourceContext,
-    setLinkedWorkItem,
-    setProjectError,
     setPushTarget,
-    setRepoId,
     setReuseEligibleBranch,
     setReuseSelectedBranch,
-    setSelectedProjectHostSetupOverrideId,
-    setSelectedProjectHostSetupOverrideHostId,
+    setStartFromResetHint
+  } = groups.workspaceIdentityState
+  const {
+    branchAutoNameRef,
     setSparseDirectories,
     setSparseEnabled,
     setSparseSelectedPresetId,
-    setStartFromResetHint,
-    smartSourceSelectionRef,
-    userSelectedHostRef
-  } = input
+    smartSourceSelectionRef
+  } = groups.asyncComposerState
 
   const handleRepoChange = useCallback(
     (

@@ -109,7 +109,8 @@ async function createTaskFolder(
         state: 'working',
         prompt: 'add a test file',
         assistantMessage: undefined,
-        isReplay: false
+        isReplay: false,
+        agentType: undefined
       },
       deps
     )
@@ -150,6 +151,7 @@ describe('first-work branch rename in a multi-repo task folder', () => {
     ])
   })
 
+
   it('picks one name free in every member and leaves switched or published companions alone', async () => {
     const task = await createTaskFolder(['repo-b', 'repo-c', 'repo-d'])
     git(path.join(task.root, 'repo-b'), 'branch', 'feat/add-test-file')
@@ -180,8 +182,9 @@ describe('first-work branch rename in a multi-repo task folder', () => {
     expect(task.notifiedRepoIds).toEqual(['repo-b', 'repo-a'])
   })
 
-  it('renames a companion created from its remote base branch', async () => {
-    const task = await createTaskFolder(['repo-b'], ['repo-b'])
+  it('renames the anchor and readable companions when one companion checkout is gone', async () => {
+    const task = await createTaskFolder(['repo-b', 'repo-c'])
+    await fs.rm(task.checkout('repo-c'), { recursive: true })
 
     await task.rename()
 

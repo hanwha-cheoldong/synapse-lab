@@ -3,16 +3,16 @@ import { Editor } from '@tiptap/core'
 import { act, cleanup, fireEvent, render, renderHook } from '@testing-library/react'
 import { useState } from 'react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { ConfirmationDialogContext } from '@/components/dismiss/confirmation/confirmation-dialog-context'
+import { ConfirmationDialogContext } from '@/lib/confirmation/confirmation-dialog-context'
 import { BotMultiAnswerInput } from '@/components/bots/multi-answer/BotMultiAnswerInput'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { insertNativeChatPastedText } from '../../composer/editor/native-chat-composer-input'
 import { nativeChatPromptExtensions } from '../../composer/editor/native-chat-prompt-extensions'
 import { createNativeChatPromptInput } from '../../composer/editor/native-chat-prompt-input-adapter'
 import { createPromptTextPositionTracking } from '../../composer/editor/native-chat-prompt-text-position'
-import { savedForm } from '../../drafts/native-chat-composer-draft-saved-form'
-import { updateNativeChatComposerDraft } from '../../drafts/native-chat-composer-draft-store'
-import { clearNativeChatComposerDraftsForTests } from '../../drafts/native-chat-draft-reset'
+import { savedForm } from '../../../../store/native-chat/drafts/native-chat-composer-draft-saved-form'
+import { updateNativeChatComposerDraft } from '../../../../store/native-chat/drafts/native-chat-composer-draft-store'
+import { clearNativeChatComposerDraftsForTests } from '../../../../store/native-chat/drafts/native-chat-draft-reset'
 import { NativeChatApprovalReplyFooter } from '../../prompts/NativeChatApprovalReplyFooter'
 import { NativeChatQuestionAnswerField } from '../../prompts/NativeChatQuestionAnswerField'
 import { admitNativeChatPastedText } from '../native-chat-composer-pasted-text-references'
@@ -207,6 +207,7 @@ it('masks a paste into the question answer and approval reply fields', () => {
         <NativeChatQuestionAnswerField
           step={0}
           multiline
+          singleLine={false}
           compact
           value={answer}
           chosen
@@ -227,8 +228,6 @@ it('masks a paste into the question answer and approval reply fields', () => {
             sendLabel: 'send',
             placeholder: 'reply'
           }}
-          quiet={false}
-          joined={false}
           wrapOptions={false}
         >
           {null}

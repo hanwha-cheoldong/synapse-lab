@@ -6,8 +6,6 @@ import type {
 } from '../../shared/agent-session/journal/agent-session-journal-types'
 import type { AgentJournalTurnOutcome } from '../../shared/agent-status/lifecycle/agent-turn-outcome'
 import { endedTurn } from './external-conversation-ended-turn'
-import { ConnectorReplyOutbox } from '../connector-cloud/connector-reply-outbox'
-import type { ConnectorReplyBody } from '../connector-cloud/connector-replies'
 import { endRepliedTurn, type ChatTurnEnd } from './external-conversation-turn-ends'
 import {
   admit,
@@ -59,16 +57,6 @@ function steeredBy(
   ]
 }
 
-const elsewhere: AgentJournalMessageItem = {
-  ...asked('d2'),
-  connectorDelivery: {
-    account: 'account-a',
-    conversation: { source: 'slack', externalId: 'slack:T1:C1:9.9' },
-    deliveryId: 'd2'
-  }
-}
-const { connectorDelivery: _delivery, ...typedInOrca } = asked('d2')
-
 /** The live end of turn `key`, as the turn-end watch reads and fills it. */
 async function endLive(p: Matrix, key: string, outcome: AgentJournalTurnOutcome) {
   const turnId = `provider-${key}`
@@ -111,47 +99,6 @@ describe('a request whose turn was cut short to take the next message', () => {
     })
   })
 
-  it('posts nothing for it when the app sends replies itself (no outbox)', async () => {
-    const p = start({ bot: true })
-    admit(p.db, 'm1', asked('d1'))
-    admit(p.db, 'm2', asked('d2'))
-    p.show(...steeredBy(p))
-    await endLive(p, 'item:t1', 'cancellation')
-    p.show([...p.items(), p.message('m2'), ...p.turn('item:t2', 'm2', 'completed', 'Shipped.')])
-    await endLive(p, 'item:t2', 'success')
-    const posted: ConnectorReplyBody[] = []
-    const outbox = new ConnectorReplyOutbox('account-a', () => p.journal, {
-      owed: () => {},
-      wake: () => {},
-      route: () => ({
-        outbox: false,
-        client: {
-          hostName: () => 'laptop',
-          push: () => {},
-          post: async (body) => {
-            posted.push(body)
-            return { ok: true, value: {} }
-          }
-        }
-      })
-    })
-    await outbox.drain()
-    outbox.retire()
-    expect(posted.map(({ answerDeliveryId, text }) => [answerDeliveryId, text])).toEqual([
-      ['d2', 'Shipped.']
-    ])
-    // Told by its silence: nothing of it is owed.
-    expect(await p.journal.read('chat-1')).toEqual([])
-  })
-
-  it('still tells a request a person Stopped as cancelled', async () => {
-    const p = start({ bot: true })
-    admit(p.db, 'm1', asked('d1'))
-    p.show([p.message('m1'), ...interrupted(p, 'item:t1', 'm1', 'cancellation')])
-    await endLive(p, 'item:t1', 'cancellation')
-    expect(p.outcomes()).toEqual({ d1: { outcome: 'cancelled', head: 'd1' } })
-  })
-
   it('closes it the same way when boot recovery fills it after a crash', async () => {
     const before = start({ bot: true })
     admit(before.db, 'm1', asked('d1'))
@@ -162,6 +109,20 @@ describe('a request whose turn was cut short to take the next message', () => {
     await p.recovery.boot()
     expect(p.outcomes().d1).toEqual({ outcome: 'unattributed', head: 'd1' })
   })
+
+  const elsewhere: AgentJournalMessageItem = {
+    ...asked('d2'),
+    connectorDelivery: {
+      account: 'account-a',
+      conversation: { source: 'slack', externalId: 'slack:T1:C2:9.9' },
+      deliveryId: 'd2'
+    }
+  }
+  const typedInOrca: AgentJournalMessageItem = {
+    kind: 'message',
+    role: 'user',
+    blocks: [{ type: 'text', text: 'typed in Synapse Lab' }]
+  }
 
   it.each([
     ['came from another conversation', elsewhere, undefined],

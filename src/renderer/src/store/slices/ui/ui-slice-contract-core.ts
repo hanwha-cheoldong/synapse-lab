@@ -8,10 +8,10 @@ import type { JiraIssue } from '../../../../../shared/jira/jira-types'
 import type { LinearIssue } from '../../../../../shared/linear/issue-types'
 import type { GitHubItemOpenAct } from '@/lib/work-items/github/github-item-open-act'
 import type { TaskProvider } from '../../../../../shared/work-items/task-providers'
-import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 import type { LaunchSource } from '../../../../../shared/telemetry/schemas/telemetry-property-schemas'
 import type { TaskSourceContext } from '../../../../../shared/work-items/task-source-context'
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
+import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 import type { TaskResumeState, TopLevelView } from '../../../../../shared/ui-chrome/ui-chrome-types'
 import type {
   AutomationListBotFilter,
@@ -205,7 +205,6 @@ export type UISliceCore = {
   consumedGitHubOpenAct: number
   /** True once per act: the first dialog pass that sees it spends it. */
   consumeGitHubOpenAct: (act: number) => boolean
-  newWorkspaceDraft: NewWorkspaceDraft | null
   openTaskPage: (
     data?: UISliceCore['taskPageData'],
     /** inPage: a row or detail open from inside Tasks, which is no new entry into its list, so the list's own read stays passive. */
@@ -274,8 +273,6 @@ export type UISliceCore = {
   closeMobilePage: () => void
   openPluginsPage: () => void
   closePluginsPage: () => void
-  setNewWorkspaceDraft: (draft: NonNullable<UISliceCore['newWorkspaceDraft']>) => void
-  clearNewWorkspaceDraft: () => void
   pendingRevealWorktree: PendingSidebarWorktreeReveal | null
   pendingRevealSidebarRow: PendingSidebarRowReveal | null
   revealWorktreeInSidebar: (

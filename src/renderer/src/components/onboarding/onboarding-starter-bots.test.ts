@@ -71,7 +71,7 @@ vi.mock('@/store', () => ({
   }
 }))
 
-import type { FolderLayout } from '../bots/bot-sidebar-folders'
+import type { FolderLayout } from '../bots/folders/bot-sidebar-folders'
 import { i18n } from '@/i18n/i18n'
 import enLocale from '@/i18n/locales/en.json'
 import koLocale from '@/i18n/locales/ko.json'

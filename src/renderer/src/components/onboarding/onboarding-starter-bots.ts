@@ -6,9 +6,9 @@ import {
   updateBot
 } from '@/lib/bot-catalog'
 import { useAppStore } from '@/store'
-import { proposalCreateParams, templateProposal } from '../../../../shared/bots/bot-proposal'
-import { botTemplate } from '../../../../shared/bots/bot-templates'
-import { botTemplateBotName, botTemplateWord } from '../../../../shared/bots/bot-template-text'
+import { proposalCreateParams, templateProposal } from '../../../../shared/bots/create/bot-proposal'
+import { botTemplate } from '../../../../shared/bots/create/bot-templates'
+import { botTemplateBotName, botTemplateWord } from '../../../../shared/bots/create/bot-template-text'
 import {
   installMobileBots,
   readMobileBotInstall
@@ -22,7 +22,7 @@ import {
   LOCAL_EXECUTION_HOST_ID,
   type ExecutionHostId
 } from '../../../../shared/execution-host/execution-host'
-import { newBotAgent } from '../../../../shared/bots/bot-agent-choices'
+import { newBotAgent } from '../../../../shared/bots/settings/bot-agent-choices'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 import type { BotAgent } from '../../../../shared/bot-types'
 import { toast } from 'sonner'
@@ -30,7 +30,7 @@ import { translate } from '@/i18n/i18n'
 import { callBotGroupRpc } from '@/lib/bot-group-rpc'
 import { readBotGroupsOnHost } from '@/lib/bot-group-catalog-snapshot'
 import { refreshBotHostGroups } from '@/lib/bot-group-list'
-import { freeBotName } from '../../../../shared/bots/bot-template-view'
+import { freeBotName } from '../../../../shared/bots/create/bot-template-view'
 import { placeStarterEntriesInFolder } from './onboarding-starter-bot-folder'
 
 export { ONBOARDING_STARTER_BOT_FOLDER_ID } from './onboarding-starter-bot-folder'

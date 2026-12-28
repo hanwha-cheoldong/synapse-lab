@@ -6,12 +6,12 @@ import {
   normalizeMcpAgentId,
   type McpServerConnection
 } from '../../shared/mcp-servers/mcp-servers'
-import type { BotController } from '../bots/bot-controller'
-import { botHomeFolder } from '../bots/bot-home'
-import type { BotLookAroundStore } from '../bots/bot-look-around-store'
+import type { BotController } from '../bots/core/bot-controller'
+import { botHomeFolder } from '../bots/workspaces/bot-home'
+import type { BotLookAroundStore } from '../bots/look-around/bot-look-around-store'
 import { botOfCaller, botOfToken } from '../bots/access/bot-of-caller'
-import { resolveBotMcpWorkspaceKey } from '../bots/bot-project-session-context'
-import { botOfHomeWorkspace } from '../../shared/bots/bot-homes'
+import { resolveBotMcpWorkspaceKey } from '../bots/workspaces/bot-project-session-context'
+import { botOfHomeWorkspace } from '../../shared/bots/workspaces/bot-homes'
 import type { Project, ProjectHostSetup } from '../../shared/project/project-types'
 import type { Repo } from '../../shared/repository/repo-types'
 import {
@@ -163,7 +163,7 @@ export async function mcpServerConnection(
     if ((await sharedMcpProcessServer(caller.id, folder))?.name === server.name) {
       return viaRelay((origin) => relayProcessUrl(origin, caller.id))
     }
-    const { withSavedBotToolEnv } = await import('../bots/bot-tools-file')
+    const { withSavedBotToolEnv } = await import('../bots/tools/bot-tools-file')
     const hydrated = await withSavedBotToolEnv(folder, server)
     return {
       on: true,

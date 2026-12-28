@@ -4,6 +4,7 @@ import * as z from 'zod'
 import { lazyZodSchema } from '../schema/lazy-zod-schema'
 import type { BotToolSignInStatus } from '../bot-tool-sign-in'
 import type { SecretSealing } from '../secure-storage/secret-store'
+import type { BotToolRevision } from '#shared/bot-tools'
 import { isFloatingWorkspaceId } from '../workspace/identity/floating-workspace-worktree'
 import { normalizeWorkspaceSessionKeyToWorkspaceId } from '../workspace/identity/workspace-scope'
 import { getRepoIdFromWorktreeId } from '../worktree/id'
@@ -124,6 +125,8 @@ export type McpServer = {
    * read this first.
    */
   keyMissing?: true
+  /** Absent from older hosts. */
+  revision?: BotToolRevision
   /** Agents it's off for; on for every other agent. */
   agentsOff: string[]
   workspaces: McpServerWorkspaces

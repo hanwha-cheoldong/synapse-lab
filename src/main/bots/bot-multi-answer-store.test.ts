@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BotLookAroundStore } from './bot-look-around-store'
+import { BotLookAroundStore } from './look-around/bot-look-around-store'
 import { BotMultiAnswerStore } from './bot-multi-answer-store'
 import type { MultiAnswerGroup } from '../../shared/bots/bot-multi-answer'
 

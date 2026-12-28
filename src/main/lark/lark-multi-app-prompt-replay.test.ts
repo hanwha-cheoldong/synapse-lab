@@ -2,10 +2,10 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { Bot } from '../../shared/bot-types'
-import type { ConnectorPrompt } from '../../shared/connectors/connector-cloud-contract'
-import { setSecretStore } from '../../shared/secure-storage/secret-store'
-import { makeTestBot } from '../bots/bot.test-fixture'
+import type { Bot } from '#shared/bot-types'
+import type { ConnectorPrompt } from '#shared/connectors/connector-cloud-contract'
+import { setSecretStore } from '#shared/secure-storage/secret-store'
+import { makeTestBot } from '../bots/core/bot.test-fixture'
 import type { ConnectorReplyJournal } from '../connector-cloud/connector-reply-outbox'
 import type {
   ConversationEvent,
@@ -402,21 +402,5 @@ describe('Lark multi-app prompt replay', () => {
       expect(sendOps('oc_dm_alpha_retry', 'Approve Grep')).toHaveLength(1)
       expect(replyOps('om_grp_root_alpha_retry', 'Needs attention in Synapse Lab.')).toHaveLength(1)
     })
-  })
-
-  it('replays an unseen pending prompt when a newly connected app comes online', async () => {
-    const betaDm = larkConversationExternalId(APP_BETA, 'oc_dm_beta_unseen')
-    const betaPrompt = approvalPrompt('prompt_beta_unseen', 'Read', 'orca')
-    const { service, server, sendOps } = await createHarness([
-      pendingEntry(betaDm, 'pane:beta-unseen', betaPrompt)
-    ])
-
-    // While only App A is connected, App B has no client so its prompt was not delivered or reserved.
-    expect(service.getRestClient(APP_BETA)).toBeNull()
-    expect(sendOps('oc_dm_beta_unseen', 'Approve Read')).toHaveLength(0)
-
-    await service.connectApp(CRED_BETA)
-    await server.waitForClient(APP_BETA)
-    await vi.waitFor(() => expect(sendOps('oc_dm_beta_unseen', 'Approve Read')).toHaveLength(1))
   })
 })

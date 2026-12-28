@@ -49,6 +49,7 @@ function formatUpdatedAt(
 
 export function SkillRow({
   skill,
+  index,
   selectionMode,
   selected,
   selectable,
@@ -68,6 +69,7 @@ export function SkillRow({
   onKeyDown
 }: {
   skill: DiscoveredSkill
+  index: number
   selectionMode: boolean
   selected: boolean
   selectable: boolean
@@ -80,14 +82,14 @@ export function SkillRow({
   /** Show only row-specific causes; page-wide restrictions belong above the list. */
   disabledReason: string | null
   focusable: boolean
-  onOpenDetail: () => void
-  onSelectionChange: (selected: boolean, range: boolean) => void
-  onShare: () => void
-  onDelete: () => void
-  onReveal: () => void
+  onOpenDetail: (skill: DiscoveredSkill) => void
+  onSelectionChange: (index: number, selected: boolean, range: boolean) => void
+  onShare: (skill: DiscoveredSkill) => void
+  onDelete: (skill: DiscoveredSkill) => void
+  onReveal: (skill: DiscoveredSkill) => Promise<void>
   /** Host the skill file lives on. */
   ownerHostId: ExecutionHostId
-  onFocus: () => void
+  onFocus: (skillId: string) => void
   onKeyDown: (event: React.KeyboardEvent<HTMLDivElement>) => void
 }): React.JSX.Element {
   const t = useTranslate()
@@ -109,7 +111,7 @@ export function SkillRow({
       key: 'details',
       label: t('auto.components.skills.SkillRow.viewDetails', 'View details'),
       icon: <Info />,
-      onSelect: onOpenDetail
+      onSelect: () => onOpenDetail(skill)
     },
     ...(isSynapseCloudUiEnabled('skillSharing')
       ? [
@@ -118,7 +120,7 @@ export function SkillRow({
             label: t('auto.components.skills.SkillCard.d25a1b8ae6', 'Share skill'),
             icon: <Share2 />,
             disabled: !shareable,
-            onSelect: onShare
+            onSelect: () => onShare(skill)
           }
         ]
       : []),
@@ -126,7 +128,7 @@ export function SkillRow({
       key: 'reveal',
       label: t('auto.components.skills.SkillsPage.dc4c3328ee', 'Reveal file'),
       icon: <FolderOpen />,
-      onSelect: onReveal
+      onSelect: () => void onReveal(skill)
     },
     {
       key: 'copy-path',
@@ -141,18 +143,18 @@ export function SkillRow({
       disabled: !deletable,
       destructive: true,
       ...(deleteDisabledReason ? { disabledReason: deleteDisabledReason } : {}),
-      onSelect: onDelete
+      onSelect: () => onDelete(skill)
     }
   ]
 
   const activate = (): void => {
     if (selectionMode) {
       if (!selectionBlocked) {
-        onSelectionChange(!selected, rangeRef.current)
+        onSelectionChange(index, !selected, rangeRef.current)
       }
       return
     }
-    onOpenDetail()
+    onOpenDetail(skill)
   }
 
   return (
@@ -164,7 +166,7 @@ export function SkillRow({
           aria-describedby={showReason ? reasonId : undefined}
           tabIndex={focusable ? 0 : -1}
           data-skill-row={skill.id}
-          onFocus={onFocus}
+          onFocus={() => onFocus(skill.id)}
           onPointerDownCapture={(event) => {
             rangeRef.current = event.shiftKey
           }}
@@ -195,7 +197,9 @@ export function SkillRow({
                 aria-label={t('auto.components.skills.SkillCard.01c5a16e01', 'Select {{value0}}', {
                   value0: skill.name
                 })}
-                onCheckedChange={(value) => onSelectionChange(value === true, rangeRef.current)}
+                onCheckedChange={(value) =>
+                  onSelectionChange(index, value === true, rangeRef.current)
+                }
               />
             </span>
           ) : null}

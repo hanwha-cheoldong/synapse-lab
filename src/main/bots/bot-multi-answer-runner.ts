@@ -3,7 +3,7 @@
 // `BotLookAroundStore.adoptReadOnlySessions`); picking one makes it an ordinary chat tab.
 import { randomUUID } from 'node:crypto'
 import { isBotAgent, type Bot } from '../../shared/bot-types'
-import { OWNER_ACTS_FOR } from '../../shared/bots/bot-acts-for'
+import { OWNER_ACTS_FOR } from '../../shared/bots/access/bot-acts-for'
 import {
   MULTI_ANSWER_ANSWER_LIMIT_MS,
   MULTI_ANSWER_MAX_AGENTS,
@@ -21,15 +21,15 @@ import type { OrcaRuntimeService } from '../runtime/orca-runtime'
 import { botAgentOf, MultiAnswerRefusal, title } from './bot-multi-answer-refusal'
 export { MultiAnswerRefusal } from './bot-multi-answer-refusal'
 import { readAnswerProgress } from './bot-multi-answer-progress'
-import { botOnAgent, closeReplacedBotChat } from './bot-chat-replacement'
-import { startBotSession } from './bot-chat-session'
+import { botOnAgent, closeReplacedBotChat } from './chats/bot-chat-replacement'
+import { startBotSession } from './chats/bot-chat-session'
 import { requireStructuredHost } from './hosts/bot-structured-host'
-import { botMessageBody } from './bot-run-message-body'
-import { showBotSessionTab } from './bot-session-tab-show'
-import { watchBotTurnEnds, type BotRunSend } from './bot-run-turn-watch'
-import { botTurns } from './bot-automation-sessions'
+import { botMessageBody } from './runs/bot-run-message-body'
+import { showBotSessionTab } from './chats/bot-session-tab-show'
+import { watchBotTurnEnds, type BotRunSend } from './runs/bot-run-turn-watch'
+import { botTurns } from './runs/bot-automation-sessions'
 import type { BotMultiAnswerStore } from './bot-multi-answer-store'
-import { hostOffersNewChatAgent } from '../runtime/rpc/methods/bots-agent-choices'
+import { hostOffersNewChatAgent } from '../runtime/rpc/methods/bots/roster/agent-choices'
 
 const POLL_MS = 800
 
@@ -300,7 +300,7 @@ export class BotMultiAnswerRunner {
     const host = await requireStructuredHost(this.runtime)
     // Stops the read-only agent process; sending again relaunches it with the chat's own permissions.
     await host.releaseIdleSession(answer.sessionId, true).catch(() => undefined)
-    await showBotSessionTab(this.runtime, bot, answer.sessionId, { activate: true })
+    await showBotSessionTab(this.runtime.parts.chats, bot, answer.sessionId, { activate: true })
     const picked = this.store.get(groupId)
     if (!picked) {
       throw new MultiAnswerRefusal('pick_refused')

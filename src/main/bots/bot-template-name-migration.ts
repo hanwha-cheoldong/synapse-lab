@@ -1,5 +1,5 @@
-import { resolveBotTemplateId } from '../../shared/bots/bot-templates'
-import type { BotController } from './bot-controller'
+import { resolveBotTemplateId } from '../../shared/bots/create/bot-templates'
+import type { BotController } from './core/bot-controller'
 
 const LEGACY_SYNAPSE_LAB_DEV_BOT_NAMES = new Map([
   ['Synapse Lab development', 'Electron development'],

@@ -6,7 +6,7 @@ import { createElement } from 'react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { act, create, type ReactTestRenderer } from 'react-test-renderer'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { BotItem } from '../../../src/shared/bots/bot-items'
+import type { BotItem } from '../../../src/shared/bots/items/bot-items'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../src/shared/execution-host/execution-host'
 import { countIo, expectIoAtScale } from '../../../src/shared/testing/operation-count.test-support'
 import { useActivityBotCount, useActivityBotItems } from '../activity/use-activity-bot-items'
@@ -16,7 +16,6 @@ import {
   rpcSuccess,
   type FakeRpcClient
 } from '../mobile-web-shell/test-support/bridge-host-test-fakes'
-import { retainHostEventRouter } from '../query/host-event-router'
 import type { HomeBotRow } from './bots/home-bot-row-views'
 import { useFeedAsks } from './use-feed-asks'
 
@@ -172,26 +171,6 @@ const EXPECTED_AT_SCALE: Record<
 > = {
   10: { unfetchedAsks: 14, unfetchedBots: 7, askingBots: 10, totalCount: 20 },
   100: { unfetchedAsks: 194, unfetchedBots: 97, askingBots: 100, totalCount: 200 }
-}
-
-const EXPECTED_CLEARED_AT_SCALE: Record<
-  number,
-  {
-    unfetchedAsks: number
-    unfetchedBots: number
-    askingBots: number
-    totalCount: number
-    clearedLast: string
-  }
-> = {
-  10: { unfetchedAsks: 5, unfetchedBots: 5, askingBots: 8, totalCount: 8, clearedLast: 'bot-9' },
-  100: {
-    unfetchedAsks: 95,
-    unfetchedBots: 95,
-    askingBots: 98,
-    totalCount: 98,
-    clearedLast: 'bot-99'
-  }
 }
 
 type HomeProbeState = {
