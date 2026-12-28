@@ -163,7 +163,7 @@ async function setUpWslHostForChat(distro: string): Promise<boolean> {
   const hint = (): string =>
     translate(
       'auto.components.sidebar.AddWslHostFormPanel.addingHint',
-      'Installing and starting the Orca server in the distro. The first time can take a minute.'
+      'Installing and starting the Synapse Lab server in the distro. The first time can take a minute.'
     )
   const adding = toast.loading(hint())
   const stopProgress = window.api.runtimeEnvironments?.wslHosts?.onAddProgress?.((progress) => {

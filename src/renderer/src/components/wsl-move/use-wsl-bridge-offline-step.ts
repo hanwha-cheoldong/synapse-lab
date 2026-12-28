@@ -73,7 +73,7 @@ function wslBridgeOfflineWhy(
     case 'checking':
       return t(
         'wslMove.offline.noLongerOpens',
-        'Orca no longer opens WSL projects from Windows. Your files stay where they are.'
+        'Synapse Lab no longer opens WSL projects from Windows. Your files stay where they are.'
       )
     case 'moving':
       return t(
