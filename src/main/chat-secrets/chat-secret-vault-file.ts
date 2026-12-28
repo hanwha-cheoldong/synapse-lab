@@ -4,7 +4,7 @@ import { mkdir, open, rm } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { renameFileWithWindowsRetryAsync } from '../../shared/file-write/windows-retry-file-operations'
 import { writeDurableSecureJsonFile } from '../../shared/secure-storage/secure-file-async-write'
-import { restrictWindowsFile } from '../../shared/secure-storage/secure-path-windows-acl'
+import { restrictWindowsDirectoryAsync } from '../../shared/secure-storage/secure-path-windows-acl'
 
 /** False when the file could not be restricted to this user; nothing was published then. */
 export function publishChatSecretFile(path: string, value: unknown): Promise<boolean> {
@@ -14,15 +14,15 @@ export function publishChatSecretFile(path: string, value: unknown): Promise<boo
 }
 
 async function publishOnWindows(path: string, contents: string): Promise<boolean> {
-  await mkdir(dirname(path), { recursive: true })
+  const dir = dirname(path)
+  await mkdir(dir, { recursive: true })
+  // Files created inside inherit the directory's rule, so none is ever readable by another user.
+  if (!(await restrictWindowsDirectoryAsync(dir))) {
+    return false
+  }
   const staged = `${path}.${process.pid}.${randomBytes(4).toString('hex')}.tmp`
   try {
-    await (await open(staged, 'wx')).close()
-    // Empty until restricted, so no other user can ever read the contents.
-    if (!(await restrictWindowsFile(staged))) {
-      return false
-    }
-    const handle = await open(staged, 'r+')
+    const handle = await open(staged, 'wx')
     try {
       await handle.writeFile(contents, 'utf8')
       await handle.sync()
