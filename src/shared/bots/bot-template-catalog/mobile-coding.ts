@@ -29,6 +29,8 @@ export const BOT_TEMPLATES_MOBILE_CODING: readonly BotTemplate[] = [
       'android-planner',
       'android-clean-architecture',
       'android-compose-patterns',
+      'android-compose-performance',
+      'android-material3',
       'kotlin-coroutines-flows',
       'kotlin-tdd-testing',
       'kotlin-code-review',

@@ -35086,6 +35086,8 @@
         "android-planner": "4단계 기획 프로세스, Search-First 재사용, Phase별 구현 계획, 테스트 전략 및 리스크 대응.",
         "android-clean-architecture": "클린 아키텍처 모듈 경계, 순수 Kotlin domain, UseCase, 저장소 계층, Mapper 및 Hilt DI.",
         "android-compose-patterns": "Android Jetpack Compose 상태 관리, Event Sink, Type-Safe 내비게이션, WindowInsets 및 TalkBack 접근성.",
+        "android-compose-performance": "버벅임·과도한 리컴포지션이 있을 때만 읽는 Jetpack Compose 성능 감사: 릴리스 빌드에서 측정, 진단, 수정, 검증.",
+        "android-material3": "요청 시에만 읽는 Material 3 Compose 토큰·컴포넌트·준수 감사 기준. 프로젝트 디자인 시스템이 우선합니다.",
         "kotlin-coroutines-flows": "관용적 Kotlin, 구조적 동시성, StateFlow/SharedFlow, Dispatcher 주입 및 취소 안전성.",
         "kotlin-tdd-testing": "JUnit/Kotest, MockK, Fake 저장소, runTest, Turbine Flow 테스트 및 Kover 커버리지 기반 TDD.",
         "kotlin-code-review": "아키텍처, 보안, 코루틴, Compose, Gradle을 다루는 심각도별 Kotlin/Android 코드 리뷰.",
@@ -35148,6 +35150,8 @@
       "androidPlanner": "안드로이드 플래너",
       "androidCleanArchitecture": "클린 아키텍처",
       "androidComposePatterns": "Android Jetpack Compose 패턴",
+      "androidComposePerformance": "Compose 성능 감사",
+      "androidMaterial3": "Material 3 디자인",
       "kotlinCoroutinesFlows": "코루틴 및 Flow",
       "kotlinTddTesting": "Kotlin TDD 테스트",
       "kotlinCodeReview": "Kotlin 코드 리뷰",
@@ -35551,7 +35555,9 @@
       "koreaSiClient": "한국 금융·공공기관 사업이나 SI/SM 계약 사업이면 고객사 소스·디자인 파일·화면 캡처를 열기 전에 `korea-si`를 불러와 처리 허용과 데이터 규칙을 따릅니다. 저장소를 읽거나 검색하라는 다른 규칙보다 먼저 확인하며, 여기의 다른 규칙보다 엄격하면 그쪽을 우선합니다.",
       "koreaSiPlanning": "한국 금융·공공기관 사업이나 SI/SM 계약 사업이면 고객사 문서·소스·디자인을 열기 전에 `korea-si-planning`을 불러와 처리 허용, 범위, 인계 규칙을 따릅니다. 여기의 다른 규칙보다 엄격하면 그쪽을 우선합니다.",
       "webDesignCraft": "웹사이트나 웹 앱 화면(네이티브 앱 화면은 제외)을 설계하거나 시각 검수할 때는 `sample-design` 다음에 `web-design-craft`(봇 홈의 skills/web-design-craft/SKILL.md)도 불러옵니다. 첫 화면, 움직임, 이미지, 문구, 최종 점검의 빈 곳만 채우며, 두 기준이 다르면 `sample-design`이 우선합니다.",
-      "productResearch": "`product-research`(봇 홈의 skills/product-research/SKILL.md)는 소유자가 심층 조사를 분명히 요청할 때만 사용하며, 그 요청은 제한된 하위 에이전트 사용을 허용합니다. 그 밖에는 시작하지 않습니다. 모르는 내용은 `TBD`로 두고 근거가 중요할 때 조사를 제안합니다."
+      "productResearch": "`product-research`(봇 홈의 skills/product-research/SKILL.md)는 소유자가 심층 조사를 분명히 요청할 때만 사용하며, 그 요청은 제한된 하위 에이전트 사용을 허용합니다. 그 밖에는 시작하지 않습니다. 모르는 내용은 `TBD`로 두고 근거가 중요할 때 조사를 제안합니다.",
+      "androidComposePerformance": "UI 버벅임, 프레임 드롭, 과도한 리컴포지션을 조사하거나 Compose 성능 감사를 할 때만 `android-compose-performance`를 불러옵니다(내 봇 홈의 skills/android-compose-performance/SKILL.md). 관련 없는 작업에 성능 감사를 추가하지 않습니다.",
+      "androidMaterial3": "Material 3 Compose 화면을 만들거나 MD3 준수를 감사할 때만 `android-material3`을 불러옵니다(내 봇 홈의 skills/android-material3/SKILL.md). 프로젝트에 자체 디자인 시스템이나 승인된 계약 토큰이 있으면 프로젝트 디자인 시스템이 우선합니다."
     },
     "discord": {
       "errors": {

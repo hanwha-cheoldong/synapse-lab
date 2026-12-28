@@ -2161,6 +2161,58 @@
         "src/main/bots/bot-tools-claude-saved-key-problems.test.ts",
         "src/shared/mcp-servers/mcp-saved-key-cli.test.ts"
       ]
+    },
+    {
+      "id": "C19",
+      "area": "C",
+      "title": "안드로이드 개발 봇 템플릿의 Compose 성능·Material 3 온디맨드 스킬과 테스트·데이터 계층 보강",
+      "issues": [396],
+      "prs": [],
+      "files": [
+        "src/main/bots/bot-template-skills/android-compose-performance.ts",
+        "src/main/bots/bot-template-skills/android-material3.ts",
+        "src/main/bots/bot-template-skills/android-skill-notices.ts",
+        "src/shared/bots/android-skill-load-rules.ts",
+        "src/main/bots/bot-template-android-files.ts",
+        "src/shared/bots/bot-template-catalog/mobile-coding.ts",
+        "resources/licenses/android-skills/README.md"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/mobile-coding.ts",
+          "text": "'android-compose-performance',\n      'android-material3'"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-android-files.ts",
+          "text": "ANDROID_COMPOSE_PERFORMANCE_RULE,\n  ANDROID_MATERIAL3_RULE"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/android-compose-patterns.ts",
+          "text": "Never bump"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/kotlin-tdd-testing.ts",
+          "text": "## Compose UI & Instrumented Testing"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/android-clean-architecture.ts",
+          "text": "## Data Layer, Offline-First & Networking"
+        },
+        {
+          "type": "contains",
+          "file": "resources/licenses/android-skills/README.md",
+          "text": "14385f2bf380"
+        }
+      ],
+      "tests": [
+        "src/main/bots/bot-template-soul-extras.test.ts",
+        "src/shared/bots/bot-template-text.test.ts"
+      ]
     }
   ]
 }

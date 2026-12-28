@@ -9699,7 +9699,9 @@
         "korea-si-planning": "Regras de planejamento para projetos SI/SM da Coreia: permissão sobre material do cliente, escopo do contrato e pedidos de mudança, rastreabilidade de requisitos, cronograma de auditoria e verificação do app, repasse aos bots de desenvolvimento.",
         "sample-design": "Base de design padrão com tokens exatos e um suplemento móvel, para projetar e revisar telas.",
         "web-design-craft": "Completa o sample-design em telas web: primeira tela por tipo de página, movimento, imagens, textos e verificação final.",
-        "product-research": "Pesquisa de mercado e concorrentes com fontes verificadas e poucos subagentes, apenas quando você pede uma pesquisa aprofundada."
+        "product-research": "Pesquisa de mercado e concorrentes com fontes verificadas e poucos subagentes, apenas quando você pede uma pesquisa aprofundada.",
+        "android-compose-performance": "Auditoria de desempenho do Jetpack Compose sob demanda para engasgos e recomposição excessiva: medir, diagnosticar, corrigir e verificar em builds de release.",
+        "android-material3": "Tokens, componentes e auditoria de conformidade do Material 3 para Compose sob demanda; o design system do projeto tem prioridade."
       },
       "serverLegacySystems": "sistemas legados",
       "serverMybatis": "padrões MyBatis e iBatis",
@@ -9708,7 +9710,9 @@
       "koreaSiPlanning": "Regras de planejamento SI da Coreia",
       "sampleDesign": "Base de design padrão",
       "webDesignCraft": "Complemento de design web",
-      "productResearch": "Pesquisa de produto"
+      "productResearch": "Pesquisa de produto",
+      "androidComposePerformance": "Auditoria de desempenho Compose",
+      "androidMaterial3": "Design Material 3"
     },
     "host": {
       "errors": {

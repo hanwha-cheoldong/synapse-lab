@@ -9503,7 +9503,9 @@
         "korea-si-planning": "Planungsregeln für koreanische SI/SM-Projekte: Freigabe von Kundenmaterial, Vertragsumfang und Änderungsanträge, Anforderungsverfolgung, Termine für Audit und App-Prüfung, Übergabe an Entwicklungs-Bots.",
         "sample-design": "Standard-Designbasis mit genauen Token-Werten und Mobil-Ergänzung zum Entwerfen und Prüfen von Bildschirmen.",
         "web-design-craft": "Ergänzt sample-design für Web-Oberflächen: erster Bildschirm je Seitentyp, Bewegung, Bilder, Texte und Abschlussprüfung.",
-        "product-research": "Quellengeprüfte Markt- und Wettbewerbsrecherche mit wenigen Subagenten, nur wenn du eine gründliche Recherche anforderst."
+        "product-research": "Quellengeprüfte Markt- und Wettbewerbsrecherche mit wenigen Subagenten, nur wenn du eine gründliche Recherche anforderst.",
+        "android-compose-performance": "Jetpack-Compose-Leistungsaudit bei Bedarf gegen Ruckeln und übermäßige Rekomposition: in Release-Builds messen, diagnostizieren, beheben, verifizieren.",
+        "android-material3": "Material-3-Tokens, -Komponenten und Konformitätsprüfung für Compose bei Bedarf; das Designsystem des Projekts hat Vorrang."
       },
       "serverLegacySystems": "Altsysteme",
       "serverMybatis": "MyBatis- und iBatis-Muster",
@@ -9512,7 +9514,9 @@
       "koreaSiPlanning": "Koreanische SI-Planungsregeln",
       "sampleDesign": "Standard-Designbasis",
       "webDesignCraft": "Webdesign-Ergänzung",
-      "productResearch": "Produktrecherche"
+      "productResearch": "Produktrecherche",
+      "androidComposePerformance": "Compose-Leistungsaudit",
+      "androidMaterial3": "Material-3-Design"
     },
     "host": {
       "errors": {

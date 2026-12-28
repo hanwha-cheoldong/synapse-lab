@@ -39,6 +39,10 @@ export const BOT_TEMPLATE_SKILL_LINES: Record<BotTemplateSkill, string> = {
     'Clean Architecture module boundaries, pure-Kotlin domain, UseCases, Repositories, Mappers, and Hilt DI.',
   'android-compose-patterns':
     'Android Jetpack Compose state management, Event Sink, Type-Safe Navigation, WindowInsets, and TalkBack a11y.',
+  'android-compose-performance':
+    'On-demand Jetpack Compose performance audit for jank and excessive recomposition: Measure, Diagnose, Fix, Verify on release builds.',
+  'android-material3':
+    'On-demand Material 3 Compose tokens, components, and compliance audit; the project design system takes precedence.',
   'kotlin-coroutines-flows':
     'Idiomatic Kotlin, structured concurrency, StateFlow/SharedFlow, dispatcher injection, and cancellation safety.',
   'kotlin-tdd-testing':

@@ -8706,7 +8706,9 @@
         "korea-si-planning": "韓國 SI/SM 專案規劃標準：客戶資料處理許可、合約範圍與變更請求、需求追蹤、監理與應用程式驗證時程、交接給開發機器人。",
         "sample-design": "用於設計與審查畫面的預設設計基準：精確的設計權杖值和行動版補充文件。",
         "web-design-craft": "補充 sample-design 未涵蓋的網頁畫面規則：依頁面類型設計首屏、動效、圖像、文案與交付前檢查。",
-        "product-research": "僅在您要求深度研究時執行的市場與競品研究：使用數量受限的子代理並查證來源。"
+        "product-research": "僅在您要求深度研究時執行的市場與競品研究：使用數量受限的子代理並查證來源。",
+        "android-compose-performance": "僅在出現卡頓或過度重組時載入的 Jetpack Compose 效能稽核：在發行版本上量測、診斷、修正、驗證。",
+        "android-material3": "視需要載入的 Material 3 Compose 權杖、元件與合規稽核；以專案的設計系統為優先。"
       },
       "serverLegacySystems": "舊版系統",
       "serverMybatis": "MyBatis 與 iBatis 模式",
@@ -8715,7 +8717,9 @@
       "koreaSiPlanning": "韓國 SI 規劃標準",
       "sampleDesign": "基礎設計基準",
       "webDesignCraft": "網頁畫面設計補充",
-      "productResearch": "產品深度研究"
+      "productResearch": "產品深度研究",
+      "androidComposePerformance": "Compose 效能稽核",
+      "androidMaterial3": "Material 3 設計"
     },
     "waits": {
       "cancel": "取消",

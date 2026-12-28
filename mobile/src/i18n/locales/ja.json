@@ -9494,7 +9494,9 @@
         "korea-si-planning": "韓国SI/SM案件の企画基準: 顧客資料の処理許可、契約範囲と変更要求、要件追跡、監理とアプリ検証の日程、開発ボットへの引き継ぎ。",
         "sample-design": "画面の設計とレビューに使う基本デザイン基準：正確なトークン値とモバイル補足資料。",
         "web-design-craft": "sample-design が扱わないWeb画面の基準：ページ種別ごとのファーストビュー、モーション、画像、文言、仕上げ前の確認。",
-        "product-research": "詳細な調査を依頼したときだけ実行する市場・競合調査：限られたサブ Agentと出典確認。"
+        "product-research": "詳細な調査を依頼したときだけ実行する市場・競合調査：限られたサブ Agentと出典確認。",
+        "android-compose-performance": "カクつきや過剰な再コンポーズがあるときだけ読み込む Jetpack Compose のパフォーマンス監査: リリースビルドで計測、診断、修正、検証。",
+        "android-material3": "必要なときだけ読み込む Material 3 Compose のトークン、コンポーネント、準拠監査。プロジェクトのデザインシステムが優先されます。"
       },
       "serverLegacySystems": "レガシーシステム",
       "serverMybatis": "MyBatis・iBatis パターン",
@@ -9503,7 +9505,9 @@
       "koreaSiPlanning": "韓国SI企画基準",
       "sampleDesign": "基本デザイン基準",
       "webDesignCraft": "Web画面デザイン補完",
-      "productResearch": "製品の詳細調査"
+      "productResearch": "製品の詳細調査",
+      "androidComposePerformance": "Compose パフォーマンス監査",
+      "androidMaterial3": "Material 3 デザイン"
     },
     "host": {
       "errors": {

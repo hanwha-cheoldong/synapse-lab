@@ -1,4 +1,5 @@
 import { ECC_LICENSE_FILES } from './ecc-license'
+import { androidSkillNotices } from './android-skill-notices'
 
 export const SKILL = `---
 name: kotlin-tdd-testing
@@ -42,6 +43,15 @@ fun \`loading state emitted then data\`() = runTest {
 ## What to Cover
 - Happy path, empty states, null/invalid inputs, network/IO failures, coroutine cancellation, and boundary conditions.
 - Avoid brittle UI-only assertions or mock-call choreography; test real behavior and state transitions.
+
+## Compose UI & Instrumented Testing
+
+- **Rule selection:** Use \`createComposeRule()\` for stateless/screen composables and \`createAndroidComposeRule<ComponentActivity>()\` when Activity/resource access is needed. Keep one Compose test rule per test class.
+- **Semantics-first finders:** Prefer \`onNodeWithText\`, \`onNodeWithContentDescription\`, and role/state matchers over \`testTag\` so tests also verify accessibility; reserve \`testTag\` for cases with no user-visible semantics. Use \`onRoot().printToLog(...)\` when debugging the semantics tree.
+- **Hilt in instrumented tests:** Annotate with \`@HiltAndroidTest\`, declare \`HiltAndroidRule(this)\` with \`@get:Rule(order = 0)\` before the Compose rule (\`order = 1\`), and call \`hiltRule.inject()\` in \`@Before\`.
+- **Determinism & animations:** Avoid \`Thread.sleep\`; rely on \`waitForIdle()\`, \`waitUntil\`, or \`composeTestRule.mainClock\` (\`autoAdvance = false\` + \`advanceTimeBy(...)\`) to test animations and timers deterministically.
+- **State restoration & lists:** Verify \`rememberSaveable\` behavior with \`StateRestorationTester\`, and scroll \`LazyColumn\`/\`LazyRow\` via \`performScrollToNode(...)\` rather than assuming off-screen nodes exist.
+- **Host vs. device & CI:** Run fast Compose UI / Robolectric tests on JVM where configured; use Gradle Managed Devices (GMD) or \`connectedDebugAndroidTest\` for real-device/emulator behavior, database (\`Room.inMemoryDatabaseBuilder\`), and screenshot regression tests.
 `
 
-export const SKILL_FILES = ECC_LICENSE_FILES
+export const SKILL_FILES = { ...ECC_LICENSE_FILES, ...androidSkillNotices('kotlin-tdd-testing') }

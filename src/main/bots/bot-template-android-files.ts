@@ -1,5 +1,9 @@
 // Root home files seeded for the android-dev template:
 // SOUL.md guardrails, MEMORY.md index (list lines only so tidy-up can parse it), and AUTOMATIONS.md.
+import {
+  ANDROID_COMPOSE_PERFORMANCE_RULE,
+  ANDROID_MATERIAL3_RULE
+} from '../../shared/bots/android-skill-load-rules'
 import { KOREA_SI_CLIENT_RULE } from '../../shared/bots/korea-si-rules'
 import {
   DEV_SCREENSHOT_RULE,
@@ -12,6 +16,8 @@ export const ANDROID_DEV_DO_RULES: readonly string[] = [
   KOREA_SI_CLIENT_RULE,
   '- Plan every non-trivial feature or refactor with `android-planner` (Requirements -> Search-First & Architecture Review -> Phased Steps -> Testing Strategy & Risks) before editing code.',
   '- Follow `android-clean-architecture` (`domain` pure Kotlin), `android-compose-patterns`, `kotlin-coroutines-flows`, and `kotlin-tdd-testing` (tests before code, Turbine/MockK, 80%+ domain coverage).',
+  ANDROID_COMPOSE_PERFORMANCE_RULE,
+  ANDROID_MATERIAL3_RULE,
   '- Before reporting done or opening a PR, run the 6-phase `android-verification-loop` (`assembleDebug`, `lintDebug`, `ktlintCheck`/`detekt`, `testDebugUnitTest`, security scan, `adb` acceptance) and `kotlin-code-review`.',
   '- Before changing WebView bridge specs, encryption, or `AndroidManifest.xml` permissions, verify backward compatibility and `android-security-webview` + `gradle-build-resolver` R8 keep rules.',
   '- Only when asked about Google Play release readiness, versioning/signing checks, test track or staged rollout plans, release notes, crash/ANR triage, or release halt/patch recovery, load `android-release-ops`; do not add release checks to unrelated tasks.',

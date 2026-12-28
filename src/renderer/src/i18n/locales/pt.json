@@ -35266,7 +35266,9 @@
         "korea-si-planning": "Regras de planejamento para projetos SI/SM da Coreia: permissão sobre material do cliente, escopo do contrato e pedidos de mudança, rastreabilidade de requisitos, cronograma de auditoria e verificação do app, repasse aos bots de desenvolvimento.",
         "sample-design": "Base de design padrão com tokens exatos e um suplemento móvel, para projetar e revisar telas.",
         "web-design-craft": "Completa o sample-design em telas web: primeira tela por tipo de página, movimento, imagens, textos e verificação final.",
-        "product-research": "Pesquisa de mercado e concorrentes com fontes verificadas e poucos subagentes, apenas quando você pede uma pesquisa aprofundada."
+        "product-research": "Pesquisa de mercado e concorrentes com fontes verificadas e poucos subagentes, apenas quando você pede uma pesquisa aprofundada.",
+        "android-compose-performance": "Auditoria de desempenho do Jetpack Compose sob demanda para engasgos e recomposição excessiva: medir, diagnosticar, corrigir e verificar em builds de release.",
+        "android-material3": "Tokens, componentes e auditoria de conformidade do Material 3 para Compose sob demanda; o design system do projeto tem prioridade."
       },
       "nameWithFolder": "{{name}} ({{folder}})",
       "prReviewChecklist": "Checklist de revisão de pull request",
@@ -35283,7 +35285,9 @@
       "koreaSiPlanning": "Regras de planejamento SI da Coreia",
       "sampleDesign": "Base de design padrão",
       "webDesignCraft": "Complemento de design web",
-      "productResearch": "Pesquisa de produto"
+      "productResearch": "Pesquisa de produto",
+      "androidComposePerformance": "Auditoria de desempenho Compose",
+      "androidMaterial3": "Design Material 3"
     },
     "teamShare": {
       "shareWithTeammates": "Compartilhar com colegas…",
@@ -35922,7 +35926,9 @@
       "koreaSiClient": "Se o cliente for uma instituição financeira ou pública da Coreia, ou o trabalho for um projeto SI/SM contratado, carregue `korea-si` antes de abrir código-fonte, arquivos de design ou capturas de tela do cliente e siga as regras de permissão e dados. Isso vem antes de qualquer outra regra que mande ler ou pesquisar o repositório e prevalece quando for mais rigorosa.",
       "koreaSiPlanning": "Se o cliente for uma instituição financeira ou pública da Coreia, ou o trabalho for um projeto SI/SM contratado, carregue `korea-si-planning` antes de abrir documentos, código-fonte ou designs do cliente e siga as regras de permissão, escopo e repasse; elas prevalecem quando forem mais rigorosas.",
       "webDesignCraft": "Ao desenhar ou revisar visualmente uma tela de site ou aplicativo web (não de app nativo), carregue também `web-design-craft` (skills/web-design-craft/SKILL.md na minha pasta de bot) depois de `sample-design`. Ele só preenche lacunas em primeira tela, movimento, imagens, textos e verificação final; quando divergirem, `sample-design` prevalece.",
-      "productResearch": "Use `product-research` (skills/product-research/SKILL.md na minha pasta de bot) somente quando meu dono pedir explicitamente uma pesquisa aprofundada; esse pedido permite os subagentes limitados. Caso contrário, nunca a inicie: mantenha o desconhecido como `TBD` e ofereça a pesquisa quando a evidência importar."
+      "productResearch": "Use `product-research` (skills/product-research/SKILL.md na minha pasta de bot) somente quando meu dono pedir explicitamente uma pesquisa aprofundada; esse pedido permite os subagentes limitados. Caso contrário, nunca a inicie: mantenha o desconhecido como `TBD` e ofereça a pesquisa quando a evidência importar.",
+      "androidComposePerformance": "Somente ao investigar engasgos na interface, quadros perdidos, recomposição excessiva ou ao auditar o desempenho do Compose, carregue `android-compose-performance` (skills/android-compose-performance/SKILL.md na pasta do bot); não adicione auditorias de desempenho a tarefas não relacionadas.",
+      "androidMaterial3": "Somente ao criar telas Compose com Material 3 ou auditar a conformidade com o MD3, carregue `android-material3` (skills/android-material3/SKILL.md na pasta do bot); se o projeto tiver design system próprio ou tokens de contrato aprovados, o design system do projeto prevalece."
     }
   },
   "speechModelUpdate": {

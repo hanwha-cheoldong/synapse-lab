@@ -35016,7 +35016,9 @@
         "korea-si-planning": "韓國 SI/SM 專案規劃標準：客戶資料處理許可、合約範圍與變更請求、需求追蹤、監理與應用程式驗證時程、交接給開發機器人。",
         "sample-design": "用於設計與審查畫面的預設設計基準：精確的設計權杖值和行動版補充文件。",
         "web-design-craft": "補充 sample-design 未涵蓋的網頁畫面規則：依頁面類型設計首屏、動效、圖像、文案與交付前檢查。",
-        "product-research": "僅在您要求深度研究時執行的市場與競品研究：使用數量受限的子代理並查證來源。"
+        "product-research": "僅在您要求深度研究時執行的市場與競品研究：使用數量受限的子代理並查證來源。",
+        "android-compose-performance": "僅在出現卡頓或過度重組時載入的 Jetpack Compose 效能稽核：在發行版本上量測、診斷、修正、驗證。",
+        "android-material3": "視需要載入的 Material 3 Compose 權杖、元件與合規稽核；以專案的設計系統為優先。"
       },
       "serverLegacySystems": "舊版系統",
       "serverMybatis": "MyBatis 與 iBatis 模式",
@@ -35025,7 +35027,9 @@
       "koreaSiPlanning": "韓國 SI 規劃標準",
       "sampleDesign": "基礎設計基準",
       "webDesignCraft": "網頁畫面設計補充",
-      "productResearch": "產品深度研究"
+      "productResearch": "產品深度研究",
+      "androidComposePerformance": "Compose 效能稽核",
+      "androidMaterial3": "Material 3 設計"
     },
     "connectorBrowser": {
       "openIn": "開啟方式…",
@@ -35458,7 +35462,9 @@
       "koreaSiClient": "當客戶是韓國金融機構或公共機構，或工作是承攬的 SI/SM 專案時，在開啟任何客戶原始碼、設計檔或螢幕截圖之前載入 `korea-si`，並遵守其許可與資料規則。此檢查先於任何要求讀取或搜尋儲存庫的其他規則；當它比這裡的其他規則更嚴格時，以它為準。",
       "koreaSiPlanning": "當客戶是韓國金融機構或公共機構，或工作是承攬的 SI/SM 專案時，在開啟任何客戶文件、原始碼或設計之前載入 `korea-si-planning`，並遵守其許可、範圍與交接規則；當它比這裡的其他規則更嚴格時，以它為準。",
       "webDesignCraft": "設計或視覺審查網站或 Web 應用程式畫面（不含原生應用程式畫面）時，在 `sample-design` 之後一併載入 `web-design-craft`（機器人主目錄中的 skills/web-design-craft/SKILL.md）。它只填補首屏、動效、圖像、文案與最終檢查的空缺；兩者不同時以 `sample-design` 為準。",
-      "productResearch": "僅當擁有者明確要求深度研究時使用 `product-research`（機器人主目錄中的 skills/product-research/SKILL.md）；該要求即允許使用數量受限的子代理。否則絕不啟動：未知事項保留為 `TBD`，並在證據重要時提議研究。"
+      "productResearch": "僅當擁有者明確要求深度研究時使用 `product-research`（機器人主目錄中的 skills/product-research/SKILL.md）；該要求即允許使用數量受限的子代理。否則絕不啟動：未知事項保留為 `TBD`，並在證據重要時提議研究。",
+      "androidComposePerformance": "僅在調查介面卡頓、掉幀、過度重組或進行 Compose 效能稽核時載入 `android-compose-performance`（機器人主目錄中的 skills/android-compose-performance/SKILL.md）；不要在無關的工作中加入效能稽核。",
+      "androidMaterial3": "僅在建立 Material 3 Compose 畫面或稽核 MD3 合規性時載入 `android-material3`（機器人主目錄中的 skills/android-material3/SKILL.md）；若專案有自己的設計系統或已核准的約定權杖，以專案的設計系統為準。"
     }
   },
   "plugins": {
