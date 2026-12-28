@@ -35143,7 +35143,8 @@
         "korea-si-planning": "한국 SI/SM 사업 기획 기준: 고객사 자료 처리 허용 확인, 계약 범위와 변경 요청, 요구사항 추적, 감리·앱 검증 일정, 개발 봇 인계.",
         "sample-design": "화면을 설계·검수할 때 쓰는 기본 디자인 기준: 정확한 토큰 값과 모바일 보완 문서.",
         "web-design-craft": "sample-design이 다루지 않는 웹 화면 기준: 페이지 종류별 첫 화면, 움직임, 이미지, 문구, 완성 전 점검.",
-        "product-research": "심층 조사를 요청할 때만 실행하는 시장·경쟁 제품 조사: 제한된 하위 에이전트와 출처 확인."
+        "product-research": "심층 조사를 요청할 때만 실행하는 시장·경쟁 제품 조사: 제한된 하위 에이전트와 출처 확인.",
+        "generate-icons": "프로젝트 디자인 시스템에 맞는 SVG 아이콘 세트를 직접 그리고 샘플 승인을 먼저 받습니다. 자동 검사에는 Python 3.8 이상이 필요합니다."
       },
       "androidPlanner": "안드로이드 플래너",
       "androidCleanArchitecture": "클린 아키텍처",
@@ -35205,7 +35206,8 @@
       "koreaSiPlanning": "한국 SI 기획 기준",
       "sampleDesign": "기본 디자인 기준",
       "webDesignCraft": "웹 화면 디자인 보완",
-      "productResearch": "제품 심층 조사"
+      "productResearch": "제품 심층 조사",
+      "generateIcons": "아이콘 제작"
     },
     "google": {
       "turnOn": {
@@ -35551,7 +35553,8 @@
       "koreaSiClient": "한국 금융·공공기관 사업이나 SI/SM 계약 사업이면 고객사 소스·디자인 파일·화면 캡처를 열기 전에 `korea-si`를 불러와 처리 허용과 데이터 규칙을 따릅니다. 저장소를 읽거나 검색하라는 다른 규칙보다 먼저 확인하며, 여기의 다른 규칙보다 엄격하면 그쪽을 우선합니다.",
       "koreaSiPlanning": "한국 금융·공공기관 사업이나 SI/SM 계약 사업이면 고객사 문서·소스·디자인을 열기 전에 `korea-si-planning`을 불러와 처리 허용, 범위, 인계 규칙을 따릅니다. 여기의 다른 규칙보다 엄격하면 그쪽을 우선합니다.",
       "webDesignCraft": "웹사이트나 웹 앱 화면(네이티브 앱 화면은 제외)을 설계하거나 시각 검수할 때는 `sample-design` 다음에 `web-design-craft`(봇 홈의 skills/web-design-craft/SKILL.md)도 불러옵니다. 첫 화면, 움직임, 이미지, 문구, 최종 점검의 빈 곳만 채우며, 두 기준이 다르면 `sample-design`이 우선합니다.",
-      "productResearch": "`product-research`(봇 홈의 skills/product-research/SKILL.md)는 소유자가 심층 조사를 분명히 요청할 때만 사용하며, 그 요청은 제한된 하위 에이전트 사용을 허용합니다. 그 밖에는 시작하지 않습니다. 모르는 내용은 `TBD`로 두고 근거가 중요할 때 조사를 제안합니다."
+      "productResearch": "`product-research`(봇 홈의 skills/product-research/SKILL.md)는 소유자가 심층 조사를 분명히 요청할 때만 사용하며, 그 요청은 제한된 하위 에이전트 사용을 허용합니다. 그 밖에는 시작하지 않습니다. 모르는 내용은 `TBD`로 두고 근거가 중요할 때 조사를 제안합니다.",
+      "generateIcons": "아이콘 제작이나 교체를 요청받았을 때만 `generate-icons`(봇 홈의 skills/generate-icons/SKILL.md)를 불러와 \"Rules for this bot\" 절을 먼저 따릅니다. 일반 화면 설계와 검수에서는 불러오지 않습니다."
     },
     "discord": {
       "errors": {

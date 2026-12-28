@@ -9698,7 +9698,8 @@
         "korea-si-planning": "Règles de cadrage des projets SI/SM coréens : autorisation sur les documents du client, périmètre contractuel et demandes de changement, traçabilité des exigences, calendrier d’audit et de vérification d’app, passation aux bots de développement.",
         "sample-design": "Base de design par défaut avec des tokens précis et un supplément mobile, pour concevoir et relire des écrans.",
         "web-design-craft": "Complète sample-design pour les écrans web : premier écran selon le type de page, animation, images, textes et vérification finale.",
-        "product-research": "Étude du marché et des concurrents aux sources vérifiées avec peu de sous-agents, seulement si vous demandez une recherche approfondie."
+        "product-research": "Étude du marché et des concurrents aux sources vérifiées avec peu de sous-agents, seulement si vous demandez une recherche approfondie.",
+        "generate-icons": "Dessine un jeu d’icônes SVG originales conforme au design system du projet, avec un échantillon à approuver d’abord. Les contrôles nécessitent Python 3.8+."
       },
       "serverLegacySystems": "systèmes existants",
       "serverMybatis": "modèles MyBatis et iBatis",
@@ -9707,7 +9708,8 @@
       "koreaSiPlanning": "Règles SI coréennes de cadrage",
       "sampleDesign": "Base de design par défaut",
       "webDesignCraft": "Complément de design web",
-      "productResearch": "Recherche produit"
+      "productResearch": "Recherche produit",
+      "generateIcons": "Création d’icônes"
     },
     "host": {
       "errors": {

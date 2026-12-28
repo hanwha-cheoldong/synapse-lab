@@ -8597,7 +8597,8 @@
         "korea-si-planning": "韩国 SI/SM 项目规划标准：客户资料处理许可、合同范围与变更请求、需求追踪、监理与应用验证日程、向开发机器人交接。",
         "sample-design": "用于设计和评审界面的默认设计基准：精确的设计令牌值和移动端补充文档。",
         "web-design-craft": "补充 sample-design 未涵盖的网页界面规则：按页面类型设计首屏、动效、图像、文案和交付前检查。",
-        "product-research": "仅在您要求深度调研时执行的市场与竞品调研：使用数量受限的子代理并核实来源。"
+        "product-research": "仅在您要求深度调研时执行的市场与竞品调研：使用数量受限的子代理并核实来源。",
+        "generate-icons": "绘制与项目设计系统一致的原创 SVG 图标集，先提交样例供审批。自动检查需要 Python 3.8 或更高版本。"
       },
       "serverLegacySystems": "遗留系统",
       "serverMybatis": "MyBatis 和 iBatis 模式",
@@ -8606,7 +8607,8 @@
       "koreaSiPlanning": "韩国 SI 规划标准",
       "sampleDesign": "基础设计基准",
       "webDesignCraft": "网页界面设计补充",
-      "productResearch": "产品深度调研"
+      "productResearch": "产品深度调研",
+      "generateIcons": "图标制作"
     },
     "waits": {
       "cancel": "取消",

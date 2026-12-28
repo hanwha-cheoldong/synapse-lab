@@ -1364,7 +1364,7 @@
         {
           "type": "contains",
           "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
-          "text": "skills: ['design-harness', 'sample-design', 'web-design-craft', 'korea-si']"
+          "text": "skills: ['design-harness', 'sample-design', 'web-design-craft', 'generate-icons', 'korea-si']"
         },
         {
           "type": "contains",
@@ -1761,6 +1761,46 @@
         "src/renderer/src/components/settings/bots/bot-soul-preview-known-lines.test.ts",
         "src/shared/bots/bot-template-text.test.ts"
       ]
+    },
+    {
+      "id": "C19",
+      "area": "C",
+      "title": "디자인 봇 generate-icons 스킬과 Python 확인 규칙",
+      "issues": [389],
+      "prs": [],
+      "files": [
+        "src/main/bots/bot-template-skills/generate-icons.ts",
+        "src/main/bots/bot-template-skills/generate-icons-files.json",
+        "resources/licenses/generate-icons/LICENSE-MIT"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
+          "text": "'generate-icons'"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/generate-icons-files.json",
+          "text": "### Python check, before running any script"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/generate-icons-files.json",
+          "text": "Copyright (c) 2026 Sergio Banhos"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/design-reference-rule.ts",
+          "text": "load `generate-icons`"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-soul-extras.ts",
+          "text": "GENERATE_ICONS_RULE"
+        }
+      ],
+      "tests": ["src/main/bots/bot-template-skills/generate-icons.test.ts"]
     },
     {
       "id": "A17",
