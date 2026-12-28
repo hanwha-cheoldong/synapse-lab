@@ -37264,5 +37264,58 @@
   },
   "links": {
     "openRequestFailed": "Synapse Lab에서 열지 못했습니다. 다시 시도하세요."
+  },
+  "wiki": {
+    "home": {
+      "title": "위키",
+      "setting": {
+        "title": "위키 버튼 표시",
+        "description": "왼쪽 사이드바나 앱 레일에 위키 버튼을 표시합니다.",
+        "keyword": "위키"
+      },
+      "document": {
+        "image": "이미지: {{name}}",
+        "brokenLink": "이 링크는 위키 문서로 연결되지 않습니다.",
+        "label": "문서 미리보기",
+        "pick": "읽을 문서를 선택하세요.",
+        "sharedBadge": "외부 AI 포함",
+        "tooLarge": "2MB를 넘는 문서라 여기에 표시하지 않습니다.",
+        "notFound": "이 문서를 더 이상 찾을 수 없습니다.",
+        "unreadable": "이 문서를 읽을 수 없습니다."
+      },
+      "info": {
+        "source": "출처",
+        "date": "날짜",
+        "tags": "태그",
+        "type": "종류",
+        "author": "작성자",
+        "title": "문서 정보",
+        "externalAi": "외부 AI",
+        "included": "포함",
+        "excluded": "포함 안 함",
+        "unreadableFrontMatter": "머리말을 읽을 수 없습니다."
+      },
+      "navigator": {
+        "label": "위키 문서",
+        "folders": "폴더",
+        "recent": "최근"
+      },
+      "settings": "위키 설정",
+      "folder": "위키 폴더: {{path}}",
+      "close": "위키 닫기",
+      "botAccess": "파일 권한이 있는 코봇은 위키 폴더를 직접 열 수 있습니다.",
+      "failed": "위키를 읽지 못했습니다.",
+      "failedDetail": "위키를 다시 열면 다시 시도합니다.",
+      "empty": "아직 문서가 없습니다",
+      "emptyDetail": "이 폴더에 .md 또는 .txt 파일을 넣으면 여기에 나타납니다.",
+      "truncated": "폴더가 너무 커서 전부 표시하지 못합니다. 목록이 일부입니다.",
+      "chooseAgain": "위키 설정에서 다시 고르기",
+      "unset": "아직 연결한 위키 폴더가 없습니다",
+      "unsetDetail": "이 컴퓨터의 폴더를 골라 위키를 시작하세요.",
+      "unreadableSettings": "저장된 위키 설정을 읽을 수 없습니다",
+      "unreadableSettingsDetail": "위키 설정에서 초기화하세요.",
+      "missing": "위키 폴더를 찾을 수 없습니다",
+      "unavailable": "위키 폴더를 열 수 없습니다"
+    }
   }
 }

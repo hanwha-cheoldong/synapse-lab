@@ -125,6 +125,8 @@ const CROSS_VERSION_WIRE_PREFIXES = [
   'src/main/ssh/legacy-relay/',
   'config/scripts/stable-release-tags',
   'config/scripts/release/versioning/stable-release-tags',
+  // The harness rewrites release imports with this resolver.
+  'config/scripts/workspace/source-exports/',
   // The daemon protocol crossing gate runs in this job.
   'config/scripts/daemon-protocol-facts',
   'config/scripts/daemon-protocol/schema-facts/daemon-protocol-facts',

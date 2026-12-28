@@ -26,7 +26,7 @@ function statusOfError(error: unknown): WikiFolderStatus {
 }
 
 /** 'ready' only while the saved path is still the same real folder and can be read. */
-async function folderStatus(rootPath: string): Promise<WikiFolderStatus> {
+export async function readWikiFolderStatus(rootPath: string): Promise<WikiFolderStatus> {
   try {
     if ((await realpath(rootPath)) !== rootPath) {
       return 'moved'
@@ -66,7 +66,7 @@ export async function readWikiSettingsView(store: WikiSettingsStore): Promise<Wi
   const { rootPath, folders, files } = settings
   view.rootPath = rootPath
   view.selection = { folders, files }
-  view.status = rootPath ? await folderStatus(rootPath) : 'unset'
+  view.status = rootPath ? await readWikiFolderStatus(rootPath) : 'unset'
   if (!rootPath || view.status !== 'ready') {
     return view
   }
@@ -102,7 +102,7 @@ export async function readStoredWikiDocumentForSending(
   path: string
 ): Promise<{ path: string; content: string } | null> {
   const settings = await store.read()
-  if (!settings?.rootPath || (await folderStatus(settings.rootPath)) !== 'ready') {
+  if (!settings?.rootPath || (await readWikiFolderStatus(settings.rootPath)) !== 'ready') {
     return null
   }
   return readWikiDocumentForSending(settings.rootPath, path, settings)

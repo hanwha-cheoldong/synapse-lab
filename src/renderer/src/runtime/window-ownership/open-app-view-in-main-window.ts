@@ -49,6 +49,9 @@ function applyMainWindowViewRequest(
     case 'plugins':
       store.openPluginsPage()
       return
+    case 'wiki':
+      store.openWikiPage()
+      return
     case 'activity':
       store.openActivityPage()
       return
