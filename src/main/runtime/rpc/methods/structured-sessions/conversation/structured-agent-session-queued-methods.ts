@@ -25,6 +25,7 @@ import {
   QueuedMessageEditHoldParams
 } from '../../../../../../shared/rpc-contract/structured-agent-session/structured-agent-session-queued-edit-params'
 import { typedByOf } from '../../../callers/rpc-caller-typed-by'
+import { getChatSecretService } from '../../../../../chat-secrets/chat-secret-registry'
 import { readsQueuedImageCards } from '../attachments/structured-agent-session-queued-image-capability'
 
 export const STRUCTURED_AGENT_SESSION_QUEUED_METHODS = [
@@ -87,8 +88,17 @@ export const STRUCTURED_AGENT_SESSION_QUEUED_METHODS = [
     permission: 'workspace',
     share: SHARE_BY_ENVELOPE_SESSION,
     params: QueuedMessageActionParams,
-    handler: async (params, ctx) =>
-      requireSessionHost(ctx, params.envelope.sessionId).queuedMessageDelete(callerFor(ctx), params)
+    handler: async (params, ctx) => {
+      const { sessionId } = params.envelope
+      const result = await requireSessionHost(ctx, sessionId).queuedMessageDelete(
+        callerFor(ctx),
+        params
+      )
+      if (result.ok && result.value.deleted) {
+        await getChatSecretService()?.cancelMessage(sessionId, params.messageId)
+      }
+      return result
+    }
   }),
   defineMethod({
     name: 'agentSession.queuedMessageMove',

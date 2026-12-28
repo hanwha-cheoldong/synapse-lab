@@ -7,6 +7,7 @@ import {
   RUNTIME_SOURCE_INCARNATION_ENV,
   RUNTIME_SOURCE_PROFILE_PATH_ENV
 } from '../../../remote-runtime/host-catalog/runtime-source-env'
+import { CHAT_SECRET_TOKEN_ENV } from '../../../chat-secrets/chat-secret'
 
 export const ORCA_AGENT_SESSION_ID_ENV = 'ORCA_AGENT_SESSION_ID'
 
@@ -83,7 +84,8 @@ export const CALLER_IDENTITY_ENV: readonly string[] = [
   ORCA_AGENT_SESSION_ID_ENV,
   'ORCA_TERMINAL_HANDLE',
   BOT_TOOLS_TOKEN_ENV,
-  MCP_TOKEN_ENV
+  MCP_TOKEN_ENV,
+  CHAT_SECRET_TOKEN_ENV
 ]
 
 export function readInjectedBotToken(

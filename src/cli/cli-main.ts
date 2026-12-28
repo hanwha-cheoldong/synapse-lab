@@ -11,6 +11,7 @@ import {
 import { specPaths } from './discovery/command-spec'
 import { readOrcaCliVersion } from './cli-version'
 import { dispatch } from './dispatch/dispatch'
+import { runVerbatimCommand } from './dispatch/verbatim-command'
 import {
   resolveEnvironmentSelectorForStore,
   resolveHostFlagEnvironmentId
@@ -78,7 +79,12 @@ export async function runCliMain(
       printHelp(COMMAND_SPECS, ['claude-teams'])
       return
     }
-    await runClaudeTeams(argv.slice(1), cwd)
+    await runVerbatimCommand(['claude-teams'], argv.slice(1), cwd)
+    return
+  }
+  // The command after `--` is verbatim; `--help` before it still shows help below.
+  if (argv[0] === 'secret' && argv[1] === 'run' && argv[2] !== '--help' && argv[2] !== '-h') {
+    await runVerbatimCommand(['secret', 'run'], argv.slice(2), cwd)
     return
   }
   // Why: tools that use orca as BROWSER run it with the URL as the only argument (#21956).
@@ -284,23 +290,6 @@ function runsOnCallersOrca(
     ON_CALLERS_ORCA_COMMANDS.has(commandPath[1] ?? '') &&
     flags.has('on')
   )
-}
-
-async function runClaudeTeams(argv: string[], cwd: string): Promise<void> {
-  try {
-    // Forward Claude Code arguments verbatim so new flags work without Orca changes.
-    const client = new (await loadRuntimeClientClass())(undefined, undefined, null, null)
-    await dispatch(['claude-teams'], {
-      flags: new Map(),
-      client,
-      cwd,
-      json: false,
-      rawArgs: argv
-    })
-  } catch (error) {
-    reportCliError(error, false, { commandPath: ['claude-teams'] })
-    process.exitCode = 1
-  }
 }
 
 // Serialized parallel teammate splits/respawns share a per-team queue, so leave headroom past one split.

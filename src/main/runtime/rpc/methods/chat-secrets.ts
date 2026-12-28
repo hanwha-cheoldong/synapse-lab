@@ -1,0 +1,102 @@
+/** A chat's stored keys. People manage and allow them; only this host's own CLI is handed values. */
+import {
+  ChatSecretDecideParams,
+  ChatSecretDeleteParams,
+  ChatSecretResolveParams,
+  ChatSecretSessionParams,
+  ChatSecretStoreParams
+} from '../../../../shared/rpc-contract/chat-secrets-params'
+import { getChatSecretService } from '../../../chat-secrets/chat-secret-registry'
+import { chatSecretFailure } from '../../../chat-secrets/chat-secret-failures'
+import type { ChatSecretService } from '../../../chat-secrets/chat-secret-service'
+import { isPersonRpcCaller } from '../callers/rpc-caller-identity'
+import { defineMethod, notShared, type RpcContext } from '../core'
+
+async function service(ctx: RpcContext): Promise<ChatSecretService> {
+  await ctx.runtime.ensureStructuredAgentSessionHost()
+  const installed = getChatSecretService()
+  if (!installed) {
+    throw new Error('chat_secrets_unavailable')
+  }
+  return installed
+}
+
+/** An agent must not store, read about or allow keys for itself. */
+function assertPerson(ctx: RpcContext): void {
+  if (!isPersonRpcCaller(ctx) || ctx.clientKind === 'mobile') {
+    throw new Error('forbidden')
+  }
+}
+
+export const CHAT_SECRET_METHODS = [
+  defineMethod({
+    name: 'chatSecrets.support',
+    ...notShared('workspace'),
+    params: ChatSecretSessionParams,
+    handler: async (params, ctx) => {
+      assertPerson(ctx)
+      return (await service(ctx)).support(params.sessionId)
+    }
+  }),
+  defineMethod({
+    name: 'chatSecrets.store',
+    ...notShared('workspace'),
+    params: ChatSecretStoreParams,
+    handler: async (params, ctx) => {
+      assertPerson(ctx)
+      return (await service(ctx)).store(params)
+    }
+  }),
+  defineMethod({
+    name: 'chatSecrets.list',
+    ...notShared('workspace'),
+    params: ChatSecretSessionParams,
+    handler: async (params, ctx) => {
+      assertPerson(ctx)
+      return { secrets: await (await service(ctx)).list(params.sessionId) }
+    }
+  }),
+  defineMethod({
+    name: 'chatSecrets.delete',
+    ...notShared('workspace'),
+    params: ChatSecretDeleteParams,
+    handler: async (params, ctx) => {
+      assertPerson(ctx)
+      return { deleted: await (await service(ctx)).delete(params.sessionId, params.name) }
+    }
+  }),
+  defineMethod({
+    name: 'chatSecrets.approvals',
+    ...notShared('workspace'),
+    params: ChatSecretSessionParams,
+    handler: async (params, ctx) => {
+      assertPerson(ctx)
+      return { requests: (await service(ctx)).approvalRequests(params.sessionId) }
+    }
+  }),
+  defineMethod({
+    name: 'chatSecrets.decide',
+    ...notShared('workspace'),
+    params: ChatSecretDecideParams,
+    handler: async (params, ctx) => {
+      assertPerson(ctx)
+      const decided = (await service(ctx)).decide(params.sessionId, params.requestId, params.allow)
+      return { decided }
+    }
+  }),
+  defineMethod({
+    name: 'chatSecrets.resolve',
+    ...notShared('workspace'),
+    params: ChatSecretResolveParams,
+    handler: async (params, ctx) => {
+      // Values never leave this computer: not over pairing, not through the plugin bridge.
+      if (ctx.caller?.kind !== 'local-cli' || ctx.plugin !== undefined) {
+        return chatSecretFailure('access_denied')
+      }
+      return (await service(ctx)).resolve({
+        ...params,
+        ...(ctx.signal ? { signal: ctx.signal } : {})
+      })
+    }
+  })
+]

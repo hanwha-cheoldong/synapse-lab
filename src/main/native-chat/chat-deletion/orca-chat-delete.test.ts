@@ -16,10 +16,13 @@ import {
 import { eventually } from '../agent-session-wire/host/testing/structured-agent-session-queued-message-rig-provider.test-fixture'
 import { appendUsageLimitedTurn } from '../agent-session-wire/host/testing/structured-agent-session-usage-limited-turn.test-fixture'
 import { deleteOrcaChat } from './orca-chat-delete'
+import { setChatSecretService } from '../../chat-secrets/chat-secret-registry'
+import type { ChatSecretService } from '../../chat-secrets/chat-secret-service'
 
 let rig: QueuedMessageTestRig | undefined
 afterEach(async () => {
   setStructuredAgentSessionHost(null)
+  setChatSecretService(null)
   await rig?.dispose()
 })
 
@@ -155,3 +158,17 @@ it.each(['the stop', 'the store'])(
     expect(dispatch).toHaveBeenCalledTimes(1)
   }
 )
+
+it('keeps the chat when its stored keys cannot be blocked first', async () => {
+  const { store } = await chatWithQueuedFollowUp()
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: a delete refused here calls nothing else.
+  setChatSecretService({
+    blockChat: () => Promise.reject(new Error('disk full'))
+  } as unknown as ChatSecretService)
+
+  expect(await deleteOrcaChat(deletingRuntime(), SESSION)).toEqual({
+    outcome: 'refused',
+    reason: 'unavailable'
+  })
+  expect(store.getRecord(SESSION)).not.toBeNull()
+})

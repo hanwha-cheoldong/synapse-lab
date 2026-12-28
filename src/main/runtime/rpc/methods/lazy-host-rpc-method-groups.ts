@@ -2,6 +2,10 @@ import { prefixRpcMethodGroup, type LazyRpcMethodGroup } from '../lazy-rpc-metho
 
 export const LAZY_HOST_RPC_METHOD_GROUPS = [
   prefixRpcMethodGroup(
+    ['chatSecrets.'],
+    async () => (await import('./chat-secrets')).CHAT_SECRET_METHODS
+  ),
+  prefixRpcMethodGroup(
     [],
     async () => (await import('./host-management/desktop-window')).DESKTOP_WINDOW_METHODS,
     { exactNames: ['desktop.openWindowInBackground', 'desktop.openMobilePairing'] }
