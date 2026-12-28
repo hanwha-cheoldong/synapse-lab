@@ -1,6 +1,7 @@
 // What a server's row and page say: its title, its line, its status, and who it's on for.
 import type { Translate } from '@/i18n/use-translate'
 import { botToolProblemText, type BotToolProblem } from '../../../../../shared/bot-tools'
+import { mcpCliShortfallShortText } from '../../../../../shared/mcp-servers/mcp-saved-key-cli'
 import { botToolSignInUnreadable } from '../../../../../shared/bot-tool-sign-in'
 import type { McpAgentProblem, McpServer } from '../../../../../shared/mcp-servers/mcp-servers'
 import { MCP_SERVER_CATALOG } from '../../../../../shared/mcp-servers/mcp-server-catalog'
@@ -84,7 +85,8 @@ export function mcpServerStatus(
   server: McpServer,
   problem: BotToolProblem | undefined,
   hostName: string,
-  t: Translate
+  t: Translate,
+  options?: { detail?: boolean }
 ): McpRowStatus | null {
   if (mcpServerKeyMissing(server)) {
     return {
@@ -108,6 +110,15 @@ export function mcpServerStatus(
     }
   }
   if (problem?.kind === 'failed') {
+    if (problem.reason === 'cli-version' && problem.cli) {
+      return {
+        label: options?.detail
+          ? (botToolProblemText(problem, t) ?? mcpCliShortfallShortText(problem.cli, t))
+          : mcpCliShortfallShortText(problem.cli, t),
+        tone: 'failed',
+        replacesLine: true
+      }
+    }
     const detail = formatProblemDetail(botToolProblemText(problem, t))
     const label =
       server.transport === 'command'

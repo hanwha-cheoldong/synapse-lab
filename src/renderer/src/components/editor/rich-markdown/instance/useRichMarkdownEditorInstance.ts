@@ -7,8 +7,11 @@ import {
   createRichMarkdownEditorConfig,
   type EditorConfigParams
 } from './rich-markdown-editor-config'
+import { withImagesAsLinks } from '../images/rich-markdown-image-link-view'
 
-export function useRichMarkdownEditorInstance(params: EditorConfigParams): Editor | null {
+export function useRichMarkdownEditorInstance(
+  params: EditorConfigParams & { imagesAsLinks?: boolean }
+): Editor | null {
   const readParams = useLatestHandler(() => params)
   // Encode initial markdown once; subsequent external content updates sync via editor.commands.setContent.
   const [initialContent] = useState(() =>
@@ -16,17 +19,16 @@ export function useRichMarkdownEditorInstance(params: EditorConfigParams): Edito
       htmlSuperscriptLinks: true
     })
   )
-  const extensions = useMemo(
-    () =>
-      createRichMarkdownExtensions({
-        codec: params.codec,
-        includePlaceholder: true,
-        hidesIndentation: true,
-        htmlSuperscriptLinks: true,
-        htmlSuperscriptLinkContext: params.htmlSuperscriptLinkContext
-      }),
-    [params.codec, params.htmlSuperscriptLinkContext]
-  )
+  const extensions = useMemo(() => {
+    const built = createRichMarkdownExtensions({
+      codec: params.codec,
+      includePlaceholder: true,
+      hidesIndentation: true,
+      htmlSuperscriptLinks: true,
+      htmlSuperscriptLinkContext: params.htmlSuperscriptLinkContext
+    })
+    return params.imagesAsLinks ? withImagesAsLinks(built) : built
+  }, [params.codec, params.htmlSuperscriptLinkContext, params.imagesAsLinks])
   const {
     codec,
     htmlSuperscriptLinkContext,

@@ -662,7 +662,9 @@
       "changedInChat": "已在此聊天中變更 · {{when}}",
       "changedAt": "已變更 · {{when}}",
       "botOfflineSkillsInWsl": "未載入以下離線 WSL 專案的技能：{{projects}}。若要使用，請在電腦上開啟 {{bot}} 的設定，將這些專案的技能資料夾複製到「自有技能」。",
-      "botOfflineSkillsOnDrive": "Windows 磁碟機上的下列專案目前離線，未載入其技能：{{projects}}。請在電腦的側邊欄查看各專案的開啟方式，然後開始新的聊天。"
+      "botOfflineSkillsOnDrive": "Windows 磁碟機上的下列專案目前離線，未載入其技能：{{projects}}。請在電腦的側邊欄查看各專案的開啟方式，然後開始新的聊天。",
+      "mcpCliOutdated": "未連線：{{servers}}。此處的 Claude Code {{current}} 版本過舊，無法用於帶有已儲存金鑰的伺服器（需要 {{required}} 以上版本）。請執行 claude update 更新，然後開始新聊天。",
+      "mcpCliUnverified": "未連線：{{servers}}。無法檢查此處的 Claude Code 版本，帶有已儲存金鑰的伺服器需要 {{required}} 以上版本。請執行 claude --version 檢查，然後開始新聊天。"
     },
     "ciResultLine": {
       "failingLead": "CI 失敗於",
@@ -8760,12 +8762,22 @@
         "server-legacy-systems": "安全修改舊版 Java 伺服器：舊版 JDK/Spring XML、eGovFrame、Struts/JSP、外部 WAS、Oracle、Maven/Ant、EUC-KR 以及分階段現代化。",
         "server-mybatis": "MyBatis/iBatis 對應 XML、動態 SQL 安全、結果對應、預存程序、批次寫入、交易與版本相容性。",
         "server-korea-si": "韓國 SI/SM 專案規範：客戶原始碼處理許可、資料、封閉網路、監理交付物、金融與公部門法規、eGovFrame、JEUS、Tibero、Nexacro。",
-        "sample-design": "用於設計與審查畫面的預設設計基準：精確的設計權杖值和行動版補充文件。"
+        "korea-si": "適用於應用程式、網頁、桌面與設計工作的韓國 SI/SM 專案標準：客戶資料處理許可、資料、封閉網路、監理交付物、金融與公共法規、KWCAG、KRDS。",
+        "korea-si-planning": "韓國 SI/SM 專案規劃標準：客戶資料處理許可、合約範圍與變更請求、需求追蹤、監理與應用程式驗證時程、交接給開發機器人。",
+        "sample-design": "用於設計與審查畫面的預設設計基準：精確的設計權杖值和行動版補充文件。",
+        "web-design-craft": "補充 sample-design 未涵蓋的網頁畫面規則：依頁面類型設計首屏、動效、圖像、文案與交付前檢查。",
+        "product-research": "僅在您要求深度研究時執行的市場與競品研究：使用數量受限的子代理並查證來源。",
+        "generate-icons": "繪製符合專案設計系統的原創 SVG 圖示組，先提交樣本供核准。自動檢查需要 Python 3.8 以上版本。"
       },
       "serverLegacySystems": "舊版系統",
       "serverMybatis": "MyBatis 與 iBatis 模式",
       "serverKoreaSi": "韓國 SI 規範",
-      "sampleDesign": "基礎設計基準"
+      "koreaSi": "韓國 SI 標準（應用與設計）",
+      "koreaSiPlanning": "韓國 SI 規劃標準",
+      "sampleDesign": "基礎設計基準",
+      "webDesignCraft": "網頁畫面設計補充",
+      "productResearch": "產品深度研究",
+      "generateIcons": "圖示製作"
     },
     "waits": {
       "cancel": "取消",

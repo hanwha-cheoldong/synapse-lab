@@ -1353,7 +1353,7 @@
         {
           "type": "contains",
           "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
-          "text": "skills: ['design-harness', 'sample-design']"
+          "text": "skills: ['design-harness', 'sample-design', 'web-design-craft', 'generate-icons', 'korea-si']"
         },
         {
           "type": "contains",
@@ -1631,6 +1631,165 @@
       ]
     },
     {
+      "id": "C17",
+      "area": "C",
+      "title": "앱·웹·디자인·모바일 기획 템플릿의 한국 SI 기준(korea-si, korea-si-planning)",
+      "issues": [349],
+      "prs": [],
+      "files": [
+        "src/main/bots/bot-template-skills/korea-si-common.ts",
+        "src/main/bots/bot-template-skills/korea-si.ts",
+        "src/main/bots/bot-template-skills/korea-si-planning.ts",
+        "src/shared/bots/korea-si-rules.ts"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/shared/bots/korea-si-rules.ts",
+          "text": "load `korea-si`"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/korea-si-rules.ts",
+          "text": "load `korea-si-planning`"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/mobile-coding.ts",
+          "text": "'korea-si'"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/electron-coding.ts",
+          "text": "'korea-si'"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
+          "text": "'korea-si-planning'"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/korea-si-common.ts",
+          "text": "reading contents, including through search output, is not"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-soul-extras.ts",
+          "text": "KOREA_SI_CLIENT_RULE"
+        }
+      ],
+      "tests": [
+        "src/main/bots/bot-template-soul-extras.test.ts",
+        "src/renderer/src/components/settings/bots/bot-soul-preview-known-lines.test.ts"
+      ]
+    },
+    {
+      "id": "C18",
+      "area": "C",
+      "title": "디자인 봇 web-design-craft, 기획 봇 product-research 스킬",
+      "issues": [385, 386],
+      "prs": [],
+      "files": [
+        "src/main/bots/bot-template-skills/web-design-craft.ts",
+        "src/main/bots/bot-template-skills/product-research.ts",
+        "src/main/bots/bot-template-skills/demolab-apache-license.ts",
+        "src/shared/bots/product-research-rule.ts",
+        "resources/licenses/demolab/LICENSE-APACHE-2.0"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
+          "text": "'web-design-craft'"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
+          "text": "'product-research'"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/web-design-craft.ts",
+          "text": "name: web-design-craft"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/product-research.ts",
+          "text": "name: product-research"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/demolab-apache-license.ts",
+          "text": "Apache License"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/design-reference-rule.ts",
+          "text": "also load `web-design-craft`"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/product-research-rule.ts",
+          "text": "only when my owner explicitly asks"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-soul-extras.ts",
+          "text": "WEB_DESIGN_CRAFT_RULE"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-product-planning-files.ts",
+          "text": "PRODUCT_RESEARCH_RULE"
+        }
+      ],
+      "tests": [
+        "src/renderer/src/components/settings/bots/bot-soul-preview-known-lines.test.ts",
+        "src/shared/bots/bot-template-text.test.ts"
+      ]
+    },
+    {
+      "id": "C19",
+      "area": "C",
+      "title": "디자인 봇 generate-icons 스킬과 Python 확인 규칙",
+      "issues": [389],
+      "prs": [],
+      "files": [
+        "src/main/bots/bot-template-skills/generate-icons.ts",
+        "src/main/bots/bot-template-skills/generate-icons-files.json",
+        "resources/licenses/generate-icons/LICENSE-MIT"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
+          "text": "'generate-icons'"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/generate-icons-files.json",
+          "text": "### Python check, before running any script"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/generate-icons-files.json",
+          "text": "Copyright (c) 2026 Sergio Banhos"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/design-reference-rule.ts",
+          "text": "load `generate-icons`"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-soul-extras.ts",
+          "text": "GENERATE_ICONS_RULE"
+        }
+      ],
+      "tests": ["src/main/bots/bot-template-skills/generate-icons.test.ts"]
+    },
+    {
       "id": "A17",
       "area": "A",
       "title": "LLM Wiki 파일 접근 기반 (위키 폴더 한정·안전 저장·외부 AI 전송 판단)",
@@ -1781,6 +1940,254 @@
         }
       ],
       "tests": ["src/main/wiki/wiki-settings-store.test.ts"]
+    },
+    {
+      "id": "A19",
+      "area": "A",
+      "title": "LLM Wiki 위키 홈: 폴더·문서 목록과 문서 보기",
+      "issues": [366, 355],
+      "prs": [],
+      "files": [
+        "src/shared/wiki/wiki-home.ts",
+        "src/main/wiki/wiki-home-view.ts",
+        "src/renderer/src/components/wiki/WikiPage.tsx"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/main/wiki/wiki-home-view.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/wiki/WikiPage.tsx"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/wiki/wiki-ipc.ts",
+          "text": "handleFromApp('wiki:readDocument'"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/app-shell/AppWorkspaceShell.tsx",
+          "text": "<WikiPage />"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/sidebar/chrome/SidebarNav.tsx",
+          "text": "<SidebarWikiNavButton />"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/app-rail/app-rail-layout.ts",
+          "text": "'wiki',"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/app-rail/app-rail-destinations.ts",
+          "text": "wiki: (state) => state.openWikiPage()"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/ui-chrome/top-level-view.ts",
+          "text": "wiki: true"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/wiki/WikiDocumentBody.tsx",
+          "text": "img: ({ alt, src })"
+        }
+      ],
+      "tests": ["src/main/wiki/wiki-home-view.test.ts"]
+    },
+    {
+      "id": "A20",
+      "area": "A",
+      "title": "LLM Wiki 문서 만들기·편집·저장과 외부 변경 충돌",
+      "issues": [367, 355],
+      "prs": [],
+      "files": [
+        "src/shared/wiki/wiki-editing.ts",
+        "src/main/wiki/wiki-document-editing.ts",
+        "src/main/wiki/wiki-draft-store.ts",
+        "src/renderer/src/components/wiki/editing/wiki-edit-session.ts",
+        "src/renderer/src/components/wiki/editing/WikiEditorPane.tsx"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/main/wiki/wiki-document-editing.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/wiki/editing/WikiEditorPane.tsx"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/wiki/wiki-ipc.ts",
+          "text": "handleFromApp('wiki:writeDocument'"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/wiki/wiki-document-editing.ts",
+          "text": "wikiRootKey(root) !== rootKey"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/app-shell/AppWorkspaceShell.tsx",
+          "text": "<WikiEditGate />"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/wiki/WikiPage.tsx",
+          "text": "<WikiEditorPane"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/wiki/editing/wiki-edit-drafts.ts",
+          "text": "registerWindowCloseGuard("
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/editor/rich-markdown/instance/useRichMarkdownEditorInstance.ts",
+          "text": "withImagesAsLinks(built)"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/editor/rich-markdown/instance/RichMarkdownEditor.tsx",
+          "text": "host?.activateLink"
+        }
+      ],
+      "tests": [
+        "src/shared/wiki/wiki-editing.test.ts",
+        "src/main/wiki/wiki-document-editing.test.ts"
+      ]
+    },
+    {
+      "id": "A21",
+      "area": "A",
+      "title": "LLM Wiki 이름 변경·이동·삭제와 연결 문서",
+      "issues": [368, 355],
+      "prs": [],
+      "files": [
+        "src/shared/wiki/wiki-link-references.ts",
+        "src/main/wiki/wiki-file-changes.ts",
+        "src/main/wiki/wiki-backlinks.ts",
+        "src/renderer/src/components/wiki/file-actions/WikiFileActionDialogs.tsx",
+        "src/renderer/src/components/wiki/file-actions/WikiLinkedDocuments.tsx"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/main/wiki/wiki-file-changes.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/main/wiki/wiki-backlinks.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/wiki/file-actions/WikiFileActionDialogs.tsx"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/wiki/wiki-ipc.ts",
+          "text": "handleFromApp('wiki:applyFileChange'"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/wiki/wiki-ipc.ts",
+          "text": "shell.trashItem(diskPath)"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/wiki/wiki-file-changes.ts",
+          "text": "withFileSelection(root, from"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/wiki/WikiPage.tsx",
+          "text": "<WikiFileActionDialogs"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/wiki/WikiDocumentPane.tsx",
+          "text": "<WikiFileActionsMenu"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/wiki/WikiDocumentInfo.tsx",
+          "text": "<WikiLinkedDocuments"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/wiki/WikiDocumentBody.tsx",
+          "text": "isBrokenWikiLink("
+        }
+      ]
+    },
+    {
+      "id": "C16",
+      "area": "C",
+      "title": "지원 기준 미만 Claude CLI에서 저장된 키가 있는 MCP 서버 연결 제외와 안내",
+      "issues": [352],
+      "prs": [],
+      "files": [
+        "src/main/claude/structured/launch/claude-mcp-saved-key-gate.ts",
+        "src/main/claude/structured/launch/claude-structured-launch-resolution.ts",
+        "src/main/claude/structured/launch/claude-structured-launch-mcp.ts",
+        "src/main/claude/structured/startup/claude-mcp-withheld-note.ts",
+        "src/main/claude/structured/startup/claude-structured-session-open.ts",
+        "src/main/bots/bot-tools-claude-saved-key-problems.ts",
+        "src/main/bots/bot-tools-host.ts",
+        "src/shared/mcp-servers/mcp-saved-key-cli.ts",
+        "src/renderer/src/components/native-chat/messages/notices/native-chat-switch-notice-text.ts",
+        "src/renderer/src/i18n/locales/en.json",
+        "src/renderer/src/i18n/locales/ko.json"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/main/claude/structured/launch/claude-structured-launch-resolution.ts",
+          "text": "await claudeLaunchMcpServers("
+        },
+        {
+          "type": "contains",
+          "file": "src/main/claude/structured/launch/claude-structured-launch-mcp.ts",
+          "text": "await gateClaudeSavedKeyServers("
+        },
+        {
+          "type": "contains",
+          "file": "src/main/claude/structured/startup/claude-structured-session-open.ts",
+          "text": "claudeMcpWithheldRow(mcpWithheld)"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-tools-host.ts",
+          "text": "await claudeSavedKeyProblems(cli, own, reader)"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/native-chat/messages/notices/native-chat-switch-notice-text.ts",
+          "text": "mcpCliWithheldText(look, t)"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/ko.json",
+          "path": "components.native-chat.notices.mcpCliOutdated",
+          "value": "{{servers}} 서버를 연결하지 않았습니다. 해당 컴퓨터의 Claude Code {{current}} 버전에서는 저장된 키가 있는 서버를 쓸 수 없습니다({{required}} 이상 필요). claude update로 업데이트한 뒤 새 채팅을 시작하세요."
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/ko.json",
+          "path": "bots.tools.cliUnverified",
+          "value": "연결하지 않았습니다. 해당 컴퓨터의 Claude Code 버전을 확인하지 못했습니다(저장된 키가 있는 서버는 {{required}} 이상 필요). claude --version으로 확인한 뒤 새 채팅을 시작하세요."
+        }
+      ],
+      "tests": [
+        "src/main/claude/structured/launch/claude-mcp-saved-key-launch.test.ts",
+        "src/main/bots/bot-tools-claude-saved-key-problems.test.ts",
+        "src/shared/mcp-servers/mcp-saved-key-cli.test.ts"
+      ]
     }
   ]
 }

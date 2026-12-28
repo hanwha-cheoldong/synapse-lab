@@ -718,7 +718,9 @@
       "changedInChat": "このチャットで変更 · {{when}}",
       "changedAt": "変更 · {{when}}",
       "botOfflineSkillsInWsl": "オフラインの WSL プロジェクトからスキルを読み込みませんでした：{{projects}}。使用するには、コンピュータでスキルのフォルダーを {{bot}} の設定内の自身のスキルにコピーしてください。",
-      "botOfflineSkillsOnDrive": "Windows ドライブ上のオフラインのプロジェクトからスキルを読み込みませんでした：{{projects}}。各プロジェクトの開き方はコンピュータのサイドバーで確認し、新しいチャットを開始してください。"
+      "botOfflineSkillsOnDrive": "Windows ドライブ上のオフラインのプロジェクトからスキルを読み込みませんでした：{{projects}}。各プロジェクトの開き方はコンピュータのサイドバーで確認し、新しいチャットを開始してください。",
+      "mcpCliOutdated": "未接続: {{servers}}。ここの Claude Code {{current}} は、保存されたキーを持つサーバーには古すぎます（{{required}} 以降が必要）。claude update で更新してから、新しいチャットを開始してください。",
+      "mcpCliUnverified": "未接続: {{servers}}。ここの Claude Code のバージョンを確認できませんでした。保存されたキーを持つサーバーには {{required}} 以降が必要です。claude --version で確認してから、新しいチャットを開始してください。"
     },
     "ciResultLine": {
       "failingLead": "CI 失敗:",
@@ -9762,12 +9764,22 @@
         "server-legacy-systems": "レガシー Java サーバーの安全な変更：旧版 JDK/Spring XML、eGovFrame、Struts/JSP、外部 WAS、Oracle、Maven/Ant、EUC-KR、段階的な近代化。",
         "server-mybatis": "MyBatis/iBatis のマッパー XML、動的 SQL の安全性、結果マッピング、プロシージャ、一括書き込み、トランザクション、バージョン互換性。",
         "server-korea-si": "韓国のSI/SM案件の基準: 顧客ソースの処理許可、データ、閉域網、監理成果物、金融・公共の規定、eGovFrame、JEUS、Tibero、Nexacro。",
-        "sample-design": "画面の設計とレビューに使う基本デザイン基準：正確なトークン値とモバイル補足資料。"
+        "korea-si": "アプリ・Web・デスクトップ・デザイン向けの韓国SI/SM案件の基準: 顧客資料の処理許可、データ、閉域網、監理成果物、金融・公共の規定、KWCAG、KRDS。",
+        "korea-si-planning": "韓国SI/SM案件の企画基準: 顧客資料の処理許可、契約範囲と変更要求、要件追跡、監理とアプリ検証の日程、開発ボットへの引き継ぎ。",
+        "sample-design": "画面の設計とレビューに使う基本デザイン基準：正確なトークン値とモバイル補足資料。",
+        "web-design-craft": "sample-design が扱わないWeb画面の基準：ページ種別ごとのファーストビュー、モーション、画像、文言、仕上げ前の確認。",
+        "product-research": "詳細な調査を依頼したときだけ実行する市場・競合調査：限られたサブ Agentと出典確認。",
+        "generate-icons": "プロジェクトのデザインシステムに合うオリジナルSVGアイコン一式を描き、先にサンプルの承認を得ます。自動検査には Python 3.8 以上が必要です。"
       },
       "serverLegacySystems": "レガシーシステム",
       "serverMybatis": "MyBatis・iBatis パターン",
       "serverKoreaSi": "韓国SI基準",
-      "sampleDesign": "基本デザイン基準"
+      "koreaSi": "韓国SI基準（アプリ・デザイン）",
+      "koreaSiPlanning": "韓国SI企画基準",
+      "sampleDesign": "基本デザイン基準",
+      "webDesignCraft": "Web画面デザイン補完",
+      "productResearch": "製品の詳細調査",
+      "generateIcons": "アイコン制作"
     },
     "host": {
       "errors": {

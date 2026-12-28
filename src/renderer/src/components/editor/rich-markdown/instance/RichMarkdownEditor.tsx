@@ -61,7 +61,8 @@ export default function RichMarkdownEditor({
   markdownReviewContent = content,
   headerSlot,
   pendingAnchor = null,
-  onPendingAnchorSettled
+  onPendingAnchorSettled,
+  host
 }: RichMarkdownEditorProps): React.JSX.Element {
   const t = useTranslate()
   const rootRef = useRef<HTMLDivElement | null>(null)
@@ -71,7 +72,7 @@ export default function RichMarkdownEditor({
   )
   const runtimeTarget = useFileOwnerRuntimeTarget(worktreeId, runtimeEnvironmentId)
   const editorFontZoomLevel = useAppStoreKey('editorFontZoomLevel')
-  const activateMarkdownLink = appStoreActions.activateMarkdownLink
+  const activateMarkdownLink = host?.activateLink ?? appStoreActions.activateMarkdownLink
   // One read: the stable notes array and the copy it belongs to; filter below so unrelated writes don't invalidate.
   const noteSource = { runtimeEnvironmentId, externalSshTargetId, operationProvenance }
   const { owner: commentOwner, comments: allDiffComments } = useDiffCommentView(
@@ -166,6 +167,7 @@ export default function RichMarkdownEditor({
   })
 
   const editor = useRichMarkdownEditorInstance({
+    imagesAsLinks: host !== undefined,
     codec,
     htmlSuperscriptLinkContext,
     content,
@@ -294,7 +296,8 @@ export default function RichMarkdownEditor({
     worktreeRoot
   })
 
-  const handleLocalImagePick = useLocalImagePick(editor, filePath, worktreeId, runtimeEnvironmentId)
+  const pickLocalImage = useLocalImagePick(editor, filePath, worktreeId, runtimeEnvironmentId)
+  const handleLocalImagePick = host?.pickImage ?? pickLocalImage
   const {
     handleLinkSave,
     handleLinkRemove,

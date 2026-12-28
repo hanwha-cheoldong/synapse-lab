@@ -98,6 +98,10 @@ export const BOT_TEMPLATE_SKILL_LINES: Record<BotTemplateSkill, string> = {
   'design-harness': 'Share a versioned design contract and review screen states across platforms.',
   'sample-design':
     'Default design baseline with exact tokens and a mobile supplement, for designing and reviewing screens.',
+  'korea-si':
+    'Korean SI/SM rules for app, web, desktop, and design work: client material permission, data, closed networks, audit deliverables, finance and public rules, KWCAG, KRDS.',
+  'korea-si-planning':
+    'Korean SI/SM planning rules: client material permission, contract scope and change requests, requirement tracing, audit and app-verification schedule, handoff to dev bots.',
   'server-planner':
     'Plan Spring Boot server tasks, API/DB contracts, rollout steps, and risks before editing code.',
   'server-legacy-systems':
@@ -138,6 +142,12 @@ export const BOT_TEMPLATE_SKILL_LINES: Record<BotTemplateSkill, string> = {
     'Severity-ranked review of correctness, TypeScript, React, Electron boundaries, and repository rules.',
   'electron-verification-loop':
     'The repository gate plus diff, execution proof, security, and environment checks; unchecked means unverified.',
+  'web-design-craft':
+    'Web screen craft that fills gaps in sample-design: opening screen by page type, motion, imagery, copy, and final checks.',
+  'generate-icons':
+    'Draws an original SVG icon set that matches the project design system, with a sample for approval first. Needs Python 3.8+ for its checks.',
+  'product-research':
+    'Source-checked market and competitor research with limited subagents, only when you ask for in-depth research.',
   'product-lens':
     'Validate the why before building: product diagnostic (PRODUCT-BRIEF.md), user journey audit, and ICE prioritization.',
   'prd-authoring':

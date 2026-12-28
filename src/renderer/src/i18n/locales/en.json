@@ -23754,7 +23754,9 @@
         "changedAt": "Changed · {{when}}",
         "compactionTokens": "{{before}} → {{after}} tokens",
         "compactionTokensBefore": "from {{before}} tokens",
-        "compactionTokensAfter": "now {{after}} tokens"
+        "compactionTokensAfter": "now {{after}} tokens",
+        "mcpCliOutdated": "Not connected: {{servers}}. Claude Code {{current}} on this host is too old for servers with saved keys, which need {{required}} or later. Update it with claude update, then start a new chat.",
+        "mcpCliUnverified": "Not connected: {{servers}}. Couldn’t check the Claude Code version on this host, and servers with saved keys need {{required}} or later. Check it with claude --version, then start a new chat."
       },
       "composer": {
         "send": "Send",
@@ -35553,7 +35555,12 @@
         "server-legacy-systems": "Safe changes to legacy Java servers: old JDK/Spring XML, eGovFrame, Struts/JSP, external WAS, Oracle, Maven/Ant, EUC-KR, and phased modernization.",
         "server-mybatis": "MyBatis/iBatis mapper XML, dynamic SQL safety, result maps, procedures, batch writes, transactions, and version compatibility.",
         "server-korea-si": "Korean SI/SM rules: client source permission, data, closed networks, audit deliverables, finance and public regulations, eGovFrame, JEUS, Tibero, Nexacro.",
-        "sample-design": "Default design baseline with exact tokens and a mobile supplement, for designing and reviewing screens."
+        "korea-si": "Korean SI/SM rules for app, web, desktop, and design work: client material permission, data, closed networks, audit deliverables, finance and public rules, KWCAG, KRDS.",
+        "korea-si-planning": "Korean SI/SM planning rules: client material permission, contract scope and change requests, requirement tracing, audit and app-verification schedule, handoff to dev bots.",
+        "sample-design": "Default design baseline with exact tokens and a mobile supplement, for designing and reviewing screens.",
+        "web-design-craft": "Web screen craft that fills gaps in sample-design: opening screen by page type, motion, imagery, copy, and final checks.",
+        "product-research": "Source-checked market and competitor research with limited subagents, only when you ask for in-depth research.",
+        "generate-icons": "Draws an original SVG icon set that matches the project design system, with a sample for approval first. Needs Python 3.8+ for its checks."
       },
       "androidPlanner": "android-planner",
       "androidCleanArchitecture": "android-clean-architecture",
@@ -35611,7 +35618,12 @@
       "electronCodeReview": "electron-code-review",
       "electronVerificationLoop": "electron-verification-loop",
       "serverKoreaSi": "server-korea-si",
-      "sampleDesign": "sample-design"
+      "koreaSi": "korea-si",
+      "koreaSiPlanning": "korea-si-planning",
+      "sampleDesign": "sample-design",
+      "webDesignCraft": "web-design-craft",
+      "productResearch": "product-research",
+      "generateIcons": "generate-icons"
     },
     "notices": {
       "couldNotFinish": "{{bot}} couldn't finish",
@@ -35660,7 +35672,11 @@
         "expired": "The sign-in expired. Try again.",
         "couldNotSignIn": "Couldn’t sign in. Try again."
       },
-      "lostLogin": "Saved sign-in or key is missing"
+      "lostLogin": "Saved sign-in or key is missing",
+      "cliOutdated": "Not connected: Claude Code {{current}} on this host is too old for servers with saved keys, which need {{required}} or later. Update it with claude update, then start a new chat.",
+      "cliUnverified": "Not connected: couldn’t check the Claude Code version on this host, and servers with saved keys need {{required}} or later. Check it with claude --version, then start a new chat.",
+      "cliOutdatedShort": "Not connected · Update Claude Code",
+      "cliUnverifiedShort": "Not connected · Check Claude Code version"
     },
     "teamShare": {
       "addLabel": "Add people",
@@ -35892,7 +35908,12 @@
         "reports": "Reports",
         "automations": "Automations to set up once my owner agrees"
       },
-      "readOnlyStart": "Change anything (comments, labels, pull requests, posts anywhere but here) until my owner says I can. I start by reading and reporting only."
+      "readOnlyStart": "Change anything (comments, labels, pull requests, posts anywhere but here) until my owner says I can. I start by reading and reporting only.",
+      "koreaSiClient": "When the client is a Korean financial or public institution, or the work is a contracted SI/SM project, load `korea-si` before opening any client source, design file, or screenshot, and follow its permission and data rules. This comes before any other rule that says to read or search the repository, and where it is stricter than another rule here, it wins.",
+      "koreaSiPlanning": "When the client is a Korean financial or public institution, or the work is a contracted SI/SM project, load `korea-si-planning` before opening any client document, source, or design, and follow its permission, scope, and handoff rules; where it is stricter than another rule here, it wins.",
+      "webDesignCraft": "When designing or visually reviewing a website or web app screen (not a native app screen), also load `web-design-craft` (skills/web-design-craft/SKILL.md in my bot home) after `sample-design`. It only fills gaps in opening screens, motion, imagery, copy and final checks; where the two differ, `sample-design` wins.",
+      "productResearch": "Use `product-research` (skills/product-research/SKILL.md in my bot home) only when my owner explicitly asks for in-depth research (심층 조사); that request permits its limited subagents. Otherwise never start it: keep unknowns `TBD` and offer it when the evidence matters.",
+      "generateIcons": "Only when asked to create or replace icons, load `generate-icons` (skills/generate-icons/SKILL.md in my bot home) and follow its \"Rules for this bot\" section first. Do not load it for ordinary screen design or review."
     },
     "telegram": {
       "setup": {
@@ -37659,6 +37680,193 @@
       "gitMissing": "Git for Windows is not installed. Install it from git-scm.com, then check again.",
       "recordsUnreadable": "Synapse Lab couldn’t read this repository’s worktree records at {{path}}. Make sure the folder is reachable, then check again.",
       "failed": "Synapse Lab couldn’t check whether this project has workspaces inside WSL."
+    }
+  },
+  "wiki": {
+    "home": {
+      "title": "Wiki",
+      "setting": {
+        "title": "Show Wiki button",
+        "description": "Show the Wiki button in the left sidebar or app rail.",
+        "keyword": "wiki"
+      },
+      "document": {
+        "image": "Image: {{name}}",
+        "brokenLink": "This link does not lead to a wiki document.",
+        "label": "Document preview",
+        "pick": "Choose a document to read it.",
+        "sharedBadge": "External AI included",
+        "tooLarge": "This document is over 2 MB, so it is not shown here.",
+        "notFound": "This document can no longer be found.",
+        "unreadable": "This document cannot be read."
+      },
+      "info": {
+        "source": "Source",
+        "date": "Date",
+        "tags": "Tags",
+        "type": "Type",
+        "author": "Author",
+        "title": "Document info",
+        "externalAi": "External AI",
+        "included": "Included",
+        "excluded": "Not included",
+        "unreadableFrontMatter": "The front matter cannot be read."
+      },
+      "navigator": {
+        "label": "Wiki documents",
+        "folders": "Folders",
+        "recent": "Recent"
+      },
+      "settings": "Wiki settings",
+      "folder": "Wiki folder: {{path}}",
+      "close": "Close wiki",
+      "botAccess": "A CoBot with file permission can open the wiki folder directly.",
+      "failed": "The wiki could not be read.",
+      "failedDetail": "Open the wiki again to retry.",
+      "empty": "There are no documents yet",
+      "emptyDetail": "Put .md or .txt files in this folder and they appear here.",
+      "truncated": "This folder is too large to list completely. The list is partial.",
+      "chooseAgain": "Choose again in wiki settings",
+      "unset": "No wiki folder is connected yet",
+      "unsetDetail": "Choose a folder on this computer to start your wiki.",
+      "unreadableSettings": "The saved wiki settings cannot be read",
+      "unreadableSettingsDetail": "Reset them in wiki settings.",
+      "missing": "The wiki folder cannot be found",
+      "unavailable": "The wiki folder cannot be opened"
+    },
+    "edit": {
+      "blocked": {
+        "encoding": "This file is not UTF-8, so it cannot be edited here.",
+        "text": "Rich editing is off for .txt files.",
+        "size": "Rich editing is off for documents over 600 KB.",
+        "footnotes": "Rich editing is off because this document has footnotes. Use source editing.",
+        "referenceLinks": "Rich editing is off because this document has reference-style links. Use source editing.",
+        "html": "Rich editing is off because it cannot keep the HTML in this document. Use source editing."
+      },
+      "sourceEdit": "Edit source",
+      "richEdit": "Edit rich text",
+      "new": {
+        "title": "New document",
+        "description": "A .md file is created in the wiki folder.",
+        "folder": "Folder",
+        "root": "Wiki folder",
+        "name": "Name",
+        "create": "Create"
+      },
+      "changes": {
+        "title": "Changes to be saved",
+        "description": "The saved file is on the left, what saving would write is on the right.",
+        "toSource": "Go to source editing",
+        "save": "Save as shown"
+      },
+      "cancel": "Cancel",
+      "close": "Close",
+      "conflict": {
+        "saveAs": "Save under another name",
+        "deletedTitle": "The file was deleted",
+        "title": "The file changed outside the wiki",
+        "deletedDescription": "Your edit is on the right. Nothing has been written.",
+        "description": "The file on disk is on the left, your edit is on the right. Nothing has been written.",
+        "later": "Later",
+        "useDisk": "Use the file on disk",
+        "recreate": "Save as a new file",
+        "overwrite": "Overwrite with my edit",
+        "compare": "Compare"
+      },
+      "discard": "Discard edit",
+      "leave": {
+        "title": "Save your changes?",
+        "description": "{{path}} has changes that are not saved.",
+        "stay": "Keep editing",
+        "discard": "Don't save"
+      },
+      "save": "Save",
+      "mode": {
+        "source": "Source",
+        "label": "Editing mode",
+        "rich": "Rich text"
+      },
+      "label": "Document editor",
+      "unsaved": "Not saved",
+      "saved": "Saved",
+      "showChanges": "Show changes",
+      "finish": "Done editing",
+      "recovered": "Unsaved changes from earlier were restored.",
+      "error": {
+        "invalid": "This name cannot be used.",
+        "exists": "A document with this name already exists.",
+        "failed": "The document could not be saved.",
+        "open": "This document cannot be opened for editing.",
+        "tooLarge": "This document is over 2 MB and was not saved.",
+        "disconnected": "The wiki folder is no longer connected."
+      },
+      "noImages": "Images cannot be added in the wiki editor.",
+      "reformats": "Saving from rich editing may change some of the formatting in this document.",
+      "useSource": "Edit source"
+    },
+    "file": {
+      "brokenLink": "Broken link",
+      "renameTitle": "Rename document",
+      "moveTitle": "Move document",
+      "deleteTitle": "Move to the Trash?",
+      "newName": "New name",
+      "destination": "Move to folder",
+      "pickFolder": "Choose a folder",
+      "saveFirst": "This document has unsaved changes. They are saved first.",
+      "saveAndContinue": "Save and continue",
+      "continue": "Continue",
+      "linkingDocuments": "Documents that link to this one: {{documents}}",
+      "linkingLinks": "Links to this document: {{links}} (in {{documents}} documents)",
+      "ownLinks": "Relative links inside this document that would change: {{links}}",
+      "ai": {
+        "removed": "This document is removed from what external AI may receive.",
+        "added": "After this, external AI may receive this document.",
+        "lost": "After this, external AI no longer receives this document."
+      },
+      "partial": "Some documents could not be checked.",
+      "discardWarning": "There are unsaved changes. If you discard them, they cannot be recovered.",
+      "discardAndTrash": "Discard changes and trash",
+      "saveAndTrash": "Save, then trash",
+      "delete": "Move to Trash",
+      "keepLinks": "Leave links as they are",
+      "updateLinks": "Also update links",
+      "rename": "Rename",
+      "move": "Move",
+      "report": {
+        "title": "Some links were not updated",
+        "summary": "Updated: {{fixed}}, documents not updated: {{failed}}",
+        "retry": "Try the rest again"
+      },
+      "menu": "File actions",
+      "resolveFirst": "Resolve the file conflict first.",
+      "linked": {
+        "title": "Documents that link here",
+        "loading": "Looking…",
+        "failed": "Could not be checked.",
+        "none": "None"
+      },
+      "done": {
+        "trashed": "Moved to the Trash.",
+        "moved": "Done. Links updated: {{count}}",
+        "plain": "Done."
+      },
+      "error": {
+        "notFound": "The document can no longer be found.",
+        "conflict": "This document has unsaved changes that conflict with the file. Open it and resolve that first.",
+        "changed": "The file changed outside the wiki, so nothing was done.",
+        "draft": "This document has unsaved changes. Try again and choose what to do with them.",
+        "trash": "The document could not be moved to the Trash. It was not deleted.",
+        "expired": "This request is out of date. Start again.",
+        "failed": "The change could not be completed."
+      },
+      "linkFailure": {
+        "changed": "Changed outside the wiki",
+        "draft": "Has unsaved changes",
+        "encoding": "Not a UTF-8 file",
+        "tooLarge": "Over 2 MB",
+        "verify": "The link could not be rewritten safely",
+        "failed": "Could not be saved"
+      }
     }
   }
 }

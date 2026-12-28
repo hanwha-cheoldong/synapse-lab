@@ -134,6 +134,10 @@ export type ClaudeCliFlagSupport = {
     /** False consults cached facts or an existing probe without starting another. */
     startProbe?: boolean
   ) => Promise<ClaudeCliFlagFact>
+  /** The version already learned for this binary and cwd. */
+  knownVersion: (launch: ClaudeCliLaunch) => Promise<string | undefined>
+  /** Drop the learned version so the next check reads it again; refusals stay. */
+  forgetVersion: (launch: ClaudeCliLaunch) => Promise<void>
   /** Warm the version cache without waiting; failures remain retryable. */
   prewarm: (launch: ClaudeCliLaunch) => void
   /** Remember explicit flag rejection for this binary and cwd, and for the account if policy refused it. */
@@ -286,6 +290,17 @@ export function createClaudeCliFlagSupport(
       // An already-running probe does not get a fresh wait budget.
       await within(running.settled, Math.min(running.startedAt + budgetMs, deadline) - deps.now())
       return answer(key, flag, launch)
+    },
+    knownVersion: async (launch) => {
+      const key = await keyOf(launch)
+      return key === null ? undefined : versionOf(key)
+    },
+    forgetVersion: async (launch) => {
+      const key = await keyOf(launch)
+      const facts = key === null ? undefined : known.get(key)
+      if (facts) {
+        delete facts.version
+      }
     },
     prewarm: (launch) => {
       void keyOf(launch).then(

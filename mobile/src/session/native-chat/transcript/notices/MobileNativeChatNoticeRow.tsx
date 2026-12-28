@@ -40,6 +40,7 @@ import { useMobileColors } from '../../../../theme/use-mobile-color-scheme'
 import { useThemedStyles } from '../../../../theme/themed-styles'
 import { mobileNativeChatNoticeStylesSheet } from './mobile-native-chat-notice-styles'
 import { nativeChatAccountSwitchNoticeText } from './native-chat-account-switch-notice-text'
+import { nativeChatMcpCliNoticeText } from './native-chat-mcp-cli-notice-text'
 import { nativeChatNoticeCopy } from './native-chat-notice-copy'
 import { MobileNativeChatHostStatusRow } from './MobileNativeChatHostStatusRow'
 import { noticeLineText, quietNoticeText } from './native-chat-notice-line-text'
@@ -276,6 +277,12 @@ export function MobileNativeChatNoticeRow({
       return (
         <MobileNativeChatQuietNotice {...quiet}>
           {nativeChatAccountSwitchNoticeText(look, t)}
+        </MobileNativeChatQuietNotice>
+      )
+    case 'mcp-cli-withheld':
+      return (
+        <MobileNativeChatQuietNotice {...quiet}>
+          {nativeChatMcpCliNoticeText(look, t)}
         </MobileNativeChatQuietNotice>
       )
     case 'permission-next-message':

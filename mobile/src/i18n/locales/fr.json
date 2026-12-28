@@ -728,7 +728,9 @@
       "changedInChat": "Modifié dans ce chat · {{when}}",
       "changedAt": "Modifié · {{when}}",
       "botOfflineSkillsInWsl": "Skills non chargées depuis des projets WSL hors ligne : {{projects}}. Pour les utiliser, copiez leurs dossiers de skills dans les skills propres à {{bot}} dans ses paramètres sur l’ordinateur.",
-      "botOfflineSkillsOnDrive": "Skills non chargées depuis des projets hors ligne sur un lecteur Windows : {{projects}}. Consultez chaque projet dans la barre latérale sur l’ordinateur pour savoir comment l’ouvrir, puis démarrez un nouveau chat."
+      "botOfflineSkillsOnDrive": "Skills non chargées depuis des projets hors ligne sur un lecteur Windows : {{projects}}. Consultez chaque projet dans la barre latérale sur l’ordinateur pour savoir comment l’ouvrir, puis démarrez un nouveau chat.",
+      "mcpCliOutdated": "Non connecté : {{servers}}. Claude Code {{current}} est trop ancien ici pour les serveurs avec des clés enregistrées ({{required}} ou version ultérieure requise). Mettez-le à jour avec claude update, puis démarrez une nouvelle discussion.",
+      "mcpCliUnverified": "Non connecté : {{servers}}. Impossible de vérifier la version de Claude Code ici ; les serveurs avec des clés enregistrées exigent la version {{required}} ou ultérieure. Vérifiez avec claude --version, puis démarrez une nouvelle discussion."
     },
     "ciResultLine": {
       "failingLead": "CI en échec sur",
@@ -9973,12 +9975,22 @@
         "server-legacy-systems": "Modifications sûres des serveurs Java existants : anciens JDK/Spring XML, eGovFrame, Struts/JSP, WAS externe, Oracle, Maven/Ant, EUC-KR et modernisation par étapes.",
         "server-mybatis": "XML des mappers MyBatis/iBatis, sécurité du SQL dynamique, mappage des résultats, procédures, écritures par lots, transactions et compatibilité des versions.",
         "server-korea-si": "Règles des projets SI/SM coréens : autorisation sur le code source client, données, réseaux fermés, livrables d’audit, réglementations financières et publiques, eGovFrame, JEUS, Tibero, Nexacro.",
-        "sample-design": "Base de design par défaut avec des tokens précis et un supplément mobile, pour concevoir et relire des écrans."
+        "korea-si": "Règles des projets SI/SM coréens pour les apps, le web, le bureau et le design : autorisation sur les documents du client, données, réseaux fermés, livrables d’audit, réglementation financière et publique, KWCAG, KRDS.",
+        "korea-si-planning": "Règles de cadrage des projets SI/SM coréens : autorisation sur les documents du client, périmètre contractuel et demandes de changement, traçabilité des exigences, calendrier d’audit et de vérification d’app, passation aux bots de développement.",
+        "sample-design": "Base de design par défaut avec des tokens précis et un supplément mobile, pour concevoir et relire des écrans.",
+        "web-design-craft": "Complète sample-design pour les écrans web : premier écran selon le type de page, animation, images, textes et vérification finale.",
+        "product-research": "Étude du marché et des concurrents aux sources vérifiées avec peu de sous-agents, seulement si vous demandez une recherche approfondie.",
+        "generate-icons": "Dessine un jeu d’icônes SVG originales conforme au design system du projet, avec un échantillon à approuver d’abord. Les contrôles nécessitent Python 3.8+."
       },
       "serverLegacySystems": "systèmes existants",
       "serverMybatis": "modèles MyBatis et iBatis",
       "serverKoreaSi": "règles SI coréennes",
-      "sampleDesign": "Base de design par défaut"
+      "koreaSi": "Règles SI coréennes (app et design)",
+      "koreaSiPlanning": "Règles SI coréennes de cadrage",
+      "sampleDesign": "Base de design par défaut",
+      "webDesignCraft": "Complément de design web",
+      "productResearch": "Recherche produit",
+      "generateIcons": "Création d’icônes"
     },
     "host": {
       "errors": {
