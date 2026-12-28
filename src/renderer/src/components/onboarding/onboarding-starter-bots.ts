@@ -32,6 +32,7 @@ import { readBotGroupsOnHost } from '@/lib/bot-group-catalog-snapshot'
 import { refreshBotHostGroups } from '@/lib/bot-group-list'
 import { freeBotName } from '../../../../shared/bots/bot-template-view'
 import { placeStarterEntriesInFolder } from './onboarding-starter-bot-folder'
+import { foldNewStarterBots } from './onboarding-starter-bot-folds'
 
 export { ONBOARDING_STARTER_BOT_FOLDER_ID } from './onboarding-starter-bot-folder'
 
@@ -219,6 +220,7 @@ export async function createOnboardingStarterBots(
     try {
       await refreshBotHost(hostId)
       const createdStarterIds = collectStarterBotIds(readHostBots(hostId), kinds)
+      foldNewStarterBots(readHostBots(hostId), createdStarterIds, idsBefore)
       await placeStarterEntriesInFolder(hostId, createdStarterIds)
     } catch {
       // Preserve the original bot-creation error for retry handling.
@@ -227,6 +229,9 @@ export async function createOnboardingStarterBots(
   }
 
   await refreshBotHost(hostId)
+  // Before the steps that can throw: a retry no longer sees these bots as new.
+  const made = readHostBots(hostId)
+  foldNewStarterBots(made, collectStarterBotIds(made, kinds), idsBefore)
   await orderStarterBots(hostId, idsBefore)
   listed = [...readHostBots(hostId)]
   const setup = useAppStore.getState().mobileBotSetup
