@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState, type SetStateAction } from 'react'
+import { useCallback, useLayoutEffect, useMemo, useRef, useState, type SetStateAction } from 'react'
 import { useWorktreeGitOwnerTarget } from '../../source-control/sync/worktree-git-owner-target'
 import { useWorktreeGitCopyHostId } from '@/lib/workspace/ownership/worktree-git-copy'
 import { useAppStore } from '@/store/index'
@@ -241,7 +241,9 @@ export function useChecksPanelControllerState(target: ChecksPanelHostTarget) {
     pushTarget: activeWorktreePushTarget
   })
   const panelContextKeyRef = useRef(panelContextKey)
-  panelContextKeyRef.current = panelContextKey
+  useLayoutEffect(() => {
+    panelContextKeyRef.current = panelContextKey
+  }, [panelContextKey])
   return {
     workspace: {
       activeWorktree,

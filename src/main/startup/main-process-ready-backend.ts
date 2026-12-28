@@ -31,6 +31,7 @@ import {
 } from '../ipc/runtime-client/backend-ui-chrome-bridge'
 import { createBackendCoreIpcForwarder } from '../ipc/runtime-client/backend-core-ipc-forwarding'
 import { registerBackendRepoPickers } from '../ipc/repos/repo-folder-picker-handlers'
+import { registerDesktopLoginHandlers } from '../ipc/desktop-login'
 import { createBackendRuntimeForwarder } from '../ipc/runtime-client/backend-runtime-forwarding'
 import { createBackendTerminalForwarder } from '../ipc/runtime-client/backend-terminal-forwarding'
 import { sendToAllFullWindows } from '../window/app-window-routing'
@@ -207,6 +208,7 @@ export async function initializeBackendOwnedMainProcessReady(
   })
   const disposeNativeSettingsEffects = installBackendNativeSettingsEffects(nativeSettings)
   registerBackendRepoPickers(mainWindow, coreIpcForwarder)
+  registerDesktopLoginHandlers()
   registerLazyWikiHandlers()
   const disposeBackendNativeIpc = registerBackendNativeIpc({
     nativeSettings,

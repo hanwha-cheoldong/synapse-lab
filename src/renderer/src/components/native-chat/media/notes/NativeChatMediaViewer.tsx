@@ -273,9 +273,15 @@ function ViewerBody({
     focusMedia()
   }
   // Undo can take the last note from under an open list: it closes for good, not only for now.
-  useEffect(() => {
+  const [wasEmptied, setWasEmptied] = useState(emptied)
+  if (emptied !== wasEmptied) {
+    setWasEmptied(emptied)
     if (emptied) {
       setPanelHidden(true)
+    }
+  }
+  useEffect(() => {
+    if (emptied) {
       focusMedia()
     }
   }, [emptied, focusMedia])
