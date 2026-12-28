@@ -142,6 +142,10 @@ export const BOT_TEMPLATE_SKILL_LINES: Record<BotTemplateSkill, string> = {
     'Severity-ranked review of correctness, TypeScript, React, Electron boundaries, and repository rules.',
   'electron-verification-loop':
     'The repository gate plus diff, execution proof, security, and environment checks; unchecked means unverified.',
+  'web-design-craft':
+    'Web screen craft that fills gaps in sample-design: opening screen by page type, motion, imagery, copy, and final checks.',
+  'product-research':
+    'Source-checked market and competitor research with limited subagents, only when you ask for in-depth research.',
   'product-lens':
     'Validate the why before building: product diagnostic (PRODUCT-BRIEF.md), user journey audit, and ICE prioritization.',
   'prd-authoring':

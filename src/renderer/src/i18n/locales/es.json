@@ -35108,14 +35108,18 @@
         "server-korea-si": "Reglas para proyectos SI/SM en Corea: permiso sobre el código del cliente, datos, redes cerradas, entregables de auditoría, normativa financiera y pública, eGovFrame, JEUS, Tibero, Nexacro.",
         "korea-si": "Normas para proyectos SI/SM de Corea en apps, web, escritorio y diseño: permiso sobre material del cliente, datos, redes cerradas, entregables de auditoría, normativa financiera y pública, KWCAG, KRDS.",
         "korea-si-planning": "Normas de planificación para proyectos SI/SM de Corea: permiso sobre material del cliente, alcance del contrato y solicitudes de cambio, trazabilidad de requisitos, calendario de auditoría y verificación de la app, traspaso a los bots de desarrollo.",
-        "sample-design": "Base de diseño predeterminada con tokens exactos y un suplemento móvil, para diseñar y revisar pantallas."
+        "sample-design": "Base de diseño predeterminada con tokens exactos y un suplemento móvil, para diseñar y revisar pantallas.",
+        "web-design-craft": "Completa sample-design en pantallas web: primera pantalla según el tipo de página, movimiento, imágenes, textos y revisión final.",
+        "product-research": "Investigación de mercado y competencia con fuentes verificadas y pocos subagentes, solo cuando pides una investigación a fondo."
       },
       "serverLegacySystems": "sistemas heredados",
       "serverMybatis": "patrones MyBatis e iBatis",
       "serverKoreaSi": "reglas SI de Corea",
       "koreaSi": "Normas de SI de Corea (app y diseño)",
       "koreaSiPlanning": "Normas de planificación SI de Corea",
-      "sampleDesign": "Base de diseño predeterminada"
+      "sampleDesign": "Base de diseño predeterminada",
+      "webDesignCraft": "Complemento de diseño web",
+      "productResearch": "Investigación de producto"
     },
     "google": {
       "turnOn": {
@@ -36006,7 +36010,9 @@
     "soul": {
       "readOnlyStart": "No cambio nada (comentarios, etiquetas, pull requests ni publicaciones en ningún sitio que no sea este) hasta que mi propietario me lo permita. Al principio solo leo e informo.",
       "koreaSiClient": "Si el cliente es una entidad financiera o pública de Corea, o el trabajo es un proyecto SI/SM contratado, carga `korea-si` antes de abrir código fuente, archivos de diseño o capturas del cliente, y sigue sus reglas de permiso y datos. Esto va antes que cualquier otra regla que pida leer o buscar en el repositorio, y prevalece cuando sea más estricta.",
-      "koreaSiPlanning": "Si el cliente es una entidad financiera o pública de Corea, o el trabajo es un proyecto SI/SM contratado, carga `korea-si-planning` antes de abrir documentos, código fuente o diseños del cliente, y sigue sus reglas de permiso, alcance y traspaso; prevalecen cuando sean más estrictas."
+      "koreaSiPlanning": "Si el cliente es una entidad financiera o pública de Corea, o el trabajo es un proyecto SI/SM contratado, carga `korea-si-planning` antes de abrir documentos, código fuente o diseños del cliente, y sigue sus reglas de permiso, alcance y traspaso; prevalecen cuando sean más estrictas.",
+      "webDesignCraft": "Al diseñar o revisar visualmente una pantalla de sitio o aplicación web (no de app nativa), carga también `web-design-craft` (skills/web-design-craft/SKILL.md en mi carpeta de bot) después de `sample-design`. Solo cubre huecos en la primera pantalla, el movimiento, las imágenes, los textos y la revisión final; si difieren, prevalece `sample-design`.",
+      "productResearch": "Usa `product-research` (skills/product-research/SKILL.md en mi carpeta de bot) solo cuando mi propietario pida expresamente una investigación a fondo; esa petición permite sus subagentes limitados. En otro caso no la inicies: deja lo desconocido como `TBD` y ofrécela cuando la evidencia importe."
     }
   },
   "plugins": {

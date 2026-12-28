@@ -4018,7 +4018,9 @@
         "reports": "Reports",
         "watches": "Watches"
       },
-      "readOnlyStart": "Change anything (comments, labels, pull requests, posts anywhere but here) until my owner says I can. I start by reading and reporting only."
+      "productResearch": "Use `product-research` (skills/product-research/SKILL.md in my bot home) only when my owner explicitly asks for in-depth research (심층 조사); that request permits its limited subagents. Otherwise never start it: keep unknowns `TBD` and offer it when the evidence matters.",
+      "readOnlyStart": "Change anything (comments, labels, pull requests, posts anywhere but here) until my owner says I can. I start by reading and reporting only.",
+      "webDesignCraft": "When designing or visually reviewing a website or web app screen (not a native app screen), also load `web-design-craft` (skills/web-design-craft/SKILL.md in my bot home) after `sample-design`. It only fills gaps in opening screens, motion, imagery, copy and final checks; where the two differ, `sample-design` wins."
     },
     "teamShare": {
       "addPlaceholderOrca": "Email or Synapse Lab account"
@@ -4040,12 +4042,12 @@
     },
     "tools": {
       "cliOutdated": "Not connected: Claude Code {{current}} on this host is too old for servers with saved keys, which need {{required}} or later. Update it with claude update, then start a new chat.",
+      "cliOutdatedShort": "Not connected · Update Claude Code",
       "cliUnverified": "Not connected: couldn’t check the Claude Code version on this host, and servers with saved keys need {{required}} or later. Check it with claude --version, then start a new chat.",
+      "cliUnverifiedShort": "Not connected · Check Claude Code version",
       "signInFailure": {
         "desktopOnly": "Sign in from Synapse Lab on {{host}}."
-      },
-      "cliOutdatedShort": "Not connected · Update Claude Code",
-      "cliUnverifiedShort": "Not connected · Check Claude Code version"
+      }
     },
     "webhooks": {
       "card": {

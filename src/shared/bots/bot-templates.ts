@@ -79,6 +79,7 @@ export const BOT_TEMPLATE_SKILLS = [
   'mobile-web-deploy-ops',
   'design-harness',
   'sample-design',
+  'web-design-craft',
   'korea-si',
   'korea-si-planning',
   'server-planner',
@@ -102,6 +103,7 @@ export const BOT_TEMPLATE_SKILLS = [
   'electron-code-review',
   'electron-verification-loop',
   'product-lens',
+  'product-research',
   'prd-authoring',
   'product-capability',
   'work-breakdown'

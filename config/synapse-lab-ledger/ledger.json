@@ -1364,7 +1364,7 @@
         {
           "type": "contains",
           "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
-          "text": "skills: ['design-harness', 'sample-design', 'korea-si']"
+          "text": "skills: ['design-harness', 'sample-design', 'web-design-craft', 'korea-si']"
         },
         {
           "type": "contains",
@@ -1695,6 +1695,71 @@
       "tests": [
         "src/main/bots/bot-template-soul-extras.test.ts",
         "src/renderer/src/components/settings/bots/bot-soul-preview-known-lines.test.ts"
+      ]
+    },
+    {
+      "id": "C18",
+      "area": "C",
+      "title": "디자인 봇 web-design-craft, 기획 봇 product-research 스킬",
+      "issues": [385, 386],
+      "prs": [],
+      "files": [
+        "src/main/bots/bot-template-skills/web-design-craft.ts",
+        "src/main/bots/bot-template-skills/product-research.ts",
+        "src/main/bots/bot-template-skills/demolab-apache-license.ts",
+        "src/shared/bots/product-research-rule.ts",
+        "resources/licenses/demolab/LICENSE-APACHE-2.0"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
+          "text": "'web-design-craft'"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
+          "text": "'product-research'"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/web-design-craft.ts",
+          "text": "name: web-design-craft"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/product-research.ts",
+          "text": "name: product-research"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/demolab-apache-license.ts",
+          "text": "Apache License"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/design-reference-rule.ts",
+          "text": "also load `web-design-craft`"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/product-research-rule.ts",
+          "text": "only when my owner explicitly asks"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-soul-extras.ts",
+          "text": "WEB_DESIGN_CRAFT_RULE"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-product-planning-files.ts",
+          "text": "PRODUCT_RESEARCH_RULE"
+        }
+      ],
+      "tests": [
+        "src/renderer/src/components/settings/bots/bot-soul-preview-known-lines.test.ts",
+        "src/shared/bots/bot-template-text.test.ts"
       ]
     },
     {

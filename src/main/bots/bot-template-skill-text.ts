@@ -48,6 +48,8 @@ import * as serverDeployInfra from './bot-template-skills/server-deploy-infra'
 import * as serverOpsMonitoring from './bot-template-skills/server-ops-monitoring'
 import * as designHarness from './bot-template-skills/design-harness'
 import * as sampleDesign from './bot-template-skills/sample-design'
+import * as webDesignCraft from './bot-template-skills/web-design-craft'
+import * as productResearch from './bot-template-skills/product-research'
 import * as serverLegacySystems from './bot-template-skills/server-legacy-systems'
 import * as serverMybatis from './bot-template-skills/server-mybatis'
 import * as serverKoreaSi from './bot-template-skills/server-korea-si'
@@ -127,6 +129,7 @@ const BOT_TEMPLATE_SKILL_MODULES: Record<BotTemplateSkill, SkillModule> = {
   'mobile-web-deploy-ops': mobileWebDeployOps,
   'design-harness': designHarness,
   'sample-design': sampleDesign,
+  'web-design-craft': webDesignCraft,
   'korea-si': koreaSi,
   'korea-si-planning': koreaSiPlanning,
   'server-planner': serverPlanner,
@@ -150,6 +153,7 @@ const BOT_TEMPLATE_SKILL_MODULES: Record<BotTemplateSkill, SkillModule> = {
   'electron-code-review': electronCodeReview,
   'electron-verification-loop': electronVerificationLoop,
   'product-lens': productLens,
+  'product-research': productResearch,
   'prd-authoring': prdAuthoring,
   'product-capability': productCapability,
   'work-breakdown': workBreakdown

@@ -9302,7 +9302,9 @@
         "server-korea-si": "한국 SI/SM 사업 기준: 고객사 소스 처리 허용 확인, 데이터, 폐쇄망, 감리 산출물, 금융·공공 규정, 전자정부프레임워크, JEUS, Tibero, 넥사크로.",
         "korea-si": "앱·웹·데스크톱·디자인 작업의 한국 SI/SM 사업 기준: 고객사 자료 처리 허용 확인, 데이터, 폐쇄망, 감리 산출물, 금융·공공 규정, KWCAG, KRDS.",
         "korea-si-planning": "한국 SI/SM 사업 기획 기준: 고객사 자료 처리 허용 확인, 계약 범위와 변경 요청, 요구사항 추적, 감리·앱 검증 일정, 개발 봇 인계.",
-        "sample-design": "화면을 설계·검수할 때 쓰는 기본 디자인 기준: 정확한 토큰 값과 모바일 보완 문서."
+        "sample-design": "화면을 설계·검수할 때 쓰는 기본 디자인 기준: 정확한 토큰 값과 모바일 보완 문서.",
+        "web-design-craft": "sample-design이 다루지 않는 웹 화면 기준: 페이지 종류별 첫 화면, 움직임, 이미지, 문구, 완성 전 점검.",
+        "product-research": "심층 조사를 요청할 때만 실행하는 시장·경쟁 제품 조사: 제한된 하위 에이전트와 출처 확인."
       },
       "androidPlanner": "안드로이드 플래너",
       "androidCleanArchitecture": "클린 아키텍처",
@@ -9362,7 +9364,9 @@
       "serverKoreaSi": "한국 SI 기준",
       "koreaSi": "한국 SI 기준 (앱·디자인)",
       "koreaSiPlanning": "한국 SI 기획 기준",
-      "sampleDesign": "기본 디자인 기준"
+      "sampleDesign": "기본 디자인 기준",
+      "webDesignCraft": "웹 화면 디자인 보완",
+      "productResearch": "제품 심층 조사"
     },
     "waits": {
       "cancel": "취소",

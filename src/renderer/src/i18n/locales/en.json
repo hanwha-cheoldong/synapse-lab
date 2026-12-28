@@ -35344,7 +35344,9 @@
         "server-korea-si": "Korean SI/SM rules: client source permission, data, closed networks, audit deliverables, finance and public regulations, eGovFrame, JEUS, Tibero, Nexacro.",
         "korea-si": "Korean SI/SM rules for app, web, desktop, and design work: client material permission, data, closed networks, audit deliverables, finance and public rules, KWCAG, KRDS.",
         "korea-si-planning": "Korean SI/SM planning rules: client material permission, contract scope and change requests, requirement tracing, audit and app-verification schedule, handoff to dev bots.",
-        "sample-design": "Default design baseline with exact tokens and a mobile supplement, for designing and reviewing screens."
+        "sample-design": "Default design baseline with exact tokens and a mobile supplement, for designing and reviewing screens.",
+        "web-design-craft": "Web screen craft that fills gaps in sample-design: opening screen by page type, motion, imagery, copy, and final checks.",
+        "product-research": "Source-checked market and competitor research with limited subagents, only when you ask for in-depth research."
       },
       "androidPlanner": "android-planner",
       "androidCleanArchitecture": "android-clean-architecture",
@@ -35404,7 +35406,9 @@
       "serverKoreaSi": "server-korea-si",
       "koreaSi": "korea-si",
       "koreaSiPlanning": "korea-si-planning",
-      "sampleDesign": "sample-design"
+      "sampleDesign": "sample-design",
+      "webDesignCraft": "web-design-craft",
+      "productResearch": "product-research"
     },
     "notices": {
       "couldNotFinish": "{{bot}} couldn't finish",
@@ -35689,7 +35693,9 @@
       },
       "readOnlyStart": "Change anything (comments, labels, pull requests, posts anywhere but here) until my owner says I can. I start by reading and reporting only.",
       "koreaSiClient": "When the client is a Korean financial or public institution, or the work is a contracted SI/SM project, load `korea-si` before opening any client source, design file, or screenshot, and follow its permission and data rules. This comes before any other rule that says to read or search the repository, and where it is stricter than another rule here, it wins.",
-      "koreaSiPlanning": "When the client is a Korean financial or public institution, or the work is a contracted SI/SM project, load `korea-si-planning` before opening any client document, source, or design, and follow its permission, scope, and handoff rules; where it is stricter than another rule here, it wins."
+      "koreaSiPlanning": "When the client is a Korean financial or public institution, or the work is a contracted SI/SM project, load `korea-si-planning` before opening any client document, source, or design, and follow its permission, scope, and handoff rules; where it is stricter than another rule here, it wins.",
+      "webDesignCraft": "When designing or visually reviewing a website or web app screen (not a native app screen), also load `web-design-craft` (skills/web-design-craft/SKILL.md in my bot home) after `sample-design`. It only fills gaps in opening screens, motion, imagery, copy and final checks; where the two differ, `sample-design` wins.",
+      "productResearch": "Use `product-research` (skills/product-research/SKILL.md in my bot home) only when my owner explicitly asks for in-depth research (심층 조사); that request permits its limited subagents. Otherwise never start it: keep unknowns `TBD` and offer it when the evidence matters."
     },
     "telegram": {
       "setup": {

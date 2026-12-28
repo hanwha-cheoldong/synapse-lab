@@ -8362,7 +8362,9 @@
         "server-korea-si": "Korean SI/SM rules: client source permission, data, closed networks, audit deliverables, finance and public regulations, eGovFrame, JEUS, Tibero, Nexacro.",
         "korea-si": "Korean SI/SM rules for app, web, desktop, and design work: client material permission, data, closed networks, audit deliverables, finance and public rules, KWCAG, KRDS.",
         "korea-si-planning": "Korean SI/SM planning rules: client material permission, contract scope and change requests, requirement tracing, audit and app-verification schedule, handoff to dev bots.",
-        "sample-design": "Default design baseline with exact tokens and a mobile supplement, for designing and reviewing screens."
+        "sample-design": "Default design baseline with exact tokens and a mobile supplement, for designing and reviewing screens.",
+        "web-design-craft": "Web screen craft that fills gaps in sample-design: opening screen by page type, motion, imagery, copy, and final checks.",
+        "product-research": "Source-checked market and competitor research with limited subagents, only when you ask for in-depth research."
       },
       "androidPlanner": "android-planner",
       "androidCleanArchitecture": "android-clean-architecture",
@@ -8422,7 +8424,9 @@
       "serverKoreaSi": "server-korea-si",
       "koreaSi": "korea-si",
       "koreaSiPlanning": "korea-si-planning",
-      "sampleDesign": "sample-design"
+      "sampleDesign": "sample-design",
+      "webDesignCraft": "web-design-craft",
+      "productResearch": "product-research"
     },
     "waits": {
       "cancel": "Cancel",
