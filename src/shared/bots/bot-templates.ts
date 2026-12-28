@@ -79,6 +79,8 @@ export const BOT_TEMPLATE_SKILLS = [
   'mobile-web-deploy-ops',
   'design-harness',
   'sample-design',
+  'korea-si',
+  'korea-si-planning',
   'server-planner',
   'server-legacy-systems',
   'server-spring-patterns',

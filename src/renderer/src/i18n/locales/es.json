@@ -35106,11 +35106,15 @@
         "server-legacy-systems": "Cambios seguros en servidores Java heredados: JDK/Spring XML antiguos, eGovFrame, Struts/JSP, WAS externo, Oracle, Maven/Ant, EUC-KR y modernización por fases.",
         "server-mybatis": "XML de mappers MyBatis/iBatis, seguridad del SQL dinámico, mapeo de resultados, procedimientos, escrituras por lotes, transacciones y compatibilidad de versiones.",
         "server-korea-si": "Reglas para proyectos SI/SM en Corea: permiso sobre el código del cliente, datos, redes cerradas, entregables de auditoría, normativa financiera y pública, eGovFrame, JEUS, Tibero, Nexacro.",
+        "korea-si": "Normas para proyectos SI/SM de Corea en apps, web, escritorio y diseño: permiso sobre material del cliente, datos, redes cerradas, entregables de auditoría, normativa financiera y pública, KWCAG, KRDS.",
+        "korea-si-planning": "Normas de planificación para proyectos SI/SM de Corea: permiso sobre material del cliente, alcance del contrato y solicitudes de cambio, trazabilidad de requisitos, calendario de auditoría y verificación de la app, traspaso a los bots de desarrollo.",
         "sample-design": "Base de diseño predeterminada con tokens exactos y un suplemento móvil, para diseñar y revisar pantallas."
       },
       "serverLegacySystems": "sistemas heredados",
       "serverMybatis": "patrones MyBatis e iBatis",
       "serverKoreaSi": "reglas SI de Corea",
+      "koreaSi": "Normas de SI de Corea (app y diseño)",
+      "koreaSiPlanning": "Normas de planificación SI de Corea",
       "sampleDesign": "Base de diseño predeterminada"
     },
     "google": {
@@ -36000,7 +36004,9 @@
       "defaultStays": "El agente predeterminado de {{name}} sigue siendo {{agent}}. Cámbialo en el Home Chat para modificarlo."
     },
     "soul": {
-      "readOnlyStart": "No cambio nada (comentarios, etiquetas, pull requests ni publicaciones en ningún sitio que no sea este) hasta que mi propietario me lo permita. Al principio solo leo e informo."
+      "readOnlyStart": "No cambio nada (comentarios, etiquetas, pull requests ni publicaciones en ningún sitio que no sea este) hasta que mi propietario me lo permita. Al principio solo leo e informo.",
+      "koreaSiClient": "Si el cliente es una entidad financiera o pública de Corea, o el trabajo es un proyecto SI/SM contratado, carga `korea-si` antes de abrir código fuente, archivos de diseño o capturas del cliente, y sigue sus reglas de permiso y datos. Esto va antes que cualquier otra regla que pida leer o buscar en el repositorio, y prevalece cuando sea más estricta.",
+      "koreaSiPlanning": "Si el cliente es una entidad financiera o pública de Corea, o el trabajo es un proyecto SI/SM contratado, carga `korea-si-planning` antes de abrir documentos, código fuente o diseños del cliente, y sigue sus reglas de permiso, alcance y traspaso; prevalecen cuando sean más estrictas."
     }
   },
   "plugins": {

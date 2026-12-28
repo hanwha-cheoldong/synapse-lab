@@ -35262,6 +35262,8 @@
         "server-legacy-systems": "Alterações seguras em servidores Java legados: JDK/Spring XML antigos, eGovFrame, Struts/JSP, WAS externo, Oracle, Maven/Ant, EUC-KR e modernização em fases.",
         "server-mybatis": "XML de mappers MyBatis/iBatis, segurança de SQL dinâmico, mapeamento de resultados, procedures, gravações em lote, transações e compatibilidade de versões.",
         "server-korea-si": "Regras para projetos SI/SM na Coreia: permissão sobre o código do cliente, dados, redes fechadas, entregáveis de auditoria, normas financeiras e públicas, eGovFrame, JEUS, Tibero, Nexacro.",
+        "korea-si": "Regras para projetos SI/SM da Coreia em apps, web, desktop e design: permissão sobre material do cliente, dados, redes fechadas, entregáveis de auditoria, normas financeiras e públicas, KWCAG, KRDS.",
+        "korea-si-planning": "Regras de planejamento para projetos SI/SM da Coreia: permissão sobre material do cliente, escopo do contrato e pedidos de mudança, rastreabilidade de requisitos, cronograma de auditoria e verificação do app, repasse aos bots de desenvolvimento.",
         "sample-design": "Base de design padrão com tokens exatos e um suplemento móvel, para projetar e revisar telas."
       },
       "nameWithFolder": "{{name}} ({{folder}})",
@@ -35275,6 +35277,8 @@
       "serverLegacySystems": "sistemas legados",
       "serverMybatis": "padrões MyBatis e iBatis",
       "serverKoreaSi": "regras de SI da Coreia",
+      "koreaSi": "Regras de SI da Coreia (app e design)",
+      "koreaSiPlanning": "Regras de planejamento SI da Coreia",
       "sampleDesign": "Base de design padrão"
     },
     "teamShare": {
@@ -35910,7 +35914,9 @@
       "defaultStays": "O padrão de {{name}} continua sendo {{agent}}. Troque no Home Chat para alterá-lo."
     },
     "soul": {
-      "readOnlyStart": "Não altero nada (comentários, rótulos, pull requests, publicações em qualquer lugar que não seja aqui) até que meu proprietário permita. No começo, apenas leio e relato."
+      "readOnlyStart": "Não altero nada (comentários, rótulos, pull requests, publicações em qualquer lugar que não seja aqui) até que meu proprietário permita. No começo, apenas leio e relato.",
+      "koreaSiClient": "Se o cliente for uma instituição financeira ou pública da Coreia, ou o trabalho for um projeto SI/SM contratado, carregue `korea-si` antes de abrir código-fonte, arquivos de design ou capturas de tela do cliente e siga as regras de permissão e dados. Isso vem antes de qualquer outra regra que mande ler ou pesquisar o repositório e prevalece quando for mais rigorosa.",
+      "koreaSiPlanning": "Se o cliente for uma instituição financeira ou pública da Coreia, ou o trabalho for um projeto SI/SM contratado, carregue `korea-si-planning` antes de abrir documentos, código-fonte ou designs do cliente e siga as regras de permissão, escopo e repasse; elas prevalecem quando forem mais rigorosas."
     }
   },
   "speechModelUpdate": {

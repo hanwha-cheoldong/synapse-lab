@@ -1,7 +1,8 @@
 # Korean SI skill notices
 
 Used by the built-in `server-dev` bot template skill `server-korea-si`; the skill carries the
-same notice in its `references/licenses.md`.
+same notice in its `references/licenses.md`. The `korea-si` and `korea-si-planning` client and planning skills
+are our own summaries of the cited regulations and carry no third-party text.
 
 The eGovFrame rules in `public.md` are adapted from `egovframe-compatibility`, https://github.com/composite/korean-skills (commit d85ae7cd), and the Nexacro row types in `products.md` from `nexacro-data-format`, https://github.com/JasonMMo/nexacro-claude-skills (commit 7860f0de). Both are under the MIT License:
 

@@ -51,6 +51,8 @@ import * as sampleDesign from './bot-template-skills/sample-design'
 import * as serverLegacySystems from './bot-template-skills/server-legacy-systems'
 import * as serverMybatis from './bot-template-skills/server-mybatis'
 import * as serverKoreaSi from './bot-template-skills/server-korea-si'
+import * as koreaSi from './bot-template-skills/korea-si'
+import * as koreaSiPlanning from './bot-template-skills/korea-si-planning'
 import * as serverPlanner from './bot-template-skills/server-planner'
 import * as serverSpringPatterns from './bot-template-skills/server-spring-patterns'
 import * as serverTddTesting from './bot-template-skills/server-tdd-testing'
@@ -125,6 +127,8 @@ const BOT_TEMPLATE_SKILL_MODULES: Record<BotTemplateSkill, SkillModule> = {
   'mobile-web-deploy-ops': mobileWebDeployOps,
   'design-harness': designHarness,
   'sample-design': sampleDesign,
+  'korea-si': koreaSi,
+  'korea-si-planning': koreaSiPlanning,
   'server-planner': serverPlanner,
   'server-legacy-systems': serverLegacySystems,
   'server-spring-patterns': serverSpringPatterns,

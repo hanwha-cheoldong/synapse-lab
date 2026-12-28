@@ -35139,6 +35139,8 @@
         "server-legacy-systems": "레거시 Java 서버의 안전한 변경: 구버전 JDK·Spring XML, 전자정부프레임워크, Struts/JSP, 외부 WAS, Oracle, Maven/Ant, EUC-KR, 단계적 현대화.",
         "server-mybatis": "MyBatis/iBatis 매퍼 XML, 동적 SQL 안전, 결과 매핑, 프로시저, 대량 쓰기, 트랜잭션, 버전 호환성.",
         "server-korea-si": "한국 SI/SM 사업 기준: 고객사 소스 처리 허용 확인, 데이터, 폐쇄망, 감리 산출물, 금융·공공 규정, 전자정부프레임워크, JEUS, Tibero, 넥사크로.",
+        "korea-si": "앱·웹·데스크톱·디자인 작업의 한국 SI/SM 사업 기준: 고객사 자료 처리 허용 확인, 데이터, 폐쇄망, 감리 산출물, 금융·공공 규정, KWCAG, KRDS.",
+        "korea-si-planning": "한국 SI/SM 사업 기획 기준: 고객사 자료 처리 허용 확인, 계약 범위와 변경 요청, 요구사항 추적, 감리·앱 검증 일정, 개발 봇 인계.",
         "sample-design": "화면을 설계·검수할 때 쓰는 기본 디자인 기준: 정확한 토큰 값과 모바일 보완 문서."
       },
       "androidPlanner": "안드로이드 플래너",
@@ -35197,6 +35199,8 @@
       "electronCodeReview": "Electron 코드 리뷰",
       "electronVerificationLoop": "Electron 검증 루프",
       "serverKoreaSi": "한국 SI 기준",
+      "koreaSi": "한국 SI 기준 (앱·디자인)",
+      "koreaSiPlanning": "한국 SI 기획 기준",
       "sampleDesign": "기본 디자인 기준"
     },
     "google": {
@@ -35539,7 +35543,9 @@
         "reports": "보고",
         "automations": "소유자 동의 후 설정할 자동화"
       },
-      "readOnlyStart": "소유자가 허락하기 전에는 아무것도(댓글, 라벨, 풀 리퀘스트, 여기가 아닌 곳에 올리는 글 포함) 바꾸지 않습니다. 처음에는 읽고 보고하는 일만 합니다."
+      "readOnlyStart": "소유자가 허락하기 전에는 아무것도(댓글, 라벨, 풀 리퀘스트, 여기가 아닌 곳에 올리는 글 포함) 바꾸지 않습니다. 처음에는 읽고 보고하는 일만 합니다.",
+      "koreaSiClient": "한국 금융·공공기관 사업이나 SI/SM 계약 사업이면 고객사 소스·디자인 파일·화면 캡처를 열기 전에 `korea-si`를 불러와 처리 허용과 데이터 규칙을 따릅니다. 저장소를 읽거나 검색하라는 다른 규칙보다 먼저 확인하며, 여기의 다른 규칙보다 엄격하면 그쪽을 우선합니다.",
+      "koreaSiPlanning": "한국 금융·공공기관 사업이나 SI/SM 계약 사업이면 고객사 문서·소스·디자인을 열기 전에 `korea-si-planning`을 불러와 처리 허용, 범위, 인계 규칙을 따릅니다. 여기의 다른 규칙보다 엄격하면 그쪽을 우선합니다."
     },
     "discord": {
       "errors": {

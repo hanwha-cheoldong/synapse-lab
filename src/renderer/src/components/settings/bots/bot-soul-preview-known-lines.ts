@@ -1,6 +1,7 @@
 // Known template/proposal SOUL.md lines mapped to i18n keys for the read-only preview.
 import { DESIGN_BOUNDARY } from '../../../../../shared/bots/design-harness-rules'
 import { DESIGN_PREVIEW_RULES } from '../../../../../shared/bots/design-reference-rule'
+import { NAMED_KNOWN_LINES } from './bot-soul-preview-named-lines'
 import { MOBILE_WEB_DEV_DEPLOY_KNOWN_LINES } from './bot-soul-preview-mobile-web-deploy-lines'
 import { MOBILE_WEB_DEV_RESPONSIVE_KNOWN_LINES } from './bot-soul-preview-mobile-web-responsive-lines'
 import { NATIVE_RELEASE_OPS_KNOWN_LINES } from './bot-soul-preview-native-release-lines'
@@ -17,11 +18,8 @@ const ruleEntries = (keyPrefix: string, rules: readonly string[]) =>
 export const KNOWN_LINES: ReadonlyMap<string, { key: string; fallback: string }> = new Map([
   ...ruleEntries('bots.templates.ui-ux-design.soulDo', DESIGN_PREVIEW_RULES),
   ...ruleEntries('bots.templates.ui-ux-design.soulDont', [DESIGN_BOUNDARY]),
-  entry(
-    'bots.soul.readOnlyStart',
-    'Change anything (comments, labels, pull requests, posts anywhere but here) until my owner says I can. I start by reading and reporting only.'
-  ),
   ...SYNAPSE_LAB_DEV_KNOWN_LINES,
+  ...NAMED_KNOWN_LINES,
   entry(
     'bots.templates.android-dev.soulDo.0',
     'Plan every non-trivial feature or refactor with `android-planner` (Requirements -> Search-First & Architecture Review -> Phased Steps -> Testing Strategy & Risks) before editing code.'

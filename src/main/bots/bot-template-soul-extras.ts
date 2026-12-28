@@ -4,6 +4,7 @@ import {
 } from '../../shared/bots/electron-dev-soul-rules'
 import { DESIGN_BOUNDARY, DESIGN_HARNESS_RULE } from '../../shared/bots/design-harness-rules'
 import { DESIGN_REFERENCE_RULE } from '../../shared/bots/design-reference-rule'
+import { KOREA_SI_CLIENT_RULE } from '../../shared/bots/korea-si-rules'
 import { botTemplate, resolveBotTemplateId } from '../../shared/bots/bot-templates'
 import { proposalSoul, type ProposalSoulExtras } from '../../shared/bots/bot-proposal'
 import type { BotCreateParams } from '../../shared/rpc-contract/bots-params'
@@ -21,7 +22,7 @@ const TEMPLATE_SOUL_EXTRAS: Partial<Record<string, ProposalSoulExtras>> = {
   'android-dev': { how: ANDROID_DEV_DO_RULES, never: ANDROID_DEV_DONT_RULES },
   'ios-dev': { how: IOS_DEV_DO_RULES, never: IOS_DEV_DONT_RULES },
   'mobile-web-dev': { how: MOBILE_WEB_DEV_DO_RULES, never: MOBILE_WEB_DEV_DONT_RULES },
-  'ui-ux-design': { how: [DESIGN_REFERENCE_RULE], never: [DESIGN_BOUNDARY] },
+  'ui-ux-design': { how: [KOREA_SI_CLIENT_RULE, DESIGN_REFERENCE_RULE], never: [DESIGN_BOUNDARY] },
   'server-dev': { how: SERVER_DEV_DO_RULES, never: SERVER_DEV_DONT_RULES },
   'product-planning': { how: PRODUCT_PLANNING_DO_RULES, never: PRODUCT_PLANNING_DONT_RULES }
 }

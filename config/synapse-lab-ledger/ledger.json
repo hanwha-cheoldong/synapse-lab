@@ -1364,7 +1364,7 @@
         {
           "type": "contains",
           "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
-          "text": "skills: ['design-harness', 'sample-design']"
+          "text": "skills: ['design-harness', 'sample-design', 'korea-si']"
         },
         {
           "type": "contains",
@@ -1641,6 +1641,60 @@
         "src/cli/mcp/mcp-exec.test.ts",
         "src/renderer/src/components/bots/tools/BotToolSecretRows.test.tsx",
         "src/renderer/src/components/bots/BotToolSealingNotice.test.tsx"
+      ]
+    },
+    {
+      "id": "C17",
+      "area": "C",
+      "title": "앱·웹·디자인·모바일 기획 템플릿의 한국 SI 기준(korea-si, korea-si-planning)",
+      "issues": [349],
+      "prs": [],
+      "files": [
+        "src/main/bots/bot-template-skills/korea-si-common.ts",
+        "src/main/bots/bot-template-skills/korea-si.ts",
+        "src/main/bots/bot-template-skills/korea-si-planning.ts",
+        "src/shared/bots/korea-si-rules.ts"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/shared/bots/korea-si-rules.ts",
+          "text": "load `korea-si`"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/korea-si-rules.ts",
+          "text": "load `korea-si-planning`"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/mobile-coding.ts",
+          "text": "'korea-si'"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/electron-coding.ts",
+          "text": "'korea-si'"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
+          "text": "'korea-si-planning'"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/korea-si-common.ts",
+          "text": "reading contents, including through search output, is not"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-soul-extras.ts",
+          "text": "KOREA_SI_CLIENT_RULE"
+        }
+      ],
+      "tests": [
+        "src/main/bots/bot-template-soul-extras.test.ts",
+        "src/renderer/src/components/settings/bots/bot-soul-preview-known-lines.test.ts"
       ]
     },
     {

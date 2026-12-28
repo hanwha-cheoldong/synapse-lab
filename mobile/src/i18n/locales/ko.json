@@ -9300,6 +9300,8 @@
         "server-legacy-systems": "레거시 Java 서버의 안전한 변경: 구버전 JDK·Spring XML, 전자정부프레임워크, Struts/JSP, 외부 WAS, Oracle, Maven/Ant, EUC-KR, 단계적 현대화.",
         "server-mybatis": "MyBatis/iBatis 매퍼 XML, 동적 SQL 안전, 결과 매핑, 프로시저, 대량 쓰기, 트랜잭션, 버전 호환성.",
         "server-korea-si": "한국 SI/SM 사업 기준: 고객사 소스 처리 허용 확인, 데이터, 폐쇄망, 감리 산출물, 금융·공공 규정, 전자정부프레임워크, JEUS, Tibero, 넥사크로.",
+        "korea-si": "앱·웹·데스크톱·디자인 작업의 한국 SI/SM 사업 기준: 고객사 자료 처리 허용 확인, 데이터, 폐쇄망, 감리 산출물, 금융·공공 규정, KWCAG, KRDS.",
+        "korea-si-planning": "한국 SI/SM 사업 기획 기준: 고객사 자료 처리 허용 확인, 계약 범위와 변경 요청, 요구사항 추적, 감리·앱 검증 일정, 개발 봇 인계.",
         "sample-design": "화면을 설계·검수할 때 쓰는 기본 디자인 기준: 정확한 토큰 값과 모바일 보완 문서."
       },
       "androidPlanner": "안드로이드 플래너",
@@ -9358,6 +9360,8 @@
       "serverLegacySystems": "레거시 시스템",
       "serverMybatis": "MyBatis·iBatis 패턴",
       "serverKoreaSi": "한국 SI 기준",
+      "koreaSi": "한국 SI 기준 (앱·디자인)",
+      "koreaSiPlanning": "한국 SI 기획 기준",
       "sampleDesign": "기본 디자인 기준"
     },
     "waits": {
