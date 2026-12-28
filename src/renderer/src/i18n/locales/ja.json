@@ -34534,11 +34534,15 @@
         "server-legacy-systems": "レガシー Java サーバーの安全な変更：旧版 JDK/Spring XML、eGovFrame、Struts/JSP、外部 WAS、Oracle、Maven/Ant、EUC-KR、段階的な近代化。",
         "server-mybatis": "MyBatis/iBatis のマッパー XML、動的 SQL の安全性、結果マッピング、プロシージャ、一括書き込み、トランザクション、バージョン互換性。",
         "server-korea-si": "韓国のSI/SM案件の基準: 顧客ソースの処理許可、データ、閉域網、監理成果物、金融・公共の規定、eGovFrame、JEUS、Tibero、Nexacro。",
+        "korea-si": "アプリ・Web・デスクトップ・デザイン向けの韓国SI/SM案件の基準: 顧客資料の処理許可、データ、閉域網、監理成果物、金融・公共の規定、KWCAG、KRDS。",
+        "korea-si-planning": "韓国SI/SM案件の企画基準: 顧客資料の処理許可、契約範囲と変更要求、要件追跡、監理とアプリ検証の日程、開発ボットへの引き継ぎ。",
         "sample-design": "画面の設計とレビューに使う基本デザイン基準：正確なトークン値とモバイル補足資料。"
       },
       "serverLegacySystems": "レガシーシステム",
       "serverMybatis": "MyBatis・iBatis パターン",
       "serverKoreaSi": "韓国SI基準",
+      "koreaSi": "韓国SI基準（アプリ・デザイン）",
+      "koreaSiPlanning": "韓国SI企画基準",
       "sampleDesign": "基本デザイン基準"
     },
     "google": {
@@ -35415,7 +35419,9 @@
       "defaultStays": "{{name}} のデフォルトは {{agent}} のままです。変更するにはホームチャットで切り替えてください。"
     },
     "soul": {
-      "readOnlyStart": "所有者が許可するまで、何も変更しません（コメント、ラベル、プルリクエスト、ここ以外への投稿を含みます）。最初は読み取りと報告だけを行います。"
+      "readOnlyStart": "所有者が許可するまで、何も変更しません（コメント、ラベル、プルリクエスト、ここ以外への投稿を含みます）。最初は読み取りと報告だけを行います。",
+      "koreaSiClient": "顧客が韓国の金融機関・公共機関、または請負のSI/SM案件の場合は、顧客のソース、デザインファイル、画面キャプチャを開く前に`korea-si`を読み込み、処理許可とデータの規則に従います。これはリポジトリを読む・検索するという他の規則より先に行い、ここの他の規則より厳しい場合はこちらを優先します。",
+      "koreaSiPlanning": "顧客が韓国の金融機関・公共機関、または請負のSI/SM案件の場合は、顧客の文書、ソース、デザインを開く前に`korea-si-planning`を読み込み、処理許可、範囲、引き継ぎの規則に従います。ここの他の規則より厳しい場合はこちらを優先します。"
     }
   },
   "speechModelUpdate": {

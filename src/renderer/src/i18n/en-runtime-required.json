@@ -4010,6 +4010,8 @@
     },
     "soul": {
       "acknowledgePlanningHandoff": "When I receive a handoff or question from the planning bot, immediately send an acknowledgement with `orca orchestration reply --id <msg>` saying what I will do and where, before starting the work.",
+      "koreaSiClient": "When the client is a Korean financial or public institution, or the work is a contracted SI/SM project, load `korea-si` before opening any client source, design file, or screenshot, and follow its permission and data rules. This comes before any other rule that says to read or search the repository, and where it is stricter than another rule here, it wins.",
+      "koreaSiPlanning": "When the client is a Korean financial or public institution, or the work is a contracted SI/SM project, load `korea-si-planning` before opening any client document, source, or design, and follow its permission, scope, and handoff rules; where it is stricter than another rule here, it wins.",
       "labels": {
         "automations": "Automations to set up once my owner agrees",
         "does": "Does",

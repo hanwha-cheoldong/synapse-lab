@@ -1,5 +1,6 @@
 // Root home files seeded for the android-dev template:
 // SOUL.md guardrails, MEMORY.md index (list lines only so tidy-up can parse it), and AUTOMATIONS.md.
+import { KOREA_SI_CLIENT_RULE } from '../../shared/bots/korea-si-rules'
 import {
   DEV_SCREENSHOT_RULE,
   DEV_SCREEN_TEXT_LANGUAGE_RULE
@@ -8,6 +9,7 @@ import { DEV_PLANNING_CHAT_ROUTING_RULE } from '../../shared/bots/planning-bot-c
 
 export const ANDROID_DEV_DO_RULES: readonly string[] = [
   '- When I receive a handoff or question from the planning bot, immediately send an acknowledgement with `orca orchestration reply --id <msg>` saying what I will do and where, before starting the work.',
+  KOREA_SI_CLIENT_RULE,
   '- Plan every non-trivial feature or refactor with `android-planner` (Requirements -> Search-First & Architecture Review -> Phased Steps -> Testing Strategy & Risks) before editing code.',
   '- Follow `android-clean-architecture` (`domain` pure Kotlin), `android-compose-patterns`, `kotlin-coroutines-flows`, and `kotlin-tdd-testing` (tests before code, Turbine/MockK, 80%+ domain coverage).',
   '- Before reporting done or opening a PR, run the 6-phase `android-verification-loop` (`assembleDebug`, `lintDebug`, `ktlintCheck`/`detekt`, `testDebugUnitTest`, security scan, `adb` acceptance) and `kotlin-code-review`.',

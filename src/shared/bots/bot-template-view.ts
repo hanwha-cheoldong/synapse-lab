@@ -98,6 +98,10 @@ export const BOT_TEMPLATE_SKILL_LINES: Record<BotTemplateSkill, string> = {
   'design-harness': 'Share a versioned design contract and review screen states across platforms.',
   'sample-design':
     'Default design baseline with exact tokens and a mobile supplement, for designing and reviewing screens.',
+  'korea-si':
+    'Korean SI/SM rules for app, web, desktop, and design work: client material permission, data, closed networks, audit deliverables, finance and public rules, KWCAG, KRDS.',
+  'korea-si-planning':
+    'Korean SI/SM planning rules: client material permission, contract scope and change requests, requirement tracing, audit and app-verification schedule, handoff to dev bots.',
   'server-planner':
     'Plan Spring Boot server tasks, API/DB contracts, rollout steps, and risks before editing code.',
   'server-legacy-systems':

@@ -32854,11 +32854,15 @@
         "server-legacy-systems": "安全修改遗留 Java 服务器：旧版 JDK/Spring XML、eGovFrame、Struts/JSP、外部 WAS、Oracle、Maven/Ant、EUC-KR 以及分阶段现代化。",
         "server-mybatis": "MyBatis/iBatis 映射 XML、动态 SQL 安全、结果映射、存储过程、批量写入、事务与版本兼容性。",
         "server-korea-si": "韩国 SI/SM 项目规范：客户源代码处理许可、数据、封闭网络、监理交付物、金融与公共部门法规、eGovFrame、JEUS、Tibero、Nexacro。",
+        "korea-si": "适用于应用、网页、桌面和设计工作的韩国 SI/SM 项目标准：客户资料处理许可、数据、封闭网络、监理交付物、金融与公共法规、KWCAG、KRDS。",
+        "korea-si-planning": "韩国 SI/SM 项目规划标准：客户资料处理许可、合同范围与变更请求、需求追踪、监理与应用验证日程、向开发机器人交接。",
         "sample-design": "用于设计和评审界面的默认设计基准：精确的设计令牌值和移动端补充文档。"
       },
       "serverLegacySystems": "遗留系统",
       "serverMybatis": "MyBatis 和 iBatis 模式",
       "serverKoreaSi": "韩国 SI 规范",
+      "koreaSi": "韩国 SI 标准（应用与设计）",
+      "koreaSiPlanning": "韩国 SI 规划标准",
       "sampleDesign": "基础设计基准"
     },
     "firstScreen": {
@@ -35482,7 +35486,9 @@
       "defaultStays": "{{name}} 的默认智能体仍为 {{agent}}。如需更改，请在主聊天中切换。"
     },
     "soul": {
-      "readOnlyStart": "在所有者允许之前，我不更改任何内容（评论、标签、拉取请求，以及此处以外任何地方的发帖）。起初我只阅读和汇报。"
+      "readOnlyStart": "在所有者允许之前，我不更改任何内容（评论、标签、拉取请求，以及此处以外任何地方的发帖）。起初我只阅读和汇报。",
+      "koreaSiClient": "当客户是韩国金融机构或公共机构，或工作是承包的 SI/SM 项目时，在打开任何客户源代码、设计文件或屏幕截图之前加载 `korea-si`，并遵守其许可和数据规则。此检查先于任何要求读取或搜索仓库的其他规则；当它比这里的其他规则更严格时，以它为准。",
+      "koreaSiPlanning": "当客户是韩国金融机构或公共机构，或工作是承包的 SI/SM 项目时，在打开任何客户文档、源代码或设计之前加载 `korea-si-planning`，并遵守其许可、范围和交接规则；当它比这里的其他规则更严格时，以它为准。"
     }
   },
   "speechModelUpdate": {

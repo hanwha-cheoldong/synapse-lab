@@ -7447,11 +7447,15 @@
         "server-legacy-systems": "Eski Java sunucularında güvenli değişiklik: eski JDK/Spring XML, eGovFrame, Struts/JSP, harici WAS, Oracle, Maven/Ant, EUC-KR ve aşamalı modernizasyon.",
         "server-mybatis": "MyBatis/iBatis mapper XML, dinamik SQL güvenliği, sonuç eşleme, prosedürler, toplu yazma, işlemler ve sürüm uyumluluğu.",
         "server-korea-si": "Kore SI/SM projesi kuralları: müşteri kaynak kodu izni, veri, kapalı ağlar, denetim teslimatları, finans ve kamu mevzuatı, eGovFrame, JEUS, Tibero, Nexacro.",
+        "korea-si": "Uygulama, web, masaüstü ve tasarım işleri için Kore SI/SM proje kuralları: müşteri materyali izni, veri, kapalı ağlar, denetim çıktıları, finans ve kamu mevzuatı, KWCAG, KRDS.",
+        "korea-si-planning": "Kore SI/SM projeleri için planlama kuralları: müşteri materyali izni, sözleşme kapsamı ve değişiklik talepleri, gereksinim izleme, denetim ve uygulama doğrulama takvimi, geliştirme botlarına devir.",
         "sample-design": "Ekran tasarlamak ve incelemek için kesin token değerleri ve mobil ek içeren varsayılan tasarım temeli."
       },
       "serverLegacySystems": "eski sistemler",
       "serverMybatis": "MyBatis ve iBatis kalıpları",
       "serverKoreaSi": "Kore SI kuralları",
+      "koreaSi": "Kore SI kuralları (uygulama ve tasarım)",
+      "koreaSiPlanning": "Kore SI planlama kuralları",
       "sampleDesign": "Varsayılan tasarım temeli"
     },
     "host": {
