@@ -41,7 +41,7 @@ export function SettingsSidebarAccountRow({
       : authStatus?.state === 'reconnect-required'
         ? t('auto.components.settings.orcaAccount.signInAgain', 'Sign in again')
         : authStatus?.state === 'local'
-          ? t('auto.components.settings.orcaAccount.signIn', 'Sign in to Orca')
+          ? t('auto.components.settings.orcaAccount.signIn', 'Sign in to Synapse Lab')
           : null)
   const Icon = page.icon
   const preload = (): void => onPreloadSection?.(sectionId)

@@ -14,7 +14,7 @@
     },
     "delete": {
       "confirmEmail": "Gib zur Bestätigung deine E-Mail-Adresse ein",
-      "title": "Dein Orca-Konto löschen?",
+      "title": "Dein Synapse Lab-Konto löschen?",
       "message": "Dadurch werden {{email}} und die zugehörigen Cloud-Daten dauerhaft gelöscht. Projekte und Dateien auf deinen Computern bleiben erhalten.",
       "action": "Konto löschen",
       "manualTitle": "Wir können dieses Konto nicht automatisch löschen",
@@ -160,7 +160,7 @@
       "untitledSession": "Sitzung ohne Titel"
     },
     "sessionHistoryList": {
-      "orcaWorker": "Orca-Worker",
+      "orcaWorker": "Synapse Lab-Worker",
       "subagent": "Unteragent",
       "messages_one": "{{count}} Nachricht",
       "messages_other": "{{count}} Nachrichten",
@@ -1599,7 +1599,7 @@
         "finishing": "Anmeldung bei {{tool}} wird abgeschlossen…",
         "cantReach": "{{tool}} nicht erreichbar",
         "unsupported": "{{tool}} wird noch nicht unterstützt",
-        "updateNeeded": "{{tool}} erfordert eine neuere Orca-Version"
+        "updateNeeded": "{{tool}} erfordert eine neuere Synapse Lab-Version"
       },
       "finishOnComputer": "In Synapse Lab auf deinem Computer abschließen",
       "importPlan": {
@@ -10097,7 +10097,7 @@
       "connection": {
         "removeLastNote": "Über GitHub kann niemand dem Bot mehr Anfragen stellen. Seine GitHub-Zugriffsliste wird geleert. Nur der Besitzer kann GitHub wieder hinzufügen.",
         "removeNote": "Personen können ihn auf GitHub nicht mehr fragen, und seine über GitHub hinzugefügten Personen werden entfernt. Die Synapse Lab-App bleibt installiert.",
-        "removeOrgNote": "Personen in {{org}} können dem Bot auf GitHub keine Anfragen mehr stellen. Seine dortige GitHub-Zugriffsliste wird geleert. Die Orca-App bleibt dort installiert.",
+        "removeOrgNote": "Personen in {{org}} können dem Bot auf GitHub keine Anfragen mehr stellen. Seine dortige GitHub-Zugriffsliste wird geleert. Die Synapse Lab-App bleibt dort installiert.",
         "removeConfirm": "Entfernen",
         "finishSetup": "Einrichtung abschließen",
         "refresh": "Aktualisieren",

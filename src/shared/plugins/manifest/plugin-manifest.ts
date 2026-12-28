@@ -237,10 +237,7 @@ export {
   type PluginEventName
 } from '../contributions/plugin-event-contribution'
 
-export {
-  isSafePluginId,
-  PLUGIN_ID_MAX_LENGTH
-} from '../installation/plugin-id-format'
+export { isSafePluginId, PLUGIN_ID_MAX_LENGTH } from '../installation/plugin-id-format'
 export { pluginCommandIdSchema } from './plugin-manifest-fields'
 
 export const PREFERRED_PLUGIN_MANIFEST_FILENAME = 'synapse-lab-plugin.json'

@@ -288,4 +288,3 @@ export function BotSidebarChats({
     </div>
   )
 }
-

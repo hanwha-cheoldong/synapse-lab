@@ -182,18 +182,18 @@ function projectWhy(
   return step === 'drivePath'
     ? t(
         'wslMove.offline.driveWhy',
-        'Orca no longer opens Windows-drive projects through WSL. Open this project at {{drivePath}} to keep using it, or remove it from Orca. Your files stay where they are.',
+        'Synapse Lab no longer opens Windows-drive projects through WSL. Open this project at {{drivePath}} to keep using it, or remove it from Synapse Lab. Your files stay where they are.',
         { drivePath: drivePath ?? '' }
       )
     : step === 'noDrivePath'
       ? t(
           'wslMove.offline.driveNoPathWhy',
-          'Orca no longer opens Windows-drive projects through WSL, and this one has no Windows drive path Orca can open. You can remove it from Orca. Your files stay where they are.'
+          'Synapse Lab no longer opens Windows-drive projects through WSL, and this one has no Windows drive path Synapse Lab can open. You can remove it from Synapse Lab. Your files stay where they are.'
         )
       : drive && step === 'none'
         ? t(
             'wslMove.offline.drivePausedWhy',
-            'Orca no longer opens Windows-drive projects through WSL, and opening them at their drive path is paused for now. You can remove this project from Orca. Your files stay where they are.'
+            'Synapse Lab no longer opens Windows-drive projects through WSL, and opening them at their drive path is paused for now. You can remove this project from Synapse Lab. Your files stay where they are.'
           )
         : step === 'convert'
           ? cannotMove
@@ -210,22 +210,22 @@ function projectWhy(
           : step === 'restart'
             ? t(
                 'wslMove.offline.restartWhy',
-                'WSL hosts are off. Restart Orca to open this project from Windows again, or remove it from Orca. Your files stay where they are.'
+                'WSL hosts are off. Restart Synapse Lab to open this project from Windows again, or remove it from Synapse Lab. Your files stay where they are.'
               )
             : step === 'none'
               ? t(
                   'wslMove.offline.pausedWhy',
-                  'Orca no longer opens WSL projects from Windows, and moves to WSL hosts are paused for now. You can remove this project from Orca. Your files stay where they are.'
+                  'Synapse Lab no longer opens WSL projects from Windows, and moves to WSL hosts are paused for now. You can remove this project from Synapse Lab. Your files stay where they are.'
                 )
               : step === 'cannotMove'
                 ? t(
                     'wslMove.offline.cannotMoveWhy',
-                    'Orca no longer opens WSL projects from Windows, and this one can’t move to the {{distro}} host as it is. See why and what you can do, or remove it from Orca. Your files stay where they are.',
+                    'Synapse Lab no longer opens WSL projects from Windows, and this one can’t move to the {{distro}} host as it is. See why and what you can do, or remove it from Synapse Lab. Your files stay where they are.',
                     { distro }
                   )
                 : t(
                     'wslMove.offline.why',
-                    'Orca no longer opens WSL projects from Windows. Move this project to the {{distro}} host to keep using it, or remove it from Orca. Your files stay where they are.',
+                    'Synapse Lab no longer opens WSL projects from Windows. Move this project to the {{distro}} host to keep using it, or remove it from Synapse Lab. Your files stay where they are.',
                     { distro }
                   )
 }

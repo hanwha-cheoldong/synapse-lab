@@ -8,7 +8,10 @@ import {
 import { useAppStore } from '@/store'
 import { proposalCreateParams, templateProposal } from '../../../../shared/bots/create/bot-proposal'
 import { botTemplate } from '../../../../shared/bots/create/bot-templates'
-import { botTemplateBotName, botTemplateWord } from '../../../../shared/bots/create/bot-template-text'
+import {
+  botTemplateBotName,
+  botTemplateWord
+} from '../../../../shared/bots/create/bot-template-text'
 import {
   installMobileBots,
   readMobileBotInstall

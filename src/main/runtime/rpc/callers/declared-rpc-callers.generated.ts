@@ -674,6 +674,12 @@ export const DECLARED_RPC_CALLERS: Readonly<Record<string, RpcMethodCallers>> = 
   'bots.memory.forget': { phone: 'execution-host', teammate: 'refused' },
   'bots.memory.history': { phone: 'execution-host', teammate: 'refused' },
   'bots.memory.undo': { phone: 'execution-host', teammate: 'refused' },
+  'bots.multiAnswer.cancel': { phone: 'refused', teammate: 'refused' },
+  'bots.multiAnswer.pick': { phone: 'refused', teammate: 'refused' },
+  'bots.multiAnswer.retry': { phone: 'refused', teammate: 'refused' },
+  'bots.multiAnswer.start': { phone: 'refused', teammate: 'refused' },
+  'bots.multiAnswer.state': { phone: 'refused', teammate: 'refused' },
+  'bots.multiAnswer.stop': { phone: 'refused', teammate: 'refused' },
   'bots.offer.abandon': { phone: 'refused', teammate: 'refused' },
   'bots.offer.answer': {
     phone: 'execution-host',
@@ -1592,6 +1598,7 @@ export const DECLARED_RPC_CALLERS: Readonly<Record<string, RpcMethodCallers>> = 
   'folderWorkspace.update': { phone: 'refused', teammate: 'refused' },
   'git.abortMerge': { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
   'git.abortRebase': { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
+  'git.addToGitignore': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
   'git.atRiskLocalFiles': {
     phone: 'execution-host',
     teammate: { class: 'scoped', hostWindow: 'none' }

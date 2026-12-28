@@ -31,7 +31,7 @@ export function WslDriveLinksUnknown({
       case 'worktree-links-unreadable':
         return t(
           'wslDriveWorktreeMove.unknown.recordsUnreadable',
-          'Orca couldn’t read this repository’s worktree records at {{path}}. Make sure the folder is reachable, then check again.',
+          'Synapse Lab couldn’t read this repository’s worktree records at {{path}}. Make sure the folder is reachable, then check again.',
           { path: blocker.path }
         )
       case 'not-windows-drive':
@@ -43,7 +43,7 @@ export function WslDriveLinksUnknown({
   }) ?? [
     t(
       'wslDriveWorktreeMove.unknown.failed',
-      'Orca couldn’t check whether this project has workspaces inside WSL.'
+      'Synapse Lab couldn’t check whether this project has workspaces inside WSL.'
     )
   ]
   return (

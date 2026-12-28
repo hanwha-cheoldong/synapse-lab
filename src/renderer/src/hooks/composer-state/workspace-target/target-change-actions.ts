@@ -1,7 +1,6 @@
 import type { ComposerGroups } from '../composer-groups'
 import { getProjectGroupingSettings } from '../../../../../shared/project/grouping/project-grouping-settings'
 
-
 import { useCallback } from 'react'
 import { isLinearLinkedWorkItem } from '@/lib/work-items/linear/linear-linked-work-item'
 import { translate } from '@/i18n/i18n'

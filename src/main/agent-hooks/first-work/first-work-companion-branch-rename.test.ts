@@ -151,7 +151,6 @@ describe('first-work branch rename in a multi-repo task folder', () => {
     ])
   })
 
-
   it('picks one name free in every member and leaves switched or published companions alone', async () => {
     const task = await createTaskFolder(['repo-b', 'repo-c', 'repo-d'])
     git(path.join(task.root, 'repo-b'), 'branch', 'feat/add-test-file')

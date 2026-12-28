@@ -34,10 +34,10 @@ function computerErrorLabel(blocked: BotCreateHostBlock, updatable: boolean, t: 
       return t('bots.new.validation.computerOffline', 'Offline')
     case 'no-bots':
       return updatable
-        ? t('bots.new.validation.updateOrca', 'Update Orca')
+        ? t('bots.new.validation.updateOrca', 'Update Synapse Lab')
         : t('bots.new.validation.botsUnavailable', 'CoBots unavailable')
     case 'needs-server':
-      return t('bots.new.hostNeedsServer', 'Needs Orca server')
+      return t('bots.new.hostNeedsServer', 'Needs Synapse Lab server')
   }
 }
 
@@ -99,7 +99,7 @@ export function BotRunsOnPicker({
     (otherAccount
       ? t(
           'bots.new.computerAccountHint',
-          'Where the CoBot runs, signed in to Orca as {{account}}.',
+          'Where the CoBot runs, signed in to Synapse Lab as {{account}}.',
           {
             account: otherAccount
           }

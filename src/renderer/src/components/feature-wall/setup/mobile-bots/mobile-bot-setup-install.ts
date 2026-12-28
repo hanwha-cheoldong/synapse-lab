@@ -12,7 +12,10 @@ import { botErrorMessage, botErrorText } from '@/components/bots/core/bot-presen
 import type { BotAgentSetup } from '@/components/bots/chats/BotAgentLaunchPicker'
 import type { Bot } from '../../../../../../shared/bot-types'
 import { BOT_PARTLY_MADE_KEPT_WORDS } from '../../../../../../shared/bots/bot-partly-made'
-import { proposalCreateParams, templateProposal } from '../../../../../../shared/bots/create/bot-proposal'
+import {
+  proposalCreateParams,
+  templateProposal
+} from '../../../../../../shared/bots/create/bot-proposal'
 import {
   botTemplateBotName,
   botTemplateWord
@@ -114,12 +117,9 @@ export function clearMobileBotOutcome(hostId: ExecutionHostId, kind: SetupBotKin
 
 /** The host's list read now: the cached one swallows a failed read. */
 async function listHostBots(hostId: ExecutionHostId): Promise<Bot[]> {
-  const { bots } = await callRuntimeRpc<{ bots: Bot[] }>(
-    botHostTarget(hostId),
-    'bots.list',
-    undefined,
-    { timeoutMs: BOTS_LIST_TIMEOUT_MS }
-  )
+  const { bots } = await callRuntimeRpc(botHostTarget(hostId), 'bots.list', undefined, {
+    timeoutMs: BOTS_LIST_TIMEOUT_MS
+  })
   return bots.filter((bot) => !isUnusableMobileBot(hostId, bot.id))
 }
 

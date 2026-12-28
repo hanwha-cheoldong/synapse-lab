@@ -213,7 +213,7 @@
 1 src/renderer/src/components/right-sidebar/ai-vault/session-list/AiVaultSessionHistoryDialog.tsx:wildcard
 1 src/renderer/src/components/right-sidebar/ai-vault/session-list/use-ai-vault-session-display-title.ts:wildcard
 1 src/renderer/src/components/right-sidebar/checks-panel/comments/comment-controls.tsx:wildcard
-2 src/renderer/src/components/right-sidebar/checks-panel/panel/use-checks-panel-controller-state.tsx:wildcard
+3 src/renderer/src/components/right-sidebar/checks-panel/panel/use-checks-panel-controller-state.tsx:wildcard
 1 src/renderer/src/components/right-sidebar/checks-panel/review-state/use-checks-panel-context-state.tsx:wildcard
 2 src/renderer/src/lib/files/explorer/file-explorer-operation-owner.ts:wildcard
 1 src/renderer/src/components/right-sidebar/file-explorer/selection/useFileExplorerKeys.ts:wildcard

@@ -556,7 +556,7 @@
 1 src/main/ipc/filesystem/source-control/filesystem-git-commit-generation-handlers.ts
 4 src/main/ipc/filesystem/source-control/filesystem-git-diff-handlers.ts
 1 src/main/ipc/filesystem/source-control/filesystem-git-history-handlers.ts
-7 src/main/ipc/filesystem/source-control/filesystem-git-index-handlers.ts
+8 src/main/ipc/filesystem/source-control/filesystem-git-index-handlers.ts # git:addToGitignore uses validateGitRelativeFilePath
 4 src/main/ipc/filesystem/source-control/filesystem-git-ipc-registration.ts # lazy Git handler groups moved from filesystem.ts
 1 src/main/ipc/filesystem/source-control/filesystem-git-model-discovery-handlers.ts
 1 src/main/ipc/filesystem/source-control/filesystem-git-pull-request-generation-handlers.ts
@@ -1644,7 +1644,8 @@
 2 src/main/worker-threads/worker-send-ledger.ts
 2 src/main/workspace-hooks/hook-orca-cli-env.ts
 1 src/main/workspace-hooks/hooks.ts
-1 src/main/workspace-hooks/issue-command-file.ts
+1 src/main/markdown-translate/markdown-translate-service.ts # agent env prep, same call as dictation cleanup; runs per user-started translation
+3 src/main/workspace-hooks/issue-command-file.ts
 1 src/main/workspaces/authorized-roots/registered-worktree-root-probes.ts
 3 src/main/workspaces/catalog/detected-worktree-scan-cache.ts
 6 src/main/workspaces/catalog/folder-repo-git-conversion.ts

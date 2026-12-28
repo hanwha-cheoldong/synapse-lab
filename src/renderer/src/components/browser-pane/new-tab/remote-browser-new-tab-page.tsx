@@ -47,7 +47,7 @@ export function RemoteBrowserNewTabPage({
               ...failure,
               description: t(
                 'browser.loadFailure.addressNotConfirmed',
-                'Orca couldn’t confirm that the server opened this address.'
+                'Synapse Lab couldn’t confirm that the server opened this address.'
               )
             }
           : failure

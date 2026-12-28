@@ -44,7 +44,7 @@ export function AddRepoExistingWslHostOffer({
         {hostOnly
           ? t(
               'sidebar.wslHostOffer.hostOnlyExistingWhy',
-              'Orca no longer opens WSL folders from Windows.'
+              'Synapse Lab no longer opens WSL folders from Windows.'
             )
           : t(
               'sidebar.wslHostOffer.existingWhy',

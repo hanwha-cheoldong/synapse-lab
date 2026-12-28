@@ -12,8 +12,7 @@ vi.mock('node:os', async () => {
 
 const { readHooksJson } =
   await import('../../../agent-hooks/installation/configuration/hooks-json-read')
-const { mutateRealHomeHooksPreservingUserTrust } =
-  await import('./codex-user-hook-trust-moves')
+const { mutateRealHomeHooksPreservingUserTrust } = await import('./codex-user-hook-trust-moves')
 const { writeCodexRuntimeUserHookRefreshEffects } =
   await import('../../hooks/installation/codex-hook-refresh-effects')
 const { writeCodexHookInstallEffects } =

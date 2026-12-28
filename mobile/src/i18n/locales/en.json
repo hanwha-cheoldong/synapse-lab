@@ -6711,7 +6711,7 @@
       "tasksComputerStorageHint": "Your token is stored on the computer Synapse Lab uses for Tasks.",
       "createToken": "Create an API token",
       "failed": "Connection failed",
-      "serverNeedsUpdate": "This server needs an Synapse Lab update first. Connect Jira in Synapse Lab desktop instead.",
+      "serverNeedsUpdate": "This server needs a Synapse Lab update first. Connect Jira in Synapse Lab desktop instead.",
       "updateHost": "Update Synapse Lab on this host to browse Jira on mobile."
     },
     "github": {

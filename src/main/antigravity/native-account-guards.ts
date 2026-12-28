@@ -1,5 +1,8 @@
 import { MANAGED_ACCOUNT_DISPLAY_NAME_MAX_LENGTH } from '../../shared/agent-accounts/managed-account-display-names'
-import type { StoredAntigravityAccount, VerifiedAntigravityLogin } from './accounts/native-account-store'
+import type {
+  StoredAntigravityAccount,
+  VerifiedAntigravityLogin
+} from './accounts/native-account-store'
 
 export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)

@@ -21,7 +21,6 @@ function getHookInspectionTarget(hostId: ExecutionHostId): RuntimeClientTarget {
   return target
 }
 
-
 /** `background`: a render-driven probe that must not boot a stopped WSL distro; launches omit it. `createSource`: read the ref a create checks out. */
 export async function checkRuntimeHooks(
   hostId: ExecutionHostId,

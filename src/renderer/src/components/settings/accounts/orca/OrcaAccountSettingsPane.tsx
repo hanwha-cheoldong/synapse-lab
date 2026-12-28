@@ -38,7 +38,7 @@ export function accountStatusCopy(
   if (state === 'unconfigured') {
     return t(
       'auto.components.settings.orcaAccount.unavailable',
-      'Orca sign-in is unavailable in this build.'
+      'Synapse Lab sign-in is unavailable in this build.'
     )
   }
   if (state === 'local') {
@@ -146,7 +146,7 @@ export function OrcaAccountSettingsPane(): React.JSX.Element {
               <OrcaSignInButton size="sm" disabled={!canConnect}>
                 {authStatus?.state === 'reconnect-required'
                   ? t('auto.components.settings.orcaAccount.signInAgain', 'Sign in again')
-                  : t('auto.components.settings.orcaAccount.signIn', 'Sign in to Orca')}
+                  : t('auto.components.settings.orcaAccount.signIn', 'Sign in to Synapse Lab')}
               </OrcaSignInButton>
             )}
             {connected ? null : <OrcaSignInWaitNotice className="basis-full" />}
@@ -166,7 +166,7 @@ export function OrcaAccountSettingsPane(): React.JSX.Element {
               <p>
                 {t(
                   'auto.components.settings.orcaAccount.managed',
-                  'Your team manages some Orca settings.'
+                  'Your team manages some Synapse Lab settings.'
                 )}
               </p>
               {showReporting && (
@@ -236,7 +236,7 @@ export function OrcaAccountSettingsPane(): React.JSX.Element {
         />
         <SettingsNavigationRow
           icon={<Smartphone className="size-4" />}
-          title={t('auto.components.settings.orcaAccount.relayTitle', 'Orca Relay')}
+          title={t('auto.components.settings.orcaAccount.relayTitle', 'Synapse Lab Relay')}
           description={t(
             'auto.components.settings.orcaAccount.relayDescription',
             'Reach this desktop from your phone on any network.'

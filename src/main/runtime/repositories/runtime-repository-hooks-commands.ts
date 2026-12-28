@@ -104,7 +104,11 @@ export class RuntimeRepositoryHooksCommands<TRepo extends WorkspaceHookOwner = R
       hooks,
       setupRunPolicy: getEffectiveSetupRunPolicy(repo),
       // A wire identifier shipped clients compare; configFileName names the file actually read.
-      source: hasFile ? (LEGACY_REPO_CONFIG_FILE_NAME as 'orca.yaml') : hooks ? ('legacy' as const) : null,
+      source: hasFile
+        ? (LEGACY_REPO_CONFIG_FILE_NAME as 'orca.yaml')
+        : hooks
+          ? ('legacy' as const)
+          : null,
       ...(config ? { configFileName: config.fileName } : {}),
       // Why: `hooks` drops defaultTabs, so clients gate the setup choice on this instead.
       setupConfig,

@@ -26,8 +26,7 @@
     },
     "sessionHistoryList": {
       "messages_one": "{{count}} message",
-      "messages_other": "{{count}} messages",
-      "orcaWorker": "Synapse Lab worker"
+      "messages_other": "{{count}} messages"
     }
   },
   "agents": {
@@ -574,10 +573,6 @@
       "connect": {
         "ipAllowList": "Your organization's IP allow list blocks Synapse Lab. In your GitHub organization settings, under IP allow list, turn on \"Enable IP allow list configuration for installed GitHub Apps\".",
         "readsOnly": "Synapse Lab only reads your GitHub username and id."
-      },
-      "connection": {
-        "removeNote": "People can no longer ask it on GitHub, and its GitHub people are cleared. The Synapse Lab app stays installed.",
-        "removeOrgNote": "People in {{org}} can no longer ask it on GitHub, and its GitHub people there are cleared. The Synapse Lab app stays installed there."
       },
       "errors": {
         "alreadyLinked": "This Synapse Lab account is linked to another GitHub user. Unlink it from ⋯ on the GitHub page first.",
@@ -1639,12 +1634,6 @@
       "updateToVersion": "Update to Synapse Lab {{version}}"
     },
     "bots": {
-      "githubStatus": {
-        "notInstalled": "Synapse Lab not installed"
-      },
-      "linearStatus": {
-        "notInstalled": "Synapse Lab not installed"
-      },
       "memoryHistory": {
         "kept": "Synapse Lab · {{chat}} wrote over it",
         "tidied_one": "Tidied {{count}} line",
@@ -1769,8 +1758,6 @@
       "unsupportedLayout": "Synapse Lab doesn't support this GitHub Project layout yet."
     },
     "jiraConnect": {
-      "serverNeedsUpdate": "This server needs an Synapse Lab update first. Connect Jira in Synapse Lab desktop instead.",
-      "tasksComputerStorageHint": "Your token is stored on the computer Synapse Lab uses for Tasks.",
       "updateHost": "Update Synapse Lab on this host to browse Jira on mobile."
     },
     "pickerProjection": {
@@ -1798,9 +1785,6 @@
       "count_other": "{{count}} repositories",
       "partialLoadFailed_one": "{{failed}} of {{count}} repository failed to load.",
       "partialLoadFailed_other": "{{failed}} of {{count}} repositories failed to load."
-    },
-    "tasksCreateDrawers": {
-      "tasksComputerKeyHint": "Your key is stored on the computer Synapse Lab uses for Tasks."
     },
     "workspaceTrustDrawers": {
       "directories_one": "{{count}} directory",

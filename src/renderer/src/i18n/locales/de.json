@@ -203,8 +203,8 @@
         "installLockWaitGivesUp_one": "Warte, bis eine andere Synapse Lab-Installation in dieser Distribution fertig ist. Andernfalls hört Synapse Lab in etwa {{count}} Minute auf zu warten.",
         "installLockWaitGivesUp_other": "Warte, bis eine andere Synapse Lab-Installation in dieser Distribution fertig ist. Andernfalls hört Synapse Lab in etwa {{count}} Minuten auf zu warten.",
         "installLockWaitHolderGone": "Die andere Synapse Lab-Installation in dieser Distribution wurde beendet. Synapse Lab übernimmt in wenigen Sekunden.",
-        "downloadingNode": "Node.js wird heruntergeladen, das der Orca-Server benötigt. Bei langsamer Verbindung kann das einige Minuten dauern.",
-        "downloadingNodeSized": "Node.js ({{mb}} MB) wird heruntergeladen, das der Orca-Server benötigt. Bei langsamer Verbindung kann das einige Minuten dauern.",
+        "downloadingNode": "Node.js wird heruntergeladen, das der Synapse Lab-Server benötigt. Bei langsamer Verbindung kann das einige Minuten dauern.",
+        "downloadingNodeSized": "Node.js ({{mb}} MB) wird heruntergeladen, das der Synapse Lab-Server benötigt. Bei langsamer Verbindung kann das einige Minuten dauern.",
         "setAsideServerRunning": "In {{distro}} läuft noch ein Synapse-Lab-Server (Prozess {{pid}}). Schließen Sie Synapse Lab überall sonst, wo es mit {{distro}} verbunden ist. Läuft der Server weiter, beenden Sie ihn mit `kill {{pid}}` in {{distro}}. Dadurch werden auch seine offenen Terminals und Agenten beendet. Versuchen Sie es dann erneut.",
         "setAsidePortHere": "Ein Programm in {{distro}} verwendet Port {{port}}. Schließe es und versuche es dann erneut.",
         "setAsidePortOtherDistro": "Ein Programm in einer anderen WSL-Distribution verwendet Port {{port}}. Schließe es und versuche es dann erneut.",
@@ -7202,7 +7202,7 @@
             "connectionLostBody": "Die Verbindung zum Server wurde unterbrochen. Synapse Lab versucht automatisch, sie wiederherzustellen. Sobald die Verbindung wieder besteht, werden die Terminals fortgesetzt.",
             "reattachingBody": "Synapse Lab stellt die Verbindung dieses Terminals zu {{server}} automatisch wieder her.",
             "serverReplacedTitle": "Auf diesem Host läuft ein anderer Synapse Lab-Server",
-            "serverReplacedBody": "Synapse Lab verbindet sich als ein anderer SSH-Benutzer mit dem Host oder dessen Server wurde neu installiert. Daher kann dieses Terminal nicht durch erneutes Verbinden wiederhergestellt werden. Wähle in den Einstellungen für diesen Server „Vergessen…“ und verbinde dann den SSH-Host, um diesen Computer mit dem dort laufenden Orca-Server zu koppeln.",
+            "serverReplacedBody": "Synapse Lab verbindet sich als ein anderer SSH-Benutzer mit dem Host oder dessen Server wurde neu installiert. Daher kann dieses Terminal nicht durch erneutes Verbinden wiederhergestellt werden. Wähle in den Einstellungen für diesen Server „Vergessen…“ und verbinde dann den SSH-Host, um diesen Computer mit dem dort laufenden Synapse Lab-Server zu koppeln.",
             "serverReplacedButton": "Servereinstellungen öffnen",
             "terminalNotFoundTitle": "Terminal auf {{server}} nicht gefunden",
             "terminalNotFoundBody": "Synapse Lab verbindet es erneut, sobald es wieder verfügbar ist. Erneut verbinden, um es jetzt zu versuchen."
@@ -7559,7 +7559,7 @@
             "1fbc51cc77": "Haustier ausblenden",
             "petFallbackLabel": "Haustier",
             "petHiddenLabel": "{{pet}} ausgeblendet",
-            "showOutsideWindow": "Außerhalb des Orca-Fensters anzeigen",
+            "showOutsideWindow": "Außerhalb des Synapse Lab-Fensters anzeigen",
             "outsideUnavailable": "Unter Wayland nicht verfügbar"
           },
           "PortsStatusSegment": {
@@ -8608,7 +8608,7 @@
           "updateAction_other": "{{count}} Skills aktualisieren"
         },
         "SkillUpdateRow": {
-          "replaceWithOrca": "Durch die Kopie dieser Orca-Version ersetzen (Sicherungskopie wird beibehalten)"
+          "replaceWithOrca": "Durch die Kopie dieser Synapse Lab-Version ersetzen (Sicherungskopie wird beibehalten)"
         },
         "SkillFreshnessStatusPill": {
           "updateAvailable": "Aktualisierung verfügbar",
@@ -11600,7 +11600,7 @@
           "e7a3ae8c4e": "Mobil",
           "174f4a3c6d": "Terminals und Agenten vom Smartphone aus steuern.",
           "682293cadf": "Die Synapse Lab Mobile-Schaltfläche oben in der linken Seitenleiste anzeigen.",
-          "d4f2b65f30": "Die Orca-Mobile-Verknüpfung in der Seitenleiste anzeigen.",
+          "d4f2b65f30": "Die Synapse Lab-Mobile-Verknüpfung in der Seitenleiste anzeigen.",
           "49089c92b3": "Schaltfläche „Synapse Lab Mobile“ anzeigen",
           "signInOutro": ", dann melde dich unten an oder kopple es.",
           "accountAccessNote": "Smartphones, die bei deinem Konto angemeldet sind, können diesen Computer öffnen."
@@ -15994,7 +15994,7 @@
           "unsavedEditsAfterRestart": "Deine nicht gespeicherten Änderungen in den verschobenen Projekten erscheinen nach einem Neustart von Synapse Lab.",
           "launchSessionEnded": "Terminals auf diesem Mac haben möglicherweise den Zugriff auf das lokale Netzwerk verloren, weil die SSH-Sitzung beendet wurde, die den Synapse Lab-Server dieses Hosts gestartet hat. Den Synapse Lab-Server neu starten, um den Zugriff wiederherzustellen.",
           "behindRolledBack": "Führt eine ältere Version des Synapse Lab-Servers als diese App aus; das letzte Update wurde zurückgesetzt. Über „Server aktualisieren“ erneut versuchen.",
-          "behindStartFailed": "Führt eine ältere Version des Orca-Servers als diese App aus; die neue konnte zweimal nicht starten. Über „Server aktualisieren“ erneut versuchen.",
+          "behindStartFailed": "Führt eine ältere Version des Synapse Lab-Servers als diese App aus; die neue konnte zweimal nicht starten. Über „Server aktualisieren“ erneut versuchen.",
           "behindNoTemplate": "Führt eine Version des Synapse Lab-Servers aus, die diese App nicht aktualisieren kann; dieser Build enthält keinen Server für diesen Host.",
           "behindMigrating": "Führt den Synapse Lab-Server aus, der nach Abschluss der Projektverschiebung aktualisiert wird.",
           "behindCheckFailed": "Führt den Synapse Lab-Server aus; Synapse Lab konnte nicht prüfen, ob seine Version älter als die dieser App ist.",
@@ -16014,7 +16014,7 @@
           "setupSeeDetails": "Synapse Lab konnte seinen Server auf diesem Host nicht starten. Die Ursache steht in den Details dieses Hosts unter Einstellungen > Remote-Hosts > SSH-Hosts.",
           "linkedProjects": "Der Synapse Lab-Server dieses Hosts hatte bereits {{paths}}, daher verwendet dieser Desktop jetzt die Kopie des Servers. Die Tabs dieses Desktops und {{count}} Automatisierungen dort wurden nicht verschoben, und von ihm dort erstellte Worktrees werden als externe Worktrees angezeigt.",
           "olderTerminals": "{{count}} Terminals, die von einer älteren Synapse Lab-Version gestartet wurden, laufen noch auf diesem Host und beenden sich nicht von selbst. Schließe sie in dieser Synapse Lab-Version oder beende sie auf dem Host und verbinde dich dann erneut.",
-          "runtimeMissingLibrary": "Diesem Host fehlt eine Systembibliothek, die der Orca-Server benötigt, meist libstdc++. Die Bibliothek auf dem Host installieren (Alpine: apk add libstdc++; Debian oder Ubuntu: apt install libstdc++6) und anschließend erneut verbinden."
+          "runtimeMissingLibrary": "Diesem Host fehlt eine Systembibliothek, die der Synapse Lab-Server benötigt, meist libstdc++. Die Bibliothek auf dem Host installieren (Alpine: apk add libstdc++; Debian oder Ubuntu: apt install libstdc++6) und anschließend erneut verbinden."
         },
         "ZcodeCliSetupSection": {
           "title": "GLM mit ZCode verwenden",
@@ -16087,7 +16087,7 @@
           "nothingNew": "Keine neuen Elemente zum Hinzufügen.",
           "notReflected": "In der älteren Version geändert oder entfernt; der Server behält seine eigene Kopie",
           "cancel": "Abbrechen",
-          "pathConflict": "Es wurde nichts verschoben: {{path}} ist auf dem Orca-Server dieses Hosts bereits als anderes Projekt vorhanden. Um das Projekt des Servers zu verwenden, schließe diesen Dialog und wähle im Menü des Hosts „Version des Servers beibehalten…“.",
+          "pathConflict": "Es wurde nichts verschoben: {{path}} ist auf dem Synapse Lab-Server dieses Hosts bereits als anderes Projekt vorhanden. Um das Projekt des Servers zu verwenden, schließe diesen Dialog und wähle im Menü des Hosts „Version des Servers beibehalten…“.",
           "confirm": "Neue Projekte verschieben",
           "kind": {
             "repository": "Repository {{name}}",
@@ -16333,10 +16333,10 @@
           "noServers": "Keine Server",
           "makeLocalDefault": "Neue Projekte auf diesem Computer öffnen",
           "updateArrow": "→ {{version}}",
-          "wslProjectsMoved": "Einige WSL-Projekte lassen sich nur in der Orca-App auf dem betreffenden Computer öffnen",
-          "wslProjectsMovedHelp": "Die Orca-App auf dem betreffenden Computer hat einige Projekte auf einen WSL-Host verschoben, und orca serve kann sie nicht öffnen. Beende orca serve dort und öffne die Orca-App, um sie zu verwenden.",
-          "wslProjectsNeedApp": "Die WSL-Projekte dieses Servers benötigen die Orca-App",
-          "wslProjectsNeedAppHelp": "Dieser Server enthält Projekte in einer WSL-Distribution. WSL-Hosts laufen nur in der Orca-App; verwende daher für diese Projekte die Orca-App auf dem betreffenden Computer als Server statt orca serve.",
+          "wslProjectsMoved": "Einige WSL-Projekte lassen sich nur in der Synapse Lab-App auf dem betreffenden Computer öffnen",
+          "wslProjectsMovedHelp": "Die Synapse Lab-App auf dem betreffenden Computer hat einige Projekte auf einen WSL-Host verschoben, und orca serve kann sie nicht öffnen. Beende orca serve dort und öffne die Synapse Lab-App, um sie zu verwenden.",
+          "wslProjectsNeedApp": "Die WSL-Projekte dieses Servers benötigen die Synapse Lab-App",
+          "wslProjectsNeedAppHelp": "Dieser Server enthält Projekte in einer WSL-Distribution. WSL-Hosts laufen nur in der Synapse Lab-App; verwende daher für diese Projekte die Synapse Lab-App auf dem betreffenden Computer als Server statt orca serve.",
           "sharedLinks_one": "Geteilt · {{count}} Link",
           "sharedLinks_other": "Geteilt · {{count}} Links"
         },
@@ -19056,7 +19056,7 @@
         "PhoneCarousel": {
           "96d651cb87": "Terminal-Sitzung",
           "93217b41c1": "Worktree-Liste",
-          "89c7713645": "Orca-Mobile-Startbildschirm"
+          "89c7713645": "Synapse Lab-Mobile-Startbildschirm"
         },
         "mobile": {
           "platform": {
@@ -24495,7 +24495,7 @@
         "connecting": "Verbindung mit {{distro}} wird hergestellt…",
         "startFailed": "{{distro}} konnte nicht gestartet werden. In den Einstellungen unter Entfernte Synapse Lab-Server prüfen.",
         "startFailedTitle": "{{distro}} konnte nicht gestartet werden",
-        "startFailedNext": "Prüfe es unter Einstellungen → Remote-Hosts → Entfernte Orca-Server.",
+        "startFailedNext": "Prüfe es unter Einstellungen → Remote-Hosts → Entfernte Synapse Lab-Server.",
         "unverifiable": "Synapse Lab konnte nicht prüfen, ob {{distro}} läuft",
         "startToSend": "Starte {{distro}}, um zu senden.",
         "startToLoad": "{{distro}} starten, um zu laden",
@@ -26790,7 +26790,7 @@
         }
       },
       "hostScope": {
-        "usageDataThisComputer": "Dieser Schalter gilt nur für diesen Computer. Server, die Synapse Lab über WSL oder SSH einrichtet, senden selbst keine anonymen Nutzungsdaten. Ein anderer Computer mit der Orca-App hat seinen eigenen Schalter.",
+        "usageDataThisComputer": "Dieser Schalter gilt nur für diesen Computer. Server, die Synapse Lab über WSL oder SSH einrichtet, senden selbst keine anonymen Nutzungsdaten. Ein anderer Computer mit der Synapse Lab-App hat seinen eigenen Schalter.",
         "diagnosticsThisComputer": "Die Datei betrifft Synapse Lab auf diesem Computer, nicht auf {{host}}.",
         "loadFailed": "Die Einstellungen für diesen Host konnten nicht geladen werden.",
         "updateHostToChange": "Aktualisiere Synapse Lab auf {{host}}, um diese Einstellung dort zu ändern.",
@@ -28024,7 +28024,7 @@
   },
   "rendererRecovery": {
     "restart": "Synapse Lab neu starten",
-    "restartDetail": "Wenn ein weiterer Versuch nicht hilft, starte Synapse Lab neu. Dabei werden alle Orca-Fenster geschlossen.",
+    "restartDetail": "Wenn ein weiterer Versuch nicht hilft, starte Synapse Lab neu. Dabei werden alle Synapse Lab-Fenster geschlossen.",
     "restartFailed": "Synapse Lab konnte nicht neu gestartet werden. Versuche es erneut oder beende Synapse Lab und öffne es wieder.",
     "reload": "Neu laden",
     "copyCommands": "Befehle kopieren",
@@ -28193,8 +28193,8 @@
     "noMainSessions": "Keine Hauptsitzungen in dieser Liste",
     "noSubagents": "Keine Unteragenten in dieser Liste",
     "showAllSessions": "Alle Sitzungen anzeigen",
-    "includesOrcaWorkers": "Enthält Orca-Worker",
-    "orcaWorker": "Orca-Worker",
+    "includesOrcaWorkers": "Enthält Synapse Lab-Worker",
+    "orcaWorker": "Synapse Lab-Worker",
     "codexSubagent": "Unteragent",
     "antigravityReferenceDescription": "Setzt die Unterhaltung in einer neuen Antigravity-CLI-Unterhaltung mit diesem Transkript als Referenz fort.",
     "searchHitSourceHost": "Auf {{value0}} gefunden",
@@ -29758,7 +29758,7 @@
       "automationsPendingMany": "{{n}} Automatisierungen sind auf dem Host vorerst deaktiviert. Synapse Lab fordert den Host weiterhin auf, sie wieder zu aktivieren.",
       "reset": "Der Verschiebevorgang wurde gestoppt und alles wurde wiederhergestellt. Die Projekte funktionieren auf diesem Computer wie zuvor; pausierte Terminals starten beim Öffnen wieder.",
       "resetReason": "Grund für den Abbruch: {{detail}}",
-      "resetHostNotProven": "Der Orca-Server in {{distro}} konnte nicht bestätigen, dass er in dieser Distribution läuft. Beende Synapse Lab und öffne es erneut, und verbinde dann den Host {{distro}} in den Einstellungen. Wenn dort „Als WSL-Host neu starten“ angeboten wird, wähle es. Versuche es dann erneut.",
+      "resetHostNotProven": "Der Synapse Lab-Server in {{distro}} konnte nicht bestätigen, dass er in dieser Distribution läuft. Beende Synapse Lab und öffne es erneut, und verbinde dann den Host {{distro}} in den Einstellungen. Wenn dort „Als WSL-Host neu starten“ angeboten wird, wähle es. Versuche es dann erneut.",
       "waiting": "Der Verschiebevorgang hat den {{distro}}-Host möglicherweise erreicht, aber der Host antwortet nicht. Diese Projekte bleiben hier schreibgeschützt, bis der Host wieder antwortet. Den Host in den Einstellungen verbinden, dann diesen Dialog erneut öffnen und einen Verschiebevorgang starten: Synapse Lab schließt zuerst den bisherigen Vorgang ab oder macht ihn rückgängig.",
       "reloading": "Wird neu geladen…",
       "reload": "Jetzt neu laden",
@@ -29812,7 +29812,7 @@
       "finishedEarlierMove": "Synapse Lab hat zunächst einen früheren Verschiebevorgang nach {{distro}} abgeschlossen. Das Fenster neu laden und dann diesen Verschiebevorgang erneut starten.",
       "hostLaunchUnproven": "Der Synapse Lab-Server in {{distro}} läuft mit dieser Synapse Lab-Version, kann diese Projekte aber nicht übernehmen, daher hilft ein Update nicht. Er wurde möglicherweise außerhalb der WSL-Hosts gestartet, etwa von einem SSH-Host. Entferne den Host {{distro}} in den Einstellungen und füge ihn dann erneut hinzu.",
       "hostNotWslLaunched": "Der Synapse Lab-Server in {{distro}} wurde nicht als WSL-Host gestartet (meist hat ihn ein SSH-Host für diese Distribution gestartet), daher kann er diese Projekte nicht übernehmen. Ein Update hilft nicht. Wähle in den Einstellungen beim Host {{distro}} „Als WSL-Host neu starten“ und versuche es dann erneut.",
-      "hostDistroIdUnproven": "Der Orca-Server in {{distro}} wurde ohne die ID gestartet, die Windows dieser Distribution gibt, daher kann er diese Projekte nicht übernehmen. Wähle in den Einstellungen beim Host {{distro}} „Als WSL-Host neu starten“ und versuche es dann erneut.",
+      "hostDistroIdUnproven": "Der Synapse Lab-Server in {{distro}} wurde ohne die ID gestartet, die Windows dieser Distribution gibt, daher kann er diese Projekte nicht übernehmen. Wähle in den Einstellungen beim Host {{distro}} „Als WSL-Host neu starten“ und versuche es dann erneut.",
       "mappedDriveUnverifiable": "Synapse Lab konnte einen Laufwerksbuchstaben, auf dem einige Projekte gespeichert sind, nicht prüfen. Stelle sicher, dass das Laufwerk verbunden ist, und versuche es dann erneut.",
       "nothingMovable": "Keines dieser Projekte kann bisher auf den Host {{distro}} verschoben werden. Bei jedem steht, warum.",
       "unsavedTextNotKept": "Es wurde nichts verschoben, weil die nicht gespeicherten Änderungen in den folgenden Dateien beim Verschieben verloren gegangen wären. Diese Änderungen speichern oder rückgängig machen und dann erneut versuchen. Wenn eine Datei nicht geöffnet ist, die Änderungsansicht, in der sie bearbeitet wurde (zum Beispiel „Alle Änderungen“), erneut öffnen. Auch nach einem Neustart von Synapse Lab ist das Verschieben wieder möglich, diese Änderungen können dabei aber verworfen werden.",
@@ -29982,7 +29982,7 @@
       "workspaceRestart": "WSL-Hosts sind deaktiviert. Starte Synapse Lab neu, um diesen Arbeitsbereich wieder von Windows aus zu öffnen. Deine Dateien bleiben, wo sie sind.",
       "workspaceFinishRemoval": "Synapse Lab konnte den Host {{distro}} nicht vollständig entfernen. Entferne ihn in den WSL-Host-Einstellungen erneut, dann kannst du diesen Ordner dort hinzufügen. Seine Tabs und Chats bleiben bei diesem Eintrag.",
       "workspaceAddOnHost": "Du kannst diesen Ordner auch auf dem {{distro}}-Host hinzufügen. Seine Tabs und Chats bleiben bei diesem Eintrag.",
-      "workspaceWsl1": "{{distro}} verwendet WSL 1 und kann keinen Orca-Host ausführen. Konvertiere es mit {{command}}, dann kannst du diesen Ordner auf seinem Host hinzufügen. Seine Tabs und Chats bleiben bei diesem Eintrag.",
+      "workspaceWsl1": "{{distro}} verwendet WSL 1 und kann keinen Synapse Lab-Host ausführen. Konvertiere es mit {{command}}, dann kannst du diesen Ordner auf seinem Host hinzufügen. Seine Tabs und Chats bleiben bei diesem Eintrag.",
       "title": "Offline: von Windows aus geöffnet in {{distro}}",
       "driveTitle": "Offline: über {{distro}} geöffnet",
       "why": "Synapse Lab öffnet WSL-Projekte nicht mehr von Windows aus. Verschiebe dieses Projekt auf den Host {{distro}}, um es weiter zu nutzen, oder entferne es aus Synapse Lab. Deine Dateien bleiben, wo sie sind.",
@@ -30015,7 +30015,7 @@
       "openSettings": "WSL-Host-Einstellungen öffnen",
       "driveNoPathWhy": "Synapse Lab öffnet Projekte auf Windows-Laufwerken nicht mehr über WSL, und dieses hat keinen Windows-Laufwerkspfad, den Synapse Lab öffnen kann. Du kannst es aus Synapse Lab entfernen. Deine Dateien bleiben, wo sie sind.",
       "folderDriveNoPathWhy": "Synapse Lab öffnet Ordner auf Windows-Laufwerken nicht mehr über WSL, und diese haben keinen Windows-Laufwerkspfad, den Synapse Lab öffnen kann. Du kannst diese Ordner-Arbeitsbereiche aus Synapse Lab entfernen. Deine Dateien bleiben, wo sie sind.",
-      "wsl1CannotMove": "{{distro}} verwendet WSL 1 und kann keinen Orca-Host ausführen. Konvertiere es mit {{command}} und öffne dieses Menü dann erneut, um zu sehen, wie du dieses Projekt auf seinem Host nutzen kannst, oder entferne es aus Synapse Lab.",
+      "wsl1CannotMove": "{{distro}} verwendet WSL 1 und kann keinen Synapse Lab-Host ausführen. Konvertiere es mit {{command}} und öffne dieses Menü dann erneut, um zu sehen, wie du dieses Projekt auf seinem Host nutzen kannst, oder entferne es aus Synapse Lab.",
       "cannotMoveWhy": "Synapse Lab öffnet WSL-Projekte nicht mehr von Windows aus, und dieses Projekt kann in seinem jetzigen Zustand nicht auf den Host {{distro}} verschoben werden. Sieh dir an, warum und was du tun kannst, oder entferne es aus Synapse Lab. Deine Dateien bleiben, wo sie sind.",
       "triesFailed": "Die letzten Versuche, Projekte auf den Host {{distro}} zu verschieben, sind fehlgeschlagen.",
       "moveToDrive": "Auf dein Windows-Laufwerk verschieben…",
@@ -30721,7 +30721,7 @@
     },
     "pet": {
       "openOrca": "Synapse Lab öffnen",
-      "moveInside": "Zurück ins Orca-Fenster verschieben",
+      "moveInside": "Zurück ins Synapse Lab-Fenster verschieben",
       "hide": "Haustier ausblenden"
     }
   },
@@ -31794,7 +31794,7 @@
         "notInstalled": "Angemeldet als @{{login}}. Installiere die Synapse Lab-App in den Repositorys, in denen der CoBot arbeiten darf.",
         "removeLastNote": "Über GitHub kann niemand dem Bot mehr Anfragen stellen. Seine GitHub-Zugriffsliste wird geleert. Nur der Besitzer kann GitHub wieder hinzufügen.",
         "removeNote": "Über diese GitHub-Verbindung kann niemand dem CoBot mehr Anfragen stellen. Die zugehörige Zugriffsliste wird geleert. Die Synapse Lab-App bleibt installiert.",
-        "removeOrgNote": "Personen in {{org}} können dem Bot auf GitHub keine Anfragen mehr stellen. Seine dortige GitHub-Zugriffsliste wird geleert. Die Orca-App bleibt dort installiert.",
+        "removeOrgNote": "Personen in {{org}} können dem Bot auf GitHub keine Anfragen mehr stellen. Seine dortige GitHub-Zugriffsliste wird geleert. Die Synapse Lab-App bleibt dort installiert.",
         "removeConfirm": "Entfernen",
         "finishSetup": "Einrichtung abschließen",
         "orgDescription": "{{repos}} · angemeldet als @{{login}}",

@@ -131,7 +131,7 @@ function MobileTasksJiraConnectDrawer({ model }: { model: JiraConnectDrawerModel
         err instanceof JiraConnectRefusedError
           ? t(
               'tasks.jiraConnect.serverNeedsUpdate',
-              'This server needs an Orca update first. Connect Jira in Orca desktop instead.'
+              'This server needs a Synapse Lab update first. Connect Jira in Synapse Lab desktop instead.'
             )
           : err instanceof Error && err.message
             ? err.message
@@ -214,7 +214,7 @@ function MobileTasksJiraConnectDrawer({ model }: { model: JiraConnectDrawerModel
         <SettingsNote>
           {t(
             'tasks.jiraConnect.tasksComputerStorageHint',
-            'Your token is stored on the computer Orca uses for Tasks.'
+            'Your token is stored on the computer Synapse Lab uses for Tasks.'
           )}
         </SettingsNote>
       )}
