@@ -24371,8 +24371,8 @@
         "configurationWarning": "Предупреждение конфигурации {{agent}}. Подробнее.",
         "deprecationNotice": "Уведомление об устаревании {{agent}}. Подробнее.",
         "dshSandboxKept": "Этот чат был сохранён с включённой песочницей DeepSeek Harness, поэтому команды и изменения файлов запускаются в ней. При «Полном доступе» Synapse Lab автоматически одобряет запросы на выход за её пределы. Чтобы работать без песочницы, начните новый чат.",
-        "mcpCliOutdated": "Не подключено: {{servers}}. Claude Code {{current}} здесь слишком старый для серверов с сохранёнными ключами (нужна версия {{required}} или новее). Обновите командой `claude update` и начните новый чат.",
-        "mcpCliUnverified": "Не подключено: {{servers}}. Не удалось проверить здесь версию Claude Code, а серверам с сохранёнными ключами нужна {{required}} или новее. Проверьте командой `claude --version` и начните новый чат."
+        "mcpCliOutdated": "Не подключено: {{servers}}. Claude Code {{current}} здесь слишком старый для серверов с сохранёнными ключами (нужна версия {{required}} или новее). Обновите командой claude update и начните новый чат.",
+        "mcpCliUnverified": "Не подключено: {{servers}}. Не удалось проверить здесь версию Claude Code, а серверам с сохранёнными ключами нужна {{required}} или новее. Проверьте командой claude --version и начните новый чат."
       },
       "composer": {
         "planMode": "Планирование",
@@ -35999,8 +35999,10 @@
         "couldNotSignIn": "Не удалось войти. Попробуйте ещё раз."
       },
       "lostLogin": "Сохранённые данные для входа или ключ отсутствуют",
-      "cliOutdated": "Не подключено: Claude Code {{current}} старее {{required}}. Обновите командой `claude update` и начните новый чат.",
-      "cliUnverified": "Не подключено: не удалось проверить версию Claude Code (нужна {{required}} или новее). Проверьте командой `claude --version` и начните новый чат."
+      "cliOutdated": "Не подключено: Claude Code {{current}} старее {{required}}. Обновите командой claude update и начните новый чат.",
+      "cliUnverified": "Не подключено: не удалось проверить версию Claude Code (нужна {{required}} или новее). Проверьте командой claude --version и начните новый чат.",
+      "cliOutdatedShort": "Не подключено · Обновите Claude Code",
+      "cliUnverifiedShort": "Не подключено · Проверьте версию Claude Code"
     },
     "teamShare": {
       "shareWithTeammates": "Поделиться с коллегами…",

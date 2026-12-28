@@ -23462,8 +23462,8 @@
         "permissionNextMessage": "{{mode}} gilt ab deiner nächsten Nachricht. Stoppe diese Antwort, um den Modus sofort anzuwenden.",
         "permissionOwnNextMessage": "Die Einstellungen von {{agent}} gelten ab deiner nächsten Nachricht. Stoppe diese Antwort, um sie sofort anzuwenden.",
         "codexModelRerouted": "Codex hat das Modell gewechselt: {{from}} → {{to}}.",
-        "mcpCliOutdated": "Nicht verbunden: {{servers}}. Claude Code {{current}} ist hier zu alt für Server mit gespeicherten Schlüsseln ({{required}} oder neuer erforderlich). Aktualisiere mit `claude update` und starte dann einen neuen Chat.",
-        "mcpCliUnverified": "Nicht verbunden: {{servers}}. Die Claude-Code-Version konnte hier nicht geprüft werden; Server mit gespeicherten Schlüsseln benötigen {{required}} oder neuer. Prüfe sie mit `claude --version` und starte dann einen neuen Chat."
+        "mcpCliOutdated": "Nicht verbunden: {{servers}}. Claude Code {{current}} ist hier zu alt für Server mit gespeicherten Schlüsseln ({{required}} oder neuer erforderlich). Aktualisiere mit claude update und starte dann einen neuen Chat.",
+        "mcpCliUnverified": "Nicht verbunden: {{servers}}. Die Claude-Code-Version konnte hier nicht geprüft werden; Server mit gespeicherten Schlüsseln benötigen {{required}} oder neuer. Prüfe sie mit claude --version und starte dann einen neuen Chat."
       },
       "composer": {
         "send": "Senden",
@@ -34609,8 +34609,10 @@
         "couldNotSignIn": "Anmeldung nicht möglich. Versuche es erneut."
       },
       "lostLogin": "Gespeicherte Anmeldung oder Schlüssel fehlt",
-      "cliOutdated": "Nicht verbunden: Claude Code {{current}} ist älter als {{required}}. Aktualisiere mit `claude update` und starte dann einen neuen Chat.",
-      "cliUnverified": "Nicht verbunden: Die Claude-Code-Version konnte nicht geprüft werden ({{required}} oder neuer erforderlich). Prüfe sie mit `claude --version` und starte dann einen neuen Chat."
+      "cliOutdated": "Nicht verbunden: Claude Code {{current}} ist älter als {{required}}. Aktualisiere mit claude update und starte dann einen neuen Chat.",
+      "cliUnverified": "Nicht verbunden: Die Claude-Code-Version konnte nicht geprüft werden ({{required}} oder neuer erforderlich). Prüfe sie mit claude --version und starte dann einen neuen Chat.",
+      "cliOutdatedShort": "Nicht verbunden · Claude Code aktualisieren",
+      "cliUnverifiedShort": "Nicht verbunden · Claude Code-Version prüfen"
     },
     "teamShare": {
       "shareWithTeammates": "Mit Teammitgliedern teilen…",
