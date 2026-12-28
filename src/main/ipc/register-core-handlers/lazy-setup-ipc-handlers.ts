@@ -1,4 +1,5 @@
 import { ipcMain } from 'electron'
+import { registerLazyWikiHandlers } from '../../wiki/lazy-wiki-ipc'
 import type { CodexAccountService } from '../../codex-accounts/service'
 import type { KeybindingService } from '../../keybindings/keybinding-service'
 import type { Store } from '../../persistence/loading-store/store'
@@ -83,6 +84,7 @@ export function registerLazySetupIpcHandlers(
   keybindings?: KeybindingService
 ): void {
   registerLazyCliHandlers()
+  registerLazyWikiHandlers()
   registerLazyIpcHandleGroup(PREFLIGHT_IPC_CHANNELS, async (ipc) => {
     const { registerPreflightHandlers } = await import('../preflight/preflight')
     registerPreflightHandlers(store, ipc)

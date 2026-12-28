@@ -1458,10 +1458,22 @@
           "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
           "text": "mascot: 'UXD'"
         },
-        { "type": "file-exists", "file": "src/shared/bot-mascots/UXD.svg" },
-        { "type": "file-exists", "file": "src/shared/bot-mascots/UXD.webp" },
-        { "type": "file-exists", "file": "src/shared/bot-mascots/UXD-rim.webp" },
-        { "type": "file-exists", "file": "mobile/assets/bot-mascots/UXD.webp" }
+        {
+          "type": "file-exists",
+          "file": "src/shared/bot-mascots/UXD.svg"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/shared/bot-mascots/UXD.webp"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/shared/bot-mascots/UXD-rim.webp"
+        },
+        {
+          "type": "file-exists",
+          "file": "mobile/assets/bot-mascots/UXD.webp"
+        }
       ],
       "tests": [
         "src/main/bots/bot-template-soul-extras.test.ts",
@@ -1700,6 +1712,88 @@
         "src/main/wiki/wiki-document-files.test.ts",
         "src/main/wiki/wiki-outbound-document.test.ts"
       ]
+    },
+    {
+      "id": "A18",
+      "area": "A",
+      "title": "LLM Wiki 위키 폴더와 외부 AI 포함 대상 설정 (설정 > 위키)",
+      "issues": [268, 355],
+      "prs": [],
+      "files": [
+        "src/shared/wiki/wiki-settings.ts",
+        "src/main/wiki/wiki-settings-store.ts",
+        "src/main/wiki/wiki-folder-view.ts",
+        "src/main/wiki/wiki-ipc.ts",
+        "src/main/wiki/lazy-wiki-ipc.ts",
+        "src/preload/api/wiki-bridge.ts",
+        "src/renderer/src/components/settings/navigation/settings-navigation-wiki-sections.ts",
+        "src/renderer/src/components/settings/wiki/WikiSettingsPane.tsx"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/shared/wiki/wiki-settings.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/main/wiki/wiki-settings-store.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/main/wiki/wiki-folder-view.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/main/wiki/wiki-ipc.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/main/wiki/lazy-wiki-ipc.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/preload/api/wiki-bridge.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/settings/navigation/settings-navigation-wiki-sections.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/settings/wiki/WikiSettingsPane.tsx"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/ipc/register-core-handlers/lazy-setup-ipc-handlers.ts",
+          "text": "registerLazyWikiHandlers()"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/startup/main-process-ready-backend.ts",
+          "text": "registerLazyWikiHandlers()"
+        },
+        {
+          "type": "contains",
+          "file": "src/preload/index.ts",
+          "text": "wiki: wikiApi"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/settings/navigation/build-settings-navigation-metadata.ts",
+          "text": "buildWikiSettingsSections(options)"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/settings/page/settings-lazy-section-groups.tsx",
+          "text": "wiki: LazyWikiGroup"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/wiki/wiki-folder-view.ts",
+          "text": "readWikiDocumentForSending(settings.rootPath, path, settings)"
+        }
+      ],
+      "tests": ["src/main/wiki/wiki-settings-store.test.ts"]
     }
   ]
 }
