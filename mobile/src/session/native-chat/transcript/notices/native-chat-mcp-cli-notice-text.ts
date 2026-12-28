@@ -9,12 +9,12 @@ export function nativeChatMcpCliNoticeText(
   return current === undefined
     ? t(
         'chat.notice.mcpCliUnverified',
-        'Not connected: {{servers}}. Couldn’t check the Claude Code version here, and servers with saved keys need {{required}} or later. Check it with `claude --version`, then start a new chat.',
+        'Not connected: {{servers}}. Couldn’t check the Claude Code version on this host, and servers with saved keys need {{required}} or later. Check it with claude --version, then start a new chat.',
         values
       )
     : t(
         'chat.notice.mcpCliOutdated',
-        'Not connected: {{servers}}. Claude Code {{current}} here is too old for servers with saved keys, which need {{required}} or later. Update it with `claude update`, then start a new chat.',
+        'Not connected: {{servers}}. Claude Code {{current}} on this host is too old for servers with saved keys, which need {{required}} or later. Update it with claude update, then start a new chat.',
         values
       )
 }
