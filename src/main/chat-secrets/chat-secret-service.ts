@@ -208,6 +208,10 @@ export class ChatSecretService {
     return chat ? this.approvals.list(chat.chatId) : []
   }
 
+  onApprovalsChange(listener: () => void): () => void {
+    return this.approvals.onChange(listener)
+  }
+
   decide(sessionId: string, requestId: string, allow: boolean): boolean {
     const chat = this.deps.chatOf(sessionId)
     const entryIds = chat ? this.approvals.decide(chat.chatId, requestId, allow) : null
@@ -271,9 +275,7 @@ export class ChatSecretService {
     }
   }
 
-  stop(): void {
-    this.timer.stop()
-  }
+  readonly stop = (): void => this.timer.stop()
 
   private async held(chatId: string): Promise<ChatSecretEntry[]> {
     return (await this.deps.vault.entries(chatId)).filter((entry) => !this.doomed.has(entry.id))

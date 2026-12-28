@@ -11,7 +11,7 @@ import {
 
 let sequence = 0
 /** Run a stream until its client leaves; `start` returns the stream's stop. */
-async function streamUntilClosed(
+export async function streamUntilClosed(
   kind: string,
   { runtime, signal, connectionId, requestId }: RpcContext,
   emitEnd: () => void,

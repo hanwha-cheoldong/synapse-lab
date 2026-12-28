@@ -23,6 +23,7 @@ import {
   providerDiagnosticOf
 } from '../../../../shared/agent-session/failures/agent-session-failure'
 import { errorMessage } from '../../../../shared/errors/error-message'
+import { withChatSecretNote } from '../../../chat-secrets/chat-secret-message-note'
 
 /** Adapter throws may be lost replies; never resend. Only explicit rejection proves non-delivery. */
 export async function dispatchSafely(
@@ -42,11 +43,13 @@ export async function dispatchSafely(
 ): Promise<AgentSessionDispatchOutcome> {
   const { admitFreshInput } = ctx
   try {
+    const noted = withChatSecretNote(ctx.sessionId, own, body)
+    const sent = noted instanceof Promise ? await noted : noted
     const outcome = await ctx.adapter.dispatch({
       sessionId: ctx.sessionId,
       clientMessageId,
       ...(liveTurnId !== undefined ? { liveTurnId } : {}),
-      ...dispatchedBody(own, body),
+      ...dispatchedBody(own, sent),
       ...(executionOptions ? { executionOptions } : {}),
       ...(signal ? { signal } : {}),
       ...(admitFreshInput

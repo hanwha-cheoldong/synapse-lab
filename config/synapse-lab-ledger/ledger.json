@@ -2096,6 +2096,47 @@
         "src/main/bots/bot-tools-claude-saved-key-problems.test.ts",
         "src/shared/mcp-servers/mcp-saved-key-cli.test.ts"
       ]
+    },
+    {
+      "id": "C18",
+      "area": "C",
+      "title": "붙여넣은 키 안전하게 보관",
+      "issues": [336],
+      "prs": [393],
+      "files": [
+        "src/main/chat-secrets/chat-secret-service.ts",
+        "src/renderer/src/components/native-chat/chat-secrets/NativeChatChatSecretsDock.tsx",
+        "src/renderer/src/components/native-chat/paste/pasted-key/NativeChatKeepKeyRow.tsx"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/main/chat-secrets/chat-secret-service.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/native-chat/chat-secrets/NativeChatChatSecretsDock.tsx"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/native-chat/composer/submit/native-chat-structured-composer-dispatch.ts",
+          "text": "storeSentKeptKeys("
+        },
+        {
+          "type": "contains",
+          "file": "src/main/native-chat/agent-session-wire/delivery/structured-agent-session-handover-dispatch.ts",
+          "text": "withChatSecretNote("
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/native-chat/subagents/NativeChatStructuredDock.tsx",
+          "text": "<NativeChatChatSecretsDock"
+        }
+      ],
+      "tests": [
+        "src/main/chat-secrets/chat-secret-service.test.ts",
+        "src/renderer/src/components/native-chat/paste/pasted-key/store-outgoing-kept-keys.test.ts"
+      ]
     }
   ]
 }

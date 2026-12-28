@@ -3,7 +3,8 @@ import { prefixRpcMethodGroup, type LazyRpcMethodGroup } from '../lazy-rpc-metho
 export const LAZY_HOST_RPC_METHOD_GROUPS = [
   prefixRpcMethodGroup(
     ['chatSecrets.'],
-    async () => (await import('./chat-secrets')).CHAT_SECRET_METHODS
+    async () => (await import('./chat-secrets')).CHAT_SECRET_METHODS,
+    { streamingNames: ['chatSecrets.approvalsSubscribe'] }
   ),
   prefixRpcMethodGroup(
     [],

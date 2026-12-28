@@ -53,7 +53,8 @@ async function resolveKeys(
   try {
     const response = await client.call<ChatSecretResolveResult>(
       'chatSecrets.resolve',
-      { token, names, command: command.slice(0, 4000) },
+      // A cut command ends in an ellipsis, so the person is not shown it as whole.
+      { token, names, command: command.length > 4000 ? `${command.slice(0, 3999)}…` : command },
       { timeoutMs: CHAT_SECRET_APPROVAL_WAIT_MS + 20_000 }
     )
     answer = response.result

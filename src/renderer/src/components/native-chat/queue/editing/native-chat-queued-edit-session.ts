@@ -287,3 +287,11 @@ export function nativeChatQueuedEditEditor(
       : undefined
   return editor
 }
+
+/** A read of the ref, not a narrowing: an await may have closed or replaced the edit. */
+export function isNativeChatQueuedEditOpen(
+  activeRef: { current: object | null },
+  edit: object
+): boolean {
+  return activeRef.current === edit
+}

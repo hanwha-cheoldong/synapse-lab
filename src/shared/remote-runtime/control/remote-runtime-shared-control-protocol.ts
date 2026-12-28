@@ -57,6 +57,9 @@ export function getCleanupRequest(
       subscription.requestId
     )
   }
+  if (subscription.method === 'chatSecrets.approvalsSubscribe') {
+    return cleanupBySubscriptionId('chatSecrets.approvalsUnsubscribe', subscription.requestId)
+  }
   if (subscription.method === 'session.tabs.subscribeAll') {
     return {
       method: 'session.tabs.unsubscribeAll',

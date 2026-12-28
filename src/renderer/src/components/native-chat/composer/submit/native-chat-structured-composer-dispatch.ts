@@ -3,6 +3,7 @@ import {
   parseAgentSessionInteractionCommand,
   type AgentSessionInteractionCommand
 } from '../../../../../../shared/agent-session/options/permissions/agent-session-interaction-mode'
+import { storeSentKeptKeys } from '../../paste/pasted-key/store-outgoing-kept-keys'
 import {
   isStructuredAgentSessionHostCommand,
   type StructuredAgentSessionCommandOutcome
@@ -138,11 +139,18 @@ export async function dispatchNativeChatStructuredComposerText(
       }
     }
   }
-  const request = { ...(skills.length > 0 ? { skills } : {}), ...sendIntent }
+  // Kept keys are stored first; without all of them nothing is sent and the draft stays.
+  const keeping = storeSentKeptKeys(prompt, transport)
+  const kept = keeping && (await keeping)
+  if (kept && 'notice' in kept) {
+    return { accepted: false, error: kept.notice, revealsTranscript: false }
+  }
+  const sent = kept?.text ?? prompt
+  const request = { ...(skills.length > 0 ? { skills } : {}), ...sendIntent, ...kept?.intent }
   const admission =
     Object.keys(request).length > 0
-      ? transport.send(prompt, attachments, request)
-      : transport.send(prompt, attachments)
+      ? transport.send(sent, attachments, request)
+      : transport.send(sent, attachments)
   if (admission instanceof Promise) {
     onPending?.()
   }

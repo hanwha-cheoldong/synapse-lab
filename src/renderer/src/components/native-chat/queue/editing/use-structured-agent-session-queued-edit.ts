@@ -14,6 +14,7 @@ import {
   queuedMessageWithEdit
 } from '../../../../../../shared/native-chat/input/queued-messages/queued-message-edit'
 import { queuedEditNotice } from './queued-message-edit-notices'
+import { storeQueuedEditKeptKeys } from '../../paste/pasted-key/store-outgoing-kept-keys'
 import {
   createNativeChatQueuedEditDraft,
   discardNativeChatQueuedEdit,
@@ -33,7 +34,8 @@ import {
   nativeChatQueuedEditSaving,
   nativeChatQueuedEditEditor,
   type StructuredQueuedEditArgs,
-  type NativeChatQueuedEditSession as Edit
+  type NativeChatQueuedEditSession as Edit,
+  isNativeChatQueuedEditOpen
 } from './native-chat-queued-edit-session'
 
 export function useStructuredAgentSessionQueuedEdit(args: StructuredQueuedEditArgs) {
@@ -213,7 +215,7 @@ export function useStructuredAgentSessionQueuedEdit(args: StructuredQueuedEditAr
       }
       render(edit)
       await lease.acquired.catch(() => null)
-      if (!isOpen(activeRef, edit) || edit.lease !== lease) {
+      if (!isNativeChatQueuedEditOpen(activeRef, edit) || edit.lease !== lease) {
         return
       }
       // An unanswered lease never gates typing: the lease keeps trying, and Save checks the text.
@@ -246,6 +248,10 @@ export function useStructuredAgentSessionQueuedEdit(args: StructuredQueuedEditAr
       return
     }
     const input = nativeChatQueuedEditInput(edit, imagesCapable, transport.skillsCapable === true)
+    const keeping = storeQueuedEditKeptKeys(input, transport.target, edit)
+    if (keeping && !((await keeping) && isNativeChatQueuedEditOpen(activeRef, edit))) {
+      return
+    }
     const edited = queuedMessageWithEdit(edit.body, input)
     if (!edited.ok || nativeChatQueuedEditHeld(edit, imagesCapable)) {
       return
@@ -266,7 +272,7 @@ export function useStructuredAgentSessionQueuedEdit(args: StructuredQueuedEditAr
       { messageId: edit.messageId, expectedBodyFingerprint: attempt.expected, ...input }
     )
     settle(edit, attempt, result)
-  }, [activeRef, close, imagesCapable, render, sessionId, settle, write, transport.skillsCapable])
+  }, [activeRef, close, imagesCapable, render, sessionId, settle, write, transport])
 
   const publication = useMemo(
     () => queuedEditPublicationKey({ messages, cards, submissions }, sessionId, shown?.messageId),
@@ -308,9 +314,4 @@ export function useStructuredAgentSessionQueuedEdit(args: StructuredQueuedEditAr
     () => close()
   )
   return { editor, begin, capable }
-}
-
-/** A read of the ref, not a narrowing: an await may have closed or replaced the edit. */
-function isOpen(activeRef: { current: Edit | null }, edit: Edit): boolean {
-  return activeRef.current === edit
 }

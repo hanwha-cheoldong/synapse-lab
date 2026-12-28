@@ -4040,12 +4040,12 @@
     },
     "tools": {
       "cliOutdated": "Not connected: Claude Code {{current}} on this host is too old for servers with saved keys, which need {{required}} or later. Update it with claude update, then start a new chat.",
+      "cliOutdatedShort": "Not connected · Update Claude Code",
       "cliUnverified": "Not connected: couldn’t check the Claude Code version on this host, and servers with saved keys need {{required}} or later. Check it with claude --version, then start a new chat.",
+      "cliUnverifiedShort": "Not connected · Check Claude Code version",
       "signInFailure": {
         "desktopOnly": "Sign in from Synapse Lab on {{host}}."
-      },
-      "cliOutdatedShort": "Not connected · Update Claude Code",
-      "cliUnverifiedShort": "Not connected · Check Claude Code version"
+      }
     },
     "webhooks": {
       "card": {

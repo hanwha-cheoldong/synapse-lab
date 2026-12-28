@@ -1,4 +1,5 @@
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
+import { NativeChatChatSecretsDock } from '../chat-secrets/NativeChatChatSecretsDock'
 import { NativeChatWorkerDockFrame } from '../tools/tasks/dock/NativeChatWorkerDockFrame'
 import { WorkerChipPortal } from '../tools/tasks/dock/worker-chip-slot'
 import { NativeChatWorkerApprovalStack } from '../worker-approvals/NativeChatWorkerApprovals'
@@ -14,11 +15,18 @@ export function NativeChatStructuredDock(props: {
   target: RuntimeClientTarget
   party: string | null
   isVisible: boolean
+  /** The chat whose stored keys show with the prompts. */
+  sessionId?: string
 }) {
   return props.part === 'chip' ? (
     <WorkerChip hasWork={props.hasWork} strip={props.strip} />
   ) : (
-    <WorkerApprovals target={props.target} party={props.party} isVisible={props.isVisible} />
+    <>
+      <WorkerApprovals target={props.target} party={props.party} isVisible={props.isVisible} />
+      {props.sessionId ? (
+        <NativeChatChatSecretsDock sessionId={props.sessionId} target={props.target} />
+      ) : null}
+    </>
   )
 }
 
