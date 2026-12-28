@@ -4,6 +4,7 @@ import { installWindowVisibilityInterval } from '@/lib/window-activity/window-vi
 import { Button } from '@/components/ui/button'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { WikiFileActionsMenu } from '../file-actions/WikiFileActionsMenu'
 import WikiRichEditor from './WikiRichEditor'
 import WikiSourceEditor from './WikiSourceEditor'
 import { wikiRichBlockedReason } from './wiki-rich-availability'
@@ -112,6 +113,7 @@ export default function WikiEditorPane({
         <Button variant="ghost" size="sm" onClick={() => void requestWikiLeave()}>
           {t('wiki.edit.finish', 'Done editing')}
         </Button>
+        <WikiFileActionsMenu path={session.path} />
       </div>
       {blocked ? (
         <p className="shrink-0 border-b border-border px-4 py-1.5 text-xs text-muted-foreground">

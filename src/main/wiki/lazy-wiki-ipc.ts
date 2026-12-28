@@ -13,6 +13,10 @@ const WIKI_IPC_CHANNELS = [
   'wiki:readDrafts',
   'wiki:saveDraft',
   'wiki:clearDraft',
+  'wiki:readBacklinks',
+  'wiki:planFileChange',
+  'wiki:applyFileChange',
+  'wiki:retryLinkUpdate',
   'wiki:reveal'
 ] as const
 

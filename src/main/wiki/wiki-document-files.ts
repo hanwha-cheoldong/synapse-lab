@@ -27,6 +27,8 @@ export async function readWikiDocument(root: string, path: string): Promise<stri
 export type WikiListingOptions = {
   onFolder?: (path: string) => void
   onLink?: (path: string) => void
+  /** Where each listed document is on disk, names as stored. */
+  onDocument?: (path: string, diskPath: string) => void
   /** Keeps listing past a subfolder that cannot be read. */
   onUnreadableFolder?: (path: string) => void
   /** Stops after this many directory entries and reports it. */
@@ -66,6 +68,7 @@ export async function listWikiDocuments(
         options.onLink?.(path)
       } else if (entry.isFile() && /\.(?:md|txt)$/i.test(path) && !isWikiTempFile(entry.name)) {
         found.add(path)
+        options.onDocument?.(path, join(directory, entry.name))
       }
     }
   }

@@ -4,11 +4,14 @@ import {
   type WikiDocumentView,
   type WikiInfoField
 } from '../../../../shared/wiki/wiki-home'
+import { WikiLinkedDocuments } from './file-actions/WikiLinkedDocuments'
 
 export function WikiDocumentInfo({
-  document
+  document,
+  onOpenDocument
 }: {
   document: Extract<WikiDocumentView, { ok: true }>
+  onOpenDocument: (path: string) => void
 }): React.JSX.Element {
   const t = useTranslate()
   const labels: Record<WikiInfoField, string> = {
@@ -40,6 +43,11 @@ export function WikiDocumentInfo({
             : t('wiki.home.info.excluded', 'Not included')}
         </p>
       </div>
+      <WikiLinkedDocuments
+        path={document.path}
+        revision={document}
+        onOpenDocument={onOpenDocument}
+      />
       {document.frontMatterUnreadable ? (
         <div className="space-y-1">
           <p role="status">

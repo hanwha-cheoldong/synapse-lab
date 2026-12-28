@@ -37415,6 +37415,70 @@
       "noImages": "Images cannot be added in the wiki editor.",
       "reformats": "Saving from rich editing may change some of the formatting in this document.",
       "useSource": "Edit source"
+    },
+    "file": {
+      "brokenLink": "Broken link",
+      "renameTitle": "Rename document",
+      "moveTitle": "Move document",
+      "deleteTitle": "Move to the Trash?",
+      "newName": "New name",
+      "destination": "Move to folder",
+      "pickFolder": "Choose a folder",
+      "saveFirst": "This document has unsaved changes. They are saved first.",
+      "saveAndContinue": "Save and continue",
+      "continue": "Continue",
+      "linkingDocuments": "Documents that link to this one: {{documents}}",
+      "linkingLinks": "Links to this document: {{links}} (in {{documents}} documents)",
+      "ownLinks": "Relative links inside this document that would change: {{links}}",
+      "ai": {
+        "removed": "This document is removed from what external AI may receive.",
+        "added": "After this, external AI may receive this document.",
+        "lost": "After this, external AI no longer receives this document."
+      },
+      "partial": "Some documents could not be checked.",
+      "discardWarning": "There are unsaved changes. If you discard them, they cannot be recovered.",
+      "discardAndTrash": "Discard changes and trash",
+      "saveAndTrash": "Save, then trash",
+      "delete": "Move to Trash",
+      "keepLinks": "Leave links as they are",
+      "updateLinks": "Also update links",
+      "rename": "Rename",
+      "move": "Move",
+      "report": {
+        "title": "Some links were not updated",
+        "summary": "Updated: {{fixed}}, documents not updated: {{failed}}",
+        "retry": "Try the rest again"
+      },
+      "menu": "File actions",
+      "resolveFirst": "Resolve the file conflict first.",
+      "linked": {
+        "title": "Documents that link here",
+        "loading": "Looking…",
+        "failed": "Could not be checked.",
+        "none": "None"
+      },
+      "done": {
+        "trashed": "Moved to the Trash.",
+        "moved": "Done. Links updated: {{count}}",
+        "plain": "Done."
+      },
+      "error": {
+        "notFound": "The document can no longer be found.",
+        "conflict": "This document has unsaved changes that conflict with the file. Open it and resolve that first.",
+        "changed": "The file changed outside the wiki, so nothing was done.",
+        "draft": "This document has unsaved changes. Try again and choose what to do with them.",
+        "trash": "The document could not be moved to the Trash. It was not deleted.",
+        "expired": "This request is out of date. Start again.",
+        "failed": "The change could not be completed."
+      },
+      "linkFailure": {
+        "changed": "Changed outside the wiki",
+        "draft": "Has unsaved changes",
+        "encoding": "Not a UTF-8 file",
+        "tooLarge": "Over 2 MB",
+        "verify": "The link could not be rewritten safely",
+        "failed": "Could not be saved"
+      }
     }
   }
 }
