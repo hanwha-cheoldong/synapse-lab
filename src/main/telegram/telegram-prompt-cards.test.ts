@@ -337,7 +337,7 @@ it('takes a typed answer only from someone who may answer the question the chat 
 
   // Its words are hidden here, so nothing typed answers it.
   ask('Which gate code?', 'orca')
-  await vi.waitFor(() => expect(h.sent('Needs attention in Orca.')).toHaveLength(1))
+  await vi.waitFor(() => expect(h.sent('Needs attention in Synapse Lab.')).toHaveLength(1))
   await h.type(500001, 'Maya', '@scout_a8f29c10fe_bot good morning', 2_000)
   expect(h.answer).not.toHaveBeenCalled()
   expect(h.delivered).toEqual(['good morning'])
