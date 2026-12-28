@@ -2,11 +2,10 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { errorMessage } from '../../shared/errors/error-message'
-import { writeSecureFile } from '../../shared/secure-storage/secure-file'
-import { writeSecureFileAsync } from '../../shared/secure-storage/secure-file-async-write'
 import type { SecretSealing, SecretStore } from '../../shared/secure-storage/secret-store'
 import { CHAT_SECRET_TTL_MS } from '../../shared/chat-secrets/chat-secret'
 import { isRecord } from '../../shared/validation/record'
+import { publishChatSecretFile } from './chat-secret-vault-file'
 
 export type ChatSecretEntry = {
   /** New for every stored value, so an allow given to an earlier value never covers it. */
@@ -233,10 +232,7 @@ export class ChatSecretVault {
       const state = apply(await this.load())
       let saved: boolean
       try {
-        saved = await publishOwnerOnly(
-          this.path,
-          JSON.stringify({ version: VAULT_VERSION, ...state })
-        )
+        saved = await publishChatSecretFile(this.path, { version: VAULT_VERSION, ...state })
       } catch (error) {
         throw new ChatSecretStorageError('storage_failed', errorMessage(error))
       }
@@ -251,13 +247,6 @@ export class ChatSecretVault {
     this.writes = next.catch(() => undefined)
     return next
   }
-}
-
-/** POSIX stages mode 0600; Windows must refuse to publish a file it can't restrict to this user. */
-async function publishOwnerOnly(path: string, contents: string): Promise<boolean> {
-  return process.platform === 'win32'
-    ? writeSecureFile(path, contents, { durable: true, ownerOnly: true })
-    : writeSecureFileAsync(path, contents, { durable: true })
 }
 
 async function readVault(path: string): Promise<VaultState> {

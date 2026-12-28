@@ -1,7 +1,7 @@
 import { chmod, mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { afterEach, beforeEach, expect, it } from 'vitest'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import type { SecretStore } from '../../shared/secure-storage/secret-store'
 import { ChatSecretService, type ChatSecretChat } from './chat-secret-service'
 import { createTestSecretStore } from './chat-secret-test-store.test-fixture'
@@ -83,15 +83,14 @@ async function answer(service: ChatSecretService, token: string, allow: boolean)
   return result
 }
 
-async function waitForRequest(service: ChatSecretService) {
-  for (let i = 0; i < 500; i += 1) {
+function waitForRequest(service: ChatSecretService) {
+  return vi.waitFor(() => {
     const [request] = service.approvalRequests('a')
-    if (request) {
-      return request
+    if (!request) {
+      throw new Error('no approval request')
     }
-    await new Promise((resolve) => setTimeout(resolve, 2))
-  }
-  throw new Error('no approval request')
+    return request
+  })
 }
 
 const given = { ok: true, env: { API_KEY: VALUE } }
