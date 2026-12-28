@@ -6,6 +6,10 @@ vi.mock('react-native', () => ({
 }))
 import { makeTestBot } from '../../../../src/shared/bots/core/bot.test-fixture'
 import type { HostCatalogEntry, HostProfile } from '../../host-catalog/host-profile'
+import {
+  dropSharedHostListLoad,
+  subscribeHostListLoadRevision
+} from '../../host-catalog/host-list-load-sharing'
 import * as hbs from '../core/host-bot-store'
 const { publishHostBots, readListedHostBotsForSource } = hbs
 import { phoneBotSchema } from '../core/host-bots-operations'
