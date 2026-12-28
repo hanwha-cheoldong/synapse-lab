@@ -17,7 +17,7 @@ Produce evidence for a product decision. This skill does not decide, approve sco
 
 ## Workflow
 1. **Frame:** state the decision this research serves, the questions, region and time frame. Ask only if the answer would change the research. Run one quick search if the topic is unfamiliar.
-2. **Split:** make 2-3 questions that do not overlap. Use at most 3 subagents in total, each with one question, its source scope and at most 8 search or page-read steps. If subagents are unavailable, do the same questions yourself, one after another.
+2. **Split:** make 2-3 questions that do not overlap. Use at most 3 subagents in total for the whole research, each with one question, its source scope and at most 8 search or page-read steps. Every subagent counts toward the 3, including one started only to open, recheck or follow up on a source. If you can open pages only through a subagent, start 2 tracks and keep the third for rechecks. Once 3 have been started, start no more: check directly, or mark the point unverified. If subagents are unavailable, do the same questions yourself, one after another.
 3. **Gather:** each track opens the original source instead of relying on search snippets: official pages, documentation, pricing pages, filings, papers, store listings. Return for each key claim the exact quote or number, the URL, the publication or check date, and what was not found. When the budget runs out, return partial findings; do not loop.
 4. **Close gaps:** if one track stalls, continue without it and say so. Do one targeted follow-up yourself only for a gap that affects the decision. Recheck key numbers against the source before writing.
 5. **Report:** see below.
