@@ -11,7 +11,6 @@ import type { TaskProvider } from '../../../../../shared/work-items/task-provide
 import type { LaunchSource } from '../../../../../shared/telemetry/schemas/telemetry-property-schemas'
 import type { TaskSourceContext } from '../../../../../shared/work-items/task-source-context'
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
-import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 import type { TaskResumeState, TopLevelView } from '../../../../../shared/ui-chrome/ui-chrome-types'
 import type {
   AutomationListBotFilter,
@@ -93,44 +92,6 @@ export type TaskPageData = {
   openLinearSourceContext?: TaskSourceContext | null
   openJiraIssue?: JiraIssue
   openJiraSourceContext?: TaskSourceContext | null
-}
-
-export type NewWorkspaceDraft = {
-  repoId: string | null
-  // Why: project-first creation uses these when present; old drafts keep using only repoId during the additive migration.
-  projectId?: string | null
-  projectGroupId?: string | null
-  hostId?: ExecutionHostId | null
-  projectHostSetupId?: string | null
-  name: string
-  prompt: string
-  note: string
-  attachments: string[]
-  linkedWorkItem: {
-    provider?: 'github' | 'gitlab' | 'linear' | 'jira'
-    type: 'issue' | 'pr' | 'mr'
-    number: number
-    title: string
-    url: string
-    linearIdentifier?: string
-    jiraIdentifier?: string
-    repoId?: string
-  } | null
-  /** Preserve where provider data came from, separately from the host chosen to run the workspace. */
-  taskSourceContext?: TaskSourceContext | null
-  linkedTaskSourceContext?: TaskSourceContext | null
-  agent: TuiAgent
-  linkedIssue: string
-  linkedPR: number | null
-  /** GitLab parallels — number for an issue, iid for an MR. Optional so pre-GitLab drafts still load without migration. */
-  linkedGitLabIssue?: number | null
-  linkedGitLabMR?: number | null
-  // Why: repo-scoped start ref from the "Start from" picker; absent means "use the repo's effective base ref".
-  baseBranch?: string
-  // False keeps a restored base-ref choice out of the name pill; legacy drafts omit this and restore as a branch pick.
-  baseBranchNamesWorkspace?: boolean
-  // Why: review worktrees start from a head ref/SHA while Source Control compares against the provider target branch.
-  compareBaseRef?: string
 }
 
 export type UiViewHistory =

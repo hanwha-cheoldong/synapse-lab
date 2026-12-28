@@ -13968,34 +13968,7 @@
         },
         "privacy": {
           "search": {
-            "3922051573": "Daten",
-            "e8bc614a18": "Deaktivieren",
-            "d8191ae5ca": "Umgebungsvariable",
-            "94e04427f6": "env",
-            "664f1a8984": "Kontinuierliche Integration",
-            "5854a5c752": "CI",
-            "69637f4dc4": "orca_telemetry_disabled",
-            "058550f6bc": "do_not_track",
-            "83a6cd79b3": "Nicht verfolgen",
-            "f7a2d9f137": "Umgebungsvariablen, die die Übertragung von Telemetriedaten deaktivieren.",
-            "e058a3c98d": "Telemetrie-Umgebungsvariablen",
-            "1686c07fee": "Support",
-            "c0494ff48a": "Diagnose",
-            "8b08f32366": "App-Diagnose und Einstellungen zum Teilen von Daten mit dem Support.",
-            "6d258d2ed6": "Diagnose",
-            "ead1deded2": "teilen",
-            "27a27b2f63": "Widersprechen",
-            "4d4bb76bf4": "Einwilligen",
-            "b021b9cb81": "Anonym",
-            "79c319948b": "Nutzung",
-            "77d3180def": "Telemetrie",
-            "b707cc3981": "Zur Verbesserung von Synapse Lab anonyme Ereignisse zur Funktionsnutzung senden.",
-            "2b5a5c312f": "posthog",
-            "4104f6f0f3": "Analyse",
-            "10124159f1": "Datenschutz",
-            "aa3b794c17": "Anonyme Produktnutzungsdaten, Diagnosen und Telemetrie-Einstellungen.",
-            "a966af0840": "Datenschutz & Telemetrie",
-            "6776226be7": "Anonyme Nutzungsdaten teilen"
+            "ead1deded2": "teilen"
           }
         },
         "quick": {

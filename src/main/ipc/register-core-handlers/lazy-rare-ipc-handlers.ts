@@ -31,7 +31,6 @@ export const BITBUCKET_DATA_CENTER_IPC_CHANNELS = [
 
 export const EXPORT_IPC_CHANNELS = ['export:html-to-pdf'] as const
 export const FEEDBACK_IPC_CHANNELS = ['feedback:submit', 'feedback:submitGitHubIssue'] as const
-export const LINK_PREVIEW_IPC_CHANNELS = ['linkPreview:get'] as const
 
 export function registerLazyRareIpcHandlers(store: Store): void {
   registerLazyIpcHandleGroup(ORCA_UNINSTALL_IPC_CHANNELS, async (ipc) => {

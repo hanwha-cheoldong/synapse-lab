@@ -13,10 +13,7 @@ import { readHookScriptContentForApproval } from './ensure-hooks-inspection'
 import type { SetupHooksCreateSource } from '../../../../shared/worktree/setup-hooks-create-source'
 import { reportedRepoConfigFileName } from '../../../../shared/workspace-setup/repo-config-file'
 import type { SetupTrustMismatch } from '../../../../shared/worktree/create-types'
-export {
-  readAndConfirmRuntimeIssueCommand,
-  type ConfirmedRuntimeIssueCommand
-} from './confirm-runtime-issue-command'
+export { readAndConfirmRuntimeIssueCommand } from './confirm-runtime-issue-command'
 import {
   checkRuntimeHooks,
   checkRuntimeGroupHooks
@@ -41,12 +38,6 @@ import {
 } from '../../../../shared/execution-host/execution-host'
 
 const NEVER_CANCEL_TRUST_CHECK = (): boolean => false
-
-export async function ensureHooksConfirmed(
-  ...args: Parameters<typeof ensureHooksApproved>
-): Promise<'run' | 'skip'> {
-  return (await ensureHooksApproved(...args)).decision
-}
 
 /**
  * Re-prompt with setup content that a create or automation run skipped because it differs from

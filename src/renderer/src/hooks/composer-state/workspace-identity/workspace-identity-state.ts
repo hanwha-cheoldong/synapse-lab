@@ -20,14 +20,6 @@ import { useHostAgentMenuSettings } from '@/runtime/agent-launch-settings/use-ho
 import { appStoreActions } from '@/store/actions'
 import { useComposerBaseBranch } from '../workspace-start-point/parent-branch-start-point'
 
-/** Older drafts lack naming intent; restore baseBranch as the branch pick it represented when saved. */
-export function resolveDraftBaseBranchNamesWorkspace(args: {
-  persistDraft: boolean
-  draftValue: boolean | undefined
-}): boolean {
-  return args.persistDraft ? (args.draftValue ?? true) : true
-}
-
 export function useWorkspaceIdentityState(
   groups: Pick<
     ComposerGroups,

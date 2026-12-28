@@ -23,7 +23,6 @@ export const MULTI_ANSWER_STATUSES = [
   'stopped',
   'interrupted'
 ] as const
-export type MultiAnswerStatus = (typeof MULTI_ANSWER_STATUSES)[number]
 
 export const MultiAnswerSchema = lazyZodSchema(() =>
   z.object({

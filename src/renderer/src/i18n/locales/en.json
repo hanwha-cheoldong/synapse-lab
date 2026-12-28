@@ -14081,34 +14081,7 @@
         },
         "privacy": {
           "search": {
-            "3922051573": "data",
-            "e8bc614a18": "disable",
-            "d8191ae5ca": "environment variable",
-            "94e04427f6": "env",
-            "664f1a8984": "continuous integration",
-            "5854a5c752": "ci",
-            "69637f4dc4": "orca_telemetry_disabled",
-            "058550f6bc": "do_not_track",
-            "83a6cd79b3": "do not track",
-            "f7a2d9f137": "Environment variables that disable telemetry transmission.",
-            "e058a3c98d": "Telemetry environment variables",
-            "1686c07fee": "support",
-            "c0494ff48a": "diagnostics",
-            "8b08f32366": "App diagnostics and support sharing controls.",
-            "6d258d2ed6": "Diagnostics",
-            "ead1deded2": "share",
-            "27a27b2f63": "opt out",
-            "4d4bb76bf4": "opt in",
-            "b021b9cb81": "anonymous",
-            "79c319948b": "usage",
-            "77d3180def": "telemetry",
-            "b707cc3981": "Help improve Synapse Lab by sending anonymous feature-usage events.",
-            "2b5a5c312f": "posthog",
-            "4104f6f0f3": "analytics",
-            "10124159f1": "privacy",
-            "aa3b794c17": "Anonymous product usage data, diagnostics, and telemetry controls.",
-            "a966af0840": "Privacy & telemetry",
-            "6776226be7": "Share anonymous usage data"
+            "ead1deded2": "share"
           }
         },
         "quick": {

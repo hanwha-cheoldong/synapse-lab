@@ -2606,18 +2606,6 @@
   "auto.components.settings.notifications.search.fa60d8e4ab": {
     "ko": "억제"
   },
-  "auto.components.settings.privacy.search.10124159f1": {
-    "ko": "개인정보"
-  },
-  "auto.components.settings.privacy.search.4104f6f0f3": {
-    "ko": "분석"
-  },
-  "auto.components.settings.privacy.search.4d4bb76bf4": {
-    "ko": "수신 동의"
-  },
-  "auto.components.settings.privacy.search.79c319948b": {
-    "ko": "사용량"
-  },
   "auto.components.settings.providerAccountScope.remoteServer": {
     "ko": "원격 서버: {{value0}}"
   },
@@ -5047,9 +5035,6 @@
   },
   "auto.components.settings.PrivacyDiagnosticBundleControls.19ec5e29b3": {
     "ko": "민감 정보를 가린 최근 활동 및 오류 파일을 검토합니다. 전송을 선택하기 전에는 아무것도 업로드되지 않습니다."
-  },
-  "auto.components.settings.privacy.search.2b5a5c312f": {
-    "ko": "PostHog"
   },
   "auto.components.settings.orcaAccount.keywordRelay": {
     "ko": "릴레이"

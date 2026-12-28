@@ -13971,34 +13971,7 @@
         },
         "privacy": {
           "search": {
-            "3922051573": "veri",
-            "e8bc614a18": "devre dışı bırak",
-            "d8191ae5ca": "ortam değişkeni",
-            "94e04427f6": "env",
-            "664f1a8984": "sürekli entegrasyon",
-            "5854a5c752": "ci",
-            "69637f4dc4": "orca_telemetry_disabled",
-            "058550f6bc": "do_not_track",
-            "83a6cd79b3": "izleme reddi",
-            "f7a2d9f137": "Telemetri iletimini devre dışı bırakan ortam değişkenleri.",
-            "e058a3c98d": "Telemetri ortam değişkenleri",
-            "1686c07fee": "destek",
-            "c0494ff48a": "tanılama",
-            "8b08f32366": "Uygulama tanılama ve destek paylaşımı denetimleri.",
-            "6d258d2ed6": "Tanılama",
-            "ead1deded2": "paylaş",
-            "27a27b2f63": "vazgeç",
-            "4d4bb76bf4": "katıl",
-            "b021b9cb81": "anonim",
-            "79c319948b": "kullanım",
-            "77d3180def": "telemetri",
-            "b707cc3981": "Anonim özellik kullanım olayları göndererek Synapse Lab'nın geliştirilmesine yardımcı olun.",
-            "2b5a5c312f": "posthog",
-            "4104f6f0f3": "analitik",
-            "10124159f1": "gizlilik",
-            "aa3b794c17": "Anonim ürün kullanım verileri, tanılama ve telemetri denetimleri.",
-            "a966af0840": "Gizlilik ve Telemetri",
-            "6776226be7": "Anonim Kullanım Verilerini Paylaş"
+            "ead1deded2": "paylaş"
           }
         },
         "quick": {

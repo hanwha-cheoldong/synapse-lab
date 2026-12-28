@@ -17,9 +17,6 @@
         "reviewBody_other": "{{count}} Antigravity sessions weren't moved to {{next}}."
       }
     },
-    "automaticSwitch": {
-      "codexSystemDefaultNote": "Automatic switching only moves to accounts saved in Synapse Lab."
-    },
     "automaticSwitchReason": {
       "allCoolingDownModel": "All saved {{agent}} accounts are out of {{model}} usage. This chat will continue once one resets.",
       "allCoolingDownUnnamedModel": "All saved {{agent}} accounts are out of this model's usage. This chat will continue once one resets.",
@@ -124,10 +121,8 @@
   "aiVault": {
     "childSessions_one": "{{count}} child session",
     "childSessions_other": "{{count}} child sessions",
-    "includesOrcaWorkers": "Includes Synapse Lab workers",
     "messageCount_one": "{{count}} message",
     "messageCount_other": "{{count}} messages",
-    "orcaWorker": "Synapse Lab worker",
     "scanIssues": {
       "invalidResultsSkipped_one": "Skipped {{count}} invalid Agent Session History result entry.",
       "invalidResultsSkipped_other": "Skipped {{count}} invalid Agent Session History result entries.",
@@ -1585,8 +1580,6 @@
           "olderPairingMethod": "Uses an older pairing method. Update Synapse Lab on the device that uses this link."
         },
         "RuntimeEnvironmentsPane": {
-          "b2290ed203": "Synapse Lab will focus this host and load its projects. Existing terminals and browser tabs on other hosts stay alive.",
-          "ed3e3f069d": "This removes the saved server from Synapse Lab. It does not change the default host for new projects.",
           "managedAccessRevoked": "{{value0}} no longer accepts this computer, and Synapse Lab couldn't pair with it again over SSH. Connect to try again.",
           "serverReplaced": "{{value0}} is not the Synapse Lab server this computer paired with: Synapse Lab connects to the host as a different SSH user, or its server was reinstalled. Open the ⋯ menu here and choose Forget…, then connect the SSH host to pair with its current server.",
           "serverRuntimeUnavailable": "Synapse Lab unavailable",
@@ -1647,9 +1640,6 @@
         "SshTargetList": {
           "addedInOrca": "Added in Synapse Lab",
           "selectManualGroup": "Select all hosts added in Synapse Lab"
-        },
-        "StatusBarUsageFormatSetting": {
-          "previewBuiltin": "Leave empty to use Synapse Lab’s built-in format."
         },
         "TasksPane": {
           "connectCodeHostDescription": "Install and authenticate the CLI under Integrations so Synapse Lab can load issues.",
@@ -1831,12 +1821,8 @@
         },
         "orcaAccount": {
           "description": "Share work instantly and reach your desktop from Synapse Lab Mobile wherever you are.",
-          "managed": "Your team manages some Synapse Lab settings.",
-          "relayTitle": "Synapse Lab Relay",
           "searchDescription": "Sign in or out of the account used by Artifacts and Synapse Lab Relay.",
-          "signIn": "Sign in to Synapse Lab",
-          "title": "Synapse Lab Account",
-          "unavailable": "Synapse Lab sign-in is unavailable in this build."
+          "title": "Synapse Lab Account"
         },
         "pluginContributions": {
           "editorMayReplaceViewer": "May open {{value0}} instead of Synapse Lab’s viewer",
@@ -1854,11 +1840,6 @@
         "plugins": {
           "search": {
             "description": "Install and manage Synapse Lab plugins."
-          }
-        },
-        "privacy": {
-          "search": {
-            "b707cc3981": "Help improve Synapse Lab by sending anonymous feature-usage events."
           }
         },
         "providerAccountScope": {
@@ -2116,7 +2097,6 @@
           "acf895cb42": "Add a project to get started with Synapse Lab."
         },
         "AddWslHostFormPanel": {
-          "addingHint": "Installing and starting the Synapse Lab server in the distro. The first time can take a minute.",
           "wsl1Reason": "WSL 1 can’t run an Synapse Lab host; convert with {{command}}"
         },
         "AutoRenameFailedDialog": {
@@ -2199,10 +2179,7 @@
           "linkedWorkspaceWarning_one": "{{count}} workspace in this project will also be removed from Synapse Lab.",
           "linkedWorkspaceWarning_other": "{{count}} workspaces in this project will also be removed from Synapse Lab.",
           "openTerminalWarning_one": "{{count}} open terminal in this project will be closed.",
-          "openTerminalWarning_other": "{{count}} open terminals in this project will be closed.",
-          "removeDescriptionLocal": "This only removes {{name}} from Synapse Lab. It is still on your disk.",
-          "removeDescriptionSsh": "This only removes {{name}} from Synapse Lab. Its files stay on {{host}} — re-add that SSH host to recover it.",
-          "removeDescriptionVmRecipe": "This removes {{name}} from Synapse Lab. Its VM recipe determines whether the environment and its files are permanently deleted."
+          "openTerminalWarning_other": "{{count}} open terminals in this project will be closed."
         },
         "RepoScanUnavailableIndicator": {
           "wslHostStoppedHint": "Synapse Lab reconnects to this project’s WSL host once the distro runs. Click the icon to start it.",
@@ -3589,12 +3566,6 @@
       },
       "signInsUnreadNote": "Synapse Lab couldn’t ask Composio which apps {{bot}} uses."
     },
-    "connectorBrowser": {
-      "localOrcaBrowser": "Synapse Lab browser on this computer",
-      "localOrcaSignIn": "{{service}} sign-in in Synapse Lab on this computer.",
-      "pairedOrcaBrowser": "Synapse Lab browser on {{host}}",
-      "pairedOrcaSignIn": "{{service}} sign-in in Synapse Lab for {{host}}."
-    },
     "connectors": {
       "needYou_one": "{{count}} needs you",
       "needYou_other": "{{count}} need you"
@@ -3741,9 +3712,7 @@
         "requested": "An owner of the organization has been asked to approve the Synapse Lab app."
       },
       "connection": {
-        "notInstalled": "Signed in as @{{login}}. Install the Synapse Lab app on the repositories it may work in.",
-        "removeNote": "People can no longer ask it on GitHub, and its GitHub people are cleared. The Synapse Lab app stays installed.",
-        "removeOrgNote": "People in {{org}} can no longer ask it on GitHub, and its GitHub people there are cleared. The Synapse Lab app stays installed there."
+        "notInstalled": "Signed in as @{{login}}. Install the Synapse Lab app on the repositories it may work in."
       },
       "errors": {
         "alreadyLinked": "This Synapse Lab account is linked to another GitHub user. Unlink it in Settings › CoBots › GitHub first.",
@@ -3816,19 +3785,11 @@
       "renameThreadNeedsHostUpdate": "Update Synapse Lab on {{host}} to rename threads.",
       "unavailableBot": "Unavailable CoBot"
     },
-    "handToBot": {
-      "pick": "CoBots"
-    },
     "host": {
       "errors": {
         "accountChanged": "{{host}}’s Synapse Lab sign-in changed. Start again.",
         "accountChangedHere": "This computer’s Synapse Lab sign-in changed. Start again.",
         "notRouted": "{{service}}’s page has to open in Synapse Lab’s browser for {{host}}. Reconnect {{host}}, then start again."
-      },
-      "signIn": {
-        "unconfigured": "Synapse Lab on {{host}} was built without Orca Cloud sign-in. Install Synapse Lab’s release build there to sign it in.",
-        "unread": "Couldn’t read {{host}}’s Synapse Lab sign-in.",
-        "updateFirst": "Update Synapse Lab on {{host}}, then sign it in from here."
       }
     },
     "hover": {
@@ -3894,9 +3855,7 @@
       }
     },
     "new": {
-      "computerAccountHint": "Where the CoBot runs, signed in to Synapse Lab as {{account}}.",
       "defaultHostNoBots": "Synapse Lab on your default host {{host}} can’t run CoBots yet.",
-      "hostNeedsServer": "Needs Synapse Lab server",
       "hostNeedsServerHint": "Set up an Synapse Lab server on {{host}} in Settings → Remote Synapse Lab Servers to run CoBots.",
       "hostNoBots": "Synapse Lab on {{host}} can’t run CoBots yet",
       "hostUpdate": "Update Synapse Lab on {{host}}",
@@ -3911,13 +3870,6 @@
         "skillsKept_other": "{{kept}}/{{count}} skills",
         "skills_one": "{{count}} skill",
         "skills_other": "{{count}} skills"
-      },
-      "validation": {
-        "updateOrca": "Update Synapse Lab"
-      },
-      "wslSetup": {
-        "failedGeneric": "Synapse Lab’s server didn’t start in the distro. Details say what stopped it.",
-        "installing": "Installing Synapse Lab’s server in ~/.orca-remote"
       }
     },
     "notices": {
@@ -4225,7 +4177,6 @@
       }
     },
     "loadFailure": {
-      "addressNotConfirmed": "Synapse Lab couldn’t confirm that the server opened this address.",
       "blockedDescription": "An extension blocked this page. To open it, allow this site in the extension, then retry.",
       "blockedTitle": "{{host}} is blocked",
       "cantLoadPage": "Can't load this page",
@@ -4654,9 +4605,6 @@
         "watches": "Watches",
         "willPropose": "Will propose"
       },
-      "botCreated": {
-        "unnamed": "CoBot created"
-      },
       "botRequest": {
         "asked": "Asked",
         "botsOff": "CoBots are off.",
@@ -4677,8 +4625,7 @@
         "pasteSaving": "Saving pasted text…",
         "permissionAgentSettingsUnnamedHint": "Uses your {{agent}} permission settings. Synapse Lab can't show this mode.",
         "placeholder": "Ask anything, @ to mention files, / for commands",
-        "preparingDrop": "Preparing dropped files…",
-        "uploadWslOffline": "Can't attach {{name}}: Synapse Lab no longer opens its project in {{distro}} from Windows. Copy the file to a Windows folder first."
+        "preparingDrop": "Preparing dropped files…"
       },
       "composerErrors": {
         "commandTakesNoArguments": "Use /{{name}} without arguments.",
@@ -4883,9 +4830,7 @@
         "workloadUnconfirmed": "Codex accepted Stop. Synapse Lab could not verify that all background work ended. Check for running commands before continuing."
       },
       "hostOutage": {
-        "startFailed": "Couldn’t start {{distro}}. Check it in Settings → Remote Synapse Lab Servers.",
-        "startFailedNext": "Check it in Settings → Remote Synapse Lab Servers.",
-        "unverifiable": "Synapse Lab couldn't check whether {{distro}} is running"
+        "startFailed": "Couldn’t start {{distro}}. Check it in Settings → Remote Synapse Lab Servers."
       },
       "hostPermission": {
         "launchRefused": "Synapse Lab did not start a {{value0}} chat",
@@ -5373,9 +5318,7 @@
         }
       },
       "hostScope": {
-        "diagnosticsThisComputer": "The file covers Synapse Lab on this computer, not on {{host}}.",
-        "updateHostToChange": "Update Synapse Lab on {{host}} to change this setting there.",
-        "usageDataThisComputer": "This switch covers only this computer. Servers Synapse Lab sets up over WSL or SSH don’t send anonymous usage data themselves. Another computer running the Synapse Lab app has its own switch."
+        "updateHostToChange": "Update Synapse Lab on {{host}} to change this setting there."
       },
       "nativeChat": {
         "usageLimitContinueCopy": "When the limit resets at a known time, Synapse Lab asks the agent to resume with the same models, including for subagents.",
@@ -6232,7 +6175,6 @@
       }
     },
     "bots": {
-      "agentModelDescription": "Applies to CoBot chats and automations. Existing Home Chats update on the next message.",
       "connectorRequests": "{{count}} requests",
       "connectorRequests_one": "{{count}} request",
       "connectorRequests_other": "{{count}} requests",
@@ -6296,12 +6238,6 @@
         "moved_other": "Moved {{count}} old lines to memory/archive.md",
         "readChats_one": "read {{count}} chat",
         "readChats_other": "read {{count}} chats"
-      },
-      "tools": {
-        "details": {
-          "commandWarning": "The command runs in this CoBot’s home folder on this computer. Synapse Lab may also run it to test the tool when you add or save it. Only add software you trust.",
-          "commandWarningOnHost": "The command runs in this CoBot’s home folder on {{host}}. Synapse Lab may also run it to test the tool when you add or save it. Only add software you trust."
-        }
       }
     },
     "browser": {
@@ -6726,9 +6662,7 @@
     "wslHostOffer": {
       "foldersNotAddedWhy": "Add them one at a time. Synapse Lab then offers the host for each.",
       "foldersNotAdded_one": "{{count}} WSL folder wasn't added",
-      "foldersNotAdded_other": "{{count}} WSL folders weren't added",
-      "hostOnlyExistingWhy": "Synapse Lab no longer opens WSL folders from Windows.",
-      "hostOnlyWhy": "Synapse Lab no longer opens WSL folders from Windows. On a host, Git, files and terminals run in Linux."
+      "foldersNotAdded_other": "{{count}} WSL folders weren't added"
     },
     "wslHosts": {
       "addErrors": {
@@ -7042,14 +6976,9 @@
       "unknown": "Synapse Lab could not save the terminal state. Try again. If this continues, share the Synapse Lab logs with support so we can identify the cause."
     },
     "severedDaemonBanner": {
-      "body": "The terminal service on this computer started from an AppImage that is no longer mounted. It still runs {{sessions}}, but it can crash at any moment. Until you restart it, new terminals are not kept when Synapse Lab quits.",
       "count": "{{count}} running terminals",
       "count_one": "{{count}} running terminal",
-      "count_other": "{{count}} running terminals",
-      "unverifiable": "Synapse Lab could not verify the terminal service process, so nothing was stopped."
-    },
-    "unkeptTerminalsBanner": {
-      "title": "New terminals end when Synapse Lab quits"
+      "count_other": "{{count}} running terminals"
     }
   },
   "tray": {
@@ -7225,16 +7154,9 @@
     "blocker": {
       "worktreeLinksUnreadable": "Synapse Lab could not read this repository’s worktree records at {{path}}, so it did not convert. Check that the folder is reachable, then try again."
     },
-    "checkFailed": "Synapse Lab could not check this project.",
     "convertFailed": "Synapse Lab could not switch Git.",
     "legacyDescription": "Synapse Lab runs Git for this project on Windows, except workspace commands, which run in {{distro}}. Pick one Git for all of it; terminals and agents stay in {{distro}}.",
     "review": "Nothing in Synapse Lab changes for this project: its tabs, terminals, chats and workspaces stay as they are. Running terminals keep going."
-  },
-  "wslDriveRuntimeAsk": {
-    "project": {
-      "why": "{{name}} is on a Windows drive but runs in {{distro}}. Synapse Lab is ending support for that, so run it on Windows instead (recommended). Agents may need you to sign in again on Windows.",
-      "whyMixed": "Synapse Lab already runs Git for {{name}} on Windows, but starts its agents and terminals in {{distro}}. Synapse Lab is ending support for this mix. Run them on Windows too (recommended), or clone the project into {{distro}} to keep them there. You may need to sign in to your agents again on Windows."
-    }
   },
   "wslDriveUnc": {
     "blocker": {
@@ -7246,7 +7168,6 @@
     },
     "description": "Synapse Lab opens this project through WSL. Open it at {{drivePath}} instead: Git runs on Windows, which is much faster here, and terminals and agents stay in {{distro}}.",
     "failed": "Synapse Lab could not convert this project.",
-    "opensThroughWsl": "Synapse Lab opens this project through WSL again for now.",
     "pauseFailed": "Synapse Lab could not pause this project’s terminals, so nothing changed.",
     "restarting": "Restarting Synapse Lab to convert this project…"
   },
@@ -7264,32 +7185,19 @@
       "worktreeConfig": "Has its own Git settings, which Synapse Lab can’t move yet. Remove this workspace to go on."
     },
     "card": {
-      "distroStopped": "{{distro}} isn’t running, so Synapse Lab can’t check the workspaces this project has in it.",
-      "distroUnknown": "Synapse Lab can’t tell whether {{distro}} is running, so it didn’t check the workspaces this project has in it.",
-      "gitTooOld": "This project has workspaces inside its WSL distro. To move them to your Windows drive, Synapse Lab needs Git for Windows 2.33 or later, and this computer has {{version}}. Update Git for Windows, then check again.",
       "onWindowsGit_one": "One workspace of this project is inside {{distro}}, where Git for Windows can’t use it. Synapse Lab can recreate it on your Windows drive. The old folder stays on disk; Synapse Lab deletes nothing in it.",
       "onWindowsGit_other": "{{count}} workspaces of this project are inside {{distro}}, where Git for Windows can’t use them. Synapse Lab can recreate them on your Windows drive. The old folders stay on disk; Synapse Lab deletes nothing in them.",
-      "recordsUnreadable": "Synapse Lab couldn’t read this repository’s worktree records, so it can’t move anything.",
       "text": "{{count}} workspaces of this project are inside {{distro}}, where Git for Windows can’t use them. Synapse Lab can recreate them on your Windows drive and switch this project to Git for Windows. The old folders stay on disk; Synapse Lab deletes nothing in them.",
       "text_one": "One workspace of this project is inside {{distro}}, where Git for Windows can’t use it. Synapse Lab can recreate it on your Windows drive and switch this project to Git for Windows. The old folder stays on disk; Synapse Lab deletes nothing in it.",
       "text_other": "{{count}} workspaces of this project are inside {{distro}}, where Git for Windows can’t use them. Synapse Lab can recreate them on your Windows drive and switch this project to Git for Windows. The old folders stay on disk; Synapse Lab deletes nothing in them."
     },
     "confirm": {
-      "chatsUnreadable": "Synapse Lab couldn’t read all saved chats. Closed chats stay in the history, but you may not be able to continue them in the new folder.",
       "closedChats": "{{count}} closed chats stay in the history, but you may not be able to continue them in the new folder: {{names}}",
       "closedChats_one": "One closed chat stays in the history, but you may not be able to continue it in the new folder: {{names}}",
       "closedChats_other": "{{count}} closed chats stay in the history, but you may not be able to continue them in the new folder: {{names}}",
-      "oldFolders": "The old folders stay in {{distro}}, and Synapse Lab deletes nothing in them. The branches are then checked out in the new folders only.",
       "title": "Move {{count}} workspaces to Windows?",
       "title_one": "Move one workspace to Windows?",
-      "title_other": "Move {{count}} workspaces to Windows?",
-      "unsettled": "Git stopped halfway. Synapse Lab restarts and then finishes the move or puts all workspaces back.",
-      "what": "Synapse Lab recreates these workspaces in the new folders, switches this project to Git for Windows and then restarts.",
-      "whatOnWindowsGit": "Synapse Lab recreates these workspaces in the new folders and then restarts."
-    },
-    "failed": "Synapse Lab could not move these workspaces.",
-    "first": {
-      "distroMissing": "Synapse Lab can’t find {{distro}}, so it can’t move these workspaces: {{paths}}. Make {{distro}} available again. If it is gone for good, set “Project runtime” above to Windows."
+      "title_other": "Move {{count}} workspaces to Windows?"
     },
     "left": {
       "branch": "Synapse Lab took the move back, but couldn’t give {{branch}} back to {{path}} because a folder was changed meanwhile. The project stays on WSL Git.",
@@ -7299,7 +7207,6 @@
       "noBranchOnWindowsGit": "Synapse Lab couldn’t take the move of {{path}} back completely because a folder was changed meanwhile."
     },
     "notice": {
-      "lineEndingsNotSet": "Synapse Lab could not set core.autocrlf in this project’s repository, so Git in WSL terminals may show every file as changed. To fix it, run git config core.autocrlf true there.",
       "moved": "{{count}} workspaces are now on your Windows drive, and this project uses Git for Windows.",
       "moved_one": "One workspace is now on your Windows drive, and this project uses Git for Windows.",
       "moved_other": "{{count}} workspaces are now on your Windows drive, and this project uses Git for Windows."
@@ -7308,10 +7215,6 @@
       "movePending": "An earlier move finishes when Synapse Lab restarts.",
       "pauseFailed": "Synapse Lab couldn’t close the terminals, so nothing was moved.",
       "savedDataConflict": "Synapse Lab has different saved data for the old and the new folder of {{path}}, so nothing was moved."
-    },
-    "unknown": {
-      "failed": "Synapse Lab couldn’t check whether this project has workspaces inside WSL.",
-      "recordsUnreadable": "Synapse Lab couldn’t read this repository’s worktree records at {{path}}. Make sure the folder is reachable, then check again."
     }
   },
   "wslHostWindowsDriveFolder": {
@@ -7329,7 +7232,6 @@
       "hostRowOffer_other": "{{count}} projects open this distro's files from Windows."
     },
     "keptEdits": {
-      "answerNotSaved": "Synapse Lab couldn't save your choice, so this notice stays. Try again.",
       "handedOver_one": "{{count}} edit is now in its own workspace on the WSL host. If you don’t see it there, restart Synapse Lab.",
       "handedOver_other": "{{count}} edits are now in their own workspace on the WSL host. If you don’t see them there, restart Synapse Lab.",
       "title_one": "Found {{count}} unsaved edit",
@@ -7342,33 +7244,20 @@
       "openTerminals_other": "{{count}} open terminals in this project will be closed.",
       "outsideFoldersStay": "Its folders outside {{distro}} don’t come along either. Synapse Lab leaves them untouched on disk.",
       "removeFailed": "Couldn’t remove {{name}} from Synapse Lab",
-      "removeFolderConfirm": "This only removes {{name}} from Synapse Lab on this computer. Its files stay where they are, and its group’s Archive script doesn’t run.",
       "removeLeavesHistory": "Nothing changes on the {{distro}} host. This copy’s tabs and terminal history are removed from Synapse Lab, and its chats no longer show under a project. Its automations stay listed but stop running. None of this goes to the host."
     },
     "offline": {
-      "cannotMoveWhy": "Synapse Lab no longer opens WSL projects from Windows, and this one can’t move to the {{distro}} host as it is. See why and what you can do, or remove it from Synapse Lab. Your files stay where they are.",
-      "driveNoPathWhy": "Synapse Lab no longer opens Windows-drive projects through WSL, and this one has no Windows drive path Synapse Lab can open. You can remove it from Synapse Lab. Your files stay where they are.",
-      "drivePausedWhy": "Synapse Lab no longer opens Windows-drive projects through WSL, and opening them at their drive path is paused for now. You can remove this project from Synapse Lab. Your files stay where they are.",
       "driveProjectRefusal": "This workspace is inside {{distro}}, which Synapse Lab no longer opens from Windows. Remove it from Synapse Lab (its files stay in {{distro}}), or open it from a WSL terminal.",
       "driveRefusal": "Windows-drive projects opened through {{distro}} are offline. Open them at their Windows drive path, or remove them from Synapse Lab.",
-      "driveWhy": "Synapse Lab no longer opens Windows-drive projects through WSL. Open this project at {{drivePath}} to keep using it, or remove it from Synapse Lab. Your files stay where they are.",
       "finishRemoval": "Synapse Lab couldn’t finish removing the {{distro}} host. Remove it again in WSL hosts settings, then move this project.",
       "hostRefusal": "Synapse Lab on the host computer can't open this workspace while {{distro}} is offline there. Remove it from Synapse Lab on that computer.",
-      "noLongerOpens": "Synapse Lab no longer opens WSL projects from Windows. Your files stay where they are.",
-      "pausedWhy": "Synapse Lab no longer opens WSL projects from Windows, and moves to WSL hosts are paused for now. You can remove this project from Synapse Lab. Your files stay where they are.",
       "refusal": "Projects in {{distro}} opened from Windows are offline. Move them to the {{distro}} host, or remove them from Synapse Lab. If {{distro}} uses WSL 1, convert it first: {{command}}",
-      "remove": "Remove from Synapse Lab…",
       "restart": "Restart Synapse Lab",
-      "restartWhy": "WSL hosts are off. Restart Synapse Lab to open this project from Windows again, or remove it from Synapse Lab. Your files stay where they are.",
       "wayBack": "To open WSL projects from Windows for now, turn off WSL hosts in Settings, then restart Synapse Lab.",
-      "why": "Synapse Lab no longer opens WSL projects from Windows. Move this project to the {{distro}} host to keep using it, or remove it from Synapse Lab. Your files stay where they are.",
       "workspaceFinishRemoval": "Synapse Lab couldn’t finish removing the {{distro}} host. Remove it again in WSL hosts settings, and you can add this folder on it. Its tabs and chats stay with this entry.",
       "workspaceMoveInSettings": "Synapse Lab no longer opens folders inside WSL from Windows. To keep using this workspace, move it to your Windows drive in the project’s settings, under “Project runtime”. You can also open the folder in a WSL terminal, or remove it from Synapse Lab (its files stay in WSL).",
       "workspaceRestart": "WSL hosts are off. Restart Synapse Lab to open this workspace from Windows again. Your files stay where they are.",
-      "workspaceWhy": "Synapse Lab no longer opens folders inside WSL from Windows. Remove it from Synapse Lab (its files stay in WSL), or open it from a WSL terminal.",
-      "workspaceWsl1": "{{distro}} uses WSL 1, which can’t run a Synapse Lab host. Convert it with {{command}}, and you can add this folder on its host. Its tabs and chats stay with this entry.",
-      "wsl1": "{{distro}} uses WSL 1, which can’t run a Synapse Lab host. Convert it with {{command}}, then move this project to its host, or remove it from Synapse Lab.",
-      "wsl1CannotMove": "{{distro}} uses WSL 1, which can’t run a Synapse Lab host. Convert it with {{command}}, then open this menu again to see how to use this project on its host, or remove it from Synapse Lab."
+      "workspaceWhy": "Synapse Lab no longer opens folders inside WSL from Windows. Remove it from Synapse Lab (its files stay in WSL), or open it from a WSL terminal."
     },
     "orchestrator": {
       "autoMovedNotice": "Synapse Lab moved your {{distro}} projects to its WSL host while you were away.",
@@ -7433,10 +7322,6 @@
       "mappedDriveUnverifiable": "Synapse Lab couldn’t check where its drive letter points just now. Open the drive in File Explorer so Windows reconnects it, then choose Check again.",
       "savedStateBlocked": "Synapse Lab can’t move some of its saved data yet, so it stays on this computer.",
       "sharedAutomationBlocked": "It shares an automation with another project, and Synapse Lab can’t move some of their saved data yet, so they stay on this computer."
-    },
-    "stayedWorkspace": {
-      "hostHasTabs": "Some tabs are kept on this computer because this workspace has tabs of its own. To bring over its terminal and browser tabs, close all tabs here and restart Synapse Lab.",
-      "textAtNextStart": "Unsaved edits in this workspace open the next time Synapse Lab starts."
     },
     "unfinished": {
       "many": "{{n}} automations moved to the {{distro}} host are still off. Synapse Lab keeps asking the host to turn them back on.",

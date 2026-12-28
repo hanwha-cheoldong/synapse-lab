@@ -16,15 +16,6 @@ export const ANTIGRAVITY_ORCA_HOST_PROMPT = [
     : [])
 ].join('\n')
 
-/** Appends Orca's host UI clarification when the server advertises systemPrompt.append. */
-export function antigravityOrcaHostSessionMeta(
-  initialized: InitializeResponse
-): Readonly<Record<string, unknown>> | undefined {
-  return antigravityTakesSystemPrompt(initialized)
-    ? { antigravity: { systemPrompt: { append: ANTIGRAVITY_ORCA_HOST_PROMPT } } }
-    : undefined
-}
-
 /** Combines Synapse Lab's Korean reply rule with the host UI clarification for `agy acp`. */
 export function antigravitySynapseLabSessionMeta(
   initialized: InitializeResponse

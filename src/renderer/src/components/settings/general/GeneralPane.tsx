@@ -75,13 +75,6 @@ export function getTabOrderControlSearchKeywords(
   return entry ? [entry.title, entry.description ?? '', ...(entry.keywords ?? [])] : []
 }
 
-export function getPreviewTabSearchKeywords(
-  entries = getGeneralNavigationSearchEntries()
-): string[] {
-  const entry = entries[1]
-  return entry ? [...(entry.keywords ?? [])] : []
-}
-
 const EMPTY_WSL_DISTROS: string[] = []
 
 type GeneralPaneProps = {

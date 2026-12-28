@@ -15,7 +15,6 @@ import {
 } from '../environment/structured-session-child-env'
 import { NO_LINKED_SKILLS } from '../../../native-chat/native-chat-skill-roots'
 import type {
-  ComposedStructuredLaunch,
   StructuredAgentLaunchBasis,
   StructuredAgentLaunchPart,
   StructuredAgentLaunchPartResolver,
@@ -26,7 +25,6 @@ import type {
 } from './structured-agent-launch-types'
 
 export type {
-  ComposedStructuredLaunch,
   StructuredAgentLaunchBasis,
   StructuredAgentLaunchPart,
   StructuredAgentLaunchPartResolver,

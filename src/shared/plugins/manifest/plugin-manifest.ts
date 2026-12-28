@@ -237,9 +237,6 @@ export {
   type PluginEventName
 } from '../contributions/plugin-event-contribution'
 
-export { isSafePluginId, PLUGIN_ID_MAX_LENGTH } from '../installation/plugin-id-format'
-export { pluginCommandIdSchema } from './plugin-manifest-fields'
-
 export const PREFERRED_PLUGIN_MANIFEST_FILENAME = 'synapse-lab-plugin.json'
 export const PLUGIN_MANIFEST_FILENAME = 'orca-plugin.json'
 export const PLUGIN_MANIFEST_FILENAMES = [

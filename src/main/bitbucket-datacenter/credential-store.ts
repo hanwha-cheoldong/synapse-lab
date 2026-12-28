@@ -63,7 +63,6 @@ let cachedMetadata: BitbucketDataCenterStoredMetadata | null = null
 let metadataLoadedFromDisk = false
 let secretFilePresent = false
 let cachedSecret: BitbucketDataCenterStoredSecret | null = null
-let credentialError: string | null = null
 
 function getOrcaDir(): string {
   return join(homedir(), '.orca')
@@ -144,10 +143,6 @@ export async function getBitbucketDataCenterCredentialProtection(): Promise<Secr
   return readCredentialFileProtection(getSecretPath())
 }
 
-export function getStoredBitbucketDataCenterCredentialError(): string | null {
-  return credentialError
-}
-
 function parseSecretEntry(value: unknown): BitbucketDataCenterStoredSecretEntry | null {
   if (!value || typeof value !== 'object') {
     return null
@@ -204,11 +199,9 @@ export async function loadStoredBitbucketDataCenterSecret(options?: {
       }
     }
     cachedSecret = { servers }
-    credentialError = null
     return cachedSecret
   } catch (error) {
     if (error instanceof CredentialDecryptionError) {
-      credentialError = error.message
       cachedSecret = null
       throw error
     }
@@ -235,7 +228,6 @@ async function persistCredentials(
   metadataLoadedFromDisk = true
   secretFilePresent = true
   cachedSecret = nextSecret
-  credentialError = null
 }
 
 async function readExistingSecretOrEmpty(): Promise<BitbucketDataCenterStoredSecret> {
@@ -301,14 +293,4 @@ export async function clearStoredBitbucketDataCenterCredentials(): Promise<void>
   metadataLoadedFromDisk = true
   secretFilePresent = false
   cachedSecret = null
-  credentialError = null
-}
-
-/** @internal - exposed for tests only */
-export function _resetBitbucketDataCenterCredentialCache(): void {
-  cachedMetadata = null
-  metadataLoadedFromDisk = false
-  secretFilePresent = false
-  cachedSecret = null
-  credentialError = null
 }
