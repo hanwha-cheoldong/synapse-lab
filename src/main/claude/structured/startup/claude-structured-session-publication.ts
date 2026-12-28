@@ -89,6 +89,7 @@ export function claudeSessionInitialization(input: {
     claudeConfigDir: launch.claudeConfigDir,
     cwd: launch.cwd,
     ...(launch.options?.mcpServers ? { mcpServers: launch.options.mcpServers } : {}),
+    ...(launch.mcpWithheld ? { mcpWithheld: launch.mcpWithheld } : {}),
     history: {
       leafUuid: launch.resumeLeafUuid,
       covered: !launch.resumesTranscript || launch.resumeLeafUuid === null,

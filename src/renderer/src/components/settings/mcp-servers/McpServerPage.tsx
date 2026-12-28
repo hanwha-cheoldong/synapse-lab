@@ -148,7 +148,7 @@ function ConnectionCheckRow({
   onCheck: () => void
 }): React.JSX.Element {
   const t = useTranslate()
-  const status = mcpServerStatus(server, problem, hostName, t)
+  const status = mcpServerStatus(server, problem, hostName, t, { detail: true })
   return (
     <SettingsGroup>
       <div data-settings-row="" className="flex min-h-12 items-center gap-3 py-2">
@@ -159,7 +159,7 @@ function ConnectionCheckRow({
               {t('settings.mcpServers.checkingConnection', 'Checking connection…')}
             </span>
           ) : status ? (
-            <McpStatusLine line={null} status={status} />
+            <McpStatusLine line={null} status={status} wrap />
           ) : checked ? (
             <span className="text-xs text-muted-foreground">
               {t('settings.mcpServers.status.ready', 'Connection verified')}

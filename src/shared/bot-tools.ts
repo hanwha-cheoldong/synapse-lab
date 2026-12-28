@@ -4,6 +4,7 @@ import * as z from 'zod'
 import type { BotToolSignInStatus } from './bot-tool-sign-in'
 import type { BotAgent } from './bot-types'
 import { englishTranslate, type CopyTranslate } from './i18n/english-translate'
+import { mcpCliShortfallText, type McpCliShortfall } from './mcp-servers/mcp-saved-key-cli'
 import { lazyZodSchema } from './schema/lazy-zod-schema'
 import type { SecretSealing } from './secure-storage/secret-store'
 
@@ -174,12 +175,14 @@ export type BotToolProblem = {
   kind: 'sign-in' | 'failed' | 'unconfirmed'
   detail?: string
   /** A cause each client words itself; `detail` keeps the host's English for the CLI and older clients. */
-  reason?: 'lost-login'
+  reason?: 'lost-login' | 'cli-version'
+  /** With `cli-version`: what the host's Claude Code has and needs. */
+  cli?: McpCliShortfall
 }
 
 /** Whether Orca words this problem itself; a reason from a newer host isn't, so its text is the host's. */
 export function botToolProblemOwnWords(problem: BotToolProblem | undefined): boolean {
-  return problem?.reason === 'lost-login'
+  return problem?.reason === 'lost-login' || problem?.reason === 'cli-version'
 }
 
 /** A problem's text: Orca's own words for a cause it knows, else the host's (CLI or server output). */
@@ -187,7 +190,10 @@ export function botToolProblemText(
   problem: BotToolProblem | undefined,
   t: CopyTranslate = englishTranslate
 ): string | undefined {
-  return botToolProblemOwnWords(problem)
+  if (problem?.reason === 'cli-version' && problem.cli) {
+    return mcpCliShortfallText(problem.cli, t)
+  }
+  return problem?.reason === 'lost-login'
     ? t('bots.tools.lostLogin', 'Saved sign-in or key is missing')
     : problem?.detail
 }

@@ -23101,7 +23101,9 @@
         "automaticSwitchOnwardMoved": "{{from}}에 로그인되어 있지 않습니다. {{to}}(으)로 전환됨",
         "permissionNextMessage": "{{mode}}은(는) 다음 메시지부터 적용됩니다. 지금 적용하려면 이 응답을 중지하세요.",
         "permissionOwnNextMessage": "{{agent}} 설정은 다음 메시지부터 적용됩니다. 지금 적용하려면 이 응답을 중지하세요.",
-        "codexModelRerouted": "Codex가 모델을 전환했습니다: {{from}} → {{to}}."
+        "codexModelRerouted": "Codex가 모델을 전환했습니다: {{from}} → {{to}}.",
+        "mcpCliOutdated": "{{servers}} 서버를 연결하지 않았습니다. 해당 컴퓨터의 Claude Code {{current}} 버전에서는 저장된 키가 있는 서버를 쓸 수 없습니다({{required}} 이상 필요). claude update로 업데이트한 뒤 새 채팅을 시작하세요.",
+        "mcpCliUnverified": "{{servers}} 서버를 연결하지 않았습니다. 해당 컴퓨터의 Claude Code 버전을 확인하지 못했습니다(저장된 키가 있는 서버는 {{required}} 이상 필요). claude --version으로 확인한 뒤 새 채팅을 시작하세요."
       },
       "providerFrame": {
         "byteCount_one": "{{count}}바이트",
@@ -35459,7 +35461,11 @@
         "privateSignInServer": "이 앱의 로그인 서버({{origin}})가 비공개 주소에 있습니다. Synapse Lab은 공개 주소에 있는 앱에 대해 이를 차단합니다.",
         "noKeyring": "이 컴퓨터에 시스템 키링이 없어 Synapse Lab이 로그인 정보를 저장할 수 없습니다."
       },
-      "lostLogin": "저장된 로그인 정보 또는 키가 없습니다"
+      "lostLogin": "저장된 로그인 정보 또는 키가 없습니다",
+      "cliOutdated": "연결하지 않았습니다. 해당 컴퓨터의 Claude Code {{current}} 버전에서는 저장된 키가 있는 서버를 쓸 수 없습니다({{required}} 이상 필요). claude update로 업데이트한 뒤 새 채팅을 시작하세요.",
+      "cliUnverified": "연결하지 않았습니다. 해당 컴퓨터의 Claude Code 버전을 확인하지 못했습니다(저장된 키가 있는 서버는 {{required}} 이상 필요). claude --version으로 확인한 뒤 새 채팅을 시작하세요.",
+      "cliOutdatedShort": "연결 안 됨 · Claude Code 업데이트 필요",
+      "cliUnverifiedShort": "연결 안 됨 · Claude Code 버전 확인 필요"
     },
     "teamShare": {
       "shareWithTeammates": "팀원과 공유…",
