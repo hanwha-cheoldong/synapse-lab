@@ -230,7 +230,7 @@ describe('plain-folder multi-repo TaskFolder lifecycle', () => {
       await fs.mkdir(sourcePath)
       initGitRepo(sourcePath)
     }
-    execFileSync('git', ['branch', 'billing'], { cwd: path.join(parent, 'web') })
+    execFileSync('git', ['branch', 'feat/billing'], { cwd: path.join(parent, 'web') })
     const plan = await resolvePlainFolderTaskRootPath({
       repo: {
         id: 'parent',
@@ -246,8 +246,8 @@ describe('plain-folder multi-repo TaskFolder lifecycle', () => {
       fallbackId: 'abc123'
     })
     expect(Object.fromEntries(plan.memberBranchNames)).toEqual({
-      api: 'billing-2',
-      web: 'billing-2'
+      api: 'feat/billing-2',
+      web: 'feat/billing-2'
     })
     expect(await fs.readdir(workspaceDir)).toEqual(['billing-2'])
   })
@@ -264,7 +264,7 @@ describe('plain-folder multi-repo TaskFolder lifecycle', () => {
     execFileSync('git', ['config', 'core.ignorecase', 'true'], { cwd: webPath })
     execFileSync('git', ['branch', 'neil/old'], { cwd: webPath })
     execFileSync('git', ['remote', 'add', 'origin', webPath], { cwd: webPath })
-    execFileSync('git', ['update-ref', 'refs/remotes/origin/neil/ui-tweaks', 'HEAD'], {
+    execFileSync('git', ['update-ref', 'refs/remotes/origin/neil/feat/ui-tweaks', 'HEAD'], {
       cwd: webPath
     })
     const repo: Repo = {
@@ -328,12 +328,12 @@ describe('plain-folder multi-repo TaskFolder lifecycle', () => {
         .split(/\r?\n/)
 
     expect(materialized?.members.map((member) => member.branch)).toEqual([
-      'Neil/ui-tweaks-2',
-      'neil/ui-tweaks-2'
+      'Neil/feat/ui-tweaks-2',
+      'neil/feat/ui-tweaks-2'
     ])
     expect(await fs.readdir(workspaceDir)).toEqual(['ui-tweaks-2'])
-    expect(listBranches(apiPath)).toEqual(['Neil/ui-tweaks-2', 'main'])
-    expect(listBranches(webPath)).toEqual(['main', 'neil/old', 'neil/ui-tweaks-2'])
+    expect(listBranches(apiPath)).toEqual(['Neil/feat/ui-tweaks-2', 'main'])
+    expect(listBranches(webPath)).toEqual(['main', 'neil/feat/ui-tweaks-2', 'neil/old'])
   })
 
   it('preserves user files in .orca after the last checkout is removed', async () => {
