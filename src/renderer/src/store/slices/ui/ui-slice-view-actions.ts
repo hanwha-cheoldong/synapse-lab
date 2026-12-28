@@ -1,3 +1,4 @@
+import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { isMainWindow } from '@/lib/workspace/ownership/window-ownership-client'
 import { routeAppViewToMainWindow } from '@/lib/workspace/ownership/route-app-view-to-main-window'
 import type { UISlice } from './ui-slice-contract'
@@ -207,6 +208,27 @@ export function createUiViewActions(set: AppStoreSet, get: AppStoreGet): Partial
     closePluginsPage: () =>
       set((state) => ({
         activeView: state.previousViewBeforePlugins
+      })),
+    openWikiPage: () => {
+      // The wiki folder is on this computer; a web client cannot read it.
+      if (isWebClientLocation()) {
+        return
+      }
+      if (!isMainWindow()) {
+        routeAppViewToMainWindow({ view: 'wiki' })
+        return
+      }
+      get().recordViewVisit('wiki')
+      set((state) => ({
+        activeView: 'wiki',
+        previousViewBeforeWiki:
+          state.activeView === 'wiki' ? state.previousViewBeforeWiki : state.activeView
+      }))
+    },
+    closeWikiPage: () =>
+      set((state) => ({
+        activeView: state.previousViewBeforeWiki,
+        worktreeNavHistoryIndex: rewindHistoryIndexPastView(state, 'wiki')
       })),
     setNewWorkspaceDraft: (draft) => set({ newWorkspaceDraft: draft }),
     clearNewWorkspaceDraft: () => set({ newWorkspaceDraft: null })

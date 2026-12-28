@@ -5,7 +5,10 @@ const WIKI_IPC_CHANNELS = [
   'wiki:chooseFolder',
   'wiki:disconnect',
   'wiki:setIncluded',
-  'wiki:resetSettings'
+  'wiki:resetSettings',
+  'wiki:readHome',
+  'wiki:readDocument',
+  'wiki:reveal'
 ] as const
 
 export function registerLazyWikiHandlers(): void {

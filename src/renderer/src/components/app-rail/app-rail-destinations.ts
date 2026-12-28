@@ -5,7 +5,8 @@ import {
   shouldShowArtifactsButton,
   shouldShowAutomationsButton,
   shouldShowMobileButton,
-  shouldShowSkillsButton
+  shouldShowSkillsButton,
+  shouldShowWikiButton
 } from '@/components/sidebar/chrome/SidebarNav'
 import { navigateFromRail } from './app-rail-navigation'
 import { shouldShowPluginsRailPage } from './plugins-rail-page-visibility'
@@ -19,6 +20,7 @@ const DESTINATION_VISIBLE: Record<
   (settings: AppState['settings']) => boolean
 > = {
   tasks: (settings) => settings?.showTasksButton !== false,
+  wiki: shouldShowWikiButton,
   automations: shouldShowAutomationsButton,
   artifacts: shouldShowArtifactsButton,
   skills: shouldShowSkillsButton,
@@ -30,6 +32,7 @@ const DESTINATION_VISIBLE: Record<
 const DESTINATION_SETTING: Record<
   AppRailDestinationId,
   | 'showTasksButton'
+  | 'showWikiButton'
   | 'showAutomationsButton'
   | 'showArtifactsButton'
   | 'showSkillsButton'
@@ -37,6 +40,7 @@ const DESTINATION_SETTING: Record<
   | 'showMobileButton'
 > = {
   tasks: 'showTasksButton',
+  wiki: 'showWikiButton',
   automations: 'showAutomationsButton',
   artifacts: 'showArtifactsButton',
   skills: 'showSkillsButton',
@@ -51,6 +55,7 @@ export function setRailDestinationShown(id: AppRailDestinationId, shown: boolean
 
 const DESTINATION_OPEN: Record<AppRailDestinationId, (state: AppState) => void> = {
   tasks: (state) => state.openTaskPage(),
+  wiki: (state) => state.openWikiPage(),
   automations: (state) => state.openAutomationsPage(),
   artifacts: (state) => state.openArtifactsPage(),
   skills: (state) => state.openSkillsPage(),

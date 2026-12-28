@@ -1794,6 +1794,64 @@
         }
       ],
       "tests": ["src/main/wiki/wiki-settings-store.test.ts"]
+    },
+    {
+      "id": "A19",
+      "area": "A",
+      "title": "LLM Wiki 위키 홈: 폴더·문서 목록과 문서 보기",
+      "issues": [366, 355],
+      "prs": [],
+      "files": [
+        "src/shared/wiki/wiki-home.ts",
+        "src/main/wiki/wiki-home-view.ts",
+        "src/renderer/src/components/wiki/WikiPage.tsx"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/main/wiki/wiki-home-view.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/wiki/WikiPage.tsx"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/wiki/wiki-ipc.ts",
+          "text": "handleFromApp('wiki:readDocument'"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/app-shell/AppWorkspaceShell.tsx",
+          "text": "<WikiPage />"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/sidebar/chrome/SidebarNav.tsx",
+          "text": "onClick={appStoreActions.openWikiPage}"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/app-rail/app-rail-layout.ts",
+          "text": "'wiki',"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/app-rail/app-rail-destinations.ts",
+          "text": "wiki: (state) => state.openWikiPage()"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/ui-chrome/top-level-view.ts",
+          "text": "wiki: true"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/wiki/WikiDocumentBody.tsx",
+          "text": "img: ({ alt, src })"
+        }
+      ],
+      "tests": ["src/main/wiki/wiki-home-view.test.ts"]
     }
   ]
 }
