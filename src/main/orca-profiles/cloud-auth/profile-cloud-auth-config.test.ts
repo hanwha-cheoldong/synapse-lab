@@ -41,9 +41,9 @@ describe('Orca cloud auth config read from the installed app environment', () =>
     expect(getOrcaPushGatewayUrl({ ORCA_PUSH_GATEWAY_URL: 'http://127.0.0.1:9000' })).toBe(
       'https://push.synapse-lab.dev'
     )
-    expect(getOrcaCloudAuthConfig({})).toMatchObject({
-      configured: true,
-      config: { apiBaseUrl: 'https://login.onorca.dev', clientId: 'orca-desktop' }
+    expect(getOrcaCloudAuthConfig({})).toEqual({
+      configured: false,
+      setupMessage: 'Synapse Lab Cloud sign-in is not configured for this build.'
     })
   })
 
