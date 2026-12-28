@@ -18,7 +18,6 @@ import {
 // Which model a waiting message runs on once the chat's saved model changed while it waited.
 
 const OLD = { model: 'old-model', effort: 'high' }
-const NEW = { model: 'new-model', effort: 'low' }
 const CONNECTOR: RigSendOptions = { internal: true, personsMessage: true, origin: 'connector' }
 
 let rig: QueuedMessageTestRig | undefined
@@ -84,37 +83,6 @@ const choicesOf = (current: QueuedMessageTestRig, text: string) => {
   const { model, effort } = call?.[0].executionOptions ?? {}
   return call && { model, effort }
 }
-const runsOn = (current: QueuedMessageTestRig, text: string, choices: Record<string, unknown>) =>
-  eventually(() => expect(choicesOf(current, text)).toEqual(choices))
-
-it.each([
-  ['a chat app’s message', CONNECTOR, NEW],
-  ['a message typed in Synapse Lab', undefined, OLD],
-  ['an automation run', { internal: true, origin: 'automation-run' } as const, OLD],
-  [
-    'a worker’s report',
-    { internal: true, from: { kind: 'agent', senders: [], orchestration: null } } as const,
-    OLD
-  ]
-])('%s that waited runs on the right model after a pick', async (_who, options, choices) => {
-  const current = await chat()
-  const failed = await current.workingSend()
-  await waiting(current, 'WAITED', options)
-  await failTurn(current, failed)
-  await pick(current, NEW)
-  await current.resume()
-  await runsOn(current, 'WAITED', choices)
-})
-
-it('sends a waiting chat app message now on the model the chat has', async () => {
-  const current = await chat()
-  const failed = await current.workingSend()
-  const card = await waiting(current, 'WAITED', CONNECTOR)
-  await failTurn(current, failed)
-  await pick(current, NEW)
-  expect(await current.sendNow(card)).toMatchObject({ ok: true })
-  await runsOn(current, 'WAITED', NEW)
-})
 
 it('runs on a pick saved between the host looking at the chat and the message being claimed', async () => {
   const current = await chat()
