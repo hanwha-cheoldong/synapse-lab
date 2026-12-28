@@ -8,6 +8,11 @@ const WIKI_IPC_CHANNELS = [
   'wiki:resetSettings',
   'wiki:readHome',
   'wiki:readDocument',
+  'wiki:readForEdit',
+  'wiki:writeDocument',
+  'wiki:readDrafts',
+  'wiki:saveDraft',
+  'wiki:clearDraft',
   'wiki:reveal'
 ] as const
 

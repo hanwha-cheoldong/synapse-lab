@@ -37316,6 +37316,76 @@
       "unreadableSettingsDetail": "위키 설정에서 초기화하세요.",
       "missing": "위키 폴더를 찾을 수 없습니다",
       "unavailable": "위키 폴더를 열 수 없습니다"
+    },
+    "edit": {
+      "error": {
+        "tooLarge": "문서가 2MB를 넘어 저장하지 않았습니다.",
+        "disconnected": "위키 폴더 연결이 끊겼습니다.",
+        "exists": "같은 이름의 문서가 이미 있습니다.",
+        "invalid": "이 이름은 사용할 수 없습니다.",
+        "failed": "문서를 저장하지 못했습니다.",
+        "open": "이 문서는 편집할 수 없습니다."
+      },
+      "blocked": {
+        "text": ".txt 파일은 리치 편집을 사용할 수 없습니다.",
+        "size": "600KB를 넘는 문서는 리치 편집을 사용할 수 없습니다.",
+        "footnotes": "각주가 있는 문서라서 리치 편집을 사용할 수 없습니다. 소스 편집을 사용하세요.",
+        "referenceLinks": "참조 방식 링크가 있는 문서라서 리치 편집을 사용할 수 없습니다. 소스 편집을 사용하세요.",
+        "html": "이 문서의 HTML을 유지할 수 없어 리치 편집을 사용할 수 없습니다. 소스 편집을 사용하세요.",
+        "encoding": "UTF-8 파일이 아니라서 여기에서 편집할 수 없습니다."
+      },
+      "noImages": "위키 편집기에서는 이미지를 추가할 수 없습니다.",
+      "reformats": "리치 편집에서 저장하면 이 문서의 서식 일부가 바뀔 수 있습니다.",
+      "useSource": "소스로 편집",
+      "changes": {
+        "title": "저장할 때 바뀌는 부분",
+        "description": "왼쪽은 저장된 파일, 오른쪽은 저장하면 기록될 내용입니다.",
+        "toSource": "소스 편집으로",
+        "save": "이대로 저장"
+      },
+      "cancel": "취소",
+      "close": "닫기",
+      "conflict": {
+        "saveAs": "다른 이름으로 저장",
+        "deletedTitle": "파일이 삭제되었습니다",
+        "title": "파일이 위키 밖에서 바뀌었습니다",
+        "deletedDescription": "오른쪽이 내 편집 내용입니다. 아직 아무것도 저장하지 않았습니다.",
+        "description": "왼쪽은 디스크의 파일, 오른쪽은 내 편집 내용입니다. 아직 아무것도 저장하지 않았습니다.",
+        "later": "나중에",
+        "useDisk": "디스크 내용 쓰기",
+        "recreate": "새 파일로 저장",
+        "overwrite": "내 편집으로 덮어쓰기",
+        "compare": "비교"
+      },
+      "discard": "편집 버리기",
+      "leave": {
+        "title": "변경 내용을 저장할까요?",
+        "description": "{{path}}에 저장하지 않은 변경이 있습니다.",
+        "stay": "계속 편집",
+        "discard": "저장 안 함"
+      },
+      "save": "저장",
+      "new": {
+        "description": "위키 폴더에 .md 파일을 만듭니다.",
+        "folder": "폴더",
+        "root": "위키 폴더",
+        "name": "이름",
+        "create": "만들기",
+        "title": "새 문서"
+      },
+      "mode": {
+        "source": "소스",
+        "rich": "리치 텍스트",
+        "label": "편집 방식"
+      },
+      "label": "문서 편집기",
+      "unsaved": "저장 안 됨",
+      "saved": "저장됨",
+      "showChanges": "바뀔 부분 보기",
+      "finish": "편집 끝내기",
+      "recovered": "이전에 저장하지 않은 편집을 복구했습니다.",
+      "sourceEdit": "소스 편집",
+      "richEdit": "리치 편집"
     }
   }
 }
