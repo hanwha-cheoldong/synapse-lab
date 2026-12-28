@@ -438,7 +438,7 @@ describe('refused worktree add with real Git', () => {
       })
     ).rejects.toThrow('Preparing worktree')
 
-    const branches = await git(f.repoPath, 'branch', '--list', 'hooked')
+    const branches = await git(f.repoPath, 'branch', '--list', reuse ? 'hooked' : 'feat/hooked')
     expect(branches ? 1 : 0).toBe(branchesLeft)
     await expect(runtimePathExists(join(f.workspaceRoot, 'hooked'))).resolves.toBe(reuse)
     expect(left).toEqual(branchesLeft ? ['branch'] : [])
@@ -457,12 +457,12 @@ describe('derived branch namespace conflicts with real Git', () => {
     const first = await f.create(request)
     expect(first.worktreePath).toBe(join(f.workspaceRoot, 'adhoc-hourly-build-linux'))
     expect(await git(first.worktreePath, 'symbolic-ref', 'HEAD')).toBe(
-      'refs/heads/nwparker/adhoc-hourly-build-linux'
+      'refs/heads/nwparker/feat/adhoc-hourly-build-linux'
     )
     const second = await f.create(request)
     expect(second.worktreePath).toBe(join(f.workspaceRoot, 'adhoc-hourly-build-linux-2'))
     expect(await git(second.worktreePath, 'symbolic-ref', 'HEAD')).toBe(
-      'refs/heads/nwparker/adhoc-hourly-build-linux-2'
+      'refs/heads/nwparker/feat/adhoc-hourly-build-linux-2'
     )
   })
 
@@ -471,22 +471,26 @@ describe('derived branch namespace conflicts with real Git', () => {
     await git(f.repoPath, 'branch', 'team/foo/old')
     const request = { branchNameOverride: undefined, branchIntent: 'create-new' as const }
     await git(f.repoPath, 'config', 'core.ignorecase', 'false')
-    expect((await f.candidate({ ...request, name: 'one' })).branchName).toBe('Team/Foo/one')
+    expect((await f.candidate({ ...request, name: 'one' })).branchName).toBe('Team/Foo/feat/one')
     await git(f.repoPath, 'config', 'core.ignorecase', 'true')
     const created = await f.create({ ...request, name: 'two' })
-    expect(await git(created.worktreePath, 'symbolic-ref', 'HEAD')).toBe('refs/heads/team/foo/two')
+    expect(await git(created.worktreePath, 'symbolic-ref', 'HEAD')).toBe(
+      'refs/heads/team/foo/feat/two'
+    )
     expect(await git(f.repoPath, 'for-each-ref', '--format=%(refname)', 'refs/heads/team')).toBe(
-      'refs/heads/team/foo/old\nrefs/heads/team/foo/two'
+      'refs/heads/team/foo/feat/two\nrefs/heads/team/foo/old'
     )
     // Packed refs match exact case only, so the configured spelling needs its own remote check.
-    await git(f.repoPath, 'update-ref', 'refs/remotes/origin/Team/Foo/three', 'HEAD')
+    await git(f.repoPath, 'update-ref', 'refs/remotes/origin/Team/Foo/feat/three', 'HEAD')
     await git(f.repoPath, 'pack-refs', '--all')
-    expect((await f.candidate({ ...request, name: 'three' })).branchName).toBe('team/foo/three-2')
+    expect((await f.candidate({ ...request, name: 'three' })).branchName).toBe(
+      'team/foo/feat/three-2'
+    )
     // Git stores new refs in the folder on disk, even when packed refs use the configured spelling.
     await git(f.repoPath, 'branch', 'Team/Foo/packed')
     await git(f.repoPath, 'pack-refs', '--all')
     await git(f.repoPath, 'branch', 'TEAM/foo/loose')
-    expect((await f.candidate({ ...request, name: 'four' })).branchName).toBe('TEAM/foo/four')
+    expect((await f.candidate({ ...request, name: 'four' })).branchName).toBe('TEAM/foo/feat/four')
 
     // A create from the remote's own `feature/nested` keeps updating that branch.
     const own = await fixture('origin', { branchPrefix: 'custom', branchPrefixCustom: 'feature' })
@@ -494,10 +498,10 @@ describe('derived branch namespace conflicts with real Git', () => {
     await git(own.repoPath, 'branch', 'Feature/old')
     const fromOwnBase = { branchNameOverride: undefined, branchIntent: undefined }
     expect((await own.candidate({ ...fromOwnBase, name: 'other' })).branchName).toBe(
-      'Feature/other'
+      'Feature/feat/other'
     )
     expect((await own.candidate({ ...fromOwnBase, name: 'nested' })).branchName).toBe(
-      'feature/nested'
+      'Feature/feat/nested'
     )
     expect(
       (await f.candidate({ ...request, branchNameOverride: 'feature/nested' })).branchName
