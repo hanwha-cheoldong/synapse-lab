@@ -113,24 +113,24 @@ afterEach(async () => {
 describe('first-work branch rename against fetched remote branches', () => {
   it("skips a name a teammate already pushed, so Orca's first push succeeds", async () => {
     const repo = await setUp()
-    await repo.teammatePublishes('fix-login-redirect')
+    await repo.teammatePublishes('feat/login-redirect')
 
     await repo.rename()
 
-    expect(repo.branch()).toBe('fix-login-redirect-2')
+    expect(repo.branch()).toBe('feat/login-redirect-2')
     await expect(gitPush(repo.user)).resolves.toBeUndefined()
     expect(git(repo.user, 'rev-parse', '--abbrev-ref', '@{upstream}')).toBe(
-      'origin/fix-login-redirect-2'
+      'origin/feat/login-redirect-2'
     )
   })
 
   it('applies the same check to a prefixed name', async () => {
     const repo = await setUp({ branchPrefix: 'custom', branchPrefixCustom: 'og' })
-    await repo.teammatePublishes('og/fix-login-redirect')
+    await repo.teammatePublishes('og/feat/login-redirect')
 
     await repo.rename()
 
-    expect(repo.branch()).toBe('og/fix-login-redirect-2')
+    expect(repo.branch()).toBe('og/feat/login-redirect-2')
   })
 
   it('keeps the plain name when no remote branch has it', async () => {
@@ -138,26 +138,26 @@ describe('first-work branch rename against fetched remote branches', () => {
 
     await repo.rename()
 
-    expect(repo.branch()).toBe('fix-login-redirect')
+    expect(repo.branch()).toBe('feat/login-redirect')
     await expect(gitPush(repo.user)).resolves.toBeUndefined()
   })
 
   it('adds a suffix when a pushed branch uses the name as a folder', async () => {
     const repo = await setUp()
-    await repo.teammatePublishes('fix-login-redirect/part-1')
+    await repo.teammatePublishes('feat/login-redirect/part-1')
 
     await repo.rename()
 
-    expect(repo.branch()).toBe('fix-login-redirect-2')
+    expect(repo.branch()).toBe('feat/login-redirect-2')
   })
 
   it('still adds a suffix for a local branch of the name', async () => {
     const repo = await setUp()
-    git(repo.user, 'branch', 'fix-login-redirect', 'origin/main')
+    git(repo.user, 'branch', 'feat/login-redirect', 'origin/main')
 
     await repo.rename()
 
-    expect(repo.branch()).toBe('fix-login-redirect-2')
+    expect(repo.branch()).toBe('feat/login-redirect-2')
   })
 
   it('fails instead of calling a pushed name free when the remotes cannot be listed', async () => {

@@ -82,7 +82,9 @@ describe("a move Orca started that doesn't work", () => {
       userAsked: true
     }
     const connected = { ...host, connection: 'connected' } as const
-    expect(wslMoveOrchestratorLine(record, undefined, connected)?.text).toMatch(/^Orca finished/)
+    expect(wslMoveOrchestratorLine(record, undefined, connected)?.text).toMatch(
+      /^Synapse Lab finished/
+    )
     const nothingLeft = { ...connected, hasMovableProjects: false }
     expect(wslMoveOrchestratorLine(record, undefined, nothingLeft)).toBeNull()
   })
