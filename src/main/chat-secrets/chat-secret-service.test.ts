@@ -1,8 +1,10 @@
-import { chmod, mkdtemp, readFile, rm } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import type { SecretStore } from '../../shared/secure-storage/secret-store'
+import { ChatSecretCancellations } from './chat-secret-cancellations'
+import type { CallerStamp } from './chat-secret-caller-proof'
 import { ChatSecretService, type ChatSecretChat } from './chat-secret-service'
 import { createTestSecretStore } from './chat-secret-test-store.test-fixture'
 import { ChatSecretVault } from './chat-secret-vault'
@@ -22,12 +24,23 @@ let now: number
 let store: SecretStore
 // `a2` is chat `a` after /clear; `worker` is a worker chat `a` started.
 let chats: Map<string, ChatSecretChat>
+// Each chat's agent is one process; the socket peer's parents say which one is asking.
+const AGENT_PIDS: Record<string, number> = { a: 100, b: 200, worker: 300 }
+let callerParents: CallerStamp[][]
+const calledBy = (pid: number): CallerStamp[][] => [
+  [
+    { pid: 9_999, startSec: 50 },
+    { pid, startSec: 10 },
+    { pid: 1_000, startSec: 1 }
+  ]
+]
 const services: ChatSecretService[] = []
 
 beforeEach(async () => {
   dir = await mkdtemp(join(tmpdir(), 'chat-secrets-'))
   now = 1_000_000
   store = createTestSecretStore()
+  callerParents = calledBy(100)
   chats = new Map([
     ['a', chat('a')],
     ['a2', chat('a')],
@@ -38,7 +51,6 @@ beforeEach(async () => {
 
 afterEach(async () => {
   services.splice(0).forEach((service) => service.stop())
-  await chmod(join(dir, 'vault'), 0o700).catch(() => {})
   await rm(dir, { recursive: true, force: true })
 })
 
@@ -51,6 +63,9 @@ function start(approvalWaitMs = 5_000, secretStore = store): ChatSecretService {
       () => now
     ),
     chatOf: (sessionId) => chats.get(sessionId) ?? null,
+    agentProcesses: (chatId) => [{ pid: AGENT_PIDS[chatId], processStartTimeMs: 10_000 }],
+    callerProof: { available: async () => true, chains: async () => callerParents },
+    cancellations: new ChatSecretCancellations(join(dir, 'vault', 'cancelled.json'), () => now),
     liveChats: () => ({
       sessionIds: new Set(chats.keys()),
       chatIds: new Set([...chats.values()].map((entry) => entry.chatId))
@@ -73,7 +88,26 @@ const save = (service: ChatSecretService, over: { messageId?: string; value?: st
   })
 
 const runWithKey = (service: ChatSecretService, token: string) =>
-  service.resolve({ token, names: ['API_KEY'], command: 'run' })
+  service.resolve({ token, names: ['API_KEY'], command: 'run', callerSocket: () => 7 })
+
+/** The same use, asked by the agent of `chatId`. */
+const runAs = (service: ChatSecretService, chatId: string, token: string) => {
+  callerParents = calledBy(AGENT_PIDS[chatId])
+  return runWithKey(service, token)
+}
+
+const vaultFile = () => join(dir, 'vault', 'vault.json')
+const storedEntries = async () => JSON.parse(await readFile(vaultFile(), 'utf8')).entries
+/** Makes every read and write of the key file fail until restored. */
+const breakVault = async () => {
+  const bytes = await readFile(vaultFile(), 'utf8')
+  await rm(vaultFile())
+  await mkdir(join(vaultFile(), 'blocked'), { recursive: true })
+  return async () => {
+    await rm(vaultFile(), { recursive: true })
+    await writeFile(vaultFile(), bytes)
+  }
+}
 
 /** Runs a use and answers the card it raises. */
 async function answer(service: ChatSecretService, token: string, allow: boolean) {
@@ -98,8 +132,8 @@ const code = (code: string) => expect.objectContaining({ ok: false, code })
 
 it('keeps only sealed bytes and token hashes on disk', async () => {
   const service = start()
-  await save(service)
   const token = (await service.tokenFor('a'))!
+  await save(service)
   const file = await readFile(join(dir, 'vault', 'vault.json'), 'utf8')
   expect(file).not.toContain(VALUE)
   expect(file).not.toContain(token)
@@ -139,10 +173,10 @@ it('shares a chat’s key and allow with its subagents and /clear, and no other 
   // A subagent runs with its parent's token; a cleared session gets its own.
   expect(await runWithKey(service, own)).toEqual(given)
   expect(await runWithKey(service, (await service.tokenFor('a2'))!)).toEqual(given)
-  expect(await runWithKey(service, (await service.tokenFor('b'))!)).toEqual(
+  expect(await runAs(service, 'b', (await service.tokenFor('b'))!)).toEqual(
     code('secret_not_found')
   )
-  expect(await runWithKey(service, (await service.tokenFor('worker'))!)).toEqual(
+  expect(await runAs(service, 'worker', (await service.tokenFor('worker'))!)).toEqual(
     code('secret_not_found')
   )
   expect(await runWithKey(service, 'made-up')).toEqual(code('access_denied'))
@@ -194,7 +228,7 @@ it('blocks a chat’s keys before its delete and removes them once it is gone', 
   const token = (await service.tokenFor('a'))!
   await service.blockChat('a')
   expect(await runWithKey(service, token)).toEqual(code('secret_not_found'))
-  await service.unblockChat('a')
+  service.unblockChat('a')
   expect(await service.list('a')).toHaveLength(1)
 
   await service.blockChat('a')
@@ -206,24 +240,118 @@ it('blocks a chat’s keys before its delete and removes them once it is gone', 
   expect(await runWithKey(service, token)).toEqual(code('access_denied'))
 })
 
-it.skipIf(process.platform === 'win32' || process.getuid?.() === 0)(
-  'fails loudly when a change cannot be saved, and keeps a cancelled key unusable',
-  async () => {
-    const service = start()
-    await save(service, { messageId: 'queued' })
-    const token = (await service.tokenFor('a'))!
-    // The writer restores its own folder mode, so make the folder's parent the obstacle.
-    const vault = join(dir, 'vault', 'vault.json')
-    await rm(vault)
-    await chmod(dir, 0o700)
-    const { mkdir } = await import('node:fs/promises')
-    await mkdir(join(vault, 'blocked'), { recursive: true })
-    await expect(service.blockChat('a')).rejects.toThrow()
-    await service.cancelMessage('a', 'queued')
-    expect(await runWithKey(service, token)).toEqual(code('secret_not_found'))
-    expect(await save(service)).toEqual(code('storage_failed'))
-  }
-)
+it('refuses another chat’s agent that holds this chat’s token, and raises no card', async () => {
+  const service = start()
+  await save(service)
+  const token = (await service.tokenFor('a'))!
+  expect(await answer(service, token, true)).toEqual(given)
+  expect(await runAs(service, 'b', token)).toEqual(code('access_denied'))
+  callerParents = []
+  expect(await runWithKey(service, token)).toEqual(code('access_denied'))
+  expect(service.approvalRequests('a')).toEqual([])
+  expect(await service.resolve({ token, names: ['API_KEY'], command: 'run' })).toEqual(
+    code('access_denied')
+  )
+})
+
+it('lets a chat be deleted when the key file can’t be read, and erases its keys later', async () => {
+  await save(start())
+  const restore = await breakVault()
+  const service = start()
+  await service.blockChat('a')
+  chats.delete('a')
+  chats.delete('a2')
+  expect(await service.chatDeleted('a')).toBe(false)
+  await restore()
+  await service.sweep()
+  expect(await storedEntries()).toEqual([])
+})
+
+it('keeps a blocked chat’s keys through a sweep while its delete can still be refused', async () => {
+  const service = start()
+  await save(service)
+  await service.blockChat('a')
+  await service.sweep()
+  service.unblockChat('a')
+  expect(await service.list('a')).toHaveLength(1)
+})
+
+it('keeps a cancelled message’s key unusable across a restart while it can’t be removed', async () => {
+  const first = start()
+  await save(first, { messageId: 'queued' })
+  const restore = await breakVault()
+  await start().cancelMessage('a', 'queued')
+  await restore()
+  const second = start()
+  expect(await second.list('a')).toEqual([])
+  await second.sweep()
+  expect(await storedEntries()).toEqual([])
+})
+
+it('removes a key whose store was still running when its message was cancelled', async () => {
+  const service = start()
+  const storing = save(service, { messageId: 'queued' })
+  await service.cancelMessage('a', 'queued')
+  await storing
+  await service.sweep()
+  expect(await storedEntries()).toEqual([])
+})
+
+it('takes no key for a chat being deleted, and takes it again after a refusal', async () => {
+  const service = start()
+  await service.blockChat('a')
+  expect(await save(service)).toEqual(code('access_denied'))
+  service.unblockChat('a')
+  expect(await save(service)).toMatchObject({ ok: true })
+  expect(await service.list('a')).toHaveLength(1)
+})
+
+it('keeps nothing from a store still sealing when its chat is deleted', async () => {
+  const sealing = Promise.withResolvers<void>()
+  const sealed = Promise.withResolvers<void>()
+  const service = start(20, {
+    ...store,
+    encryptStringAsync: async (plain: string) => {
+      sealing.resolve()
+      await sealed.promise
+      return store.encryptString(plain)
+    }
+  })
+  const storing = save(service)
+  await sealing.promise
+  chats.delete('a')
+  chats.delete('a2')
+  await service.chatDeleted('a')
+  sealed.resolve()
+  expect(await storing).toMatchObject({ ok: false })
+  await expect(readFile(vaultFile(), 'utf8')).rejects.toThrow()
+})
+
+it('opens a sealed value only for the chat it was stored in', async () => {
+  const service = start()
+  await save(service)
+  const file = JSON.parse(await readFile(vaultFile(), 'utf8'))
+  file.entries[0].chatId = 'b'
+  await writeFile(vaultFile(), JSON.stringify(file))
+  const moved = start()
+  const token = (await moved.tokenFor('b'))!
+  callerParents = calledBy(200)
+  const result = moved.resolve({
+    token,
+    names: ['API_KEY'],
+    command: 'run',
+    callerSocket: () => 7
+  })
+  const request = await vi.waitFor(() => {
+    const [waiting] = moved.approvalRequests('b')
+    if (!waiting) {
+      throw new Error('no approval request')
+    }
+    return waiting
+  })
+  moved.decide('b', request.requestId, true)
+  expect(await result).toEqual(code('storage_failed'))
+})
 
 it.each([
   ['another agent', { agent: 'codex' }, 'unsupported_agent'],
