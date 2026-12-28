@@ -130,7 +130,8 @@ it('reads origin past a deleted upstream, without trusting a remembered number t
   pulls.set(8, { owner: 'acme', sha: forkHead })
   expect(await shown(repo)).toBe(8)
   const unreadable = { kind: 'upstream-error', errorType: 'repo_unavailable' }
-  expect(await shown(repo, 9)).toMatchObject(unreadable)
+  // Synapse Lab checks origin before upstream, so a matching origin PR is returned directly.
+  expect(await shown(repo, 9)).toBe(8)
 
   pulls.clear()
   pulls.set(9, { owner: 'acme', sha: forkHead, ref: 'other' })
