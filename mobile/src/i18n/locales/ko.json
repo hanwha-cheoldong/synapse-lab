@@ -989,7 +989,9 @@
       "harnessSwitched": "{{from}}에서 {{to}}(으)로 전환됨",
       "changedFromCli": "명령줄에서 변경됨 · {{when}}",
       "changedInChat": "이 채팅에서 변경됨 · {{when}}",
-      "changedAt": "변경됨 · {{when}}"
+      "changedAt": "변경됨 · {{when}}",
+      "mcpCliOutdated": "{{servers}} 서버를 연결하지 않았습니다. 해당 컴퓨터의 Claude Code {{current}} 버전에서는 저장된 키가 있는 서버를 쓸 수 없습니다({{required}} 이상 필요). claude update로 업데이트한 뒤 새 채팅을 시작하세요.",
+      "mcpCliUnverified": "{{servers}} 서버를 연결하지 않았습니다. 해당 컴퓨터의 Claude Code 버전을 확인하지 못했습니다(저장된 키가 있는 서버는 {{required}} 이상 필요). claude --version으로 확인한 뒤 새 채팅을 시작하세요."
     },
     "ciResultLine": {
       "failingLead": "CI 실패:",
