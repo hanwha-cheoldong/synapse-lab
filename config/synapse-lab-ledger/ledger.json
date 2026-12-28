@@ -1828,7 +1828,7 @@
         {
           "type": "contains",
           "file": "src/renderer/src/components/sidebar/chrome/SidebarNav.tsx",
-          "text": "onClick={appStoreActions.openWikiPage}"
+          "text": "<SidebarWikiNavButton />"
         },
         {
           "type": "contains",

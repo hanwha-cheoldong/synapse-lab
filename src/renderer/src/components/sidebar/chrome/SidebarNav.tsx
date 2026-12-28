@@ -1,6 +1,5 @@
-import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import React from 'react'
-import { BookOpen, BookText, CalendarClock, EyeOff, Files, Search, Smartphone } from 'lucide-react'
+import { BookOpen, CalendarClock, EyeOff, Files, Search, Smartphone } from 'lucide-react'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
@@ -23,6 +22,7 @@ import { isMobileUiEnabled } from '../../../../../shared/feature-gates/mobile-ui
 import { useCurrentWindowProjectClaim } from '@/lib/workspace/ownership/window-ownership-client'
 import { findProjectWindowRepo } from '@/lib/workspace/creation/project-window-create-target'
 import { appStoreActions } from '@/store/actions'
+import { SidebarWikiNavButton } from './SidebarWikiNavButton'
 
 export function shouldShowMobileButton(
   settings: Partial<Pick<GlobalSettings, 'showMobileButton'>> | null | undefined
@@ -35,13 +35,6 @@ export function shouldShowAutomationsButton(
   settings: Partial<Pick<GlobalSettings, 'showAutomationsButton'>> | null | undefined
 ): boolean {
   return settings?.showAutomationsButton !== false
-}
-
-export function shouldShowWikiButton(
-  settings: Partial<Pick<GlobalSettings, 'showWikiButton'>> | null | undefined
-): boolean {
-  // The wiki folder is on this computer, so a web client has nothing to open.
-  return !isWebClientLocation() && settings?.showWikiButton !== false
 }
 
 export function shouldShowArtifactsButton(
@@ -113,7 +106,6 @@ const SidebarNav = React.memo(function SidebarNav({
   const showArtifactsButton = useAppStoreKey('settings', (settings) =>
     shouldShowArtifactsButton(settings)
   )
-  const showWikiButton = useAppStoreKey('settings', (settings) => shouldShowWikiButton(settings))
   const showSkillsButton = useAppStoreKey('settings', (settings) =>
     shouldShowSkillsButton(settings)
   )
@@ -123,7 +115,6 @@ const SidebarNav = React.memo(function SidebarNav({
   const mobileActive = activeView === 'mobile'
   const artifactsActive = activeView === 'artifacts'
   const skillsActive = activeView === 'skills'
-  const wikiActive = activeView === 'wiki'
   // The badge's paired-device lookup runs only while the list shows the Mobile row.
   const mobileOnboardingBadge = useMobileSidebarOnboardingBadge(
     !projectScoped && showMobileButton && !appRailVisible
@@ -133,9 +124,6 @@ const SidebarNav = React.memo(function SidebarNav({
   }, [updateSettings])
   const hideMobileButton = React.useCallback(() => {
     void updateSettings({ showMobileButton: false })
-  }, [updateSettings])
-  const hideWikiButton = React.useCallback(() => {
-    void updateSettings({ showWikiButton: false })
   }, [updateSettings])
   const hideArtifactsButton = React.useCallback(() => {
     void updateSettings({ showArtifactsButton: false })
@@ -206,34 +194,7 @@ const SidebarNav = React.memo(function SidebarNav({
               <LazySidebarTaskNavButton />
             </React.Suspense>
           )}
-          {showWikiButton && !appRailVisible ? (
-            <ContextMenu>
-              <ContextMenuTrigger asChild>
-                <button
-                  type="button"
-                  data-workspace-board-dismiss=""
-                  onClick={appStoreActions.openWikiPage}
-                  aria-current={wikiActive ? 'page' : undefined}
-                  className={cn(
-                    'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
-                    wikiActive
-                      ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
-                      : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'
-                  )}
-                >
-                  <BookText
-                    className={cn(
-                      'size-4 shrink-0',
-                      !wikiActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
-                    )}
-                    strokeWidth={wikiActive ? 2.25 : 1.75}
-                  />
-                  <span className="flex-1">{t('wiki.home.title', 'Wiki')}</span>
-                </button>
-              </ContextMenuTrigger>
-              <HideSidebarMenu onHide={hideWikiButton} />
-            </ContextMenu>
-          ) : null}
+          {appRailVisible ? null : <SidebarWikiNavButton />}
           {showArtifactsButton && !appRailVisible ? (
             <ContextMenu>
               <ContextMenuTrigger asChild>

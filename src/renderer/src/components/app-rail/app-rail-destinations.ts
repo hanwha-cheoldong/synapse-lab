@@ -5,9 +5,9 @@ import {
   shouldShowArtifactsButton,
   shouldShowAutomationsButton,
   shouldShowMobileButton,
-  shouldShowSkillsButton,
-  shouldShowWikiButton
+  shouldShowSkillsButton
 } from '@/components/sidebar/chrome/SidebarNav'
+import { shouldShowWikiButton } from '@/components/sidebar/chrome/wiki-button-visibility'
 import { navigateFromRail } from './app-rail-navigation'
 import { shouldShowPluginsRailPage } from './plugins-rail-page-visibility'
 import { APP_RAIL_DESTINATION_IDS, type AppRailDestinationId } from './app-rail-layout'
