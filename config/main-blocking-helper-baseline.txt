@@ -120,7 +120,7 @@
 13 src/main/bots/tools/bot-tool-credentials.ts # +1 botToolCredentialFingerprints: botToolCredentialsFingerprint split so one store read serves every credential; +1 botToolCredentialsReader: one store read serves every sign-in and saved-value lookup of a list, check or write
 5 src/main/bots/tools/bot-tool-details.ts # +1 botToolDetailsOf: readBotToolDetails split so the host MCP list masks one id-keyed read; +2 withSavedBotToolHeaders moved from bot-tool-credentials.ts (its row went 16 to 14), read per edit
 2 src/main/bots/tools/bot-tool-secret-scrub.ts
-21 src/main/bots/tools/bot-tools-file.ts # +1 changeBotToolEntries: the same tools-file write changeBotToolServers now wraps, adding per-server extra keys; +1 botOwnTools and changeSnapshot: one credential store read per list and write instead of one per row
+20 src/main/bots/tools/bot-tools-file.ts # +1 changeBotToolEntries: the same tools-file write changeBotToolServers now wraps, adding per-server extra keys; +1 botOwnTools and changeSnapshot: one credential store read per list and write instead of one per row
 6 src/main/bots/tools/bot-tools-host.ts # +1 botOwnTools and botToolCredentialsReader: one credential store read per tools list and check instead of one per row
 4 src/main/bots/tools/bot-tools-removal.ts
 4 src/main/bots/tools/bot-tools-sign-in.ts
@@ -348,9 +348,6 @@
 5 src/main/composio/composio-bot-tool.ts
 5 src/main/composio/composio-bots.ts
 1 src/main/computer/macos-native/macos-native-provider-paths.ts
-1 src/main/computer/macos-permissions/macos-computer-use-permission-status-gate.ts
-6 src/main/computer/macos-permissions/macos-computer-use-permission-status.ts
-5 src/main/computer/macos-permissions/macos-computer-use-permissions.ts
 7 src/main/computer/sidecar-transport/sidecar-client.ts
 2 src/main/connector-cloud/connector-cloud-install.ts
 1 src/main/connector-cloud/connector-cloud.ts
@@ -543,7 +540,6 @@
 2 src/main/ipc/browser/browser-session-profile-ipc.ts
 1 src/main/ipc/browser/lazy-browser-session-profile-ipc.ts # session-profile charge moved from browser.ts; the module imports on first invoke, so readFileSync never runs at boot
 6 src/main/ipc/cli.ts
-2 src/main/ipc/computer-use-permissions.ts
 2 src/main/ipc/custom-app-icon.ts
 1 src/main/ipc/desktop-core-owner-setting-ipc.ts # explicit user toggle of hidden experimental desktop-core-owner.json setting
 22 src/main/ipc/diagnostics.ts
@@ -569,8 +565,6 @@
 1 src/main/ipc/notebook-ipc-registration.ts # one-shot lazy notebook IPC registration moved from lazy-rare-ipc-handlers.ts (2 -> 1)
 3 src/main/ipc/notebook.ts
 1 src/main/ipc/orca-uninstall.ts
-1 src/main/ipc/plugins/plugin-management-ipc.ts # moved from plugins.ts for lazy IPC loading
-1 src/main/ipc/plugins/plugins.ts # lazy loader references registerPluginManagementHandlers
 10 src/main/ipc/profiles/orca-profile-action-handlers.ts # action charges moved from orca-profiles.ts; the module imports on first invoke, so the sync fs helpers never run at boot
 2 src/main/ipc/profiles/orca-profiles.ts # eager list handler reads the profile index once; the action-handler name is only the lazy loader binding
 2 src/main/ipc/pty/delivery/producer-sync.ts
@@ -666,6 +660,7 @@
 1 src/main/managed-server/lifecycle/orcad-runtime-decommission.ts
 1 src/main/managed-server/migration/cutover/orcad-unreachable-setup-release.ts
 2 src/main/managed-server/orcad-serve-update-runtime.ts # plain-Node CLI supervisor entrypoint only: re-exports withOrcadActivationLock and the profile maintenance admission a supervisor holds while it restores a snapshot
+1 src/main/markdown-translate/markdown-translate-service.ts # agent env prep, same call as dictation cleanup; runs per user-started translation
 3 src/main/mcp-servers/mcp-host-list-launch.ts # mcpServersForLaunch moved from mcp-host-list.ts: reads the host list per chat launch and per orca mcp connect; +2 the saved-values digests, read at launch and after Orca writes the list
 1 src/main/mcp-servers/mcp-host-list-sign-in.ts # the host MCP list reuses the bot tools file and its synchronous credential store, read per user action as bots-tools.ts does; +1 commitBotToolOAuth: Sign in replaces a saved entry that doesn't open on this computer, once per press
 8 src/main/mcp-servers/mcp-host-list.ts # the host MCP list reuses the bot tools file and its synchronous credential store, read per user action as bots-tools.ts does
@@ -1342,7 +1337,7 @@
 5 src/main/runtime/rpc/methods/bots/tools/bots-tools.ts # +1 botOwnTool now reads the credential store in its own file; it always did, through botToolSignInState
 1 src/main/runtime/rpc/methods/bots/tools/owned-sign-in.ts
 1 src/main/runtime/rpc/methods/browser/browser-identity-rpc.ts
-15 src/main/runtime/rpc/methods/computer/computer.ts
+14 src/main/runtime/rpc/methods/computer/computer.ts
 1 src/main/runtime/rpc/methods/connectors/connector-react.ts
 1 src/main/runtime/rpc/methods/connectors/connector.ts
 1 src/main/runtime/rpc/methods/google/google-files.ts
@@ -1644,7 +1639,6 @@
 2 src/main/worker-threads/worker-send-ledger.ts
 2 src/main/workspace-hooks/hook-orca-cli-env.ts
 1 src/main/workspace-hooks/hooks.ts
-1 src/main/markdown-translate/markdown-translate-service.ts # agent env prep, same call as dictation cleanup; runs per user-started translation
 3 src/main/workspace-hooks/issue-command-file.ts
 1 src/main/workspaces/authorized-roots/registered-worktree-root-probes.ts
 3 src/main/workspaces/catalog/detected-worktree-scan-cache.ts

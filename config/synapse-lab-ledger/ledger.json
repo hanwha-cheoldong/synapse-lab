@@ -831,9 +831,9 @@
       "issues": [212],
       "prs": [223, 214],
       "files": [
-        "src/main/bots/bot-preamble.ts",
+        "src/main/bots/turns/bot-preamble.ts",
         "src/main/bots/bot-preamble-template-rules.ts",
-        "src/shared/bots/bot-connectors-view.ts"
+        "src/shared/bots/connectors/bot-connectors-view.ts"
       ],
       "checks": [
         {
@@ -1233,7 +1233,7 @@
         "src/main/bots/bot-template-mobile-web-files.ts",
         "src/main/bots/bot-template-skills/mobile-web-deploy-ops.ts",
         "src/shared/bots/create/bot-templates.ts",
-        "src/shared/bots/bot-template-view.ts",
+        "src/shared/bots/create/bot-template-view.ts",
         "src/shared/bots/bot-template-catalog/mobile-coding.ts",
         "src/main/bots/bot-template-skills/bot-template-skill-text.ts",
         "src/main/bots/bot-template-skills/mobile-web-third-party-notices.ts",
@@ -1275,7 +1275,7 @@
         "src/main/bots/bot-template-skills/android-release-ops.ts",
         "src/main/bots/bot-template-skills/ios-release-ops.ts",
         "src/shared/bots/create/bot-templates.ts",
-        "src/shared/bots/bot-template-view.ts",
+        "src/shared/bots/create/bot-template-view.ts",
         "src/shared/bots/bot-template-catalog/mobile-coding.ts",
         "src/main/bots/bot-template-skills/bot-template-skill-text.ts",
         "resources/licenses/native-release-ops/README.md"
