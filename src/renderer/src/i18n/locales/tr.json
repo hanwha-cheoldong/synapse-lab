@@ -35159,7 +35159,7 @@
       "webDesignCraft": "Bir web sitesi veya web uygulaması ekranını (yerel uygulama ekranı değil) tasarlarken ya da görsel olarak incelerken `sample-design` sonrasında `web-design-craft` (bot klasörümdeki skills/web-design-craft/SKILL.md) becerisini de yükle. Yalnızca ilk ekran, hareket, görsel, metin ve son kontrol boşluklarını doldurur; ikisi farklıysa `sample-design` geçerlidir.",
       "productResearch": "`product-research` becerisini (bot klasörümdeki skills/product-research/SKILL.md) yalnızca sahibim açıkça derinlemesine araştırma istediğinde kullan; bu istek sınırlı alt aracılara izin verir. Aksi halde asla başlatma: bilinmeyenleri `TBD` olarak bırak ve kanıt önemli olduğunda araştırmayı öner.",
       "androidComposePerformance": "Yalnızca arayüz takılmasını, düşen kareleri veya aşırı yeniden bileşimi incelerken ya da Compose performans denetimi yaparken `android-compose-performance` yükle (bot klasöründeki skills/android-compose-performance/SKILL.md); ilgisiz görevlere performans denetimi ekleme.",
-      "androidMaterial3": "Yalnızca Material 3 Compose ekranları oluştururken veya MD3 uyumluluğunu denetlerken `android-material3` yükle (bot klasöründeki skills/android-material3/SKILL.md); projenin kendi tasarım sistemi veya onaylı sözleşme belirteçleri varsa projenin tasarım sistemi geçerlidir."
+      "androidMaterial3": "Yalnızca Material Design 3 (MD3) yönergelerine uyulması, MD3 tema belirteçlerinin tanımlanması veya MD3 uyumluluğunun denetlenmesi açıkça istendiğinde `android-material3` yükle (bot klasöründeki skills/android-material3/SKILL.md); rutin Compose ekran görevlerinde yükleme ve projenin kendi tasarım sistemi veya onaylı sözleşme belirteçleri varsa projenin tasarım sistemi geçerlidir."
     }
   },
   "plugins": {

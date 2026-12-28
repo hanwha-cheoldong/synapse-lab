@@ -35557,7 +35557,7 @@
       "webDesignCraft": "웹사이트나 웹 앱 화면(네이티브 앱 화면은 제외)을 설계하거나 시각 검수할 때는 `sample-design` 다음에 `web-design-craft`(봇 홈의 skills/web-design-craft/SKILL.md)도 불러옵니다. 첫 화면, 움직임, 이미지, 문구, 최종 점검의 빈 곳만 채우며, 두 기준이 다르면 `sample-design`이 우선합니다.",
       "productResearch": "`product-research`(봇 홈의 skills/product-research/SKILL.md)는 소유자가 심층 조사를 분명히 요청할 때만 사용하며, 그 요청은 제한된 하위 에이전트 사용을 허용합니다. 그 밖에는 시작하지 않습니다. 모르는 내용은 `TBD`로 두고 근거가 중요할 때 조사를 제안합니다.",
       "androidComposePerformance": "UI 버벅임, 프레임 드롭, 과도한 리컴포지션을 조사하거나 Compose 성능 감사를 할 때만 `android-compose-performance`를 불러옵니다(내 봇 홈의 skills/android-compose-performance/SKILL.md). 관련 없는 작업에 성능 감사를 추가하지 않습니다.",
-      "androidMaterial3": "Material 3 Compose 화면을 만들거나 MD3 준수를 감사할 때만 `android-material3`을 불러옵니다(내 봇 홈의 skills/android-material3/SKILL.md). 프로젝트에 자체 디자인 시스템이나 승인된 계약 토큰이 있으면 프로젝트 디자인 시스템이 우선합니다."
+      "androidMaterial3": "Material Design 3(MD3) 가이드라인 준수, MD3 테마 토큰 정의, MD3 준수 감사를 명시적으로 요청받았을 때만 `android-material3`을 불러옵니다(내 봇 홈의 skills/android-material3/SKILL.md). 일반 Compose 화면 작업에는 불러오지 않으며, 프로젝트에 자체 디자인 시스템이나 승인된 계약 토큰이 있으면 프로젝트 디자인 시스템이 우선합니다."
     },
     "discord": {
       "errors": {

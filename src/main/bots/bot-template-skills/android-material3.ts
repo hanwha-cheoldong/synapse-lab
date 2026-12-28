@@ -2,12 +2,12 @@ import { androidSkillNotices } from './android-skill-notices'
 
 export const SKILL = `---
 name: android-material3
-description: Material Design 3 (MD3) implementation and compliance audit for Jetpack Compose — color/typography/shape/elevation tokens, MaterialTheme, adaptive scaffolds, and component rules. Load only for Material 3 UI work or MD3 audits; project design systems always take precedence.
+description: Material Design 3 (MD3) guidelines, theme tokens, and compliance audit for Jetpack Compose. Load only when explicitly asked to follow MD3 guidelines, define MD3 theme tokens, or audit MD3 compliance — do not load for routine Compose screen tasks; project design systems always take precedence.
 ---
 
 # Material Design 3 (Jetpack Compose)
 
-Use this skill when building new Jetpack Compose screens based on Material Design 3 or auditing existing screens for MD3 compliance.
+Use this skill only when explicitly asked to follow Material Design 3 (MD3) guidelines, define MD3 theme tokens, or audit existing screens for MD3 compliance — do not use it for routine Compose screen tasks.
 
 **Priority Rule:** If the project has its own \`design-system\` module, approved Figma/capability contract, or client brand tokens, **the project's design system wins**. Use this skill only to fill gaps or when MD3 is the target system.
 

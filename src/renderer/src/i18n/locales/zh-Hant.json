@@ -35464,7 +35464,7 @@
       "webDesignCraft": "設計或視覺審查網站或 Web 應用程式畫面（不含原生應用程式畫面）時，在 `sample-design` 之後一併載入 `web-design-craft`（機器人主目錄中的 skills/web-design-craft/SKILL.md）。它只填補首屏、動效、圖像、文案與最終檢查的空缺；兩者不同時以 `sample-design` 為準。",
       "productResearch": "僅當擁有者明確要求深度研究時使用 `product-research`（機器人主目錄中的 skills/product-research/SKILL.md）；該要求即允許使用數量受限的子代理。否則絕不啟動：未知事項保留為 `TBD`，並在證據重要時提議研究。",
       "androidComposePerformance": "僅在調查介面卡頓、掉幀、過度重組或進行 Compose 效能稽核時載入 `android-compose-performance`（機器人主目錄中的 skills/android-compose-performance/SKILL.md）；不要在無關的工作中加入效能稽核。",
-      "androidMaterial3": "僅在建立 Material 3 Compose 畫面或稽核 MD3 合規性時載入 `android-material3`（機器人主目錄中的 skills/android-material3/SKILL.md）；若專案有自己的設計系統或已核准的約定權杖，以專案的設計系統為準。"
+      "androidMaterial3": "僅在明確要求遵循 Material Design 3 (MD3) 指南、定義 MD3 主題權杖或稽核 MD3 合規性時載入 `android-material3`（機器人主目錄中的 skills/android-material3/SKILL.md）；不要在一般 Compose 畫面任務中載入，若專案有自己的設計系統或已核准的約定權杖，以專案的設計系統為準。"
     }
   },
   "plugins": {
