@@ -50,22 +50,25 @@ afterEach(async () => {
 describe('resolvePlainFolderTaskRootPath', () => {
   it('escapes Windows device names and drops the trailing dots Git and Windows reject', async () => {
     setPlatform('win32')
-    await expect(resolveTaskNames('CON')).resolves.toEqual({ folder: '_con', branchName: '_CON' })
+    await expect(resolveTaskNames('CON')).resolves.toEqual({
+      folder: '_con',
+      branchName: 'feat/con'
+    })
     await expect(resolveTaskNames('feature/aux')).resolves.toEqual({
       folder: 'feature-_aux',
-      branchName: 'feature/_aux'
+      branchName: 'feat/aux'
     })
-    await expect(resolveTaskNames('v1.')).resolves.toEqual({ folder: 'v1', branchName: 'v1' })
+    await expect(resolveTaskNames('v1.')).resolves.toEqual({ folder: 'v1', branchName: 'feat/v1' })
   })
 
   it('folds accented letters but keeps a fullwidth slash from nesting the branch', async () => {
     await expect(resolveTaskNames('Café Straße/Łódź')).resolves.toEqual({
       folder: 'cafe-strasse-lodz',
-      branchName: 'Cafe-Strasse/Lodz'
+      branchName: 'feat/cafe-strasse-lodz'
     })
     await expect(resolveTaskNames('UI／UX fix')).resolves.toEqual({
       folder: 'ui-ux-fix',
-      branchName: 'UI-UX-fix'
+      branchName: 'feat/ui-ux-fix'
     })
   })
 
@@ -83,7 +86,7 @@ describe('resolvePlainFolderTaskRootPath', () => {
     }
     await expect(resolveTaskNames(`${'a'.repeat(235)}.lock-tail`)).resolves.toEqual({
       folder: `${'a'.repeat(235)}-lock`,
-      branchName: `${'a'.repeat(235)}-lock`
+      branchName: `feat/${'a'.repeat(235)}-lock`
     })
   })
 })

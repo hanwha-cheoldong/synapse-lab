@@ -14,7 +14,10 @@ import {
 } from '../../../git/refs/resolution/repo-branch-conflict'
 import { resolveLocalGitUsername } from '../../../git/repositories/git-username'
 import { withStoredBranchPrefixCase } from '../../../workspaces/creation/stored-branch-prefix'
-import { computeValidatedBranchName } from '../../../workspaces/creation/worktree-branch-name'
+import {
+  computeValidatedBranchName,
+  createBranchNameSeed
+} from '../../../workspaces/creation/worktree-branch-name'
 import {
   getWorktreeCreateCandidate,
   WORKTREE_CREATE_MAX_SUFFIX_ATTEMPTS
@@ -130,7 +133,7 @@ export async function resolvePlainFolderTaskRootPath(
     return args.branchNameOverride
       ? name
       : computeValidatedBranchName(
-          { type: 'feat', description: name },
+          createBranchNameSeed({ name }, gitPlatform),
           settings,
           gitUsername,
           gitPlatform
