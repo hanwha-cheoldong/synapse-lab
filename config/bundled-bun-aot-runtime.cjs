@@ -19,16 +19,20 @@ function bunAotSqliteLibraryPath(binaryPath) {
 function resolveBundledBunAotCliVersion(rootPackageVersion, env = process.env) {
   const isHourly =
     env.ORCA_MAC_HOURLY === '1' || env.ORCA_WIN_HOURLY === '1' || env.ORCA_LINUX_HOURLY === '1'
+  const isDaily =
+    env.ORCA_MAC_DAILY === '1' || env.ORCA_WIN_DAILY === '1' || env.ORCA_LINUX_DAILY === '1'
   const isAdhoc =
     env.ORCA_MAC_ADHOC === '1' || env.ORCA_WIN_ADHOC === '1' || env.ORCA_LINUX_ADHOC === '1'
-  const isRelease = env.ORCA_MAC_RELEASE === '1' || isHourly || isAdhoc
+  const isRelease = env.ORCA_MAC_RELEASE === '1' || isHourly || isDaily || isAdhoc
   const override = isHourly
     ? env.ORCA_HOURLY_BUILD_VERSION?.trim()
-    : isAdhoc
-      ? env.ORCA_ADHOC_BUILD_VERSION?.trim()
-      : isRelease
-        ? undefined
-        : env.ORCA_LOCAL_BUILD_VERSION?.trim()
+    : isDaily
+      ? env.ORCA_DAILY_BUILD_VERSION?.trim()
+      : isAdhoc
+        ? env.ORCA_ADHOC_BUILD_VERSION?.trim()
+        : isRelease
+          ? undefined
+          : env.ORCA_LOCAL_BUILD_VERSION?.trim()
   return override || rootPackageVersion
 }
 

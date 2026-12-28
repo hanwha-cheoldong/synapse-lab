@@ -66,6 +66,7 @@ function isWindowsElectronBuilderTarget({
   return (
     hasExplicitWinTarget ||
     env.ORCA_WIN_HOURLY === '1' ||
+    env.ORCA_WIN_DAILY === '1' ||
     env.ORCA_WIN_ADHOC === '1' ||
     env.ORCA_WINDOWS_ARM64_BUILD === '1' ||
     platform === 'win32'
