@@ -14,6 +14,7 @@ const {
   readBotGroupsOnHostMock,
   refreshBotHostGroupsMock,
   setMobileBotSetupMock,
+  setCollapsedGroupsMock,
   saveFoldersMock
 } = vi.hoisted(() => ({
   createBotMock: vi.fn(),
@@ -39,6 +40,7 @@ const {
   ),
   refreshBotHostGroupsMock: vi.fn(async () => undefined),
   setMobileBotSetupMock: vi.fn(),
+  setCollapsedGroupsMock: vi.fn(),
   saveFoldersMock: vi.fn()
 }))
 
@@ -66,7 +68,9 @@ vi.mock('@/store', () => ({
   useAppStore: {
     getState: () => ({
       mobileBotSetup: null,
-      setMobileBotSetup: setMobileBotSetupMock
+      setMobileBotSetup: setMobileBotSetupMock,
+      collapsedGroups: new Set(['kept']),
+      setCollapsedGroups: setCollapsedGroupsMock
     })
   }
 }))
@@ -164,6 +168,20 @@ describe('onboarding starter bots', () => {
         'ios-dev': { agent: 'grok' }
       }
     })
+  })
+
+  it('folds only the bots this run made, keeping the folds already saved', async () => {
+    const listed = [makeBot('bot-plan', 'product-planning')]
+    readHostBotsMock.mockImplementation(() => listed)
+    createBotMock.mockImplementation(async () => {
+      listed.push(makeBot('bot-srv', 'server-dev'))
+    })
+
+    await createOnboardingStarterBots(['server-dev'], uniformStarterBotAgents('claude'))
+
+    expect(setCollapsedGroupsMock).toHaveBeenCalledExactlyOnceWith(
+      new Set(['kept', 'lineage:folder:fw-bot-srv'])
+    )
   })
 
   it('orders all 6 starter bots, groups them together, and persists only mobile kinds in mobileBotSetup', async () => {
