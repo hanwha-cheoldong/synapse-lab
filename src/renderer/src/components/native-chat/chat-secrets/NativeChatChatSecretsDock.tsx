@@ -93,7 +93,7 @@ function ApprovalCard({
   return (
     <div role="group" className="flex flex-col gap-1.5 rounded-md border border-border bg-card p-3">
       <p className="text-sm font-medium text-foreground">
-        {t('components.native-chat.chatSecrets.askTitle', 'Let the AI use {{names}}?', {
+        {t('components.native-chat.chatSecrets.askTitle', 'Let the AI use this key? {{names}}', {
           names: request.names.join(', ')
         })}
       </p>

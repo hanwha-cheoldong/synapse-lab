@@ -26879,7 +26879,7 @@
         "actionFailed": "Não deu certo. Tente novamente.",
         "denied": "Negado. Para que a chave seja usada, peça à IA que execute a tarefa de novo; você será perguntado então.",
         "dismiss": "Dispensar",
-        "askTitle": "Permitir que a IA use {{names}}?",
+        "askTitle": "Permitir que a IA use esta chave? {{names}}",
         "askScope": "Se permitir, todos os comandos deste chat, inclusive de subagentes, usam sem perguntar até {{until}}. Se a IA a exibir, ela pode ficar no chat.",
         "timedOut": "O comando parou de esperar após 90 segundos. Permita e peça à IA que execute a tarefa de novo.",
         "deny": "Negar",
@@ -26892,13 +26892,13 @@
         "unsupportedSsh": "Guardar chaves com segurança não é compatível com chats SSH.",
         "unsupportedWsl": "Guardar chaves com segurança não é compatível com chats WSL.",
         "unsupportedServer": "Atualize o servidor para guardar chaves com segurança neste chat.",
-        "noSecureStorage": "Este computador não tem armazenamento seguro, então a chave não foi salva e a mensagem não foi enviada.",
+        "noSecureStorage": "Este computador não tem armazenamento seguro: a chave não pode ser guardada com segurança e uma mensagem que a guardaria não é enviada.",
         "invalidName": "Use maiúsculas, números e _ (comece com uma letra). Nomes de sistema como PATH não podem ser usados.",
         "nameTaken": "Já existe uma chave guardada com este nome. Renomeie ou substitua o valor antigo.",
         "tooMany": "Este chat já guarda o máximo de chaves. Exclua uma primeiro.",
         "storeFailed": "Não foi possível salvar a chave, então a mensagem não foi enviada. Tente novamente.",
         "keepHint": "A chave é salva ao enviar e removida após 24 horas. Se a IA a exibir, ela pode ficar no chat.",
-        "weakerProtection": "Este servidor protege as chaves com uma chave própria, mais fraca que o chaveiro do sistema.",
+        "weakerProtection": "Neste servidor, as chaves guardadas têm proteção mais fraca.",
         "keep": "Guardar com segurança",
         "keptAs": "Guardar com segurança como",
         "willReplace": "O valor antigo será substituído",
@@ -26907,7 +26907,9 @@
         "chooseBeforeSending": "Antes de enviar, escolha Guardar com segurança, Remover ou Colar como está para cada chave colada.",
         "exposureWarning": "Enquanto uma chave está em uso, outros apps ou IAs neste computador podem conseguir lê-la.",
         "commandsReported": "Comandos conforme informados pela IA; o que de fato é executado pode ser diferente:",
-        "moreCommands": "Outros comandos não exibidos: {{total}}"
+        "moreCommands": "Outros comandos não exibidos: {{total}}",
+        "exposureWarningServer": "Enquanto uma chave está em uso, outros apps ou IAs neste servidor podem conseguir lê-la.",
+        "noSecureStorageServer": "Este servidor não tem armazenamento seguro: a chave não pode ser guardada com segurança e uma mensagem que a guardaria não é enviada."
       }
     },
     "tab": {

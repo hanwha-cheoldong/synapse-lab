@@ -19,6 +19,7 @@ export function useKeepPastedKey(): Keeping | null {
   const scope = chatSecretUiEnabled() ? context : null
   const support = useChatSecretSupport(scope)
   const { secrets } = useStoredChatSecrets(support?.ok ? scope : null)
+  const onServer = context !== null && context.environmentId !== null
   if (!support) {
     return null
   }
@@ -26,7 +27,7 @@ export function useKeepPastedKey(): Keeping | null {
     return {
       offered: false,
       held: new Set(),
-      notice: <p className="text-muted-foreground">{chatSecretNotice(support.code)}</p>
+      notice: <p className="text-muted-foreground">{chatSecretNotice(support.code, onServer)}</p>
     }
   }
   return {
@@ -35,10 +36,15 @@ export function useKeepPastedKey(): Keeping | null {
     notice: (
       <div className="text-muted-foreground">
         <p className="text-foreground">
-          {t(
-            'components.native-chat.chatSecrets.exposureWarning',
-            'While a key is in use, other apps or AIs on this computer may be able to read it.'
-          )}
+          {onServer
+            ? t(
+                'components.native-chat.chatSecrets.exposureWarningServer',
+                'While a key is in use, other apps or AIs on this server may be able to read it.'
+              )
+            : t(
+                'components.native-chat.chatSecrets.exposureWarning',
+                'While a key is in use, other apps or AIs on this computer may be able to read it.'
+              )}
         </p>
         <p>
           {t(
@@ -50,7 +56,7 @@ export function useKeepPastedKey(): Keeping | null {
           <p>
             {t(
               'components.native-chat.chatSecrets.weakerProtection',
-              'This server protects kept keys with its own key, which is weaker than an OS keychain.'
+              'Kept keys have weaker protection on this server.'
             )}
           </p>
         ) : null}

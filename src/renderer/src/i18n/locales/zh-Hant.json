@@ -25677,7 +25677,7 @@
         "actionFailed": "操作失敗，請再試一次。",
         "denied": "已拒絕。如需使用該金鑰，請讓 AI 重新執行工作，屆時會再次詢問。",
         "dismiss": "關閉",
-        "askTitle": "要允許 AI 使用 {{names}} 嗎？",
+        "askTitle": "要允許 AI 使用此金鑰嗎？{{names}}",
         "askScope": "允許後，在 {{until}} 之前，此對話中的所有指令（包括子代理）使用時不再詢問。如果 AI 輸出了該值，它可能會留在對話中。",
         "timedOut": "指令等待 90 秒後已停止。請先允許，再讓 AI 重新執行工作。",
         "deny": "拒絕",
@@ -25690,13 +25690,13 @@
         "unsupportedSsh": "安全保管不支援 SSH 對話。",
         "unsupportedWsl": "安全保管不支援 WSL 對話。",
         "unsupportedServer": "請更新伺服器，才能在此對話中安全保管金鑰。",
-        "noSecureStorage": "這台電腦沒有安全儲存空間，金鑰未儲存，訊息也未傳送。",
+        "noSecureStorage": "此電腦沒有安全儲存空間，無法安全保管金鑰，需要保管金鑰的訊息也不會傳送。",
         "invalidName": "請使用大寫字母、數字和 _（以字母開頭）。不能使用 PATH 等系統名稱。",
         "nameTaken": "已保管同名金鑰。請改名或取代舊值。",
         "tooMany": "此對話保管的金鑰已達上限，請先刪除一個。",
         "storeFailed": "無法儲存金鑰，因此訊息未傳送。請再試一次。",
         "keepHint": "保管的金鑰在傳送時儲存，24 小時後刪除。如果 AI 輸出了該值，它可能會留在對話中。",
-        "weakerProtection": "此伺服器使用自己的金鑰保護所保管的金鑰，安全性弱於系統鑰匙圈。",
+        "weakerProtection": "此伺服器上對保管金鑰的保護較弱。",
         "keep": "安全保管",
         "keptAs": "保管名稱",
         "willReplace": "將取代舊值",
@@ -25705,7 +25705,9 @@
         "chooseBeforeSending": "傳送前，請為每個貼上的金鑰選擇「安全保管」、「移除」或「原樣貼上」。",
         "exposureWarning": "金鑰使用期間，這台電腦上的其他程式或 AI 可能讀取到它。",
         "commandsReported": "以下是 AI 回報的指令，實際執行內容可能不同：",
-        "moreCommands": "未顯示的其他指令：{{total}} 個"
+        "moreCommands": "未顯示的其他指令：{{total}} 個",
+        "exposureWarningServer": "使用金鑰期間，此伺服器上的其他應用程式或 AI 可能能夠讀取它。",
+        "noSecureStorageServer": "此伺服器沒有安全儲存空間，無法安全保管金鑰，需要保管金鑰的訊息也不會傳送。"
       }
     },
     "tab": {

@@ -9,7 +9,10 @@ import type {
 
 export const NativeChatComposer = forwardRef<NativeChatComposerHandle, NativeChatComposerProps>(
   function NativeChatComposer(props, ref): React.JSX.Element {
-    const sessionId = props.structuredTransport?.sessionId
+    // A new chat's host has no record to keep keys under until it opens.
+    const sessionId = props.structuredTransport?.sessionPending
+      ? undefined
+      : props.structuredTransport?.sessionId
     const environmentId = props.structuredTransport?.runtimeEnvironmentId ?? null
     const chatSecretScope = useMemo(
       () => (sessionId === undefined ? null : { sessionId, environmentId }),

@@ -25556,7 +25556,7 @@
         "actionFailed": "İşlem yapılamadı. Yeniden deneyin.",
         "denied": "Reddedildi. Anahtarın kullanılması için yapay zekâdan görevi yeniden çalıştırmasını isteyin; o zaman size sorulur.",
         "dismiss": "Kapat",
-        "askTitle": "Yapay zekâ {{names}} kullansın mı?",
+        "askTitle": "Yapay zekânın bu anahtarı kullanmasına izin verilsin mi? {{names}}",
         "askScope": "İzin verirseniz alt aracılar dahil bu sohbetteki tüm komutlar {{until}} tarihine kadar sormadan kullanır. Yapay zekâ değeri yazdırırsa sohbette kalabilir.",
         "timedOut": "Komut 90 saniye sonra beklemeyi bıraktı. İzin verin, sonra yapay zekâdan görevi yeniden çalıştırmasını isteyin.",
         "deny": "Reddet",
@@ -25569,13 +25569,13 @@
         "unsupportedSsh": "Güvenli saklama SSH sohbetlerinde desteklenmiyor.",
         "unsupportedWsl": "Güvenli saklama WSL sohbetlerinde desteklenmiyor.",
         "unsupportedServer": "Bu sohbette anahtarları güvenle saklamak için sunucuyu güncelleyin.",
-        "noSecureStorage": "Bu bilgisayarda güvenli depolama yok; anahtar kaydedilmedi ve ileti gönderilmedi.",
+        "noSecureStorage": "Bu bilgisayarda güvenli depolama yok; anahtar güvenle saklanamaz ve onu saklayacak bir mesaj gönderilmez.",
         "invalidName": "Büyük harf, rakam ve _ kullanın (harfle başlayın). PATH gibi sistem adları kullanılamaz.",
         "nameTaken": "Bu adla bir anahtar zaten saklanıyor. Adını değiştirin veya eski değeri değiştirin.",
         "tooMany": "Bu sohbet en fazla sayıda anahtar saklıyor. Önce birini silin.",
         "storeFailed": "Anahtar kaydedilemediği için ileti gönderilmedi. Yeniden deneyin.",
         "keepHint": "Saklanan anahtar gönderirken kaydedilir ve 24 saat sonra silinir. Yapay zekâ değeri yazdırırsa sohbette kalabilir.",
-        "weakerProtection": "Bu sunucu anahtarları kendi anahtarıyla korur; bu, işletim sistemi anahtar zincirinden zayıftır.",
+        "weakerProtection": "Bu sunucuda saklanan anahtarlar daha zayıf korunur.",
         "keep": "Güvenle sakla",
         "keptAs": "Güvenle saklanacak ad",
         "willReplace": "Eski değer değiştirilecek",
@@ -25584,7 +25584,9 @@
         "chooseBeforeSending": "Göndermeden önce yapıştırılan her anahtar için Güvenle sakla, Kaldır veya Olduğu gibi yapıştır seçeneğini seçin.",
         "exposureWarning": "Bir anahtar kullanılırken bu bilgisayardaki diğer uygulamalar veya yapay zekâlar onu okuyabilir.",
         "commandsReported": "Komutlar yapay zekânın bildirdiği gibidir; gerçekte çalışan farklı olabilir:",
-        "moreCommands": "Gösterilmeyen diğer komutlar: {{total}}"
+        "moreCommands": "Gösterilmeyen diğer komutlar: {{total}}",
+        "exposureWarningServer": "Bir anahtar kullanılırken bu sunucudaki diğer uygulamalar veya yapay zekâlar onu okuyabilir.",
+        "noSecureStorageServer": "Bu sunucuda güvenli depolama yok; anahtar güvenle saklanamaz ve onu saklayacak bir mesaj gönderilmez."
       }
     },
     "tab": {

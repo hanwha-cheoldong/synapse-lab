@@ -25553,7 +25553,7 @@
         "actionFailed": "Das hat nicht geklappt. Versuche es erneut.",
         "denied": "Abgelehnt. Soll die KI den Schlüssel verwenden, bitte sie, die Aufgabe erneut auszuführen. Dann wirst du gefragt.",
         "dismiss": "Schließen",
-        "askTitle": "Darf die KI {{names}} verwenden?",
+        "askTitle": "Darf die KI diesen Schlüssel verwenden? {{names}}",
         "askScope": "Nach dem Erlauben verwendet ihn jeder Befehl in diesem Chat, auch von Unteragenten, bis {{until}} ohne Nachfrage. Gibt die KI ihn aus, kann er im Chat bleiben.",
         "timedOut": "Der Befehl hat nach 90 Sekunden nicht mehr gewartet. Erlaube es und bitte die KI, die Aufgabe erneut auszuführen.",
         "deny": "Ablehnen",
@@ -25566,13 +25566,13 @@
         "unsupportedSsh": "Sicheres Aufbewahren wird in SSH-Chats nicht unterstützt.",
         "unsupportedWsl": "Sicheres Aufbewahren wird in WSL-Chats nicht unterstützt.",
         "unsupportedServer": "Aktualisiere den Server, um Schlüssel in diesem Chat sicher aufzubewahren.",
-        "noSecureStorage": "Dieser Computer hat keinen sicheren Speicher. Der Schlüssel wurde nicht gespeichert und die Nachricht nicht gesendet.",
+        "noSecureStorage": "Dieser Computer hat keinen sicheren Speicher. Der Schlüssel kann nicht sicher aufbewahrt werden, und eine Nachricht, die ihn aufbewahren soll, wird nicht gesendet.",
         "invalidName": "Verwende Großbuchstaben, Zahlen und _ (beginnend mit einem Buchstaben). Systemnamen wie PATH sind nicht möglich.",
         "nameTaken": "Ein Schlüssel mit diesem Namen wird bereits aufbewahrt. Benenne ihn um oder ersetze den alten Wert.",
         "tooMany": "Dieser Chat bewahrt bereits die maximale Anzahl Schlüssel auf. Lösche zuerst einen.",
         "storeFailed": "Der Schlüssel konnte nicht gespeichert werden, daher wurde die Nachricht nicht gesendet. Versuche es erneut.",
         "keepHint": "Ein aufbewahrter Schlüssel wird beim Senden gespeichert und nach 24 Stunden entfernt. Gibt die KI ihn aus, kann er im Chat bleiben.",
-        "weakerProtection": "Dieser Server schützt Schlüssel mit einem eigenen Schlüssel, was schwächer ist als ein Betriebssystem-Schlüsselbund.",
+        "weakerProtection": "Aufbewahrte Schlüssel sind auf diesem Server schwächer geschützt.",
         "keep": "Sicher aufbewahren",
         "keptAs": "Sicher aufbewahren als",
         "willReplace": "Alter Wert wird ersetzt",
@@ -25581,7 +25581,9 @@
         "chooseBeforeSending": "Wähle vor dem Senden für jeden eingefügten Schlüssel „Sicher aufbewahren“, „Entfernen“ oder „Unverändert einfügen“.",
         "exposureWarning": "Während ein Schlüssel verwendet wird, können andere Apps oder KIs auf diesem Computer ihn möglicherweise lesen.",
         "commandsReported": "Befehle laut Angabe der KI; was tatsächlich läuft, kann abweichen:",
-        "moreCommands": "Weitere nicht angezeigte Befehle: {{total}}"
+        "moreCommands": "Weitere nicht angezeigte Befehle: {{total}}",
+        "exposureWarningServer": "Während ein Schlüssel verwendet wird, können andere Apps oder KIs auf diesem Server ihn möglicherweise lesen.",
+        "noSecureStorageServer": "Dieser Server hat keinen sicheren Speicher. Der Schlüssel kann nicht sicher aufbewahrt werden, und eine Nachricht, die ihn aufbewahren soll, wird nicht gesendet."
       }
     },
     "tab": {
