@@ -11,6 +11,8 @@ export type WikiHomeDocument = {
 
 export type WikiHomeView = {
   status: WikiFolderStatus
+  /** Identifies the connected folder to writes; null when none is ready. */
+  rootKey: string | null
   /** For display only; the home folder is shown as `~`. */
   rootLabel: string | null
   folders: string[]
@@ -34,5 +36,7 @@ export type WikiDocumentView =
       fields: Partial<Record<WikiInfoField, string>>
       includedForAi: boolean
       modifiedAt: number
+      /** Saving it as text would change its bytes, so it cannot be edited here. */
+      notUtf8: boolean
     }
   | { ok: false; path: string; reason: 'not-found' | 'too-large' | 'unreadable' | 'disconnected' }

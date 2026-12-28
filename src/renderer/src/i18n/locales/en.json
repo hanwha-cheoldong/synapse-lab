@@ -37345,6 +37345,76 @@
       "unreadableSettingsDetail": "Reset them in wiki settings.",
       "missing": "The wiki folder cannot be found",
       "unavailable": "The wiki folder cannot be opened"
+    },
+    "edit": {
+      "blocked": {
+        "encoding": "This file is not UTF-8, so it cannot be edited here.",
+        "text": "Rich editing is off for .txt files.",
+        "size": "Rich editing is off for documents over 600 KB.",
+        "footnotes": "Rich editing is off because this document has footnotes. Use source editing.",
+        "referenceLinks": "Rich editing is off because this document has reference-style links. Use source editing.",
+        "html": "Rich editing is off because it cannot keep the HTML in this document. Use source editing."
+      },
+      "sourceEdit": "Edit source",
+      "richEdit": "Edit rich text",
+      "new": {
+        "title": "New document",
+        "description": "A .md file is created in the wiki folder.",
+        "folder": "Folder",
+        "root": "Wiki folder",
+        "name": "Name",
+        "create": "Create"
+      },
+      "changes": {
+        "title": "Changes to be saved",
+        "description": "The saved file is on the left, what saving would write is on the right.",
+        "toSource": "Go to source editing",
+        "save": "Save as shown"
+      },
+      "cancel": "Cancel",
+      "close": "Close",
+      "conflict": {
+        "saveAs": "Save under another name",
+        "deletedTitle": "The file was deleted",
+        "title": "The file changed outside the wiki",
+        "deletedDescription": "Your edit is on the right. Nothing has been written.",
+        "description": "The file on disk is on the left, your edit is on the right. Nothing has been written.",
+        "later": "Later",
+        "useDisk": "Use the file on disk",
+        "recreate": "Save as a new file",
+        "overwrite": "Overwrite with my edit",
+        "compare": "Compare"
+      },
+      "discard": "Discard edit",
+      "leave": {
+        "title": "Save your changes?",
+        "description": "{{path}} has changes that are not saved.",
+        "stay": "Keep editing",
+        "discard": "Don't save"
+      },
+      "save": "Save",
+      "mode": {
+        "source": "Source",
+        "label": "Editing mode",
+        "rich": "Rich text"
+      },
+      "label": "Document editor",
+      "unsaved": "Not saved",
+      "saved": "Saved",
+      "showChanges": "Show changes",
+      "finish": "Done editing",
+      "recovered": "Unsaved changes from earlier were restored.",
+      "error": {
+        "invalid": "This name cannot be used.",
+        "exists": "A document with this name already exists.",
+        "failed": "The document could not be saved.",
+        "open": "This document cannot be opened for editing.",
+        "tooLarge": "This document is over 2 MB and was not saved.",
+        "disconnected": "The wiki folder is no longer connected."
+      },
+      "noImages": "Images cannot be added in the wiki editor.",
+      "reformats": "Saving from rich editing may change some of the formatting in this document.",
+      "useSource": "Edit source"
     }
   }
 }

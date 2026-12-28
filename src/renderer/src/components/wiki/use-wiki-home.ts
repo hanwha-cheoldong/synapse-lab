@@ -7,13 +7,15 @@ export type WikiHomeState = {
   selectedPath: string | null
   document: WikiDocumentView | null
   select: (path: string) => void
+  /** Reads the list and the open document again. */
+  refresh: () => void
 }
 
 /** Reads again when the window regains focus: the files change outside the app. */
-export function useWikiHome(): WikiHomeState {
+export function useWikiHome(initialPath: string | null): WikiHomeState {
   const [home, setHome] = useState<WikiHomeView | null>(null)
   const [failed, setFailed] = useState(false)
-  const [selectedPath, setSelectedPath] = useState<string | null>(null)
+  const [selectedPath, setSelectedPath] = useState<string | null>(initialPath)
   const [document, setDocument] = useState<WikiDocumentView | null>(null)
   const [revision, setRevision] = useState(0)
   const [documentRevision, setDocumentRevision] = useState(0)
@@ -70,7 +72,10 @@ export function useWikiHome(): WikiHomeState {
     setDocumentRevision((value) => value + 1)
   }, [])
 
+  const refresh = useCallback(() => setRevision((value) => value + 1), [])
+
   return {
+    refresh,
     home,
     failed,
     selectedPath,
