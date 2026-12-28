@@ -33,25 +33,40 @@ export const MCP_STATUS_DOT: Record<McpRowStatus['tone'], string | null> = {
 /** A row's second line: the server's line, then its status after a dot, or a failure alone. */
 export function McpStatusLine({
   line,
-  status
+  status,
+  wrap = false
 }: {
   line: string | null
   status: McpRowStatus | null
+  wrap?: boolean
 }): React.JSX.Element {
   const dot = status ? MCP_STATUS_DOT[status.tone] : null
   const shownLine = status?.replacesLine ? null : line
   return (
-    <span className="flex min-w-0 items-center gap-1.5 text-xs leading-4 text-muted-foreground">
+    <span
+      className={cn(
+        'flex min-w-0 gap-1.5 text-xs leading-4 text-muted-foreground',
+        wrap ? 'items-start' : 'items-center'
+      )}
+    >
       {shownLine ? (
-        <span className="min-w-0 truncate" title={shownLine}>
+        <span className={wrap ? 'min-w-0 break-words' : 'min-w-0 truncate'} title={shownLine}>
           {shownLine}
         </span>
       ) : null}
       {shownLine && status ? <span aria-hidden>·</span> : null}
       {status ? (
-        <span className="flex min-w-0 shrink-0 items-center gap-1.5">
-          {dot ? <span aria-hidden className={cn('size-1.5 shrink-0 rounded-full', dot)} /> : null}
-          <span className="truncate" title={status.label}>
+        <span className={cn('flex min-w-0 gap-1.5', wrap ? 'items-start' : 'items-center')}>
+          {dot ? (
+            <span
+              aria-hidden
+              className={cn('size-1.5 shrink-0 rounded-full', wrap ? 'mt-1.5' : '', dot)}
+            />
+          ) : null}
+          <span
+            className={wrap ? 'min-w-0 break-words' : 'min-w-0 truncate'}
+            title={wrap ? undefined : status.label}
+          >
             {status.label}
           </span>
         </span>
