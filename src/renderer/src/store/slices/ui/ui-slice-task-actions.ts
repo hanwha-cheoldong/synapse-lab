@@ -34,6 +34,7 @@ export function createUiTaskActions(set: AppStoreSet, get: AppStoreGet): Partial
     pendingSkillShareId: null,
     pendingSkillsSharedView: false,
     previousViewBeforeMobile: 'terminal',
+    previousViewBeforeWiki: 'terminal',
     previousViewBeforePlugins: 'terminal',
     previousViewBeforeArtifacts: 'terminal',
     setActiveView: (view) => set({ activeView: view }),

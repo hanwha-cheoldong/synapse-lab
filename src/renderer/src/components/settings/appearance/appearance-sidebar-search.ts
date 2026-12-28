@@ -103,6 +103,20 @@ export const getShowPinnedWorktreesInGroupsEntry = createLocalizedCatalog(
   })
 )
 
+export const getShowWikiButtonEntry = createLocalizedCatalog((): SettingsSearchEntry => ({
+  title: translate('wiki.home.setting.title', 'Show Wiki button'),
+  description: translate(
+    'wiki.home.setting.description',
+    'Show the Wiki button in the left sidebar or app rail.'
+  ),
+  keywords: searchKeywords([
+    ['wiki.home.setting.keyword', 'wiki'],
+    ['auto.components.settings.appearance.search.5bff6a2ef0', 'sidebar'],
+    ['auto.components.settings.appearance.search.648eeada79', 'hide'],
+    ['auto.components.settings.appearance.search.ac79fe4a04', 'show']
+  ])
+}))
+
 export const getSidebarEntries = createLocalizedCatalog((): SettingsSearchEntry[] => [
   {
     title: translate('auto.components.settings.appearance.search.9bc701a4d1', 'Show Tasks button'),
@@ -164,5 +178,6 @@ export const getSidebarEntries = createLocalizedCatalog((): SettingsSearchEntry[
     : []),
   getLeftSidebarAppearanceEntry(),
   getSidebarSectionsEntry(),
-  getShowPinnedWorktreesInGroupsEntry()
+  getShowPinnedWorktreesInGroupsEntry(),
+  getShowWikiButtonEntry()
 ])

@@ -5,7 +5,7 @@ import type { AppRailDestinationId } from './app-rail-destinations'
 
 export function isAppRailDestinationAvailable(id: AppRailDestinationId): boolean {
   return (
-    (id !== 'plugins' || !isWebClientLocation()) &&
+    ((id !== 'plugins' && id !== 'wiki') || !isWebClientLocation()) &&
     (id !== 'artifacts' || isSynapseCloudUiEnabled('artifactSharing')) &&
     (id !== 'mobile' || isMobileUiEnabled())
   )

@@ -37293,5 +37293,58 @@
   "resetUndo": {
     "message": "{{setting}} reset to default",
     "undo": "Undo"
+  },
+  "wiki": {
+    "home": {
+      "title": "Wiki",
+      "setting": {
+        "title": "Show Wiki button",
+        "description": "Show the Wiki button in the left sidebar or app rail.",
+        "keyword": "wiki"
+      },
+      "document": {
+        "image": "Image: {{name}}",
+        "brokenLink": "This link does not lead to a wiki document.",
+        "label": "Document preview",
+        "pick": "Choose a document to read it.",
+        "sharedBadge": "External AI included",
+        "tooLarge": "This document is over 2 MB, so it is not shown here.",
+        "notFound": "This document can no longer be found.",
+        "unreadable": "This document cannot be read."
+      },
+      "info": {
+        "source": "Source",
+        "date": "Date",
+        "tags": "Tags",
+        "type": "Type",
+        "author": "Author",
+        "title": "Document info",
+        "externalAi": "External AI",
+        "included": "Included",
+        "excluded": "Not included",
+        "unreadableFrontMatter": "The front matter cannot be read."
+      },
+      "navigator": {
+        "label": "Wiki documents",
+        "folders": "Folders",
+        "recent": "Recent"
+      },
+      "settings": "Wiki settings",
+      "folder": "Wiki folder: {{path}}",
+      "close": "Close wiki",
+      "botAccess": "A CoBot with file permission can open the wiki folder directly.",
+      "failed": "The wiki could not be read.",
+      "failedDetail": "Open the wiki again to retry.",
+      "empty": "There are no documents yet",
+      "emptyDetail": "Put .md or .txt files in this folder and they appear here.",
+      "truncated": "This folder is too large to list completely. The list is partial.",
+      "chooseAgain": "Choose again in wiki settings",
+      "unset": "No wiki folder is connected yet",
+      "unsetDetail": "Choose a folder on this computer to start your wiki.",
+      "unreadableSettings": "The saved wiki settings cannot be read",
+      "unreadableSettingsDetail": "Reset them in wiki settings.",
+      "missing": "The wiki folder cannot be found",
+      "unavailable": "The wiki folder cannot be opened"
+    }
   }
 }

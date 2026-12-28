@@ -1,7 +1,7 @@
 import { realpath } from 'node:fs/promises'
 import { join } from 'node:path'
 import type { IpcMainInvokeEvent } from 'electron'
-import { ipcMain } from 'electron'
+import { ipcMain, shell } from 'electron'
 import { z } from 'zod'
 import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
 import type { WikiSettingsView } from '../../shared/wiki/wiki-settings'
@@ -9,6 +9,7 @@ import { showSingleFlightOpenDialog } from '../ipc/dialogs/single-flight-open-di
 import { getProfileUserDataPath } from '../orca-profiles/profile-storage-paths'
 import { isFullTrustWindowSender, windowOfSender } from '../window/app-window-registry'
 import { readWikiSettingsView } from './wiki-folder-view'
+import { readWikiHomeDocument, readWikiHomeView, resolveWikiRevealPath } from './wiki-home-view'
 import { WikiSettingsStore } from './wiki-settings-store'
 
 const IncludeChangeSchema = lazyZodSchema(() =>
@@ -22,14 +23,22 @@ const IncludeChangeSchema = lazyZodSchema(() =>
 
 export function registerWikiHandlers(ipc: Pick<typeof ipcMain, 'handle'> = ipcMain): void {
   const store = new WikiSettingsStore(join(getProfileUserDataPath(), 'wiki-settings.json'))
+  const handleFromApp = (
+    channel: string,
+    run: (event: IpcMainInvokeEvent, input: unknown) => Promise<unknown>
+  ): void => {
+    ipc.handle(channel, async (event, input: unknown) => {
+      if (!isFullTrustWindowSender(event.sender)) {
+        throw new Error(`Unauthorized ${channel} sender`)
+      }
+      return run(event, input)
+    })
+  }
   const handle = (
     channel: string,
     run: (event: IpcMainInvokeEvent, input: unknown) => Promise<unknown>
   ): void => {
-    ipc.handle(channel, async (event, input: unknown): Promise<WikiSettingsView> => {
-      if (!isFullTrustWindowSender(event.sender)) {
-        throw new Error(`Unauthorized ${channel} sender`)
-      }
+    handleFromApp(channel, async (event, input): Promise<WikiSettingsView> => {
       await run(event, input)
       return readWikiSettingsView(store)
     })
@@ -50,4 +59,13 @@ export function registerWikiHandlers(ipc: Pick<typeof ipcMain, 'handle'> = ipcMa
   handle('wiki:disconnect', () => store.disconnect())
   handle('wiki:setIncluded', (_event, input) => store.setIncluded(IncludeChangeSchema.parse(input)))
   handle('wiki:resetSettings', () => store.reset())
+  handleFromApp('wiki:readHome', () => readWikiHomeView(store))
+  handleFromApp('wiki:readDocument', (_event, input) =>
+    readWikiHomeDocument(store, z.string().parse(input))
+  )
+  // Takes no path: the page can only ask for the connected wiki folder.
+  handleFromApp('wiki:reveal', async () => {
+    const root = await resolveWikiRevealPath(store)
+    return root !== null && (await shell.openPath(root)) === ''
+  })
 }
