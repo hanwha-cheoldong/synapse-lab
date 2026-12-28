@@ -34513,7 +34513,8 @@
         "korea-si-planning": "Kore SI/SM projeleri için planlama kuralları: müşteri materyali izni, sözleşme kapsamı ve değişiklik talepleri, gereksinim izleme, denetim ve uygulama doğrulama takvimi, geliştirme botlarına devir.",
         "sample-design": "Ekran tasarlamak ve incelemek için kesin token değerleri ve mobil ek içeren varsayılan tasarım temeli.",
         "web-design-craft": "Web ekranlarında sample-design boşluklarını doldurur: sayfa türüne göre ilk ekran, hareket, görseller, metin ve son kontrol.",
-        "product-research": "Yalnızca derinlemesine araştırma istediğinizde, sınırlı alt aracılarla kaynakları doğrulanmış pazar ve rakip araştırması."
+        "product-research": "Yalnızca derinlemesine araştırma istediğinizde, sınırlı alt aracılarla kaynakları doğrulanmış pazar ve rakip araştırması.",
+        "generate-icons": "Projenin tasarım sistemine uyan özgün bir SVG simge seti çizer, önce örneği onaya sunar. Denetimler için Python 3.8+ gerekir."
       },
       "serverLegacySystems": "eski sistemler",
       "serverMybatis": "MyBatis ve iBatis kalıpları",
@@ -34522,7 +34523,8 @@
       "koreaSiPlanning": "Kore SI planlama kuralları",
       "sampleDesign": "Varsayılan tasarım temeli",
       "webDesignCraft": "Web tasarımı tamamlayıcısı",
-      "productResearch": "Ürün araştırması"
+      "productResearch": "Ürün araştırması",
+      "generateIcons": "Simge üretimi"
     },
     "teamShare": {
       "shareWithTeammates": "Ekip arkadaşlarıyla paylaş…",
@@ -35153,7 +35155,8 @@
       "koreaSiClient": "Müşteri Kore’de bir finans veya kamu kurumuysa ya da iş sözleşmeli bir SI/SM projesiyse, müşterinin kaynak kodunu, tasarım dosyalarını veya ekran görüntülerini açmadan önce `korea-si` becerisini yükle ve izin ile veri kurallarına uy. Bu, depoyu okumayı veya aramayı isteyen diğer kurallardan önce gelir ve daha katı olduğu yerde geçerlidir.",
       "koreaSiPlanning": "Müşteri Kore’de bir finans veya kamu kurumuysa ya da iş sözleşmeli bir SI/SM projesiyse, müşterinin belgelerini, kaynak kodunu veya tasarımlarını açmadan önce `korea-si-planning` becerisini yükle ve izin, kapsam ve devir kurallarına uy; daha katı olduğu yerde bunlar geçerlidir.",
       "webDesignCraft": "Bir web sitesi veya web uygulaması ekranını (yerel uygulama ekranı değil) tasarlarken ya da görsel olarak incelerken `sample-design` sonrasında `web-design-craft` (bot klasörümdeki skills/web-design-craft/SKILL.md) becerisini de yükle. Yalnızca ilk ekran, hareket, görsel, metin ve son kontrol boşluklarını doldurur; ikisi farklıysa `sample-design` geçerlidir.",
-      "productResearch": "`product-research` becerisini (bot klasörümdeki skills/product-research/SKILL.md) yalnızca sahibim açıkça derinlemesine araştırma istediğinde kullan; bu istek sınırlı alt aracılara izin verir. Aksi halde asla başlatma: bilinmeyenleri `TBD` olarak bırak ve kanıt önemli olduğunda araştırmayı öner."
+      "productResearch": "`product-research` becerisini (bot klasörümdeki skills/product-research/SKILL.md) yalnızca sahibim açıkça derinlemesine araştırma istediğinde kullan; bu istek sınırlı alt aracılara izin verir. Aksi halde asla başlatma: bilinmeyenleri `TBD` olarak bırak ve kanıt önemli olduğunda araştırmayı öner.",
+      "generateIcons": "`generate-icons` becerisini (bot klasörümdeki skills/generate-icons/SKILL.md) yalnızca simge oluşturman veya değiştirmen istendiğinde yükle ve önce \"Rules for this bot\" bölümünü uygula. Sıradan ekran tasarımı veya incelemesi için yükleme."
     }
   },
   "plugins": {

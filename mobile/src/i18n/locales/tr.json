@@ -7453,7 +7453,8 @@
         "korea-si-planning": "Kore SI/SM projeleri için planlama kuralları: müşteri materyali izni, sözleşme kapsamı ve değişiklik talepleri, gereksinim izleme, denetim ve uygulama doğrulama takvimi, geliştirme botlarına devir.",
         "sample-design": "Ekran tasarlamak ve incelemek için kesin token değerleri ve mobil ek içeren varsayılan tasarım temeli.",
         "web-design-craft": "Web ekranlarında sample-design boşluklarını doldurur: sayfa türüne göre ilk ekran, hareket, görseller, metin ve son kontrol.",
-        "product-research": "Yalnızca derinlemesine araştırma istediğinizde, sınırlı alt aracılarla kaynakları doğrulanmış pazar ve rakip araştırması."
+        "product-research": "Yalnızca derinlemesine araştırma istediğinizde, sınırlı alt aracılarla kaynakları doğrulanmış pazar ve rakip araştırması.",
+        "generate-icons": "Projenin tasarım sistemine uyan özgün bir SVG simge seti çizer, önce örneği onaya sunar. Denetimler için Python 3.8+ gerekir."
       },
       "serverLegacySystems": "eski sistemler",
       "serverMybatis": "MyBatis ve iBatis kalıpları",
@@ -7462,7 +7463,8 @@
       "koreaSiPlanning": "Kore SI planlama kuralları",
       "sampleDesign": "Varsayılan tasarım temeli",
       "webDesignCraft": "Web tasarımı tamamlayıcısı",
-      "productResearch": "Ürün araştırması"
+      "productResearch": "Ürün araştırması",
+      "generateIcons": "Simge üretimi"
     },
     "host": {
       "errors": {

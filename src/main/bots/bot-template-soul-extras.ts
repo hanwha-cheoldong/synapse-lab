@@ -5,6 +5,7 @@ import {
 import { DESIGN_BOUNDARY, DESIGN_HARNESS_RULE } from '../../shared/bots/design-harness-rules'
 import {
   DESIGN_REFERENCE_RULE,
+  GENERATE_ICONS_RULE,
   WEB_DESIGN_CRAFT_RULE
 } from '../../shared/bots/design-reference-rule'
 import { KOREA_SI_CLIENT_RULE } from '../../shared/bots/korea-si-rules'
@@ -26,7 +27,7 @@ const TEMPLATE_SOUL_EXTRAS: Partial<Record<string, ProposalSoulExtras>> = {
   'ios-dev': { how: IOS_DEV_DO_RULES, never: IOS_DEV_DONT_RULES },
   'mobile-web-dev': { how: MOBILE_WEB_DEV_DO_RULES, never: MOBILE_WEB_DEV_DONT_RULES },
   'ui-ux-design': {
-    how: [KOREA_SI_CLIENT_RULE, DESIGN_REFERENCE_RULE, WEB_DESIGN_CRAFT_RULE],
+    how: [KOREA_SI_CLIENT_RULE, DESIGN_REFERENCE_RULE, WEB_DESIGN_CRAFT_RULE, GENERATE_ICONS_RULE],
     never: [DESIGN_BOUNDARY]
   },
   'server-dev': { how: SERVER_DEV_DO_RULES, never: SERVER_DEV_DONT_RULES },
