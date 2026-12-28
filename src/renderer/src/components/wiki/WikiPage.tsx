@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef } from 'react'
-import { BookText, FolderOpen, Settings } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { BookText, FilePlus, FolderOpen, Settings } from 'lucide-react'
 import { useTranslate } from '@/i18n/use-translate'
 import { getShowInFileManagerLabel } from '@/lib/files/os-open/local-file-manager-label'
 import { isImeOwnedKeyboardEvent } from '@/lib/text-input/ime/ime-composition-keyboard-event'
@@ -11,7 +11,12 @@ import { wikiFolderProblem } from '../settings/wiki/wiki-settings-text'
 import { Button } from '../ui/button'
 import { useWikiHome, type WikiHomeState } from './use-wiki-home'
 import { WikiDocumentPane } from './WikiDocumentPane'
+import WikiEditorPane from './editing/WikiEditorPane'
 import { WikiNavigator } from './WikiNavigator'
+import { openWikiEdit } from './editing/wiki-edit-open'
+import { requestWikiLeave, useWikiEditSession } from './editing/wiki-edit-session'
+import { useWikiEditRecovery } from './editing/use-wiki-edit-recovery'
+import { WikiNewDocumentDialog } from './editing/WikiNewDocumentDialog'
 
 function openWikiSettings(): void {
   appStoreActions.openSettingsTarget({ pane: 'wiki', repoId: null })
@@ -24,13 +29,61 @@ function revealWikiFolder(): void {
 
 export default function WikiPage(): React.JSX.Element {
   const t = useTranslate()
-  const state = useWikiHome()
-  const close = appStoreActions.closeWikiPage
+  const state = useWikiHome(useWikiEditSession.getState().session?.path ?? null)
+  const [creating, setCreating] = useState(false)
+  const { refresh, select } = state
+  const editingPath = useWikiEditSession((edit) => edit.session?.path ?? null)
+  useWikiEditRecovery(state.home, select)
+  // The list and the preview are stale once an edit ends.
+  const editedPath = useRef(editingPath)
+  useEffect(() => {
+    if (editedPath.current !== editingPath) {
+      refresh()
+      // Saving under another name moves the edit to a new document.
+      if (editingPath !== null) {
+        select(editingPath)
+      }
+    }
+    editedPath.current = editingPath
+  }, [editingPath, refresh, select])
+
+  const selectDocument = useCallback(
+    (path: string) => {
+      if (useWikiEditSession.getState().session?.path === path) {
+        select(path)
+        return
+      }
+      void requestWikiLeave().then((done) => {
+        if (done) {
+          select(path)
+        }
+      })
+    },
+    [select]
+  )
+  const close = useCallback(() => {
+    void requestWikiLeave().then((done) => {
+      if (done) {
+        appStoreActions.closeWikiPage()
+      }
+    })
+  }, [])
+  const startCreating = useCallback(() => {
+    void requestWikiLeave().then((done) => {
+      if (done) {
+        setCreating(true)
+      }
+    })
+  }, [])
   const rootRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent): void => {
       const target = event.target
       if (event.key !== 'Escape' || event.defaultPrevented || isImeOwnedKeyboardEvent(event)) {
+        return
+      }
+      // Escape belongs to the editor while the caret is in it.
+      if (target instanceof Element && target.closest('[data-wiki-editor]')) {
         return
       }
       if (
@@ -69,6 +122,14 @@ export default function WikiPage(): React.JSX.Element {
             <>
               {ready ? (
                 <RailPageSecondaryButton
+                  icon={<FilePlus className="size-4" />}
+                  label={t('wiki.edit.new.title', 'New document')}
+                  aria-label={t('wiki.edit.new.title', 'New document')}
+                  onClick={startCreating}
+                />
+              ) : null}
+              {ready ? (
+                <RailPageSecondaryButton
                   icon={<FolderOpen className="size-4" />}
                   label={revealLabel}
                   aria-label={revealLabel}
@@ -85,7 +146,7 @@ export default function WikiPage(): React.JSX.Element {
           }
         />
         <RailPageBody>
-          <WikiPageBody state={state} />
+          <WikiPageBody state={state} onSelect={selectDocument} onCreate={startCreating} />
           <p className="shrink-0 border-t border-border px-(--rail-page-gutter) py-2 text-xs text-muted-foreground">
             {t(
               'wiki.home.botAccess',
@@ -94,13 +155,33 @@ export default function WikiPage(): React.JSX.Element {
           </p>
         </RailPageBody>
       </div>
+      {creating ? (
+        <WikiNewDocumentDialog
+          title={t('wiki.edit.new.title', 'New document')}
+          onClose={() => setCreating(false)}
+          onCreated={async (path) => {
+            refresh()
+            select(path)
+            await openWikiEdit(path)
+          }}
+        />
+      ) : null}
     </RailPage>
   )
 }
 
-function WikiPageBody({ state }: { state: WikiHomeState }): React.JSX.Element {
+function WikiPageBody({
+  state,
+  onSelect,
+  onCreate
+}: {
+  state: WikiHomeState
+  onSelect: (path: string) => void
+  onCreate: () => void
+}): React.JSX.Element {
   const t = useTranslate()
   const { home, failed } = state
+  const session = useWikiEditSession((edit) => edit.session)
   const documentPaths = useMemo(() => new Set(home?.documents.map((entry) => entry.path)), [home])
   if (failed) {
     return (
@@ -116,7 +197,8 @@ function WikiPageBody({ state }: { state: WikiHomeState }): React.JSX.Element {
   if (home.status !== 'ready') {
     return <WikiUnavailable home={home} />
   }
-  if (home.documents.length === 0) {
+  // A recovered draft of a deleted document still needs its editor.
+  if (home.documents.length === 0 && !session) {
     return (
       <WikiNotice
         title={t('wiki.home.empty', 'There are no documents yet')}
@@ -125,6 +207,7 @@ function WikiPageBody({ state }: { state: WikiHomeState }): React.JSX.Element {
           'Put .md or .txt files in this folder and they appear here.'
         )}
       >
+        <Button onClick={onCreate}>{t('wiki.edit.new.title', 'New document')}</Button>
         <Button variant="outline" onClick={revealWikiFolder}>
           {getShowInFileManagerLabel(window.api.platform.get().platform, t)}
         </Button>
@@ -152,14 +235,22 @@ function WikiPageBody({ state }: { state: WikiHomeState }): React.JSX.Element {
           folders={home.folders}
           documents={home.documents}
           selectedPath={state.selectedPath}
-          onSelect={state.select}
+          onSelect={onSelect}
         />
-        <WikiDocumentPane
-          selectedPath={state.selectedPath}
-          document={state.document}
-          documentPaths={documentPaths}
-          onOpenDocument={state.select}
-        />
+        {session && session.path === state.selectedPath ? (
+          <WikiEditorPane
+            session={session}
+            documentPaths={documentPaths}
+            onOpenDocument={onSelect}
+          />
+        ) : (
+          <WikiDocumentPane
+            selectedPath={state.selectedPath}
+            document={state.document}
+            documentPaths={documentPaths}
+            onOpenDocument={onSelect}
+          />
+        )}
       </div>
     </>
   )

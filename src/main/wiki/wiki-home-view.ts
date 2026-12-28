@@ -14,6 +14,7 @@ import {
 } from '../../shared/wiki/wiki-home'
 import { isWikiHistoryPath, isWikiPathSendable } from '../../shared/wiki/wiki-path-rules'
 import { listWikiDocuments } from './wiki-document-files'
+import { decodeUtf8Exactly, wikiRootKey } from './wiki-document-identity'
 import { readWikiFolderStatus } from './wiki-folder-view'
 import { resolveWikiPath } from './wiki-path-resolution'
 import type { WikiSettingsStore } from './wiki-settings-store'
@@ -22,7 +23,7 @@ const MAX_ENTRIES = 20_000
 const STAT_BATCH = 64
 
 /** Change history and dot entries (.git, .obsidian) are not wiki documents. */
-function isShownInHome(path: string): boolean {
+export function isShownInWikiHome(path: string): boolean {
   return !isWikiHistoryPath(path) && !path.split('/').some((segment) => segment.startsWith('.'))
 }
 
@@ -53,6 +54,7 @@ export async function readWikiHomeView(store: WikiSettingsStore): Promise<WikiHo
   const view: WikiHomeView = {
     status: 'settings-unreadable',
     rootLabel: null,
+    rootKey: null,
     folders: [],
     documents: [],
     truncated: false
@@ -66,11 +68,12 @@ export async function readWikiHomeView(store: WikiSettingsStore): Promise<WikiHo
   if (!rootPath || view.status !== 'ready') {
     return view
   }
+  view.rootKey = wikiRootKey(rootPath)
   try {
     const paths = await listWikiDocuments(rootPath, {
       maxEntries: MAX_ENTRIES,
       onFolder: (path) => {
-        if (isShownInHome(path)) {
+        if (isShownInWikiHome(path)) {
           view.folders.push(path)
         }
       },
@@ -80,7 +83,7 @@ export async function readWikiHomeView(store: WikiSettingsStore): Promise<WikiHo
       }
     })
     view.folders.sort()
-    view.documents = await modifiedTimes(rootPath, paths.filter(isShownInHome))
+    view.documents = await modifiedTimes(rootPath, paths.filter(isShownInWikiHome))
   } catch {
     view.status = await readWikiFolderStatus(rootPath)
     view.status = view.status === 'ready' ? 'unavailable' : view.status
@@ -124,7 +127,7 @@ export async function readWikiHomeDocument(
   if (!settings || !rootPath || (await readWikiFolderStatus(rootPath)) !== 'ready') {
     return { ok: false, path, reason: 'disconnected' }
   }
-  if (!/\.(?:md|txt)$/i.test(path) || !isShownInHome(path)) {
+  if (!/\.(?:md|txt)$/i.test(path) || !isShownInWikiHome(path)) {
     return { ok: false, path, reason: 'not-found' }
   }
   try {
@@ -139,7 +142,8 @@ export async function readWikiHomeDocument(
     if (info.size > WIKI_DOCUMENT_MAX_BYTES) {
       return { ok: false, path, reason: 'too-large' }
     }
-    const content = await readFile(resolved.diskPath, 'utf-8')
+    const bytes = await readFile(resolved.diskPath)
+    const content = bytes.toString('utf-8')
     const format = /\.md$/i.test(path) ? 'markdown' : 'text'
     const parts =
       format === 'markdown'
@@ -156,7 +160,8 @@ export async function readWikiHomeDocument(
       includedForAi:
         isWikiPathSendable(path, settings) &&
         isWikiPathSendable(resolved.realRelativePath, settings),
-      modifiedAt: info.mtimeMs
+      modifiedAt: info.mtimeMs,
+      notUtf8: decodeUtf8Exactly(bytes) === null
     }
   } catch (error) {
     const missing =

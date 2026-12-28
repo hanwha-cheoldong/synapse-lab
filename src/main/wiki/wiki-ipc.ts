@@ -4,10 +4,18 @@ import type { IpcMainInvokeEvent } from 'electron'
 import { ipcMain, shell } from 'electron'
 import { z } from 'zod'
 import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
+import { WIKI_DOCUMENT_MAX_BYTES } from '../../shared/wiki/wiki-home'
 import type { WikiSettingsView } from '../../shared/wiki/wiki-settings'
 import { showSingleFlightOpenDialog } from '../ipc/dialogs/single-flight-open-dialog'
 import { getProfileUserDataPath } from '../orca-profiles/profile-storage-paths'
 import { isFullTrustWindowSender, windowOfSender } from '../window/app-window-registry'
+import {
+  connectedWikiRoot,
+  readWikiEditDocument,
+  writeWikiEditDocument
+} from './wiki-document-editing'
+import { wikiRootKey } from './wiki-document-identity'
+import { WikiDraftStore } from './wiki-draft-store'
 import { readWikiSettingsView } from './wiki-folder-view'
 import { readWikiHomeDocument, readWikiHomeView, resolveWikiRevealPath } from './wiki-home-view'
 import { WikiSettingsStore } from './wiki-settings-store'
@@ -20,6 +28,27 @@ const IncludeChangeSchema = lazyZodSchema(() =>
     included: z.boolean()
   })
 )
+
+const ReadForEditSchema = lazyZodSchema(() =>
+  z.object({ path: z.string(), knownVersion: z.string().optional() })
+)
+const WriteSchema = lazyZodSchema(() =>
+  z.object({
+    rootKey: z.string(),
+    path: z.string(),
+    content: z.string().max(WIKI_DOCUMENT_MAX_BYTES),
+    expected: z.string().max(WIKI_DOCUMENT_MAX_BYTES).nullable()
+  })
+)
+const DraftSchema = lazyZodSchema(() =>
+  z.object({
+    rootKey: z.string(),
+    path: z.string(),
+    base: z.string().max(WIKI_DOCUMENT_MAX_BYTES),
+    content: z.string().max(WIKI_DOCUMENT_MAX_BYTES)
+  })
+)
+const DraftKeySchema = lazyZodSchema(() => z.object({ rootKey: z.string(), path: z.string() }))
 
 export function registerWikiHandlers(ipc: Pick<typeof ipcMain, 'handle'> = ipcMain): void {
   const store = new WikiSettingsStore(join(getProfileUserDataPath(), 'wiki-settings.json'))
@@ -63,6 +92,22 @@ export function registerWikiHandlers(ipc: Pick<typeof ipcMain, 'handle'> = ipcMa
   handleFromApp('wiki:readDocument', (_event, input) =>
     readWikiHomeDocument(store, z.string().parse(input))
   )
+  const drafts = new WikiDraftStore(join(getProfileUserDataPath(), 'wiki-drafts.json'))
+  handleFromApp('wiki:readForEdit', (_event, input) => {
+    const { path, knownVersion } = ReadForEditSchema.parse(input)
+    return readWikiEditDocument(store, path, knownVersion)
+  })
+  handleFromApp('wiki:writeDocument', (_event, input) =>
+    writeWikiEditDocument(store, WriteSchema.parse(input))
+  )
+  handleFromApp('wiki:readDrafts', async () => {
+    const root = await connectedWikiRoot(store)
+    return root ? drafts.list(wikiRootKey(root)) : []
+  })
+  handleFromApp('wiki:saveDraft', (_event, input) =>
+    drafts.save({ ...DraftSchema.parse(input), updatedAt: Date.now() })
+  )
+  handleFromApp('wiki:clearDraft', (_event, input) => drafts.clear(DraftKeySchema.parse(input)))
   // Takes no path: the page can only ask for the connected wiki folder.
   handleFromApp('wiki:reveal', async () => {
     const root = await resolveWikiRevealPath(store)

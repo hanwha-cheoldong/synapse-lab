@@ -1,4 +1,5 @@
 import type React from 'react'
+import type { RichMarkdownEditorHost } from './rich-markdown-editor-host'
 import type { MarkdownDocument } from '../../../../../../shared/file-listing/file-document'
 import type { EditorFileOperationProvenance } from '@/lib/editor/file-operations/editor-file-operation-provenance'
 import type { PendingMarkdownAnchor } from '@/store/slices/editor/types/pending-editor-reveal'
@@ -31,4 +32,6 @@ export type RichMarkdownEditorProps = {
   pendingAnchor?: PendingMarkdownAnchor | null
   /** Called once the editor used `pendingAnchor`, found or not, so the owner can consume it. */
   onPendingAnchorSettled?: () => void
+  /** When set, links go to the host and images are shown as links instead of loaded. */
+  host?: RichMarkdownEditorHost
 }

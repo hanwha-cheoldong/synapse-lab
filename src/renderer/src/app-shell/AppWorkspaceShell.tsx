@@ -29,6 +29,7 @@ import type { LeftSidebarStyleVariables } from './appearance/left-sidebar-appear
 import type { FloatingWorkspacePanelState } from '../components/floating-terminal/workspace/use-floating-workspace-panel'
 import { isSynapseCloudUiEnabled } from '../../../shared/feature-gates/synapse-account-ui'
 import { isMobileUiEnabled } from '../../../shared/feature-gates/mobile-ui'
+import WikiEditGate from '@/components/wiki/editing/WikiEditGate'
 
 // Skips the shell render each workspace switch causes; its props only change on toggle.
 const MemoFloatingTerminalToggleButton = memo(FloatingTerminalToggleButton)
@@ -137,6 +138,7 @@ function ActivePage({ layout }: { layout: AppChromeLayout }): React.JSX.Element 
       {activeView === 'plugins' ? <PluginsPage /> : null}
       {activeView === 'wiki' ? <WikiPage /> : null}
       <BotDialogMounts />
+      <WikiEditGate />
       {activeView === 'terminal' && creationLayoutActive && activePendingCreationId ? (
         <PendingCreationSurface
           creationId={activePendingCreationId}
