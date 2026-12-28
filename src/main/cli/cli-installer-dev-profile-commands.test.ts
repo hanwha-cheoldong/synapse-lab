@@ -97,6 +97,7 @@ describe.skipIf(process.platform === 'win32')('packaged CLI registration and dev
   })
 
   it('skips the checkout wrapper folder instead of refusing to register', async () => {
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: dynamic import of a relative JS module in test.
     const { prepareDevCliTerminalWrappers } = (await import(devCliWrapperModulePath)) as {
       prepareDevCliTerminalWrappers: (args: {
         repoRoot: string

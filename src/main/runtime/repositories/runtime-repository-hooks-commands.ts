@@ -10,7 +10,6 @@ import type { WorkspaceHookOwner } from '../../../shared/workspace-setup/hooks/w
 import type { Repo } from '../../../shared/repository/repo-types'
 import type { OrcaHooks } from '../../../shared/workspace-setup/orca-yaml-hook-types'
 import { readWorkspaceRepoConfig } from '../../workspace-hooks/repo-config-read'
-import { LEGACY_REPO_CONFIG_FILE_NAME } from '../../../shared/workspace-setup/repo-config-file'
 import { inspectWorkspaceHooks } from '../../workspace-hooks/workspace-hook-inspection'
 import {
   getEffectiveHooksFromConfig,
@@ -104,11 +103,7 @@ export class RuntimeRepositoryHooksCommands<TRepo extends WorkspaceHookOwner = R
       hooks,
       setupRunPolicy: getEffectiveSetupRunPolicy(repo),
       // A wire identifier shipped clients compare; configFileName names the file actually read.
-      source: hasFile
-        ? (LEGACY_REPO_CONFIG_FILE_NAME as 'orca.yaml')
-        : hooks
-          ? ('legacy' as const)
-          : null,
+      source: hasFile ? ('orca.yaml' as const) : hooks ? ('legacy' as const) : null,
       ...(config ? { configFileName: config.fileName } : {}),
       // Why: `hooks` drops defaultTabs, so clients gate the setup choice on this instead.
       setupConfig,

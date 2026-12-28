@@ -549,8 +549,8 @@ describe('on a server that went back to an older Orca while the file with its te
         unifiedTabs: { [WS]: [] },
         openFilesByWorktree: { [WS]: Object.values(draft(typed)) }
       }
-      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: handler arguments as the preload sends them.
       await sessionHandlers().get(channel)!(
+        // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: handler arguments as the preload sends them.
         ...([{}, next, toRuntimeExecutionHostId(ENV)] as never[])
       )
       await restart()
