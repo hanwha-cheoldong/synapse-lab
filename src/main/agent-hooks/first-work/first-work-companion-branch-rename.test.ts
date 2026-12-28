@@ -141,7 +141,8 @@ describe('first-work branch rename in a multi-repo task folder', () => {
     expect(task.branchOf('repo-b')).toBe('feat/add-test-file')
     expect(task.meta.taskFolderMembers.map((entry) => entry.branch)).toEqual([
       'feat/add-test-file',
-      'feat/add-test-file'
+      'feat/add-test-file',
+      'nautilus'
     ])
     const manifest = await task.manifest()
     expect(manifest.branchName).toBe('feat/add-test-file')
@@ -191,7 +192,8 @@ describe('first-work branch rename in a multi-repo task folder', () => {
     expect(task.branchOf('repo-b')).toBe('feat/add-test-file')
     expect(task.meta.taskFolderMembers.map((entry) => entry.branch)).toEqual([
       'feat/add-test-file',
-      'feat/add-test-file'
+      'feat/add-test-file',
+      'nautilus'
     ])
   })
 
