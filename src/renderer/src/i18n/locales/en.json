@@ -35450,8 +35450,8 @@
         "couldNotSignIn": "Couldn’t sign in. Try again."
       },
       "lostLogin": "Saved sign-in or key is missing",
-      "cliOutdated": "Not connected: Claude Code {{current}} is older than {{required}}. Update it with claude update, then start a new chat.",
-      "cliUnverified": "Not connected: couldn’t check the Claude Code version ({{required}} or later needed). Check it with claude --version, then start a new chat.",
+      "cliOutdated": "Not connected: Claude Code {{current}} on this host is too old for servers with saved keys, which need {{required}} or later. Update it with claude update, then start a new chat.",
+      "cliUnverified": "Not connected: couldn’t check the Claude Code version on this host, and servers with saved keys need {{required}} or later. Check it with claude --version, then start a new chat.",
       "cliOutdatedShort": "Not connected · Update Claude Code",
       "cliUnverifiedShort": "Not connected · Check Claude Code version"
     },

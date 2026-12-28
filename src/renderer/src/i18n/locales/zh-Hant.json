@@ -34775,8 +34775,8 @@
         "couldNotSignIn": "無法登入。請再試一次。"
       },
       "lostLogin": "缺少已儲存的登入資訊或金鑰",
-      "cliOutdated": "未連線：Claude Code {{current}} 低於 {{required}}。請執行 claude update 更新，然後開始新聊天。",
-      "cliUnverified": "未連線：無法檢查 Claude Code 版本（需要 {{required}} 以上版本）。請執行 claude --version 檢查，然後開始新聊天。",
+      "cliOutdated": "未連線：此處的 Claude Code {{current}} 版本過舊，無法用於帶有已儲存金鑰的伺服器（需要 {{required}} 以上版本）。請執行 claude update 更新，然後開始新聊天。",
+      "cliUnverified": "未連線：無法檢查此處的 Claude Code 版本，帶有已儲存金鑰的伺服器需要 {{required}} 以上版本。請執行 claude --version 檢查，然後開始新聊天。",
       "cliOutdatedShort": "未連線 · 請更新 Claude Code",
       "cliUnverifiedShort": "未連線 · 請檢查 Claude Code 版本"
     },

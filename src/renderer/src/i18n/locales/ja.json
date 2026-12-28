@@ -34792,8 +34792,8 @@
         "couldNotSignIn": "サインインできませんでした。もう一度お試しください。"
       },
       "lostLogin": "保存されたサインイン情報またはキーがありません",
-      "cliOutdated": "未接続: Claude Code {{current}} は {{required}} より古いバージョンです。claude update で更新してから、新しいチャットを開始してください。",
-      "cliUnverified": "未接続: Claude Code のバージョンを確認できませんでした（{{required}} 以降が必要）。claude --version で確認してから、新しいチャットを開始してください。",
+      "cliOutdated": "未接続: ここの Claude Code {{current}} は、保存されたキーを持つサーバーには古すぎます（{{required}} 以降が必要）。claude update で更新してから、新しいチャットを開始してください。",
+      "cliUnverified": "未接続: ここの Claude Code のバージョンを確認できませんでした。保存されたキーを持つサーバーには {{required}} 以降が必要です。claude --version で確認してから、新しいチャットを開始してください。",
       "cliOutdatedShort": "未接続 · Claude Code を更新してください",
       "cliUnverifiedShort": "未接続 · Claude Code のバージョンを確認してください"
     },

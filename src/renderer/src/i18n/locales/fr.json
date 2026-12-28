@@ -34715,8 +34715,8 @@
         "couldNotSignIn": "Connexion impossible. Réessayez."
       },
       "lostLogin": "Connexion ou clé enregistrée manquante",
-      "cliOutdated": "Non connecté : Claude Code {{current}} est antérieur à {{required}}. Mettez-le à jour avec claude update, puis démarrez une nouvelle discussion.",
-      "cliUnverified": "Non connecté : impossible de vérifier la version de Claude Code ({{required}} ou ultérieure requise). Vérifiez avec claude --version, puis démarrez une nouvelle discussion.",
+      "cliOutdated": "Non connecté : Claude Code {{current}} est trop ancien ici pour les serveurs avec des clés enregistrées ({{required}} ou version ultérieure requise). Mettez-le à jour avec claude update, puis démarrez une nouvelle discussion.",
+      "cliUnverified": "Non connecté : impossible de vérifier la version de Claude Code ici ; les serveurs avec des clés enregistrées exigent la version {{required}} ou ultérieure. Vérifiez avec claude --version, puis démarrez une nouvelle discussion.",
       "cliOutdatedShort": "Non connecté · Mettre à jour Claude Code",
       "cliUnverifiedShort": "Non connecté · Vérifier la version de Claude Code"
     },

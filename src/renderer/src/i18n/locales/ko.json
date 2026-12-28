@@ -35458,8 +35458,8 @@
         "noKeyring": "이 컴퓨터에 시스템 키링이 없어 Synapse Lab이 로그인 정보를 저장할 수 없습니다."
       },
       "lostLogin": "저장된 로그인 정보 또는 키가 없습니다",
-      "cliOutdated": "연결하지 않았습니다. 해당 컴퓨터의 Claude Code {{current}} 버전은 {{required}} 이상이 필요합니다. claude update로 업데이트한 뒤 새 채팅을 시작하세요.",
-      "cliUnverified": "연결하지 않았습니다. 해당 컴퓨터의 Claude Code 버전을 확인하지 못했습니다({{required}} 이상 필요). claude --version으로 확인한 뒤 새 채팅을 시작하세요.",
+      "cliOutdated": "연결하지 않았습니다. 해당 컴퓨터의 Claude Code {{current}} 버전에서는 저장된 키가 있는 서버를 쓸 수 없습니다({{required}} 이상 필요). claude update로 업데이트한 뒤 새 채팅을 시작하세요.",
+      "cliUnverified": "연결하지 않았습니다. 해당 컴퓨터의 Claude Code 버전을 확인하지 못했습니다(저장된 키가 있는 서버는 {{required}} 이상 필요). claude --version으로 확인한 뒤 새 채팅을 시작하세요.",
       "cliOutdatedShort": "연결 안 됨 · Claude Code 업데이트 필요",
       "cliUnverifiedShort": "연결 안 됨 · Claude Code 버전 확인 필요"
     },

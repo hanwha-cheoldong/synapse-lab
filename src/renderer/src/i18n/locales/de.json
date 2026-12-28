@@ -34609,8 +34609,8 @@
         "couldNotSignIn": "Anmeldung nicht möglich. Versuche es erneut."
       },
       "lostLogin": "Gespeicherte Anmeldung oder Schlüssel fehlt",
-      "cliOutdated": "Nicht verbunden: Claude Code {{current}} ist älter als {{required}}. Aktualisiere mit claude update und starte dann einen neuen Chat.",
-      "cliUnverified": "Nicht verbunden: Die Claude-Code-Version konnte nicht geprüft werden ({{required}} oder neuer erforderlich). Prüfe sie mit claude --version und starte dann einen neuen Chat.",
+      "cliOutdated": "Nicht verbunden: Claude Code {{current}} ist hier zu alt für Server mit gespeicherten Schlüsseln ({{required}} oder neuer erforderlich). Aktualisiere mit claude update und starte dann einen neuen Chat.",
+      "cliUnverified": "Nicht verbunden: Die Claude-Code-Version konnte hier nicht geprüft werden; Server mit gespeicherten Schlüsseln benötigen {{required}} oder neuer. Prüfe sie mit claude --version und starte dann einen neuen Chat.",
       "cliOutdatedShort": "Nicht verbunden · Claude Code aktualisieren",
       "cliUnverifiedShort": "Nicht verbunden · Claude Code-Version prüfen"
     },

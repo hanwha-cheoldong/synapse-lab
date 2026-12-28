@@ -33605,8 +33605,8 @@
         "couldNotSignIn": "Oturum açılamadı. Yeniden deneyin."
       },
       "lostLogin": "Kayıtlı oturum açma bilgisi veya anahtar eksik",
-      "cliOutdated": "Bağlanmadı: Claude Code {{current}}, {{required}} sürümünden eski. claude update ile güncelleyip yeni bir sohbet başlatın.",
-      "cliUnverified": "Bağlanmadı: Claude Code sürümü kontrol edilemedi ({{required}} veya üstü gerekir). claude --version ile kontrol edip yeni bir sohbet başlatın.",
+      "cliOutdated": "Bağlı değil: buradaki Claude Code {{current}}, kayıtlı anahtarı olan sunucular için çok eski ({{required}} veya üstü gerekir). claude update ile güncelleyip yeni bir sohbet başlatın.",
+      "cliUnverified": "Bağlı değil: buradaki Claude Code sürümü kontrol edilemedi; kayıtlı anahtarı olan sunucular {{required}} veya üstünü gerektirir. claude --version ile kontrol edip yeni bir sohbet başlatın.",
       "cliOutdatedShort": "Bağlı değil · Claude Code'u güncelleyin",
       "cliUnverifiedShort": "Bağlı değil · Claude Code sürümünü kontrol edin"
     },

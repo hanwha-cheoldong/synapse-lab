@@ -35362,8 +35362,8 @@
         "couldNotSignIn": "No se pudo iniciar sesión. Inténtalo de nuevo."
       },
       "lostLogin": "Falta el inicio de sesión o la clave guardada",
-      "cliOutdated": "No conectado: Claude Code {{current}} es anterior a {{required}}. Actualízalo con claude update y empieza un chat nuevo.",
-      "cliUnverified": "No conectado: no se pudo comprobar la versión de Claude Code (se necesita {{required}} o posterior). Compruébala con claude --version y empieza un chat nuevo.",
+      "cliOutdated": "No conectado: Claude Code {{current}} es demasiado antiguo aquí para servidores con claves guardadas (se necesita {{required}} o posterior). Actualízalo con claude update y empieza un chat nuevo.",
+      "cliUnverified": "No conectado: no se pudo comprobar la versión de Claude Code aquí; los servidores con claves guardadas necesitan {{required}} o posterior. Compruébala con claude --version y empieza un chat nuevo.",
       "cliOutdatedShort": "Sin conexión · Actualiza Claude Code",
       "cliUnverifiedShort": "Sin conexión · Comprueba la versión de Claude Code"
     },
