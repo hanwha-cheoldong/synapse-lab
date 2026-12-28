@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Info } from 'lucide-react'
 import { useTranslate } from '@/i18n/use-translate'
 import type { WikiDocumentView } from '../../../../shared/wiki/wiki-home'
@@ -7,6 +7,8 @@ import { Badge } from '../ui/badge'
 import { Button } from '../ui/button'
 import { WikiDocumentBody } from './WikiDocumentBody'
 import { WikiDocumentInfo } from './WikiDocumentInfo'
+import { openWikiEdit } from './editing/wiki-edit-open'
+import { wikiRichBlockedReason } from './editing/wiki-rich-availability'
 
 /** Below this the info column folds away behind a button. */
 const INFO_COLUMN_MIN_WIDTH_PX = 640
@@ -27,6 +29,15 @@ export function WikiDocumentPane({
   const narrow = useIsNarrowerThan(ref, INFO_COLUMN_MIN_WIDTH_PX)
   const [infoOpen, setInfoOpen] = useState(false)
   const shown = document?.ok ? document : null
+  const blocked = useMemo(
+    () =>
+      shown?.notUtf8
+        ? t('wiki.edit.blocked.encoding', 'This file is not UTF-8, so it cannot be edited here.')
+        : shown
+          ? wikiRichBlockedReason(shown.frontMatter + shown.body, shown.format)
+          : null,
+    [shown, t]
+  )
   return (
     <div ref={ref} className="flex min-h-0 min-w-0 flex-1">
       <section
@@ -48,6 +59,26 @@ export function WikiDocumentPane({
                   {t('wiki.home.document.sharedBadge', 'External AI included')}
                 </Badge>
               ) : null}
+              {shown ? (
+                <>
+                  <Button
+                    variant="outline"
+                    size="xs"
+                    disabled={shown.notUtf8}
+                    onClick={() => void openWikiEdit(shown.path, 'source')}
+                  >
+                    {t('wiki.edit.sourceEdit', 'Edit source')}
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="xs"
+                    disabled={blocked !== null}
+                    onClick={() => void openWikiEdit(shown.path, 'rich')}
+                  >
+                    {t('wiki.edit.richEdit', 'Edit rich text')}
+                  </Button>
+                </>
+              ) : null}
               {narrow && shown ? (
                 <Button
                   variant="ghost"
@@ -60,6 +91,11 @@ export function WikiDocumentPane({
                 </Button>
               ) : null}
             </div>
+            {blocked ? (
+              <p className="shrink-0 border-b border-border px-4 py-1.5 text-xs text-muted-foreground">
+                {blocked}
+              </p>
+            ) : null}
             <div
               tabIndex={0}
               className="scrollbar-sleek min-h-0 flex-1 overflow-y-auto px-4 py-3 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"

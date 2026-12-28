@@ -1906,6 +1906,69 @@
         }
       ],
       "tests": ["src/main/wiki/wiki-home-view.test.ts"]
+    },
+    {
+      "id": "A20",
+      "area": "A",
+      "title": "LLM Wiki 문서 만들기·편집·저장과 외부 변경 충돌",
+      "issues": [367, 355],
+      "prs": [],
+      "files": [
+        "src/shared/wiki/wiki-editing.ts",
+        "src/main/wiki/wiki-document-editing.ts",
+        "src/main/wiki/wiki-draft-store.ts",
+        "src/renderer/src/components/wiki/editing/wiki-edit-session.ts",
+        "src/renderer/src/components/wiki/editing/WikiEditorPane.tsx"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/main/wiki/wiki-document-editing.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/wiki/editing/WikiEditorPane.tsx"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/wiki/wiki-ipc.ts",
+          "text": "handleFromApp('wiki:writeDocument'"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/wiki/wiki-document-editing.ts",
+          "text": "wikiRootKey(root) !== rootKey"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/app-shell/AppWorkspaceShell.tsx",
+          "text": "<WikiEditGate />"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/wiki/WikiPage.tsx",
+          "text": "<WikiEditorPane"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/wiki/editing/wiki-edit-drafts.ts",
+          "text": "registerWindowCloseGuard("
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/editor/rich-markdown/instance/useRichMarkdownEditorInstance.ts",
+          "text": "withImagesAsLinks(built)"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/editor/rich-markdown/instance/RichMarkdownEditor.tsx",
+          "text": "host?.activateLink"
+        }
+      ],
+      "tests": [
+        "src/shared/wiki/wiki-editing.test.ts",
+        "src/main/wiki/wiki-document-editing.test.ts"
+      ]
     }
   ]
 }
