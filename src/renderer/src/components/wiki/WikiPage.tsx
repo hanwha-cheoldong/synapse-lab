@@ -14,7 +14,11 @@ import { WikiDocumentPane } from './WikiDocumentPane'
 import WikiEditorPane from './editing/WikiEditorPane'
 import { WikiNavigator } from './WikiNavigator'
 import { openWikiEdit } from './editing/wiki-edit-open'
-import { requestWikiLeave, useWikiEditSession } from './editing/wiki-edit-session'
+import {
+  currentWikiEditPath,
+  requestWikiLeave,
+  useWikiEditSession
+} from './editing/wiki-edit-session'
 import { useWikiEditRecovery } from './editing/use-wiki-edit-recovery'
 import { WikiNewDocumentDialog } from './editing/WikiNewDocumentDialog'
 
@@ -29,7 +33,7 @@ function revealWikiFolder(): void {
 
 export default function WikiPage(): React.JSX.Element {
   const t = useTranslate()
-  const state = useWikiHome(useWikiEditSession.getState().session?.path ?? null)
+  const state = useWikiHome(currentWikiEditPath())
   const [creating, setCreating] = useState(false)
   const { refresh, select } = state
   const editingPath = useWikiEditSession((edit) => edit.session?.path ?? null)

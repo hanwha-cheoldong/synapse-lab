@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
+import { installWindowVisibilityInterval } from '@/lib/window-activity/window-visibility-interval'
 import { Button } from '@/components/ui/button'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
@@ -48,11 +49,10 @@ export default function WikiEditorPane({
     const check = (): void => {
       void checkWikiDisk().catch((error) => console.error('[wiki] disk check failed', error))
     }
-    check()
-    const timer = window.setInterval(check, DISK_CHECK_MS)
+    const stop = installWindowVisibilityInterval({ run: check, intervalMs: DISK_CHECK_MS })
     window.addEventListener('focus', check)
     return () => {
-      window.clearInterval(timer)
+      stop()
       window.removeEventListener('focus', check)
     }
   }, [session.path])

@@ -3,7 +3,7 @@ import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import { appStoreActions } from '@/store/actions'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { requestWikiLeave, useWikiEditSession } from './wiki-edit-session'
-import './wiki-edit-drafts'
+import { installWikiEditGuards } from './wiki-edit-drafts'
 
 const WikiEditDialogs = lazy(() => import('./WikiEditDialogs'))
 
@@ -15,6 +15,7 @@ export default function WikiEditGate(): React.JSX.Element | null {
   const activeView = useAppStoreKey('activeView')
   const editing = useWikiEditSession((state) => state.session !== null)
   const previousView = useRef(activeView)
+  useEffect(() => installWikiEditGuards(), [])
   useEffect(() => {
     const left = previousView.current === 'wiki' && activeView !== 'wiki'
     previousView.current = activeView

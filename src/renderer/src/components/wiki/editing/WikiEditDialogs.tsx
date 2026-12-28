@@ -56,15 +56,20 @@ function ComparisonDialog({
 }): React.JSX.Element {
   return (
     <Dialog open onOpenChange={(open) => !open && onDismiss()}>
-      <DialogContent className="flex h-[80vh] w-[90vw] max-w-5xl flex-col gap-0 overflow-hidden p-0 sm:max-w-5xl">
-        <DialogHeader className="border-b border-border p-4">
-          <DialogTitle>{title}</DialogTitle>
-          <DialogDescription>{description}</DialogDescription>
-        </DialogHeader>
+      <DialogContent
+        size="flush"
+        className="flex h-[80vh] w-[90vw] max-w-5xl flex-col overflow-hidden sm:max-w-5xl"
+      >
+        <div className="border-b border-border px-4 py-3">
+          <DialogHeader>
+            <DialogTitle>{title}</DialogTitle>
+            <DialogDescription>{description}</DialogDescription>
+          </DialogHeader>
+        </div>
         <div className="min-h-0 flex-1">
           <WikiDiffView original={original} modified={modified} />
         </div>
-        <DialogFooter className="border-t border-border p-4">{children}</DialogFooter>
+        <DialogFooter variant="bar">{children}</DialogFooter>
       </DialogContent>
     </Dialog>
   )

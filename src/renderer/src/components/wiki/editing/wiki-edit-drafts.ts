@@ -33,7 +33,10 @@ function writeDraft({ rootKey, path, base, content }: WikiEditSession): void {
   void stored.catch((error) => console.error('[wiki] draft not kept', error))
 }
 
-useWikiEditSession.subscribe(({ session }, { session: previous }) => {
+function scheduleDraft(
+  { session }: { session: WikiEditSession | null },
+  { session: previous }: { session: WikiEditSession | null }
+): void {
   if (!session) {
     // A save just made may still have its draft to clear.
     if (timer !== null && previous && !isWikiSessionDirty(previous)) {
@@ -48,7 +51,7 @@ useWikiEditSession.subscribe(({ session }, { session: previous }) => {
     cancelTimer()
     timer = window.setTimeout(() => writeDraft(session), DRAFT_DELAY_MS)
   }
-})
+}
 
 function keepDraftNow(): void {
   const session = flushWikiEditor()
@@ -57,15 +60,32 @@ function keepDraftNow(): void {
   }
 }
 
-window.addEventListener(ORCA_APP_RESTART_STARTED_EVENT, keepDraftNow)
-window.addEventListener(ORCA_UPDATER_QUIT_AND_INSTALL_STARTED_EVENT, keepDraftNow)
-window.addEventListener('pagehide', keepDraftNow)
-
-registerWindowCloseGuard(() => {
+function guardWindowClose(): boolean | Promise<boolean> {
   // A restart does not wait for an answer; the draft brings the text back.
   if (isIntentionalAppRestartInProgress()) {
     keepDraftNow()
     return true
   }
   return requestWikiLeave()
-})
+}
+
+const KEEP_DRAFT_EVENTS = [
+  ORCA_APP_RESTART_STARTED_EVENT,
+  ORCA_UPDATER_QUIT_AND_INSTALL_STARTED_EVENT,
+  'pagehide'
+]
+
+export function installWikiEditGuards(): () => void {
+  const unsubscribe = useWikiEditSession.subscribe(scheduleDraft)
+  for (const name of KEEP_DRAFT_EVENTS) {
+    window.addEventListener(name, keepDraftNow)
+  }
+  const unregister = registerWindowCloseGuard(guardWindowClose)
+  return () => {
+    unsubscribe()
+    for (const name of KEEP_DRAFT_EVENTS) {
+      window.removeEventListener(name, keepDraftNow)
+    }
+    unregister()
+  }
+}

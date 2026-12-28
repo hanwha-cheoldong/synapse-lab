@@ -50,6 +50,11 @@ export const useWikiEditSession = create<WikiEditState>(() => ({
   leave: null
 }))
 
+/** The document being edited, read once without subscribing. */
+export function currentWikiEditPath(): string | null {
+  return useWikiEditSession.getState().session?.path ?? null
+}
+
 const { getState, setState } = useWikiEditSession
 
 export const wikiEditorFileId = (session: WikiEditSession): string =>
