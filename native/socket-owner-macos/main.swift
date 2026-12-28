@@ -1,6 +1,10 @@
 import Darwin
 
-// Reads "<client host> <client port> <listener host> <listener port>" lines and answers "own" when one
+// `--unix-peer <pid> <fd>`: for the Unix socket <pid> holds at <fd>, prints one line per process of
+// this user holding its other end: "pid:startSec" for that process and then each parent up to launchd.
+// Prints nothing when any of it can't be read, which the caller treats as unknown.
+//
+// Otherwise reads "<client host> <client port> <listener host> <listener port>" lines and answers "own" when one
 // of this user's processes holds that TCP connection's client end, else "none". Without root,
 // proc_pidfdinfo can't read another account's sockets, so a connection from one is never "own".
 
@@ -87,6 +91,69 @@ func owner(of connection: Connection) -> pid_t? {
     return pid
   }
   return nil
+}
+
+func unixSocket(_ pid: pid_t, _ fd: Int32) -> un_sockinfo? {
+  var info = socket_fdinfo()
+  guard proc_pidfdinfo(pid, fd, PROC_PIDFDSOCKETINFO, &info, socketInfoSize) == socketInfoSize,
+    info.psi.soi_kind == Int32(SOCKINFO_UN)
+  else {
+    return nil
+  }
+  return info.psi.soi_proto.pri_un
+}
+
+func holdsUnixSocket(_ pid: pid_t, _ handle: UInt64) -> Bool {
+  let size = proc_pidinfo(pid, PROC_PIDLISTFDS, 0, nil, 0)
+  if size <= 0 {
+    return false
+  }
+  var fds = [proc_fdinfo](repeating: proc_fdinfo(), count: Int(size) / fdinfoStride + 16)
+  let filled = proc_pidinfo(pid, PROC_PIDLISTFDS, 0, &fds, Int32(fds.count * fdinfoStride))
+  for fd in fds.prefix(max(Int(filled), 0) / fdinfoStride)
+  where fd.proc_fdtype == UInt32(PROX_FDTYPE_SOCKET) {
+    var info = socket_fdinfo()
+    if proc_pidfdinfo(pid, fd.proc_fd, PROC_PIDFDSOCKETINFO, &info, socketInfoSize) == socketInfoSize,
+      info.psi.soi_kind == Int32(SOCKINFO_UN), info.psi.soi_so == handle
+    {
+      return true
+    }
+  }
+  return false
+}
+
+func ancestry(_ start: pid_t) -> String? {
+  var stamps: [String] = []
+  var pid = start
+  // Bounded: a reused parent pid must not loop.
+  while pid > 1 && stamps.count < 128 {
+    var info = proc_bsdinfo()
+    let size = Int32(MemoryLayout<proc_bsdinfo>.stride)
+    if proc_pidinfo(pid, PROC_PIDTBSDINFO, 0, &info, size) != size {
+      // Another account's parent (a login shell's `login`) ends what can be read.
+      break
+    }
+    stamps.append("\(pid):\(info.pbi_start_tvsec)")
+    pid = pid_t(info.pbi_ppid)
+  }
+  return stamps.isEmpty ? nil : stamps.joined(separator: " ")
+}
+
+if CommandLine.arguments.count > 1 {
+  let args = CommandLine.arguments
+  guard args.count == 4, args[1] == "--unix-peer", let pid = pid_t(args[2]), let fd = Int32(args[3]),
+    // `unsi_conn_so` names the socket at the other end.
+    let peer = unixSocket(pid, fd)?.unsi_conn_so, peer != 0
+  else {
+    exit(1)
+  }
+  for holder in ownProcesses() where holdsUnixSocket(holder, peer) {
+    guard let line = ancestry(holder) else {
+      exit(1)
+    }
+    print(line)
+  }
+  exit(0)
 }
 
 while let line = readLine() {

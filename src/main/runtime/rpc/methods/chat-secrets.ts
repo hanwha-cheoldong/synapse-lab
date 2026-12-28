@@ -1,4 +1,5 @@
-/** A chat's stored keys. People manage and allow them; only this host's own CLI is handed values. */
+/** A chat's stored keys. The person at this computer manages and allows them; only this host's own
+ *  CLI, run by the chat's agent, is handed values. */
 import {
   ChatSecretDecideParams,
   ChatSecretDeleteParams,
@@ -28,6 +29,13 @@ function assertPerson(ctx: RpcContext): void {
   }
 }
 
+/** Changing or allowing keys takes the app's own window: a pairing can be made from a shell. */
+function assertDesktop(ctx: RpcContext): void {
+  if (ctx.caller?.kind !== 'desktop' || ctx.plugin !== undefined) {
+    throw new Error('forbidden')
+  }
+}
+
 export const CHAT_SECRET_METHODS = [
   defineMethod({
     name: 'chatSecrets.support',
@@ -43,7 +51,7 @@ export const CHAT_SECRET_METHODS = [
     ...notShared('workspace'),
     params: ChatSecretStoreParams,
     handler: async (params, ctx) => {
-      assertPerson(ctx)
+      assertDesktop(ctx)
       return (await service(ctx)).store(params)
     }
   }),
@@ -61,7 +69,7 @@ export const CHAT_SECRET_METHODS = [
     ...notShared('workspace'),
     params: ChatSecretDeleteParams,
     handler: async (params, ctx) => {
-      assertPerson(ctx)
+      assertDesktop(ctx)
       return { deleted: await (await service(ctx)).delete(params.sessionId, params.name) }
     }
   }),
@@ -79,7 +87,7 @@ export const CHAT_SECRET_METHODS = [
     ...notShared('workspace'),
     params: ChatSecretDecideParams,
     handler: async (params, ctx) => {
-      assertPerson(ctx)
+      assertDesktop(ctx)
       const decided = (await service(ctx)).decide(params.sessionId, params.requestId, params.allow)
       return { decided }
     }
@@ -95,6 +103,7 @@ export const CHAT_SECRET_METHODS = [
       }
       return (await service(ctx)).resolve({
         ...params,
+        ...(ctx.localSocketFd ? { callerSocket: ctx.localSocketFd } : {}),
         ...(ctx.signal ? { signal: ctx.signal } : {})
       })
     }

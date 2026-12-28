@@ -4,6 +4,8 @@ import type { AgentSessionRecord } from '../../shared/agent-session/lifecycle/ag
 import { isOrcaSessionId } from '../../shared/agent-session/identity/orca-session-address'
 import { getSecretStore } from '../../shared/secure-storage/secret-store'
 import { createCanonicalOrcaSessionResolver } from '../runtime/orchestration/addressing/session-lineage/canonical-orca-session-id'
+import { ChatSecretCancellations } from './chat-secret-cancellations'
+import type { ChatSecretCallerProof } from './chat-secret-caller-proof'
 import { getChatSecretService, setChatSecretService } from './chat-secret-registry'
 import { ChatSecretService } from './chat-secret-service'
 import { ChatSecretVault } from './chat-secret-vault'
@@ -24,7 +26,8 @@ export function chatSecretVaultPath(stateDirectory: string): string {
 /** Purges before returning, so no agent reconnects to a key that should be gone. */
 export async function installChatSecrets(
   stateDirectory: string,
-  records: ChatRecords
+  records: ChatRecords,
+  overrides: { platform?: NodeJS.Platform; callerProof?: ChatSecretCallerProof } = {}
 ): Promise<void> {
   getChatSecretService()?.stop()
   const rootOf = (): ((sessionId: string) => string) => {
@@ -36,7 +39,20 @@ export async function installChatSecrets(
     return (sessionId) => (isOrcaSessionId(sessionId) ? resolve(sessionId) : sessionId)
   }
   const service = new ChatSecretService({
+    ...overrides,
     vault: new ChatSecretVault(chatSecretVaultPath(stateDirectory), getSecretStore),
+    cancellations: new ChatSecretCancellations(
+      join(stateDirectory, 'chat-secrets', 'cancelled.json')
+    ),
+    agentProcesses: (chatId) => {
+      const root = rootOf()
+      return records.listRecords().flatMap((record) => {
+        const { ownerProcess, claimStatus } = record.lease
+        return ownerProcess && claimStatus !== 'released' && root(record.sessionId) === chatId
+          ? [ownerProcess]
+          : []
+      })
+    },
     chatOf: (sessionId) => {
       const record = records.getRecord(sessionId)
       return record

@@ -1,4 +1,4 @@
-/** Who may store and use a chat's keys on this host, and when they go. */
+/** Who may store and use a chat's keys on this host. */
 import {
   CHAT_SECRET_APPROVAL_WAIT_MS,
   chatSecretAgentGuidance,
@@ -8,66 +8,43 @@ import {
   type ChatSecretStoreResult,
   type ChatSecretSummary
 } from '../../shared/chat-secrets/chat-secret'
-import { ChatSecretApprovals } from './chat-secret-approvals'
 import {
-  chatSecretFailure,
-  logWarning,
-  sealingSupport,
-  storageFailure,
-  unsupportedFailure
-} from './chat-secret-failures'
-import { createMemoryChatSecretGrants, type ChatSecretGrants } from './chat-secret-grants'
-import {
-  isChatSecretExpired,
-  type ChatSecretEntry,
-  type ChatSecretVault
-} from './chat-secret-vault'
+  darwinCallerProof,
+  isFromAgentProcess,
+  type CallerSocket,
+  type ChatSecretCallerProof
+} from './chat-secret-caller-proof'
+import { chatSecretFailure, sealingSupport, storageFailure } from './chat-secret-failures'
+import { isChatSecretExpired, type ChatSecretEntry } from './chat-secret-vault'
 import { invalidSecretsCode, secretConflict } from './chat-secret-input'
-import { ChatSecretPurgeTimer } from './chat-secret-purge-timer'
+import { ChatSecretLifecycle, type ChatSecretServiceDeps } from './chat-secret-lifecycle'
 
-/** `chatId` is the /clear lineage's first session, so a cleared chat keeps its keys. */
-export type ChatSecretChat = {
-  chatId: string
-  agent: string
-  executionHostId: string
-  wslDistro: string | null
-}
+export type { ChatSecretChat, ChatSecretServiceDeps } from './chat-secret-lifecycle'
 
-export type ChatSecretServiceDeps = {
-  vault: ChatSecretVault
-  /** Null for a session this host has no record of, a deleted chat's included. */
-  chatOf: (sessionId: string) => ChatSecretChat | null
-  /** Null when the chat list can't be trusted, so nothing is judged an orphan. */
-  liveChats: () => { chatIds: ReadonlySet<string>; sessionIds: ReadonlySet<string> } | null
-  grants?: ChatSecretGrants
-  platform?: NodeJS.Platform
-  now?: () => number
-  approvalWaitMs?: number
-  warn?: (message: string, error: unknown) => void
-}
+export class ChatSecretService extends ChatSecretLifecycle {
+  private readonly callerProof: ChatSecretCallerProof
 
-const PURGE_RETRY_MS = 60_000
-
-export class ChatSecretService {
-  private readonly approvals = new ChatSecretApprovals()
-  private readonly grants: ChatSecretGrants
-  private readonly now: () => number
-  private readonly timer = new ChatSecretPurgeTimer(() => void this.sweep())
-  /** Values a cancelled message left behind: unusable now, removed as soon as the file takes it. */
-  private readonly doomed = new Set<string>()
-
-  constructor(private readonly deps: ChatSecretServiceDeps) {
-    this.grants = deps.grants ?? createMemoryChatSecretGrants()
-    this.now = deps.now ?? Date.now
+  constructor(deps: ChatSecretServiceDeps) {
+    super(deps)
+    this.callerProof = deps.callerProof ?? darwinCallerProof
   }
 
   /** Whether this chat may store keys, and how well this host can keep them. */
-  support(sessionId: string): { ok: true; weakerProtection: boolean } | ChatSecretFailure {
+  async support(
+    sessionId: string
+  ): Promise<{ ok: true; weakerProtection: boolean } | ChatSecretFailure> {
     const chat = this.deps.chatOf(sessionId)
     if (!chat) {
       return chatSecretFailure('access_denied')
     }
-    return this.unsupported(chat) ?? sealingSupport(this.deps.vault)
+    const unsupported = this.unsupported(chat)
+    if (unsupported) {
+      return unsupported
+    }
+    // A key no command could ever be handed must not be taken.
+    return (await this.callerProof.available())
+      ? sealingSupport(this.deps.vault)
+      : chatSecretFailure('unsupported_platform')
   }
 
   /** All or nothing: the caller sends its message only after `ok`. */
@@ -78,7 +55,7 @@ export class ChatSecretService {
     replace?: boolean
   }): Promise<ChatSecretStoreResult> {
     const chat = this.deps.chatOf(input.sessionId)
-    const support = this.support(input.sessionId)
+    const support = await this.support(input.sessionId)
     if (!chat || !support.ok) {
       return support.ok ? chatSecretFailure('access_denied') : support
     }
@@ -98,7 +75,12 @@ export class ChatSecretService {
           ...(conflict.names && { names: conflict.names })
         }
       }
-      const added = await this.deps.vault.put(chat.chatId, input.secrets, input.messageId)
+      const admit = (): boolean =>
+        !this.deleting.has(chat.chatId) && this.deps.chatOf(input.sessionId) !== null
+      if (!admit()) {
+        return chatSecretFailure('access_denied')
+      }
+      const added = await this.deps.vault.put(chat.chatId, input.secrets, input.messageId, admit)
       await this.forgetGone()
       await this.armExpiry()
       return {
@@ -129,29 +111,11 @@ export class ChatSecretService {
       : false
   }
 
-  /** A queued message the user cancelled takes its keys with it. */
-  async cancelMessage(sessionId: string, messageId: string): Promise<void> {
-    const chat = this.deps.chatOf(sessionId)
-    if (!chat) {
-      return
-    }
-    try {
-      for (const entry of await this.deps.vault.entries(chat.chatId)) {
-        if (entry.messageId === messageId) {
-          this.doomed.add(entry.id)
-        }
-      }
-      await this.remove((entry) => this.doomed.has(entry.id))
-    } catch (error) {
-      this.warn('could not remove a cancelled message’s keys, retrying', error)
-      this.timer.set(PURGE_RETRY_MS)
-    }
-  }
-
   async resolve(input: {
     token: string
     names: readonly string[]
     command: string
+    callerSocket?: CallerSocket
     signal?: AbortSignal
   }): Promise<ChatSecretResolveResult> {
     try {
@@ -163,6 +127,10 @@ export class ChatSecretService {
       const unsupported = this.unsupported(chat)
       if (unsupported) {
         return unsupported
+      }
+      // Before anything is looked up or asked: the token alone proves nothing.
+      if (!(await this.isFromAgent(chat.chatId, input.callerSocket))) {
+        return chatSecretFailure('access_denied')
       }
       let found = await this.find(chat.chatId, input.names)
       if (!Array.isArray(found)) {
@@ -182,7 +150,10 @@ export class ChatSecretService {
           return chatSecretFailure(`approval_${decision}`)
         }
         // Time passed: the chat may be gone, or a value expired or replaced.
-        if (!this.deps.chatOf(sessionId!)) {
+        if (
+          !this.deps.chatOf(sessionId!) ||
+          !(await this.isFromAgent(chat.chatId, input.callerSocket))
+        ) {
           return chatSecretFailure('access_denied')
         }
         found = await this.find(chat.chatId, input.names)
@@ -197,7 +168,11 @@ export class ChatSecretService {
       for (const entry of found) {
         env[entry.name] = await this.deps.vault.open(entry)
       }
-      return { ok: true, env }
+      // Opening takes time: a value deleted or replaced meanwhile is not handed out.
+      const still = new Set((await this.held(chat.chatId)).map((entry) => entry.id))
+      return found.every((entry) => still.has(entry.id))
+        ? { ok: true, env }
+        : chatSecretFailure('secret_not_found')
     } catch (error) {
       return storageFailure(error)
     }
@@ -226,57 +201,24 @@ export class ChatSecretService {
     if (!chat || this.unsupported(chat)) {
       return null
     }
+    return this.deps.vault.issueToken(sessionId, (error) =>
+      this.warn('could not save a chat key token', error)
+    )
+  }
+
+  private async isFromAgent(chatId: string, socket: CallerSocket | undefined): Promise<boolean> {
+    const fd = socket?.() ?? null
+    if (fd === null) {
+      return false
+    }
     try {
-      return await this.deps.vault.issueToken(sessionId)
+      const chains = await this.callerProof.chains(fd)
+      // Still open on the same descriptor, so the chains are this request's and no later one's.
+      return socket?.() === fd && isFromAgentProcess(chains, this.deps.agentProcesses(chatId))
     } catch (error) {
-      this.warn('could not issue a chat key token', error)
-      return null
+      this.warn('could not tell which process asked for a key', error)
+      return false
     }
-  }
-
-  /** Before a chat's delete commits. Throws when the block could not be saved. */
-  async blockChat(chatId: string): Promise<void> {
-    if ((await this.deps.vault.allEntries()).some((entry) => entry.chatId === chatId)) {
-      await this.deps.vault.revoke([chatId])
-      await this.forgetGone()
-    }
-  }
-
-  /** The delete was refused: the chat keeps its keys. */
-  async unblockChat(chatId: string): Promise<void> {
-    try {
-      await this.deps.vault.restore([chatId])
-    } catch (error) {
-      this.warn('could not restore the keys of a chat that was not deleted', error)
-    }
-  }
-
-  /** Removes what has expired, was blocked, or belongs to a deleted chat; retries a failure. */
-  async sweep(): Promise<void> {
-    try {
-      if (this.doomed.size > 0) {
-        await this.deps.vault.remove((entry) => this.doomed.has(entry.id))
-        this.doomed.clear()
-      }
-      const live = this.deps.liveChats()
-      await this.deps.vault.purge({
-        chat: (chatId) => live?.chatIds.has(chatId) ?? true,
-        session: (sessionId) => live?.sessionIds.has(sessionId) ?? true
-      })
-      await this.forgetGone()
-      await this.armExpiry()
-    } catch (error) {
-      this.warn('could not remove stored keys, retrying', error)
-      this.timer.set(PURGE_RETRY_MS)
-    }
-  }
-
-  stop(): void {
-    this.timer.stop()
-  }
-
-  private async held(chatId: string): Promise<ChatSecretEntry[]> {
-    return (await this.deps.vault.entries(chatId)).filter((entry) => !this.doomed.has(entry.id))
   }
 
   private async find(
@@ -299,41 +241,7 @@ export class ChatSecretService {
     return found
   }
 
-  private async remove(matches: (entry: ChatSecretEntry) => boolean): Promise<boolean> {
-    const removed = await this.deps.vault.remove(matches)
-    await this.forgetGone()
-    return removed > 0
-  }
-
-  private async forgetGone(): Promise<void> {
-    const ids = new Set<string>()
-    for (const entry of await this.deps.vault.allEntries()) {
-      if ((await this.held(entry.chatId)).some((held) => held.id === entry.id)) {
-        ids.add(entry.id)
-      }
-    }
-    this.grants.retain(ids)
-    this.approvals.retain(ids)
-  }
-
   private summary(entry: ChatSecretEntry): ChatSecretSummary {
     return { name: entry.name, expiresAt: entry.expiresAt, allowed: this.grants.has(entry.id) }
-  }
-
-  private async armExpiry(): Promise<void> {
-    const entries = await this.deps.vault.allEntries()
-    this.timer.set(
-      entries.length === 0
-        ? null
-        : Math.max(0, Math.min(...entries.map((entry) => entry.expiresAt)) - this.now())
-    )
-  }
-
-  private unsupported(chat: ChatSecretChat): ChatSecretFailure | null {
-    return unsupportedFailure(chat, this.deps.platform ?? process.platform)
-  }
-
-  private warn(message: string, error: unknown): void {
-    ;(this.deps.warn ?? logWarning)(message, error)
   }
 }
