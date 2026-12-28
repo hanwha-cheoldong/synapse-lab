@@ -60,7 +60,7 @@ vi.mock('@/lib/bot-group-catalog-snapshot', () => ({
   readBotGroupsOnHost: readBotGroupsOnHostMock
 }))
 vi.mock('@/lib/bot-group-list', () => ({ refreshBotHostGroups: refreshBotHostGroupsMock }))
-vi.mock('../bots/bot-folder-storage', () => ({ saveFolders: saveFoldersMock }))
+vi.mock('../bots/folders/bot-folder-storage', () => ({ saveFolders: saveFoldersMock }))
 
 vi.mock('@/store', () => ({
   useAppStore: {
