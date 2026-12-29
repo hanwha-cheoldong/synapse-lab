@@ -4,9 +4,16 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
 import type { AgentSessionRecord } from '../../shared/agent-session/lifecycle/agent-session-record'
+import { agentSessionAccountHome } from '../../shared/agent-session/lifecycle/accounts/agent-session-account-home'
+import { agentSessionRecordFixture } from '../../shared/agent-session/lifecycle/records/agent-session-record.test-fixture'
 import { setSecretStore } from '../../shared/secure-storage/secret-store'
-import { INHERITED_ORCA_IDENTITY_ENV_KEYS } from '../ipc/pty/host-env/inherited-orca-identity-env'
+import { CLAUDE_STRUCTURED_AGENT } from '../claude/structured/claude-structured-agent-definition'
+import { INHERITED_ORCA_IDENTITY_ENV_KEYS } from '../pty/host-env/inherited-orca-identity-env'
 import { sharedToolProcessSessionEnv } from '../runtime/agent-session/environment/shared-tool-process-session-env'
+import {
+  composeStructuredLaunch,
+  type StructuredAgentLaunchSources
+} from '../runtime/agent-session/launch/structured-agent-launch-composition'
 import type { RpcContext } from '../runtime/rpc/core'
 import { STRUCTURED_AGENT_SESSION_QUEUED_METHODS } from '../runtime/rpc/methods/structured-sessions/conversation/structured-agent-session-queued-methods'
 import { getChatSecretService, setChatSecretService } from './chat-secret-registry'
@@ -18,7 +25,9 @@ vi.mock(
   '../runtime/rpc/methods/structured-sessions/creation/structured-agent-session-gate',
   () => ({
     requireStructuredSessionHost: () => ({
-      queuedMessageDelete: async () => ({ ok: true, value: { deleted: true } })
+      queued: {
+        queuedMessageDelete: async () => ({ ok: true, value: { deleted: true } })
+      }
     }),
     requireStructuredCleanupHost: () => null,
     structuredCallerFor: () => ({}),
@@ -108,4 +117,46 @@ it('keeps a key usable by the chatâ€™s agent after /clear, and by no other chatâ
   expect(await pending).toEqual({ ok: true, env: { API_KEY: 'sk-fake' } })
   callerPid = 200
   expect(await use()).toMatchObject({ ok: false, code: 'access_denied' })
+})
+
+it('gives a starting chat its key token, and a read-only one none', async () => {
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: a launch asks only for the token.
+  setChatSecretService({
+    tokenFor: async () => 'chat-token',
+    stop: () => {}
+  } as unknown as ChatSecretService)
+  const record = {
+    ...agentSessionRecordFixture(),
+    provider: 'claude' as const,
+    providerHandleChain: [],
+    accountHome: agentSessionAccountHome(CLAUDE_STRUCTURED_AGENT, '/homes/claude')
+  }
+  const identity = {
+    sessionId: record.sessionId,
+    workspaceId: record.location.workspaceId,
+    hostId: record.location.executionHostId,
+    agent: 'claude' as const,
+    providerHandle: null
+  }
+  const tokenAtLaunch = async (overrides: Partial<StructuredAgentLaunchSources>) => {
+    const sources: StructuredAgentLaunchSources = {
+      store: {
+        selectWritableRecord: () => ({ kind: 'writable', record }),
+        requireWritableRecord: () => record,
+        pinLaunchDirectory: async () => record
+      },
+      resolveWorkspacePath: async () => '/workspace',
+      resolveBaseEnvironment: async () => ({ PATH: '/usr/bin' }),
+      resolveAgentEnvironment: async () => ({ PATH: '/usr/bin' }),
+      ...overrides
+    }
+    const launch = await composeStructuredLaunch(CLAUDE_STRUCTURED_AGENT, sources, async () => ({
+      launch: {},
+      env: { PATH: '/usr/bin' },
+      inheritedEnvToDelete: []
+    }))({ identity, spawnToken: 'spawn' })
+    return launch.env.ORCA_CHAT_SECRET_TOKEN
+  }
+  expect(await tokenAtLaunch({})).toBe('chat-token')
+  expect(await tokenAtLaunch({ readOnlySession: () => 'reply-only' })).toBeUndefined()
 })
