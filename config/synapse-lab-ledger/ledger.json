@@ -1329,7 +1329,7 @@
       "id": "C14",
       "area": "C",
       "title": "UI/UX 디자인 봇 및 공통 디자인 계약과 검수",
-      "issues": [317, 371],
+      "issues": [317, 371, 416],
       "prs": [],
       "files": [
         "src/main/bots/bot-template-skills/sample-design.ts",
@@ -1340,8 +1340,8 @@
         "src/shared/bots/bot-template-catalog/electron-coding.ts",
         "src/shared/bots/bot-template-catalog/server-coding.ts",
         "src/main/bots/bot-template-skill-text.ts",
-        "src/main/bots/bot-template-skills/design-harness.ts",
-        "src/shared/bots/design-harness-rules.ts",
+        "src/main/bots/bot-template-skills/design-workflow.ts",
+        "src/shared/bots/design-workflow-rules.ts",
         "src/main/bots/bot-template-soul-extras.ts",
         "src/renderer/src/i18n/locales/en.json",
         "src/renderer/src/i18n/locales/ko.json",
@@ -1364,47 +1364,47 @@
         {
           "type": "contains",
           "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
-          "text": "skills: ['design-harness', 'sample-design', 'web-design-craft', 'generate-icons', 'korea-si']"
+          "text": "skills: ['design-workflow', 'sample-design', 'web-design-craft', 'generate-icons', 'korea-si']"
         },
         {
           "type": "contains",
           "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
-          "text": "'work-breakdown',\n    'design-harness'"
+          "text": "'work-breakdown',\n    'design-workflow'"
         },
         {
           "type": "contains",
           "file": "src/shared/bots/bot-template-catalog/mobile-coding.ts",
-          "text": "'design-harness',\n      'android-planner'"
+          "text": "'design-workflow',\n      'android-planner'"
         },
         {
           "type": "contains",
           "file": "src/shared/bots/bot-template-catalog/mobile-coding.ts",
-          "text": "'design-harness',\n      'ios-planner'"
+          "text": "'design-workflow',\n      'ios-planner'"
         },
         {
           "type": "contains",
           "file": "src/shared/bots/bot-template-catalog/mobile-coding.ts",
-          "text": "'design-harness',\n      'mobile-web-planner'"
+          "text": "'design-workflow',\n      'mobile-web-planner'"
         },
         {
           "type": "contains",
           "file": "src/shared/bots/bot-template-catalog/electron-coding.ts",
-          "text": "'design-harness',\n      'electron-planner'"
+          "text": "'design-workflow',\n      'electron-planner'"
         },
         {
           "type": "contains",
           "file": "src/shared/bots/bot-template-catalog/server-coding.ts",
-          "text": "'design-harness',\n      'server-planner'"
+          "text": "'design-workflow',\n      'server-planner'"
         },
         {
           "type": "contains",
           "file": "src/main/bots/bot-template-skill-text.ts",
-          "text": "'design-harness': designHarness"
+          "text": "'design-workflow': designWorkflow"
         },
         {
           "type": "contains",
-          "file": "src/main/bots/bot-template-skills/design-harness.ts",
-          "text": "name: design-harness"
+          "file": "src/main/bots/bot-template-skills/design-workflow.ts",
+          "text": "name: design-workflow"
         },
         {
           "type": "contains",
@@ -1428,18 +1428,18 @@
         },
         {
           "type": "contains",
-          "file": "src/shared/bots/design-harness-rules.ts",
-          "text": "skills/design-harness/SKILL.md"
+          "file": "src/shared/bots/design-workflow-rules.ts",
+          "text": "skills/design-workflow/SKILL.md"
         },
         {
           "type": "contains",
           "file": "src/main/bots/bot-template-soul-extras.ts",
-          "text": "skills.includes('design-harness')"
+          "text": "skills.includes('design-workflow')"
         },
         {
           "type": "contains",
           "file": "src/main/bots/bot-template-soul-extras.ts",
-          "text": "...(extras?.how ?? []), DESIGN_HARNESS_RULE"
+          "text": "...(extras?.how ?? []), DESIGN_WORKFLOW_RULE"
         },
         {
           "type": "json-value",

@@ -2,7 +2,7 @@ import {
   SYNAPSE_LAB_DEV_DO_RULES,
   SYNAPSE_LAB_DEV_DONT_RULES
 } from '../../shared/bots/electron-dev-soul-rules'
-import { DESIGN_BOUNDARY, DESIGN_HARNESS_RULE } from '../../shared/bots/design-harness-rules'
+import { DESIGN_BOUNDARY, DESIGN_WORKFLOW_RULE } from '../../shared/bots/design-workflow-rules'
 import {
   DESIGN_REFERENCE_RULE,
   GENERATE_ICONS_RULE,
@@ -44,10 +44,10 @@ export function templateProposalSoul(
   }
   const resolvedTemplateId = resolveBotTemplateId(templateId)
   const extras = resolvedTemplateId ? TEMPLATE_SOUL_EXTRAS[resolvedTemplateId] : undefined
-  if (botTemplate(resolvedTemplateId)?.skills.includes('design-harness')) {
+  if (botTemplate(resolvedTemplateId)?.skills.includes('design-workflow')) {
     return proposalSoul(name, seed, {
       ...extras,
-      how: [...(extras?.how ?? []), DESIGN_HARNESS_RULE]
+      how: [...(extras?.how ?? []), DESIGN_WORKFLOW_RULE]
     })
   }
   return proposalSoul(name, seed, extras)
