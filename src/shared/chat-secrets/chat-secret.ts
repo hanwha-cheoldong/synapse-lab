@@ -75,6 +75,7 @@ export type ChatSecretErrorCode =
   | 'unsupported_platform'
   | 'unsupported_ssh'
   | 'unsupported_wsl'
+  | 'unsupported_remote'
   | 'secure_storage_unavailable'
   | 'storage_failed'
   | 'invalid_name'

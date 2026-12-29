@@ -24,7 +24,7 @@ export const NativeChatComposer = forwardRef<NativeChatComposerHandle, NativeCha
         sessionId === undefined
           ? null
           : unopened
-            ? { unopenedAgent: agent }
+            ? { unopenedAgent: agent, environmentId }
             : { sessionId, environmentId },
       [sessionId, environmentId, unopened, agent]
     )

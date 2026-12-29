@@ -32,8 +32,12 @@ function assertPerson(ctx: RpcContext): void {
 }
 
 /** Changing or allowing keys takes the app's own window: a pairing can be made from a shell. */
+function isDesktop(ctx: RpcContext): boolean {
+  return ctx.caller?.kind === 'desktop' && ctx.plugin === undefined
+}
+
 function assertDesktop(ctx: RpcContext): void {
-  if (ctx.caller?.kind !== 'desktop' || ctx.plugin !== undefined) {
+  if (!isDesktop(ctx)) {
     throw new Error('forbidden')
   }
 }
@@ -45,7 +49,10 @@ export const CHAT_SECRET_METHODS = [
     params: ChatSecretSessionParams,
     handler: async (params, ctx) => {
       assertPerson(ctx)
-      return (await service(ctx)).support(params.sessionId)
+      // Never offer what `store` would refuse.
+      return isDesktop(ctx)
+        ? (await service(ctx)).support(params.sessionId)
+        : chatSecretFailure('unsupported_remote')
     }
   }),
   defineMethod({

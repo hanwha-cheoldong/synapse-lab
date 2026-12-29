@@ -84,3 +84,13 @@ it('stores once when send is pressed again while the first is storing', async ()
   expect(again).toEqual({ notice: expect.any(String) })
   expect(rpc).toHaveBeenCalledTimes(1)
 })
+
+it('never sends a value to a remote server', async () => {
+  const sent = await storeSentKeptKeys(keptMessage(), {
+    sessionId: 'chat',
+    runtimeEnvironmentId: 'server'
+  })
+
+  expect(sent).toEqual({ notice: expect.any(String) })
+  expect(rpc).not.toHaveBeenCalled()
+})

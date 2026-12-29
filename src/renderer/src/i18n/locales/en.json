@@ -25883,14 +25883,12 @@
         "unsupportedPlatform": "Keeping keys safely isn’t supported on Windows or Linux yet.",
         "unsupportedSsh": "Keeping keys safely isn’t supported in SSH chats.",
         "unsupportedWsl": "Keeping keys safely isn’t supported in WSL chats.",
-        "unsupportedServer": "Update the server to keep keys safely in this chat.",
         "noSecureStorage": "Keys can’t be kept safely on this computer.",
         "invalidName": "Use capital letters, numbers and _ (start with a letter). System names such as PATH can’t be used.",
         "nameTaken": "A key with this name is already kept. Rename it or replace the old value.",
         "tooMany": "This chat already keeps as many keys as it can. Delete one first.",
         "storeFailed": "The key couldn’t be saved, so the message wasn’t sent. Try again.",
         "keepHint": "A kept key is saved when you send and removed after 24 hours. If the AI prints it, it can remain in the chat.",
-        "weakerProtection": "Kept keys have weaker protection on this server.",
         "keep": "Keep safely",
         "keptAs": "Keep safely as",
         "willReplace": "Will replace the old value",
@@ -25900,10 +25898,9 @@
         "exposureWarning": "While a key is in use, other apps or AIs on this computer may be able to read it.",
         "commandsReported": "Commands as the AI reported them; what actually runs may differ:",
         "moreCommands": "Other commands not shown: {{total}}",
-        "exposureWarningServer": "While a key is in use, other apps or AIs on this server may be able to read it.",
-        "noSecureStorageServer": "Keys can’t be kept safely on this server.",
         "afterChatOpens": "You can keep keys safely after the chat opens.",
-        "notSent": "{{reason}} The message wasn’t sent."
+        "notSent": "{{reason}} The message wasn’t sent.",
+        "unsupportedRemote": "Keeping keys safely isn’t supported in remote server chats."
       }
     },
     "tab": {

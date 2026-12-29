@@ -26891,14 +26891,12 @@
         "unsupportedPlatform": "Guardar chaves com segurança ainda não é compatível com Windows nem Linux.",
         "unsupportedSsh": "Guardar chaves com segurança não é compatível com chats SSH.",
         "unsupportedWsl": "Guardar chaves com segurança não é compatível com chats WSL.",
-        "unsupportedServer": "Atualize o servidor para guardar chaves com segurança neste chat.",
         "noSecureStorage": "Não é possível guardar chaves com segurança neste computador.",
         "invalidName": "Use maiúsculas, números e _ (comece com uma letra). Nomes de sistema como PATH não podem ser usados.",
         "nameTaken": "Já existe uma chave guardada com este nome. Renomeie ou substitua o valor antigo.",
         "tooMany": "Este chat já guarda o máximo de chaves. Exclua uma primeiro.",
         "storeFailed": "Não foi possível salvar a chave, então a mensagem não foi enviada. Tente novamente.",
         "keepHint": "A chave é salva ao enviar e removida após 24 horas. Se a IA a exibir, ela pode ficar no chat.",
-        "weakerProtection": "Neste servidor, as chaves guardadas têm proteção mais fraca.",
         "keep": "Guardar com segurança",
         "keptAs": "Guardar com segurança como",
         "willReplace": "O valor antigo será substituído",
@@ -26908,10 +26906,9 @@
         "exposureWarning": "Enquanto uma chave está em uso, outros apps ou IAs neste computador podem conseguir lê-la.",
         "commandsReported": "Comandos conforme informados pela IA; o que de fato é executado pode ser diferente:",
         "moreCommands": "Outros comandos não exibidos: {{total}}",
-        "exposureWarningServer": "Enquanto uma chave está em uso, outros apps ou IAs neste servidor podem conseguir lê-la.",
-        "noSecureStorageServer": "Não é possível guardar chaves com segurança neste servidor.",
         "afterChatOpens": "Você poderá guardar chaves com segurança depois que o chat abrir.",
-        "notSent": "{{reason}} A mensagem não foi enviada."
+        "notSent": "{{reason}} A mensagem não foi enviada.",
+        "unsupportedRemote": "Guardar chaves com segurança não é compatível com chats em servidores remotos."
       }
     },
     "tab": {

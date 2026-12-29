@@ -1,20 +1,15 @@
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
-import { runtimeEnvironmentSupportsCapability } from '@/runtime/rpc/compatibility/runtime-capability-proof'
 import type {
   ChatSecretFailure,
   ChatSecretStoreResult,
   ChatSecretSummary
 } from '../../../../../shared/chat-secrets/chat-secret'
-import { CHAT_SECRETS_RUNTIME_CAPABILITY } from '../../../../../shared/chat-secrets/chat-secret-capability'
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 
 /** The chat and the computer that runs its agent, which is where its keys are kept. */
 export type ChatSecretScope = { sessionId: string; environmentId: string | null }
 
-export type ChatSecretSupport =
-  | { ok: true; weakerProtection: boolean }
-  | ChatSecretFailure
-  | { ok: false; code: 'server' }
+export type ChatSecretSupport = { ok: true; weakerProtection: boolean } | ChatSecretFailure
 
 export function chatSecretTarget(scope: ChatSecretScope): RuntimeClientTarget {
   return scope.environmentId === null
@@ -23,14 +18,9 @@ export function chatSecretTarget(scope: ChatSecretScope): RuntimeClientTarget {
 }
 
 export async function readChatSecretSupport(scope: ChatSecretScope): Promise<ChatSecretSupport> {
-  if (
-    scope.environmentId !== null &&
-    !(await runtimeEnvironmentSupportsCapability(
-      scope.environmentId,
-      CHAT_SECRETS_RUNTIME_CAPABILITY
-    ))
-  ) {
-    return { ok: false, code: 'server' }
+  // Keys are kept for chats on this computer only, so a remote server is never asked.
+  if (scope.environmentId !== null) {
+    return { ok: false, code: 'unsupported_remote', message: '' }
   }
   return callRuntimeRpc<ChatSecretSupport>(chatSecretTarget(scope), 'chatSecrets.support', {
     sessionId: scope.sessionId

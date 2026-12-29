@@ -15,7 +15,7 @@ export async function storeKeptPastedKeys(
   messageId: string
 ): Promise<{ ok: true } | { ok: false; notice: string }> {
   const refused = (code: Parameters<typeof chatSecretNotice>[0]) => {
-    const reason = chatSecretNotice(code, scope.environmentId !== null)
+    const reason = chatSecretNotice(code)
     // This reason also shows before sending, so only here does it say what became of the message.
     const notice =
       code === 'secure_storage_unavailable'
@@ -26,6 +26,10 @@ export async function storeKeptPastedKeys(
           )
         : reason
     return { ok: false, notice } as const
+  }
+  // A value chosen in a local chat must not leave this computer through a remote one.
+  if (scope.environmentId !== null) {
+    return refused('unsupported_remote')
   }
   if (!keys.secrets.every((secret) => isValidChatSecretName(secret.name))) {
     return refused('invalid_name')

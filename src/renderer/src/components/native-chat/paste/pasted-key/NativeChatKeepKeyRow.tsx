@@ -20,19 +20,21 @@ export function useKeepPastedKey(): Keeping | null {
   const scope = shown && 'sessionId' in shown ? shown : null
   const support = useChatSecretSupport(scope)
   const { secrets } = useStoredChatSecrets(support?.ok ? scope : null)
-  const onServer = scope !== null && scope.environmentId !== null
   if (shown && 'unopenedAgent' in shown) {
+    const agentKeeps = shown.unopenedAgent === 'claude' || shown.unopenedAgent === 'antigravity'
+    const never =
+      shown.environmentId !== null ? 'unsupported_remote' : agentKeeps ? null : 'unsupported_agent'
     return {
       offered: false,
       held: new Set(),
       notice: (
         <p className="text-muted-foreground">
-          {shown.unopenedAgent === 'claude' || shown.unopenedAgent === 'antigravity'
-            ? t(
+          {never
+            ? chatSecretNotice(never)
+            : t(
                 'components.native-chat.chatSecrets.afterChatOpens',
                 'You can keep keys safely after the chat opens.'
-              )
-            : chatSecretNotice('unsupported_agent')}
+              )}
         </p>
       )
     }
@@ -44,7 +46,7 @@ export function useKeepPastedKey(): Keeping | null {
     return {
       offered: false,
       held: new Set(),
-      notice: <p className="text-muted-foreground">{chatSecretNotice(support.code, onServer)}</p>
+      notice: <p className="text-muted-foreground">{chatSecretNotice(support.code)}</p>
     }
   }
   return {
@@ -53,15 +55,10 @@ export function useKeepPastedKey(): Keeping | null {
     notice: (
       <div className="text-muted-foreground">
         <p className="text-foreground">
-          {onServer
-            ? t(
-                'components.native-chat.chatSecrets.exposureWarningServer',
-                'While a key is in use, other apps or AIs on this server may be able to read it.'
-              )
-            : t(
-                'components.native-chat.chatSecrets.exposureWarning',
-                'While a key is in use, other apps or AIs on this computer may be able to read it.'
-              )}
+          {t(
+            'components.native-chat.chatSecrets.exposureWarning',
+            'While a key is in use, other apps or AIs on this computer may be able to read it.'
+          )}
         </p>
         <p>
           {t(
@@ -69,14 +66,6 @@ export function useKeepPastedKey(): Keeping | null {
             'A kept key is saved when you send and removed after 24 hours. If the AI prints it, it can remain in the chat.'
           )}
         </p>
-        {support.weakerProtection ? (
-          <p>
-            {t(
-              'components.native-chat.chatSecrets.weakerProtection',
-              'Kept keys have weaker protection on this server.'
-            )}
-          </p>
-        ) : null}
       </div>
     )
   }

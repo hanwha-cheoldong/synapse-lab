@@ -24724,14 +24724,12 @@
         "unsupportedPlatform": "Windows와 Linux에서는 아직 안전하게 보관을 지원하지 않습니다.",
         "unsupportedSsh": "SSH 채팅에서는 안전하게 보관을 지원하지 않습니다.",
         "unsupportedWsl": "WSL 채팅에서는 안전하게 보관을 지원하지 않습니다.",
-        "unsupportedServer": "이 채팅에서 키를 안전하게 보관하려면 서버를 업데이트하세요.",
         "noSecureStorage": "이 컴퓨터에서는 키를 안전하게 보관할 수 없습니다.",
         "invalidName": "영문 대문자, 숫자, _만 쓰세요(영문자로 시작). PATH 같은 시스템 이름은 쓸 수 없습니다.",
         "nameTaken": "같은 이름의 키가 이미 있습니다. 이름을 바꾸거나 기존 값을 교체하세요.",
         "tooMany": "이 채팅에 보관할 수 있는 키가 가득 찼습니다. 하나를 먼저 삭제하세요.",
         "storeFailed": "키를 저장하지 못해 메시지를 보내지 않았습니다. 다시 시도해 주세요.",
         "keepHint": "보관한 키는 보낼 때 저장되고 24시간 뒤 지워집니다. AI가 값을 출력하면 대화에 남을 수 있습니다.",
-        "weakerProtection": "이 서버에서는 보관한 키의 보호가 더 약합니다.",
         "keep": "안전하게 보관",
         "keptAs": "보관할 이름",
         "willReplace": "기존 값을 교체합니다",
@@ -24741,10 +24739,9 @@
         "exposureWarning": "키를 쓰는 동안 이 컴퓨터의 다른 프로그램이나 AI가 키를 읽을 수 있습니다.",
         "commandsReported": "AI가 알려 준 명령이며, 실제 실행 내용과 다를 수 있습니다:",
         "moreCommands": "표시하지 않은 다른 명령: {{total}}개",
-        "exposureWarningServer": "키를 쓰는 동안 이 서버의 다른 프로그램이나 AI가 키를 읽을 수 있습니다.",
-        "noSecureStorageServer": "이 서버에서는 키를 안전하게 보관할 수 없습니다.",
         "afterChatOpens": "안전하게 보관은 채팅이 열린 뒤에 쓸 수 있습니다.",
-        "notSent": "{{reason}} 메시지를 보내지 않았습니다."
+        "notSent": "{{reason}} 메시지를 보내지 않았습니다.",
+        "unsupportedRemote": "원격 서버 채팅에서는 안전하게 보관을 지원하지 않습니다."
       }
     },
     "tab": {

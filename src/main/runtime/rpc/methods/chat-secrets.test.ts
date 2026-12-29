@@ -63,3 +63,21 @@ it('takes a stored, deleted or allowed key only from this computer’s app windo
   }
   expect([store, remove, decide].flatMap((spy) => spy.mock.calls)).toEqual([])
 })
+
+it('offers keeping only to the caller that may store', async () => {
+  const support = vi.fn(async () => ({ ok: true, weakerProtection: false }))
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: support reaches no other member.
+  setChatSecretService({ support } as unknown as ChatSecretService)
+
+  await expect(
+    call(
+      'chatSecrets.support',
+      { caller: { kind: 'paired-device', deviceId: 'd' } },
+      { sessionId: 's' }
+    )
+  ).resolves.toMatchObject({ ok: false, code: 'unsupported_remote' })
+  expect(support).not.toHaveBeenCalled()
+  await expect(
+    call('chatSecrets.support', { caller: { kind: 'desktop' } }, { sessionId: 's' })
+  ).resolves.toMatchObject({ ok: true })
+})

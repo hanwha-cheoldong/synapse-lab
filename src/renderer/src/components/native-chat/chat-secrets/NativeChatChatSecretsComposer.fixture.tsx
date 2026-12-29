@@ -3,11 +3,6 @@ import { ConfirmationDialogProvider } from '@/components/dismiss/confirmation/co
 import { useState } from 'react'
 import { useAppStore } from '@/store'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
-import { CHAT_SECRETS_RUNTIME_CAPABILITY } from '../../../../../shared/chat-secrets/chat-secret-capability'
-import {
-  MIN_COMPATIBLE_RUNTIME_CLIENT_VERSION,
-  RUNTIME_PROTOCOL_VERSION
-} from '../../../../../shared/remote-runtime/protocol/protocol-version'
 import { nativeChatAppearanceStyle } from '../appearance/native-chat-appearance-style'
 import { NativeChatComposer } from '../composer/NativeChatComposer'
 import type { NativeChatStructuredComposerTransport } from '../composer/submit/native-chat-structured-composer-transport'
@@ -23,7 +18,7 @@ const SCOPE = 'chat-secret-composer-fixture'
 
 type Given = { support?: object; store?: object; environmentId?: string; kept?: boolean }
 
-function setup(language: 'en' | 'ko', { support, store, environmentId, kept }: Given) {
+function setup(language: 'en' | 'ko', { support, store, kept }: Given) {
   return (): void => {
     localStorage.setItem('synapseLab.chatSecretsPreview', '1')
     useAppStore.setState((state) => ({
@@ -34,21 +29,13 @@ function setup(language: 'en' | 'ko', { support, store, environmentId, kept }: G
       ok: true as const,
       result:
         method === 'chatSecrets.support'
-          ? (support ?? { ok: true, weakerProtection: environmentId !== undefined })
+          ? (support ?? { ok: true, weakerProtection: false })
           : method === 'chatSecrets.store'
             ? store
-            : method === 'status.get'
-              ? {
-                  runtimeId: 'fixture',
-                  runtimeProtocolVersion: RUNTIME_PROTOCOL_VERSION,
-                  minCompatibleRuntimeClientVersion: MIN_COMPATIBLE_RUNTIME_CLIENT_VERSION,
-                  capabilities: [CHAT_SECRETS_RUNTIME_CAPABILITY]
-                }
-              : { secrets: [] },
+            : { secrets: [] },
       _meta: { runtimeId: 'fixture' }
     })
     window.api.runtime.call = async ({ method }) => answer(method)
-    window.api.runtimeEnvironments.call = async ({ method }) => answer(method)
     updateNativeChatComposerDraft(SCOPE, { text: draft, images: [] }, 'immediate')
     const [{ id }] = pendingPastedKeys(draft)
     keepPastedKey(id, kept ? { name: 'OPENAI_API_KEY', replace: false } : null)
@@ -173,7 +160,7 @@ const unsupported = (code: string): Given => ({ support: { ok: false, code, mess
 const noStorage = unsupported('secure_storage_unavailable')
 const ssh = unsupported('unsupported_ssh')
 const wsl = unsupported('unsupported_wsl')
-const server: Given = { environmentId: 'fixture-server', kept: true }
+const server: Given = { environmentId: 'fixture-server' }
 
 export const newChatOfferedEn = chat('en', {})
 export const newChatOfferedKo = chat('ko', {})

@@ -25372,14 +25372,12 @@
         "unsupportedPlatform": "La conservation sécurisée n’est pas encore prise en charge sous Windows ni Linux.",
         "unsupportedSsh": "La conservation sécurisée n’est pas prise en charge dans les chats SSH.",
         "unsupportedWsl": "La conservation sécurisée n’est pas prise en charge dans les chats WSL.",
-        "unsupportedServer": "Mettez le serveur à jour pour conserver des clés en sécurité dans ce chat.",
         "noSecureStorage": "Les clés ne peuvent pas être conservées en sécurité sur cet ordinateur.",
         "invalidName": "Utilisez des majuscules, des chiffres et _ (commencez par une lettre). Les noms système comme PATH sont interdits.",
         "nameTaken": "Une clé de ce nom est déjà conservée. Renommez-la ou remplacez l’ancienne valeur.",
         "tooMany": "Ce chat conserve déjà le nombre maximal de clés. Supprimez-en une d’abord.",
         "storeFailed": "La clé n’a pas pu être enregistrée, le message n’a donc pas été envoyé. Réessayez.",
         "keepHint": "Une clé conservée est enregistrée à l’envoi et supprimée après 24 heures. Si l’IA l’affiche, elle peut rester dans le chat.",
-        "weakerProtection": "Sur ce serveur, les clés conservées sont moins bien protégées.",
         "keep": "Conserver en sécurité",
         "keptAs": "Conserver en sécurité sous",
         "willReplace": "L’ancienne valeur sera remplacée",
@@ -25389,10 +25387,9 @@
         "exposureWarning": "Pendant l’utilisation d’une clé, d’autres apps ou IA de cet ordinateur peuvent être en mesure de la lire.",
         "commandsReported": "Commandes telles que l’IA les a indiquées ; l’exécution réelle peut différer :",
         "moreCommands": "Autres commandes non affichées : {{total}}",
-        "exposureWarningServer": "Pendant l’utilisation d’une clé, d’autres applications ou IA sur ce serveur peuvent la lire.",
-        "noSecureStorageServer": "Les clés ne peuvent pas être conservées en sécurité sur ce serveur.",
         "afterChatOpens": "Vous pourrez conserver des clés en sécurité une fois la discussion ouverte.",
-        "notSent": "{{reason}} Le message n’a pas été envoyé."
+        "notSent": "{{reason}} Le message n’a pas été envoyé.",
+        "unsupportedRemote": "La conservation sécurisée n’est pas prise en charge dans les discussions sur un serveur distant."
       }
     },
     "tab": {

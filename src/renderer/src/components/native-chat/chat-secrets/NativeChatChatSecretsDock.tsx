@@ -22,9 +22,8 @@ export function NativeChatChatSecretsDock({
   sessionId: string
   target: RuntimeClientTarget
 }): React.JSX.Element | null {
-  const scope = chatSecretUiEnabled()
-    ? { sessionId, environmentId: target.kind === 'local' ? null : target.environmentId }
-    : null
+  const scope =
+    chatSecretUiEnabled() && target.kind === 'local' ? { sessionId, environmentId: null } : null
   return scope ? <Dock scope={scope} /> : null
 }
 

@@ -24431,14 +24431,12 @@
         "unsupportedPlatform": "安全保管尚不支持 Windows 和 Linux。",
         "unsupportedSsh": "安全保管不支持 SSH 对话。",
         "unsupportedWsl": "安全保管不支持 WSL 对话。",
-        "unsupportedServer": "请更新服务器，以便在此对话中安全保管密钥。",
         "noSecureStorage": "此电脑无法安全保管密钥。",
         "invalidName": "请使用大写字母、数字和 _（以字母开头）。不能使用 PATH 等系统名称。",
         "nameTaken": "已保管同名密钥。请改名或替换旧值。",
         "tooMany": "此对话保管的密钥已达上限，请先删除一个。",
         "storeFailed": "无法保存密钥，因此消息未发送。请重试。",
         "keepHint": "保管的密钥在发送时保存，24 小时后删除。如果 AI 输出了该值，它可能会留在对话中。",
-        "weakerProtection": "此服务器上对保管密钥的保护较弱。",
         "keep": "安全保管",
         "keptAs": "保管名称",
         "willReplace": "将替换旧值",
@@ -24448,10 +24446,9 @@
         "exposureWarning": "密钥使用期间，此电脑上的其他程序或 AI 可能读取到它。",
         "commandsReported": "以下是 AI 报告的命令，实际执行内容可能不同：",
         "moreCommands": "未显示的其他命令：{{total}} 条",
-        "exposureWarningServer": "使用密钥期间，此服务器上的其他应用或 AI 可能能够读取它。",
-        "noSecureStorageServer": "此服务器无法安全保管密钥。",
         "afterChatOpens": "聊天打开后即可安全保管密钥。",
-        "notSent": "{{reason}}消息未发送。"
+        "notSent": "{{reason}}消息未发送。",
+        "unsupportedRemote": "远程服务器聊天不支持安全保管。"
       }
     },
     "tab": {

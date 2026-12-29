@@ -2,10 +2,7 @@ import { translate } from '@/i18n/i18n'
 import type { ChatSecretErrorCode } from '../../../../../shared/chat-secrets/chat-secret'
 
 /** Why a key can't be kept, or a message naming one wasn't sent. */
-export function chatSecretNotice(
-  code: ChatSecretErrorCode | 'server' | 'unreachable',
-  onServer = false
-): string {
+export function chatSecretNotice(code: ChatSecretErrorCode | 'unreachable'): string {
   switch (code) {
     case 'unsupported_agent':
       return translate(
@@ -27,21 +24,16 @@ export function chatSecretNotice(
         'components.native-chat.chatSecrets.unsupportedWsl',
         'Keeping keys safely isn’t supported in WSL chats.'
       )
-    case 'server':
+    case 'unsupported_remote':
       return translate(
-        'components.native-chat.chatSecrets.unsupportedServer',
-        'Update the server to keep keys safely in this chat.'
+        'components.native-chat.chatSecrets.unsupportedRemote',
+        'Keeping keys safely isn’t supported in remote server chats.'
       )
     case 'secure_storage_unavailable':
-      return onServer
-        ? translate(
-            'components.native-chat.chatSecrets.noSecureStorageServer',
-            'Keys can’t be kept safely on this server.'
-          )
-        : translate(
-            'components.native-chat.chatSecrets.noSecureStorage',
-            'Keys can’t be kept safely on this computer.'
-          )
+      return translate(
+        'components.native-chat.chatSecrets.noSecureStorage',
+        'Keys can’t be kept safely on this computer.'
+      )
     case 'invalid_name':
       return translate(
         'components.native-chat.chatSecrets.invalidName',
