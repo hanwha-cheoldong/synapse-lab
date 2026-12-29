@@ -35620,6 +35620,7 @@
       "descriptionHost": "Bu sohbet {{host}} üzerinden kaldırılır. Bu işlem geri alınamaz.",
       "action": "Sil",
       "groupRoom": "Grup odasının sohbeti silinemez",
+      "storedKeysLeft": "Sohbet silindi, ancak kayıtlı anahtarları henüz temizlenemedi. Artık kullanılamazlar ve daha sonra temizlenecekler.",
       "workerOwed": "Bir orkestrasyon hâlâ bu sohbeti bekliyor",
       "home": "Yönetilen bir ajanın ana sohbeti silinemez"
     }

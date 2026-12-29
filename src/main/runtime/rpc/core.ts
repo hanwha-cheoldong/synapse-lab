@@ -152,6 +152,8 @@ export type RpcContext = {
   signal?: AbortSignal
   // Cleanup is socket-scoped so sibling sockets sharing a device token survive.
   connectionId?: string
+  // Set only by this computer's socket transport, so a handler can ask which process is calling.
+  localSocketFd?: () => number | null
   // Local Electron full-window key ('main' or UUID); absent for phones, paired desktops, agents, and CLI.
   windowKey?: string
   // An unsubscribe cannot retire a registration created after its dispatch began.

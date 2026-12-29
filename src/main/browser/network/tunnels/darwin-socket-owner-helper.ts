@@ -49,6 +49,11 @@ let running: RunningHelper | null = null
 // Set when the helper fails; connections are refused until the backoff passes or every listener closes.
 let broken: { reason: string; until: number } | null = null
 
+/** For one-off lookups beside the long-lived listener protocol. */
+export function darwinSocketOwnerHelperPath(): string {
+  return helperPath()
+}
+
 export function darwinSocketOwnerHelperAvailable(): Promise<boolean> {
   available ??= access(helperPath(), constants.X_OK).then(
     () => true,

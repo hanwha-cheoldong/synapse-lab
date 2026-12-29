@@ -1,3 +1,6 @@
+import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
 import { foldAgentSessionStatusEvent } from '../../../shared/agent-session/view/agent-session-status-snapshot-fold'
 import { AGENT_JOURNAL_THREAD_SCOPE } from '../../../shared/agent-session/journal/agent-session-journal-types'
@@ -17,7 +20,10 @@ import { eventually } from '../agent-session-wire/host/testing/structured-agent-
 import { appendUsageLimitedTurn } from '../agent-session-wire/host/testing/structured-agent-session-usage-limited-turn.test-fixture'
 import { deleteOrcaChat } from './orca-chat-delete'
 import { setChatSecretService } from '../../chat-secrets/chat-secret-registry'
-import type { ChatSecretService } from '../../chat-secrets/chat-secret-service'
+import { ChatSecretCancellations } from '../../chat-secrets/chat-secret-cancellations'
+import { ChatSecretService } from '../../chat-secrets/chat-secret-service'
+import { createTestSecretStore } from '../../chat-secrets/chat-secret-test-store.test-fixture'
+import { ChatSecretVault } from '../../chat-secrets/chat-secret-vault'
 
 let rig: QueuedMessageTestRig | undefined
 afterEach(async () => {
@@ -159,16 +165,77 @@ it.each(['the stop', 'the store'])(
   }
 )
 
-it('keeps the chat when its stored keys cannot be blocked first', async () => {
+/** A real key service over a chat that holds one key, its files in a temporary folder. */
+async function chatWithStoredKey() {
+  const folder = await mkdtemp(join(tmpdir(), 'chat-delete-keys-'))
+  const path = join(folder, 'vault.json')
+  const open = (vaultPath: string) =>
+    new ChatSecretService({
+      vault: new ChatSecretVault(vaultPath, () => createTestSecretStore()),
+      cancellations: new ChatSecretCancellations(join(folder, 'cancelled.json')),
+      chatOf: () => ({
+        chatId: SESSION,
+        agent: 'claude',
+        executionHostId: 'local',
+        wslDistro: null
+      }),
+      agentProcesses: () => [],
+      callerProof: { available: async () => true, chains: async () => [] },
+      liveChats: () => null,
+      platform: 'darwin',
+      warn: () => {}
+    })
+  const service = open(path)
+  await service.store({ sessionId: SESSION, secrets: [{ name: 'API_KEY', value: 'sk-fake' }] })
+  setChatSecretService(service)
+  return {
+    service,
+    path,
+    /** Swaps in a service whose key file is a folder, so it can't be read. */
+    makeUnreadable: () => {
+      service.stop()
+      const unreadable = open(folder)
+      setChatSecretService(unreadable)
+      return unreadable
+    },
+    dispose: async () => {
+      service.stop()
+      await rm(folder, { recursive: true, force: true })
+    }
+  }
+}
+
+it('gives a chat its keys back when its delete is refused', async () => {
   const { store } = await chatWithQueuedFollowUp()
-  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: a delete refused here calls nothing else.
-  setChatSecretService({
-    blockChat: () => Promise.reject(new Error('disk full'))
-  } as unknown as ChatSecretService)
+  const keys = await chatWithStoredKey()
+  vi.spyOn(store, 'forgetChat').mockResolvedValueOnce(false)
+
+  expect(await deleteOrcaChat(deletingRuntime(), SESSION)).toMatchObject({ outcome: 'refused' })
+
+  expect(await keys.service.list(SESSION)).toHaveLength(1)
+  await keys.dispose()
+})
+
+it('erases a deleted chat’s keys', async () => {
+  await chatWithQueuedFollowUp()
+  const keys = await chatWithStoredKey()
+
+  expect(await deleteOrcaChat(deletingRuntime(), SESSION)).toEqual({ outcome: 'deleted' })
+
+  expect(JSON.parse(await readFile(keys.path, 'utf8')).entries).toEqual([])
+  await keys.dispose()
+})
+
+it('deletes a chat whose key file can’t be read, and says keys are left', async () => {
+  const { store } = await chatWithQueuedFollowUp()
+  const keys = await chatWithStoredKey()
+  const unreadable = keys.makeUnreadable()
 
   expect(await deleteOrcaChat(deletingRuntime(), SESSION)).toEqual({
-    outcome: 'refused',
-    reason: 'unavailable'
+    outcome: 'deleted',
+    storedKeysLeft: true
   })
-  expect(store.getRecord(SESSION)).not.toBeNull()
+  expect(store.getRecord(SESSION)).toBeNull()
+  unreadable.stop()
+  await keys.dispose()
 })

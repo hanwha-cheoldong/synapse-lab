@@ -73,6 +73,7 @@ export class RuntimeRpcRequestAdmission extends RuntimeRpcBinaryRouting {
       return await this.dispatcher.dispatch(request, {
         signal: longPoll || stopsOnDisconnect(request) ? context?.signal : undefined,
         connectionSignal: context?.signal,
+        localSocketFd: context?.localSocketFd,
         caller: LOCAL_CLI_RPC_CALLER,
         callerScope,
         pairingAdmin:

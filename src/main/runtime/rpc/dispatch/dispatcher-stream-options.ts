@@ -9,6 +9,7 @@ export type RpcDispatchStreamingOptions = Pick<
   RpcContext,
   | 'authenticatedCallerFingerprint'
   | 'connectionId'
+  | 'localSocketFd'
   | 'windowKey'
   | 'signal'
   | 'clientId'
@@ -57,6 +58,7 @@ export function rpcContextFromTransport(
     signal: options?.signal,
     requestId: request.id,
     connectionId: options?.connectionId,
+    localSocketFd: options?.localSocketFd,
     windowKey: options?.windowKey,
     // Session tabs always need this fence. COMPAT(terminal request-addressed unsubscribe): terminal only for phones without `requestId`.
     // Capture before middleware yields to a replacement subscribe on the same connection.

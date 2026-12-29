@@ -19,7 +19,7 @@ export type ChatSecretEntry = {
 }
 
 type TokenRow = { hash: string; sessionId: string }
-type VaultState = { entries: ChatSecretEntry[]; tokens: TokenRow[]; revoked: string[] }
+type VaultState = { entries: ChatSecretEntry[]; tokens: TokenRow[] }
 
 const VAULT_VERSION = 1
 // A chat keeps one agent, plus the ones a restart or switch left running for a moment.
@@ -47,6 +47,8 @@ export function isChatSecretExpired(entry: ChatSecretEntry, now: number): boolea
 export class ChatSecretVault {
   private loaded: Promise<VaultState> | null = null
   private writes: Promise<unknown> = Promise.resolve()
+  /** Tokens already handed to an agent whose write has not landed yet. */
+  private unsavedTokens: TokenRow[] = []
 
   constructor(
     private readonly path: string,
@@ -73,22 +75,19 @@ export class ChatSecretVault {
   }
 
   async entries(chatId: string): Promise<ChatSecretEntry[]> {
-    const state = await this.load()
-    if (state.revoked.includes(chatId)) {
-      return []
-    }
-    return state.entries.filter((entry) => entry.chatId === chatId)
+    return (await this.load()).entries.filter((entry) => entry.chatId === chatId)
   }
 
   async allEntries(): Promise<readonly ChatSecretEntry[]> {
     return (await this.load()).entries
   }
 
-  /** Stores all or none; a name already there is replaced. */
+  /** Stores all or none; a name already there is replaced. `admit` is asked as the write starts. */
   async put(
     chatId: string,
     secrets: readonly { name: string; value: string }[],
-    messageId?: string
+    messageId?: string,
+    admit: () => boolean = () => true
   ): Promise<ChatSecretEntry[]> {
     this.sealing()
     const createdAt = this.now()
@@ -106,13 +105,18 @@ export class ChatSecretVault {
       })
     }
     const names = new Set(secrets.map((secret) => secret.name))
-    await this.change((state) => ({
-      ...state,
-      entries: [
-        ...state.entries.filter((entry) => entry.chatId !== chatId || !names.has(entry.name)),
-        ...added
-      ]
-    }))
+    await this.change((state) => {
+      if (!admit()) {
+        throw new ChatSecretStorageError('storage_failed', 'The chat no longer takes keys.')
+      }
+      return {
+        ...state,
+        entries: [
+          ...state.entries.filter((entry) => entry.chatId !== chatId || !names.has(entry.name)),
+          ...added
+        ]
+      }
+    })
     return added
   }
 
@@ -147,64 +151,47 @@ export class ChatSecretVault {
     return before
   }
 
-  /** Blocks these chats' keys and tokens' reads until restored or purged; throws when not saved. */
-  async revoke(chatIds: readonly string[]): Promise<void> {
-    await this.change((state) => ({
-      ...state,
-      revoked: [...new Set([...state.revoked, ...chatIds])]
-    }))
+  /** Drops a deleted chat's keys, after any write already queued. */
+  async removeChat(chatId: string): Promise<void> {
+    await this.writes
+    await this.remove((entry) => entry.chatId === chatId)
   }
 
-  async restore(chatIds: readonly string[]): Promise<void> {
-    await this.change((state) => ({
-      ...state,
-      revoked: state.revoked.filter((id) => !chatIds.includes(id))
-    }))
-  }
-
-  /** Drops expired and revoked keys, and those of chats and sessions that are gone. */
+  /** Drops expired keys and those of chats and sessions that are gone. */
   async purge(live: {
     chat: (chatId: string) => boolean
     session: (sessionId: string) => boolean
   }): Promise<void> {
     const now = this.now()
-    const dead = (entry: ChatSecretEntry, revoked: readonly string[]): boolean =>
-      isChatSecretExpired(entry, now) || revoked.includes(entry.chatId) || !live.chat(entry.chatId)
+    const dead = (entry: ChatSecretEntry): boolean =>
+      isChatSecretExpired(entry, now) || !live.chat(entry.chatId)
     const state = await this.load()
-    if (
-      state.revoked.length === 0 &&
-      !state.entries.some((entry) => dead(entry, state.revoked)) &&
-      state.tokens.every((row) => live.session(row.sessionId))
-    ) {
+    if (!state.entries.some(dead) && state.tokens.every((row) => live.session(row.sessionId))) {
       return
     }
     await this.change((current) => ({
-      entries: current.entries.filter((entry) => !dead(entry, current.revoked)),
-      tokens: current.tokens.filter((row) => live.session(row.sessionId)),
-      // A revoked chat that still exists keeps no key, so its mark has done its work.
-      revoked: []
+      entries: current.entries.filter((entry) => !dead(entry)),
+      tokens: current.tokens.filter((row) => live.session(row.sessionId))
     }))
   }
 
-  async issueToken(sessionId: string): Promise<string> {
+  /** Returns at once: no agent start waits for the disk. */
+  issueToken(sessionId: string, onSaveError: (error: unknown) => void): string {
     const token = randomBytes(32).toString('base64url')
-    await this.change((state) => {
-      const own = state.tokens.filter((row) => row.sessionId === sessionId)
-      const kept = new Set(own.slice(-(TOKENS_PER_SESSION - 1)))
-      return {
-        ...state,
-        tokens: [
-          ...state.tokens.filter((row) => row.sessionId !== sessionId || kept.has(row)),
-          { hash: hashToken(token), sessionId }
-        ].slice(-TOKENS_MAX)
-      }
-    })
+    const row = { hash: hashToken(token), sessionId }
+    this.unsavedTokens = withToken(this.unsavedTokens, row)
+    void this.change((state) => ({ ...state, tokens: withToken(state.tokens, row) })).then(() => {
+      this.unsavedTokens = this.unsavedTokens.filter((unsaved) => unsaved !== row)
+    }, onSaveError)
     return token
   }
 
   async tokenSession(token: string): Promise<string | null> {
     const hash = hashToken(token)
-    return (await this.load()).tokens.find((row) => row.hash === hash)?.sessionId ?? null
+    const held =
+      this.unsavedTokens.find((row) => row.hash === hash) ??
+      (await this.load()).tokens.find((row) => row.hash === hash)
+    return held?.sessionId ?? null
   }
 
   private async seal(plain: string): Promise<string> {
@@ -249,8 +236,16 @@ export class ChatSecretVault {
   }
 }
 
+function withToken(rows: readonly TokenRow[], added: TokenRow): TokenRow[] {
+  const own = rows.filter((row) => row.sessionId === added.sessionId)
+  const kept = new Set(own.slice(-(TOKENS_PER_SESSION - 1)))
+  return [...rows.filter((row) => row.sessionId !== added.sessionId || kept.has(row)), added].slice(
+    -TOKENS_MAX
+  )
+}
+
 async function readVault(path: string): Promise<VaultState> {
-  const empty: VaultState = { entries: [], tokens: [], revoked: [] }
+  const empty: VaultState = { entries: [], tokens: [] }
   let text: string
   try {
     text = await readFile(path, 'utf8')
@@ -275,10 +270,7 @@ async function readVault(path: string): Promise<VaultState> {
   }
   return {
     entries: Array.isArray(parsed.entries) ? parsed.entries.filter(isEntry) : [],
-    tokens: Array.isArray(parsed.tokens) ? parsed.tokens.filter(isTokenRow) : [],
-    revoked: Array.isArray(parsed.revoked)
-      ? parsed.revoked.filter((id): id is string => typeof id === 'string')
-      : []
+    tokens: Array.isArray(parsed.tokens) ? parsed.tokens.filter(isTokenRow) : []
   }
 }
 

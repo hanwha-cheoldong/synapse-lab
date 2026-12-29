@@ -246,14 +246,9 @@ export async function deleteOrcaChat(
   if (ownsOpenDispatch(host, chat.records)) {
     return { outcome: 'refused', reason: 'workers' }
   }
-  // Stored keys are blocked first: a delete that can't block them doesn't happen.
+  // Stored keys stop working first; trouble with their file never refuses a delete.
   const secrets = getChatSecretService()
-  try {
-    await secrets?.blockChat(chat.root)
-  } catch (error) {
-    console.warn('[chat-delete] could not block the chat’s stored keys', error)
-    return { outcome: 'refused', reason: 'unavailable' }
-  }
+  await secrets?.blockChat(chat.root)
   let committed: Commit = 'reopened'
   try {
     for (let attempt = 0; attempt < STOP_ATTEMPTS && committed === 'reopened'; attempt++) {
@@ -264,7 +259,7 @@ export async function deleteOrcaChat(
     }
   } finally {
     if (committed !== 'forgotten') {
-      await secrets?.unblockChat(chat.root)
+      secrets?.unblockChat(chat.root)
     }
   }
   if (committed !== 'forgotten') {
@@ -307,7 +302,7 @@ export async function deleteOrcaChat(
     dropListedProviderRelay(record.sessionId)
     dropMcpAppModelContext(record.sessionId)
   }
-  await secrets?.sweep()
+  const keysRemoved = (await secrets?.chatDeleted(chat.root)) ?? true
   // Remove Orca-owned per-chat files sequentially in the background to bound filesystem concurrency.
   void (async () => {
     for (const record of chat.records) {
@@ -320,5 +315,5 @@ export async function deleteOrcaChat(
       await dropUnreadBotRequests(runtime, bot.id, 'chat-deleted', record.sessionId)
     }
   }
-  return { outcome: 'deleted' }
+  return keysRemoved ? { outcome: 'deleted' } : { outcome: 'deleted', storedKeysLeft: true }
 }

@@ -44,3 +44,22 @@ it('lets no agent allow its own key, and hands values to nothing but the local C
   expect(decide).not.toHaveBeenCalled()
   expect(resolve).not.toHaveBeenCalled()
 })
+
+it('takes a stored, deleted or allowed key only from this computer’s app window', async () => {
+  const store = vi.fn()
+  const remove = vi.fn()
+  const decide = vi.fn()
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: a refused call reaches no other member.
+  setChatSecretService({ store, delete: remove, decide } as unknown as ChatSecretService)
+  const callers: Partial<RpcContext>[] = [
+    { caller: { kind: 'paired-device', deviceId: 'd' } },
+    { caller: { kind: 'desktop' }, plugin: { key: 'p', name: 'p' } },
+    {}
+  ]
+  for (const method of ['chatSecrets.store', 'chatSecrets.delete', 'chatSecrets.decide']) {
+    for (const caller of callers) {
+      await expect(call(method, caller, {})).rejects.toThrow('forbidden')
+    }
+  }
+  expect([store, remove, decide].flatMap((spy) => spy.mock.calls)).toEqual([])
+})

@@ -5,6 +5,7 @@ import { Buffer } from 'node:buffer'
 import { chmodSync, existsSync, rmSync } from 'node:fs'
 import type { RpcMessageContext, RpcTransport } from '../transport'
 import type { RpcBinarySender } from './rpc-binary-sender'
+import { isRecord } from '../../../../shared/validation/record'
 import { MAX_LOCAL_RUNTIME_RPC_MESSAGE_BYTES } from '../../../../shared/remote-runtime/rpc/local-runtime-rpc-limits'
 
 const RUNTIME_RPC_SOCKET_IDLE_TIMEOUT_MS = 30_000
@@ -254,6 +255,7 @@ export class UnixSocketTransport implements RpcTransport {
       signal: abortController.signal,
       startKeepalive,
       connectionId,
+      localSocketFd: () => socketFd(socket),
       ...(streaming ? { sendBinary } : {})
     })
     if (streaming) {
@@ -262,6 +264,13 @@ export class UnixSocketTransport implements RpcTransport {
         .finally(() => cleanupDispatch(false))
     }
   }
+}
+
+function socketFd(socket: Socket): number | null {
+  // Node names no public accessor for a connection's descriptor.
+  const handle: unknown = Reflect.get(socket, '_handle')
+  const fd = isRecord(handle) ? handle.fd : null
+  return !socket.destroyed && typeof fd === 'number' && fd >= 0 ? fd : null
 }
 
 function hasStreamOptIn(rawMessage: string): boolean {

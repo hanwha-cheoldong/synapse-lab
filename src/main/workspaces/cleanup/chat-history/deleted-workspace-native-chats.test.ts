@@ -16,6 +16,8 @@ import {
 } from './deleted-workspace-chat-history'
 import { forgetHostNativeChats } from './deleted-workspace-native-chats'
 import { OldOrcaChats } from './old-orca-chats'
+import { setChatSecretService } from '../../../chat-secrets/chat-secret-registry'
+import type { ChatSecretService } from '../../../chat-secrets/chat-secret-service'
 
 const host = vi.hoisted(() => ({
   deps: {
@@ -119,6 +121,16 @@ it('deletes only previewed chats whose workspace is gone, and refuses an unprova
   const unchecked = await deleteChatHistoryOfDeletedWorkspaces(store, signal, ids, options)
   expect(unchecked.notScanned).toBe(true)
   expect(committed).toEqual(['gone-b'])
+})
+
+it('sweeps stored keys after deleting a gone workspace’s chat', async () => {
+  const { store, signal } = selectedChatsFixture()
+  const sweep = vi.fn(async () => {})
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: a cleanup only sweeps.
+  setChatSecretService({ sweep } as unknown as ChatSecretService)
+  await deleteChatHistoryOfDeletedWorkspaces(store, signal, new Set(['gone-b']))
+  setChatSecretService(null)
+  expect(sweep).toHaveBeenCalled()
 })
 
 it('keeps the chats of a moved project whose folder name a local project shares', async () => {
