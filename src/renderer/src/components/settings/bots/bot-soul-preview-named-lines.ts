@@ -1,13 +1,7 @@
 // Lines keyed by name (not position) so rule reordering cannot shift i18n keys.
-import {
-  GENERATE_ICONS_RULE,
-  WEB_DESIGN_CRAFT_RULE
-} from '#shared/bots/design-reference-rule'
+import { GENERATE_ICONS_RULE, WEB_DESIGN_CRAFT_RULE } from '#shared/bots/design-reference-rule'
 import { PRODUCT_RESEARCH_RULE } from '#shared/bots/product-research-rule'
-import {
-  KOREA_SI_CLIENT_RULE,
-  KOREA_SI_PLANNING_RULE
-} from '#shared/bots/korea-si-rules'
+import { KOREA_SI_CLIENT_RULE, KOREA_SI_PLANNING_RULE } from '#shared/bots/korea-si-rules'
 
 const line = (key: string, rule: string): [string, { key: string; fallback: string }] => {
   const text = rule.slice('- '.length)

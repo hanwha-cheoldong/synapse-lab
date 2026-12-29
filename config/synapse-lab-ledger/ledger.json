@@ -1744,9 +1744,7 @@
           "text": "PRODUCT_RESEARCH_RULE"
         }
       ],
-      "tests": [
-        "src/renderer/src/components/settings/bots/bot-soul-preview-known-lines.test.ts"
-      ]
+      "tests": ["src/renderer/src/components/settings/bots/bot-soul-preview-known-lines.test.ts"]
     },
     {
       "id": "C19",
