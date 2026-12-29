@@ -20,7 +20,6 @@ type Host = {
 
 function host({ support, held = [], requests = [] }: Host) {
   return (language: 'en' | 'ko') => (): void => {
-    localStorage.setItem('synapseLab.chatSecretsPreview', '1')
     useAppStore.setState((state) => ({
       settings: state.settings && { ...state.settings, uiLanguage: language }
     }))

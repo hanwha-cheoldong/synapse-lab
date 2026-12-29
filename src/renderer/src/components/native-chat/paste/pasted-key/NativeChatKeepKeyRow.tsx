@@ -2,10 +2,10 @@ import { useContext, useId } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'
+import { isMacUserAgent } from '@/app-shell/platform/user-agent-platform'
 import { isValidChatSecretName } from '../../../../../../shared/chat-secrets/chat-secret'
 import { ChatSecretKeepContext } from '../../chat-secrets/chat-secret-keep-context'
 import { chatSecretNotice } from '../../chat-secrets/chat-secret-notices'
-import { chatSecretUiEnabled } from '../../chat-secrets/chat-secret-ui-gate'
 import { useChatSecretSupport, useStoredChatSecrets } from '../../chat-secrets/use-chat-secrets'
 import { defaultKeptKeyName, keepPastedKey, useKeptPastedKey } from './kept-pasted-keys'
 import { pastedKeyValue, type PendingPastedKey } from './pasted-key-tokens'
@@ -15,15 +15,21 @@ type Keeping = { offered: boolean; held: ReadonlySet<string>; notice: React.JSX.
 /** What the box can offer for its pasted keys; null where keeping doesn't exist. */
 export function useKeepPastedKey(): Keeping | null {
   const t = useTranslate()
-  const context = useContext(ChatSecretKeepContext)
-  const shown = chatSecretUiEnabled() ? context : null
+  const shown = useContext(ChatSecretKeepContext)
   const scope = shown && 'sessionId' in shown ? shown : null
   const support = useChatSecretSupport(scope)
   const { secrets } = useStoredChatSecrets(support?.ok ? scope : null)
   if (shown && 'unopenedAgent' in shown) {
     const agentKeeps = shown.unopenedAgent === 'claude' || shown.unopenedAgent === 'antigravity'
+    // No host to ask yet; a local chat's host is this computer.
     const never =
-      shown.environmentId !== null ? 'unsupported_remote' : agentKeeps ? null : 'unsupported_agent'
+      shown.environmentId !== null
+        ? 'unsupported_remote'
+        : !agentKeeps
+          ? 'unsupported_agent'
+          : isMacUserAgent()
+            ? null
+            : 'unsupported_platform'
     return {
       offered: false,
       held: new Set(),
