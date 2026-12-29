@@ -25,7 +25,7 @@ export const BOT_TEMPLATES_MOBILE_CODING: readonly BotTemplate[] = [
     ],
     events: [],
     skills: [
-      'design-harness',
+      'design-workflow',
       'android-planner',
       'android-clean-architecture',
       'android-compose-patterns',
@@ -70,7 +70,7 @@ export const BOT_TEMPLATES_MOBILE_CODING: readonly BotTemplate[] = [
     ],
     events: [],
     skills: [
-      'design-harness',
+      'design-workflow',
       'ios-planner',
       'ios-clean-architecture',
       'ios-swiftui-patterns',
@@ -113,7 +113,7 @@ export const BOT_TEMPLATES_MOBILE_CODING: readonly BotTemplate[] = [
     ],
     events: [],
     skills: [
-      'design-harness',
+      'design-workflow',
       'mobile-web-planner',
       'mobile-web-patterns',
       'mobile-web-design-a11y',

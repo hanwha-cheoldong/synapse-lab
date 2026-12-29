@@ -10,7 +10,6 @@ import type {
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import { NativeChatWorkerDockFrame } from '../tools/tasks/dock/NativeChatWorkerDockFrame'
 import { decideChatSecretUse, deleteChatSecret, type ChatSecretScope } from './chat-secret-client'
-import { chatSecretUiEnabled } from './chat-secret-ui-gate'
 import { useChatSecretApprovals } from './use-chat-secret-approvals'
 import { useStoredChatSecrets } from './use-chat-secrets'
 
@@ -22,8 +21,7 @@ export function NativeChatChatSecretsDock({
   sessionId: string
   target: RuntimeClientTarget
 }): React.JSX.Element | null {
-  const scope =
-    chatSecretUiEnabled() && target.kind === 'local' ? { sessionId, environmentId: null } : null
+  const scope = target.kind === 'local' ? { sessionId, environmentId: null } : null
   // Keyed so one chat's denied note and key list never show in the next.
   return scope ? <Dock key={sessionId} scope={scope} /> : null
 }

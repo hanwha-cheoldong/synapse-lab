@@ -20,7 +20,6 @@ type Given = { support?: object; store?: object; environmentId?: string; kept?: 
 
 function setup(language: 'en' | 'ko', { support, store, kept }: Given) {
   return (): void => {
-    localStorage.setItem('synapseLab.chatSecretsPreview', '1')
     useAppStore.setState((state) => ({
       settings: state.settings && { ...state.settings, uiLanguage: language }
     }))

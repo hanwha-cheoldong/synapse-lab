@@ -1,5 +1,5 @@
 // Known template/proposal SOUL.md lines mapped to i18n keys for the read-only preview.
-import { DESIGN_BOUNDARY } from '../../../../../shared/bots/design-harness-rules'
+import { DESIGN_BOUNDARY } from '../../../../../shared/bots/design-workflow-rules'
 import { DESIGN_PREVIEW_RULES } from '../../../../../shared/bots/design-reference-rule'
 import { NAMED_KNOWN_LINES } from './bot-soul-preview-named-lines'
 import { MOBILE_WEB_DEV_DEPLOY_KNOWN_LINES } from './bot-soul-preview-mobile-web-deploy-lines'

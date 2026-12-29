@@ -79,7 +79,7 @@ export const BOT_TEMPLATE_SKILLS = [
   'mobile-web-webview-bridge',
   'mobile-web-performance-pwa',
   'mobile-web-deploy-ops',
-  'design-harness',
+  'design-workflow',
   'sample-design',
   'web-design-craft',
   'generate-icons',

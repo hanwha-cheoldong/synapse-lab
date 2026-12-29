@@ -1,4 +1,4 @@
-import { DESIGN_HARNESS_RULE } from './design-harness-rules'
+import { DESIGN_WORKFLOW_RULE } from './design-workflow-rules'
 
 export const DESIGN_REFERENCE_RULE =
   '- Load the `sample-design` skill whenever you design, mock up, specify tokens for, or visually review a screen; do not read its reference files for any other work.'
@@ -9,4 +9,4 @@ export const WEB_DESIGN_CRAFT_RULE =
 export const GENERATE_ICONS_RULE =
   '- Only when asked to create or replace icons, load `generate-icons` (skills/generate-icons/SKILL.md in my bot home) and follow its "Rules for this bot" section first. Do not load it for ordinary screen design or review.'
 
-export const DESIGN_PREVIEW_RULES = [DESIGN_HARNESS_RULE, DESIGN_REFERENCE_RULE] as const
+export const DESIGN_PREVIEW_RULES = [DESIGN_WORKFLOW_RULE, DESIGN_REFERENCE_RULE] as const

@@ -48,7 +48,7 @@ import * as serverCodeReviewSecurity from './server-code-review-security'
 import * as serverDbJpa from './server-db-jpa'
 import * as serverDeployInfra from './server-deploy-infra'
 import * as serverOpsMonitoring from './server-ops-monitoring'
-import * as designHarness from './design-harness'
+import * as designWorkflow from './design-workflow'
 import * as sampleDesign from './sample-design'
 import * as webDesignCraft from './web-design-craft'
 import * as productResearch from './product-research'
@@ -132,7 +132,7 @@ const BOT_TEMPLATE_SKILL_MODULES: Record<BotTemplateSkill, SkillModule> = {
   'mobile-web-webview-bridge': mobileWebWebviewBridge,
   'mobile-web-performance-pwa': mobileWebPerformancePwa,
   'mobile-web-deploy-ops': mobileWebDeployOps,
-  'design-harness': designHarness,
+  'design-workflow': designWorkflow,
   'sample-design': sampleDesign,
   'web-design-craft': webDesignCraft,
   'generate-icons': generateIcons,

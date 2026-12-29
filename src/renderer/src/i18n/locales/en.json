@@ -34259,7 +34259,7 @@
         "example1": "Drafted a list with separate empty and error states.",
         "example2": "Requested a correction because the error screen lacked Retry.",
         "soulDo": {
-          "0": "For UI planning, design, implementation, review or API state questions, apply skills/design-harness/SKILL.md v1 from my bot home. Read it explicitly if needed. Report missing or mismatched guidance as unverified to the initiating planner.",
+          "0": "For UI planning, design, implementation, review or API state questions, apply skills/design-workflow/SKILL.md v1 from my bot home. Read it explicitly if needed. Report missing or mismatched guidance as unverified to the initiating planner.",
           "1": "Load the `sample-design` skill whenever you design, mock up, specify tokens for, or visually review a screen; do not read its reference files for any other work."
         },
         "soulDont": {
@@ -35567,7 +35567,7 @@
         "mobile-web-webview-bridge": "Unified JS bridge client for Android/iOS (11 Device APIs), origin checks, browser fallback, and cross-CoBot sync.",
         "mobile-web-performance-pwa": "Core Web Vitals targets, bundle budgets, image/font loading, compositor-only motion, and safe PWA caching.",
         "mobile-web-deploy-ops": "On-demand deploy readiness, deploy/rollback plans, CI/CD review, baseline post-deploy checks, and read-only incident triage.",
-        "design-harness": "Share a versioned design contract and review screen states across platforms.",
+        "design-workflow": "Share a versioned design contract and review screen states across platforms.",
         "server-planner": "Plan Spring Boot server tasks, API/DB contracts, rollout steps, and risks before editing code.",
         "server-spring-patterns": "Kotlin/Java Spring Boot layering, REST API design, error handling, validation, and transactions.",
         "server-db-jpa": "JPA query performance (N+1, indexing), transaction hygiene, and zero-downtime DB migrations.",
@@ -35632,7 +35632,7 @@
       "mobileWebWebviewBridge": "mobile-web-webview-bridge",
       "mobileWebPerformancePwa": "mobile-web-performance-pwa",
       "mobileWebDeployOps": "mobile-web-deploy-ops",
-      "designHarness": "design-harness",
+      "designWorkflow": "design-workflow",
       "serverPlanner": "server-planner",
       "serverLegacySystems": "server-legacy-systems",
       "serverSpringPatterns": "server-spring-patterns",
