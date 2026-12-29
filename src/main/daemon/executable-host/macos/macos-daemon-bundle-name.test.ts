@@ -9,11 +9,26 @@ const root = process.cwd()
 
 const read = (path: string): string => readFileSync(join(root, path), 'utf8')
 
+function readHostNameFromBuildScript(): string {
+  const loaded: unknown = require(
+    join(root, 'config/scripts/macos/terminal-host-bundle/macos-terminal-host-bundle.cjs')
+  )
+  if (
+    typeof loaded !== 'object' ||
+    loaded === null ||
+    !('MAC_TERMINAL_HOST_NAME' in loaded) ||
+    typeof loaded.MAC_TERMINAL_HOST_NAME !== 'string'
+  ) {
+    throw new Error(
+      'Expected MAC_TERMINAL_HOST_NAME string export in macos-terminal-host-bundle.cjs'
+    )
+  }
+  return loaded.MAC_TERMINAL_HOST_NAME
+}
+
 // Why: a helper bundle rename breaks launchd proof, provider spawn, and notarization if any caller keeps the old name.
 describe('macOS daemon helper bundle name consistency', () => {
-  const { MAC_TERMINAL_HOST_NAME } = require(
-    join(root, 'config/scripts/macos/terminal-host-bundle/macos-terminal-host-bundle.cjs')
-  ) as { MAC_TERMINAL_HOST_NAME: string }
+  const MAC_TERMINAL_HOST_NAME = readHostNameFromBuildScript()
 
   it('matches the build script bundle and executable name', () => {
     expect(MAC_TERMINAL_HOST_BUNDLE).toBe(`${MAC_TERMINAL_HOST_NAME}.app`)
