@@ -1,11 +1,13 @@
 /** The host's sealed keys and the hashes of the per-chat tokens that may ask for them. */
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
+import { dirname, join } from 'node:path'
 import { errorMessage } from '../../shared/errors/error-message'
 import type { SecretSealing, SecretStore } from '../../shared/secure-storage/secret-store'
 import { CHAT_SECRET_TTL_MS } from '../../shared/chat-secrets/chat-secret'
 import { isRecord } from '../../shared/validation/record'
 import { publishChatSecretFile } from './chat-secret-vault-file'
+import { ChatSecretStoredChats } from './chat-secret-stored-chats'
 
 export type ChatSecretEntry = {
   /** New for every stored value, so an allow given to an earlier value never covers it. */
@@ -50,11 +52,15 @@ export class ChatSecretVault {
   /** Tokens already handed to an agent whose write has not landed yet. */
   private unsavedTokens: TokenRow[] = []
 
+  private readonly storedChats: ChatSecretStoredChats
+
   constructor(
     private readonly path: string,
     private readonly secretStore: () => SecretStore,
     private readonly now: () => number = Date.now
-  ) {}
+  ) {
+    this.storedChats = new ChatSecretStoredChats(join(dirname(path), 'chats'))
+  }
 
   /** How this host would seal a new key; throws where it could only be kept readable. */
   sealing(): Exclude<SecretSealing, { kind: 'none' }> {
@@ -105,6 +111,10 @@ export class ChatSecretVault {
       })
     }
     const names = new Set(secrets.map((secret) => secret.name))
+    // Marked first: a stored key must never belong to a chat that reads as having none.
+    await this.storedChats.add(chatId).catch((error: unknown) => {
+      throw new ChatSecretStorageError('storage_failed', errorMessage(error))
+    })
     await this.change((state) => {
       if (!admit()) {
         throw new ChatSecretStorageError('storage_failed', 'The chat no longer takes keys.')
@@ -151,10 +161,20 @@ export class ChatSecretVault {
     return before
   }
 
-  /** Drops a deleted chat's keys, after any write already queued. */
-  async removeChat(chatId: string): Promise<void> {
+  /** Drops a deleted chat's keys, after any write already queued. False when the file can't be
+   *  read and the chat never stored one. */
+  async removeChat(chatId: string): Promise<boolean> {
     await this.writes
-    await this.remove((entry) => entry.chatId === chatId)
+    try {
+      await this.remove((entry) => entry.chatId === chatId)
+    } catch (error) {
+      if (await this.storedChats.has(chatId)) {
+        throw error
+      }
+      return false
+    }
+    await this.storedChats.delete(chatId)
+    return true
   }
 
   /** Drops expired keys and those of chats and sessions that are gone. */

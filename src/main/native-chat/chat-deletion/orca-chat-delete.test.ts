@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
@@ -191,10 +191,12 @@ async function chatWithStoredKey() {
   return {
     service,
     path,
-    /** Swaps in a service whose key file is a folder, so it can't be read. */
-    makeUnreadable: () => {
+    /** Turns the key file into a folder, so a restarted service can't read it. */
+    makeUnreadable: async () => {
       service.stop()
-      const unreadable = open(folder)
+      await rm(path)
+      await mkdir(path)
+      const unreadable = open(path)
       setChatSecretService(unreadable)
       return unreadable
     },
@@ -229,7 +231,7 @@ it('erases a deleted chat’s keys', async () => {
 it('deletes a chat whose key file can’t be read, and says keys are left', async () => {
   const { store } = await chatWithQueuedFollowUp()
   const keys = await chatWithStoredKey()
-  const unreadable = keys.makeUnreadable()
+  const unreadable = await keys.makeUnreadable()
 
   expect(await deleteOrcaChat(deletingRuntime(), SESSION)).toEqual({
     outcome: 'deleted',

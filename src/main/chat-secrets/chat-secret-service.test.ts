@@ -411,3 +411,13 @@ it('shows every distinct command waiting on one allow', async () => {
   service.decide('a', request.requestId, true)
   expect(await Promise.all(waiting)).toEqual([given, given, given])
 })
+
+it('reports keys left behind only for a chat that stored one, while the file is unreadable', async () => {
+  await save(start())
+  const restore = await breakVault()
+  const restarted = start()
+
+  expect(await restarted.chatDeleted('b')).toBe(true)
+  expect(await restarted.chatDeleted('a')).toBe(false)
+  await restore()
+})
