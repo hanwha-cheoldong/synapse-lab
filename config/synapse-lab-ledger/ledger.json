@@ -2144,25 +2144,25 @@
       "checks": [
         {
           "type": "file-exists",
-          "path": "src/main/confluence-datacenter/api.ts"
+          "file": "src/main/confluence-datacenter/api.ts"
         },
         {
           "type": "file-exists",
-          "path": "src/cli/confluence/confluence.ts"
+          "file": "src/cli/confluence/confluence.ts"
         },
         {
           "type": "file-exists",
-          "path": "src/renderer/src/components/integrations/confluence/confluence-datacenter-integration-card.tsx"
+          "file": "src/renderer/src/components/integrations/confluence/confluence-datacenter-integration-card.tsx"
         },
         {
           "type": "contains",
-          "path": "src/main/runtime/rpc/methods/lazy-integration-rpc-method-groups.ts",
-          "value": "confluence."
+          "file": "src/main/runtime/rpc/methods/lazy-integration-rpc-method-groups.ts",
+          "text": "confluence."
         },
         {
           "type": "contains",
-          "path": "src/renderer/src/components/settings/integrations/IntegrationsPane.tsx",
-          "value": "ConfluenceDataCenterIntegrationCard"
+          "file": "src/renderer/src/components/settings/integrations/IntegrationsPane.tsx",
+          "text": "ConfluenceDataCenterIntegrationCard"
         }
       ],
       "tests": ["src/main/confluence-datacenter/confluence-datacenter.test.ts"]
