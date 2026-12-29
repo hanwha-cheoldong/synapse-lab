@@ -1,4 +1,5 @@
 import { basename } from '@/lib/path'
+// upward-import-ok: draft serialization strips in-memory pasted-key tokens owned by the composer paste UI.
 import {
   stripPastedKeyTokens,
   stripPastedKeyTokensFromDocument
