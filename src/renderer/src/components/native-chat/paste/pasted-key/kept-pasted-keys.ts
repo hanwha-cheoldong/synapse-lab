@@ -6,7 +6,6 @@ export type KeptPastedKey = { name: string; replace: boolean }
 
 const kept = new Map<string, KeptPastedKey>()
 const listeners = new Set<() => void>()
-let version = 0
 
 export function keptPastedKey(id: string): KeptPastedKey | null {
   return kept.get(id) ?? null
@@ -18,18 +17,17 @@ export function keepPastedKey(id: string, choice: KeptPastedKey | null): void {
   } else {
     kept.delete(id)
   }
-  version += 1
   listeners.forEach((listener) => listener())
 }
 
-export function useKeptPastedKeys(): number {
-  return useSyncExternalStore(
-    (listener) => {
-      listeners.add(listener)
-      return () => listeners.delete(listener)
-    },
-    () => version
-  )
+const subscribe = (listener: () => void): (() => void) => {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
+}
+
+/** For render: the compiled component reuses a plain `keptPastedKey` read. */
+export function useKeptPastedKey(id: string): KeptPastedKey | null {
+  return useSyncExternalStore(subscribe, () => keptPastedKey(id))
 }
 
 /** A starting name from the recognized kind, e.g. "OpenAI" → OPENAI_API_KEY. */

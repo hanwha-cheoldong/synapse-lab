@@ -7,7 +7,7 @@ import { ChatSecretKeepContext } from '../../chat-secrets/chat-secret-keep-conte
 import { chatSecretNotice } from '../../chat-secrets/chat-secret-notices'
 import { chatSecretUiEnabled } from '../../chat-secrets/chat-secret-ui-gate'
 import { useChatSecretSupport, useStoredChatSecrets } from '../../chat-secrets/use-chat-secrets'
-import { defaultKeptKeyName, keepPastedKey, keptPastedKey } from './kept-pasted-keys'
+import { defaultKeptKeyName, keepPastedKey, useKeptPastedKey } from './kept-pasted-keys'
 import { pastedKeyValue, type PendingPastedKey } from './pasted-key-tokens'
 
 type Keeping = { offered: boolean; held: ReadonlySet<string>; notice: React.JSX.Element | null }
@@ -80,7 +80,7 @@ export function NativeChatKeepKeyRow({
 }): React.JSX.Element | null {
   const t = useTranslate()
   const inputId = useId()
-  const choice = keptPastedKey(pastedKey.id)
+  const choice = useKeptPastedKey(pastedKey.id)
   if (!keeping.offered || pastedKeyValue(pastedKey.id) === null) {
     return null
   }

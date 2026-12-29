@@ -2344,7 +2344,8 @@
         "src/main/chat-secrets/chat-secret-wiring.test.ts",
         "src/main/runtime/rpc/methods/chat-secrets.test.ts",
         "src/renderer/src/components/native-chat/session/structured/delivery/use-structured-agent-session-sends-kept-id.test.tsx",
-        "src/renderer/src/components/native-chat/queue/editing/use-structured-agent-session-queued-edit-kept-keys.test.tsx"
+        "src/renderer/src/components/native-chat/queue/editing/use-structured-agent-session-queued-edit-kept-keys.test.tsx",
+        "src/renderer/src/components/native-chat/paste/pasted-key/kept-key-choice.test.tsx"
       ]
     }
   ]

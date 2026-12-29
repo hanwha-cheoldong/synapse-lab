@@ -5,7 +5,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import type { NativeChatComposerInput } from '../../composer/editor/native-chat-composer-input'
 import { pastedKeyValue, pendingPastedKeys, type PendingPastedKey } from './pasted-key-tokens'
-import { keepPastedKey, useKeptPastedKeys } from './kept-pasted-keys'
+import { keepPastedKey } from './kept-pasted-keys'
 import { NativeChatKeepKeyRow, useKeepPastedKey } from './NativeChatKeepKeyRow'
 
 type Field = HTMLTextAreaElement | NativeChatComposerInput
@@ -48,7 +48,6 @@ function PastedKeyList({
   const t = useTranslate()
   const confirm = useConfirmationDialog()
   const keeping = useKeepPastedKey()
-  useKeptPastedKeys()
   const replace = (token: string, replacement: string): void => {
     const field = getField()
     if (field) {
