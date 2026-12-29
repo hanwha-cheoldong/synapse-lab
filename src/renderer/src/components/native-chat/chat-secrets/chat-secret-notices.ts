@@ -36,11 +36,11 @@ export function chatSecretNotice(
       return onServer
         ? translate(
             'components.native-chat.chatSecrets.noSecureStorageServer',
-            'This server has no secure storage, so the key can’t be kept safely and a message keeping it isn’t sent.'
+            'Keys can’t be kept safely on this server.'
           )
         : translate(
             'components.native-chat.chatSecrets.noSecureStorage',
-            'This computer has no secure storage, so the key can’t be kept safely and a message keeping it isn’t sent.'
+            'Keys can’t be kept safely on this computer.'
           )
     case 'invalid_name':
       return translate(

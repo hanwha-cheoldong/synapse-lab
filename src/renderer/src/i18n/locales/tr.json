@@ -25569,7 +25569,7 @@
         "unsupportedSsh": "Güvenli saklama SSH sohbetlerinde desteklenmiyor.",
         "unsupportedWsl": "Güvenli saklama WSL sohbetlerinde desteklenmiyor.",
         "unsupportedServer": "Bu sohbette anahtarları güvenle saklamak için sunucuyu güncelleyin.",
-        "noSecureStorage": "Bu bilgisayarda güvenli depolama yok; anahtar güvenle saklanamaz ve onu saklayacak bir mesaj gönderilmez.",
+        "noSecureStorage": "Bu bilgisayarda anahtarlar güvenle saklanamaz.",
         "invalidName": "Büyük harf, rakam ve _ kullanın (harfle başlayın). PATH gibi sistem adları kullanılamaz.",
         "nameTaken": "Bu adla bir anahtar zaten saklanıyor. Adını değiştirin veya eski değeri değiştirin.",
         "tooMany": "Bu sohbet en fazla sayıda anahtar saklıyor. Önce birini silin.",
@@ -25586,7 +25586,9 @@
         "commandsReported": "Komutlar yapay zekânın bildirdiği gibidir; gerçekte çalışan farklı olabilir:",
         "moreCommands": "Gösterilmeyen diğer komutlar: {{total}}",
         "exposureWarningServer": "Bir anahtar kullanılırken bu sunucudaki diğer uygulamalar veya yapay zekâlar onu okuyabilir.",
-        "noSecureStorageServer": "Bu sunucuda güvenli depolama yok; anahtar güvenle saklanamaz ve onu saklayacak bir mesaj gönderilmez."
+        "noSecureStorageServer": "Bu sunucuda anahtarlar güvenle saklanamaz.",
+        "afterChatOpens": "Anahtarları, sohbet açıldıktan sonra güvenle saklayabilirsiniz.",
+        "notSent": "{{reason}} Mesaj gönderilmedi."
       }
     },
     "tab": {

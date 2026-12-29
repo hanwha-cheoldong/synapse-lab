@@ -1,4 +1,5 @@
 /** Stores a message's kept keys right before it goes out; it goes only when all are stored. */
+import { translate } from '@/i18n/i18n'
 import { isValidChatSecretName } from '../../../../../../shared/chat-secrets/chat-secret'
 import {
   listChatSecrets,
@@ -13,8 +14,19 @@ export async function storeKeptPastedKeys(
   keys: KeptKeysInText,
   messageId: string
 ): Promise<{ ok: true } | { ok: false; notice: string }> {
-  const refused = (code: Parameters<typeof chatSecretNotice>[0]) =>
-    ({ ok: false, notice: chatSecretNotice(code) }) as const
+  const refused = (code: Parameters<typeof chatSecretNotice>[0]) => {
+    const reason = chatSecretNotice(code, scope.environmentId !== null)
+    // This reason also shows before sending, so only here does it say what became of the message.
+    const notice =
+      code === 'secure_storage_unavailable'
+        ? translate(
+            'components.native-chat.chatSecrets.notSent',
+            '{{reason}} The message wasn’t sent.',
+            { reason }
+          )
+        : reason
+    return { ok: false, notice } as const
+  }
   if (!keys.secrets.every((secret) => isValidChatSecretName(secret.name))) {
     return refused('invalid_name')
   }

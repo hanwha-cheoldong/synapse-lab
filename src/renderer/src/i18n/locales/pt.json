@@ -26892,7 +26892,7 @@
         "unsupportedSsh": "Guardar chaves com segurança não é compatível com chats SSH.",
         "unsupportedWsl": "Guardar chaves com segurança não é compatível com chats WSL.",
         "unsupportedServer": "Atualize o servidor para guardar chaves com segurança neste chat.",
-        "noSecureStorage": "Este computador não tem armazenamento seguro: a chave não pode ser guardada com segurança e uma mensagem que a guardaria não é enviada.",
+        "noSecureStorage": "Não é possível guardar chaves com segurança neste computador.",
         "invalidName": "Use maiúsculas, números e _ (comece com uma letra). Nomes de sistema como PATH não podem ser usados.",
         "nameTaken": "Já existe uma chave guardada com este nome. Renomeie ou substitua o valor antigo.",
         "tooMany": "Este chat já guarda o máximo de chaves. Exclua uma primeiro.",
@@ -26909,7 +26909,9 @@
         "commandsReported": "Comandos conforme informados pela IA; o que de fato é executado pode ser diferente:",
         "moreCommands": "Outros comandos não exibidos: {{total}}",
         "exposureWarningServer": "Enquanto uma chave está em uso, outros apps ou IAs neste servidor podem conseguir lê-la.",
-        "noSecureStorageServer": "Este servidor não tem armazenamento seguro: a chave não pode ser guardada com segurança e uma mensagem que a guardaria não é enviada."
+        "noSecureStorageServer": "Não é possível guardar chaves com segurança neste servidor.",
+        "afterChatOpens": "Você poderá guardar chaves com segurança depois que o chat abrir.",
+        "notSent": "{{reason}} A mensagem não foi enviada."
       }
     },
     "tab": {

@@ -74,13 +74,19 @@ const transport = (environmentId: string | null): NativeChatStructuredComposerTr
 
 function Chat({
   environmentId,
-  queued
+  queued,
+  opening
 }: {
   environmentId: string | null
   queued?: boolean
+  opening?: boolean
 }): React.JSX.Element {
   const [error, setError] = useState<string | null>(null)
-  const chat = { ...transport(environmentId), onError: setError }
+  const chat = {
+    ...transport(environmentId),
+    onError: setError,
+    ...(opening ? { sessionPending: true } : {})
+  }
   return (
     <ConfirmationDialogProvider>
       <div
@@ -136,11 +142,21 @@ const press = async (frame: HTMLElement): Promise<void> => {
     ?.click()
 }
 
-function chat(language: 'en' | 'ko', given: Given, extra: { queued?: true; send?: true } = {}) {
+function chat(
+  language: 'en' | 'ko',
+  given: Given,
+  extra: { queued?: true; send?: true; opening?: true } = {}
+) {
   return defineFixture({
     width: 640,
     setup: setup(language, given),
-    render: () => <Chat environmentId={given.environmentId ?? null} queued={extra.queued} />,
+    render: () => (
+      <Chat
+        environmentId={given.environmentId ?? null}
+        queued={extra.queued}
+        opening={extra.opening}
+      />
+    ),
     ...(extra.send ? { interact: press } : {})
   })
 }
@@ -148,6 +164,10 @@ function chat(language: 'en' | 'ko', given: Given, extra: { queued?: true; send?
 const failing: Given = {
   kept: true,
   store: { ok: false, code: 'storage_failed', message: '' }
+}
+const lostStorage: Given = {
+  kept: true,
+  store: { ok: false, code: 'secure_storage_unavailable', message: '' }
 }
 const unsupported = (code: string): Given => ({ support: { ok: false, code, message: '' } })
 const noStorage = unsupported('secure_storage_unavailable')
@@ -171,3 +191,7 @@ export const queuedEditEn = chat('en', { kept: true }, { queued: true })
 export const queuedEditKo = chat('ko', { kept: true }, { queued: true })
 export const serverEn = chat('en', server)
 export const serverKo = chat('ko', server)
+export const openingEn = chat('en', {}, { opening: true })
+export const openingKo = chat('ko', {}, { opening: true })
+export const storageLostEn = chat('en', lostStorage, { send: true })
+export const storageLostKo = chat('ko', lostStorage, { send: true })

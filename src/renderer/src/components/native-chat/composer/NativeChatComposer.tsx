@@ -9,14 +9,24 @@ import type {
 
 export const NativeChatComposer = forwardRef<NativeChatComposerHandle, NativeChatComposerProps>(
   function NativeChatComposer(props, ref): React.JSX.Element {
-    // A new chat's host has no record to keep keys under until it opens.
-    const sessionId = props.structuredTransport?.sessionPending
-      ? undefined
-      : props.structuredTransport?.sessionId
-    const environmentId = props.structuredTransport?.runtimeEnvironmentId ?? null
+    const transport = props.structuredTransport
+    const sessionId = transport?.sessionId
+    const environmentId = transport?.runtimeEnvironmentId ?? null
+    // A starting chat, a launch's first prompt and a workspace being created have no chat yet.
+    const unopened =
+      transport !== undefined &&
+      (transport.sessionPending === true ||
+        transport.pendingCreationId !== undefined ||
+        props.launchPrompt !== undefined)
+    const agent = props.agent
     const chatSecretScope = useMemo(
-      () => (sessionId === undefined ? null : { sessionId, environmentId }),
-      [sessionId, environmentId]
+      () =>
+        sessionId === undefined
+          ? null
+          : unopened
+            ? { unopenedAgent: agent }
+            : { sessionId, environmentId },
+      [sessionId, environmentId, unopened, agent]
     )
     return (
       <ChatSecretKeepContext.Provider value={chatSecretScope}>

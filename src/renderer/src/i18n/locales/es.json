@@ -24716,7 +24716,7 @@
         "unsupportedSsh": "Guardar claves de forma segura no es compatible con chats SSH.",
         "unsupportedWsl": "Guardar claves de forma segura no es compatible con chats WSL.",
         "unsupportedServer": "Actualiza el servidor para guardar claves de forma segura en este chat.",
-        "noSecureStorage": "Este equipo no tiene almacenamiento seguro: la clave no se puede guardar de forma segura y no se envía un mensaje que deba guardarla.",
+        "noSecureStorage": "En este equipo no se pueden guardar claves de forma segura.",
         "invalidName": "Usa mayúsculas, números y _ (empieza con una letra). No se pueden usar nombres del sistema como PATH.",
         "nameTaken": "Ya hay una clave guardada con este nombre. Cámbialo o reemplaza el valor anterior.",
         "tooMany": "Este chat ya guarda el máximo de claves. Elimina una primero.",
@@ -24733,7 +24733,9 @@
         "commandsReported": "Comandos según los comunicó la IA; lo que se ejecuta puede ser distinto:",
         "moreCommands": "Otros comandos no mostrados: {{total}}",
         "exposureWarningServer": "Mientras se usa una clave, otras aplicaciones o IA de este servidor podrían leerla.",
-        "noSecureStorageServer": "Este servidor no tiene almacenamiento seguro: la clave no se puede guardar de forma segura y no se envía un mensaje que deba guardarla."
+        "noSecureStorageServer": "En este servidor no se pueden guardar claves de forma segura.",
+        "afterChatOpens": "Podrás guardar claves de forma segura cuando se abra el chat.",
+        "notSent": "{{reason}} No se envió el mensaje."
       }
     },
     "tab": {

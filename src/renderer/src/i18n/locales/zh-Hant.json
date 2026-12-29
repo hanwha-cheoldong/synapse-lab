@@ -25690,7 +25690,7 @@
         "unsupportedSsh": "安全保管不支援 SSH 對話。",
         "unsupportedWsl": "安全保管不支援 WSL 對話。",
         "unsupportedServer": "請更新伺服器，才能在此對話中安全保管金鑰。",
-        "noSecureStorage": "此電腦沒有安全儲存空間，無法安全保管金鑰，需要保管金鑰的訊息也不會傳送。",
+        "noSecureStorage": "此電腦無法安全保管金鑰。",
         "invalidName": "請使用大寫字母、數字和 _（以字母開頭）。不能使用 PATH 等系統名稱。",
         "nameTaken": "已保管同名金鑰。請改名或取代舊值。",
         "tooMany": "此對話保管的金鑰已達上限，請先刪除一個。",
@@ -25707,7 +25707,9 @@
         "commandsReported": "以下是 AI 回報的指令，實際執行內容可能不同：",
         "moreCommands": "未顯示的其他指令：{{total}} 個",
         "exposureWarningServer": "使用金鑰期間，此伺服器上的其他應用程式或 AI 可能能夠讀取它。",
-        "noSecureStorageServer": "此伺服器沒有安全儲存空間，無法安全保管金鑰，需要保管金鑰的訊息也不會傳送。"
+        "noSecureStorageServer": "此伺服器無法安全保管金鑰。",
+        "afterChatOpens": "聊天開啟後即可安全保管金鑰。",
+        "notSent": "{{reason}}訊息未傳送。"
       }
     },
     "tab": {

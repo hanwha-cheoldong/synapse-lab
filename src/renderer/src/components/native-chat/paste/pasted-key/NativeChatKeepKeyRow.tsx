@@ -16,10 +16,27 @@ type Keeping = { offered: boolean; held: ReadonlySet<string>; notice: React.JSX.
 export function useKeepPastedKey(): Keeping | null {
   const t = useTranslate()
   const context = useContext(ChatSecretKeepContext)
-  const scope = chatSecretUiEnabled() ? context : null
+  const shown = chatSecretUiEnabled() ? context : null
+  const scope = shown && 'sessionId' in shown ? shown : null
   const support = useChatSecretSupport(scope)
   const { secrets } = useStoredChatSecrets(support?.ok ? scope : null)
-  const onServer = context !== null && context.environmentId !== null
+  const onServer = scope !== null && scope.environmentId !== null
+  if (shown && 'unopenedAgent' in shown) {
+    return {
+      offered: false,
+      held: new Set(),
+      notice: (
+        <p className="text-muted-foreground">
+          {shown.unopenedAgent === 'claude' || shown.unopenedAgent === 'antigravity'
+            ? t(
+                'components.native-chat.chatSecrets.afterChatOpens',
+                'You can keep keys safely after the chat opens.'
+              )
+            : chatSecretNotice('unsupported_agent')}
+        </p>
+      )
+    }
+  }
   if (!support) {
     return null
   }

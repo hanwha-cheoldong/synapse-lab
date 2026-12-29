@@ -25373,7 +25373,7 @@
         "unsupportedSsh": "La conservation sécurisée n’est pas prise en charge dans les chats SSH.",
         "unsupportedWsl": "La conservation sécurisée n’est pas prise en charge dans les chats WSL.",
         "unsupportedServer": "Mettez le serveur à jour pour conserver des clés en sécurité dans ce chat.",
-        "noSecureStorage": "Cet ordinateur n’a pas de stockage sécurisé : la clé ne peut pas être conservée en sécurité et un message censé la conserver n’est pas envoyé.",
+        "noSecureStorage": "Les clés ne peuvent pas être conservées en sécurité sur cet ordinateur.",
         "invalidName": "Utilisez des majuscules, des chiffres et _ (commencez par une lettre). Les noms système comme PATH sont interdits.",
         "nameTaken": "Une clé de ce nom est déjà conservée. Renommez-la ou remplacez l’ancienne valeur.",
         "tooMany": "Ce chat conserve déjà le nombre maximal de clés. Supprimez-en une d’abord.",
@@ -25390,7 +25390,9 @@
         "commandsReported": "Commandes telles que l’IA les a indiquées ; l’exécution réelle peut différer :",
         "moreCommands": "Autres commandes non affichées : {{total}}",
         "exposureWarningServer": "Pendant l’utilisation d’une clé, d’autres applications ou IA sur ce serveur peuvent la lire.",
-        "noSecureStorageServer": "Ce serveur n’a pas de stockage sécurisé : la clé ne peut pas être conservée en sécurité et un message censé la conserver n’est pas envoyé."
+        "noSecureStorageServer": "Les clés ne peuvent pas être conservées en sécurité sur ce serveur.",
+        "afterChatOpens": "Vous pourrez conserver des clés en sécurité une fois la discussion ouverte.",
+        "notSent": "{{reason}} Le message n’a pas été envoyé."
       }
     },
     "tab": {
