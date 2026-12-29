@@ -37,26 +37,20 @@ it('gives no text to send when the host refuses to store', async () => {
   expect(sent).toEqual({ notice: expect.any(String) })
 })
 
-it('stores a queued edit’s key under that message and saves only the name', async () => {
+it('stores a queued edit’s key under that message and names it in the text read later', async () => {
   rpc.mockResolvedValue({ ok: true, stored: [], weakerProtection: false, guidance: '' })
-  const input = { text: keptMessage() }
+  const text = keptMessage()
 
-  const saved = await storeQueuedEditKeptKeys(input, { kind: 'local' }, queued)
+  const named = await storeQueuedEditKeptKeys(text, { kind: 'local' }, queued)
 
-  expect(saved).toBe(true)
-  expect(input.text).toBe('use OPENAI_API_KEY now')
+  expect(named?.(`${text}, typed meanwhile`)).toBe('use OPENAI_API_KEY now, typed meanwhile')
   expect(rpc.mock.calls[0][2]).toMatchObject({ sessionId: 'chat', messageId: 'queued-message' })
 })
 
-it('does not save a queued edit whose key could not be stored', async () => {
+it('does not name anything when the queued edit’s key could not be stored', async () => {
   rpc.mockResolvedValue({ ok: false, code: 'storage_failed', message: '' })
-  const text = keptMessage()
-  const input = { text }
 
-  const saved = await storeQueuedEditKeptKeys(input, { kind: 'local' }, queued)
-
-  expect(saved).toBe(false)
-  expect(input.text).toBe(text)
+  expect(await storeQueuedEditKeptKeys(keptMessage(), { kind: 'local' }, queued)).toBeNull()
 })
 
 it('never overwrites a kept key the person did not mark to replace', async () => {

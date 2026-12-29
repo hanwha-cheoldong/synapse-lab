@@ -24,7 +24,8 @@ export function NativeChatChatSecretsDock({
 }): React.JSX.Element | null {
   const scope =
     chatSecretUiEnabled() && target.kind === 'local' ? { sessionId, environmentId: null } : null
-  return scope ? <Dock scope={scope} /> : null
+  // Keyed so one chat's denied note and key list never show in the next.
+  return scope ? <Dock key={sessionId} scope={scope} /> : null
 }
 
 function Dock({ scope }: { scope: ChatSecretScope }): React.JSX.Element | null {

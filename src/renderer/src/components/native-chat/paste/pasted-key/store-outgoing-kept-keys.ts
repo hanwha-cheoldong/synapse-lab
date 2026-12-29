@@ -46,24 +46,33 @@ export function storeSentKeptKeys(
   )
 }
 
-/** A queued message's edit: swaps in the names once stored; false to not save. */
+/** A queued message's edit. Resolves to null when not stored, else to what names the stored keys in
+ *  the text as it reads after the wait; that answers null for a key chosen meanwhile. */
 export function storeQueuedEditKeptKeys(
-  input: { text: string },
+  text: string,
   target: RuntimeClientTarget,
   chat: { sessionId: string; messageId: string }
-): Promise<boolean> | null {
-  const keys = keptKeysIn(input.text)
+): Promise<((latest: string) => string | null) | null> | null {
+  const keys = keptKeysIn(text)
   if (!keys) {
     return null
   }
   const environmentId = target.kind === 'local' ? null : target.environmentId
   const scope = { sessionId: chat.sessionId, environmentId }
   return storeOnce(scope, keys, chat.messageId).then((notice) => {
-    if (notice === null) {
-      input.text = keys.text
-    } else {
+    if (notice !== null) {
       toast.error(notice)
+      return null
     }
-    return notice === null
+    return (latest) => {
+      const now = keptKeysIn(latest)
+      if (!now) {
+        return latest
+      }
+      const stored = now.secrets.every((secret) =>
+        keys.secrets.some((key) => key.name === secret.name && key.value === secret.value)
+      )
+      return stored ? now.text : null
+    }
   })
 }
