@@ -2494,9 +2494,6 @@
         "OpenCodeUsagePane": {
           "e04c58327c": "Synapse Lab worktrees only"
         },
-        "ShareUsageCard": {
-          "0eb31e79ee": "Synapse Lab IDE"
-        },
         "StatsHostScope": {
           "tooOldBody": "It runs an older version of Synapse Lab. Update Synapse Lab on {{value0}} to see its token usage here."
         },
@@ -4012,6 +4009,7 @@
       "acknowledgePlanningHandoff": "When I receive a handoff or question from the planning bot, immediately send an acknowledgement with `orca orchestration reply --id <msg>` saying what I will do and where, before starting the work.",
       "androidComposePerformance": "Only when investigating UI jank, dropped frames, excessive recomposition, or doing a Compose performance audit, load `android-compose-performance` (skills/android-compose-performance/SKILL.md in my bot home); do not add perf audits to unrelated tasks.",
       "androidMaterial3": "Only when explicitly asked to follow Material Design 3 (MD3) guidelines, define MD3 theme tokens, or audit MD3 compliance, load `android-material3` (skills/android-material3/SKILL.md in my bot home); do not load it for routine Compose screen tasks, and if the project has its own design system or approved contract tokens, the project's design system wins.",
+      "generateIcons": "Only when asked to create or replace icons, load `generate-icons` (skills/generate-icons/SKILL.md in my bot home) and follow its \"Rules for this bot\" section first. Do not load it for ordinary screen design or review.",
       "koreaSiClient": "When the client is a Korean financial or public institution, or the work is a contracted SI/SM project, load `korea-si` before opening any client source, design file, or screenshot, and follow its permission and data rules. This comes before any other rule that says to read or search the repository, and where it is stricter than another rule here, it wins.",
       "koreaSiPlanning": "When the client is a Korean financial or public institution, or the work is a contracted SI/SM project, load `korea-si-planning` before opening any client document, source, or design, and follow its permission, scope, and handoff rules; where it is stricter than another rule here, it wins.",
       "labels": {
@@ -4022,8 +4020,7 @@
       },
       "productResearch": "Use `product-research` (skills/product-research/SKILL.md in my bot home) only when my owner explicitly asks for in-depth research (심층 조사); that request permits its limited subagents. Otherwise never start it: keep unknowns `TBD` and offer it when the evidence matters.",
       "readOnlyStart": "Change anything (comments, labels, pull requests, posts anywhere but here) until my owner says I can. I start by reading and reporting only.",
-      "webDesignCraft": "When designing or visually reviewing a website or web app screen (not a native app screen), also load `web-design-craft` (skills/web-design-craft/SKILL.md in my bot home) after `sample-design`. It only fills gaps in opening screens, motion, imagery, copy and final checks; where the two differ, `sample-design` wins.",
-      "generateIcons": "Only when asked to create or replace icons, load `generate-icons` (skills/generate-icons/SKILL.md in my bot home) and follow its \"Rules for this bot\" section first. Do not load it for ordinary screen design or review."
+      "webDesignCraft": "When designing or visually reviewing a website or web app screen (not a native app screen), also load `web-design-craft` (skills/web-design-craft/SKILL.md in my bot home) after `sample-design`. It only fills gaps in opening screens, motion, imagery, copy and final checks; where the two differ, `sample-design` wins."
     },
     "teamShare": {
       "addPlaceholderOrca": "Email or Synapse Lab account"

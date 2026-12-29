@@ -327,10 +327,9 @@ export function applyAppIcon(value: unknown): void {
     return
   }
   setAppliedAppIconImage(image)
-  if (process.platform === 'darwin') {
-    // The bundle's layered icon beats the flat classic PNG, so let the Dock draw it.
-    app.dock?.setIcon(app.isPackaged && value === 'classic' ? nativeImage.createEmpty() : image)
-  }
+  // Packaged macOS uses bundle icon.icns for the default dark icon.
+  const useBundleIcon = isMac && app.isPackaged && normalizeAppIconId(value) === 'dark'
+  app.dock?.setIcon(useBundleIcon ? nativeImage.createEmpty() : image)
   for (const window of BrowserWindow.getAllWindows()) {
     if (!window.isDestroyed()) {
       window.setIcon(image)
