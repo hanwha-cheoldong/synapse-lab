@@ -12,7 +12,7 @@ import {
   type ConfluenceDataCenterConnectResult,
   type ConfluenceDataCenterConnectionStatus,
   type ConfluenceDataCenterTestResult
-} from '../../../shared/confluence-datacenter/types'
+} from '#shared/confluence-datacenter/types'
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value && typeof value === 'object')

@@ -1,5 +1,5 @@
-import type { ConfluenceDataCenterAuthMode } from '../../shared/confluence-datacenter/types'
-import { normalizeConfluenceBaseUrl } from '../../shared/confluence-datacenter/url'
+import type { ConfluenceDataCenterAuthMode } from '#shared/confluence-datacenter/types'
+import { normalizeConfluenceBaseUrl } from '#shared/confluence-datacenter/url'
 
 export type ConfluenceDataCenterAuthCredentials =
   | {
@@ -76,17 +76,6 @@ export function getEnvConfluenceAuthConfig(): ConfluenceDataCenterAuthConfig | n
     }
   }
   return null
-}
-
-export function hasUsableConfluenceAuth(
-  auth: ConfluenceDataCenterAuthConfig | null | undefined
-): boolean {
-  if (!auth) {
-    return false
-  }
-  return auth.authMode === 'basic'
-    ? auth.username.length > 0 && auth.password.length > 0
-    : auth.accessToken.length > 0
 }
 
 export function confluenceAuthHeaders(

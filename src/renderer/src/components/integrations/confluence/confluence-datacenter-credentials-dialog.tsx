@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
 import { AlertTriangle, LoaderCircle, Lock, ShieldCheck } from 'lucide-react'
-import type { ConfluenceDataCenterAuthMode } from '../../../../../shared/confluence-datacenter/types'
+import type { ConfluenceDataCenterAuthMode } from '#shared/confluence-datacenter/types'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { Button } from '@/components/ui/button'
 import {
@@ -57,6 +57,101 @@ export function ConfluenceDataCenterCredentialsDialog(
         <ConfluenceCredentialsDialogBody {...props} onConnectingChange={setConnecting} />
       ) : null}
     </Dialog>
+  )
+}
+
+function ConfluenceServerUrlField({
+  baseUrl,
+  disabled,
+  onChange
+}: {
+  baseUrl: string
+  disabled: boolean
+  onChange: (value: string) => void
+}): React.JSX.Element {
+  const t = useTranslate()
+  const baseUrlId = useId()
+  return (
+    <div className="space-y-1.5">
+      <Label htmlFor={baseUrlId}>
+        {t('integrations.confluenceDc.dialog.serverUrl', 'Server URL')}
+      </Label>
+      <Input
+        id={baseUrlId}
+        type="url"
+        autoComplete="off"
+        spellCheck={false}
+        placeholder={t(
+          'integrations.confluenceDc.dialog.serverUrlPlaceholder',
+          'https://confluence.internal.corp/confluence'
+        )}
+        value={baseUrl}
+        disabled={disabled}
+        onChange={(event) => onChange(event.target.value)}
+      />
+      <p className="text-xs text-muted-foreground">
+        {t(
+          'integrations.confluenceDc.dialog.serverUrlHint',
+          'Include any context path if configured (for example, /confluence). Credentials in the URL are not allowed.'
+        )}
+      </p>
+      {isPlainHttpUrl(baseUrl) ? (
+        <p
+          role="alert"
+          className="flex items-start gap-1.5 rounded-md border border-status-warning-border bg-status-warning-background px-2.5 py-2 text-xs text-status-warning-text"
+        >
+          <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
+          <span>
+            {t(
+              'integrations.confluenceDc.dialog.httpWarning',
+              'Warning: Plain HTTP sends credentials and wiki content without encryption. Use HTTPS whenever possible.'
+            )}
+          </span>
+        </p>
+      ) : null}
+    </div>
+  )
+}
+
+function ConfluenceCaFileField({
+  caFile,
+  disabled,
+  onChange
+}: {
+  caFile: string
+  disabled: boolean
+  onChange: (value: string) => void
+}): React.JSX.Element {
+  const t = useTranslate()
+  const caFileId = useId()
+  return (
+    <div className="space-y-1.5">
+      <div className="flex items-center gap-1.5">
+        <ShieldCheck className="size-3.5 text-muted-foreground" />
+        <Label htmlFor={caFileId}>
+          {t('integrations.confluenceDc.dialog.caFile', 'Internal CA PEM file (optional)')}
+        </Label>
+      </div>
+      <Input
+        id={caFileId}
+        type="text"
+        autoComplete="off"
+        spellCheck={false}
+        placeholder={t(
+          'integrations.confluenceDc.dialog.caFilePlaceholder',
+          '/path/to/internal-root-ca.pem'
+        )}
+        value={caFile}
+        disabled={disabled}
+        onChange={(event) => onChange(event.target.value)}
+      />
+      <p className="text-xs text-muted-foreground">
+        {t(
+          'integrations.confluenceDc.dialog.caFileHint',
+          'Leave blank to use your OS trust store. Applies only to Confluence requests; TLS verification is never disabled.'
+        )}
+      </p>
+    </div>
   )
 }
 
@@ -149,6 +244,45 @@ function ConfluenceAuthFields({
   )
 }
 
+async function submitConfluenceConnect(args: {
+  authMode: ConfluenceDataCenterAuthMode
+  baseUrl: string
+  accessToken: string
+  username: string
+  password: string
+  caFile: string
+  fallbackError: string
+}): Promise<{ ok: true } | { ok: false; error: string }> {
+  try {
+    const normalizedCaFile = args.caFile.trim() || null
+    const result = await window.api.confluenceDataCenter.connect(
+      args.authMode === 'basic'
+        ? {
+            baseUrl: args.baseUrl.trim(),
+            authMode: 'basic',
+            username: args.username.trim(),
+            password: args.password,
+            caFile: normalizedCaFile
+          }
+        : {
+            baseUrl: args.baseUrl.trim(),
+            authMode: 'token',
+            accessToken: args.accessToken.trim(),
+            caFile: normalizedCaFile
+          }
+    )
+    if (result.ok) {
+      return { ok: true }
+    }
+    return { ok: false, error: confluenceDataCenterErrorText(result) }
+  } catch (error) {
+    return {
+      ok: false,
+      error: error instanceof Error ? error.message : args.fallbackError
+    }
+  }
+}
+
 function ConfluenceCredentialsDialogBody({
   onOpenChange,
   initialAuthMode,
@@ -162,10 +296,6 @@ function ConfluenceCredentialsDialogBody({
 }): React.JSX.Element {
   const t = useTranslate()
   const mountedRef = useMountedRef()
-  const baseUrlId = useId()
-  const caFileId = useId()
-  const errorId = useId()
-
   const [authMode, setAuthMode] = useState<ConfluenceDataCenterAuthMode>(initialAuthMode ?? 'token')
   const [baseUrl, setBaseUrl] = useState(initialBaseUrl ?? '')
   const [accessToken, setAccessToken] = useState('')
@@ -178,24 +308,24 @@ function ConfluenceCredentialsDialogBody({
   const connecting = connectState === 'connecting'
   const disabled = environmentManaged || connecting
   const isTokenMode = authMode === 'token'
-  const showHttpWarning = isPlainHttpUrl(baseUrl)
-  const hasRequiredFields =
+  const canSubmit =
+    !disabled &&
     Boolean(baseUrl.trim()) &&
     (isTokenMode ? Boolean(accessToken.trim()) : Boolean(username.trim()) && Boolean(password))
-  const canSubmit = !disabled && hasRequiredFields
 
-  const clearErrorOnEdit = (): void => {
+  const clearError = (): void => {
     if (connectState === 'error') {
       setConnectState('idle')
       setConnectError(null)
     }
   }
 
-  const isDraftDirty = (): boolean =>
-    baseUrl !== (initialBaseUrl ?? '') ||
-    caFile !== '' ||
-    (isTokenMode ? accessToken !== '' : username !== (initialUsername ?? '') || password !== '')
-  const guardOutsideDismiss = preventOutsideDismissWhenDirty(isDraftDirty)
+  const guardOutsideDismiss = preventOutsideDismissWhenDirty(
+    () =>
+      baseUrl !== (initialBaseUrl ?? '') ||
+      caFile !== '' ||
+      (isTokenMode ? accessToken !== '' : username !== (initialUsername ?? '') || password !== '')
+  )
 
   const handleConnect = async (): Promise<void> => {
     if (!canSubmit) {
@@ -204,53 +334,32 @@ function ConfluenceCredentialsDialogBody({
     setConnectState('connecting')
     onConnectingChange(true)
     setConnectError(null)
-    try {
-      const normalizedCaFile = caFile.trim() || null
-      const result = await window.api.confluenceDataCenter.connect(
-        authMode === 'basic'
-          ? {
-              baseUrl: baseUrl.trim(),
-              authMode: 'basic',
-              username: username.trim(),
-              password,
-              caFile: normalizedCaFile
-            }
-          : {
-              baseUrl: baseUrl.trim(),
-              authMode: 'token',
-              accessToken: accessToken.trim(),
-              caFile: normalizedCaFile
-            }
+    const outcome = await submitConfluenceConnect({
+      authMode,
+      baseUrl,
+      accessToken,
+      username,
+      password,
+      caFile,
+      fallbackError: t(
+        'integrations.confluenceDc.dialog.connectFailed',
+        'Could not connect to Confluence Data Center.'
       )
-      if (!mountedRef.current) {
-        return
-      }
-      if (result.ok) {
-        setAccessToken('')
-        setPassword('')
-        setConnectState('idle')
-        onConnectingChange(false)
-        onOpenChange(false)
-        onConnected?.()
-        return
-      }
-      setConnectState('error')
-      onConnectingChange(false)
-      setConnectError(confluenceDataCenterErrorText(result))
-    } catch (error) {
-      if (mountedRef.current) {
-        setConnectState('error')
-        onConnectingChange(false)
-        setConnectError(
-          error instanceof Error
-            ? error.message
-            : t(
-                'integrations.confluenceDc.dialog.connectFailed',
-                'Could not connect to Confluence Data Center.'
-              )
-        )
-      }
+    })
+    if (!mountedRef.current) {
+      return
     }
+    onConnectingChange(false)
+    if (outcome.ok) {
+      setAccessToken('')
+      setPassword('')
+      setConnectState('idle')
+      onOpenChange(false)
+      onConnected?.()
+      return
+    }
+    setConnectState('error')
+    setConnectError(outcome.error)
   }
 
   return (
@@ -280,7 +389,6 @@ function ConfluenceCredentialsDialogBody({
           )}
         </DialogDescription>
       </DialogHeader>
-
       <form
         className="space-y-4 py-1"
         onSubmit={(event) => {
@@ -300,7 +408,7 @@ function ConfluenceCredentialsDialogBody({
             onValueChange={(value) => {
               if (value === 'token' || value === 'basic') {
                 setAuthMode(value)
-                clearErrorOnEdit()
+                clearError()
               }
             }}
           >
@@ -312,100 +420,41 @@ function ConfluenceCredentialsDialogBody({
             </ToggleGroupItem>
           </ToggleGroup>
         </div>
-
-        <div className="space-y-1.5">
-          <Label htmlFor={baseUrlId}>
-            {t('integrations.confluenceDc.dialog.serverUrl', 'Server URL')}
-          </Label>
-          <Input
-            id={baseUrlId}
-            type="url"
-            autoComplete="off"
-            spellCheck={false}
-            placeholder={t(
-              'integrations.confluenceDc.dialog.serverUrlPlaceholder',
-              'https://confluence.internal.corp/confluence'
-            )}
-            value={baseUrl}
-            disabled={disabled}
-            onChange={(event) => {
-              setBaseUrl(event.target.value)
-              clearErrorOnEdit()
-            }}
-          />
-          <p className="text-xs text-muted-foreground">
-            {t(
-              'integrations.confluenceDc.dialog.serverUrlHint',
-              'Include any context path if configured (for example, /confluence). Credentials in the URL are not allowed.'
-            )}
-          </p>
-          {showHttpWarning ? (
-            <p
-              role="alert"
-              className="flex items-start gap-1.5 rounded-md border border-status-warning-border bg-status-warning-background px-2.5 py-2 text-xs text-status-warning-text"
-            >
-              <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
-              <span>
-                {t(
-                  'integrations.confluenceDc.dialog.httpWarning',
-                  'Warning: Plain HTTP sends credentials and wiki content without encryption. Use HTTPS whenever possible.'
-                )}
-              </span>
-            </p>
-          ) : null}
-        </div>
-
+        <ConfluenceServerUrlField
+          baseUrl={baseUrl}
+          disabled={disabled}
+          onChange={(v) => {
+            setBaseUrl(v)
+            clearError()
+          }}
+        />
         <ConfluenceAuthFields
           isTokenMode={isTokenMode}
           accessToken={accessToken}
           username={username}
           password={password}
           disabled={disabled}
-          onAccessTokenChange={(value) => {
-            setAccessToken(value)
-            clearErrorOnEdit()
+          onAccessTokenChange={(v) => {
+            setAccessToken(v)
+            clearError()
           }}
-          onUsernameChange={(value) => {
-            setUsername(value)
-            clearErrorOnEdit()
+          onUsernameChange={(v) => {
+            setUsername(v)
+            clearError()
           }}
-          onPasswordChange={(value) => {
-            setPassword(value)
-            clearErrorOnEdit()
+          onPasswordChange={(v) => {
+            setPassword(v)
+            clearError()
           }}
         />
-
-        <div className="space-y-1.5">
-          <div className="flex items-center gap-1.5">
-            <ShieldCheck className="size-3.5 text-muted-foreground" />
-            <Label htmlFor={caFileId}>
-              {t('integrations.confluenceDc.dialog.caFile', 'Internal CA PEM file (optional)')}
-            </Label>
-          </div>
-          <Input
-            id={caFileId}
-            type="text"
-            autoComplete="off"
-            spellCheck={false}
-            placeholder={t(
-              'integrations.confluenceDc.dialog.caFilePlaceholder',
-              '/path/to/internal-root-ca.pem'
-            )}
-            value={caFile}
-            disabled={disabled}
-            onChange={(event) => {
-              setCaFile(event.target.value)
-              clearErrorOnEdit()
-            }}
-          />
-          <p className="text-xs text-muted-foreground">
-            {t(
-              'integrations.confluenceDc.dialog.caFileHint',
-              'Leave blank to use your OS trust store. Applies only to Confluence requests; TLS verification is never disabled.'
-            )}
-          </p>
-        </div>
-
+        <ConfluenceCaFileField
+          caFile={caFile}
+          disabled={disabled}
+          onChange={(v) => {
+            setCaFile(v)
+            clearError()
+          }}
+        />
         <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
           <Lock className="mt-0.5 size-3.5 shrink-0" />
           <span>
@@ -415,13 +464,11 @@ function ConfluenceCredentialsDialogBody({
             )}
           </span>
         </p>
-
         {connectError ? (
-          <p id={errorId} role="alert" className="text-xs text-destructive">
+          <p role="alert" className="text-xs text-destructive">
             {connectError}
           </p>
         ) : null}
-
         <DialogFooter>
           <Button
             type="button"

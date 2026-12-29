@@ -1,5 +1,5 @@
 import { translate } from '@/i18n/i18n'
-import type { ConfluenceDataCenterFailureCode } from '../../../../shared/confluence-datacenter/types'
+import type { ConfluenceDataCenterFailureCode } from '#shared/confluence-datacenter/types'
 
 const COPY: Record<ConfluenceDataCenterFailureCode, () => string> = {
   invalidInput: () =>

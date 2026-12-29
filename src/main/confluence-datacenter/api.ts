@@ -8,13 +8,13 @@ import {
   type ConfluenceSpaceListResult,
   type ConfluenceUpdatePageArgs,
   type ConfluenceWriteResult
-} from '../../shared/confluence-datacenter/types'
-import { escapeCqlString, validateConfluencePageId } from '../../shared/confluence-datacenter/url'
+} from '#shared/confluence-datacenter/types'
+import { escapeCqlString, validateConfluencePageId } from '#shared/confluence-datacenter/url'
 import {
   detectStorageLossRisk,
   plainTextToStorageFormat,
   storageFormatToPlainText
-} from '../../shared/confluence-datacenter/storage-format'
+} from '#shared/confluence-datacenter/storage-format'
 import type { ConfluenceDataCenterAuthConfig } from './auth-config'
 import {
   CONFLUENCE_READ_TIMEOUT_MS,

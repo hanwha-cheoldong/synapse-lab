@@ -7,7 +7,7 @@ import {
   escapeCqlString,
   normalizeConfluenceBaseUrl,
   validateConfluencePageId
-} from '../../shared/confluence-datacenter/url'
+} from '#shared/confluence-datacenter/url'
 import {
   buildConfluenceCql,
   createConfluencePage,
@@ -29,7 +29,7 @@ import {
   connectConfluenceDataCenter,
   getConfluenceDataCenterConnectionStatus
 } from './credential-connection'
-import { _resetSecretStoreForTests, setSecretStore } from '../../shared/secure-storage/secret-store'
+import { _resetSecretStoreForTests, setSecretStore } from '#shared/secure-storage/secret-store'
 
 type RecordedRequest = {
   method: string

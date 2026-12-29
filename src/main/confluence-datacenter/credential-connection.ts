@@ -4,8 +4,8 @@ import {
   type ConfluenceDataCenterConnectionStatus,
   type ConfluenceDataCenterConnectResult,
   type ConfluenceDataCenterTestResult
-} from '../../shared/confluence-datacenter/types'
-import { normalizeConfluenceBaseUrl } from '../../shared/confluence-datacenter/url'
+} from '#shared/confluence-datacenter/types'
+import { normalizeConfluenceBaseUrl } from '#shared/confluence-datacenter/url'
 import { getEnvConfluenceAuthConfig, type ConfluenceDataCenterAuthConfig } from './auth-config'
 import { validateCaPemFile } from './ca-agent'
 import {

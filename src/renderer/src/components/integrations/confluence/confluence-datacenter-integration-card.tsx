@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AlertTriangle, BookOpen, LoaderCircle, ShieldCheck, Unlink } from 'lucide-react'
-import type { ConfluenceDataCenterConnectionStatus } from '../../../../../shared/confluence-datacenter/types'
+import type { ConfluenceDataCenterConnectionStatus } from '#shared/confluence-datacenter/types'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -50,6 +50,50 @@ function getStatusLabel(status: CardStatus, t: ReturnType<typeof useTranslate>):
       return t('integrations.confluenceDc.status.unavailable', 'Unavailable')
     case 'not-configured':
       return t('integrations.confluenceDc.status.notConfigured', 'Not configured')
+  }
+}
+
+async function runConfluenceConnectionTest(
+  t: ReturnType<typeof useTranslate>
+): Promise<{ ok: boolean; text: string }> {
+  try {
+    const result = await window.api.confluenceDataCenter.test()
+    if (result.ok) {
+      return {
+        ok: true,
+        text: t(
+          'integrations.confluenceDc.card.testSuccess',
+          'Connection verified ({{account}}).',
+          { account: result.account ?? result.username ?? result.baseUrl }
+        )
+      }
+    }
+    return { ok: false, text: confluenceDataCenterErrorText(result) }
+  } catch (error) {
+    return {
+      ok: false,
+      text:
+        readIpcErrorMessage(error) ??
+        t(
+          'integrations.confluenceDc.card.testFailed',
+          'Could not verify the Confluence Data Center connection.'
+        )
+    }
+  }
+}
+
+async function runConfluenceDisconnect(t: ReturnType<typeof useTranslate>): Promise<string | null> {
+  try {
+    await window.api.confluenceDataCenter.disconnect()
+    return null
+  } catch (error) {
+    return (
+      readIpcErrorMessage(error) ??
+      t(
+        'integrations.confluenceDc.card.disconnectFailed',
+        'Could not remove the saved Confluence Data Center credential.'
+      )
+    )
   }
 }
 
@@ -180,19 +224,13 @@ export function ConfluenceDataCenterIntegrationCard({
   const loadConnection = useCallback(async () => {
     const generation = ++generationRef.current
     setChecking(true)
-    try {
-      const next = await window.api.confluenceDataCenter.status()
-      if (mountedRef.current && generation === generationRef.current) {
-        setConnection(next)
-        setConnectionLoadFailed(false)
-        setChecking(false)
-      }
-    } catch {
-      if (mountedRef.current && generation === generationRef.current) {
-        setConnectionLoadFailed(true)
-        setChecking(false)
-      }
+    const next = await window.api.confluenceDataCenter.status().catch(() => null)
+    if (!mountedRef.current || generation !== generationRef.current) {
+      return
     }
+    setConnection(next)
+    setConnectionLoadFailed(next === null)
+    setChecking(false)
   }, [mountedRef])
 
   useEffect(() => {
@@ -206,67 +244,26 @@ export function ConfluenceDataCenterIntegrationCard({
   const handleTestConnection = async (): Promise<void> => {
     setTesting(true)
     setTestMessage(null)
-    try {
-      const result = await window.api.confluenceDataCenter.test()
-      if (!mountedRef.current) {
-        return
-      }
-      if (result.ok) {
-        setTestMessage({
-          ok: true,
-          text: t(
-            'integrations.confluenceDc.card.testSuccess',
-            'Connection verified ({{account}}).',
-            { account: result.account ?? result.username ?? result.baseUrl }
-          )
-        })
-      } else {
-        setTestMessage({ ok: false, text: confluenceDataCenterErrorText(result) })
-      }
-    } catch (error) {
-      if (mountedRef.current) {
-        setTestMessage({
-          ok: false,
-          text:
-            readIpcErrorMessage(error) ??
-            t(
-              'integrations.confluenceDc.card.testFailed',
-              'Could not verify the Confluence Data Center connection.'
-            )
-        })
-      }
-    } finally {
-      if (mountedRef.current) {
-        setTesting(false)
-      }
+    const message = await runConfluenceConnectionTest(t)
+    if (mountedRef.current) {
+      setTestMessage(message)
+      setTesting(false)
     }
   }
 
   const handleDisconnect = async (): Promise<void> => {
     setDisconnecting(true)
     setDisconnectError(null)
-    try {
-      await window.api.confluenceDataCenter.disconnect()
-      if (mountedRef.current) {
+    const errorMessage = await runConfluenceDisconnect(t)
+    if (mountedRef.current) {
+      setDisconnectError(errorMessage)
+      if (!errorMessage) {
         setDisconnectConfirmOpen(false)
         setTestMessage(null)
       }
-    } catch (error) {
-      if (mountedRef.current) {
-        setDisconnectError(
-          readIpcErrorMessage(error) ??
-            t(
-              'integrations.confluenceDc.card.disconnectFailed',
-              'Could not remove the saved Confluence Data Center credential.'
-            )
-        )
-      }
-    } finally {
-      if (mountedRef.current) {
-        setDisconnecting(false)
-      }
-      void loadConnection()
+      setDisconnecting(false)
     }
+    void loadConnection()
   }
 
   const summaryDescription = connected
@@ -310,7 +307,6 @@ export function ConfluenceDataCenterIntegrationCard({
               )}
             </p>
           ) : null}
-
           <UnsealedCredentialNotice
             protection={currentConnection?.credentialProtection ?? null}
             credentialName={t(
@@ -318,7 +314,6 @@ export function ConfluenceDataCenterIntegrationCard({
               'Your Confluence Data Center credential'
             )}
           />
-
           {connected && currentConnection ? (
             <ConfluenceConnectionRow
               connection={currentConnection}
@@ -326,7 +321,6 @@ export function ConfluenceDataCenterIntegrationCard({
               onRequestDisconnect={() => setDisconnectConfirmOpen(true)}
             />
           ) : null}
-
           {testMessage ? (
             <p
               role={testMessage.ok ? 'status' : 'alert'}
@@ -337,9 +331,7 @@ export function ConfluenceDataCenterIntegrationCard({
               {testMessage.text}
             </p>
           ) : null}
-
           {disconnectError ? <p className="text-xs text-destructive">{disconnectError}</p> : null}
-
           {connectionLoadFailed ? (
             <p role="alert" className="text-xs text-destructive">
               {t(
@@ -348,7 +340,6 @@ export function ConfluenceDataCenterIntegrationCard({
               )}
             </p>
           ) : null}
-
           {!connected && !connectionLoadFailed ? (
             <p className="text-xs text-muted-foreground">
               {t(
@@ -357,7 +348,6 @@ export function ConfluenceDataCenterIntegrationCard({
               )}
             </p>
           ) : null}
-
           <div className="flex items-center gap-2">
             {connected ? (
               <Button
@@ -376,7 +366,6 @@ export function ConfluenceDataCenterIntegrationCard({
           </div>
         </IntegrationCardDetails>
       ) : null}
-
       <ConfluenceDataCenterCredentialsDialog
         open={dialogOpen}
         onOpenChange={setDialogOpen}
@@ -389,7 +378,6 @@ export function ConfluenceDataCenterIntegrationCard({
           void loadConnection()
         }}
       />
-
       <ConfluenceDisconnectDialog
         open={disconnectConfirmOpen}
         disconnecting={disconnecting}

@@ -7,8 +7,8 @@ import {
   ConfluenceSearchParams,
   ConfluenceSpacesParams,
   ConfluenceUpdateParams
-} from '../../../../../../shared/rpc-contract/confluence/confluence-params'
-import { confluenceDataCenterConnectFailure } from '../../../../../../shared/confluence-datacenter/types'
+} from '#shared/rpc-contract/confluence/confluence-params'
+import { confluenceDataCenterConnectFailure } from '#shared/confluence-datacenter/types'
 import {
   connectConfluenceDataCenter,
   disconnectConfluenceDataCenter,

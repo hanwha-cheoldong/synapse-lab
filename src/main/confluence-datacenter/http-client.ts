@@ -4,14 +4,13 @@ import { connectionFailure } from '../network/connection-failure'
 import { cancelUnreadResponseBody } from '../lib/unread-response-body'
 import {
   FetchResponseBodyTooLargeError,
-  readFetchResponseJsonWithinLimit,
-  readFetchResponseTextWithinLimit
-} from '../../shared/network/fetch-response-body'
+  readFetchResponseJsonWithinLimit
+} from '#shared/network/fetch-response-body'
 import {
   CONFLUENCE_DC_FAILURE_COPY,
   type ConfluenceDataCenterFailureCode
-} from '../../shared/confluence-datacenter/types'
-import { validateSameOriginRedirect } from '../../shared/confluence-datacenter/url'
+} from '#shared/confluence-datacenter/types'
+import { validateSameOriginRedirect } from '#shared/confluence-datacenter/url'
 import { confluenceAuthHeaders, type ConfluenceDataCenterAuthConfig } from './auth-config'
 import { fetchWithScopedCa, validateCaPemFile } from './ca-agent'
 
@@ -74,14 +73,6 @@ function mapHttpStatusToErrorCode(status: number): ConfluenceDataCenterFailureCo
     return 'serverError'
   }
   return 'unreachable'
-}
-
-function looksLikeHtml(contentType: string, bodyText: string): boolean {
-  if (contentType.toLowerCase().includes('text/html')) {
-    return true
-  }
-  const trimmed = bodyText.trimStart().slice(0, 32).toLowerCase()
-  return trimmed.startsWith('<!doctype html') || trimmed.startsWith('<html')
 }
 
 async function dispatchOnce(
@@ -198,14 +189,4 @@ export async function requestConfluenceJson<T>(
   }
 
   throw new ConfluenceHttpError('crossOriginRedirect')
-}
-
-export async function readConfluenceTextErrorSafe(response: Response): Promise<boolean> {
-  try {
-    const contentType = response.headers.get('content-type') ?? ''
-    const snippet = await readFetchResponseTextWithinLimit(response, 1024)
-    return looksLikeHtml(contentType, snippet)
-  } catch {
-    return false
-  }
 }

@@ -4,7 +4,7 @@ import type {
   ConfluenceDataCenterConnectResult,
   ConfluenceDataCenterConnectionStatus,
   ConfluenceDataCenterTestResult
-} from '../../shared/confluence-datacenter/types'
+} from '#shared/confluence-datacenter/types'
 
 export type ConfluenceDataCenterApi = {
   connect: (args: ConfluenceDataCenterConnectArgs) => Promise<ConfluenceDataCenterConnectResult>

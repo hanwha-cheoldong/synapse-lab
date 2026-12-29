@@ -12,7 +12,7 @@ import type {
   ConfluenceSearchResult,
   ConfluenceSpaceListResult,
   ConfluenceWriteResult
-} from '../../shared/confluence-datacenter/types'
+} from '#shared/confluence-datacenter/types'
 
 function rejectSecretFlags(flags: Map<string, string | boolean>): void {
   for (const name of ['token', 'password', 'access-token', 'secret']) {

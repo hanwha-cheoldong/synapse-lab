@@ -9,9 +9,9 @@ import {
   writeEncryptedCredential
 } from '../credentials/integration-credential-file'
 import { readCredentialFileProtection } from '../credentials/credential-file-protection'
-import type { ConfluenceDataCenterAuthMode } from '../../shared/confluence-datacenter/types'
-import { normalizeConfluenceBaseUrl } from '../../shared/confluence-datacenter/url'
-import type { SecretAtRestProtection } from '../../shared/secure-storage/secret-at-rest-protection'
+import type { ConfluenceDataCenterAuthMode } from '#shared/confluence-datacenter/types'
+import { normalizeConfluenceBaseUrl } from '#shared/confluence-datacenter/url'
+import type { SecretAtRestProtection } from '#shared/secure-storage/secret-at-rest-protection'
 import { normalizeAuthMode } from './auth-config'
 
 // Plaintext display metadata lets status reads avoid keychain prompts.
