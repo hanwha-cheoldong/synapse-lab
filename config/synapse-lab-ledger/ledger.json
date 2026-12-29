@@ -2318,23 +2318,33 @@
         },
         {
           "type": "contains",
-          "file": "src/renderer/src/components/native-chat/chat-secrets/chat-secret-ui-gate.ts",
+          "file": "src/renderer/src/components/native-chat/session/structured/delivery/use-structured-agent-session-sends.ts",
+          "text": "clientMessageId: request.clientMessageId"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/renderer/src/components/native-chat/paste/pasted-key/NativeChatKeepKeyRow.tsx",
           "text": "synapseLab.chatSecretsPreview"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/renderer/src/components/native-chat/paste/pasted-key/NativeChatKeepKeyRow.tsx",
+          "text": "chatSecretUiEnabled"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/renderer/src/components/native-chat/chat-secrets/NativeChatChatSecretsDock.tsx",
+          "text": "chatSecretUiEnabled"
         },
         {
           "type": "contains",
           "file": "src/renderer/src/components/native-chat/paste/pasted-key/NativeChatKeepKeyRow.tsx",
-          "text": "chatSecretUiEnabled()"
+          "text": "isMacUserAgent()"
         },
         {
           "type": "contains",
-          "file": "src/renderer/src/components/native-chat/chat-secrets/NativeChatChatSecretsDock.tsx",
-          "text": "chatSecretUiEnabled()"
-        },
-        {
-          "type": "contains",
-          "file": "src/renderer/src/components/native-chat/session/structured/delivery/use-structured-agent-session-sends.ts",
-          "text": "clientMessageId: request.clientMessageId"
+          "file": "src/shared/chat-secrets/chat-secret.ts",
+          "text": "chat.platform === 'darwin' ? null : 'platform'"
         }
       ],
       "tests": [
@@ -2345,7 +2355,8 @@
         "src/main/runtime/rpc/methods/chat-secrets.test.ts",
         "src/renderer/src/components/native-chat/session/structured/delivery/use-structured-agent-session-sends-kept-id.test.tsx",
         "src/renderer/src/components/native-chat/queue/editing/use-structured-agent-session-queued-edit-kept-keys.test.tsx",
-        "src/renderer/src/components/native-chat/paste/pasted-key/kept-key-choice.test.tsx"
+        "src/renderer/src/components/native-chat/paste/pasted-key/kept-key-choice.test.tsx",
+        "src/renderer/src/components/native-chat/chat-secrets/chat-secret-availability.test.tsx"
       ]
     }
   ]
