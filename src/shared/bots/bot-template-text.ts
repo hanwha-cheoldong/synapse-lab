@@ -158,6 +158,10 @@ function translatedSkillName(skill: BotTemplateSkill, t: Translate): string {
       return t('bots.templateSkills.androidCleanArchitecture', 'android-clean-architecture')
     case 'android-compose-patterns':
       return t('bots.templateSkills.androidComposePatterns', 'android-compose-patterns')
+    case 'android-compose-performance':
+      return t('bots.templateSkills.androidComposePerformance', 'android-compose-performance')
+    case 'android-material3':
+      return t('bots.templateSkills.androidMaterial3', 'android-material3')
     case 'kotlin-coroutines-flows':
       return t('bots.templateSkills.kotlinCoroutinesFlows', 'kotlin-coroutines-flows')
     case 'kotlin-tdd-testing':

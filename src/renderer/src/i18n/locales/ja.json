@@ -34541,6 +34541,8 @@
         "sample-design": "画面の設計とレビューに使う基本デザイン基準：正確なトークン値とモバイル補足資料。",
         "web-design-craft": "sample-design が扱わないWeb画面の基準：ページ種別ごとのファーストビュー、モーション、画像、文言、仕上げ前の確認。",
         "product-research": "詳細な調査を依頼したときだけ実行する市場・競合調査：限られたサブ Agentと出典確認。",
+        "android-compose-performance": "カクつきや過剰な再コンポーズがあるときだけ読み込む Jetpack Compose のパフォーマンス監査: リリースビルドで計測、診断、修正、検証。",
+        "android-material3": "必要なときだけ読み込む Material 3 Compose のトークン、コンポーネント、準拠監査。プロジェクトのデザインシステムが優先されます。",
         "generate-icons": "プロジェクトのデザインシステムに合うオリジナルSVGアイコン一式を描き、先にサンプルの承認を得ます。自動検査には Python 3.8 以上が必要です。"
       },
       "serverLegacySystems": "レガシーシステム",
@@ -34551,6 +34553,8 @@
       "sampleDesign": "基本デザイン基準",
       "webDesignCraft": "Web画面デザイン補完",
       "productResearch": "製品の詳細調査",
+      "androidComposePerformance": "Compose パフォーマンス監査",
+      "androidMaterial3": "Material 3 デザイン",
       "generateIcons": "アイコン制作"
     },
     "google": {
@@ -35436,6 +35440,8 @@
       "koreaSiPlanning": "顧客が韓国の金融機関・公共機関、または請負のSI/SM案件の場合は、顧客の文書、ソース、デザインを開く前に`korea-si-planning`を読み込み、処理許可、範囲、引き継ぎの規則に従います。ここの他の規則より厳しい場合はこちらを優先します。",
       "webDesignCraft": "WebサイトやWebアプリの画面（ネイティブアプリ画面は除く）を設計または目視レビューするときは、`sample-design` の次に `web-design-craft`（ボットホームの skills/web-design-craft/SKILL.md）も読み込みます。ファーストビュー、モーション、画像、文言、最終確認の不足分だけを補い、両者が異なる場合は `sample-design` を優先します。",
       "productResearch": "`product-research`（ボットホームの skills/product-research/SKILL.md）は、所有者が詳細な調査を明確に依頼した場合にのみ使います。その依頼は限られたサブ Agentの使用を許可します。それ以外では開始せず、不明点は `TBD` のままにして、根拠が重要なときに調査を提案します。",
+      "androidComposePerformance": "UI のカクつき、フレーム落ち、過剰な再コンポーズを調査するとき、または Compose のパフォーマンス監査を行うときだけ、`android-compose-performance` を読み込みます（ボットのホームの skills/android-compose-performance/SKILL.md）。無関係な作業にパフォーマンス監査を追加しません。",
+      "androidMaterial3": "Material Design 3（MD3）ガイドラインの遵守、MD3 テーマトークンの定義、または MD3 準拠監査を明示的に求められたときだけ、`android-material3` を読み込みます（ボットのホームの skills/android-material3/SKILL.md）。通常の Compose 画面作業では読み込まず、プロジェクトに独自のデザインシステムや承認済みの契約トークンがある場合は、プロジェクトのデザインシステムが優先されます。",
       "generateIcons": "アイコンの作成や置き換えを依頼されたときだけ `generate-icons`（ボットホームの skills/generate-icons/SKILL.md）を読み込み、まず \"Rules for this bot\" の節に従います。通常の画面設計やレビューでは読み込みません。"
     }
   },

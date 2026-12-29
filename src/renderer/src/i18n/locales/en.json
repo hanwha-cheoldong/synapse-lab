@@ -35289,6 +35289,8 @@
         "android-planner": "4-step planning process, Search-First reuse, phased steps, testing strategy, and risk mitigations.",
         "android-clean-architecture": "Clean Architecture module boundaries, pure-Kotlin domain, UseCases, Repositories, Mappers, and Hilt DI.",
         "android-compose-patterns": "Android Jetpack Compose state management, Event Sink, Type-Safe Navigation, WindowInsets, and TalkBack a11y.",
+        "android-compose-performance": "On-demand Jetpack Compose performance audit for jank and excessive recomposition: Measure, Diagnose, Fix, Verify on release builds.",
+        "android-material3": "On-demand Material 3 Compose tokens, components, and compliance audit; the project design system takes precedence.",
         "kotlin-coroutines-flows": "Idiomatic Kotlin, structured concurrency, StateFlow/SharedFlow, dispatcher injection, and cancellation safety.",
         "kotlin-tdd-testing": "TDD workflow with JUnit/Kotest, MockK, Fake repositories, runTest, Turbine Flow testing, and Kover coverage.",
         "kotlin-code-review": "Severity-ranked Kotlin/Android code review for architecture, security, coroutines, Compose, and Gradle.",
@@ -35352,6 +35354,8 @@
       "androidPlanner": "android-planner",
       "androidCleanArchitecture": "android-clean-architecture",
       "androidComposePatterns": "android-compose-patterns",
+      "androidComposePerformance": "android-compose-performance",
+      "androidMaterial3": "android-material3",
       "kotlinCoroutinesFlows": "kotlin-coroutines-flows",
       "kotlinTddTesting": "kotlin-tdd-testing",
       "kotlinCodeReview": "kotlin-code-review",
@@ -35698,6 +35702,8 @@
       "koreaSiPlanning": "When the client is a Korean financial or public institution, or the work is a contracted SI/SM project, load `korea-si-planning` before opening any client document, source, or design, and follow its permission, scope, and handoff rules; where it is stricter than another rule here, it wins.",
       "webDesignCraft": "When designing or visually reviewing a website or web app screen (not a native app screen), also load `web-design-craft` (skills/web-design-craft/SKILL.md in my bot home) after `sample-design`. It only fills gaps in opening screens, motion, imagery, copy and final checks; where the two differ, `sample-design` wins.",
       "productResearch": "Use `product-research` (skills/product-research/SKILL.md in my bot home) only when my owner explicitly asks for in-depth research (심층 조사); that request permits its limited subagents. Otherwise never start it: keep unknowns `TBD` and offer it when the evidence matters.",
+      "androidComposePerformance": "Only when investigating UI jank, dropped frames, excessive recomposition, or doing a Compose performance audit, load `android-compose-performance` (skills/android-compose-performance/SKILL.md in my bot home); do not add perf audits to unrelated tasks.",
+      "androidMaterial3": "Only when explicitly asked to follow Material Design 3 (MD3) guidelines, define MD3 theme tokens, or audit MD3 compliance, load `android-material3` (skills/android-material3/SKILL.md in my bot home); do not load it for routine Compose screen tasks, and if the project has its own design system or approved contract tokens, the project's design system wins.",
       "generateIcons": "Only when asked to create or replace icons, load `generate-icons` (skills/generate-icons/SKILL.md in my bot home) and follow its \"Rules for this bot\" section first. Do not load it for ordinary screen design or review."
     },
     "telegram": {

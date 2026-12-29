@@ -34358,6 +34358,8 @@
         "sample-design": "Standard-Designbasis mit genauen Token-Werten und Mobil-Ergänzung zum Entwerfen und Prüfen von Bildschirmen.",
         "web-design-craft": "Ergänzt sample-design für Web-Oberflächen: erster Bildschirm je Seitentyp, Bewegung, Bilder, Texte und Abschlussprüfung.",
         "product-research": "Quellengeprüfte Markt- und Wettbewerbsrecherche mit wenigen Subagenten, nur wenn du eine gründliche Recherche anforderst.",
+        "android-compose-performance": "Jetpack-Compose-Leistungsaudit bei Bedarf gegen Ruckeln und übermäßige Rekomposition: in Release-Builds messen, diagnostizieren, beheben, verifizieren.",
+        "android-material3": "Material-3-Tokens, -Komponenten und Konformitätsprüfung für Compose bei Bedarf; das Designsystem des Projekts hat Vorrang.",
         "generate-icons": "Zeichnet ein eigenes SVG-Icon-Set passend zum Designsystem des Projekts und holt zuerst die Freigabe eines Musters ein. Die Prüfungen brauchen Python 3.8+."
       },
       "serverLegacySystems": "Altsysteme",
@@ -34368,6 +34370,8 @@
       "sampleDesign": "Standard-Designbasis",
       "webDesignCraft": "Webdesign-Ergänzung",
       "productResearch": "Produktrecherche",
+      "androidComposePerformance": "Compose-Leistungsaudit",
+      "androidMaterial3": "Material-3-Design",
       "generateIcons": "Icon-Erstellung"
     },
     "google": {
@@ -35254,6 +35258,8 @@
       "koreaSiPlanning": "Ist der Kunde eine koreanische Finanz- oder Behördeneinrichtung oder ist es ein beauftragtes SI/SM-Projekt, lade `korea-si-planning`, bevor du Dokumente, Quellcode oder Designs des Kunden öffnest, und befolge die Regeln zu Freigabe, Umfang und Übergabe; wo sie strenger sind, haben sie Vorrang.",
       "webDesignCraft": "Beim Entwerfen oder visuellen Prüfen einer Website- oder Web-App-Oberfläche (keine native App) nach `sample-design` auch `web-design-craft` (skills/web-design-craft/SKILL.md in meinem Bot-Ordner) laden. Es füllt nur Lücken bei erstem Bildschirm, Bewegung, Bildern, Texten und Abschlussprüfung; bei Abweichungen gilt `sample-design`.",
       "productResearch": "`product-research` (skills/product-research/SKILL.md in meinem Bot-Ordner) nur verwenden, wenn mein Eigentümer ausdrücklich eine gründliche Recherche verlangt; diese Anfrage erlaubt die begrenzten Subagenten. Sonst nie starten: Unbekanntes als `TBD` belassen und die Recherche anbieten, wenn die Belege wichtig sind.",
+      "androidComposePerformance": "Lade `android-compose-performance` nur, wenn du UI-Ruckeln, verlorene Frames oder übermäßige Rekomposition untersuchst oder ein Compose-Leistungsaudit durchführst (skills/android-compose-performance/SKILL.md im Bot-Ordner); füge sachfremden Aufgaben keine Leistungsaudits hinzu.",
+      "androidMaterial3": "Lade `android-material3` nur, wenn ausdrücklich darum gebeten wird, die Material-Design-3-(MD3)-Richtlinien zu befolgen, MD3-Theme-Tokens zu definieren oder die MD3-Konformität zu prüfen (skills/android-material3/SKILL.md im Bot-Ordner); lade es nicht für routinemäßige Compose-Bildschirmaufgaben, und hat das Projekt ein eigenes Designsystem oder freigegebene Vertrags-Tokens, gilt das Designsystem des Projekts.",
       "generateIcons": "`generate-icons` (skills/generate-icons/SKILL.md in meinem Bot-Ordner) nur laden, wenn ich Icons erstellen oder ersetzen soll, und zuerst den Abschnitt \"Rules for this bot\" befolgen. Nicht für gewöhnliches Screen-Design oder Reviews laden."
     }
   },

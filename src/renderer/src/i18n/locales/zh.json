@@ -32861,6 +32861,8 @@
         "sample-design": "用于设计和评审界面的默认设计基准：精确的设计令牌值和移动端补充文档。",
         "web-design-craft": "补充 sample-design 未涵盖的网页界面规则：按页面类型设计首屏、动效、图像、文案和交付前检查。",
         "product-research": "仅在您要求深度调研时执行的市场与竞品调研：使用数量受限的子代理并核实来源。",
+        "android-compose-performance": "仅在出现卡顿或过度重组时加载的 Jetpack Compose 性能审计：在发布版本上测量、诊断、修复、验证。",
+        "android-material3": "按需加载的 Material 3 Compose 令牌、组件和合规审计；项目的设计系统优先。",
         "generate-icons": "绘制与项目设计系统一致的原创 SVG 图标集，先提交样例供审批。自动检查需要 Python 3.8 或更高版本。"
       },
       "serverLegacySystems": "遗留系统",
@@ -32871,6 +32873,8 @@
       "sampleDesign": "基础设计基准",
       "webDesignCraft": "网页界面设计补充",
       "productResearch": "产品深度调研",
+      "androidComposePerformance": "Compose 性能审计",
+      "androidMaterial3": "Material 3 设计",
       "generateIcons": "图标制作"
     },
     "firstScreen": {
@@ -35503,6 +35507,8 @@
       "koreaSiPlanning": "当客户是韩国金融机构或公共机构，或工作是承包的 SI/SM 项目时，在打开任何客户文档、源代码或设计之前加载 `korea-si-planning`，并遵守其许可、范围和交接规则；当它比这里的其他规则更严格时，以它为准。",
       "webDesignCraft": "设计或视觉审查网站或 Web 应用界面（不含原生应用界面）时，在 `sample-design` 之后同时加载 `web-design-craft`（机器人主目录中的 skills/web-design-craft/SKILL.md）。它只填补首屏、动效、图像、文案和最终检查方面的空白；两者不一致时以 `sample-design` 为准。",
       "productResearch": "仅当所有者明确要求深度调研时使用 `product-research`（机器人主目录中的 skills/product-research/SKILL.md）；该请求即允许使用数量受限的子代理。否则绝不启动：未知事项保留为 `TBD`，并在证据重要时提议调研。",
+      "androidComposePerformance": "仅在排查界面卡顿、掉帧、过度重组或进行 Compose 性能审计时加载 `android-compose-performance`（机器人主目录中的 skills/android-compose-performance/SKILL.md）；不要在无关任务中加入性能审计。",
+      "androidMaterial3": "仅在明确要求遵循 Material Design 3 (MD3) 指南、定义 MD3 主题令牌或审计 MD3 合规性时加载 `android-material3`（机器人主目录中的 skills/android-material3/SKILL.md）；不要在常规 Compose 界面任务中加载，如果项目有自己的设计系统或已批准的约定令牌，以项目的设计系统为准。",
       "generateIcons": "仅当被要求创建或替换图标时，才加载 `generate-icons`（机器人主目录中的 skills/generate-icons/SKILL.md），并先遵循其 \"Rules for this bot\" 一节。普通界面设计或审查时不要加载。"
     }
   },

@@ -10,6 +10,8 @@ import * as electronTestingProof from './bot-template-skills/electron-testing-pr
 import * as electronVerificationLoop from './bot-template-skills/electron-verification-loop'
 import * as androidCleanArchitecture from './bot-template-skills/android-clean-architecture'
 import * as androidComposePatterns from './bot-template-skills/android-compose-patterns'
+import * as androidComposePerformance from './bot-template-skills/android-compose-performance'
+import * as androidMaterial3 from './bot-template-skills/android-material3'
 import * as androidJavaLegacy from './bot-template-skills/android-java-legacy'
 import * as androidPlanner from './bot-template-skills/android-planner'
 import * as androidReleaseOps from './bot-template-skills/android-release-ops'
@@ -87,6 +89,8 @@ const BOT_TEMPLATE_SKILL_MODULES: Record<BotTemplateSkill, SkillModule> = {
   'android-planner': androidPlanner,
   'android-clean-architecture': androidCleanArchitecture,
   'android-compose-patterns': androidComposePatterns,
+  'android-compose-performance': androidComposePerformance,
+  'android-material3': androidMaterial3,
   'kotlin-coroutines-flows': kotlinCoroutinesFlows,
   'kotlin-tdd-testing': kotlinTddTesting,
   'kotlin-code-review': kotlinCodeReview,

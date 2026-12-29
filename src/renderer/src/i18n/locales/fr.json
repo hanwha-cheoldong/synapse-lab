@@ -35366,6 +35366,8 @@
         "sample-design": "Base de design par défaut avec des tokens précis et un supplément mobile, pour concevoir et relire des écrans.",
         "web-design-craft": "Complète sample-design pour les écrans web : premier écran selon le type de page, animation, images, textes et vérification finale.",
         "product-research": "Étude du marché et des concurrents aux sources vérifiées avec peu de sous-agents, seulement si vous demandez une recherche approfondie.",
+        "android-compose-performance": "Audit de performances Jetpack Compose à la demande pour les saccades et recompositions excessives : mesurer, diagnostiquer, corriger et vérifier sur des builds release.",
+        "android-material3": "Jetons, composants et audit de conformité Material 3 pour Compose à la demande ; le design system du projet est prioritaire.",
         "generate-icons": "Dessine un jeu d’icônes SVG originales conforme au design system du projet, avec un échantillon à approuver d’abord. Les contrôles nécessitent Python 3.8+."
       },
       "serverLegacySystems": "systèmes existants",
@@ -35376,6 +35378,8 @@
       "sampleDesign": "Base de design par défaut",
       "webDesignCraft": "Complément de design web",
       "productResearch": "Recherche produit",
+      "androidComposePerformance": "Audit de performances Compose",
+      "androidMaterial3": "Design Material 3",
       "generateIcons": "Création d’icônes"
     },
     "teamShare": {
@@ -36016,6 +36020,8 @@
       "koreaSiPlanning": "Si le client est un établissement financier ou public coréen, ou s’il s’agit d’un projet SI/SM sous contrat, charge `korea-si-planning` avant d’ouvrir les documents, le code source ou les designs du client, et suis ses règles d’autorisation, de périmètre et de passation ; elles prévalent lorsqu’elles sont plus strictes.",
       "webDesignCraft": "Lors de la conception ou de la revue visuelle d’un écran de site ou d’application web (pas d’application native), chargez aussi `web-design-craft` (skills/web-design-craft/SKILL.md dans mon dossier de bot) après `sample-design`. Il ne comble que les manques sur le premier écran, l’animation, les images, les textes et la vérification finale ; en cas d’écart, `sample-design` l’emporte.",
       "productResearch": "N’utilisez `product-research` (skills/product-research/SKILL.md dans mon dossier de bot) que si mon propriétaire demande explicitement une recherche approfondie ; cette demande autorise ses sous-agents limités. Sinon, ne la lancez jamais : laissez les inconnues en `TBD` et proposez-la quand les preuves comptent.",
+      "androidComposePerformance": "Uniquement pour analyser des saccades de l’interface, des images perdues, une recomposition excessive ou auditer les performances Compose, charge `android-compose-performance` (skills/android-compose-performance/SKILL.md dans le dossier du bot) ; n’ajoute pas d’audit de performances aux tâches sans rapport.",
+      "androidMaterial3": "Uniquement lorsqu’il est explicitement demandé de suivre les directives Material Design 3 (MD3), de définir des jetons de thème MD3 ou d’auditer la conformité MD3, charge `android-material3` (skills/android-material3/SKILL.md dans le dossier du bot) ; ne le charge pas pour les tâches courantes d’écrans Compose, et si le projet a son propre design system ou des jetons contractuels approuvés, le design system du projet l’emporte.",
       "generateIcons": "Chargez `generate-icons` (skills/generate-icons/SKILL.md dans mon dossier de bot) uniquement pour créer ou remplacer des icônes, et suivez d’abord sa section \"Rules for this bot\". Ne le chargez pas pour la conception ou la revue ordinaire d’écrans."
     }
   },

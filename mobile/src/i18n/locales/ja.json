@@ -9495,6 +9495,8 @@
         "sample-design": "画面の設計とレビューに使う基本デザイン基準：正確なトークン値とモバイル補足資料。",
         "web-design-craft": "sample-design が扱わないWeb画面の基準：ページ種別ごとのファーストビュー、モーション、画像、文言、仕上げ前の確認。",
         "product-research": "詳細な調査を依頼したときだけ実行する市場・競合調査：限られたサブ Agentと出典確認。",
+        "android-compose-performance": "カクつきや過剰な再コンポーズがあるときだけ読み込む Jetpack Compose のパフォーマンス監査: リリースビルドで計測、診断、修正、検証。",
+        "android-material3": "必要なときだけ読み込む Material 3 Compose のトークン、コンポーネント、準拠監査。プロジェクトのデザインシステムが優先されます。",
         "generate-icons": "プロジェクトのデザインシステムに合うオリジナルSVGアイコン一式を描き、先にサンプルの承認を得ます。自動検査には Python 3.8 以上が必要です。"
       },
       "serverLegacySystems": "レガシーシステム",
@@ -9505,6 +9507,8 @@
       "sampleDesign": "基本デザイン基準",
       "webDesignCraft": "Web画面デザイン補完",
       "productResearch": "製品の詳細調査",
+      "androidComposePerformance": "Compose パフォーマンス監査",
+      "androidMaterial3": "Material 3 デザイン",
       "generateIcons": "アイコン制作"
     },
     "host": {
