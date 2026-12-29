@@ -5,6 +5,7 @@ export type IntegrationCredentialService =
   | 'Jira'
   | 'Bitbucket'
   | 'Bitbucket Data Center'
+  | 'Confluence Data Center'
   | 'Google'
   | 'Telegram'
   | 'Lark'
@@ -21,6 +22,7 @@ export function isIntegrationCredentialDecryptionError(error: unknown): boolean 
     message.includes(credentialDecryptionMessage('Jira')) ||
     message.includes(credentialDecryptionMessage('Bitbucket')) ||
     message.includes(credentialDecryptionMessage('Bitbucket Data Center')) ||
+    message.includes(credentialDecryptionMessage('Confluence Data Center')) ||
     message.includes(credentialDecryptionMessage('Google')) ||
     message.includes(credentialDecryptionMessage('Telegram')) ||
     message.includes(credentialDecryptionMessage('Lark'))

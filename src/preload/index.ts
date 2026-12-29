@@ -33,6 +33,7 @@ import { hostedReviewApi } from './api/hosted-review/hosted-review-bridge'
 import { glApi } from './api/gitlab/gitlab'
 import { bitbucketApi } from './api/hosted-review/bitbucket-bridge'
 import { bitbucketDataCenterApi } from './api/bitbucket-datacenter-bridge'
+import { confluenceDataCenterApi } from './api/confluence-datacenter-bridge'
 import { linearApi } from './api/work-items/linear-bridge'
 import { jiraApi } from './api/work-items/jira-bridge'
 import { starNagApi } from './api/onboarding/star-nag-bridge'
@@ -154,6 +155,7 @@ const api = {
   gl: glApi,
   bitbucket: bitbucketApi,
   bitbucketDataCenter: bitbucketDataCenterApi,
+  confluenceDataCenter: confluenceDataCenterApi,
   linear: linearApi,
   jira: jiraApi,
   starNag: starNagApi,

@@ -14,6 +14,7 @@ import {
 } from '../../integrations/source-control/cli-source-control-integration-cards'
 import { JiraIntegrationCard } from '../../integrations/task-trackers/jira-integration-card'
 import { LinearIntegrationCard } from '../../integrations/task-trackers/linear-integration-card'
+import { ConfluenceDataCenterIntegrationCard } from '../../integrations/confluence/confluence-datacenter-integration-card'
 import { IntegrationCardPresentationProvider } from '../../integrations/presentation/integration-card-presentation'
 import { usePickedPreflightCardStatuses } from '../../integrations/source-control/source-control-preflight-card-status'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
@@ -143,6 +144,18 @@ export function IntegrationsPane({
           </ProviderRow>
           <ProviderRow {...directory} id={INTEGRATION_SETTING_TARGET_IDS.jira}>
             <JiraIntegrationCard hostScope={hostScope} />
+          </ProviderRow>
+        </SettingsGroup>
+
+        <SettingsGroup
+          title={t('integrations.confluenceDc.group.title', 'Knowledge & docs')}
+          description={t(
+            'integrations.confluenceDc.group.description',
+            'Connect internal documentation servers to search, read, and update wiki pages.'
+          )}
+        >
+          <ProviderRow {...directory} id={INTEGRATION_SETTING_TARGET_IDS.confluenceDatacenter}>
+            <ConfluenceDataCenterIntegrationCard hostScope={hostScope} />
           </ProviderRow>
         </SettingsGroup>
       </div>

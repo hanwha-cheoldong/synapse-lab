@@ -38,6 +38,13 @@ export const BITBUCKET_DATA_CENTER_IPC_CHANNELS = [
   'bitbucket-datacenter:status'
 ] as const
 
+export const CONFLUENCE_DATA_CENTER_IPC_CHANNELS = [
+  'confluence-datacenter:connect',
+  'confluence-datacenter:disconnect',
+  'confluence-datacenter:status',
+  'confluence-datacenter:test'
+] as const
+
 export const EXPORT_IPC_CHANNELS = ['export:html-to-pdf'] as const
 export const FEEDBACK_IPC_CHANNELS = ['feedback:submit', 'feedback:submitGitHubIssue'] as const
 export const LINK_PREVIEW_IPC_CHANNELS = ['linkPreview:get'] as const
@@ -55,6 +62,11 @@ export function registerLazyRareIpcHandlers(store: Store): void {
     const { registerBitbucketDataCenterHandlers } =
       await import('../source-control/bitbucket-datacenter')
     registerBitbucketDataCenterHandlers(ipc)
+  })
+  registerLazyIpcHandleGroup(CONFLUENCE_DATA_CENTER_IPC_CHANNELS, async (ipc) => {
+    const { registerConfluenceDataCenterHandlers } =
+      await import('../integrations/confluence-datacenter')
+    registerConfluenceDataCenterHandlers(ipc)
   })
   registerLazyIpcHandleGroup(FEEDBACK_IPC_CHANNELS, async (ipc) => {
     const { registerFeedbackHandlers } = await import('../feedback/feedback')
