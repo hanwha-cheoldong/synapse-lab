@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { Info } from 'lucide-react'
 import { useTranslate } from '@/i18n/use-translate'
-import type { WikiDocumentView } from '../../../../shared/wiki/wiki-home'
+import type { WikiDocumentView } from '#shared/wiki/wiki-home'
 import { useIsNarrowerThan } from '../rail-page/use-is-narrower-than'
 import { Badge } from '../ui/badge'
 import { Button } from '../ui/button'

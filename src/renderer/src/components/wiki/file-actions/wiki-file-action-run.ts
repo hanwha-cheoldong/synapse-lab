@@ -1,6 +1,6 @@
 import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'
-import type { WikiFileChangeApply } from '../../../../../shared/wiki/wiki-file-change'
+import type { WikiFileChangeApply } from '#shared/wiki/wiki-file-change'
 import { endWikiEdit, useWikiEditSession } from '../editing/wiki-edit-session'
 import { useWikiFileAction } from './wiki-file-action-store'
 import { wikiFileChangeFailure } from './wiki-file-action-text'

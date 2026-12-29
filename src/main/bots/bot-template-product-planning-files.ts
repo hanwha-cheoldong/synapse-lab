@@ -1,7 +1,7 @@
 // Root home files seeded for the product-planning template:
 // SOUL.md guardrails, MEMORY.md index (list lines only so tidy-up can parse it), and AUTOMATIONS.md.
-import { PRODUCT_RESEARCH_RULE } from '../../shared/bots/product-research-rule'
-import { KOREA_SI_PLANNING_RULE } from '../../shared/bots/korea-si-rules'
+import { PRODUCT_RESEARCH_RULE } from '#shared/bots/product-research-rule'
+import { KOREA_SI_PLANNING_RULE } from '#shared/bots/korea-si-rules'
 import {
   PLANNING_SCREEN_TEXT_LANGUAGE_RULE,
   PLANNING_SCREENSHOT_RULE

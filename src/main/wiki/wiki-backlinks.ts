@@ -1,10 +1,10 @@
 import { readFile, stat } from 'node:fs/promises'
 import { setImmediate as yieldToEventLoop } from 'node:timers/promises'
-import { WIKI_DOCUMENT_MAX_BYTES } from '../../shared/wiki/wiki-home'
+import { WIKI_DOCUMENT_MAX_BYTES } from '#shared/wiki/wiki-home'
 import {
   extractWikiReferences,
   wikiReferenceCandidates
-} from '../../shared/wiki/wiki-link-references'
+} from '#shared/wiki/wiki-link-references'
 import { listWikiDocuments } from './wiki-document-files'
 import { decodeUtf8Exactly } from './wiki-document-identity'
 import { isShownInWikiHome } from './wiki-home-view'

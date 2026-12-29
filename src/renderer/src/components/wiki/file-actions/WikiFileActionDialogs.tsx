@@ -13,7 +13,7 @@ import {
 import type {
   WikiFileChangePlan,
   WikiFileChangeRequest
-} from '../../../../../shared/wiki/wiki-file-change'
+} from '#shared/wiki/wiki-file-change'
 import {
   flushWikiEditor,
   isWikiSessionDirty,

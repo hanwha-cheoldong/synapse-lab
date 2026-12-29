@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import {
   agentSessionLeaseFixture,
   agentSessionRecordFixture
-} from '../../../../shared/agent-session/lifecycle/records/agent-session-record.test-fixture'
+} from '#shared/agent-session/lifecycle/records/agent-session-record.test-fixture'
 import { SessionMcpTools } from '../../../mcp-servers/session-mcp-tools'
 import { createClaudeCliFlagSupport } from '../../cli-capabilities/claude-cli-flag-support'
 import { resolveClaudeLaunchPartFixture } from './claude-structured-launch-part.test-fixture'

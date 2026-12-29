@@ -1,11 +1,11 @@
 // The chat's line naming the servers it started without. One id per chat: a later start revises it.
-import { AGENT_SESSION_TURN_NOTICE_PRESENTATION } from '../../../../shared/agent-session/journal/agent-session-turn-notice'
-import type { AgentJournalPlainStatusItem } from '../../../../shared/agent-session/journal/agent-session-journal-types'
+import { AGENT_SESSION_TURN_NOTICE_PRESENTATION } from '#shared/agent-session/journal/agent-session-turn-notice'
+import type { AgentJournalPlainStatusItem } from '#shared/agent-session/journal/agent-session-journal-types'
 import {
   MCP_CLI_WITHHELD_FRAME_KIND,
   mcpCliWithheldText,
   type McpCliWithheldNotice
-} from '../../../../shared/mcp-servers/mcp-saved-key-cli'
+} from '#shared/mcp-servers/mcp-saved-key-cli'
 import {
   boundPayload,
   PROVIDER_FRAME_PAYLOAD_LIMITS

@@ -1,6 +1,6 @@
 // Why a server with saved values says it isn't connected when this host's Claude Code can't take them.
-import type { BotToolProblem, BotToolServer } from '../../shared/bot-tools'
-import { mcpCliShortfallText } from '../../shared/mcp-servers/mcp-saved-key-cli'
+import type { BotToolProblem, BotToolServer } from '#shared/bot-tools'
+import { mcpCliShortfallText } from '#shared/mcp-servers/mcp-saved-key-cli'
 import { claudeCliFlagSupport } from '../claude/cli-capabilities/claude-cli-flag-support'
 import {
   claudeSavedKeyShortfall,

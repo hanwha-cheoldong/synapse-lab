@@ -12,7 +12,7 @@ import {
   type AgentAccountSwitchNotice
 } from './agent-account-switch-notice'
 import {
-  readMcpCliWithheldFrame,
+  MCP_CLI_WITHHELD_FRAME_KIND,
   type McpCliWithheldNotice
 } from '../../../mcp-servers/mcp-saved-key-cli'
 import {
@@ -294,4 +294,34 @@ function isCodexIgnoredHookOptionWarning(text: string): boolean {
 function forkedFromSourceName(text: string): string {
   const lead = `${NATIVE_CHAT_NOTICE_COPY.forkedFrom} `
   return text.startsWith(lead) ? text.slice(lead.length) : text
+}
+
+function readMcpCliWithheldFrame(
+  frame: NativeChatTextBlock['providerFrame']
+): McpCliWithheldNotice | null {
+  if (
+    frame?.provider !== 'orca' ||
+    frame.kind !== MCP_CLI_WITHHELD_FRAME_KIND ||
+    frame.payload.truncated
+  ) {
+    return null
+  }
+  try {
+    const value: unknown = JSON.parse(frame.payload.head)
+    if (typeof value !== 'object' || value === null) {
+      return null
+    }
+    const servers =
+      'servers' in value && Array.isArray(value.servers)
+        ? value.servers.filter((name): name is string => typeof name === 'string')
+        : []
+    const required = 'required' in value ? value.required : null
+    const current = 'current' in value ? value.current : undefined
+    if (servers.length === 0 || typeof required !== 'string') {
+      return null
+    }
+    return { servers, required, ...(typeof current === 'string' ? { current } : {}) }
+  } catch {
+    return null
+  }
 }

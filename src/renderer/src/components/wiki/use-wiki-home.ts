@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { WikiDocumentView, WikiHomeView } from '../../../../shared/wiki/wiki-home'
+import type { WikiDocumentView, WikiHomeView } from '#shared/wiki/wiki-home'
 
 export type WikiHomeState = {
   home: WikiHomeView | null

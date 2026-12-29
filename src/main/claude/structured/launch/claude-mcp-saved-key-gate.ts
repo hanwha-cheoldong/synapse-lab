@@ -1,5 +1,5 @@
 // A Claude Code not proven to meet the version floor gets no server with saved values.
-import type { McpCliShortfall } from '../../../../shared/mcp-servers/mcp-saved-key-cli'
+import type { McpCliShortfall } from '#shared/mcp-servers/mcp-saved-key-cli'
 import type { SessionMcpTools } from '../../../mcp-servers/session-mcp-tools'
 import {
   CLAUDE_CLI_FLAG_PROBE_KILL_AFTER_MS,

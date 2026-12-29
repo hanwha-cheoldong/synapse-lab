@@ -1,9 +1,9 @@
 import { readFile, stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { isAbsolute, relative, sep } from 'node:path'
-import { errnoCodeOrUnknown } from '../../shared/errors/errno-code'
-import { parseWikiDocument } from '../../shared/wiki/wiki-document-frontmatter'
-import { WikiFileError } from '../../shared/wiki/wiki-file-error'
+import { errnoCodeOrUnknown } from '#shared/errors/errno-code'
+import { parseWikiDocument } from '#shared/wiki/wiki-document-frontmatter'
+import { WikiFileError } from '#shared/wiki/wiki-file-error'
 import {
   WIKI_DOCUMENT_MAX_BYTES,
   WIKI_INFO_FIELDS,
@@ -11,8 +11,8 @@ import {
   type WikiHomeDocument,
   type WikiHomeView,
   type WikiInfoField
-} from '../../shared/wiki/wiki-home'
-import { isWikiHistoryPath, isWikiPathSendable } from '../../shared/wiki/wiki-path-rules'
+} from '#shared/wiki/wiki-home'
+import { isWikiHistoryPath, isWikiPathSendable } from '#shared/wiki/wiki-path-rules'
 import { listWikiDocuments } from './wiki-document-files'
 import { decodeUtf8Exactly, wikiRootKey } from './wiki-document-identity'
 import { readWikiFolderStatus } from './wiki-folder-view'
