@@ -224,7 +224,13 @@ export function ConfluenceDataCenterIntegrationCard({
   const loadConnection = useCallback(async () => {
     const generation = ++generationRef.current
     setChecking(true)
-    const next = await window.api.confluenceDataCenter.status().catch(() => null)
+    let next: ConfluenceDataCenterConnectionStatus | null = null
+    try {
+      const statusApi = window.api?.confluenceDataCenter?.status
+      next = statusApi ? await statusApi() : null
+    } catch {
+      next = null
+    }
     if (!mountedRef.current || generation !== generationRef.current) {
       return
     }
