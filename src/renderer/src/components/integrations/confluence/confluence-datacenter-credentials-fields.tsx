@@ -1,3 +1,4 @@
+// @protected-copy scope=file
 import { useId } from 'react'
 import { AlertTriangle, ShieldCheck } from 'lucide-react'
 import { Input } from '@/components/ui/input'
