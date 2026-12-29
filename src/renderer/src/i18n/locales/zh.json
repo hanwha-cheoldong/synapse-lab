@@ -36767,5 +36767,97 @@
   "resetUndo": {
     "message": "{{setting}} 已重置为默认值",
     "undo": "撤销"
+  },
+  "integrations": {
+    "confluenceDc": {
+      "group": {
+        "title": "Knowledge & docs",
+        "description": "Connect internal documentation servers to search, read, and update wiki pages."
+      },
+      "search": {
+        "title": "Confluence Data Center integration",
+        "description": "Self-hosted Confluence Data Center wiki integration with PAT or ID/password authentication.",
+        "keywordConfluence": "confluence",
+        "keywordWiki": "wiki"
+      },
+      "status": {
+        "checking": "Checking",
+        "connected": "Connected",
+        "unavailable": "Unavailable",
+        "notConfigured": "Not configured"
+      },
+      "card": {
+        "description": "Search, read, create, and update internal wiki pages on self-hosted Confluence Data Center (REST API v1).",
+        "connect": "Connect",
+        "edit": "Edit",
+        "disconnect": "Disconnect",
+        "testConnection": "Test connection",
+        "testSuccess": "Connection verified ({{account}}).",
+        "testFailed": "Could not verify the Confluence Data Center connection.",
+        "disconnectFailed": "Could not remove the saved Confluence Data Center credential.",
+        "statusLoadFailed": "Could not check for saved Confluence Data Center credentials.",
+        "hint": "Connect your internal Confluence Data Center server using a PAT or ID/password. Page creation and updates require explicit confirmation.",
+        "recheck": "Re-check",
+        "credentialName": "Your Confluence Data Center credential",
+        "httpBadge": "HTTP (unencrypted)",
+        "caBadge": "Custom CA PEM",
+        "envSource": "Environment variables",
+        "basicSaved": "ID / Password saved",
+        "tokenSaved": "PAT (Bearer) saved",
+        "localScopeNote": "This integration is managed locally on this desktop and is not substituted for SSH remote hosts."
+      },
+      "disconnect": {
+        "title": "Disconnect Confluence Data Center?",
+        "description": "This removes the saved Confluence Data Center credential from this computer."
+      },
+      "dialog": {
+        "title": "Connect Confluence Data Center",
+        "editTitle": "Edit Confluence Data Center connection",
+        "description": "Enter your self-hosted Confluence Data Center URL and sign in with a personal access token (PAT) or ID/password (REST API v1).",
+        "authMethod": "Auth method",
+        "authModeToken": "PAT (Bearer)",
+        "authModeBasic": "ID / Password",
+        "serverUrl": "Server URL",
+        "serverUrlPlaceholder": "https://confluence.internal.corp/confluence",
+        "serverUrlHint": "Include any context path if configured (for example, /confluence). Credentials in the URL are not allowed.",
+        "httpWarning": "Warning: Plain HTTP sends credentials and wiki content without encryption. Use HTTPS whenever possible.",
+        "accessToken": "Personal access token",
+        "accessTokenPlaceholder": "Enter your personal access token",
+        "username": "Username",
+        "usernamePlaceholder": "Enter your username",
+        "password": "Password",
+        "passwordPlaceholder": "Enter your password",
+        "caFile": "Internal CA PEM file (optional)",
+        "caFilePlaceholder": "/path/to/internal-root-ca.pem",
+        "caFileHint": "Leave blank to use your OS trust store. Applies only to Confluence requests; TLS verification is never disabled.",
+        "storageHint": "Credentials are stored encrypted on this machine and never returned to bots or the renderer.",
+        "connect": "Connect",
+        "connectFailed": "Could not connect to Confluence Data Center."
+      },
+      "error": {
+        "invalidInput": "Invalid Confluence Data Center credentials.",
+        "notConfigured": "Confluence Data Center is not configured. Connect it in Settings > Integrations.",
+        "baseUrlRequired": "Enter a Confluence Data Center server URL.",
+        "invalidBaseUrl": "Enter a valid HTTP or HTTPS Confluence server URL.",
+        "credentialsInUrl": "Do not include a username or password in the server URL.",
+        "accessTokenRequired": "Enter a personal access token.",
+        "usernameAndPasswordRequired": "Enter both a username and a password.",
+        "invalidCaFile": "The specified CA certificate PEM file could not be read or is not a valid PEM certificate.",
+        "rejected": "Confluence Data Center rejected these credentials. Check your token or password and try again.",
+        "ssoRedirect": "Confluence Data Center redirected to a sign-in page instead of returning JSON. Check SSO or token authentication settings.",
+        "forbidden": "You do not have permission to access this Confluence space or page.",
+        "notFound": "The requested Confluence resource was not found. Check the page ID, space key, or server context path (for example, /confluence).",
+        "conflict": "This Confluence page was modified by someone else (HTTP 409 Conflict). Re-read the latest version before retrying.",
+        "serverError": "Confluence Data Center returned a server error. Try again later.",
+        "untrustedCertificate": "Could not verify the server TLS certificate. Install the internal CA certificate in your OS trust store or specify a CA PEM file.",
+        "proxyPolicyUnavailable": "The network proxy policy could not be applied. Check app proxy settings and try again.",
+        "timeout": "Timed out connecting to Confluence Data Center. Check VPN, network, and proxy settings.",
+        "unreachable": "Could not reach Confluence Data Center. Check your VPN, network connection, or server URL.",
+        "crossOriginRedirect": "Blocked a redirect to a different origin or insecure protocol to protect your credentials.",
+        "invalidPageId": "Confluence page ID must be a positive integer.",
+        "responseTooLarge": "The Confluence response exceeded the maximum allowed size.",
+        "confirmationRequired": "User confirmation is required before creating or updating a Confluence page."
+      }
+    }
   }
 }

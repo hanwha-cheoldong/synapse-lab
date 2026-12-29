@@ -15,7 +15,8 @@ export const INTEGRATION_SETTING_TARGET_IDS = {
   azuredevops: 'integrations-azure-devops',
   gitea: 'integrations-gitea',
   jira: JIRA_INTEGRATION_SECTION_ID,
-  linear: LINEAR_INTEGRATION_SECTION_ID
+  linear: LINEAR_INTEGRATION_SECTION_ID,
+  confluenceDatacenter: 'integrations-confluence-datacenter'
 } as const
 
 export const getIntegrationsPaneSearchEntries = createLocalizedCatalog(() => [
@@ -173,6 +174,28 @@ export const getIntegrationsPaneSearchEntries = createLocalizedCatalog(() => [
       ['auto.components.settings.integrations.search.faa0b5a0d9', 'api key'],
       ['auto.components.settings.integrations.search.3c3d3d8ffa', 'connect'],
       ['auto.components.settings.integrations.search.a626990bd2', 'disconnect']
+    ])
+  },
+  {
+    targetSectionId: INTEGRATION_SETTING_TARGET_IDS.confluenceDatacenter,
+    title: translate(
+      'integrations.confluenceDc.search.title',
+      'Confluence Data Center integration'
+    ),
+    description: translate(
+      'integrations.confluenceDc.search.description',
+      'Self-hosted Confluence Data Center wiki integration with PAT or ID/password authentication.'
+    ),
+    keywords: searchKeywords([
+      ['integrations.confluenceDc.search.keywordConfluence', 'confluence'],
+      ['integrations.confluenceDc.search.keywordWiki', 'wiki'],
+      ['auto.components.settings.integrations.search.7345b7c3e6', 'atlassian'],
+      [
+        'auto.components.settings.integrations.search.bitbucketDatacenterKeywordDataCenter',
+        'data center'
+      ],
+      ['auto.components.settings.integrations.search.bitbucketDatacenterKeywordServer', 'server'],
+      ['auto.components.settings.integrations.search.c450244ad7', 'integration']
     ])
   }
 ])
