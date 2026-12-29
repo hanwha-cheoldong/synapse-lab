@@ -11,11 +11,11 @@ import { NativeChatChatSecretsDock } from './NativeChatChatSecretsDock'
 const MAC = 'Mozilla/5.0 (Macintosh)'
 const WINDOWS = 'Mozilla/5.0 (Windows NT 10.0)'
 const LINUX = 'Mozilla/5.0 (X11; Linux x86_64)'
-const local = {
+const local: Parameters<typeof chatSecretUnsupportedReason>[0] = {
   agent: 'claude',
-  platform: 'darwin' as NodeJS.Platform,
+  platform: 'darwin',
   executionHostId: 'local',
-  wslDistro: null as string | null
+  wslDistro: null
 }
 let host = local
 const call = vi.fn(async ({ method }: { method: string }) => {
@@ -25,7 +25,7 @@ const call = vi.fn(async ({ method }: { method: string }) => {
       ? reason
         ? { ok: false, code: `unsupported_${reason}`, message: '' }
         : { ok: true, weakerProtection: false }
-      : { secrets: [{ name: 'API_KEY', expiresAt: Date.now() + 60_000, allowed: false }] }
+      : { secrets: [{ name: 'API_KEY', expiresAt: 4_000_000_000_000, allowed: false }] }
   return { id: method, ok: true, result, _meta: { runtimeId: 'test' } }
 })
 
