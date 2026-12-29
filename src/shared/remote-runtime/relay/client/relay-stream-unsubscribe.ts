@@ -64,6 +64,14 @@ export function buildStreamUnsubscribe(
         }
       : null
   }
+  if (method === 'chatSecrets.approvalsSubscribe') {
+    return requestId
+      ? {
+          method: 'chatSecrets.approvalsUnsubscribe',
+          params: { subscriptionId: requestId }
+        }
+      : null
+  }
   if (method === 'nativeChat.subscribe') {
     const subscriptionId = (params as { subscriptionId?: unknown }).subscriptionId
     if (typeof subscriptionId === 'string') {

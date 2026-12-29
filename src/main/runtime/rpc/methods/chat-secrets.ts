@@ -5,13 +5,15 @@ import {
   ChatSecretDeleteParams,
   ChatSecretResolveParams,
   ChatSecretSessionParams,
-  ChatSecretStoreParams
+  ChatSecretStoreParams,
+  ChatSecretUnsubscribeParams
 } from '../../../../shared/rpc-contract/chat-secrets-params'
 import { getChatSecretService } from '../../../chat-secrets/chat-secret-registry'
 import { chatSecretFailure } from '../../../chat-secrets/chat-secret-failures'
 import type { ChatSecretService } from '../../../chat-secrets/chat-secret-service'
 import { isPersonRpcCaller } from '../callers/rpc-caller-identity'
-import { defineMethod, notShared, type RpcContext } from '../core'
+import { defineMethod, defineStreamingMethod, notShared, type RpcContext } from '../core'
+import { streamUntilClosed } from './orchestration/crew-methods'
 
 async function service(ctx: RpcContext): Promise<ChatSecretService> {
   await ctx.runtime.ensureStructuredAgentSessionHost()
@@ -30,8 +32,12 @@ function assertPerson(ctx: RpcContext): void {
 }
 
 /** Changing or allowing keys takes the app's own window: a pairing can be made from a shell. */
+function isDesktop(ctx: RpcContext): boolean {
+  return ctx.caller?.kind === 'desktop' && ctx.plugin === undefined
+}
+
 function assertDesktop(ctx: RpcContext): void {
-  if (ctx.caller?.kind !== 'desktop' || ctx.plugin !== undefined) {
+  if (!isDesktop(ctx)) {
     throw new Error('forbidden')
   }
 }
@@ -44,7 +50,10 @@ export const CHAT_SECRET_METHODS = [
     params: ChatSecretSessionParams,
     handler: async (params, ctx) => {
       assertPerson(ctx)
-      return (await service(ctx)).support(params.sessionId)
+      // Never offer what `store` would refuse.
+      return isDesktop(ctx)
+        ? (await service(ctx)).support(params.sessionId)
+        : chatSecretFailure('unsupported_remote')
     }
   }),
   defineMethod({
@@ -85,6 +94,39 @@ export const CHAT_SECRET_METHODS = [
     handler: async (params, ctx) => {
       assertPerson(ctx)
       return { requests: (await service(ctx)).approvalRequests(params.sessionId) }
+    }
+  }),
+  defineStreamingMethod({
+    name: 'chatSecrets.approvalsSubscribe',
+    ...notShared('workspace'),
+    callers: { phone: 'refused', teammate: 'refused' },
+    params: ChatSecretSessionParams,
+    handler: async (params, ctx, emit) => {
+      assertPerson(ctx)
+      const secrets = await service(ctx)
+      const send = (): void =>
+        emit({ type: 'requests', requests: secrets.approvalRequests(params.sessionId) })
+      await streamUntilClosed(
+        'chat-secret-approvals',
+        ctx,
+        () => emit({ type: 'end' }),
+        () => {
+          const stop = secrets.onApprovalsChange(send)
+          send()
+          return stop
+        }
+      )
+    }
+  }),
+  defineMethod({
+    name: 'chatSecrets.approvalsUnsubscribe',
+    ...notShared('workspace'),
+    callers: { phone: 'refused', teammate: 'refused' },
+    params: ChatSecretUnsubscribeParams,
+    handler: (params, ctx) => {
+      assertPerson(ctx)
+      ctx.runtime.releaseSubscriptionByRequest(ctx.connectionId, params.subscriptionId)
+      return { unsubscribed: true }
     }
   }),
   defineMethod({

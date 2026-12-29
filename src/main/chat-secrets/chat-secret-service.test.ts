@@ -8,6 +8,8 @@ import type { CallerStamp } from './chat-secret-caller-proof'
 import { ChatSecretService, type ChatSecretChat } from './chat-secret-service'
 import { createTestSecretStore } from './chat-secret-test-store.test-fixture'
 import { ChatSecretVault } from './chat-secret-vault'
+import { withChatSecretNote } from './chat-secret-message-note'
+import { setChatSecretService } from './chat-secret-registry'
 
 const VALUE = 'sk-fake-0123456789abcdef'
 const DAY = 24 * 60 * 60_000
@@ -368,4 +370,54 @@ it('stores nothing where the value could only be kept readable', async () => {
   const service = start(20, createTestSecretStore({ kind: 'none', reason: 'basic_text' }))
   expect(await save(service)).toEqual(code('secure_storage_unavailable'))
   await expect(readFile(join(dir, 'vault', 'vault.json'), 'utf8')).rejects.toThrow()
+})
+
+it('puts the usage note only in front of a message naming a kept key, merged into its words', async () => {
+  const service = start()
+  await save(service)
+  setChatSecretService(service)
+  const say = (text: string) => {
+    const body = {
+      kind: 'message' as const,
+      role: 'user' as const,
+      blocks: [{ type: 'text' as const, text }]
+    }
+    return Promise.resolve(withChatSecretNote('a', body, body)).then((sent) => sent.blocks)
+  }
+
+  expect(await say('call it with API_KEY')).toEqual([
+    { type: 'text', text: expect.stringMatching(/secret run[\s\S]*call it with API_KEY$/) }
+  ])
+  expect(await say('call it with OTHER_API_KEY')).toEqual([
+    { type: 'text', text: 'call it with OTHER_API_KEY' }
+  ])
+  expect(await say('/review API_KEY')).toEqual([{ type: 'text', text: '/review API_KEY' }])
+  setChatSecretService(null)
+})
+
+it('shows every distinct command waiting on one allow', async () => {
+  const service = start()
+  await save(service)
+  const token = (await service.tokenFor('a'))!
+  const use = (command: string) =>
+    service.resolve({ token, names: ['API_KEY'], command, callerSocket: () => 7 })
+  const waiting = [use('first'), use('second'), use('first')]
+
+  const request = await vi.waitFor(() => {
+    const [open] = service.approvalRequests('a')
+    expect(open?.commands).toEqual(['first', 'second'])
+    return open
+  })
+  service.decide('a', request.requestId, true)
+  expect(await Promise.all(waiting)).toEqual([given, given, given])
+})
+
+it('reports keys left behind only for a chat that stored one, while the file is unreadable', async () => {
+  await save(start())
+  const restore = await breakVault()
+  const restarted = start()
+
+  expect(await restarted.chatDeleted('b')).toBe(true)
+  expect(await restarted.chatDeleted('a')).toBe(false)
+  await restore()
 })

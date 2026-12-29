@@ -2237,6 +2237,100 @@
         "src/main/bots/bot-template-soul-extras.test.ts",
         "src/shared/bots/bot-template-text.test.ts"
       ]
+    },
+    {
+      "id": "C21",
+      "area": "C",
+      "title": "붙여넣은 키 안전하게 보관",
+      "issues": [336],
+      "prs": [393, 402],
+      "files": [
+        "src/main/chat-secrets/chat-secret-service.ts",
+        "src/renderer/src/components/native-chat/chat-secrets/NativeChatChatSecretsDock.tsx",
+        "src/renderer/src/components/native-chat/paste/pasted-key/NativeChatKeepKeyRow.tsx",
+        "src/main/chat-secrets/chat-secret-caller-proof.ts",
+        "src/main/chat-secrets/chat-secret-lifecycle.ts",
+        "src/cli/secrets/secret-run.ts",
+        "src/main/runtime/rpc/methods/chat-secrets.ts"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/main/chat-secrets/chat-secret-service.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/native-chat/chat-secrets/NativeChatChatSecretsDock.tsx"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/native-chat/composer/submit/native-chat-structured-composer-dispatch.ts",
+          "text": "storeSentKeptKeys("
+        },
+        {
+          "type": "contains",
+          "file": "src/main/native-chat/agent-session-wire/delivery/structured-agent-session-handover-dispatch.ts",
+          "text": "withChatSecretNote("
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/native-chat/subagents/NativeChatStructuredDock.tsx",
+          "text": "<NativeChatChatSecretsDock"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/main/chat-secrets/chat-secret-caller-proof.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/cli/secrets/secret-run.ts"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/chat-secrets/chat-secret-service.ts",
+          "text": "isFromAgent("
+        },
+        {
+          "type": "contains",
+          "file": "src/main/native-chat/chat-deletion/orca-chat-delete.ts",
+          "text": "chatDeleted("
+        },
+        {
+          "type": "contains",
+          "file": "src/main/runtime/rpc/methods/chat-secrets.ts",
+          "text": "assertDesktop("
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/native-chat/chat-secrets/chat-secret-ui-gate.ts",
+          "text": "synapseLab.chatSecretsPreview"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/native-chat/paste/pasted-key/NativeChatKeepKeyRow.tsx",
+          "text": "chatSecretUiEnabled()"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/native-chat/chat-secrets/NativeChatChatSecretsDock.tsx",
+          "text": "chatSecretUiEnabled()"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/native-chat/session/structured/delivery/use-structured-agent-session-sends.ts",
+          "text": "clientMessageId: request.clientMessageId"
+        }
+      ],
+      "tests": [
+        "src/main/chat-secrets/chat-secret-service.test.ts",
+        "src/renderer/src/components/native-chat/paste/pasted-key/store-outgoing-kept-keys.test.ts",
+        "src/main/chat-secrets/chat-secret-caller-proof.test.ts",
+        "src/main/chat-secrets/chat-secret-wiring.test.ts",
+        "src/main/runtime/rpc/methods/chat-secrets.test.ts",
+        "src/renderer/src/components/native-chat/session/structured/delivery/use-structured-agent-session-sends-kept-id.test.tsx",
+        "src/renderer/src/components/native-chat/queue/editing/use-structured-agent-session-queued-edit-kept-keys.test.tsx",
+        "src/renderer/src/components/native-chat/paste/pasted-key/kept-key-choice.test.tsx"
+      ]
     }
   ]
 }

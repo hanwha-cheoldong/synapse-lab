@@ -447,7 +447,8 @@ import {
   ChatSecretDeleteParams,
   ChatSecretResolveParams,
   ChatSecretSessionParams,
-  ChatSecretStoreParams
+  ChatSecretStoreParams,
+  ChatSecretUnsubscribeParams
 } from './chat-secrets-params'
 import {
   ClaimLegacyJournalRetirementParams,
@@ -1894,6 +1895,8 @@ export const RPC_PARAMS_BY_METHOD = {
   'browser.wait': Wait,
   'browser.zoom': PageZoom,
   'chatSecrets.approvals': ChatSecretSessionParams,
+  'chatSecrets.approvalsSubscribe': ChatSecretSessionParams,
+  'chatSecrets.approvalsUnsubscribe': ChatSecretUnsubscribeParams,
   'chatSecrets.decide': ChatSecretDecideParams,
   'chatSecrets.delete': ChatSecretDeleteParams,
   'chatSecrets.list': ChatSecretSessionParams,

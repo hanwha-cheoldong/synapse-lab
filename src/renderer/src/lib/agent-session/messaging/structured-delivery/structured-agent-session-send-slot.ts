@@ -41,6 +41,8 @@ export type StructuredAgentSessionAttachmentPreparation = (
 
 export type StructuredAgentSessionSendInput = {
   sessionId: string
+  /** Set when something was recorded under the message's id before the send. */
+  clientMessageId?: string
   prepareAttachments?: StructuredAgentSessionAttachmentPreparation
   text: string
   attachments?: readonly StructuredAgentSessionAttachment[]
@@ -71,6 +73,7 @@ export type StructuredAgentSessionSendInput = {
 export type StructuredAgentSessionSendRequest = Pick<
   StructuredAgentSessionSendInput,
   | 'callerKeepsText'
+  | 'clientMessageId'
   | 'usageLimitContinuationOfTurnItemId'
   | 'skills'
   | 'onCreated'
@@ -125,7 +128,8 @@ export function takeStructuredAgentSessionSendSlot(
   }
   const attachments = input.attachments ?? []
   const entry: StructuredAgentSessionPendingSend = {
-    clientMessageId: createStructuredAgentSessionOperationId(createBrowserUuid),
+    clientMessageId:
+      input.clientMessageId ?? createStructuredAgentSessionOperationId(createBrowserUuid),
     sessionId: input.sessionId,
     body: structuredAgentSessionSendBody(input.text, attachments, input.skills),
     previewUris: attachments.map((attachment) => attachment.previewUri),

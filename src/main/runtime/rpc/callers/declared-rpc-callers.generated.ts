@@ -1321,6 +1321,8 @@ export const DECLARED_RPC_CALLERS: Readonly<Record<string, RpcMethodCallers>> = 
     teammate: { class: 'scoped', hostWindow: 'ownOrShownHostPage' }
   },
   'chatSecrets.approvals': { phone: 'refused', teammate: 'refused' },
+  'chatSecrets.approvalsSubscribe': { phone: 'refused', teammate: 'refused' },
+  'chatSecrets.approvalsUnsubscribe': { phone: 'refused', teammate: 'refused' },
   'chatSecrets.decide': { phone: 'refused', teammate: 'refused' },
   'chatSecrets.delete': { phone: 'refused', teammate: 'refused' },
   'chatSecrets.list': { phone: 'refused', teammate: 'refused' },

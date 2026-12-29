@@ -5,6 +5,8 @@ import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import type { NativeChatComposerInput } from '../../composer/editor/native-chat-composer-input'
 import { pastedKeyValue, pendingPastedKeys, type PendingPastedKey } from './pasted-key-tokens'
+import { keepPastedKey } from './kept-pasted-keys'
+import { NativeChatKeepKeyRow, useKeepPastedKey } from './NativeChatKeepKeyRow'
 
 type Field = HTMLTextAreaElement | NativeChatComposerInput
 
@@ -45,6 +47,7 @@ function PastedKeyList({
 }: Props & { keys: PendingPastedKey[] }): React.JSX.Element {
   const t = useTranslate()
   const confirm = useConfirmationDialog()
+  const keeping = useKeepPastedKey()
   const replace = (token: string, replacement: string): void => {
     const field = getField()
     if (field) {
@@ -66,6 +69,7 @@ function PastedKeyList({
         ignoresOpeningGesture: true
       }))
     ) {
+      keepPastedKey(key.id, null)
       replace(key.token, value)
     }
   }
@@ -77,10 +81,15 @@ function PastedKeyList({
       )}
     >
       <p role="status" className="text-muted-foreground">
-        {t(
-          'components.native-chat.pastedKey.chooseBeforeSending',
-          'Before sending, choose Remove or Paste as is for each pasted key.'
-        )}
+        {keeping?.offered
+          ? t(
+              'components.native-chat.chatSecrets.chooseBeforeSending',
+              'Before sending, choose Keep safely, Remove or Paste as is for each pasted key.'
+            )
+          : t(
+              'components.native-chat.pastedKey.chooseBeforeSending',
+              'Before sending, choose Remove or Paste as is for each pasted key.'
+            )}
       </p>
       {keys.map((key) => (
         <div
@@ -106,7 +115,10 @@ function PastedKeyList({
               type="button"
               size="xs"
               variant="outline"
-              onClick={() => replace(key.token, '')}
+              onClick={() => {
+                keepPastedKey(key.id, null)
+                replace(key.token, '')
+              }}
             >
               {t('components.native-chat.pastedKey.remove', 'Remove')}
             </Button>
@@ -116,8 +128,10 @@ function PastedKeyList({
               </Button>
             )}
           </div>
+          {keeping ? <NativeChatKeepKeyRow keeping={keeping} pastedKey={key} /> : null}
         </div>
       ))}
+      {keeping?.notice}
     </div>
   )
 }

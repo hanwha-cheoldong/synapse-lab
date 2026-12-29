@@ -10,17 +10,15 @@ import { agentSessionSendBodyFingerprint } from '../../../../../../shared/agent-
 import {
   queuedCardOnScreen,
   queuedEditChangedNotice,
-  queuedMessageEditableText,
-  queuedMessageWithEdit
+  queuedMessageEditableText
 } from '../../../../../../shared/native-chat/input/queued-messages/queued-message-edit'
 import { queuedEditNotice } from './queued-message-edit-notices'
+import { prepareNativeChatQueuedEditSave } from './prepare-native-chat-queued-edit-save'
 import {
   createNativeChatQueuedEditDraft,
   discardNativeChatQueuedEdit,
   handBackNativeChatQueuedEdit,
-  nativeChatQueuedEditDirty,
-  nativeChatQueuedEditHeld,
-  nativeChatQueuedEditInput
+  nativeChatQueuedEditDirty
 } from './native-chat-queued-edit-draft'
 import { nativeChatQueuedEditValueKey } from './native-chat-queued-edit-value'
 import { settleNativeChatQueuedEdit } from './native-chat-queued-edit-outcome'
@@ -31,9 +29,10 @@ import {
   useKeptNativeChatQueuedEdit,
   useNativeChatQueuedEditLifetime,
   nativeChatQueuedEditSaving,
-  nativeChatQueuedEditEditor,
+  useNativeChatQueuedEditEditor,
   type StructuredQueuedEditArgs,
-  type NativeChatQueuedEditSession as Edit
+  type NativeChatQueuedEditSession as Edit,
+  isNativeChatQueuedEditOpen
 } from './native-chat-queued-edit-session'
 
 export function useStructuredAgentSessionQueuedEdit(args: StructuredQueuedEditArgs) {
@@ -213,7 +212,7 @@ export function useStructuredAgentSessionQueuedEdit(args: StructuredQueuedEditAr
       }
       render(edit)
       await lease.acquired.catch(() => null)
-      if (!isOpen(activeRef, edit) || edit.lease !== lease) {
+      if (!isNativeChatQueuedEditOpen(activeRef, edit) || edit.lease !== lease) {
         return
       }
       // An unanswered lease never gates typing: the lease keeps trying, and Save checks the text.
@@ -245,11 +244,16 @@ export function useStructuredAgentSessionQueuedEdit(args: StructuredQueuedEditAr
       close(edit)
       return
     }
-    const input = nativeChatQueuedEditInput(edit, imagesCapable, transport.skillsCapable === true)
-    const edited = queuedMessageWithEdit(edit.body, input)
-    if (!edited.ok || nativeChatQueuedEditHeld(edit, imagesCapable)) {
+    let ready = prepareNativeChatQueuedEditSave(edit, transport, () =>
+      isNativeChatQueuedEditOpen(activeRef, edit)
+    )
+    if (ready instanceof Promise) {
+      ready = await ready
+    }
+    if (!ready) {
       return
     }
+    const { input, edited } = ready
     const attempt = {
       phase: 'pending' as const,
       expected: edit.baseFingerprint,
@@ -266,7 +270,7 @@ export function useStructuredAgentSessionQueuedEdit(args: StructuredQueuedEditAr
       { messageId: edit.messageId, expectedBodyFingerprint: attempt.expected, ...input }
     )
     settle(edit, attempt, result)
-  }, [activeRef, close, imagesCapable, render, sessionId, settle, write, transport.skillsCapable])
+  }, [activeRef, close, render, sessionId, settle, write, transport])
 
   const publication = useMemo(
     () => queuedEditPublicationKey({ messages, cards, submissions }, sessionId, shown?.messageId),
@@ -299,7 +303,7 @@ export function useStructuredAgentSessionQueuedEdit(args: StructuredQueuedEditAr
     }
   }, [activeRef, cards, messages, reopenRef, scope, sessionId, submissions])
 
-  const editor = nativeChatQueuedEditEditor(
+  const editor = useNativeChatQueuedEditEditor(
     shown,
     scope,
     imagesCapable,
@@ -308,9 +312,4 @@ export function useStructuredAgentSessionQueuedEdit(args: StructuredQueuedEditAr
     () => close()
   )
   return { editor, begin, capable }
-}
-
-/** A read of the ref, not a narrowing: an await may have closed or replaced the edit. */
-function isOpen(activeRef: { current: Edit | null }, edit: Edit): boolean {
-  return activeRef.current === edit
 }

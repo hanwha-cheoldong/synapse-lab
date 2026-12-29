@@ -84,8 +84,9 @@ export class ChatSecretLifecycle {
   async chatDeleted(chatId: string): Promise<boolean> {
     this.deleting.delete(chatId)
     try {
-      await this.deps.vault.removeChat(chatId)
-      await this.forgetGone()
+      if (await this.deps.vault.removeChat(chatId)) {
+        await this.forgetGone()
+      }
       return true
     } catch (error) {
       this.warn('could not remove a deleted chat’s keys, retrying', error)

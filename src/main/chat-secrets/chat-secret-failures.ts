@@ -10,6 +10,7 @@ const MESSAGES: Record<ChatSecretErrorCode, string> = {
   unsupported_platform: 'Stored keys are not supported on this operating system yet.',
   unsupported_ssh: 'Stored keys are not supported in SSH chats yet.',
   unsupported_wsl: 'Stored keys are not supported in WSL chats yet.',
+  unsupported_remote: 'Stored keys are not supported in remote server chats yet.',
   secure_storage_unavailable: 'This computer has no secure storage for keys.',
   storage_failed: 'The key could not be saved.',
   invalid_name:

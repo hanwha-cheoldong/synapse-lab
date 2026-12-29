@@ -44,3 +44,7 @@ export const ChatSecretResolveParams = lazyZodSchema(() =>
     command: z.string().max(4000)
   })
 )
+
+export const ChatSecretUnsubscribeParams = lazyZodSchema(() =>
+  z.strictObject({ subscriptionId: Identifier('Missing subscriptionId') })
+)

@@ -76,6 +76,7 @@ export function useStructuredNativeChatSubagents({
   const approvals = isVisible ? (
     <NativeChatStructuredDock
       part="approvals"
+      sessionId={sessionId}
       hasWork={hasWork}
       strip={strip}
       target={target}

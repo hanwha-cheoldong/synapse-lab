@@ -63,8 +63,11 @@ export function stripPastedKeyTokensFromDocument(node: JSONContent): JSONContent
 }
 
 /** True while `text` still holds an unchosen key; moves focus to its choices. */
-export function holdSendForPastedKey(text: string): boolean {
-  const [first] = pendingPastedKeys(text)
+export function holdSendForPastedKey(
+  text: string,
+  decided: (id: string) => boolean = () => false
+): boolean {
+  const first = pendingPastedKeys(text).find((key) => !decided(key.id))
   if (!first) {
     return false
   }

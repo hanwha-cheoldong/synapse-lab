@@ -183,6 +183,10 @@ export class ChatSecretService extends ChatSecretLifecycle {
     return chat ? this.approvals.list(chat.chatId) : []
   }
 
+  onApprovalsChange(listener: () => void): () => void {
+    return this.approvals.onChange(listener)
+  }
+
   decide(sessionId: string, requestId: string, allow: boolean): boolean {
     const chat = this.deps.chatOf(sessionId)
     const entryIds = chat ? this.approvals.decide(chat.chatId, requestId, allow) : null
