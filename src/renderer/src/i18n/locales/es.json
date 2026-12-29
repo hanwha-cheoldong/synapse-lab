@@ -36472,6 +36472,7 @@
       "descriptionHost": "Se elimina este chat de {{host}}. Esta acción no se puede deshacer.",
       "action": "Eliminar",
       "groupRoom": "El chat de una sala de grupo no se puede eliminar",
+      "storedKeysLeft": "El chat se ha eliminado, pero sus claves guardadas aún no se han podido borrar. Ya no se pueden usar y se borrarán más tarde.",
       "workerOwed": "Una orquestación aún espera a este chat",
       "home": "El chat de inicio de un agente gestionado no se puede eliminar"
     }

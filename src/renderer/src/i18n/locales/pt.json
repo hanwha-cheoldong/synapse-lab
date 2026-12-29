@@ -36483,6 +36483,7 @@
       "descriptionHost": "Esta conversa será removida de {{host}}. Isso não pode ser desfeito.",
       "action": "Excluir",
       "groupRoom": "O chat de uma sala de grupo não pode ser excluído",
+      "storedKeysLeft": "O chat foi excluído, mas as chaves salvas ainda não puderam ser apagadas. Elas não podem mais ser usadas e serão apagadas depois.",
       "workerOwed": "Uma orquestração ainda aguarda este chat",
       "home": "O Home Chat de um agente gerenciado não pode ser excluído"
     }

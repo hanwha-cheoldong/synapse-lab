@@ -13,6 +13,7 @@ import {
   ORCA_AGENT_SESSION_ID_ENV,
   ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV
 } from '../../../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
+import { CHAT_SECRET_TOKEN_ENV } from '../../../../shared/chat-secrets/chat-secret'
 import {
   ORCA_SCRUB_SAFE_LAUNCH_ENV,
   ORCA_SCRUB_SAFE_PANE_ENV
@@ -40,6 +41,7 @@ export const STRUCTURED_CHILD_ENV_TO_DELETE: readonly string[] = [
   'ORCA_WORKSPACE_ID',
   'ORCA_TERMINAL_HANDLE',
   'ORCA_AGENT_LAUNCH_TOKEN',
+  CHAT_SECRET_TOKEN_ENV,
   ORCA_SCRUB_SAFE_PANE_ENV,
   ORCA_SCRUB_SAFE_LAUNCH_ENV,
   ...AGENT_HOOK_RUNTIME_ENV_KEYS
@@ -56,6 +58,7 @@ export type SealedStructuredSessionChild = {
 /** Strip the inherited keys composition names; sealed identity keys survive. Put cliRuntimeCommand's directory behind this app's CLI so the Node launcher finds its runtime. */
 export function sealStructuredSessionChild(input: {
   sessionId: string
+  chatSecretToken?: string | null
   spawnToken: string
   env: Record<string, string>
   inheritedEnvToDelete: readonly string[]
@@ -65,7 +68,7 @@ export function sealStructuredSessionChild(input: {
   const paired = input.cliRuntimeCommand
     ? withCliRuntimeOnPath(input.cliRuntimeCommand, input.env, { platform: process.platform })
     : input.env
-  const identity = childIdentity(input.sessionId, paired)
+  const identity = childIdentity(input.sessionId, paired, input.chatSecretToken)
   const named = new Set([...Object.keys(identity.commandEnv), ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV])
   return {
     env: { ...identity.env, [ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV]: input.spawnToken },
@@ -77,6 +80,7 @@ export function sealStructuredSessionChild(input: {
 /** Async counterpart to sealStructuredSessionChild, keeping runtime PATH pairing off the main thread. */
 export async function sealStructuredSessionChildAsync(input: {
   sessionId: string
+  chatSecretToken?: string | null
   spawnToken: string
   env: Record<string, string>
   inheritedEnvToDelete: readonly string[]
@@ -87,7 +91,7 @@ export async function sealStructuredSessionChildAsync(input: {
         platform: process.platform
       })
     : input.env
-  const identity = childIdentity(input.sessionId, paired)
+  const identity = childIdentity(input.sessionId, paired, input.chatSecretToken)
   const named = new Set([...Object.keys(identity.commandEnv), ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV])
   return {
     env: { ...identity.env, [ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV]: input.spawnToken },
@@ -98,13 +102,15 @@ export async function sealStructuredSessionChildAsync(input: {
 
 function childIdentity(
   sessionId: string,
-  childEnv: Record<string, string>
+  childEnv: Record<string, string>,
+  chatSecretToken?: string | null
 ): { env: Record<string, string>; commandEnv: Record<string, string> } {
   const identity = resolveStructuredWorkerIdentityForSession(sessionId, null)
   const named: Record<string, string> = {
     ...(identity ? { ORCA_TERMINAL_HANDLE: identity.handle } : {}),
     [ORCA_AGENT_SESSION_ID_ENV]: sessionId,
-    [ORCA_STRUCTURED_SESSION_ENV]: '1'
+    [ORCA_STRUCTURED_SESSION_ENV]: '1',
+    ...(chatSecretToken ? { [CHAT_SECRET_TOKEN_ENV]: chatSecretToken } : {})
   }
   const env = { ...childEnv, ...named }
   return { env, commandEnv: { ...named, ...applyThisAppCli(env) } }
@@ -215,6 +221,7 @@ export function mergeSessionEnvironment(
 
 /** Merge project env, apply selected non-Codex CODEX_HOME, and seal the child process env. */
 export async function sealStructuredLaunchChildAsync(input: {
+  chatSecretToken?: string | null
   agent: string
   sessionId: string
   spawnToken: string
@@ -246,6 +253,7 @@ export async function sealStructuredLaunchChildAsync(input: {
   })
   return sealStructuredSessionChildAsync({
     sessionId: input.sessionId,
+    chatSecretToken: input.chatSecretToken,
     spawnToken: input.spawnToken,
     env: withCodexHome.env,
     inheritedEnvToDelete: withCodexHome.inheritedEnvToDelete,

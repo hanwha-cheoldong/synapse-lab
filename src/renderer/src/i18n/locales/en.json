@@ -36685,6 +36685,7 @@
       "descriptionHost": "Removes this chat from {{host}}. This can't be undone.",
       "action": "Delete",
       "groupRoom": "A group room's chat can't be deleted",
+      "storedKeysLeft": "The chat was deleted, but its stored keys could not be erased yet. They can no longer be used and will be erased later.",
       "workerOwed": "An orchestration still waits on this chat",
       "home": "A managed agent's Home Chat can't be deleted"
     }

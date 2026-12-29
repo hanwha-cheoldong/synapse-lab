@@ -13,6 +13,7 @@ import {
   sealStructuredLaunchChildAsync,
   STRUCTURED_CHILD_ENV_TO_DELETE
 } from '../environment/structured-session-child-env'
+import { getChatSecretService } from '../../../chat-secrets/chat-secret-registry'
 import { NO_LINKED_SKILLS } from '../../../native-chat/native-chat-skill-roots'
 import type {
   ComposedStructuredLaunch,
@@ -169,7 +170,12 @@ export function composeStructuredLaunch<L>(
     try {
       const record = admittedRecord(definition, sources.store, identity.sessionId)
       const sessionEnv = (await sources.resolveSessionEnv?.(record, resolved)) ?? null
+      // A read-only session runs no command that could use a key.
+      const secrets = sources.readOnlySession?.(record.sessionId) ? null : getChatSecretService()
+      // No added tick when there is nothing to issue: launch ordering is timing-sensitive.
+      const chatSecretToken = secrets ? await secrets.tokenFor(record.sessionId) : null
       const child = await sealStructuredLaunchChildAsync({
+        chatSecretToken,
         agent: definition.agent,
         sessionId: identity.sessionId,
         spawnToken,

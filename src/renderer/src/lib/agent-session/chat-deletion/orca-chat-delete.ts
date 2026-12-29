@@ -122,6 +122,14 @@ export function useDeleteOrcaChat(): (target: OrcaChatDeleteTarget) => Promise<b
             : {}
         )
         // Not found: another delete got there first, so the chat is gone all the same.
+        if (result.outcome === 'deleted' && result.storedKeysLeft) {
+          toast.warning(
+            translate(
+              'chats.delete.storedKeysLeft',
+              'The chat was deleted, but its stored keys could not be erased yet. They can no longer be used and will be erased later.'
+            )
+          )
+        }
         if (result.outcome === 'deleted' || result.reason === 'not-found') {
           return true
         }

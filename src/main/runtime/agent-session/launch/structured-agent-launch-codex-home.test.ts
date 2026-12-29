@@ -14,6 +14,8 @@ import {
   composeStructuredLaunchRead,
   type StructuredAgentLaunchSources
 } from './structured-agent-launch-composition'
+import { setChatSecretService } from '../../../chat-secrets/chat-secret-registry'
+import type { ChatSecretService } from '../../../chat-secrets/chat-secret-service'
 
 const HOST_CODEX_HOME_A =
   process.platform === 'win32'
@@ -25,6 +27,7 @@ const HOST_CODEX_HOME_B =
     : '/orca/codex-accounts/acct-2/home'
 
 afterEach(() => {
+  setChatSecretService(null)
   vi.restoreAllMocks()
 })
 
@@ -345,4 +348,20 @@ describe('structured chat selected CODEX_HOME (#63518)', () => {
       '/home/dev/.local/share/orca/codex-accounts/wsl-1/home'
     )
   })
+})
+
+it('gives a starting chat its key token, and a read-only one none', async () => {
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: a launch asks only for the token.
+  setChatSecretService({ tokenFor: async () => 'chat-token' } as unknown as ChatSecretService)
+  const tokenAtLaunch = async (overrides: Partial<StructuredAgentLaunchSources>) => {
+    const { definition, sources, identity } = makeSources('claude', overrides)
+    const launch = await composeStructuredLaunch(definition, sources, async () => ({
+      launch: {},
+      env: { PATH: '/usr/bin' },
+      inheritedEnvToDelete: []
+    }))({ identity, spawnToken: 'spawn' })
+    return launch.env.ORCA_CHAT_SECRET_TOKEN
+  }
+  expect(await tokenAtLaunch({})).toBe('chat-token')
+  expect(await tokenAtLaunch({ readOnlySession: () => 'reply-only' })).toBeUndefined()
 })

@@ -436,6 +436,13 @@ import {
 } from './browser/browser-screencast-params'
 import { BrowserOpenUrlParams, BrowserTabCreateParams } from './browser/browser-tab-create-params'
 import {
+  ChatSecretDecideParams,
+  ChatSecretDeleteParams,
+  ChatSecretResolveParams,
+  ChatSecretSessionParams,
+  ChatSecretStoreParams
+} from './chat-secrets-params'
+import {
   ClaimLegacyJournalRetirementParams,
   ClientEventsSubscribeParams,
   ClientEventsUnsubscribeParams
@@ -1864,6 +1871,13 @@ export const RPC_PARAMS_BY_METHOD = {
   'browser.viewport': Viewport,
   'browser.wait': Wait,
   'browser.zoom': PageZoom,
+  'chatSecrets.approvals': ChatSecretSessionParams,
+  'chatSecrets.decide': ChatSecretDecideParams,
+  'chatSecrets.delete': ChatSecretDeleteParams,
+  'chatSecrets.list': ChatSecretSessionParams,
+  'chatSecrets.resolve': ChatSecretResolveParams,
+  'chatSecrets.store': ChatSecretStoreParams,
+  'chatSecrets.support': ChatSecretSessionParams,
   'clientWrite.answer': ClientWriteAnswer,
   'clipboard.abortImageUpload': AbortImageUpload,
   'clipboard.appendImageUploadChunk': AppendImageUploadChunk,

@@ -1,5 +1,6 @@
 // Install lazily after Electron finalizes the profile path; runtimes without structured requests need no store. Journal-open failures install a refusal.
 
+import { installChatSecrets } from '../../../chat-secrets/install-chat-secrets'
 import { stopPRWatchRuntime, withPRWatchRecovery } from '../lifecycle/pr-watch-runtime'
 import { isHostShuttingDown } from '../../../startup/quit/host-shutdown-state'
 import type { AgentSessionResumeTrigger } from '../../../../shared/agent-session/lifecycle/resume/agent-session-resume-marker'
@@ -320,6 +321,8 @@ async function install(
       throw new Error(INSTALL_ABANDONED)
     }
     attempt.stage = 'installing chat host'
+    // Before the host exists: nothing reconnects an agent to an expired key.
+    await installChatSecrets(deps.stateDirectory, recordStore.store)
     return await installOnJournal({ ...deps, logger }, recordStore, catalogOwner)
   } catch (error) {
     attempt.controller.abort()

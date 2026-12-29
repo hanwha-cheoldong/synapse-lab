@@ -14,7 +14,8 @@ export type ChatDeleteSettings = {
 }
 
 export type OrcaChatDeleteResult =
-  | { outcome: 'deleted' }
+  /** `storedKeysLeft`: the host could not yet erase what it stored for the chat; it retries. */
+  | { outcome: 'deleted'; storedKeysLeft?: true }
   | { outcome: 'refused'; reason: OrcaChatDeleteRefusal }
 
 type ChatDeleteTranslate = (

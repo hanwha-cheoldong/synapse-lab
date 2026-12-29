@@ -33,6 +33,7 @@ import { codexPooledRunFromRecord } from '../../codex/app-server/shared-servers/
 import { holdClosedStructuredAgentSessionSends } from '../agent-session-wire/delivery/structured-agent-session-queued-pause'
 import { withdrawUnsettledQueuedMessages } from '../agent-session-wire/delivery/structured-agent-session-queued-stop'
 import { queuedByPersonInOrca } from '../agent-session-journal/queued-messages/queued-message-table'
+import { getChatSecretService } from '../../chat-secrets/chat-secret-registry'
 
 type ChatHost = NonNullable<ReturnType<typeof getStructuredAgentSessionHost>>
 
@@ -245,12 +246,21 @@ export async function deleteOrcaChat(
   if (ownsOpenDispatch(host, chat.records)) {
     return { outcome: 'refused', reason: 'workers' }
   }
+  // Stored keys stop working first; trouble with their file never refuses a delete.
+  const secrets = getChatSecretService()
+  await secrets?.blockChat(chat.root)
   let committed: Commit = 'reopened'
-  for (let attempt = 0; attempt < STOP_ATTEMPTS && committed === 'reopened'; attempt++) {
-    if (!(await stopChat(runtime, host, chat.records))) {
-      return { outcome: 'refused', reason: 'unavailable' }
+  try {
+    for (let attempt = 0; attempt < STOP_ATTEMPTS && committed === 'reopened'; attempt++) {
+      if (!(await stopChat(runtime, host, chat.records))) {
+        return { outcome: 'refused', reason: 'unavailable' }
+      }
+      committed = await commitChatDeletion(host, chat.root, chat.records)
     }
-    committed = await commitChatDeletion(host, chat.root, chat.records)
+  } finally {
+    if (committed !== 'forgotten') {
+      secrets?.unblockChat(chat.root)
+    }
   }
   if (committed !== 'forgotten') {
     return { outcome: 'refused', reason: committed === 'worker' ? 'workers' : 'unavailable' }
@@ -292,6 +302,7 @@ export async function deleteOrcaChat(
     dropListedProviderRelay(record.sessionId)
     dropMcpAppModelContext(record.sessionId)
   }
+  const keysRemoved = (await secrets?.chatDeleted(chat.root)) ?? true
   // Remove Orca-owned per-chat files sequentially in the background to bound filesystem concurrency.
   void (async () => {
     for (const record of chat.records) {
@@ -304,5 +315,5 @@ export async function deleteOrcaChat(
       await dropUnreadBotRequests(runtime, bot.id, 'chat-deleted', record.sessionId)
     }
   }
-  return { outcome: 'deleted' }
+  return keysRemoved ? { outcome: 'deleted' } : { outcome: 'deleted', storedKeysLeft: true }
 }

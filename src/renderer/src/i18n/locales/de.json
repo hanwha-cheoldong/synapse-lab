@@ -35836,6 +35836,7 @@
       "descriptionHost": "Dieser Chat wird von {{host}} entfernt. Das lässt sich nicht rückgängig machen.",
       "action": "Löschen",
       "groupRoom": "Der Chat eines Gruppenraums kann nicht gelöscht werden",
+      "storedKeysLeft": "Der Chat wurde gelöscht, aber seine gespeicherten Schlüssel konnten noch nicht entfernt werden. Sie sind nicht mehr nutzbar und werden später entfernt.",
       "workerOwed": "Eine Orchestrierung wartet noch auf diesen Chat",
       "home": "Der Home-Chat eines verwalteten Agenten kann nicht gelöscht werden"
     }
