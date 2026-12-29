@@ -1364,7 +1364,7 @@
         {
           "type": "contains",
           "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
-          "text": "skills: ['design-harness', 'sample-design', 'korea-si']"
+          "text": "skills: ['design-harness', 'sample-design', 'web-design-craft', 'generate-icons', 'korea-si']"
         },
         {
           "type": "contains",
@@ -1696,6 +1696,111 @@
         "src/main/bots/bot-template-soul-extras.test.ts",
         "src/renderer/src/components/settings/bots/bot-soul-preview-known-lines.test.ts"
       ]
+    },
+    {
+      "id": "C18",
+      "area": "C",
+      "title": "디자인 봇 web-design-craft, 기획 봇 product-research 스킬",
+      "issues": [385, 386],
+      "prs": [],
+      "files": [
+        "src/main/bots/bot-template-skills/web-design-craft.ts",
+        "src/main/bots/bot-template-skills/product-research.ts",
+        "src/main/bots/bot-template-skills/demolab-apache-license.ts",
+        "src/shared/bots/product-research-rule.ts",
+        "resources/licenses/demolab/LICENSE-APACHE-2.0"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
+          "text": "'web-design-craft'"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
+          "text": "'product-research'"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/web-design-craft.ts",
+          "text": "name: web-design-craft"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/product-research.ts",
+          "text": "name: product-research"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/demolab-apache-license.ts",
+          "text": "Apache License"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/design-reference-rule.ts",
+          "text": "also load `web-design-craft`"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/product-research-rule.ts",
+          "text": "only when my owner explicitly asks"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-soul-extras.ts",
+          "text": "WEB_DESIGN_CRAFT_RULE"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-product-planning-files.ts",
+          "text": "PRODUCT_RESEARCH_RULE"
+        }
+      ],
+      "tests": [
+        "src/renderer/src/components/settings/bots/bot-soul-preview-known-lines.test.ts",
+        "src/shared/bots/bot-template-text.test.ts"
+      ]
+    },
+    {
+      "id": "C19",
+      "area": "C",
+      "title": "디자인 봇 generate-icons 스킬과 Python 확인 규칙",
+      "issues": [389],
+      "prs": [],
+      "files": [
+        "src/main/bots/bot-template-skills/generate-icons.ts",
+        "src/main/bots/bot-template-skills/generate-icons-files.json",
+        "resources/licenses/generate-icons/LICENSE-MIT"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/synapse-lab.ts",
+          "text": "'generate-icons'"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/generate-icons-files.json",
+          "text": "### Python check, before running any script"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/generate-icons-files.json",
+          "text": "Copyright (c) 2026 Sergio Banhos"
+        },
+        {
+          "type": "contains",
+          "file": "src/shared/bots/design-reference-rule.ts",
+          "text": "load `generate-icons`"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-soul-extras.ts",
+          "text": "GENERATE_ICONS_RULE"
+        }
+      ],
+      "tests": ["src/main/bots/bot-template-skills/generate-icons.test.ts"]
     },
     {
       "id": "A17",
@@ -2098,7 +2203,59 @@
       ]
     },
     {
-      "id": "C18",
+      "id": "C20",
+      "area": "C",
+      "title": "안드로이드 개발 봇 템플릿의 Compose 성능·Material 3 온디맨드 스킬과 테스트·데이터 계층 보강",
+      "issues": [396],
+      "prs": [],
+      "files": [
+        "src/main/bots/bot-template-skills/android-compose-performance.ts",
+        "src/main/bots/bot-template-skills/android-material3.ts",
+        "src/main/bots/bot-template-skills/android-skill-notices.ts",
+        "src/shared/bots/android-skill-load-rules.ts",
+        "src/main/bots/bot-template-android-files.ts",
+        "src/shared/bots/bot-template-catalog/mobile-coding.ts",
+        "resources/licenses/android-skills/README.md"
+      ],
+      "checks": [
+        {
+          "type": "contains",
+          "file": "src/shared/bots/bot-template-catalog/mobile-coding.ts",
+          "text": "'android-compose-performance',\n      'android-material3'"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-android-files.ts",
+          "text": "ANDROID_COMPOSE_PERFORMANCE_RULE,\n  ANDROID_MATERIAL3_RULE"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/android-compose-patterns.ts",
+          "text": "Never bump"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/kotlin-tdd-testing.ts",
+          "text": "## Compose UI & Instrumented Testing"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/bots/bot-template-skills/android-clean-architecture.ts",
+          "text": "## Data Layer, Offline-First & Networking"
+        },
+        {
+          "type": "contains",
+          "file": "resources/licenses/android-skills/README.md",
+          "text": "14385f2bf380"
+        }
+      ],
+      "tests": [
+        "src/main/bots/bot-template-soul-extras.test.ts",
+        "src/shared/bots/bot-template-text.test.ts"
+      ]
+    },
+    {
+      "id": "C21",
       "area": "C",
       "title": "붙여넣은 키 안전하게 보관",
       "issues": [336],
@@ -2106,7 +2263,11 @@
       "files": [
         "src/main/chat-secrets/chat-secret-service.ts",
         "src/renderer/src/components/native-chat/chat-secrets/NativeChatChatSecretsDock.tsx",
-        "src/renderer/src/components/native-chat/paste/pasted-key/NativeChatKeepKeyRow.tsx"
+        "src/renderer/src/components/native-chat/paste/pasted-key/NativeChatKeepKeyRow.tsx",
+        "src/main/chat-secrets/chat-secret-caller-proof.ts",
+        "src/main/chat-secrets/chat-secret-lifecycle.ts",
+        "src/cli/secrets/secret-run.ts",
+        "src/main/runtime/rpc/methods/chat-secrets.ts"
       ],
       "checks": [
         {
@@ -2131,11 +2292,37 @@
           "type": "contains",
           "file": "src/renderer/src/components/native-chat/subagents/NativeChatStructuredDock.tsx",
           "text": "<NativeChatChatSecretsDock"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/main/chat-secrets/chat-secret-caller-proof.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/cli/secrets/secret-run.ts"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/chat-secrets/chat-secret-service.ts",
+          "text": "isFromAgent("
+        },
+        {
+          "type": "contains",
+          "file": "src/main/native-chat/chat-deletion/orca-chat-delete.ts",
+          "text": "chatDeleted("
+        },
+        {
+          "type": "contains",
+          "file": "src/main/runtime/rpc/methods/chat-secrets.ts",
+          "text": "assertDesktop("
         }
       ],
       "tests": [
         "src/main/chat-secrets/chat-secret-service.test.ts",
-        "src/renderer/src/components/native-chat/paste/pasted-key/store-outgoing-kept-keys.test.ts"
+        "src/renderer/src/components/native-chat/paste/pasted-key/store-outgoing-kept-keys.test.ts",
+        "src/main/chat-secrets/chat-secret-caller-proof.test.ts",
+        "src/main/chat-secrets/chat-secret-wiring.test.ts",
+        "src/main/runtime/rpc/methods/chat-secrets.test.ts"
       ]
     }
   ]

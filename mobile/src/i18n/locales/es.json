@@ -9699,14 +9699,24 @@
         "server-korea-si": "Reglas para proyectos SI/SM en Corea: permiso sobre el código del cliente, datos, redes cerradas, entregables de auditoría, normativa financiera y pública, eGovFrame, JEUS, Tibero, Nexacro.",
         "korea-si": "Normas para proyectos SI/SM de Corea en apps, web, escritorio y diseño: permiso sobre material del cliente, datos, redes cerradas, entregables de auditoría, normativa financiera y pública, KWCAG, KRDS.",
         "korea-si-planning": "Normas de planificación para proyectos SI/SM de Corea: permiso sobre material del cliente, alcance del contrato y solicitudes de cambio, trazabilidad de requisitos, calendario de auditoría y verificación de la app, traspaso a los bots de desarrollo.",
-        "sample-design": "Base de diseño predeterminada con tokens exactos y un suplemento móvil, para diseñar y revisar pantallas."
+        "sample-design": "Base de diseño predeterminada con tokens exactos y un suplemento móvil, para diseñar y revisar pantallas.",
+        "web-design-craft": "Completa sample-design en pantallas web: primera pantalla según el tipo de página, movimiento, imágenes, textos y revisión final.",
+        "product-research": "Investigación de mercado y competencia con fuentes verificadas y pocos subagentes, solo cuando pides una investigación a fondo.",
+        "android-compose-performance": "Auditoría de rendimiento de Jetpack Compose a demanda para tirones y recomposición excesiva: medir, diagnosticar, corregir y verificar en compilaciones de lanzamiento.",
+        "android-material3": "Tokens, componentes y auditoría de cumplimiento de Material 3 para Compose a demanda; el sistema de diseño del proyecto tiene prioridad.",
+        "generate-icons": "Dibuja un conjunto de iconos SVG originales acorde al sistema de diseño del proyecto, con una muestra para aprobar primero. Las comprobaciones requieren Python 3.8+."
       },
       "serverLegacySystems": "sistemas heredados",
       "serverMybatis": "patrones MyBatis e iBatis",
       "serverKoreaSi": "reglas SI de Corea",
       "koreaSi": "Normas de SI de Corea (app y diseño)",
       "koreaSiPlanning": "Normas de planificación SI de Corea",
-      "sampleDesign": "Base de diseño predeterminada"
+      "sampleDesign": "Base de diseño predeterminada",
+      "webDesignCraft": "Complemento de diseño web",
+      "productResearch": "Investigación de producto",
+      "androidComposePerformance": "Auditoría de rendimiento Compose",
+      "androidMaterial3": "Diseño Material 3",
+      "generateIcons": "Creación de iconos"
     },
     "host": {
       "errors": {

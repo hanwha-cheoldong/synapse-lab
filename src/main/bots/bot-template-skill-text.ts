@@ -10,6 +10,8 @@ import * as electronTestingProof from './bot-template-skills/electron-testing-pr
 import * as electronVerificationLoop from './bot-template-skills/electron-verification-loop'
 import * as androidCleanArchitecture from './bot-template-skills/android-clean-architecture'
 import * as androidComposePatterns from './bot-template-skills/android-compose-patterns'
+import * as androidComposePerformance from './bot-template-skills/android-compose-performance'
+import * as androidMaterial3 from './bot-template-skills/android-material3'
 import * as androidJavaLegacy from './bot-template-skills/android-java-legacy'
 import * as androidPlanner from './bot-template-skills/android-planner'
 import * as androidReleaseOps from './bot-template-skills/android-release-ops'
@@ -48,6 +50,9 @@ import * as serverDeployInfra from './bot-template-skills/server-deploy-infra'
 import * as serverOpsMonitoring from './bot-template-skills/server-ops-monitoring'
 import * as designHarness from './bot-template-skills/design-harness'
 import * as sampleDesign from './bot-template-skills/sample-design'
+import * as webDesignCraft from './bot-template-skills/web-design-craft'
+import * as productResearch from './bot-template-skills/product-research'
+import * as generateIcons from './bot-template-skills/generate-icons'
 import * as serverLegacySystems from './bot-template-skills/server-legacy-systems'
 import * as serverMybatis from './bot-template-skills/server-mybatis'
 import * as serverKoreaSi from './bot-template-skills/server-korea-si'
@@ -84,6 +89,8 @@ const BOT_TEMPLATE_SKILL_MODULES: Record<BotTemplateSkill, SkillModule> = {
   'android-planner': androidPlanner,
   'android-clean-architecture': androidCleanArchitecture,
   'android-compose-patterns': androidComposePatterns,
+  'android-compose-performance': androidComposePerformance,
+  'android-material3': androidMaterial3,
   'kotlin-coroutines-flows': kotlinCoroutinesFlows,
   'kotlin-tdd-testing': kotlinTddTesting,
   'kotlin-code-review': kotlinCodeReview,
@@ -127,6 +134,8 @@ const BOT_TEMPLATE_SKILL_MODULES: Record<BotTemplateSkill, SkillModule> = {
   'mobile-web-deploy-ops': mobileWebDeployOps,
   'design-harness': designHarness,
   'sample-design': sampleDesign,
+  'web-design-craft': webDesignCraft,
+  'generate-icons': generateIcons,
   'korea-si': koreaSi,
   'korea-si-planning': koreaSiPlanning,
   'server-planner': serverPlanner,
@@ -150,6 +159,7 @@ const BOT_TEMPLATE_SKILL_MODULES: Record<BotTemplateSkill, SkillModule> = {
   'electron-code-review': electronCodeReview,
   'electron-verification-loop': electronVerificationLoop,
   'product-lens': productLens,
+  'product-research': productResearch,
   'prd-authoring': prdAuthoring,
   'product-capability': productCapability,
   'work-breakdown': workBreakdown

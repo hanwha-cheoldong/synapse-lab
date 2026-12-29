@@ -39,6 +39,10 @@ export const BOT_TEMPLATE_SKILL_LINES: Record<BotTemplateSkill, string> = {
     'Clean Architecture module boundaries, pure-Kotlin domain, UseCases, Repositories, Mappers, and Hilt DI.',
   'android-compose-patterns':
     'Android Jetpack Compose state management, Event Sink, Type-Safe Navigation, WindowInsets, and TalkBack a11y.',
+  'android-compose-performance':
+    'On-demand Jetpack Compose performance audit for jank and excessive recomposition: Measure, Diagnose, Fix, Verify on release builds.',
+  'android-material3':
+    'On-demand Material 3 Compose tokens, components, and compliance audit; the project design system takes precedence.',
   'kotlin-coroutines-flows':
     'Idiomatic Kotlin, structured concurrency, StateFlow/SharedFlow, dispatcher injection, and cancellation safety.',
   'kotlin-tdd-testing':
@@ -142,6 +146,12 @@ export const BOT_TEMPLATE_SKILL_LINES: Record<BotTemplateSkill, string> = {
     'Severity-ranked review of correctness, TypeScript, React, Electron boundaries, and repository rules.',
   'electron-verification-loop':
     'The repository gate plus diff, execution proof, security, and environment checks; unchecked means unverified.',
+  'web-design-craft':
+    'Web screen craft that fills gaps in sample-design: opening screen by page type, motion, imagery, copy, and final checks.',
+  'generate-icons':
+    'Draws an original SVG icon set that matches the project design system, with a sample for approval first. Needs Python 3.8+ for its checks.',
+  'product-research':
+    'Source-checked market and competitor research with limited subagents, only when you ask for in-depth research.',
   'product-lens':
     'Validate the why before building: product diagnostic (PRODUCT-BRIEF.md), user journey audit, and ICE prioritization.',
   'prd-authoring':

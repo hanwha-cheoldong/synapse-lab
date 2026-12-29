@@ -158,6 +158,10 @@ function translatedSkillName(skill: BotTemplateSkill, t: Translate): string {
       return t('bots.templateSkills.androidCleanArchitecture', 'android-clean-architecture')
     case 'android-compose-patterns':
       return t('bots.templateSkills.androidComposePatterns', 'android-compose-patterns')
+    case 'android-compose-performance':
+      return t('bots.templateSkills.androidComposePerformance', 'android-compose-performance')
+    case 'android-material3':
+      return t('bots.templateSkills.androidMaterial3', 'android-material3')
     case 'kotlin-coroutines-flows':
       return t('bots.templateSkills.kotlinCoroutinesFlows', 'kotlin-coroutines-flows')
     case 'kotlin-tdd-testing':
@@ -218,6 +222,10 @@ function translatedSkillName(skill: BotTemplateSkill, t: Translate): string {
       return t('bots.templateSkills.designHarness', 'design-harness')
     case 'sample-design':
       return t('bots.templateSkills.sampleDesign', 'sample-design')
+    case 'web-design-craft':
+      return t('bots.templateSkills.webDesignCraft', 'web-design-craft')
+    case 'generate-icons':
+      return t('bots.templateSkills.generateIcons', 'generate-icons')
     case 'korea-si':
       return t('bots.templateSkills.koreaSi', 'korea-si')
     case 'korea-si-planning':
@@ -262,6 +270,8 @@ function translatedSkillName(skill: BotTemplateSkill, t: Translate): string {
       return t('bots.templateSkills.electronCodeReview', 'electron-code-review')
     case 'electron-verification-loop':
       return t('bots.templateSkills.electronVerificationLoop', 'electron-verification-loop')
+    case 'product-research':
+      return t('bots.templateSkills.productResearch', 'product-research')
     case 'product-lens':
       return t('bots.templateSkills.productLens', 'product-lens')
     case 'prd-authoring':

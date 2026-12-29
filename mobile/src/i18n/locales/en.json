@@ -8307,6 +8307,8 @@
         "android-planner": "4-step planning process, Search-First reuse, phased steps, testing strategy, and risk mitigations.",
         "android-clean-architecture": "Clean Architecture module boundaries, pure-Kotlin domain, UseCases, Repositories, Mappers, and Hilt DI.",
         "android-compose-patterns": "Android Jetpack Compose state management, Event Sink, Type-Safe Navigation, WindowInsets, and TalkBack a11y.",
+        "android-compose-performance": "On-demand Jetpack Compose performance audit for jank and excessive recomposition: Measure, Diagnose, Fix, Verify on release builds.",
+        "android-material3": "On-demand Material 3 Compose tokens, components, and compliance audit; the project design system takes precedence.",
         "kotlin-coroutines-flows": "Idiomatic Kotlin, structured concurrency, StateFlow/SharedFlow, dispatcher injection, and cancellation safety.",
         "kotlin-tdd-testing": "TDD workflow with JUnit/Kotest, MockK, Fake repositories, runTest, Turbine Flow testing, and Kover coverage.",
         "kotlin-code-review": "Severity-ranked Kotlin/Android code review for architecture, security, coroutines, Compose, and Gradle.",
@@ -8362,11 +8364,16 @@
         "server-korea-si": "Korean SI/SM rules: client source permission, data, closed networks, audit deliverables, finance and public regulations, eGovFrame, JEUS, Tibero, Nexacro.",
         "korea-si": "Korean SI/SM rules for app, web, desktop, and design work: client material permission, data, closed networks, audit deliverables, finance and public rules, KWCAG, KRDS.",
         "korea-si-planning": "Korean SI/SM planning rules: client material permission, contract scope and change requests, requirement tracing, audit and app-verification schedule, handoff to dev bots.",
-        "sample-design": "Default design baseline with exact tokens and a mobile supplement, for designing and reviewing screens."
+        "sample-design": "Default design baseline with exact tokens and a mobile supplement, for designing and reviewing screens.",
+        "web-design-craft": "Web screen craft that fills gaps in sample-design: opening screen by page type, motion, imagery, copy, and final checks.",
+        "product-research": "Source-checked market and competitor research with limited subagents, only when you ask for in-depth research.",
+        "generate-icons": "Draws an original SVG icon set that matches the project design system, with a sample for approval first. Needs Python 3.8+ for its checks."
       },
       "androidPlanner": "android-planner",
       "androidCleanArchitecture": "android-clean-architecture",
       "androidComposePatterns": "android-compose-patterns",
+      "androidComposePerformance": "android-compose-performance",
+      "androidMaterial3": "android-material3",
       "kotlinCoroutinesFlows": "kotlin-coroutines-flows",
       "kotlinTddTesting": "kotlin-tdd-testing",
       "kotlinCodeReview": "kotlin-code-review",
@@ -8422,7 +8429,10 @@
       "serverKoreaSi": "server-korea-si",
       "koreaSi": "korea-si",
       "koreaSiPlanning": "korea-si-planning",
-      "sampleDesign": "sample-design"
+      "sampleDesign": "sample-design",
+      "webDesignCraft": "web-design-craft",
+      "productResearch": "product-research",
+      "generateIcons": "generate-icons"
     },
     "waits": {
       "cancel": "Cancel",
