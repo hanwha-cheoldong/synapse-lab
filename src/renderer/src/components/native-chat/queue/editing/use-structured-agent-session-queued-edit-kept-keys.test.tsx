@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
 import { act, cleanup, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { updateNativeChatComposerDraft } from '../../drafts/native-chat-composer-draft-store'
-import { clearNativeChatComposerDraftsForTests } from '../../drafts/native-chat-draft-reset'
+import { updateNativeChatComposerDraft } from '@/store/native-chat/drafts/native-chat-composer-draft-store'
+import { clearNativeChatComposerDraftsForTests } from '@/store/native-chat/drafts/native-chat-draft-reset'
 import { keepPastedKey } from '../../paste/pasted-key/kept-pasted-keys'
 import { maskPastedKeys, pendingPastedKeys } from '../../paste/pasted-key/pasted-key-tokens'
 import { useStructuredAgentSessionQueuedEdit } from './use-structured-agent-session-queued-edit'
