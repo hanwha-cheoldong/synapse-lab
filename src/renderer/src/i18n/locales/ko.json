@@ -37185,7 +37185,7 @@
   "markdownTranslate": {
     "button": "번역",
     "tooltip": "한글로 번역해 새 창에 표시",
-    "chooseAi": "번역 AI 선택",
+    "chooseAi": "번역 엔진 선택",
     "useDefault": "기본 AI 사용",
     "cancel": "번역 취소",
     "progress": "{{done}}/{{total}}",
@@ -37205,8 +37205,21 @@
       "notInstalled": "AI를 실행하지 못했습니다. 설치되어 있는지 확인해 주세요.",
       "tokensChanged": "AI가 그대로 두어야 할 부분(코드, 링크)을 바꿨습니다. 다시 시도해 주세요.",
       "tooLong": "문서가 이 AI에 쓰기에는 너무 깁니다.",
-      "unknown": "AI가 오류를 알려 왔습니다: {{detail}}"
-    }
+      "unknown": "AI가 오류를 알려 왔습니다: {{detail}}",
+      "googleTimedOut": "Google 번역 응답이 너무 오래 걸렸습니다. 잠시 후 다시 시도해 주세요.",
+      "googleTokensChanged": "Google 번역이 그대로 두어야 할 부분(코드, 링크)을 바꿨습니다. 결과 창을 열지 않았습니다.",
+      "rateLimited": "Google 번역 요청이 너무 많습니다(HTTP 429). 잠시 후 다시 시도해 주세요.",
+      "blocked": "Google 번역이 요청을 차단하거나 리다이렉트했습니다. 잠시 후 다시 시도해 주세요.",
+      "networkError": "Google 번역에 연결하지 못했습니다. 네트워크 연결이나 프록시 설정을 확인해 주세요.",
+      "invalidResponse": "Google 번역에서 예상하지 못한 응답을 받았습니다.",
+      "googleUnknown": "Google 번역이 오류를 알려 왔습니다: {{detail}}"
+    },
+    "googleLabel": "Google 번역",
+    "googleNotice": "문서 내용이 외부 Google 서버로 전송됩니다(무료·비공식).",
+    "googleNoticeShort": "외부 Google 서버로 전송 (비공식)",
+    "noAiSwitchHint": "무료 Google 번역으로 전환할 수 있습니다.",
+    "switchToGoogle": "Google 번역으로 전환",
+    "retryWithAi": "AI로 번역"
   },
   "rightSidebar": {
     "loadingNamedPanel": "{{panel}} 로드 중…",

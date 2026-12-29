@@ -4,6 +4,10 @@ export type MarkdownTranslateFailureCode =
   | 'notInstalled'
   | 'tokensChanged'
   | 'tooLong'
+  | 'rateLimited'
+  | 'blocked'
+  | 'networkError'
+  | 'invalidResponse'
   | 'unknown'
 
 const LOGIN_PATTERN =

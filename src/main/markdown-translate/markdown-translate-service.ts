@@ -35,8 +35,12 @@ import {
 import {
   MARKDOWN_TRANSLATE_CHUNK_CHARS,
   MARKDOWN_TRANSLATE_CHUNK_TIMEOUT_MS,
+  MARKDOWN_TRANSLATE_GOOGLE_CHUNK_DELAY_MS,
+  type MarkdownTranslateAgentPick,
   type MarkdownTranslateOutcome
 } from '../../shared/markdown-translate/markdown-translate-types'
+import type { GoogleTranslateFetch } from './google-translate-client'
+import { runGoogleMarkdownTranslation } from './google-markdown-translate-run'
 import { runGenerationRequest } from '../text-generation/agent-generation-request'
 import { spawnSourceControlAgent } from '../text-generation/execution/source-control-agent-launch'
 import {
@@ -54,6 +58,10 @@ export type MarkdownTranslateDeps = {
   >
   getAgentEnvResolvers: () => CommitMessageAgentEnvironmentResolvers | undefined
   onProgress: (done: number, total: number) => void
+  googleFetch?: GoogleTranslateFetch
+  googleChunkDelayMs?: number
+  googleTimeoutMs?: number
+  googleLabel?: string
 }
 
 type Active = { cancel: () => void }
@@ -92,16 +100,58 @@ export type MarkdownTranslateRun = {
   agentLabel?: string
 }
 
+async function translateMarkdownWithGoogle(
+  input: { requestId: string; text: string },
+  deps: MarkdownTranslateDeps
+): Promise<MarkdownTranslateRun> {
+  const controller = new AbortController()
+  activeByRequest.set(input.requestId, {
+    cancel: () => controller.abort()
+  })
+  try {
+    return await runGoogleMarkdownTranslation({
+      text: input.text,
+      signal: controller.signal,
+      agentLabel: deps.googleLabel ?? 'Google Translate',
+      delayMs: deps.googleChunkDelayMs ?? MARKDOWN_TRANSLATE_GOOGLE_CHUNK_DELAY_MS,
+      fetchImpl: deps.googleFetch,
+      timeoutMs: deps.googleTimeoutMs,
+      onProgress: deps.onProgress
+    })
+  } catch (error) {
+    if (controller.signal.aborted) {
+      return { outcome: { status: 'canceled' } }
+    }
+    return {
+      outcome: {
+        status: 'failed',
+        reason: error instanceof Error ? error.message : String(error),
+        code: 'unknown'
+      }
+    }
+  } finally {
+    activeByRequest.delete(input.requestId)
+  }
+}
+
 export async function translateMarkdown(
-  input: { requestId: string; text: string; agent: TuiAgent | null },
+  input: { requestId: string; text: string; agent: MarkdownTranslateAgentPick },
   deps: MarkdownTranslateDeps
 ): Promise<MarkdownTranslateRun> {
   const settings = deps.getSettings()
+  const useGoogle =
+    input.agent === 'google' ||
+    (input.agent === null && settings.markdownTranslateAgent === 'google')
+  if (useGoogle) {
+    return translateMarkdownWithGoogle(input, deps)
+  }
+  const rememberedAi =
+    settings.markdownTranslateAgent === 'google' ? null : settings.markdownTranslateAgent
   // The renderer lists installed agents and sends its pick; here only policy (tool-free, enabled) is enforced.
   const available = listTranslateAgents(TUI_AGENT_AUTO_PICK_ORDER, settings.disabledTuiAgents)
   const agentId = resolveTranslateAgent({
-    remembered: settings.markdownTranslateAgent,
-    explicit: input.agent,
+    remembered: rememberedAi,
+    explicit: input.agent === 'google' ? null : input.agent,
     defaultAgent: settings.defaultTuiAgent,
     available
   })

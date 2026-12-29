@@ -10,8 +10,11 @@ import {
   listTranslateAgents,
   resolveTranslateAgent
 } from '../../../../shared/markdown-translate/markdown-translate-agents'
-import type { MarkdownTranslateFailureCode } from '../../../../shared/markdown-translate/markdown-translate-failure'
-import { MARKDOWN_TRANSLATE_MAX_CHARS } from '../../../../shared/markdown-translate/markdown-translate-types'
+import {
+  MARKDOWN_TRANSLATE_MAX_CHARS,
+  type MarkdownTranslateAgentPick
+} from '../../../../shared/markdown-translate/markdown-translate-types'
+import { markdownTranslateFailureMessage } from './markdown-translate-failure-message'
 import {
   finishMarkdownTranslateRun,
   getMarkdownTranslateRun,
@@ -21,6 +24,7 @@ import {
 } from './markdown-translate-store'
 
 export type TranslateBlockReason = 'detecting' | 'noAgent' | 'noContent' | null
+const ACTION_TOAST_DURATION_MS = 15_000
 
 export function translateFileKey(file: OpenFile): string {
   return `${file.worktreeId}\0${file.filePath}`
@@ -44,44 +48,16 @@ export function readTranslateSourceText(
 
 type TranslateFn = ReturnType<typeof useTranslate>
 
-/** Korean cause for the common failures; null leaves the agent's own text as the detail. */
-function failureMessage(t: TranslateFn, code: MarkdownTranslateFailureCode): string | null {
-  switch (code) {
-    case 'notLoggedIn':
-      return t(
-        'markdownTranslate.reason.notLoggedIn',
-        'The AI is not signed in. Sign in to it in a terminal, then try again.'
-      )
-    case 'timedOut':
-      return t(
-        'markdownTranslate.reason.timedOut',
-        'The AI took too long to answer. Try again, or pick another AI.'
-      )
-    case 'notInstalled':
-      return t(
-        'markdownTranslate.reason.notInstalled',
-        'The AI could not be started. Check that it is installed.'
-      )
-    case 'tokensChanged':
-      return t(
-        'markdownTranslate.reason.tokensChanged',
-        'The AI altered text that must stay as is (code, links). Try again.'
-      )
-    case 'tooLong':
-      return t('markdownTranslate.reason.tooLong', 'The document is too long for this AI.')
-    case 'unknown':
-      return null
-  }
-}
-
 async function runTranslation(input: {
   file: OpenFile
   fileKey: string
   text: string
-  agent: TuiAgent
+  agent: TuiAgent | 'google'
+  fallbackAi: TuiAgent | null
   t: TranslateFn
 }): Promise<void> {
-  const { file, fileKey, t } = input
+  const { file, fileKey, t, agent, fallbackAi } = input
+  const isGoogle = agent === 'google'
   const requestId = createNonSecureContextUuid()
   startMarkdownTranslateRun(fileKey, requestId)
   const stopProgress = window.api.markdownTranslate.onProgress((progress) => {
@@ -95,12 +71,12 @@ async function runTranslation(input: {
       fileKey,
       fileName: fileDisplayName(file),
       text: input.text,
-      agent: input.agent
+      agent
     })
     if (outcome.status === 'unavailable') {
       toast.error(t('markdownTranslate.unavailable', 'No AI is available for translation.'))
     } else if (outcome.status === 'failed') {
-      const known = failureMessage(t, outcome.code)
+      const known = markdownTranslateFailureMessage(t, outcome.code, isGoogle)
       const where = outcome.chunk
         ? t(
             'markdownTranslate.failedPart',
@@ -108,13 +84,41 @@ async function runTranslation(input: {
             outcome.chunk
           )
         : t('markdownTranslate.failed', 'Translation failed.')
-      toast.error(where, {
-        description:
-          known ??
-          t('markdownTranslate.reason.unknown', 'The AI reported an error: {{detail}}', {
-            detail: outcome.reason.slice(0, 300)
-          })
-      })
+      const description =
+        known ??
+        (isGoogle
+          ? t(
+              'markdownTranslate.reason.googleUnknown',
+              'Google Translate reported an error: {{detail}}',
+              { detail: outcome.reason.slice(0, 300) }
+            )
+          : t('markdownTranslate.reason.unknown', 'The AI reported an error: {{detail}}', {
+              detail: outcome.reason.slice(0, 300)
+            }))
+      // Q3(a): one-off manual retry with AI; never overwrites the remembered Google choice or auto-switches.
+      if (isGoogle && fallbackAi) {
+        toast.error(where, {
+          description,
+          duration: ACTION_TOAST_DURATION_MS,
+          action: {
+            label: t('markdownTranslate.retryWithAi', 'Translate with AI'),
+            onClick: () => {
+              if (!getMarkdownTranslateRun(fileKey)) {
+                void runTranslation({
+                  file,
+                  fileKey,
+                  text: input.text,
+                  agent: fallbackAi,
+                  fallbackAi: null,
+                  t
+                })
+              }
+            }
+          }
+        })
+      } else {
+        toast.error(where, { description })
+      }
     }
   } catch (error) {
     toast.error(t('markdownTranslate.failed', 'Translation failed.'), {
@@ -151,25 +155,29 @@ export function useMarkdownTranslate(file: OpenFile, readText: () => string | nu
     () => (installed ? listTranslateAgents(installed, settings?.disabledTuiAgents) : []),
     [installed, settings?.disabledTuiAgents]
   )
-  const remembered = settings?.markdownTranslateAgent ?? null
-  const rememberedUsable = remembered !== null && available.includes(remembered)
+  const remembered: MarkdownTranslateAgentPick = settings?.markdownTranslateAgent ?? null
+  const useGoogle = remembered === 'google'
+  const rememberedAi = remembered === 'google' ? null : remembered
+  const rememberedUsable = rememberedAi !== null && available.includes(rememberedAi)
   const effectiveAgent = resolveTranslateAgent({
-    remembered,
+    remembered: rememberedAi,
     defaultAgent: settings?.defaultTuiAgent,
     available
   })
 
-  const blockReason: TranslateBlockReason =
-    installed === null
+  // Q1(a): keep button enabled when Google is picked or when no AI is installed under default mode.
+  const blockReason: TranslateBlockReason = useGoogle
+    ? !loaded
+      ? 'noContent'
+      : null
+    : installed === null
       ? 'detecting'
-      : effectiveAgent === null
-        ? 'noAgent'
-        : !loaded
-          ? 'noContent'
-          : null
+      : !loaded
+        ? 'noContent'
+        : null
 
   const selectAgent = useCallback(
-    (agent: TuiAgent | null) => {
+    (agent: MarkdownTranslateAgentPick) => {
       void updateSettings({ markdownTranslateAgent: agent })
     },
     [updateSettings]
@@ -184,7 +192,7 @@ export function useMarkdownTranslate(file: OpenFile, readText: () => string | nu
   }, [fileKey])
 
   const translate = useCallback(async () => {
-    if (getMarkdownTranslateRun(fileKey) || !effectiveAgent) {
+    if (getMarkdownTranslateRun(fileKey)) {
       return
     }
     const text = readText()
@@ -196,8 +204,53 @@ export function useMarkdownTranslate(file: OpenFile, readText: () => string | nu
       )
       return
     }
-    await runTranslation({ file, fileKey, text, agent: effectiveAgent, t })
-  }, [effectiveAgent, file, fileKey, readText, t])
+    if (useGoogle) {
+      await runTranslation({
+        file,
+        fileKey,
+        text,
+        agent: 'google',
+        fallbackAi: effectiveAgent,
+        t
+      })
+      return
+    }
+    if (!effectiveAgent) {
+      // Q1(a): guide user to manually switch to Google Translate when no AI is available.
+      toast.error(t('markdownTranslate.unavailable', 'No AI is available for translation.'), {
+        description: t(
+          'markdownTranslate.noAiSwitchHint',
+          'You can switch to free Google Translate instead.'
+        ),
+        duration: ACTION_TOAST_DURATION_MS,
+        action: {
+          label: t('markdownTranslate.switchToGoogle', 'Switch to Google Translate'),
+          onClick: () => {
+            selectAgent('google')
+            if (!getMarkdownTranslateRun(fileKey)) {
+              void runTranslation({
+                file,
+                fileKey,
+                text,
+                agent: 'google',
+                fallbackAi: null,
+                t
+              })
+            }
+          }
+        }
+      })
+      return
+    }
+    await runTranslation({
+      file,
+      fileKey,
+      text,
+      agent: effectiveAgent,
+      fallbackAi: null,
+      t
+    })
+  }, [effectiveAgent, file, fileKey, readText, selectAgent, t, useGoogle])
 
   return {
     run,

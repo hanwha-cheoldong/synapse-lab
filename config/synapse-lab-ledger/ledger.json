@@ -2506,6 +2506,55 @@
         "src/renderer/src/components/native-chat/paste/pasted-key/kept-key-choice.test.tsx",
         "src/renderer/src/components/native-chat/chat-secrets/chat-secret-availability.test.tsx"
       ]
+    },
+    {
+      "id": "A23",
+      "area": "A",
+      "title": "md 번역 무료 Google 번역 옵션 (수동 AI 전환·서식 보호·취소)",
+      "issues": [419],
+      "prs": [],
+      "files": [
+        "src/main/markdown-translate/google-translate-client.ts",
+        "src/main/markdown-translate/markdown-translate-service.ts",
+        "src/main/ipc/markdown-translate.ts",
+        "src/shared/markdown-translate/markdown-translate-protect.ts",
+        "src/shared/markdown-translate/markdown-translate-types.ts",
+        "src/renderer/src/components/markdown-translate/MarkdownTranslateControls.tsx",
+        "src/renderer/src/components/markdown-translate/use-markdown-translate.ts"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/main/markdown-translate/google-translate-client.ts"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/markdown-translate/google-translate-client.ts",
+          "text": "translate.googleapis.com/translate_a/single"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/markdown-translate/MarkdownTranslateControls.tsx",
+          "text": "markdownTranslate.googleLabel"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/ko.json",
+          "path": "markdownTranslate.googleLabel",
+          "value": "Google 번역"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/en.json",
+          "path": "markdownTranslate.googleLabel",
+          "value": "Google Translate"
+        }
+      ],
+      "tests": [
+        "src/shared/markdown-translate/markdown-translate.test.ts",
+        "src/main/markdown-translate/google-translate-client.test.ts",
+        "src/main/markdown-translate/markdown-translate-service.test.ts"
+      ]
     }
   ]
 }
