@@ -75,6 +75,7 @@ export type ChatSecretErrorCode =
   | 'unsupported_platform'
   | 'unsupported_ssh'
   | 'unsupported_wsl'
+  | 'unsupported_remote'
   | 'secure_storage_unavailable'
   | 'storage_failed'
   | 'invalid_name'
@@ -108,10 +109,15 @@ export type ChatSecretResolveResult = { ok: true; env: Record<string, string> } 
 export type ChatSecretApprovalRequest = {
   requestId: string
   names: string[]
-  command: string
+  /** The distinct commands that asked, as the agent's CLI reported them. */
+  commands: string[]
+  /** How many more distinct commands asked than `commands` holds. */
+  moreCommands: number
   createdAt: number
   /** An allow lasts until this, for any command of this chat's agent and its subagents. */
   allowedUntil: number
+  /** False once the command stopped waiting; an allow then counts for its next run. */
+  waiting: boolean
 }
 
 /** How the agent is told to use stored keys; safe forms only, since a key in argv shows in `ps`. */

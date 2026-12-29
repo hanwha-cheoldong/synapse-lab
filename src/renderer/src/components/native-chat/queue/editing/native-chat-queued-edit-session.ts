@@ -1,3 +1,5 @@
+import { recomputeOn } from '@/lib/recompute-on'
+import { useKeptPastedKeyChoices } from '../../paste/pasted-key/kept-pasted-keys'
 import { useNativeChatPaneLifetimeEffect } from '../../pane/ownership/native-chat-pane-lifetime'
 import type {
   QueuedEditLease,
@@ -286,4 +288,20 @@ export function nativeChatQueuedEditEditor(
         }
       : undefined
   return editor
+}
+
+/** A read of the ref, not a narrowing: an await may have closed or replaced the edit. */
+export function isNativeChatQueuedEditOpen(
+  activeRef: { current: object | null },
+  edit: object
+): boolean {
+  return activeRef.current === edit
+}
+
+/** Save opens when a pasted key is chosen to be kept, which changes none of the arguments. */
+export function useNativeChatQueuedEditEditor(
+  ...args: Parameters<typeof nativeChatQueuedEditEditor>
+) {
+  const keptChoices = useKeptPastedKeyChoices()
+  return recomputeOn([keptChoices], () => nativeChatQueuedEditEditor(...args))
 }

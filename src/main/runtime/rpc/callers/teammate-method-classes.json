@@ -919,6 +919,8 @@
     "browser.profileSetDefault",
     "browser.screencast.reclaimForDesktop",
     "chatSecrets.approvals",
+    "chatSecrets.approvalsSubscribe",
+    "chatSecrets.approvalsUnsubscribe",
     "chatSecrets.decide",
     "chatSecrets.delete",
     "chatSecrets.list",

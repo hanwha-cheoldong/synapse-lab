@@ -6,16 +6,25 @@ import type { ChatSecretEntry } from './chat-secret-vault'
 
 export type ChatSecretDecision = 'allowed' | 'denied' | 'timeout' | 'withdrawn'
 
-type Pending = ChatSecretApprovalRequest & {
+type Pending = Omit<ChatSecretApprovalRequest, 'waiting' | 'moreCommands'> & {
+  unlisted: Set<string>
   chatId: string
   entryIds: string[]
   waiters: Set<(decision: ChatSecretDecision) => void>
 }
 
-const COMMAND_PREVIEW_MAX = 500
+// The CLI sends no more than this; a looping agent must not grow a request without bound.
+const COMMAND_MAX = 4000
+const COMMANDS_LISTED_MAX = 50
 
 export class ChatSecretApprovals {
   private readonly pending = new Map<string, Pending>()
+  private readonly listeners = new Set<() => void>()
+
+  onChange(listener: () => void): () => void {
+    this.listeners.add(listener)
+    return () => this.listeners.delete(listener)
+  }
 
   /** Joins the open request for the same values, or opens one. */
   wait(input: {
@@ -36,24 +45,36 @@ export class ChatSecretApprovals {
         chatId: input.chatId,
         entryIds,
         names: input.entries.map((entry) => entry.name),
-        command: input.command.slice(0, COMMAND_PREVIEW_MAX),
+        commands: [],
+        unlisted: new Set(),
         createdAt: input.now,
         allowedUntil: Math.min(...input.entries.map((entry) => entry.expiresAt)),
         waiters: new Set()
       }
       this.pending.set(request.requestId, request)
     }
-    const { waiters } = request
+    const { waiters, commands, unlisted } = request
+    const command = input.command.slice(0, COMMAND_MAX)
+    if (!commands.includes(command)) {
+      if (commands.length < COMMANDS_LISTED_MAX) {
+        commands.push(command)
+      } else {
+        unlisted.add(command)
+      }
+    }
     return new Promise((resolve) => {
       const settle = (decision: ChatSecretDecision): void => {
         clearTimeout(timer)
         input.signal?.removeEventListener('abort', abort)
-        waiters.delete(settle)
+        if (waiters.delete(settle) && waiters.size === 0) {
+          this.notify()
+        }
         resolve(decision)
       }
       const abort = (): void => settle('timeout')
       const timer = setTimeout(abort, input.waitMs)
       waiters.add(settle)
+      this.notify()
       if (input.signal?.aborted) {
         abort()
       } else {
@@ -65,12 +86,14 @@ export class ChatSecretApprovals {
   list(chatId: string): ChatSecretApprovalRequest[] {
     return [...this.pending.values()]
       .filter((request) => request.chatId === chatId)
-      .map(({ requestId, names, command, createdAt, allowedUntil }) => ({
-        requestId,
-        names,
-        command,
-        createdAt,
-        allowedUntil
+      .map((request) => ({
+        requestId: request.requestId,
+        names: request.names,
+        commands: [...request.commands],
+        moreCommands: request.unlisted.size,
+        createdAt: request.createdAt,
+        allowedUntil: request.allowedUntil,
+        waiting: request.waiters.size > 0
       }))
   }
 
@@ -97,6 +120,13 @@ export class ChatSecretApprovals {
     this.pending.delete(request.requestId)
     for (const waiter of request.waiters) {
       waiter(decision)
+    }
+    this.notify()
+  }
+
+  private notify(): void {
+    for (const listener of this.listeners) {
+      listener()
     }
   }
 }
