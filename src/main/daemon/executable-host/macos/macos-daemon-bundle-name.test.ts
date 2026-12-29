@@ -1,0 +1,61 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { createRequire } from 'node:module'
+import { describe, expect, it } from 'vitest'
+import { MAC_TERMINAL_HOST_BUNDLE, MAC_TERMINAL_HOST_EXECUTABLE } from './macos-daemon-bundle'
+
+const require = createRequire(import.meta.url)
+const root = process.cwd()
+
+const read = (path: string): string => readFileSync(join(root, path), 'utf8')
+
+// Why: a helper bundle rename breaks launchd proof, provider spawn, and notarization if any caller keeps the old name.
+describe('macOS daemon helper bundle name consistency', () => {
+  const { MAC_TERMINAL_HOST_NAME } = require(
+    join(root, 'config/scripts/macos/terminal-host-bundle/macos-terminal-host-bundle.cjs')
+  ) as { MAC_TERMINAL_HOST_NAME: string }
+
+  it('matches the build script bundle and executable name', () => {
+    expect(MAC_TERMINAL_HOST_BUNDLE).toBe(`${MAC_TERMINAL_HOST_NAME}.app`)
+    expect(MAC_TERMINAL_HOST_EXECUTABLE).toBe(MAC_TERMINAL_HOST_NAME)
+  })
+
+  it.each([
+    '.github/workflows/publish-mac-daemon-jit-runtime.yml',
+    'config/scripts/runtime-verification/macos-launchd-daemon/helper-copy-timing.mjs',
+    'config/scripts/runtime-verification/macos-launchd-daemon/jit-proof-assets.mjs',
+    'config/scripts/runtime-verification/macos-launchd-daemon/launchd-privacy-proof.ts',
+    'config/scripts/runtime-verification/macos-launchd-daemon/macos-process-inspection.ts',
+    'config/scripts/runtime-verification/macos-launchd-daemon/run-launchd-daemon-proof.mjs',
+    'src/main/daemon/daemon-entry.ts',
+    'src/main/daemon/daemon-relay-entry.ts'
+  ])('%s does not hardcode the legacy Orca Agents name', (file) => {
+    expect(read(file)).not.toContain('Orca Agents')
+  })
+
+  it.each([
+    '.github/workflows/publish-mac-daemon-jit-runtime.yml',
+    'config/scripts/runtime-verification/macos-launchd-daemon/helper-copy-timing.mjs',
+    'config/scripts/runtime-verification/macos-launchd-daemon/jit-proof-assets.mjs',
+    'config/scripts/runtime-verification/macos-launchd-daemon/launchd-privacy-proof.ts',
+    'config/scripts/runtime-verification/macos-launchd-daemon/macos-process-inspection.ts',
+    'config/scripts/runtime-verification/macos-launchd-daemon/run-launchd-daemon-proof.mjs'
+  ])('%s references the current helper name', (file) => {
+    expect(read(file)).toContain(MAC_TERMINAL_HOST_NAME)
+  })
+
+  it.each(['src/main/daemon/daemon-entry.ts', 'src/main/daemon/daemon-relay-entry.ts'])(
+    '%s derives the helper path from macos-daemon-bundle constants',
+    (file) => {
+      const content = read(file)
+      expect(content).toContain('MAC_TERMINAL_HOST_BUNDLE')
+      expect(content).toContain('MAC_TERMINAL_HOST_EXECUTABLE')
+    }
+  )
+
+  it('keeps legacy Orca Agents.app recognition only in retirement cleanup', () => {
+    expect(
+      read('src/main/daemon/executable-host/macos/macos-daemon-bundle-retirement.ts')
+    ).toContain("'Orca Agents.app'")
+  })
+})

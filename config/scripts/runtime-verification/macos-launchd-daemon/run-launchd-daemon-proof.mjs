@@ -266,7 +266,7 @@ run('/usr/bin/plutil', [
   entitlementsPath
 ])
 const appPath = await assembleApp(scratch, identity, entitlementsPath, 'next')
-const nodeHelper = join(appPath, 'Contents/Helpers/Orca Agents.app')
+const nodeHelper = join(appPath, 'Contents/Helpers/Synapse Lab Agents.app')
 const ranMarker = join(scratch, 'refused-code-ran')
 const { assets, jitHelper } = await buildProofAssets({
   scratch,

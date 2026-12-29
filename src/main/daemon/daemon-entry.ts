@@ -1,4 +1,8 @@
 import { bootstrapHostProcess } from '../pty/host-env/host-process-bootstrap'
+import {
+  MAC_TERMINAL_HOST_BUNDLE,
+  MAC_TERMINAL_HOST_EXECUTABLE
+} from './executable-host/macos/macos-daemon-bundle'
 import { parseArgs } from './launch/daemon-command-arguments'
 import { randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
@@ -237,7 +241,9 @@ async function main(): Promise<void> {
       process.platform === 'darwin' &&
       process.ppid === 1 &&
       process.env.ORCA_PROVIDER_HOST === '1' &&
-      process.execPath.endsWith('/Orca Agents.app/Contents/MacOS/Orca Agents'),
+      process.execPath.endsWith(
+        `/${MAC_TERMINAL_HOST_BUNDLE}/Contents/MacOS/${MAC_TERMINAL_HOST_EXECUTABLE}`
+      ),
     ...(pidPath ? { pidPath } : {}),
     ...(launchNonce ? { launchNonce } : {}),
     ...(pidPath ? { startedAtMs } : {}),
