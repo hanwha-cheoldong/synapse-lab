@@ -24,6 +24,141 @@ import { ConfluenceDataCenterCredentialsDialog } from './confluence-datacenter-c
 import { useTranslate } from '@/i18n/use-translate'
 import type { SettingsHostScope } from '@/runtime/hosts/selection/settings-host-scope'
 
+type CardStatus = 'checking' | 'connected' | 'unavailable' | 'not-configured'
+
+function resolveCardStatus(
+  checking: boolean,
+  loadFailed: boolean,
+  connection: ConfluenceDataCenterConnectionStatus | null
+): CardStatus {
+  if (checking) {
+    return 'checking'
+  }
+  if (loadFailed) {
+    return 'unavailable'
+  }
+  return connection?.configured ? 'connected' : 'not-configured'
+}
+
+function getStatusLabel(status: CardStatus, t: ReturnType<typeof useTranslate>): string {
+  switch (status) {
+    case 'checking':
+      return t('integrations.confluenceDc.status.checking', 'Checking')
+    case 'connected':
+      return t('integrations.confluenceDc.status.connected', 'Connected')
+    case 'unavailable':
+      return t('integrations.confluenceDc.status.unavailable', 'Unavailable')
+    case 'not-configured':
+      return t('integrations.confluenceDc.status.notConfigured', 'Not configured')
+  }
+}
+
+function ConfluenceConnectionRow({
+  connection,
+  disconnecting,
+  onRequestDisconnect
+}: {
+  connection: ConfluenceDataCenterConnectionStatus
+  disconnecting: boolean
+  onRequestDisconnect: () => void
+}): React.JSX.Element {
+  const t = useTranslate()
+  const subordinateRowClass = useIntegrationSubordinateRowClass('flex items-center gap-3')
+  const sourceLabel =
+    connection.source === 'environment'
+      ? t('integrations.confluenceDc.card.envSource', 'Environment variables')
+      : connection.authMode === 'basic'
+        ? t('integrations.confluenceDc.card.basicSaved', 'ID / Password saved')
+        : t('integrations.confluenceDc.card.tokenSaved', 'PAT (Bearer) saved')
+
+  return (
+    <div className={subordinateRowClass}>
+      <div className="min-w-0 flex-1 space-y-1">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <p className="truncate text-sm font-medium text-foreground">{connection.baseUrl}</p>
+          {connection.isHttp ? (
+            <Badge variant="warning">
+              <AlertTriangle className="mr-1 size-3" />
+              {t('integrations.confluenceDc.card.httpBadge', 'HTTP (unencrypted)')}
+            </Badge>
+          ) : null}
+          {connection.caFileConfigured ? (
+            <Badge variant="outline">
+              <ShieldCheck className="mr-1 size-3" />
+              {t('integrations.confluenceDc.card.caBadge', 'Custom CA PEM')}
+            </Badge>
+          ) : null}
+        </div>
+        <p className="truncate text-xs text-muted-foreground">
+          {[
+            connection.account ?? connection.username,
+            connection.serverVersion ? `Confluence ${connection.serverVersion}` : null,
+            sourceLabel
+          ]
+            .filter(Boolean)
+            .join(' · ')}
+        </p>
+      </div>
+      {connection.source === 'stored' ? (
+        <button
+          type="button"
+          onClick={onRequestDisconnect}
+          disabled={disconnecting}
+          aria-label={t('integrations.confluenceDc.card.disconnect', 'Disconnect')}
+          className="rounded-md p-1 text-muted-foreground/60 transition-colors hover:text-destructive"
+        >
+          <Unlink className="size-3.5" />
+        </button>
+      ) : null}
+    </div>
+  )
+}
+
+function ConfluenceDisconnectDialog({
+  open,
+  disconnecting,
+  onOpenChange,
+  onConfirm
+}: {
+  open: boolean
+  disconnecting: boolean
+  onOpenChange: (open: boolean) => void
+  onConfirm: () => void
+}): React.JSX.Element {
+  const t = useTranslate()
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-[400px]">
+        <DialogHeader>
+          <DialogTitle>
+            {t('integrations.confluenceDc.disconnect.title', 'Disconnect Confluence Data Center?')}
+          </DialogTitle>
+          <DialogDescription>
+            {t(
+              'integrations.confluenceDc.disconnect.description',
+              'This removes the saved Confluence Data Center credential from this computer.'
+            )}
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <Button
+            type="button"
+            variant="ghost"
+            disabled={disconnecting}
+            onClick={() => onOpenChange(false)}
+          >
+            {t('common.cancel', 'Cancel')}
+          </Button>
+          <Button type="button" variant="destructive" disabled={disconnecting} onClick={onConfirm}>
+            {disconnecting ? <LoaderCircle className="mr-1.5 size-3.5 animate-spin" /> : null}
+            {t('integrations.confluenceDc.card.disconnect', 'Disconnect')}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
 export function ConfluenceDataCenterIntegrationCard({
   hostScope
 }: {
@@ -31,7 +166,6 @@ export function ConfluenceDataCenterIntegrationCard({
 }): React.JSX.Element {
   const t = useTranslate()
   const mountedRef = useMountedRef()
-  const subordinateRowClass = useIntegrationSubordinateRowClass('flex items-center gap-3')
   const [connection, setConnection] = useState<ConfluenceDataCenterConnectionStatus | null>(null)
   const [checking, setChecking] = useState(true)
   const [dialogOpen, setDialogOpen] = useState(false)
@@ -42,8 +176,6 @@ export function ConfluenceDataCenterIntegrationCard({
   const [disconnectError, setDisconnectError] = useState<string | null>(null)
   const [connectionLoadFailed, setConnectionLoadFailed] = useState(false)
   const generationRef = useRef(0)
-
-  const isRemoteScope = hostScope?.target.kind === 'environment'
 
   const loadConnection = useCallback(async () => {
     const generation = ++generationRef.current
@@ -68,23 +200,8 @@ export function ConfluenceDataCenterIntegrationCard({
   }, [loadConnection])
 
   const currentConnection = connectionLoadFailed ? null : connection
-  const status = checking
-    ? 'checking'
-    : connectionLoadFailed
-      ? 'unavailable'
-      : currentConnection?.configured
-        ? 'connected'
-        : 'not-configured'
+  const status = resolveCardStatus(checking, connectionLoadFailed, currentConnection)
   const connected = status === 'connected'
-
-  const statusLabel =
-    status === 'checking'
-      ? t('integrations.confluenceDc.status.checking', 'Checking')
-      : status === 'connected'
-        ? t('integrations.confluenceDc.status.connected', 'Connected')
-        : status === 'unavailable'
-          ? t('integrations.confluenceDc.status.unavailable', 'Unavailable')
-          : t('integrations.confluenceDc.status.notConfigured', 'Not configured')
 
   const handleTestConnection = async (): Promise<void> => {
     setTesting(true)
@@ -168,7 +285,7 @@ export function ConfluenceDataCenterIntegrationCard({
       description={summaryDescription}
       checking={status === 'checking'}
       statusTone={connected ? 'connected' : 'attention'}
-      statusLabel={statusLabel}
+      statusLabel={getStatusLabel(status, t)}
       actions={
         status !== 'checking' ? (
           <Button
@@ -185,7 +302,7 @@ export function ConfluenceDataCenterIntegrationCard({
     >
       {status !== 'checking' ? (
         <IntegrationCardDetails>
-          {isRemoteScope ? (
+          {hostScope?.target.kind === 'environment' ? (
             <p className="text-xs text-muted-foreground">
               {t(
                 'integrations.confluenceDc.card.localScopeNote',
@@ -203,65 +320,18 @@ export function ConfluenceDataCenterIntegrationCard({
           />
 
           {connected && currentConnection ? (
-            <div className={subordinateRowClass}>
-              <div className="min-w-0 flex-1 space-y-1">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <p className="truncate text-sm font-medium text-foreground">
-                    {currentConnection.baseUrl}
-                  </p>
-                  {currentConnection.isHttp ? (
-                    <Badge
-                      variant="outline"
-                      className="border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300"
-                    >
-                      <AlertTriangle className="mr-1 size-3" />
-                      {t('integrations.confluenceDc.card.httpBadge', 'HTTP (unencrypted)')}
-                    </Badge>
-                  ) : null}
-                  {currentConnection.caFileConfigured ? (
-                    <Badge variant="outline">
-                      <ShieldCheck className="mr-1 size-3" />
-                      {t('integrations.confluenceDc.card.caBadge', 'Custom CA PEM')}
-                    </Badge>
-                  ) : null}
-                </div>
-                <p className="truncate text-xs text-muted-foreground">
-                  {[
-                    currentConnection.account ?? currentConnection.username,
-                    currentConnection.serverVersion
-                      ? `Confluence ${currentConnection.serverVersion}`
-                      : null,
-                    currentConnection.source === 'environment'
-                      ? t('integrations.confluenceDc.card.envSource', 'Environment variables')
-                      : currentConnection.authMode === 'basic'
-                        ? t('integrations.confluenceDc.card.basicSaved', 'ID / Password saved')
-                        : t('integrations.confluenceDc.card.tokenSaved', 'PAT (Bearer) saved')
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')}
-                </p>
-              </div>
-              {currentConnection.source === 'stored' ? (
-                <button
-                  type="button"
-                  onClick={() => setDisconnectConfirmOpen(true)}
-                  disabled={disconnecting}
-                  aria-label={t('integrations.confluenceDc.card.disconnect', 'Disconnect')}
-                  className="rounded-md p-1 text-muted-foreground/60 transition-colors hover:text-destructive"
-                >
-                  <Unlink className="size-3.5" />
-                </button>
-              ) : null}
-            </div>
+            <ConfluenceConnectionRow
+              connection={currentConnection}
+              disconnecting={disconnecting}
+              onRequestDisconnect={() => setDisconnectConfirmOpen(true)}
+            />
           ) : null}
 
           {testMessage ? (
             <p
               role={testMessage.ok ? 'status' : 'alert'}
               className={
-                testMessage.ok
-                  ? 'text-xs text-emerald-700 dark:text-emerald-400'
-                  : 'text-xs text-destructive'
+                testMessage.ok ? 'text-xs text-status-success' : 'text-xs text-destructive'
               }
             >
               {testMessage.text}
@@ -320,43 +390,12 @@ export function ConfluenceDataCenterIntegrationCard({
         }}
       />
 
-      <Dialog open={disconnectConfirmOpen} onOpenChange={setDisconnectConfirmOpen}>
-        <DialogContent className="sm:max-w-[400px]">
-          <DialogHeader>
-            <DialogTitle>
-              {t(
-                'integrations.confluenceDc.disconnect.title',
-                'Disconnect Confluence Data Center?'
-              )}
-            </DialogTitle>
-            <DialogDescription>
-              {t(
-                'integrations.confluenceDc.disconnect.description',
-                'This removes the saved Confluence Data Center credential from this computer.'
-              )}
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button
-              type="button"
-              variant="ghost"
-              disabled={disconnecting}
-              onClick={() => setDisconnectConfirmOpen(false)}
-            >
-              {t('common.cancel', 'Cancel')}
-            </Button>
-            <Button
-              type="button"
-              variant="destructive"
-              disabled={disconnecting}
-              onClick={() => void handleDisconnect()}
-            >
-              {disconnecting ? <LoaderCircle className="mr-1.5 size-3.5 animate-spin" /> : null}
-              {t('integrations.confluenceDc.card.disconnect', 'Disconnect')}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <ConfluenceDisconnectDialog
+        open={disconnectConfirmOpen}
+        disconnecting={disconnecting}
+        onOpenChange={setDisconnectConfirmOpen}
+        onConfirm={() => void handleDisconnect()}
+      />
     </IntegrationCardShell>
   )
 }

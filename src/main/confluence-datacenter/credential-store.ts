@@ -95,14 +95,17 @@ function asOptionalString(value: unknown): string | null {
   return typeof value === 'string' && value.trim().length > 0 ? value.trim() : null
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value && typeof value === 'object')
+}
+
 async function readMetadataFromDisk(): Promise<ConfluenceDataCenterStoredMetadata | null> {
   try {
     const parsed: unknown = JSON.parse(await readFile(getConfluenceMetadataPath(), 'utf-8'))
-    if (!parsed || typeof parsed !== 'object') {
+    if (!isRecord(parsed)) {
       return null
     }
-    const record = parsed as Record<string, unknown>
-    const rawUrl = asOptionalString(record.baseUrl)
+    const rawUrl = asOptionalString(parsed.baseUrl)
     const normalized = rawUrl ? normalizeConfluenceBaseUrl(rawUrl) : null
     if (!normalized || !normalized.ok) {
       return null
@@ -110,13 +113,13 @@ async function readMetadataFromDisk(): Promise<ConfluenceDataCenterStoredMetadat
     return {
       version: 1,
       baseUrl: normalized.baseUrl,
-      authMode: normalizeAuthMode(record.authMode),
-      account: asOptionalString(record.account),
-      username: asOptionalString(record.username),
-      serverVersion: asOptionalString(record.serverVersion),
+      authMode: normalizeAuthMode(parsed.authMode),
+      account: asOptionalString(parsed.account),
+      username: asOptionalString(parsed.username),
+      serverVersion: asOptionalString(parsed.serverVersion),
       isHttp: normalized.isHttp,
-      caFile: asOptionalString(record.caFile),
-      updatedAt: asOptionalString(record.updatedAt) ?? ''
+      caFile: asOptionalString(parsed.caFile),
+      updatedAt: asOptionalString(parsed.updatedAt) ?? ''
     }
   } catch {
     return null
@@ -151,21 +154,20 @@ export async function getConfluenceCredentialProtection(): Promise<SecretAtRestP
 }
 
 function parseStoredSecret(value: unknown): ConfluenceDataCenterStoredSecret | null {
-  if (!value || typeof value !== 'object') {
+  if (!isRecord(value)) {
     return null
   }
-  const record = value as Record<string, unknown>
   if (
-    record.authMode === 'basic' &&
-    typeof record.username === 'string' &&
-    record.username.trim().length > 0 &&
-    typeof record.password === 'string' &&
-    record.password.length > 0
+    value.authMode === 'basic' &&
+    typeof value.username === 'string' &&
+    value.username.trim().length > 0 &&
+    typeof value.password === 'string' &&
+    value.password.length > 0
   ) {
-    return { authMode: 'basic', username: record.username, password: record.password }
+    return { authMode: 'basic', username: value.username, password: value.password }
   }
-  if (typeof record.accessToken === 'string' && record.accessToken.trim().length > 0) {
-    return { authMode: 'token', accessToken: record.accessToken }
+  if (typeof value.accessToken === 'string' && value.accessToken.trim().length > 0) {
+    return { authMode: 'token', accessToken: value.accessToken }
   }
   return null
 }

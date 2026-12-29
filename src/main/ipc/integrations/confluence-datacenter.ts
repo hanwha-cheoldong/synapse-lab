@@ -14,37 +14,37 @@ import {
   type ConfluenceDataCenterTestResult
 } from '../../../shared/confluence-datacenter/types'
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value && typeof value === 'object')
+}
+
 function normalizeConnectInput(value: unknown): ConfluenceDataCenterConnectArgs | null {
-  if (!value || typeof value !== 'object') {
+  if (!isRecord(value) || typeof value.baseUrl !== 'string') {
     return null
   }
-  const raw = value as Record<string, unknown>
-  if (typeof raw.baseUrl !== 'string') {
-    return null
-  }
-  const caFile = typeof raw.caFile === 'string' ? raw.caFile : null
-  if (raw.authMode === 'basic') {
-    if (typeof raw.username !== 'string' || typeof raw.password !== 'string') {
+  const caFile = typeof value.caFile === 'string' ? value.caFile : null
+  if (value.authMode === 'basic') {
+    if (typeof value.username !== 'string' || typeof value.password !== 'string') {
       return null
     }
     return {
-      baseUrl: raw.baseUrl,
+      baseUrl: value.baseUrl,
       authMode: 'basic',
-      username: raw.username,
-      password: raw.password,
+      username: value.username,
+      password: value.password,
       caFile
     }
   }
-  if (raw.authMode !== undefined && raw.authMode !== 'token') {
+  if (value.authMode !== undefined && value.authMode !== 'token') {
     return null
   }
-  if (typeof raw.accessToken !== 'string') {
+  if (typeof value.accessToken !== 'string') {
     return null
   }
   return {
-    baseUrl: raw.baseUrl,
+    baseUrl: value.baseUrl,
     authMode: 'token',
-    accessToken: raw.accessToken,
+    accessToken: value.accessToken,
     caFile
   }
 }

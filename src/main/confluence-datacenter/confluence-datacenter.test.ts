@@ -221,12 +221,29 @@ describe('Confluence Data Center REST v1 contract & write gate', () => {
         return
       }
       if (url === '/confluence/rest/api/content' && req.method === 'POST') {
-        const parsed = JSON.parse(body) as { title: string; space: { key: string } }
+        const parsed: unknown = JSON.parse(body)
+        const title =
+          parsed &&
+          typeof parsed === 'object' &&
+          'title' in parsed &&
+          typeof parsed.title === 'string'
+            ? parsed.title
+            : ''
+        const spaceKey =
+          parsed &&
+          typeof parsed === 'object' &&
+          'space' in parsed &&
+          parsed.space &&
+          typeof parsed.space === 'object' &&
+          'key' in parsed.space &&
+          typeof parsed.space.key === 'string'
+            ? parsed.space.key
+            : ''
         sendJson(res, 200, {
           id: '202',
           type: 'page',
-          title: parsed.title,
-          space: { key: parsed.space.key },
+          title,
+          space: { key: spaceKey },
           version: { number: 1 },
           _links: { webui: '/pages/viewpage.action?pageId=202' }
         })
@@ -237,13 +254,30 @@ describe('Confluence Data Center REST v1 contract & write gate', () => {
           sendJson(res, 409, { message: 'Version mismatch' })
           return
         }
-        const parsed = JSON.parse(body) as { title: string; version: { number: number } }
+        const parsed: unknown = JSON.parse(body)
+        const title =
+          parsed &&
+          typeof parsed === 'object' &&
+          'title' in parsed &&
+          typeof parsed.title === 'string'
+            ? parsed.title
+            : ''
+        const versionNumber =
+          parsed &&
+          typeof parsed === 'object' &&
+          'version' in parsed &&
+          parsed.version &&
+          typeof parsed.version === 'object' &&
+          'number' in parsed.version &&
+          typeof parsed.version.number === 'number'
+            ? parsed.version.number
+            : 1
         sendJson(res, 200, {
           id: '101',
           type: 'page',
-          title: parsed.title,
+          title,
           space: { key: 'ENG' },
-          version: { number: parsed.version.number }
+          version: { number: versionNumber }
         })
         return
       }
