@@ -296,22 +296,6 @@ function runsOnCallersOrca(
   )
 }
 
-async function runClaudeTeams(argv: string[], cwd: string): Promise<void> {
-  try {
-    // Forward Claude Code arguments verbatim so new flags work without Orca changes.
-    const client = await loadLocalRuntimeClient()
-    await dispatch(['claude-teams'], {
-      flags: new Map(),
-      client,
-      cwd,
-      json: false,
-      rawArgs: argv
-    })
-  } catch (error) {
-    reportCliError(error, false, { commandPath: ['claude-teams'] })
-    process.exitCode = 1
-  }
-}
 // Serialized parallel teammate splits/respawns share a per-team queue, so leave headroom past one split.
 const AGENT_TEAMS_TMUX_SHIM_TIMEOUT_MS = 30_000
 
