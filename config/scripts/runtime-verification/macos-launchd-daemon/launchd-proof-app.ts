@@ -188,7 +188,10 @@ export async function proveIdentity(session: Session, runtime: Runtime): Promise
   }
   check(isExpected, `the launchd daemon runs on ${runtime}`)
   check(getLastMacDaemonForkReason() === null, 'the launch did not fall back to a fork')
-  check(launchdService(pid).startsWith('com.stablyai.orca.terminal.'), 'launchd owns the daemon')
+  check(
+    launchdService(pid).startsWith('com.hanwha.synapselab.terminal.'),
+    'launchd owns the daemon'
+  )
   const daemon = codeIdentity(pid)
   const app = codeIdentity(process.pid)
   check(

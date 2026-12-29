@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { createRequire } from 'node:module'
 import { describe, expect, it } from 'vitest'
 import { MAC_TERMINAL_HOST_BUNDLE, MAC_TERMINAL_HOST_EXECUTABLE } from './macos-daemon-bundle-names'
+import { macDaemonJobLabel } from './macos-daemon-job-label'
 
 const require = createRequire(import.meta.url)
 const root = process.cwd()
@@ -74,5 +75,16 @@ describe('macOS daemon helper bundle name consistency', () => {
     expect(
       read('src/main/daemon/executable-host/macos/macos-daemon-bundle-retirement.ts')
     ).toContain("'Orca Agents.app'")
+  })
+
+  it('matches the launchd job label prefix between app registration and proof check', () => {
+    const label = macDaemonJobLabel('/tmp/synapse-lab-profile', 1)
+    const prefix = label.slice(0, label.indexOf('.terminal.') + '.terminal.'.length)
+    const proof = read(
+      'config/scripts/runtime-verification/macos-launchd-daemon/launchd-proof-app.ts'
+    )
+    expect(prefix).toBe('com.hanwha.synapselab.terminal.')
+    expect(proof).toContain(`startsWith('${prefix}')`)
+    expect(proof).not.toContain('com.stablyai.orca.terminal.')
   })
 })
