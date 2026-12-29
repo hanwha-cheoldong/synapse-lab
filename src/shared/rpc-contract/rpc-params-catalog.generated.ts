@@ -494,6 +494,14 @@ import {
   TypeText
 } from './computer/computer-schemas-params'
 import {
+  ConfluenceConnectParams,
+  ConfluenceCreateParams,
+  ConfluenceReadParams,
+  ConfluenceSearchParams,
+  ConfluenceSpacesParams,
+  ConfluenceUpdateParams
+} from './confluence/confluence-params'
+import {
   ConnectorAct,
   ConnectorLeaveThread,
   ConnectorPostOwner,
@@ -1925,6 +1933,15 @@ export const RPC_PARAMS_BY_METHOD = {
   'computer.scroll': ScrollOfComputerSchemasParams,
   'computer.setValue': SetValue,
   'computer.typeText': TypeText,
+  'confluence.connect': ConfluenceConnectParams,
+  'confluence.create': ConfluenceCreateParams,
+  'confluence.disconnect': null,
+  'confluence.read': ConfluenceReadParams,
+  'confluence.search': ConfluenceSearchParams,
+  'confluence.spaces': ConfluenceSpacesParams,
+  'confluence.status': null,
+  'confluence.test': null,
+  'confluence.update': ConfluenceUpdateParams,
   'connector.act': ConnectorAct,
   'connector.leaveThread': ConnectorLeaveThread,
   'connector.postOwner': ConnectorPostOwner,

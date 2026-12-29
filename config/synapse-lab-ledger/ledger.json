@@ -2123,6 +2123,51 @@
       ]
     },
     {
+      "id": "A22",
+      "area": "A",
+      "title": "사내 Confluence Data Center 연동 (REST v1, RPC, CLI, 설정 UI)",
+      "issues": [98],
+      "prs": [],
+      "files": [
+        "src/shared/confluence-datacenter/types.ts",
+        "src/shared/confluence-datacenter/url.ts",
+        "src/shared/confluence-datacenter/storage-format.ts",
+        "src/main/confluence-datacenter/api.ts",
+        "src/main/confluence-datacenter/http-client.ts",
+        "src/main/confluence-datacenter/credential-store.ts",
+        "src/main/confluence-datacenter/credential-connection.ts",
+        "src/main/runtime/rpc/methods/integrations/confluence/confluence.ts",
+        "src/cli/confluence/confluence.ts",
+        "src/renderer/src/components/integrations/confluence/confluence-datacenter-integration-card.tsx",
+        "src/renderer/src/components/integrations/confluence/confluence-datacenter-credentials-dialog.tsx"
+      ],
+      "checks": [
+        {
+          "type": "file-exists",
+          "file": "src/main/confluence-datacenter/api.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/cli/confluence/confluence.ts"
+        },
+        {
+          "type": "file-exists",
+          "file": "src/renderer/src/components/integrations/confluence/confluence-datacenter-integration-card.tsx"
+        },
+        {
+          "type": "contains",
+          "file": "src/main/runtime/rpc/methods/lazy-integration-rpc-method-groups.ts",
+          "text": "confluence."
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/settings/integrations/IntegrationsPane.tsx",
+          "text": "ConfluenceDataCenterIntegrationCard"
+        }
+      ],
+      "tests": ["src/main/confluence-datacenter/confluence-datacenter.test.ts"]
+    },
+    {
       "id": "C16",
       "area": "C",
       "title": "지원 기준 미만 Claude CLI에서 저장된 키가 있는 MCP 서버 연결 제외와 안내",
