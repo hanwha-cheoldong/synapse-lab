@@ -23,7 +23,6 @@ afterEach(() => {
 
 // The compiled component once cached the choice, so a chosen key stayed unkeepable.
 it('reads the keep choice again after it changes', () => {
-  localStorage.setItem('synapseLab.chatSecretsPreview', '1')
   const text = maskPastedKeys(['ghp', 'Ab3'.repeat(12)].join('_'))
   const view = render(
     <ConfirmationDialogContext.Provider value={confirm}>
