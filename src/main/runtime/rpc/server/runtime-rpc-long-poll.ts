@@ -57,7 +57,7 @@ export function classifyRuntimeLongPoll(request: RpcRequest): RuntimeLongPollCla
   }
   // Waits for the person to allow a stored key.
   if (request.method === 'chatSecrets.resolve') {
-    return 'ask'
+    return 'wait'
   }
   if (request.method === 'browser.clientHost.attach') {
     return 'wait'
