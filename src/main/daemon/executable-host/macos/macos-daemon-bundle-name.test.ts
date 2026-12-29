@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createRequire } from 'node:module'
 import { describe, expect, it } from 'vitest'
-import { MAC_TERMINAL_HOST_BUNDLE, MAC_TERMINAL_HOST_EXECUTABLE } from './macos-daemon-bundle'
+import { MAC_TERMINAL_HOST_BUNDLE, MAC_TERMINAL_HOST_EXECUTABLE } from './macos-daemon-bundle-names'
 
 const require = createRequire(import.meta.url)
 const root = process.cwd()
@@ -60,11 +60,13 @@ describe('macOS daemon helper bundle name consistency', () => {
   })
 
   it.each(['src/main/daemon/daemon-entry.ts', 'src/main/daemon/daemon-relay-entry.ts'])(
-    '%s derives the helper path from macos-daemon-bundle constants',
+    '%s derives the helper path from zero-dependency macos-daemon-bundle-names constants',
     (file) => {
       const content = read(file)
       expect(content).toContain('MAC_TERMINAL_HOST_BUNDLE')
       expect(content).toContain('MAC_TERMINAL_HOST_EXECUTABLE')
+      expect(content).toContain('macos-daemon-bundle-names')
+      expect(content).not.toMatch(/from\s+['"]\.\/executable-host\/macos\/macos-daemon-bundle['"]/)
     }
   )
 

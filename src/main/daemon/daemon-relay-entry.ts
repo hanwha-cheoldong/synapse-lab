@@ -25,7 +25,7 @@ import { DaemonRelayServer } from './server/daemon-relay-server'
 import {
   MAC_TERMINAL_HOST_BUNDLE,
   MAC_TERMINAL_HOST_EXECUTABLE
-} from './executable-host/macos/macos-daemon-bundle'
+} from './executable-host/macos/macos-daemon-bundle-names'
 import { errorMessage } from '#shared/errors/error-message'
 
 function canHostProviderSpawn(): boolean {

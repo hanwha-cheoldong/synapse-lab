@@ -2,7 +2,7 @@ import { bootstrapHostProcess } from '../pty/host-env/host-process-bootstrap'
 import {
   MAC_TERMINAL_HOST_BUNDLE,
   MAC_TERMINAL_HOST_EXECUTABLE
-} from './executable-host/macos/macos-daemon-bundle'
+} from './executable-host/macos/macos-daemon-bundle-names'
 import { parseArgs } from './launch/daemon-command-arguments'
 import { randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
