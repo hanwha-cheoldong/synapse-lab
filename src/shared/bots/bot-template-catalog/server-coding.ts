@@ -17,7 +17,7 @@ export const BOT_TEMPLATES_SERVER_CODING: readonly BotTemplate[] = [
     schedules: [],
     events: [],
     skills: [
-      'design-harness',
+      'design-workflow',
       'server-planner',
       'server-legacy-systems',
       'server-spring-patterns',

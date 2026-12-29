@@ -99,7 +99,7 @@ export const BOT_TEMPLATE_SKILL_LINES: Record<BotTemplateSkill, string> = {
     'Core Web Vitals targets, bundle budgets, image/font loading, compositor-only motion, and safe PWA caching.',
   'mobile-web-deploy-ops':
     'On-demand deploy readiness, deploy/rollback plans, CI/CD review, baseline post-deploy checks, and read-only incident triage.',
-  'design-harness': 'Share a versioned design contract and review screen states across platforms.',
+  'design-workflow': 'Share a versioned design contract and review screen states across platforms.',
   'sample-design':
     'Default design baseline with exact tokens and a mobile supplement, for designing and reviewing screens.',
   'korea-si':
