@@ -1,5 +1,5 @@
-import { resolveWikiLinkTarget } from '../../../../../shared/wiki/wiki-link-target'
-import { isWikiHistoryPath, wikiSearchCopy } from '../../../../../shared/wiki/wiki-path-rules'
+import { resolveWikiLinkTarget } from '#shared/wiki/wiki-link-target'
+import { isWikiHistoryPath, wikiSearchCopy } from '#shared/wiki/wiki-path-rules'
 
 /**
  * True for a link to a wiki document that is not there, or out of the wiki. Attachments,

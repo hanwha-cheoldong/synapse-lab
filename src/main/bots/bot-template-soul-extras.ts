@@ -8,7 +8,7 @@ import {
   GENERATE_ICONS_RULE,
   WEB_DESIGN_CRAFT_RULE
 } from '../../shared/bots/design-reference-rule'
-import { KOREA_SI_CLIENT_RULE } from '../../shared/bots/korea-si-rules'
+import { KOREA_SI_CLIENT_RULE } from '#shared/bots/korea-si-rules'
 import { botTemplate, resolveBotTemplateId } from '../../shared/bots/create/bot-templates'
 import { proposalSoul, type ProposalSoulExtras } from '../../shared/bots/create/bot-proposal'
 import type { BotCreateParams } from '../../shared/rpc-contract/bots-params'

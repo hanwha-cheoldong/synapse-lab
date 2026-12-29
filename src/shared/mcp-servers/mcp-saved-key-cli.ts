@@ -1,5 +1,4 @@
 // What people read when this host's Claude Code can't safely be given servers with saved values.
-import type { NativeChatTextBlock } from '../native-chat/native-chat-types'
 import { englishTranslate, type CopyTranslate } from '../i18n/english-translate'
 
 export const MCP_CLI_WITHHELD_FRAME_KIND = 'notice:mcp-cli-withheld'
@@ -54,34 +53,4 @@ export function mcpCliShortfallText(
         'Not connected: Claude Code {{current}} on this host is too old for servers with saved keys, which need {{required}} or later. Update it with claude update, then start a new chat.',
         { current, required }
       )
-}
-
-export function readMcpCliWithheldFrame(
-  frame: NativeChatTextBlock['providerFrame']
-): McpCliWithheldNotice | null {
-  if (
-    frame?.provider !== 'orca' ||
-    frame.kind !== MCP_CLI_WITHHELD_FRAME_KIND ||
-    frame.payload.truncated
-  ) {
-    return null
-  }
-  try {
-    const value: unknown = JSON.parse(frame.payload.head)
-    if (typeof value !== 'object' || value === null) {
-      return null
-    }
-    const servers =
-      'servers' in value && Array.isArray(value.servers)
-        ? value.servers.filter((name): name is string => typeof name === 'string')
-        : []
-    const required = 'required' in value ? value.required : null
-    const current = 'current' in value ? value.current : undefined
-    if (servers.length === 0 || typeof required !== 'string') {
-      return null
-    }
-    return { servers, required, ...(typeof current === 'string' ? { current } : {}) }
-  } catch {
-    return null
-  }
 }

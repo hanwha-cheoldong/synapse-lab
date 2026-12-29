@@ -22,7 +22,7 @@ import {
   isValidNewWikiPath,
   isValidWikiFileName,
   WIKI_NEW_DOCUMENT_FOLDERS
-} from '../../../../../shared/wiki/wiki-editing'
+} from '#shared/wiki/wiki-editing'
 
 /** Select items cannot have an empty value, so the wiki root has its own. */
 const ROOT = '.'

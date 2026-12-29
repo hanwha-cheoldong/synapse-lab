@@ -1,16 +1,16 @@
 import { randomUUID } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
-import { errnoCodeOrUnknown } from '../../shared/errors/errno-code'
+import { errnoCodeOrUnknown } from '#shared/errors/errno-code'
 import type {
   WikiBacklinks,
   WikiFileChangeApply,
   WikiFileChangePlan,
   WikiFileChangeRequest,
   WikiFileChangeResult
-} from '../../shared/wiki/wiki-file-change'
-import { WikiFileError } from '../../shared/wiki/wiki-file-error'
-import { rewriteWikiReferences } from '../../shared/wiki/wiki-link-references'
-import { isWikiPathSendable } from '../../shared/wiki/wiki-path-rules'
+} from '#shared/wiki/wiki-file-change'
+import { WikiFileError } from '#shared/wiki/wiki-file-error'
+import { rewriteWikiReferences } from '#shared/wiki/wiki-link-references'
+import { isWikiPathSendable } from '#shared/wiki/wiki-path-rules'
 import { scanWikiBacklinks } from './wiki-backlinks'
 import { connectedWikiRoot, resolveDocument } from './wiki-document-editing'
 import { writeWikiDocument } from './wiki-document-files'

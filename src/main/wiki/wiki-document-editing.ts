@@ -1,13 +1,13 @@
 import { readFile, stat } from 'node:fs/promises'
-import { errnoCodeOrUnknown } from '../../shared/errors/errno-code'
+import { errnoCodeOrUnknown } from '#shared/errors/errno-code'
 import {
   isValidNewWikiPath,
   type WikiEditDocument,
   type WikiWriteRequest,
   type WikiWriteResult
-} from '../../shared/wiki/wiki-editing'
-import { WikiFileError } from '../../shared/wiki/wiki-file-error'
-import { WIKI_DOCUMENT_MAX_BYTES } from '../../shared/wiki/wiki-home'
+} from '#shared/wiki/wiki-editing'
+import { WikiFileError } from '#shared/wiki/wiki-file-error'
+import { WIKI_DOCUMENT_MAX_BYTES } from '#shared/wiki/wiki-home'
 import { writeWikiDocument } from './wiki-document-files'
 import { readWikiFolderStatus } from './wiki-folder-view'
 import { isShownInWikiHome } from './wiki-home-view'

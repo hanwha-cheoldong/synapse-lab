@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
-import type { WikiBacklinks } from '../../../../../shared/wiki/wiki-file-change'
+import type { WikiBacklinks } from '#shared/wiki/wiki-file-change'
 
 /** "Documents that link here". `revision` changes whenever the document is read again. */
 export function WikiLinkedDocuments({

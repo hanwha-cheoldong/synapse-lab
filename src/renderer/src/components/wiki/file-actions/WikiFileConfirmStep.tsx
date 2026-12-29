@@ -1,7 +1,7 @@
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'
-import type { WikiFileChangePlan } from '../../../../../shared/wiki/wiki-file-change'
+import type { WikiFileChangePlan } from '#shared/wiki/wiki-file-change'
 import { closeWikiFileAction, type WikiFileAction } from './wiki-file-action-store'
 
 export function WikiFileConfirmStep({

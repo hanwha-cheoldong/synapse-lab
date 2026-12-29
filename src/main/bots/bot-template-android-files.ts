@@ -1,6 +1,6 @@
 // Root home files seeded for the android-dev template:
 // SOUL.md guardrails, MEMORY.md index (list lines only so tidy-up can parse it), and AUTOMATIONS.md.
-import { KOREA_SI_CLIENT_RULE } from '../../shared/bots/korea-si-rules'
+import { KOREA_SI_CLIENT_RULE } from '#shared/bots/korea-si-rules'
 import {
   DEV_SCREENSHOT_RULE,
   DEV_SCREEN_TEXT_LANGUAGE_RULE

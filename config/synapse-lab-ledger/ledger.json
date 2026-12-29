@@ -1744,10 +1744,7 @@
           "text": "PRODUCT_RESEARCH_RULE"
         }
       ],
-      "tests": [
-        "src/renderer/src/components/settings/bots/bot-soul-preview-known-lines.test.ts",
-        "src/shared/bots/bot-template-text.test.ts"
-      ]
+      "tests": ["src/renderer/src/components/settings/bots/bot-soul-preview-known-lines.test.ts"]
     },
     {
       "id": "C19",
@@ -2138,7 +2135,7 @@
         "src/main/claude/structured/startup/claude-mcp-withheld-note.ts",
         "src/main/claude/structured/startup/claude-structured-session-open.ts",
         "src/main/bots/bot-tools-claude-saved-key-problems.ts",
-        "src/main/bots/bot-tools-host.ts",
+        "src/main/bots/tools/bot-tools-host.ts",
         "src/shared/mcp-servers/mcp-saved-key-cli.ts",
         "src/renderer/src/components/native-chat/messages/notices/native-chat-switch-notice-text.ts",
         "src/renderer/src/i18n/locales/en.json",
@@ -2162,7 +2159,7 @@
         },
         {
           "type": "contains",
-          "file": "src/main/bots/bot-tools-host.ts",
+          "file": "src/main/bots/tools/bot-tools-host.ts",
           "text": "await claudeSavedKeyProblems(cli, own, reader)"
         },
         {
