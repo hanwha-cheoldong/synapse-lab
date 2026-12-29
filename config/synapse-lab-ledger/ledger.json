@@ -1136,6 +1136,109 @@
       "also": "macOS 전용 TC3(Info.plist·아이콘 해시·codesign) 및 Swift TC4는 .github/workflows/computer-macos-native.yml(mac-native-owner-smoke 잡, 보조 검사)에서 실행됨"
     },
     {
+      "id": "B9",
+      "area": "B",
+      "title": "macOS Assets.car·CFBundleIconName 차단, 핵심 아이콘 해시 보호, 공유 카드·웹 탭 제목 Synapse Lab 유지",
+      "issues": [414],
+      "prs": [],
+      "files": [
+        "config/electron-builder.config.cjs",
+        "src/main/window/desktop-integration/app-icon.ts",
+        "resources/build/icon.icns",
+        "resources/tray/orca-menu-barTemplate.png",
+        "resources/tray/orca-menu-barTemplate@2x.png",
+        "src/renderer/src/components/stats/share-card-utils.tsx",
+        "src/renderer/src/components/stats/ShareUsageCard.tsx",
+        "src/renderer/src/i18n/locales/en.json",
+        "src/renderer/src/i18n/locales/ko.json",
+        "src/renderer/web-index.html"
+      ],
+      "checks": [
+        {
+          "type": "file-absent",
+          "file": "resources/build/Assets.car"
+        },
+        {
+          "type": "not-contains",
+          "file": "config/electron-builder.config.cjs",
+          "text": "CFBundleIconName"
+        },
+        {
+          "type": "not-contains",
+          "file": "config/electron-builder.config.cjs",
+          "text": "Assets.car"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/main/window/desktop-integration/app-icon.ts",
+          "text": "value === 'classic'"
+        },
+        {
+          "type": "file-sha256",
+          "file": "resources/build/icon.icns",
+          "sha256": "51288028ff39ddabcfe51715fb4f370753a73e6a298ce0497cbcac2f8ec27232"
+        },
+        {
+          "type": "file-sha256",
+          "file": "resources/tray/orca-menu-barTemplate.png",
+          "sha256": "e6fc7ba60e11bf615f84f23db7fffbb0002738c8bb0d3b16deacc00b45bfc78b"
+        },
+        {
+          "type": "file-sha256",
+          "file": "resources/tray/orca-menu-barTemplate@2x.png",
+          "sha256": "b1d82c831c8c8f68f211ff2e4b63ecf464eb9d888b30ac5a51be8460de25b7d8"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/renderer/src/components/stats/share-card-utils.tsx",
+          "text": "318.60232"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/renderer/src/components/stats/share-card-utils.tsx",
+          "text": "OrcaLogo"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/renderer/src/components/stats/ShareUsageCard.tsx",
+          "text": "Orca IDE"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/renderer/src/components/stats/ShareUsageCard.tsx",
+          "text": "OrcaLogo"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/src/components/stats/ShareUsageCard.tsx",
+          "text": "<SynapseMonoLogo"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/en.json",
+          "path": "auto.components.stats.ShareUsageCard.0eb31e79ee",
+          "value": "Synapse Lab"
+        },
+        {
+          "type": "json-value",
+          "file": "src/renderer/src/i18n/locales/ko.json",
+          "path": "auto.components.stats.ShareUsageCard.0eb31e79ee",
+          "value": "Synapse Lab"
+        },
+        {
+          "type": "not-contains",
+          "file": "src/renderer/web-index.html",
+          "text": "Orca Web"
+        },
+        {
+          "type": "contains",
+          "file": "src/renderer/web-index.html",
+          "text": "<title>Synapse Lab Web</title>"
+        }
+      ],
+      "tests": []
+    },
+    {
       "id": "C11",
       "area": "C",
       "title": "서버 개발(Kotlin/Java · Spring) 봇 템플릿",

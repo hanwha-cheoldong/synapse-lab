@@ -79,4 +79,31 @@ describe('synapse lab ledger', () => {
       'B7 title: title.ts contains forbidden "— Orca"'
     ])
   })
+
+  it('fails when a forbidden file exists or a binary hash drifts', () => {
+    const binaryLedger = {
+      features: [
+        {
+          id: 'B9',
+          title: 'icons',
+          checks: [
+            { type: 'file-absent', file: 'Assets.car' },
+            {
+              type: 'file-sha256',
+              file: 'icon.icns',
+              sha256: '2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824'
+            }
+          ],
+          tests: []
+        }
+      ]
+    }
+    expect(evaluateLedger(fixture({ 'icon.icns': 'hello' }), binaryLedger)).toEqual([])
+    expect(
+      evaluateLedger(fixture({ 'Assets.car': 'orca', 'icon.icns': 'world' }), binaryLedger)
+    ).toEqual([
+      'B9 icons: forbidden file Assets.car exists',
+      'B9 icons: icon.icns sha256 is 486ea46224d1bb4fb680f34f7c9ad96a8f24ec88be73ea8e5a6c65260e9cb8a7, expected 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824'
+    ])
+  })
 })
