@@ -5,6 +5,7 @@ import { pastedKeyValue, pendingPastedKeys } from './pasted-key-tokens'
 export type KeptPastedKey = { name: string; replace: boolean }
 
 const kept = new Map<string, KeptPastedKey>()
+let version = 0
 const listeners = new Set<() => void>()
 
 export function keptPastedKey(id: string): KeptPastedKey | null {
@@ -17,6 +18,7 @@ export function keepPastedKey(id: string, choice: KeptPastedKey | null): void {
   } else {
     kept.delete(id)
   }
+  version += 1
   listeners.forEach((listener) => listener())
 }
 
@@ -28,6 +30,11 @@ const subscribe = (listener: () => void): (() => void) => {
 /** For render: the compiled component reuses a plain `keptPastedKey` read. */
 export function useKeptPastedKey(id: string): KeptPastedKey | null {
   return useSyncExternalStore(subscribe, () => keptPastedKey(id))
+}
+
+/** Changes with every choice; key render-time reads of them on it. */
+export function useKeptPastedKeyChoices(): number {
+  return useSyncExternalStore(subscribe, () => version)
 }
 
 /** A starting name from the recognized kind, e.g. "OpenAI" → OPENAI_API_KEY. */

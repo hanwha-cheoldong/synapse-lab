@@ -113,3 +113,16 @@ it('saves what was typed while the key was being stored, with the name for the k
     { text: 'use OPENAI_API_KEY and this' }
   ])
 })
+
+it('opens Save once the pasted key is chosen to be kept', async () => {
+  const view = await editing(vi.fn())
+  const text = `use ${maskPastedKeys(VALUE)}`
+  act(() => type(view.result.current.editor!.draftScopeKey, text))
+  expect(view.result.current.editor!.canSave).toBe(false)
+
+  act(() =>
+    keepPastedKey(pendingPastedKeys(text)[0].id, { name: 'OPENAI_API_KEY', replace: false })
+  )
+
+  expect(view.result.current.editor!.canSave).toBe(true)
+})

@@ -29,7 +29,7 @@ import {
   useKeptNativeChatQueuedEdit,
   useNativeChatQueuedEditLifetime,
   nativeChatQueuedEditSaving,
-  nativeChatQueuedEditEditor,
+  useNativeChatQueuedEditEditor,
   type StructuredQueuedEditArgs,
   type NativeChatQueuedEditSession as Edit,
   isNativeChatQueuedEditOpen
@@ -303,7 +303,7 @@ export function useStructuredAgentSessionQueuedEdit(args: StructuredQueuedEditAr
     }
   }, [activeRef, cards, messages, reopenRef, scope, sessionId, submissions])
 
-  const editor = nativeChatQueuedEditEditor(
+  const editor = useNativeChatQueuedEditEditor(
     shown,
     scope,
     imagesCapable,
