@@ -1,4 +1,5 @@
 import type { ArtifactRpcResults } from './artifacts/artifact-rpc-results'
+import type { ConfluenceRpcResults } from './confluence/confluence-rpc-results'
 import type { GitHubRpcResults } from './github/github-rpc-results'
 import type { JiraRpcResults } from './jira/jira-rpc-results'
 import type { LinearRpcResults } from './linear/linear-rpc-results'
@@ -11,6 +12,7 @@ import type { WorkspaceCleanupRpcResults } from './workspace-cleanup/workspace-c
  * Nothing parses a reply, so an older host may still answer an older shape.
  */
 export type RpcResultByMethod = ArtifactRpcResults &
+  ConfluenceRpcResults &
   GitHubRpcResults &
   JiraRpcResults &
   LinearRpcResults &

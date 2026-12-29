@@ -44,6 +44,7 @@ import type {
   BitbucketDataCenterApi,
   HostedReviewApi
 } from './api/hosted-review/hosted-review-api'
+import type { ConfluenceDataCenterApi } from './api/confluence-datacenter-bridge'
 import type { JiraApi } from './api/work-items/jira-api'
 import type { LinearApi } from './api/work-items/linear-api'
 import type { MobileApi } from './api/mobile/mobile-api'
@@ -136,6 +137,7 @@ export type PreloadApi = {
   gl: GitLabApi
   bitbucket: BitbucketApi
   bitbucketDataCenter: BitbucketDataCenterApi
+  confluenceDataCenter: ConfluenceDataCenterApi
   linear: LinearApi
   jira: JiraApi
   starNag: StarNagApi

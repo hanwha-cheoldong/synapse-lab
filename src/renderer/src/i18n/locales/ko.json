@@ -37508,5 +37508,97 @@
         "failed": "저장하지 못했습니다"
       }
     }
+  },
+  "integrations": {
+    "confluenceDc": {
+      "group": {
+        "title": "지식 및 문서",
+        "description": "사내 문서 서버를 연결해 위키 페이지를 검색·열람·수정합니다."
+      },
+      "search": {
+        "title": "Confluence Data Center 연동",
+        "description": "PAT 또는 ID/비밀번호로 사내 자체 호스팅 Confluence Data Center 위키를 연동합니다.",
+        "keywordConfluence": "confluence",
+        "keywordWiki": "위키"
+      },
+      "status": {
+        "checking": "확인 중",
+        "connected": "연결됨",
+        "unavailable": "연결 불가",
+        "notConfigured": "미설정"
+      },
+      "card": {
+        "description": "사내 자체 호스팅 Confluence Data Center(REST API v1) 위키 페이지를 검색·열람·생성·수정합니다.",
+        "connect": "연결",
+        "edit": "수정",
+        "disconnect": "연결 해제",
+        "testConnection": "연결 테스트",
+        "testSuccess": "연결을 확인했습니다 ({{account}}).",
+        "testFailed": "Confluence Data Center 연결을 확인할 수 없습니다.",
+        "disconnectFailed": "저장된 Confluence Data Center 자격증명을 삭제할 수 없습니다.",
+        "statusLoadFailed": "저장된 Confluence Data Center 자격증명을 확인할 수 없습니다.",
+        "hint": "PAT 또는 ID/비밀번호로 사내 Confluence Data Center 서버를 연결하세요. 페이지 생성·수정 시 명시적 확인이 필요합니다.",
+        "recheck": "다시 확인",
+        "credentialName": "Confluence Data Center 자격증명",
+        "httpBadge": "HTTP (비암호화)",
+        "caBadge": "사내 CA PEM",
+        "envSource": "환경 변수",
+        "basicSaved": "ID / 비밀번호 저장됨",
+        "tokenSaved": "PAT (Bearer) 저장됨",
+        "localScopeNote": "이 연동은 현재 데스크톱 로컬 호스트에서 관리되며 SSH 원격 호스트 자격증명을 대체하지 않습니다."
+      },
+      "disconnect": {
+        "title": "Confluence Data Center 연결을 해제할까요?",
+        "description": "이 컴퓨터에 저장된 Confluence Data Center 자격증명을 삭제합니다."
+      },
+      "dialog": {
+        "title": "Confluence Data Center 연결",
+        "editTitle": "Confluence Data Center 연결 수정",
+        "description": "사내 Confluence Data Center 서버 URL을 입력하고 개인 액세스 토큰(PAT) 또는 ID/비밀번호로 로그인하세요 (REST API v1).",
+        "authMethod": "인증 방식",
+        "authModeToken": "PAT (Bearer)",
+        "authModeBasic": "ID / 비밀번호",
+        "serverUrl": "서버 URL",
+        "serverUrlPlaceholder": "https://confluence.internal.corp/confluence",
+        "serverUrlHint": "context path가 있다면 함께 입력하세요(예: /confluence). URL에 ID/비밀번호를 포함할 수 없습니다.",
+        "httpWarning": "경고: 일반 HTTP는 자격증명과 위키 내용을 암호화 없이 전송합니다. 가능한 한 HTTPS를 사용하세요.",
+        "accessToken": "개인 액세스 토큰 (PAT)",
+        "accessTokenPlaceholder": "개인 액세스 토큰을 입력하세요",
+        "username": "아이디",
+        "usernamePlaceholder": "아이디를 입력하세요",
+        "password": "비밀번호",
+        "passwordPlaceholder": "비밀번호를 입력하세요",
+        "caFile": "사내 CA PEM 파일 (선택)",
+        "caFilePlaceholder": "/path/to/internal-root-ca.pem",
+        "caFileHint": "비워두면 OS 신뢰 저장소를 사용합니다. 지정한 PEM은 Confluence 요청에만 적용되며 TLS 검증은 절대 비활성화되지 않습니다.",
+        "storageHint": "자격증명은 이 기기에 암호화 저장되며 봇이나 렌더러로 반환되지 않습니다.",
+        "connect": "연결",
+        "connectFailed": "Confluence Data Center에 연결할 수 없습니다."
+      },
+      "error": {
+        "invalidInput": "Confluence Data Center 자격증명이 올바르지 않습니다.",
+        "notConfigured": "Confluence Data Center가 설정되지 않았습니다. 설정 > 연동에서 연결하세요.",
+        "baseUrlRequired": "Confluence Data Center 서버 URL을 입력하세요.",
+        "invalidBaseUrl": "올바른 HTTP 또는 HTTPS Confluence 서버 URL을 입력하세요.",
+        "credentialsInUrl": "서버 URL에 아이디나 비밀번호를 포함할 수 없습니다.",
+        "accessTokenRequired": "개인 액세스 토큰(PAT)을 입력하세요.",
+        "usernameAndPasswordRequired": "아이디와 비밀번호를 모두 입력하세요.",
+        "invalidCaFile": "지정한 CA 인증서 PEM 파일을 읽을 수 없거나 유효한 PEM 인증서가 아닙니다.",
+        "rejected": "Confluence Data Center가 자격증명을 거부했습니다. 토큰 또는 비밀번호를 확인한 뒤 다시 시도하세요.",
+        "ssoRedirect": "Confluence Data Center가 JSON 대신 로그인 페이지로 리다이렉트했습니다. SSO 또는 토큰 인증 설정을 확인하세요.",
+        "forbidden": "이 Confluence 공간 또는 페이지에 접근할 권한이 없습니다.",
+        "notFound": "요청한 Confluence 리소스를 찾을 수 없습니다. 페이지 ID, 공간 키, 서버 context path(예: /confluence)를 확인하세요.",
+        "conflict": "다른 사용자가 먼저 이 페이지를 수정했습니다(HTTP 409 Conflict). 최신 버전을 다시 읽은 뒤 재시도하세요.",
+        "serverError": "Confluence Data Center 서버 오류가 발생했습니다. 잠시 후 다시 시도하세요.",
+        "untrustedCertificate": "서버 TLS 인증서를 검증할 수 없습니다. OS 신뢰 저장소에 사내 루트 CA 인증서를 설치하거나 CA PEM 파일을 지정하세요.",
+        "proxyPolicyUnavailable": "네트워크 프록시 정책을 적용할 수 없습니다. 앱 프록시 설정을 확인한 뒤 다시 시도하세요.",
+        "timeout": "Confluence Data Center 연결 시간이 초과되었습니다. VPN, 사내망, 프록시 설정을 확인하세요.",
+        "unreachable": "Confluence Data Center에 연결할 수 없습니다. VPN, 네트워크 연결, 서버 URL을 확인하세요.",
+        "crossOriginRedirect": "자격증명 보호를 위해 다른 origin 또는 비암호화 프로토콜로의 리다이렉트를 차단했습니다.",
+        "invalidPageId": "Confluence 페이지 ID는 양의 정수여야 합니다.",
+        "responseTooLarge": "Confluence 응답 크기가 허용 한도를 초과했습니다.",
+        "confirmationRequired": "Confluence 페이지를 생성하거나 수정하기 전에 사용자 확인이 필요합니다."
+      }
+    }
   }
 }
