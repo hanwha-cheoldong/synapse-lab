@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
@@ -13,11 +14,20 @@ function readJsonValue(data, dottedPath) {
 
 function evaluateCheck(root, check) {
   const absPath = path.join(root, check.file)
+  if (check.type === 'file-absent') {
+    return existsSync(absPath) ? `forbidden file ${check.file} exists` : null
+  }
   if (!existsSync(absPath)) {
     return `missing file ${check.file}`
   }
   if (check.type === 'file-exists') {
     return null
+  }
+  if (check.type === 'file-sha256') {
+    const actual = createHash('sha256').update(readFileSync(absPath)).digest('hex')
+    return actual === check.sha256
+      ? null
+      : `${check.file} sha256 is ${actual}, expected ${check.sha256}`
   }
   const content = readFileSync(absPath, 'utf8')
   if (check.type === 'contains') {
