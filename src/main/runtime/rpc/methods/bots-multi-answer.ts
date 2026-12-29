@@ -17,7 +17,7 @@ import {
   type BotMultiAnswerStore
 } from '../../../bots/bot-multi-answer-store'
 import { getProfileUserDataPath } from '../../../orca-profiles/profile-storage-paths'
-import { hostBotAgentChoices } from './bots-agent-choices'
+import { hostBotAgentChoices } from './bots/roster/agent-choices'
 import { defineMethod, InvalidArgumentError, type RpcContext } from '../core'
 
 const stores = new WeakMap<object, BotMultiAnswerStore>()
@@ -89,6 +89,7 @@ export const BOT_MULTI_ANSWER_METHODS = [
     name: 'bots.multiAnswer.state',
     permission: 'workspace',
     share: 'not-shared',
+    callers: { phone: 'refused', teammate: 'refused' },
     params: BotMultiAnswerState,
     handler: (params, context) => readState(params.botId, context)
   }),
@@ -96,6 +97,7 @@ export const BOT_MULTI_ANSWER_METHODS = [
     name: 'bots.multiAnswer.start',
     permission: 'workspace',
     share: 'not-shared',
+    callers: { phone: 'refused', teammate: 'refused' },
     params: BotMultiAnswerStart,
     handler: (params, context) =>
       guarded(async () => {
@@ -116,6 +118,7 @@ export const BOT_MULTI_ANSWER_METHODS = [
     name: 'bots.multiAnswer.stop',
     permission: 'workspace',
     share: 'not-shared',
+    callers: { phone: 'refused', teammate: 'refused' },
     params: BotMultiAnswerAct,
     handler: async (params, context) => {
       ownBot(context, params.botId)
@@ -127,6 +130,7 @@ export const BOT_MULTI_ANSWER_METHODS = [
     name: 'bots.multiAnswer.retry',
     permission: 'workspace',
     share: 'not-shared',
+    callers: { phone: 'refused', teammate: 'refused' },
     params: BotMultiAnswerAct,
     handler: (params, context) =>
       guarded(async () => {
@@ -141,6 +145,7 @@ export const BOT_MULTI_ANSWER_METHODS = [
     name: 'bots.multiAnswer.pick',
     permission: 'workspace',
     share: 'not-shared',
+    callers: { phone: 'refused', teammate: 'refused' },
     params: BotMultiAnswerAct,
     handler: (params, context) =>
       guarded(async () => {
@@ -154,6 +159,7 @@ export const BOT_MULTI_ANSWER_METHODS = [
     name: 'bots.multiAnswer.cancel',
     permission: 'workspace',
     share: 'not-shared',
+    callers: { phone: 'refused', teammate: 'refused' },
     params: BotMultiAnswerCancel,
     handler: async (params, context) => {
       ownBot(context, params.botId)
@@ -161,4 +167,4 @@ export const BOT_MULTI_ANSWER_METHODS = [
       return { cancelled: true }
     }
   })
-]
+] as const

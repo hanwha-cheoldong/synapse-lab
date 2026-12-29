@@ -3,8 +3,8 @@ import { render, screen } from '@testing-library/react'
 import { Layers } from 'lucide-react'
 import { describe, expect, it, vi } from 'vitest'
 import { ONBOARDING_STARTER_BOT_FOLDER_ICON } from '../onboarding/onboarding-starter-bot-folder'
-import { BotFolderIconPicker } from './BotFolderIconPicker'
-import { FolderGlyph, getFolderIcons } from './BotFolderMenu'
+import { BotFolderIconPicker } from './folders/BotFolderIconPicker'
+import { FolderGlyph, getFolderIcons } from './folders/BotFolderMenu'
 
 describe('onboarding starter folder icon (TC7)', () => {
   it('registers SmartphoneCode instead of falling back to Layers and renders smartphone+code SVG shapes', () => {

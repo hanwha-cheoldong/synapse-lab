@@ -6,20 +6,20 @@ import { recomputeOn } from '../../../../hooks/recompute-on'
 import { Text, View } from 'react-native'
 import { Bot } from 'lucide-react-native'
 import { isBotMascotId, withBotAvatarForHost } from '../../../../../../src/shared/bot-avatar'
-import { botInitial } from '../../../../../../src/shared/bots/bot-avatar-fallback'
+import { botInitial } from '../../../../../../src/shared/bots/avatars/bot-avatar-fallback'
 import {
   botCreateOfferAgent,
   botCreateOfferOrigin,
   botCreateOfferTakenOver,
   botCreateOfferView,
   botProposalDetails
-} from '../../../../../../src/shared/bots/bot-create-offer-view'
-import { botTemplateText } from '../../../../../../src/shared/bots/bot-template-text'
+} from '../../../../../../src/shared/bots/create/bot-create-offer-view'
+import { botTemplateText } from '../../../../../../src/shared/bots/create/bot-template-text'
 import {
   botCreateOfferState,
   proposalCreateParams,
   type BotCreateOfferRecord
-} from '../../../../../../src/shared/bots/bot-proposal'
+} from '../../../../../../src/shared/bots/create/bot-proposal'
 import {
   BOTS_MASCOTS_RUNTIME_CAPABILITY,
   BOTS_TEMPLATES_RUNTIME_CAPABILITY

@@ -4,7 +4,7 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import * as z from 'zod'
 import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
-import type { BotLookAroundStore } from './bot-look-around-store'
+import type { BotLookAroundStore } from './look-around/bot-look-around-store'
 import {
   MultiAnswerGroupSchema,
   type MultiAnswer,

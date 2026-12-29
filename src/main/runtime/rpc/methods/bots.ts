@@ -1,4 +1,5 @@
-import { SHARE_BY_BOT, SHARE_SCOPED } from '../../../../shared/bots/bot-share-rpc-methods'
+import { botActivityForClient } from '../automation-rules-for-client'
+import { SHARE_BY_BOT, SHARE_SCOPED } from '../../../../shared/bots/sharing/bot-share-rpc-methods'
 import type { BotRosterEntry } from '../../../../shared/bot-roster'
 import { yieldToEventLoop } from '../../../../shared/concurrency/event-loop-yield'
 import {
@@ -8,6 +9,7 @@ import {
   BotChatReset,
   BotDelete,
   BotRoster,
+  BotSessionStart,
   BotSkillProjectsScan,
   BotUpdate,
   type BotChatResetParams
@@ -16,34 +18,42 @@ import {
   BotSlackIconUpload,
   BotSlackIconWanted
 } from '../../../../shared/rpc-contract/bot-avatar-params'
-import { readSharedBotActivity } from '../../../bots/bot-activity-host'
-import { runtimeBotChats } from '../../../bots/bot-chat-session'
+import { readSharedBotActivity } from '../../../bots/work/bot-activity-host'
+import { runtimeBotChats, startBotSession, botOnAgent } from '../../../bots/chats/bot-chat-session'
+import { showBotSessionTab } from '../../../bots/chats/bot-session-tab-show'
 import { readPairedBotRosters, withPairedBotRosters } from '../../../bots/hosts/paired-bot-rosters'
 import { connectedClientRosters } from '../../orchestration/federation/client-asks/client-ask-listeners'
 import { clientAskCallerBotId } from '../../orchestration/federation/client-asks/client-ask-root-session'
-import { botOfSession } from '../../../bots/bot-session-tabs'
-import { BOT_LIST_METHOD } from './bots-list'
-import { BOT_CREATE_METHOD } from './bots-create'
+import { botOfSession } from '../../../bots/chats/bot-session-tabs'
+import {
+  openEmptyBotChat,
+  runtimeBotChatTreeHost
+} from '../../../bots/chat-tree/bot-chat-tree-host'
+import { BOT_LIST_METHOD } from './bots/roster/bots-list'
+import { BOT_CREATE_METHOD } from './bots/roster/bots-create'
 import { updateBot } from './bots-update'
-import { BOT_AGENT_CHOICES_METHOD } from './bots-agent-choices'
-import { BOT_SESSION_START_METHOD } from './bots-session-start'
-import { BOT_CHATS_METHODS, botChatsSummary, readBotChatsNow } from './bots-chats'
-import { BOT_ASKS_METHOD } from './bots-asks'
-import { BOT_CHAT_TREE_METHODS } from './bots-chat-tree'
-import { BOT_MEMORY_METHODS } from './bots-memory'
-import { BOT_KICKOFF_METHODS } from './bots-kickoff'
-import { newHomeChatOf } from './bots-caller-home'
+import { BOT_CONNECTION_SET } from './bots/connectors/bots-connection'
+import { BOT_AGENT_CHOICES_METHOD, hostOffersNewChatAgent } from './bots/roster/agent-choices'
+import { botChatsSummary, readBotChatsNow } from './bots/chats/chat-list'
+import { BOT_CHATS_METHODS } from './bots-chats'
+import { BOT_ASKS_METHOD } from './bots/chats/bots-asks'
+import { BOT_CHAT_TREE_METHODS } from './bots/chats/chat-tree'
+import { BOT_MEMORY_METHODS } from './bots/soul-memory/bots-memory'
+import { BOT_KICKOFF_METHODS } from './bots/chats/bots-kickoff'
+import { newHomeChatOf } from './bots/chats/caller-home'
 import { createChatOrcaSessionIdResolver } from '../../orchestration/addressing/session-lineage/canonical-orca-session-id'
-import { namedOrCallerBot } from './bots-caller-bot'
-import { ownerOnly } from './bots-caller-gates'
-import { deleteBotHandler } from './bots-delete-cleanup'
+import { namedOrCallerBot } from './bots/access/caller-bot'
+import { ownerOnly } from './bots/access/caller-gates'
+import { deleteBotHandler } from './bots/roster/delete-cleanup'
 import { defineMethod, type RpcContext, notShared } from '../core'
-import { botSkillProjectViews } from '../../../bots/bot-skill-projects'
-import { botOwnSkillsView } from '../../../bots/bot-own-skills'
+import { botSkillProjectViews } from '../../../bots/skills/bot-skill-projects'
+import { botOwnSkillsView } from '../../../bots/skills/bot-own-skills'
 import { readBotGlobalSkillsView } from '../../../bots/bot-global-skills'
 import { measureBotFixedContext } from '../../../bots/bot-context-measurement'
-import { botHomeFolder } from '../../../bots/bot-home'
-import { botShareScopeOf } from '../../../bots/team-share/bot-share-chats'
+import { botHomeFolder } from '../../../bots/workspaces/bot-home'
+import { OWNER_ACTS_FOR } from '../../../../shared/bots/access/bot-acts-for'
+import { botShareScopeOf, emptyChatReusableBy } from '../../../bots/team-share/bot-share-chats'
+import { startBotShareSession } from '../../../bots/team-share/bot-share-session-start'
 import { botShareScopedView } from '../../../bots/team-share/bot-share-scoped-view'
 
 /** New Home Chat: from Orca, a script, or the bot's own Home Chat, whatever started its turn. */
@@ -70,6 +80,7 @@ export const BOT_METHODS = [
     name: 'bots.roster',
     permission: 'workspace',
     share: SHARE_SCOPED,
+    callers: { phone: 'execution-host', teammate: { class: 'filtered', hostWindow: 'none' } },
     params: BotRoster,
     handler: async (params, context) => {
       const { runtime } = context
@@ -129,12 +140,15 @@ export const BOT_METHODS = [
     name: 'bots.update',
     permission: 'workspace',
     share: SHARE_BY_BOT,
+    callers: { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
     params: BotUpdate,
     handler: updateBot
   }),
+  BOT_CONNECTION_SET,
   defineMethod({
     name: 'bots.skillProjects.scan',
     ...notShared('workspace'),
+    callers: { phone: 'execution-host', teammate: 'refused' },
     params: BotSkillProjectsScan,
     handler: async (params, { runtime }) => {
       const bot = params.botId
@@ -164,6 +178,7 @@ export const BOT_METHODS = [
   defineMethod({
     name: 'bots.avatar.upload',
     ...notShared('workspace'),
+    callers: { phone: 'execution-host', teammate: 'refused' },
     params: BotAvatarUpload,
     handler: async (params, { runtime }) => ({
       bot: await runtime.bots.setAvatarImage(
@@ -178,6 +193,7 @@ export const BOT_METHODS = [
     name: 'bots.avatar.read',
     permission: 'workspace',
     share: SHARE_BY_BOT,
+    callers: { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
     params: BotAvatarRead,
     handler: async (params, { runtime }) => {
       if (params.catalogRevision !== undefined) {
@@ -194,12 +210,14 @@ export const BOT_METHODS = [
   defineMethod({
     name: 'bots.avatar.slackIcon.wanted',
     ...notShared('workspace'),
+    callers: { phone: 'refused', teammate: 'refused' },
     params: BotSlackIconWanted,
     handler: (params, { runtime }) => runtime.bots.slackIcons.wanted(params.botId, params.look)
   }),
   defineMethod({
     name: 'bots.avatar.slackIcon.upload',
     ...notShared('workspace'),
+    callers: { phone: 'refused', teammate: 'refused' },
     params: BotSlackIconUpload,
     handler: async (params, { runtime }) => ({
       stored: await runtime.bots.slackIcons.store(
@@ -213,16 +231,20 @@ export const BOT_METHODS = [
     name: 'bots.activity',
     permission: 'workspace',
     share: SHARE_BY_BOT,
+    callers: { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
     params: BotActivityRead,
     handler: async (params, context) => ({
-      activity:
+      activity: botActivityForClient(
         (await botShareScopedView(context)?.['bots.activity']()) ??
-        (await readSharedBotActivity(context.runtime, params.botId))
+          (await readSharedBotActivity(context.runtime, params.botId)),
+        context
+      )
     })
   }),
   defineMethod({
     name: 'bots.delete',
     ...notShared('workspace'),
+    callers: { phone: 'execution-host', teammate: 'refused' },
     params: BotDelete,
     handler: (params, context) => {
       ownerOnly(context, 'Only your owner deletes a bot, in Synapse Lab.')
@@ -234,8 +256,54 @@ export const BOT_METHODS = [
     name: 'bots.chat.reset',
     permission: 'workspace',
     share: SHARE_BY_BOT,
+    callers: { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
     params: BotChatReset,
     handler: newHomeChat
   }),
-  BOT_SESSION_START_METHOD
+  defineMethod({
+    // A new conversation beside the Chat, started the way the bot's thread sessions are.
+    name: 'bots.session.start',
+    permission: 'workspace',
+    share: SHARE_BY_BOT,
+    callers: { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
+    params: BotSessionStart,
+    handler: async (params, context) => {
+      const { runtime } = context
+      runtime.bots.assertEnabled()
+      const bot = runtime.bots.list().find((entry) => entry.id === params.botId)
+      if (!bot) {
+        throw new Error('bot_not_found')
+      }
+      const onAgent = botOnAgent(bot, params.agent)
+      const share = botShareScopeOf(context)
+      if (share) {
+        // A teammate picks from the agents the owner's + menu offers, and no other.
+        if (
+          onAgent.agent !== bot.agent &&
+          !(await hostOffersNewChatAgent(runtime, onAgent.agent))
+        ) {
+          throw new Error('agent_not_offered')
+        }
+        return { sessionId: await startBotShareSession(runtime, onAgent, share, params.newChatId) }
+      }
+      // Like a blank page: an empty chat already open is the new chat, not one more.
+      const empty = await openEmptyBotChat(
+        runtimeBotChatTreeHost(runtime),
+        onAgent,
+        emptyChatReusableBy(runtime, null)
+      ).catch((error: unknown) => {
+        console.error('[bots] failed to look for an empty chat to reuse:', error)
+        return null
+      })
+      // The owner's own chat, as Home Chat is: recorded so a /clear never leaves it unattributed.
+      const actsFor = { actsFor: [...OWNER_ACTS_FOR] }
+      if (empty === null) {
+        return { sessionId: await startBotSession(runtime, onAgent, { actsFor }) }
+      }
+      await showBotSessionTab(runtime.parts.chats, onAgent, empty).catch((error: unknown) =>
+        console.error('[bots] reused chat tab was not opened:', error)
+      )
+      return { sessionId: empty }
+    }
+  })
 ]

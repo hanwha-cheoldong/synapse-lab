@@ -1,7 +1,7 @@
 // Multi-AI answer: one question put to 2-3 AI agents at once, read-only, then one answer is picked to continue.
 import * as z from 'zod'
 import { lazyZodSchema } from '../schema/lazy-zod-schema'
-import { LOOK_AROUND_AGENTS } from './bot-look-around'
+import { LOOK_AROUND_AGENTS } from './look-around/bot-look-around'
 
 /** Only agents whose read-only hold Orca enforces itself (see `LOOK_AROUND_AGENTS`). */
 export const MULTI_ANSWER_AGENTS: readonly string[] = LOOK_AROUND_AGENTS
@@ -23,7 +23,6 @@ export const MULTI_ANSWER_STATUSES = [
   'stopped',
   'interrupted'
 ] as const
-export type MultiAnswerStatus = (typeof MULTI_ANSWER_STATUSES)[number]
 
 export const MultiAnswerSchema = lazyZodSchema(() =>
   z.object({

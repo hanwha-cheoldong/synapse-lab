@@ -10,10 +10,7 @@ import {
   DialogHeader,
   DialogTitle
 } from '@/components/ui/dialog'
-import type {
-  WikiFileChangePlan,
-  WikiFileChangeRequest
-} from '../../../../../shared/wiki/wiki-file-change'
+import type { WikiFileChangePlan, WikiFileChangeRequest } from '#shared/wiki/wiki-file-change'
 import {
   flushWikiEditor,
   isWikiSessionDirty,

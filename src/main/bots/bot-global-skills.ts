@@ -8,9 +8,9 @@ import type {
   BotGlobalPluginEntry,
   BotGlobalSkillEntry,
   BotGlobalSkillsView
-} from '../../shared/bots/bot-skill-projects'
+} from '../../shared/bots/skills/bot-skill-projects'
 import { withoutByteOrderMark } from '../../shared/text/byte-order-mark'
-import { scanSkillsFolder, type ScannedSkill } from './bot-skill-projects'
+import { scanSkillsFolder, type ScannedSkill } from './skills/bot-skill-projects'
 
 const ALLOWED_GLOBAL_SKILLS_DIR = '.orca-allowed-global-skills'
 

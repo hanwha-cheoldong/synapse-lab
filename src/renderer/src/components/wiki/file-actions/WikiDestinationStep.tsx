@@ -11,8 +11,8 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select'
-import type { WikiFileChangeRequest } from '../../../../../shared/wiki/wiki-file-change'
-import { WIKI_STANDARD_FOLDERS } from '../../../../../shared/wiki/wiki-settings'
+import type { WikiFileChangeRequest } from '#shared/wiki/wiki-file-change'
+import { WIKI_STANDARD_FOLDERS } from '#shared/wiki/wiki-settings'
 import { closeWikiFileAction } from './wiki-file-action-store'
 
 /** Select items cannot have an empty value, so the wiki root has its own. */

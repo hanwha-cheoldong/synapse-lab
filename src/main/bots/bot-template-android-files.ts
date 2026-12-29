@@ -3,8 +3,8 @@
 import {
   ANDROID_COMPOSE_PERFORMANCE_RULE,
   ANDROID_MATERIAL3_RULE
-} from '../../shared/bots/android-skill-load-rules'
-import { KOREA_SI_CLIENT_RULE } from '../../shared/bots/korea-si-rules'
+} from '#shared/bots/android-skill-load-rules'
+import { KOREA_SI_CLIENT_RULE } from '#shared/bots/korea-si-rules'
 import {
   DEV_SCREENSHOT_RULE,
   DEV_SCREEN_TEXT_LANGUAGE_RULE

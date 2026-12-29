@@ -39,7 +39,7 @@ const REGISTERED_VERSION_DISPLAY_FILES = [
   'src/renderer/src/components/settings/updates/update-status-details-text.ts',
   'src/renderer/src/components/settings/updates/ReleaseChannelSection.tsx',
   'src/renderer/src/components/settings/updates/ReleaseBuildPicker.tsx',
-  'src/renderer/src/hooks/ipc-events/native-app/updater-status-ipc-bridge.ts',
+  'src/renderer/src/app-shell/ipc-events/native-app/updater-status-ipc-bridge.ts',
   'src/renderer/src/components/maintenance/update-card/UpdateAvailableCardContent.tsx',
   'src/renderer/src/components/maintenance/update-card/UpdateDownloadCardContent.tsx',
   'src/renderer/src/components/maintenance/update-card/RequiredUpdateRestartContent.tsx',

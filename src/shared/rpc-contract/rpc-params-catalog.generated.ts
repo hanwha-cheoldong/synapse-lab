@@ -20,14 +20,14 @@ import {
   BotGroupStop,
   BotGroupTurnRows,
   BotGroupUpdate
-} from '../bots/bot-group'
-import { BotOfferAnswerParams } from '../bots/bot-offer-answers'
+} from '../bots/groups/bot-group'
+import { BotOfferAnswerParams } from '../bots/requests/bot-offer-answers'
 import {
   BotShareProvisionPhoneParams,
   BotShareRevokePhoneParams,
   SharedBotsPhoneAnswerParams,
   SharedBotsPhoneProvisionParams
-} from '../bots/bot-share-phone'
+} from '../bots/sharing/bot-share-phone'
 import {
   BrowserClientFileChannelAbortParams,
   BrowserClientFileChannelBeginParams,
@@ -174,6 +174,7 @@ import {
   AutomationCreate,
   AutomationId,
   AutomationList,
+  AutomationRerun,
   AutomationRunNow,
   AutomationRunRef,
   AutomationRuns,
@@ -209,6 +210,7 @@ import {
   ComposioStartSetup
 } from './bots-composio-params'
 import {
+  BotConnectionSet,
   BotDiscordDefaultBot,
   BotDiscordGuild,
   BotDiscordPeople,
@@ -234,6 +236,11 @@ import {
   BotSlackSetUp,
   BotSlackSetUpForAccount,
   BotSlackTeam,
+  BotTeamsBot,
+  BotTeamsCompany,
+  BotTeamsLinkMe,
+  BotTeamsPeople,
+  BotTeamsSetUp,
   BotTelegramConnectToken,
   BotTelegramDisconnect,
   BotTelegramId,
@@ -519,6 +526,7 @@ import {
   PermissionsParams,
   ReadCaptureParams,
   RotateParams,
+  ScreenshotParams,
   ShutdownParams,
   TapParams,
   TypeParams
@@ -561,10 +569,11 @@ import {
   FileSaveCommit,
   FileUploadCommit
 } from './filesystem/files-staged-save-params'
-import { FileOpen, FileWatch, WorktreeSelector } from './filesystem/files-target-params'
+import { FileOpen, FileRead, FileWatch, WorktreeSelector } from './filesystem/files-target-params'
 import {
   TerminalArtifactFile,
   TerminalArtifactFileChunk,
+  TerminalArtifactFileRead,
   TerminalArtifactFileWrite
 } from './filesystem/files-terminal-artifact-params'
 import { BindableAccounts, ValidateAccountBinding } from './github/github-account-binding-params'
@@ -671,7 +680,8 @@ import {
   ContactsFindParams,
   GmailAttachmentParams,
   GmailReadParams,
-  GmailSearchParams
+  GmailSearchParams,
+  GoogleDownloadPartParams
 } from './google-read-params'
 import {
   GoogleSetupAnswer,
@@ -687,8 +697,8 @@ import {
   CalendarSuggestTimeParams,
   CalendarUpdateParams,
   GmailDraftParams,
-  GmailModifyParams,
-  GmailSendParams
+  GmailDraftRefParams,
+  GmailModifyParams
 } from './google-write-params'
 import {
   AgentCliAutoPlanParams,
@@ -714,10 +724,12 @@ import {
 import {
   OrcadMigrationCatalogParams,
   OrcadMigrationCatalogReferenceParams,
-  OrcadMigrationCommitCatalogParams
+  OrcadMigrationCommitCatalogParams,
+  OrcadMigrationStayedTabsParams
 } from './host-management/orcad-migration-params'
 import { RecipeVmWakeParams } from './host-management/recipe-vm-wake-params'
 import { ClientCapabilitiesUpdate } from './host-management/runtime-client-capabilities-params'
+import { ServerUnsavedFilesParams } from './host-management/server-unsaved-files-params'
 import { StatusGetParams } from './host-management/status-params'
 import { WslHostReconnectParams } from './host-management/wsl-host-reconnect-params'
 import { JiraFavouriteFilterParams } from './jira/jira-favourite-filter-params'
@@ -1040,6 +1052,7 @@ import {
   GitRebaseFromBase,
   GitRemoteCommitUrl,
   GitRemoteFileUrl,
+  GitRetryStaleBase,
   GitSwitchBranch,
   GitTargetedRemote,
   GitUpstreamStatusParams
@@ -1216,6 +1229,7 @@ import {
   TerminalResizeForClient,
   TerminalSubscribe
 } from './terminal/terminal-stream-params'
+import { TerminalSubmitInput } from './terminal/terminal-submit-input-params'
 import {
   AgentTeamsPrepareLaunch,
   AgentTeamsTmuxCompat,
@@ -1523,7 +1537,7 @@ export const RPC_PARAMS_BY_METHOD = {
   'automation.create': AutomationCreate,
   'automation.delete': AutomationId,
   'automation.list': AutomationList,
-  'automation.rerun': AutomationRunRef,
+  'automation.rerun': AutomationRerun,
   'automation.runNow': AutomationRunNow,
   'automation.runs': AutomationRuns,
   'automation.show': AutomationId,
@@ -1578,6 +1592,7 @@ export const RPC_PARAMS_BY_METHOD = {
   'bots.connect.redeem': ConnectorConnectRedeemParams,
   'bots.connect.start': ConnectorConnectStart,
   'bots.connect.wait': ConnectorConnectWait,
+  'bots.connection.set': BotConnectionSet,
   'bots.connector.offer': BotConnectorOffer,
   'bots.connectors': BotConnectors,
   'bots.create': BotCreate,
@@ -1699,6 +1714,13 @@ export const RPC_PARAMS_BY_METHOD = {
   'bots.teamShares.add': BotTeamSharesAdd,
   'bots.teamShares.remove': BotTeamSharesRemove,
   'bots.teamShares.resend': BotTeamSharesRemove,
+  'bots.teams.disconnect': BotTeamsCompany,
+  'bots.teams.file': BotTeamsCompany,
+  'bots.teams.linkMe': BotTeamsLinkMe,
+  'bots.teams.name': BotTeamsCompany,
+  'bots.teams.people': BotTeamsPeople,
+  'bots.teams.setUp': BotTeamsSetUp,
+  'bots.teams.state': BotTeamsBot,
   'bots.telegram.cancelPairing': BotTelegramPairingId,
   'bots.telegram.checkPrivacy': BotTelegramId,
   'bots.telegram.claimState': BotTelegramId,
@@ -1942,7 +1964,7 @@ export const RPC_PARAMS_BY_METHOD = {
   'emulator.readCapture': ReadCaptureParams,
   'emulator.repairInput': EmulatorRepairInputParams,
   'emulator.rotate': RotateParams,
-  'emulator.screenshot': AxParams,
+  'emulator.screenshot': ScreenshotParams,
   'emulator.shutdown': ShutdownParams,
   'emulator.syncKeyboardLayout': ListParams,
   'emulator.tap': TapParams,
@@ -1964,14 +1986,14 @@ export const RPC_PARAMS_BY_METHOD = {
   'files.open': FileOpenTab,
   'files.openDiff': FileOpenDiff,
   'files.pathsExist': FilePathsExist,
-  'files.read': FileOpen,
+  'files.read': FileRead,
   'files.readChatImage': ChatImageRead,
   'files.readChunk': FileReadChunk,
   'files.readDir': FileDirRead,
   'files.readDocPreview': DocPreviewFileRead,
   'files.readDocPreviewChunk': DocPreviewFileReadChunk,
   'files.readPreview': FileOpen,
-  'files.readTerminalArtifact': TerminalArtifactFile,
+  'files.readTerminalArtifact': TerminalArtifactFileRead,
   'files.readTerminalArtifactChunk': TerminalArtifactFileChunk,
   'files.readTerminalArtifactPreview': TerminalArtifactFile,
   'files.rename': FileRename,
@@ -2042,6 +2064,7 @@ export const RPC_PARAMS_BY_METHOD = {
   'git.remoteCommitUrl': GitRemoteCommitUrl,
   'git.remoteFileUrl': GitRemoteFileUrl,
   'git.resolveConflict': GitResolveConflict,
+  'git.retryStaleBase': GitRetryStaleBase,
   'git.revert': GitCommitAction,
   'git.sequencerAbort': GitSequencer,
   'git.sequencerContinue': GitSequencer,
@@ -2171,7 +2194,9 @@ export const RPC_PARAMS_BY_METHOD = {
   'google.gmail.modify': GmailModifyParams,
   'google.gmail.read': GmailReadParams,
   'google.gmail.search': GmailSearchParams,
-  'google.gmail.send': GmailSendParams,
+  'google.gmail.send': GmailDraftRefParams,
+  'google.gmail.trashDraft': GmailDraftRefParams,
+  'google.readDownload': GoogleDownloadPartParams,
   'google.sheets.append': SheetsAppendParams,
   'google.sheets.create': SheetsCreateParams,
   'google.sheets.read': SheetsReadParams,
@@ -2345,6 +2370,7 @@ export const RPC_PARAMS_BY_METHOD = {
   'orcad.migration.abortCatalogByReference': OrcadMigrationCatalogReferenceParams,
   'orcad.migration.catalogState': OrcadMigrationCatalogParams,
   'orcad.migration.commitCatalog': OrcadMigrationCommitCatalogParams,
+  'orcad.migration.importStayedTabs': OrcadMigrationStayedTabsParams,
   'orcad.migration.stageBlobChunk': OrcadMigrationBlobChunkRequestSchema,
   'orcad.migration.stageCatalog': OrcadMigrationCatalogParams,
   'orcad.migration.stageSnapshotChunk': OrcadMigrationSnapshotChunkRequestSchema,
@@ -2524,6 +2550,7 @@ export const RPC_PARAMS_BY_METHOD = {
   'runtime.clientEvents.subscribe': ClientEventsSubscribeParams,
   'runtime.clientEvents.unsubscribe': ClientEventsUnsubscribeParams,
   'runtimeEnvironment.reconnectWslHost': WslHostReconnectParams,
+  'runtimeEnvironment.unsavedFiles': ServerUnsavedFilesParams,
   'runtimeEnvironment.wakeRecipeVm': RecipeVmWakeParams,
   'session.readTerminalScrollback': SessionReadTerminalScrollbackParams,
   'session.tabs.activate': BotLinkActivateTab,
@@ -2648,6 +2675,7 @@ export const RPC_PARAMS_BY_METHOD = {
   'terminal.split': TerminalSplit,
   'terminal.stop': TerminalCloseAll,
   'terminal.stopExact': TerminalStopExact,
+  'terminal.submitInput': TerminalSubmitInput,
   'terminal.subscribe': TerminalSubscribe,
   'terminal.subscribeClaudeAgentViews': null,
   'terminal.unsubscribe': TerminalUnsubscribe,

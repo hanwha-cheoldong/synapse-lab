@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
-import type { SmartWorkspaceNameSelection } from '../name-field/smart-workspace-name-field-model'
+import type { SmartWorkspaceNameSelection } from '@/lib/workspace/creation/smart-workspace-name-field-model'
 import { isAcceptableTypedBranchName } from './generated-branch-preview'
 import {
   PROPERTY_INPUT_CLASS,

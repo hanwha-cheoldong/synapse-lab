@@ -6,16 +6,16 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import {
   BOT_PACKAGE_MANIFEST_PATH,
   BOT_PACKAGE_NEWER_ERROR
-} from '../../../shared/bots/bot-package'
-import { BOT_SHARE_ERRORS } from '../../../shared/bots/bot-share-errors'
-import { SKILL_PACKAGE_CONTENT_TYPE } from '../../../shared/skills/packages/skill-package-manifest'
+} from '#shared/bots/sharing/bot-package'
+import { BOT_SHARE_ERRORS } from '#shared/bots/sharing/bot-share-errors'
+import { SKILL_PACKAGE_CONTENT_TYPE } from '#shared/skills/packages/skill-package-manifest'
+import { writeSkillTarGzip } from '../../skills/package-archive/skill-package-tar'
 import {
   SKILL_CLOUD_UNCODED_ERROR,
   SkillCloudRequestError
 } from '../../skills/cloud/skill-cloud-request-error'
-import { writeSkillTarGzip } from '../../skills/package-archive/skill-package-tar'
-import { makeTestBot } from '../bot.test-fixture'
-import { useBotToolCredentialsRoot } from '../bot-tool-credentials'
+import { makeTestBot } from '../core/bot.test-fixture'
+import { useBotToolCredentialsRoot } from '../tools/bot-tool-credentials'
 import { BotShareCandidates } from './bot-package-export'
 import { BOT_TRANSPORT_MANIFEST_PATH, botPackageDigest } from './bot-package-transport'
 import { botShareCloudRefusal, BotShareClient } from './bot-share-client'

@@ -1,4 +1,4 @@
-import type { BotTemplate } from '../bot-templates'
+import type { BotTemplate } from '../create/bot-templates'
 import { BOT_TEMPLATES_SYNAPSE_LAB_CODING } from './electron-coding'
 import { BOT_TEMPLATES_MOBILE_CODING } from './mobile-coding'
 import { BOT_TEMPLATES_SERVER_CODING } from './server-coding'

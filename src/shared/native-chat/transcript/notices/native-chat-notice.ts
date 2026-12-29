@@ -12,13 +12,14 @@ import {
   type AgentAccountSwitchNotice
 } from './agent-account-switch-notice'
 import {
-  readMcpCliWithheldFrame,
+  MCP_CLI_WITHHELD_FRAME_KIND,
   type McpCliWithheldNotice
 } from '../../../mcp-servers/mcp-saved-key-cli'
 import {
   readAgentPermissionNextMessageFrame,
   type AgentPermissionNextMessageNotice
 } from './agent-permission-next-message-notice'
+import { readBotOfflineSkillsFrame, type BotOfflineSkillsNotice } from './bot-offline-skills-notice'
 import { AGENT_SESSION_TURN_NOTICE_PRESENTATION } from '../../../agent-session/journal/agent-session-turn-notice'
 import {
   isAgentSessionHostStatusPresentation,
@@ -26,7 +27,7 @@ import {
 } from '../../../agent-session/view/agent-session-host-status-rows'
 import { AGENT_SESSION_ORCA_STOP_PRESENTATION } from '../../../agent-session/lifecycle/stopping/agent-session-orca-stop'
 import { NATIVE_CHAT_STOPPED_BEFORE_START_PRESENTATION } from '../pending-sends/native-chat-stopped-before-start'
-import { LOOK_AROUND_OFF_NOTE_PRESENTATION } from '../../../bots/bot-look-around-off-note'
+import { LOOK_AROUND_OFF_NOTE_PRESENTATION } from '../../../bots/look-around/bot-look-around-off-note'
 import { AGENT_SESSION_FORKED_FROM_PRESENTATION } from '../../../agent-session/lifecycle/records/agent-session-fork'
 import {
   AGENT_SESSION_HARNESS_SWITCHED_PRESENTATION,
@@ -55,6 +56,7 @@ export const NATIVE_CHAT_NOTICE_COPY = {
   contextCleared: 'Context cleared',
   forkedFrom: 'Forked from',
   forkedFromUnknown: 'Forked from another chat',
+  forkedFromSchedules: 'Scheduled tasks stayed with the original chat.',
   plan: 'Plan'
 } as const
 
@@ -74,6 +76,8 @@ export type NativeChatNoticeLook =
       sourceForked: boolean
       /** The host has no readable record of the source: nothing to open, no name to show. */
       sourceMissing: boolean
+      /** The source's scheduled tasks were left out of this copy. */
+      sourceKeepsSchedules: boolean
     }
   /** The quiet rule marking an in-chat switch of agent, or of model on the same agent. */
   | ({
@@ -93,6 +97,8 @@ export type NativeChatNoticeLook =
   | ({ kind: 'mcp-cli-withheld' } & McpCliWithheldNotice)
   /** A permission pick that couldn't apply to the running reply and waits for the next message. */
   | ({ kind: 'permission-next-message' } & AgentPermissionNextMessageNotice)
+  /** A bot's chat that started without the skills of its offline WSL projects. */
+  | ({ kind: 'bot-offline-skills' } & BotOfflineSkillsNotice)
   /** Faint, as a system row with no notice of its own is. */
   | { kind: 'aside' }
   | {
@@ -155,7 +161,8 @@ export function nativeChatNoticeLook(
       sourceSessionId: block.forkedFrom.sessionId,
       sourceName: forkedFromSourceName(block.text),
       sourceForked: block.forkedFrom.sourceForked === true,
-      sourceMissing: block.forkedFrom.sourceMissing === true
+      sourceMissing: block.forkedFrom.sourceMissing === true,
+      sourceKeepsSchedules: block.forkedFrom.sourceKeepsSchedules === true
     }
   }
   if (
@@ -231,6 +238,13 @@ export function nativeChatNoticeLook(
   if (permissionNextMessage) {
     return { kind: 'permission-next-message', ...permissionNextMessage }
   }
+  const offlineSkills =
+    presentation === AGENT_SESSION_TURN_NOTICE_PRESENTATION && !block.failure
+      ? readBotOfflineSkillsFrame(block.providerFrame)
+      : null
+  if (offlineSkills) {
+    return { kind: 'bot-offline-skills', ...offlineSkills }
+  }
   // Declared notification kinds select disclosure; prose and nested failures do not.
   if (presentation === undefined && !block.failure && !block.orcaStop) {
     const frame = block.providerFrame
@@ -238,7 +252,11 @@ export function nativeChatNoticeLook(
     if (denial) {
       return { kind: 'auto-review-denied', agent: 'Codex', denial }
     }
-    if (frame?.provider === 'codex' && frame.kind === 'notification:configWarning') {
+    if (
+      frame?.provider === 'codex' &&
+      (frame.kind === 'notification:configWarning' ||
+        (frame.kind === 'notification:warning' && isCodexIgnoredHookOptionWarning(block.text)))
+    ) {
       return { kind: 'codex-notice', label: 'configuration', agent: 'Codex', tone: 'warning' }
     }
     if (frame?.provider === 'codex' && frame.kind === 'notification:deprecationNotice') {
@@ -265,8 +283,45 @@ export function nativeChatNoticeLook(
   }
 }
 
+/** Codex reports an ignored hook option as a thread warning, not a configWarning. */
+function isCodexIgnoredHookOptionWarning(text: string): boolean {
+  return /^ignoring additionalContextLimit for \S+ hook in .+: this event cannot emit additionalContext$/u.test(
+    text.trim()
+  )
+}
+
 /** The host writes "Forked from <name>"; the name is what links to the source. */
 function forkedFromSourceName(text: string): string {
   const lead = `${NATIVE_CHAT_NOTICE_COPY.forkedFrom} `
   return text.startsWith(lead) ? text.slice(lead.length) : text
+}
+
+function readMcpCliWithheldFrame(
+  frame: NativeChatTextBlock['providerFrame']
+): McpCliWithheldNotice | null {
+  if (
+    frame?.provider !== 'orca' ||
+    frame.kind !== MCP_CLI_WITHHELD_FRAME_KIND ||
+    frame.payload.truncated
+  ) {
+    return null
+  }
+  try {
+    const value: unknown = JSON.parse(frame.payload.head)
+    if (typeof value !== 'object' || value === null) {
+      return null
+    }
+    const servers =
+      'servers' in value && Array.isArray(value.servers)
+        ? value.servers.filter((name): name is string => typeof name === 'string')
+        : []
+    const required = 'required' in value ? value.required : null
+    const current = 'current' in value ? value.current : undefined
+    if (servers.length === 0 || typeof required !== 'string') {
+      return null
+    }
+    return { servers, required, ...(typeof current === 'string' ? { current } : {}) }
+  } catch {
+    return null
+  }
 }

@@ -13,10 +13,10 @@ import {
 import { readBotHostListed } from '@/lib/bot-catalog-snapshot'
 import { useBotHostHas } from '@/lib/bot-host-status'
 import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
-import { BotRunsOnPicker } from '@/components/bots/BotRunsOnPicker'
+import { BotRunsOnPicker } from '@/components/bots/chats/BotRunsOnPicker'
 import { useBotCreateHost } from '@/components/bots/create/bot-create-hosts'
-import { useNewBotAgentMenu } from '@/components/bots/use-bot-agent-choices'
-import { useBotAgentSetup } from '@/components/bots/use-bot-agent-setup'
+import { useNewBotAgentMenu } from '@/components/bots/settings-view/use-bot-agent-choices'
+import { useBotAgentSetup } from '@/components/bots/settings-view/use-bot-agent-setup'
 import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../../shared/orca-profiles/orca-cloud-team-policy'
 import { BOTS_TEMPLATES_RUNTIME_CAPABILITY } from '../../../../../../shared/bot-runtime-capabilities'
 import {
@@ -154,6 +154,7 @@ function MobileBotsForm({ done, onSkip }: Props): React.JSX.Element {
         model={menu.model}
         choices={menu.choices}
         onSetupChange={agentSetup.setSetup}
+        onLeaveForSettings={(afterClose) => afterClose()}
       />
       <fieldset aria-busy={running}>
         <legend className="sr-only">{t('setupGuide.mobileBots.legend', 'CoBots to set up')}</legend>

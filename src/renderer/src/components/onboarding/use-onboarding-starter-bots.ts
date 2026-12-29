@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useBotAgentMenu } from '../bots/use-bot-agent-choices'
+import { useBotAgentMenu } from '../bots/settings-view/use-bot-agent-choices'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 import type { BotAgent } from '../../../../shared/bot-types'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'

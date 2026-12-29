@@ -3,10 +3,10 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it } from 'vitest'
-import { readBotToolServers } from './bot-tools-file'
-import { botToolProblems } from './bot-tools-host'
-import { useBotToolCredentialsRoot } from './bot-tool-credentials'
-import { botToolsPath } from './bot-tools-path'
+import { readBotToolServers } from './tools/bot-tools-file'
+import { botToolProblems } from './tools/bot-tools-host'
+import { useBotToolCredentialsRoot } from './tools/bot-tool-credentials'
+import { botToolsPath } from './tools/bot-tools-path'
 
 const roots: string[] = []
 

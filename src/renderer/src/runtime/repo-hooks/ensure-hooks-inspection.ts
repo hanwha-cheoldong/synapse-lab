@@ -54,11 +54,13 @@ export async function readHookScriptContentForApproval(args: {
       }
     }
     const repo = findHookRepo(args.state, args.repoId, args.inspectedHostId)
-    const localScript = repo?.hookSettings?.scripts?.[args.scriptKind]?.trim()
+    const localScripts: Partial<Record<OrcaHookTrustKind, string>> | undefined =
+      repo?.hookSettings?.scripts
+    const localScript = localScripts?.[args.scriptKind]?.trim()
     const sourcePolicy = resolveHookCommandSourcePolicy(repo?.hookSettings?.commandSourcePolicy, {
       hasLocalScript: Boolean(localScript)
     })
-    if (sourcePolicy === 'local-only') {
+    if (args.scriptKind !== 'vmRecipe' && sourcePolicy === 'local-only') {
       return { ok: false, approval: RUN_ANY }
     }
     let yamlHooks: OrcaHooks | null
@@ -75,12 +77,13 @@ export async function readHookScriptContentForApproval(args: {
       }
       yamlHooks = (result.hooks as OrcaHooks | null) ?? null
     }
+    const yamlScripts: Partial<Record<OrcaHookTrustKind, string>> | undefined = yamlHooks?.scripts
     const scriptContent =
       args.scriptKind === 'setup'
         ? getSetupTrustContent(yamlHooks)
         : args.scriptKind === 'vmRecipe'
           ? getVmRecipeTrustContent(yamlHooks)
-          : (yamlHooks?.scripts?.[args.scriptKind] ?? '').trim()
+          : (yamlScripts?.[args.scriptKind] ?? '').trim()
     return {
       ok: true,
       scriptContent,

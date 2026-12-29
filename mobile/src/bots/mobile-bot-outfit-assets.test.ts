@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { BOT_MASCOT_IDS } from '../../../src/shared/bot-avatar'
-import { BOT_AVATAR_OUTFITS } from '../../../src/shared/bots/bot-avatar-outfit'
+import { BOT_AVATAR_OUTFITS } from '../../../src/shared/bots/avatars/bot-avatar-outfit'
 import {
   mobileBotDrawnOutfit,
   OUTFIT_SHEET_COLUMNS,

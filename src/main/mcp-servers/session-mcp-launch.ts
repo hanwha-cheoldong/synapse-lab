@@ -4,9 +4,9 @@
 import { BoundedMap } from '../../shared/collections/bounded-map'
 import { mcpServerWorkspaceKeyOf } from '../../shared/mcp-servers/mcp-servers'
 import type { Bot } from '../../shared/bot-types'
-import { currentBotToolsRevision, readBotLaunchServers } from '../bots/bot-tools-file'
+import { currentBotToolsRevision, readBotLaunchServers } from '../bots/tools/bot-tools-file'
 import { savedValueServerNames } from '../bots/bot-tool-launch-authentication'
-import { botToolsEpoch, type BotLaunchedTools } from '../bots/bot-tools-revision'
+import { botToolsEpoch, type BotLaunchedTools } from '../bots/tools/bot-tools-revision'
 import './mcp-host-list-epoch-sync'
 import { botToolRelay, type BotToolRelay } from '../bots/tool-relay/bot-tool-relay'
 import {

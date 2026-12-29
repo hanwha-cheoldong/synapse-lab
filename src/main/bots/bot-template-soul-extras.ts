@@ -8,9 +8,9 @@ import {
   GENERATE_ICONS_RULE,
   WEB_DESIGN_CRAFT_RULE
 } from '../../shared/bots/design-reference-rule'
-import { KOREA_SI_CLIENT_RULE } from '../../shared/bots/korea-si-rules'
-import { botTemplate, resolveBotTemplateId } from '../../shared/bots/bot-templates'
-import { proposalSoul, type ProposalSoulExtras } from '../../shared/bots/bot-proposal'
+import { KOREA_SI_CLIENT_RULE } from '#shared/bots/korea-si-rules'
+import { botTemplate, resolveBotTemplateId } from '../../shared/bots/create/bot-templates'
+import { proposalSoul, type ProposalSoulExtras } from '../../shared/bots/create/bot-proposal'
 import type { BotCreateParams } from '../../shared/rpc-contract/bots-params'
 import { ANDROID_DEV_DO_RULES, ANDROID_DEV_DONT_RULES } from './bot-template-android-files'
 import { IOS_DEV_DO_RULES, IOS_DEV_DONT_RULES } from './bot-template-ios-files'

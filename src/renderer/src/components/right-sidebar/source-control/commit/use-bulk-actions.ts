@@ -22,11 +22,12 @@ import type {
 import type { FlatEntry } from '../listing/use-selection'
 import type { GitStageWorktreeScope } from '../../../../../../shared/git/paths/git-stage-worktree-scope'
 import { runWithFinally } from '@/lib/run-with-finally'
+import { saveEditorsBeforeStage } from './git-path-mutation-editor-hold'
 import type { RuntimeGitContext } from '@/runtime/source-control/git/runtime-git-client-context'
 
 /** Owns the panel's busy state and selection; `begin` returns null for a worktree the panel no longer shows. */
 export type SourceControlBulkOperation = {
-  begin: (worktreeId: string | null) => number | null
+  begin: (worktreeId: string | null, kind: 'stage' | 'unstage' | 'discard') => number | null
   finish: (operation: number | null) => void
   clearSelection: (operation: number | null) => void
 }
@@ -68,12 +69,13 @@ export function useSourceControlBulkActions({
   onStageComplete?: () => void
 }) {
   const sourceControlScope = useSourceControlScope()
-  const [isExecutingBulk, setIsExecutingBulk] = useState(false)
+  const [bulkKind, setBulkKind] = useState<'stage' | 'unstage' | 'discard' | null>(null)
+  const isExecutingBulk = bulkKind !== null
   // Reset during render so switches never paint the previous worktree's busy state.
   const [bulkActionsWorktreeId, setBulkActionsWorktreeId] = useState(activeWorktreeId)
   if (bulkActionsWorktreeId !== activeWorktreeId) {
     setBulkActionsWorktreeId(activeWorktreeId)
-    setIsExecutingBulk(false)
+    setBulkKind(null)
   }
   // A switch invalidates in-flight work so its completion cannot touch the new worktree's selection or busy flag.
   const bulkOperationRef = useRef(0)
@@ -87,17 +89,17 @@ export function useSourceControlBulkActions({
   }, [activeWorktreeId])
   const bulkOperation = useMemo<SourceControlBulkOperation>(
     () => ({
-      begin: (worktreeId) => {
+      begin: (worktreeId, kind) => {
         if (bulkWorktreeIdRef.current !== worktreeId) {
           return null
         }
         const operation = ++bulkOperationRef.current
-        setIsExecutingBulk(true)
+        setBulkKind(kind)
         return operation
       },
       finish: (operation) => {
         if (bulkOperationRef.current === operation) {
-          setIsExecutingBulk(false)
+          setBulkKind(null)
         }
       },
       clearSelection: (operation) => {
@@ -112,11 +114,14 @@ export function useSourceControlBulkActions({
   const selectedKeySet = selectedKeys
 
   const runBulkOperation = useCallback(
-    async (work: (context: RuntimeGitContext) => Promise<void>, onComplete?: () => void) => {
+    async (kind: 'stage' | 'unstage', work: (context: RuntimeGitContext) => Promise<void>) => {
       if (!worktreePath || isExecutingBulk) {
         return
       }
-      const operation = bulkOperation.begin(activeWorktreeId)
+      const operation = bulkOperation.begin(activeWorktreeId, kind)
+      if (operation === null) {
+        return
+      }
       await runWithFinally(
         async () => {
           try {
@@ -129,11 +134,10 @@ export function useSourceControlBulkActions({
             })
             await refreshActiveGitStatusAfterMutation()
             bulkOperation.clearSelection(operation)
-            if (bulkOperationRef.current === operation) {
-              onComplete?.()
-            }
           } catch (error) {
             reportBulkMutationFailure(error)
+            // A stale row may be what failed.
+            await refreshActiveGitStatusAfterMutation()
           }
         },
         () => {
@@ -152,21 +156,13 @@ export function useSourceControlBulkActions({
     ]
   )
 
-  const handleBulkStage = useCallback(async () => {
-    if (bulkStagePaths.length === 0) {
-      return
-    }
-    await runBulkOperation(
-      (context) => bulkStageRuntimeGitPaths(context, bulkStagePaths),
-      onStageComplete
-    )
-  }, [bulkStagePaths, onStageComplete, runBulkOperation])
-
   const handleBulkUnstage = useCallback(async () => {
     if (bulkUnstagePaths.length === 0) {
       return
     }
-    await runBulkOperation((context) => bulkUnstageRuntimeGitPaths(context, bulkUnstagePaths))
+    await runBulkOperation('unstage', (context) =>
+      bulkUnstageRuntimeGitPaths(context, bulkUnstagePaths)
+    )
   }, [bulkUnstagePaths, runBulkOperation])
 
   // Scopes replace explicit paths; only the host can enumerate changes beyond the listing cap.
@@ -175,15 +171,24 @@ export function useSourceControlBulkActions({
       if (paths.length === 0 && !scope) {
         return
       }
-      await runBulkOperation(
-        (context) =>
-          scope
-            ? stageRuntimeGitWorktreeScope(context, scope)
-            : bulkStageRuntimeGitPaths(context, [...paths]),
-        onStageComplete
-      )
+      await runBulkOperation('stage', async (context) => {
+        if (activeWorktreeId && worktreePath) {
+          await saveEditorsBeforeStage(
+            { worktreeId: activeWorktreeId, worktreePath, repoTarget: activeRepoTarget },
+            scope ? 'all' : paths
+          )
+        }
+        await (scope
+          ? stageRuntimeGitWorktreeScope(context, scope)
+          : bulkStageRuntimeGitPaths(context, [...paths]))
+      })
     },
-    [onStageComplete, runBulkOperation]
+    [activeRepoTarget, activeWorktreeId, runBulkOperation, worktreePath]
+  )
+
+  const handleBulkStage = useCallback(
+    () => stagePaths(bulkStagePaths),
+    [bulkStagePaths, stagePaths]
   )
 
   const handleStageAllPaths = useCallback(
@@ -203,9 +208,8 @@ export function useSourceControlBulkActions({
       if (paths.length === 0) {
         return
       }
-      await runBulkOperation(
-        (context) => bulkUnstageRuntimeGitPaths(context, [...paths]),
-        onStageComplete
+      await runBulkOperation('unstage', (context) =>
+        bulkUnstageRuntimeGitPaths(context, [...paths])
       )
     },
     [onStageComplete, runBulkOperation]
@@ -217,6 +221,7 @@ export function useSourceControlBulkActions({
   const handleStageWorktreeChanges = useCallback(() => stagePaths([], 'all'), [stagePaths])
 
   return {
+    isStaging: bulkKind === 'stage',
     isExecutingBulk,
     bulkOperation,
     bulkStagePaths,

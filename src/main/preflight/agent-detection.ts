@@ -5,8 +5,9 @@ import type {
 } from '../../shared/shell/launch/shell-path-hydration-types'
 import {
   hydrateShellPath,
-  mergePathSegments
-} from '../startup/shell-environment/hydrate-shell-path'
+  mergePathSegments,
+  type ShellPathForce
+} from '../shell-environment/hydrate-shell-path'
 import { probeHostedReviewProviderAuth } from './hosted-review-provider-auth'
 import { _resetKnownHostsCache } from '../gitlab/projects/gitlab-known-host-probe'
 import type { WslPreflightTarget } from './preflight-wsl-agent-detection'
@@ -22,7 +23,6 @@ import {
   probeGhAuthentication
 } from './hosted-cli-auth-probe'
 
-export type { PreflightRuntimeContext }
 import { refreshAgentCommandSearchPath } from '../command-path/agent-detection-shell-path'
 import { isCliSelectionStale } from '../command-path/command-path-resolver'
 import { findRunnableLocalCommand, isCommandAvailable } from './preflight-command-exec'
@@ -31,10 +31,6 @@ import {
   readNativeAbsentHostedClisFromDefaultDistro,
   WSL_PREFLIGHT_CACHE_TTL_MS
 } from './default-wsl-hosted-cli-preflight'
-import {
-  detectRemoteWindowsTerminalCapabilities,
-  type RemoteWindowsTerminalCapabilities
-} from './preflight-remote-windows-terminal-capabilities'
 import { invalidateWslGuestEnvironment } from '../wsl/execution/wsl-guest-environment'
 import { prunePreflightWslCache } from '../wsl/discovery/preflight-wsl-cache'
 import { assertWslDistroRunningForExec } from '../wsl/discovery/wsl-background-exec-gate'
@@ -42,7 +38,6 @@ import {
   detectInstalledAgents,
   type InstalledAgentDetectionOptions
 } from './installed-agent-detection'
-export { detectAgentCommandsOnHost } from './agent-command-detection'
 export {
   detectInstalledAgents,
   detectInstalledAgentsWithShellPathHydration
@@ -51,9 +46,6 @@ export {
 import { rereadGitea, type LocalPreflightCache } from './local-preflight-cache'
 import type { PreflightStatus, ProviderCliStatus } from './preflight-status'
 export type { PreflightStatus }
-
-export { detectRemoteWindowsTerminalCapabilities }
-export type { RemoteWindowsTerminalCapabilities }
 
 const LOCAL_UNREADY_PREFLIGHT_TTL_MS = 30_000
 let cachedLocal: LocalPreflightCache | null = null
@@ -126,7 +118,7 @@ export type RefreshAgentsResult = {
 export async function refreshShellPathAndDetectAgents(
   context?: PreflightRuntimeContext,
   options?: InstalledAgentDetectionOptions,
-  force: boolean | 'if-idle' = true
+  force: ShellPathForce = true
 ): Promise<RefreshAgentsResult> {
   const wslTarget = getPreflightWslTarget(context)
   if (wslTarget) {

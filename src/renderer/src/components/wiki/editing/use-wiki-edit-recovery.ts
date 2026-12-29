@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import type { WikiHomeView } from '../../../../../shared/wiki/wiki-home'
+import type { WikiHomeView } from '#shared/wiki/wiki-home'
 import { openWikiEdit } from './wiki-edit-open'
 import { useWikiEditSession } from './wiki-edit-session'
 

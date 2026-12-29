@@ -1,4 +1,4 @@
-import { resolveBotTemplateId } from './bot-templates'
+import { resolveBotTemplateId } from './create/bot-templates'
 import { isDevBotTemplateId } from './dev-bot-token-quota-rules'
 
 export const COMMON_ALLOWED_GLOBAL_SKILLS: readonly string[] = [

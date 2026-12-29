@@ -9,7 +9,7 @@ import type {
   BotGlobalSkillsView,
   BotOwnSkillsView,
   BotSkillProjectView
-} from '../../../../../shared/bots/bot-skill-projects'
+} from '../../../../../shared/bots/skills/bot-skill-projects'
 import type { BotContextBreakdown } from '../../../../../shared/bots/bot-context-breakdown'
 
 /** The projects the bot's host lists, the only ones it can resolve: its own, and those it reaches over SSH. */

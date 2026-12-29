@@ -1,9 +1,5 @@
 import { useTranslate } from '@/i18n/use-translate'
-import {
-  WIKI_INFO_FIELDS,
-  type WikiDocumentView,
-  type WikiInfoField
-} from '../../../../shared/wiki/wiki-home'
+import { WIKI_INFO_FIELDS, type WikiDocumentView, type WikiInfoField } from '#shared/wiki/wiki-home'
 import { WikiLinkedDocuments } from './file-actions/WikiLinkedDocuments'
 
 export function WikiDocumentInfo({

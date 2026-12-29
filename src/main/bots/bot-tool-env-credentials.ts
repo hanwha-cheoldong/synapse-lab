@@ -1,5 +1,5 @@
-import type { Entry, Slot } from './bot-tool-credential-envelope'
-import { sealEntry } from './bot-tool-credential-envelope'
+import type { Entry, Slot } from './tools/bot-tool-credential-envelope'
+import { sealEntry } from './tools/bot-tool-credential-envelope'
 
 export type BotToolCredential = {
   url: string

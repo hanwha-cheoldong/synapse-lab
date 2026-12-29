@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
-import { botTemplateSkillFiles } from '../bot-template-skill-text'
+import { botTemplateSkillFiles } from './bot-template-skill-text'
 
 // sha256 of each file at https://github.com/sergiobanhos/generate-icons commit e407e6d28d8a6f4c4a81f31da6c7bc18380e7712.
 const UPSTREAM_SHA256: Record<string, string> = {

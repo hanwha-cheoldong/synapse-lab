@@ -1,6 +1,6 @@
 import { useAppStore } from '@/store'
-import { getLineageGroupKey } from '../../../../shared/sidebar-list/sections/group-keys'
-import { folderWorkspaceKey } from '../../../../shared/workspace/identity/workspace-scope'
+import { getLineageGroupKey } from '#shared/sidebar-list/sections/group-keys'
+import { folderWorkspaceKey } from '#shared/workspace/identity/workspace-scope'
 
 /** Starts newly made starter bots folded; a bot that already existed keeps the owner's fold. */
 export function foldNewStarterBots(

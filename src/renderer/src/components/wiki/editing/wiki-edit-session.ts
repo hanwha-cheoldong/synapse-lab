@@ -7,8 +7,8 @@ import {
   type WikiDraft,
   type WikiEditDocument,
   type WikiWriteResult
-} from '../../../../../shared/wiki/wiki-editing'
-import { flushPendingEditorBuffer } from '../../editor/save/flush/editor-pending-flush'
+} from '#shared/wiki/wiki-editing'
+import { flushPendingEditorBuffer } from '@/store/slices/editor/buffers/editor-pending-flush'
 
 export type WikiEditMode = 'source' | 'rich'
 

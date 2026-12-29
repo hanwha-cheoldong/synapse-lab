@@ -1,13 +1,13 @@
 import { translate } from '@/i18n/i18n'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
-import { saveFolders } from '../bots/bot-folder-storage'
-import { botSidebarEntryKey } from '../bots/bot-sidebar-entry-keys'
+import { saveFolders } from '../bots/folders/bot-folder-storage'
+import { botSidebarEntryKey } from '../bots/hosts/bot-sidebar-entry-keys'
 import {
   folderNameKey,
   moveToFolder,
   type BotFolder,
   type FolderLayout
-} from '../bots/bot-sidebar-folders'
+} from '../bots/folders/bot-sidebar-folders'
 
 export const ONBOARDING_STARTER_BOT_FOLDER_ID = 'starter-mobile-dev'
 export const ONBOARDING_STARTER_BOT_FOLDER_ICON = 'SmartphoneCode'

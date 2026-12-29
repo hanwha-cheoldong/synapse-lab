@@ -14,8 +14,8 @@ import {
   useNestWorkspacesSetting
 } from './GeneralWorkspaceSettingsSection'
 import { useWorkspaceDirSetting } from './RemoteWorkspaceDirectorySetting'
-import type { SettingsHostScope } from '../host-scope/settings-host-scope'
-import { LOCAL_SETTINGS_HOST_SCOPE } from '../host-scope/settings-host-scope'
+import type { SettingsHostScope } from '@/runtime/hosts/selection/settings-host-scope'
+import { LOCAL_SETTINGS_HOST_SCOPE } from '@/runtime/hosts/selection/settings-host-scope'
 import {
   getGeneralCliSearchEntries,
   getGeneralNavigationSearchEntries,
@@ -73,13 +73,6 @@ export function getTabOrderControlSearchKeywords(
 ): string[] {
   const entry = entries[0]
   return entry ? [entry.title, entry.description ?? '', ...(entry.keywords ?? [])] : []
-}
-
-export function getPreviewTabSearchKeywords(
-  entries = getGeneralNavigationSearchEntries()
-): string[] {
-  const entry = entries[1]
-  return entry ? [...(entry.keywords ?? [])] : []
 }
 
 const EMPTY_WSL_DISTROS: string[] = []

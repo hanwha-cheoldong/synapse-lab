@@ -1,11 +1,11 @@
 // What a server's row and page say: its title, its line, its status, and who it's on for.
 import type { Translate } from '@/i18n/use-translate'
 import { botToolProblemText, type BotToolProblem } from '../../../../../shared/bot-tools'
-import { mcpCliShortfallShortText } from '../../../../../shared/mcp-servers/mcp-saved-key-cli'
+import { mcpCliShortfallShortText } from '#shared/mcp-servers/mcp-saved-key-cli'
 import { botToolSignInUnreadable } from '../../../../../shared/bot-tool-sign-in'
 import type { McpAgentProblem, McpServer } from '../../../../../shared/mcp-servers/mcp-servers'
 import { MCP_SERVER_CATALOG } from '../../../../../shared/mcp-servers/mcp-server-catalog'
-import { botToolTitle } from '../../../../../shared/bots/bot-tool-labels'
+import { botToolTitle } from '../../../../../shared/bots/tools/bot-tool-labels'
 import { getAgentLabel } from '@/lib/agent-catalog/agent-catalog'
 import { isTuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent-config'
 import type { McpWorkspacesSummary } from './mcp-server-workspace-choice'

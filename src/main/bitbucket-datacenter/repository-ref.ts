@@ -25,11 +25,6 @@ export function _resetBitbucketDataCenterRepoRefCache(): void {
   repoRefProbeCache.clear()
 }
 
-/** @internal - exposed for tests only */
-export function _getBitbucketDataCenterRepoRefCacheSize(): number {
-  return repoRefProbeCache.size()
-}
-
 function decodeSegment(value: string): string {
   try {
     return decodeURIComponent(value)

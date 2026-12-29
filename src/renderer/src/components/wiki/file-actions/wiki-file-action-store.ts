@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import type { WikiLinkUpdate } from '../../../../../shared/wiki/wiki-file-change'
+import type { WikiLinkUpdate } from '#shared/wiki/wiki-file-change'
 
 export type WikiFileAction = 'rename' | 'move' | 'delete'
 
