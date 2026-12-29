@@ -2280,7 +2280,7 @@
       ],
       "tests": [
         "src/main/bots/bot-template-soul-extras.test.ts",
-        "src/shared/bots/bot-template-text.test.ts"
+        "src/shared/bots/create/bot-template-text.test.ts"
       ]
     },
     {
