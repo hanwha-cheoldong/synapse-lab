@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { cleanup, render, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { ConfirmationDialogContext } from '@/components/dismiss/confirmation/confirmation-dialog-context'
+import { ConfirmationDialogContext } from '@/lib/confirmation/confirmation-dialog-context'
 import { chatSecretUnsupportedReason } from '../../../../../shared/chat-secrets/chat-secret'
 import { NativeChatPastedKeyChoices } from '../paste/pasted-key/NativeChatPastedKeyChoices'
 import { maskPastedKeys } from '../paste/pasted-key/pasted-key-tokens'
