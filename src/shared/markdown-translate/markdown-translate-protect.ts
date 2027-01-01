@@ -1,11 +1,14 @@
 // Markdown that must survive translation verbatim is swapped for tokens before the text leaves the app.
 const TOKEN_OPEN = '⟦'
 const TOKEN_CLOSE = '⟧'
-const TOKEN_PATTERN = /⟦\s*P\s*(\d+)\s*⟧/g
+const TOKEN_PATTERN = /⟦\s*[Pp]\s*(\d+)\s*⟧/g
 
 export type ProtectedMarkdown = { text: string; segments: string[] }
 
 const FENCE_OPEN = /^[ \t]*(`{3,}|~{3,})/
+const LIST_ITEM_START = /^[ \t]{0,3}(?:[-*+]|\d{1,9}[.)])(?:[ \t]+|$)/
+const INDENTED_CODE_LINE = /^(?: {4}|\t)/
+const BLANK_LINE = /^[ \t]*\r?$/
 const FRONTMATTER = /^---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?=\r?\n|$)/
 const HTML_COMMENT = /<!--[\s\S]*?-->/g
 const INLINE_CODE = /(`+)(?!`)((?:(?!\r?\n[ \t]*\r?\n)[\s\S])*?[^`])\1(?!`)/g
@@ -49,6 +52,56 @@ function fencedCodeRanges(text: string): [number, number][] {
   return ranges
 }
 
+function indentedCodeRanges(text: string): [number, number][] {
+  const ranges: [number, number][] = []
+  const lines = text.split('\n')
+  let offset = 0
+  let inBlock = false
+  let inList = false
+  let blockStart = -1
+  let blockEnd = -1
+  let prevBlank = true
+
+  for (const line of lines) {
+    const lineEnd = offset + line.length
+    const isBlank = BLANK_LINE.test(line)
+    const isIndented = !isBlank && INDENTED_CODE_LINE.test(line)
+
+    if (inBlock) {
+      if (isBlank) {
+        prevBlank = true
+      } else if (isIndented) {
+        blockEnd = lineEnd
+        prevBlank = false
+      } else {
+        ranges.push([blockStart, blockEnd])
+        inBlock = false
+        inList = LIST_ITEM_START.test(line)
+        prevBlank = false
+      }
+    } else if (isBlank) {
+      prevBlank = true
+    } else if (isIndented && prevBlank && !inList) {
+      inBlock = true
+      blockStart = offset
+      blockEnd = lineEnd
+      prevBlank = false
+    } else {
+      if (LIST_ITEM_START.test(line)) {
+        inList = true
+      } else if (prevBlank && !isIndented) {
+        inList = false
+      }
+      prevBlank = false
+    }
+    offset = lineEnd + 1
+  }
+  if (inBlock) {
+    ranges.push([blockStart, blockEnd])
+  }
+  return ranges
+}
+
 export function protectMarkdown(source: string): ProtectedMarkdown {
   const segments: string[] = []
   const protect = (value: string): string => {
@@ -62,6 +115,10 @@ export function protectMarkdown(source: string): ProtectedMarkdown {
   }
   const ranges = fencedCodeRanges(text)
   for (const [start, end] of ranges.toReversed()) {
+    text = text.slice(0, start) + protect(text.slice(start, end)) + text.slice(end)
+  }
+  const indented = indentedCodeRanges(text)
+  for (const [start, end] of indented.toReversed()) {
     text = text.slice(0, start) + protect(text.slice(start, end)) + text.slice(end)
   }
   for (const pattern of [

@@ -1,6 +1,6 @@
-import type { TuiAgent } from '../agent-launch/catalog/tui-agent'
+import type { MarkdownTranslateAgentPick } from './markdown-translate-types'
 
 export type MarkdownTranslateSettings = {
-  /** Remembered translation AI; absent or null follows the active default AI. */
-  markdownTranslateAgent?: TuiAgent | null
+  /** Remembered translation engine; absent or null follows the active default AI, 'google' uses Google Translate. */
+  markdownTranslateAgent?: MarkdownTranslateAgentPick
 }

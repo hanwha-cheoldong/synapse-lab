@@ -19,7 +19,13 @@ export function MarkdownTranslateHeaderControls({
       run={translate.run}
       available={translate.available}
       effectiveAgent={translate.effectiveAgent}
-      pickedAgent={translate.rememberedUsable ? translate.remembered : null}
+      pickedAgent={
+        translate.remembered === 'google'
+          ? 'google'
+          : translate.rememberedUsable
+            ? translate.remembered
+            : null
+      }
       blockReason={translate.blockReason}
       onTranslate={() => void translate.translate()}
       onCancel={translate.cancel}

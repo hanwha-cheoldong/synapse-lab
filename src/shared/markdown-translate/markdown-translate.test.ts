@@ -75,6 +75,53 @@ describe('markdown translation protection', () => {
     expect(hasTranslatableText(protectMarkdown('```\ncode\n```').text)).toBe(false)
     expect(hasTranslatableText(protectMarkdown('Hello `x`').text)).toBe(true)
   })
+
+  it('protects indented code blocks without masking nested list content', () => {
+    const source = [
+      'Intro paragraph.',
+      '',
+      '    const hidden = 42',
+      '    return hidden',
+      '',
+      '- List item',
+      '    continued list text',
+      '',
+      'After paragraph.'
+    ].join('\n')
+    const { text, segments } = protectMarkdown(source)
+    expect(text).not.toContain('const hidden = 42')
+    expect(text).toContain('continued list text')
+    expect(restoreMarkdown(text, segments)).toBe(source)
+  })
+
+  it('accepts spaced/lowercased tokens and rejects mangled tokens', () => {
+    const { text } = protectMarkdown('a `one` b `two`')
+    expect(tokensPreserved(text, 'a ⟦ p 0 ⟧ b ⟦P1⟧')).toBe(true)
+    expect(tokensPreserved(text, 'a [P0] b ⟦P1⟧')).toBe(false)
+    expect(tokensPreserved(text, 'a ⟦P0⟧ b ⟦P0⟧')).toBe(false)
+  })
+
+  it('keeps frontmatter and fenced code blocks intact when splitting after protect', () => {
+    const bigDoc = [
+      '---',
+      `title: ${'long '.repeat(200)}`,
+      '---',
+      '',
+      'Intro text here.',
+      '',
+      '```ts',
+      'const x = 1\n'.repeat(120),
+      '```',
+      '',
+      'Ending text here.'
+    ].join('\n')
+    const { text, segments } = protectMarkdown(bigDoc)
+    const chunks = splitMarkdownForTranslation(text, 200)
+    expect(restoreMarkdown(joinTranslatedChunks(chunks), segments)).toBe(bigDoc)
+    for (const chunk of chunks) {
+      expect((chunk.body.match(/⟦/g) ?? []).length).toBe((chunk.body.match(/⟧/g) ?? []).length)
+    }
+  })
 })
 
 describe('markdown translation chunks', () => {

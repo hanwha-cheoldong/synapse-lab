@@ -8,6 +8,7 @@ import { isTuiAgent } from '../../shared/agent-launch/catalog/tui-agent-config'
 import {
   MARKDOWN_TRANSLATE_CHANNELS,
   MARKDOWN_TRANSLATE_MAX_CHARS,
+  type MarkdownTranslateAgentPick,
   type MarkdownTranslateOutcome,
   type MarkdownTranslateRequest
 } from '../../shared/markdown-translate/markdown-translate-types'
@@ -21,6 +22,10 @@ import { translateMain } from '../i18n/main-i18n'
 const MAX_FIELD_CHARS = 4_096
 // One run per file, so a double click cannot start two agents.
 const runningFiles = new Set<string>()
+
+function isValidAgentPick(agent: unknown): agent is MarkdownTranslateAgentPick {
+  return agent === null || agent === 'google' || (typeof agent === 'string' && isTuiAgent(agent))
+}
 
 function readRequest(value: unknown): MarkdownTranslateRequest | null {
   if (typeof value !== 'object' || value === null) {
@@ -39,7 +44,7 @@ function readRequest(value: unknown): MarkdownTranslateRequest | null {
     fileKey.length > MAX_FIELD_CHARS ||
     fileName.length > MAX_FIELD_CHARS ||
     text.length > MARKDOWN_TRANSLATE_MAX_CHARS ||
-    (agent !== null && !(typeof agent === 'string' && isTuiAgent(agent)))
+    !isValidAgentPick(agent)
   ) {
     return null
   }
@@ -74,6 +79,7 @@ export function registerMarkdownTranslateHandlers(
         const run = await translateMarkdown(request, {
           getSettings: () => store.getSettings(),
           getAgentEnvResolvers: () => agentEnvResolvers,
+          googleLabel: translateMain('markdownTranslate.googleLabel', 'Google Translate'),
           onProgress: (done, total) => {
             if (!event.sender.isDestroyed()) {
               event.sender.send(MARKDOWN_TRANSLATE_CHANNELS.progress, {

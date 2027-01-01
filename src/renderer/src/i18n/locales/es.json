@@ -37072,7 +37072,7 @@
   "markdownTranslate": {
     "button": "Translate",
     "tooltip": "Translate to Korean in a new window",
-    "chooseAi": "Choose translation AI",
+    "chooseAi": "Choose translation engine",
     "useDefault": "Use default AI",
     "cancel": "Cancel translation",
     "progress": "{{done}}/{{total}}",
@@ -37092,8 +37092,21 @@
       "notInstalled": "The AI could not be started. Check that it is installed.",
       "tokensChanged": "The AI altered text that must stay as is (code, links). Try again.",
       "tooLong": "The document is too long for this AI.",
-      "unknown": "The AI reported an error: {{detail}}"
-    }
+      "unknown": "The AI reported an error: {{detail}}",
+      "googleTimedOut": "Google Translate took too long to answer. Try again later.",
+      "googleTokensChanged": "Google Translate altered text that must stay as is (code, links). No result window was opened.",
+      "rateLimited": "Too many requests to Google Translate (HTTP 429). Try again later.",
+      "blocked": "Google Translate blocked or redirected the request. Try again later.",
+      "networkError": "Could not reach Google Translate. Check your network connection or proxy.",
+      "invalidResponse": "Google Translate returned an unexpected response.",
+      "googleUnknown": "Google Translate reported an error: {{detail}}"
+    },
+    "googleLabel": "Google Translate",
+    "googleNotice": "Sends document text to external Google servers (free, unofficial).",
+    "googleNoticeShort": "Sends text to Google servers (unofficial)",
+    "noAiSwitchHint": "You can switch to free Google Translate instead.",
+    "switchToGoogle": "Switch to Google Translate",
+    "retryWithAi": "Translate with AI"
   },
   "rightSidebar": {
     "loadingNamedPanel": "Cargando {{panel}}…",

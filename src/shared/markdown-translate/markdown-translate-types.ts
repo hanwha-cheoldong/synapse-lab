@@ -20,6 +20,17 @@ export const MARKDOWN_TRANSLATE_MAX_CHARS = 2_000_000
 export const MARKDOWN_TRANSLATE_CHUNK_CHARS = 24_000
 /** Per-chunk agent time limit. */
 export const MARKDOWN_TRANSLATE_CHUNK_TIMEOUT_MS = 180_000
+/** Characters of protected Markdown sent per Google Translate POST request. */
+export const MARKDOWN_TRANSLATE_GOOGLE_CHUNK_CHARS = 3_500
+/** Per-chunk Google Translate HTTP timeout. */
+export const MARKDOWN_TRANSLATE_GOOGLE_TIMEOUT_MS = 20_000
+/** Maximum response bytes read from Google Translate. */
+export const MARKDOWN_TRANSLATE_GOOGLE_MAX_RESPONSE_BYTES = 2 * 1024 * 1024
+/** Pause between sequential Google Translate chunks to reduce 429 bursts. */
+export const MARKDOWN_TRANSLATE_GOOGLE_CHUNK_DELAY_MS = 200
+
+export type MarkdownTranslateEngine = 'default' | 'google' | TuiAgent
+export type MarkdownTranslateAgentPick = TuiAgent | 'google' | null
 
 export type MarkdownTranslateRequest = {
   requestId: string
@@ -27,8 +38,8 @@ export type MarkdownTranslateRequest = {
   fileKey: string
   fileName: string
   text: string
-  /** Null follows the active default AI. */
-  agent: TuiAgent | null
+  /** Null follows the active default AI; 'google' uses Google Translate. */
+  agent: MarkdownTranslateAgentPick
 }
 
 export type MarkdownTranslateOutcome =

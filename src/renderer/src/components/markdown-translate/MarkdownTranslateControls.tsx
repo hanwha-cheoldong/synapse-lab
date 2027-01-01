@@ -1,4 +1,4 @@
-import { Check, ChevronDown, Languages, LoaderCircle, X } from 'lucide-react'
+import { Check, ChevronDown, Globe, Languages, LoaderCircle, X } from 'lucide-react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import {
   DropdownMenu,
@@ -11,6 +11,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
+import type { MarkdownTranslateAgentPick } from '../../../../shared/markdown-translate/markdown-translate-types'
 import { getCommitMessageAgentSpec } from '../../../../shared/source-control/ai/generation/commit-message-agent-spec'
 import type { MarkdownTranslateRunState } from './markdown-translate-store'
 import type { TranslateBlockReason } from './use-markdown-translate'
@@ -26,12 +27,12 @@ type MarkdownTranslateControlsProps = {
   run: MarkdownTranslateRunState | undefined
   available: readonly TuiAgent[]
   effectiveAgent: TuiAgent | null
-  /** The remembered pick, only while it is still usable; null follows the default AI. */
-  pickedAgent: TuiAgent | null
+  /** 'google', a usable remembered AI, or null to follow the default AI. */
+  pickedAgent: MarkdownTranslateAgentPick
   blockReason: TranslateBlockReason
   onTranslate: () => void
   onCancel: () => void
-  onSelectAgent: (agent: TuiAgent | null) => void
+  onSelectAgent: (agent: MarkdownTranslateAgentPick) => void
 }
 
 export function MarkdownTranslateControls({
@@ -125,7 +126,7 @@ export function MarkdownTranslateControls({
                   <DropdownMenuTrigger asChild>
                     <button
                       type="button"
-                      aria-label={t('markdownTranslate.chooseAi', 'Choose translation AI')}
+                      aria-label={t('markdownTranslate.chooseAi', 'Choose translation engine')}
                       className={ICON_BUTTON}
                     >
                       <ChevronDown size={12} />
@@ -133,7 +134,7 @@ export function MarkdownTranslateControls({
                   </DropdownMenuTrigger>
                 </TooltipTrigger>
                 <TooltipContent side="bottom" sideOffset={4}>
-                  {t('markdownTranslate.chooseAi', 'Choose translation AI')}
+                  {t('markdownTranslate.chooseAi', 'Choose translation engine')}
                 </TooltipContent>
               </Tooltip>
               <DropdownMenuContent align="end">
@@ -145,6 +146,26 @@ export function MarkdownTranslateControls({
                       : ''}
                   </span>
                   {pickedAgent === null ? <Check size={14} /> : null}
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  title={t(
+                    'markdownTranslate.googleNotice',
+                    'Sends document text to external Google servers (free, unofficial).'
+                  )}
+                  onSelect={() => onSelectAgent('google')}
+                >
+                  <Globe size={14} className="shrink-0 text-muted-foreground" />
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span>{t('markdownTranslate.googleLabel', 'Google Translate')}</span>
+                    <span className="text-xs leading-tight text-muted-foreground">
+                      {t(
+                        'markdownTranslate.googleNoticeShort',
+                        'Sends text to Google servers (unofficial)'
+                      )}
+                    </span>
+                  </span>
+                  {pickedAgent === 'google' ? <Check size={14} className="shrink-0" /> : null}
                 </DropdownMenuItem>
                 {available.length > 0 ? <DropdownMenuSeparator /> : null}
                 {available.map((agent) => (
