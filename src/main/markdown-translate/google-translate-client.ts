@@ -1,3 +1,4 @@
+import { errorMessage } from '../../shared/errors/error-message'
 import type { MarkdownTranslateFailureCode } from '../../shared/markdown-translate/markdown-translate-failure'
 import {
   MARKDOWN_TRANSLATE_GOOGLE_MAX_RESPONSE_BYTES,
@@ -245,7 +246,7 @@ export async function translateChunkWithGoogle(
       ok: false,
       canceled: false,
       code: 'networkError',
-      reason: error instanceof Error ? error.message : String(error)
+      reason: errorMessage(error)
     }
   } finally {
     clearTimeout(timer)
