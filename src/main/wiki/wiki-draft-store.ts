@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { z } from 'zod'
-import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
-import type { WikiDraft } from '../../shared/wiki/wiki-editing'
+import { lazyZodSchema } from '#shared/schema/lazy-zod-schema'
+import type { WikiDraft } from '#shared/wiki/wiki-editing'
 import { durableWriteTempPath, writeFileDurable } from '../filesystem/durable-file-write'
 
 const MAX_DRAFTS = 20

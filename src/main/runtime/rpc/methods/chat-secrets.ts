@@ -46,6 +46,7 @@ export const CHAT_SECRET_METHODS = [
   defineMethod({
     name: 'chatSecrets.support',
     ...notShared('workspace'),
+    callers: { phone: 'refused', teammate: 'refused' },
     params: ChatSecretSessionParams,
     handler: async (params, ctx) => {
       assertPerson(ctx)
@@ -58,6 +59,7 @@ export const CHAT_SECRET_METHODS = [
   defineMethod({
     name: 'chatSecrets.store',
     ...notShared('workspace'),
+    callers: { phone: 'refused', teammate: 'refused' },
     params: ChatSecretStoreParams,
     handler: async (params, ctx) => {
       assertDesktop(ctx)
@@ -67,6 +69,7 @@ export const CHAT_SECRET_METHODS = [
   defineMethod({
     name: 'chatSecrets.list',
     ...notShared('workspace'),
+    callers: { phone: 'refused', teammate: 'refused' },
     params: ChatSecretSessionParams,
     handler: async (params, ctx) => {
       assertPerson(ctx)
@@ -76,6 +79,7 @@ export const CHAT_SECRET_METHODS = [
   defineMethod({
     name: 'chatSecrets.delete',
     ...notShared('workspace'),
+    callers: { phone: 'refused', teammate: 'refused' },
     params: ChatSecretDeleteParams,
     handler: async (params, ctx) => {
       assertDesktop(ctx)
@@ -85,6 +89,7 @@ export const CHAT_SECRET_METHODS = [
   defineMethod({
     name: 'chatSecrets.approvals',
     ...notShared('workspace'),
+    callers: { phone: 'refused', teammate: 'refused' },
     params: ChatSecretSessionParams,
     handler: async (params, ctx) => {
       assertPerson(ctx)
@@ -94,6 +99,7 @@ export const CHAT_SECRET_METHODS = [
   defineStreamingMethod({
     name: 'chatSecrets.approvalsSubscribe',
     ...notShared('workspace'),
+    callers: { phone: 'refused', teammate: 'refused' },
     params: ChatSecretSessionParams,
     handler: async (params, ctx, emit) => {
       assertPerson(ctx)
@@ -115,6 +121,7 @@ export const CHAT_SECRET_METHODS = [
   defineMethod({
     name: 'chatSecrets.approvalsUnsubscribe',
     ...notShared('workspace'),
+    callers: { phone: 'refused', teammate: 'refused' },
     params: ChatSecretUnsubscribeParams,
     handler: (params, ctx) => {
       assertPerson(ctx)
@@ -125,6 +132,7 @@ export const CHAT_SECRET_METHODS = [
   defineMethod({
     name: 'chatSecrets.decide',
     ...notShared('workspace'),
+    callers: { phone: 'refused', teammate: 'refused' },
     params: ChatSecretDecideParams,
     handler: async (params, ctx) => {
       assertDesktop(ctx)
@@ -135,6 +143,7 @@ export const CHAT_SECRET_METHODS = [
   defineMethod({
     name: 'chatSecrets.resolve',
     ...notShared('workspace'),
+    callers: { phone: 'refused', teammate: 'refused' },
     params: ChatSecretResolveParams,
     handler: async (params, ctx) => {
       // Values never leave this computer: not over pairing, not through the plugin bridge.

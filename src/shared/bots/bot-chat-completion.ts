@@ -1,4 +1,4 @@
-import { isOpenBotItemStatus, type BotItem } from './bot-items'
+import { isOpenBotItemStatus, type BotItem } from './items/bot-items'
 
 /** `done`: every item ended done with its linked issues closed; `canceled`: every item was canceled. */
 export type BotChatCompletion = 'done' | 'canceled'

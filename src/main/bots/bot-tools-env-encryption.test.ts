@@ -7,14 +7,14 @@ import {
   botToolCredentialsPath,
   botToolCredentialsReader,
   useBotToolCredentialsRoot
-} from './bot-tool-credentials'
+} from './tools/bot-tool-credentials'
 import { withSavedBotToolEnv } from './bot-tools-env'
-import { readBotToolDetails } from './bot-tool-details'
-import { redactBotToolProblems, redactBotToolText } from './bot-tool-redaction'
-import { claudeServerConfigs } from './bot-tools-claude'
-import { codexBotToolsThreadConfig } from './bot-tools-codex'
+import { readBotToolDetails } from './tools/bot-tool-details'
+import { redactBotToolProblems, redactBotToolText } from './tools/bot-tool-redaction'
+import { claudeServerConfigs } from './tools/bot-tools-claude'
+import { codexBotToolsThreadConfig } from './tools/bot-tools-codex'
 import { SessionMcpTools } from '../mcp-servers/session-mcp-tools'
-import { makeTestBot } from '../../shared/bots/bot.test-fixture'
+import { makeTestBot } from './core/bot.test-fixture'
 import { readBotShareable } from './sharing/bot-share-sources'
 import {
   botToolsPath,
@@ -22,7 +22,7 @@ import {
   readBotLaunchServers,
   readBotToolServers,
   writeBotToolServers
-} from './bot-tools-file'
+} from './tools/bot-tools-file'
 
 const dirs: string[] = []
 const tempDir = (prefix: string): string => {

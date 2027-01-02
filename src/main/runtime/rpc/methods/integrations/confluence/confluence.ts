@@ -1,4 +1,4 @@
-import { defineMethod, notShared } from '../../../core'
+import { defineMethod } from '../../../core'
 import { assertIntegrationCredentialCaller } from '../../../callers/integration-credential-caller'
 import {
   ConfluenceConnectParams,
@@ -30,20 +30,26 @@ const CREDENTIAL_WRITE_REFUSAL =
 export const CONFLUENCE_METHODS = [
   defineMethod({
     name: 'confluence.status',
-    ...notShared('workspace'),
+    permission: 'workspace',
+    share: 'not-shared',
+    callers: { phone: 'refused', teammate: 'refused' },
     params: null,
     // Metadata only: status never decrypts or returns secret credentials.
     handler: async () => getConfluenceDataCenterConnectionStatus()
   }),
   defineMethod({
     name: 'confluence.test',
-    ...notShared('workspace'),
+    permission: 'workspace',
+    share: 'not-shared',
+    callers: { phone: 'refused', teammate: 'refused' },
     params: null,
     handler: async () => testConfluenceDataCenterConnection()
   }),
   defineMethod({
     name: 'confluence.connect',
-    ...notShared('accounts-admin'),
+    permission: 'accounts-admin',
+    share: 'not-shared',
+    callers: { phone: 'refused', teammate: 'refused' },
     params: ConfluenceConnectParams,
     handler: async (params, ctx) => {
       assertIntegrationCredentialCaller(ctx, CREDENTIAL_WRITE_REFUSAL)
@@ -52,7 +58,9 @@ export const CONFLUENCE_METHODS = [
   }),
   defineMethod({
     name: 'confluence.disconnect',
-    ...notShared('accounts-admin'),
+    permission: 'accounts-admin',
+    share: 'not-shared',
+    callers: { phone: 'refused', teammate: 'refused' },
     params: null,
     handler: async (_params, ctx) => {
       assertIntegrationCredentialCaller(ctx, CREDENTIAL_WRITE_REFUSAL)
@@ -62,7 +70,9 @@ export const CONFLUENCE_METHODS = [
   }),
   defineMethod({
     name: 'confluence.spaces',
-    ...notShared('workspace'),
+    permission: 'workspace',
+    share: 'not-shared',
+    callers: { phone: 'refused', teammate: 'refused' },
     params: ConfluenceSpacesParams,
     handler: async (params) => {
       const auth = await resolveConfluenceDataCenterAuth()
@@ -74,7 +84,9 @@ export const CONFLUENCE_METHODS = [
   }),
   defineMethod({
     name: 'confluence.search',
-    ...notShared('workspace'),
+    permission: 'workspace',
+    share: 'not-shared',
+    callers: { phone: 'refused', teammate: 'refused' },
     params: ConfluenceSearchParams,
     handler: async (params) => {
       const auth = await resolveConfluenceDataCenterAuth()
@@ -86,7 +98,9 @@ export const CONFLUENCE_METHODS = [
   }),
   defineMethod({
     name: 'confluence.read',
-    ...notShared('workspace'),
+    permission: 'workspace',
+    share: 'not-shared',
+    callers: { phone: 'refused', teammate: 'refused' },
     params: ConfluenceReadParams,
     handler: async (params) => {
       const auth = await resolveConfluenceDataCenterAuth()
@@ -98,7 +112,9 @@ export const CONFLUENCE_METHODS = [
   }),
   defineMethod({
     name: 'confluence.create',
-    ...notShared('workspace'),
+    permission: 'workspace',
+    share: 'not-shared',
+    callers: { phone: 'refused', teammate: 'refused' },
     params: ConfluenceCreateParams,
     handler: async (params) => {
       const auth = await resolveConfluenceDataCenterAuth()
@@ -110,7 +126,9 @@ export const CONFLUENCE_METHODS = [
   }),
   defineMethod({
     name: 'confluence.update',
-    ...notShared('workspace'),
+    permission: 'workspace',
+    share: 'not-shared',
+    callers: { phone: 'refused', teammate: 'refused' },
     params: ConfluenceUpdateParams,
     handler: async (params) => {
       const auth = await resolveConfluenceDataCenterAuth()

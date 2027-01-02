@@ -1,5 +1,5 @@
-import type { WikiHomeDocument } from '../../../../shared/wiki/wiki-home'
-import { WIKI_STANDARD_FOLDERS } from '../../../../shared/wiki/wiki-settings'
+import type { WikiHomeDocument } from '#shared/wiki/wiki-home'
+import { WIKI_STANDARD_FOLDERS } from '#shared/wiki/wiki-settings'
 
 export const WIKI_RECENT_LIMIT = 50
 

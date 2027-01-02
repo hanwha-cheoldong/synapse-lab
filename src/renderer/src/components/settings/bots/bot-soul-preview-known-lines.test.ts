@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { templateProposalSoul } from '../../../../../main/bots/bot-template-soul-extras'
-import { BOT_TEMPLATES } from '../../../../../shared/bots/bot-templates'
+import { BOT_TEMPLATES } from '../../../../../shared/bots/create/bot-templates'
 import { KNOWN_LINES } from './bot-soul-preview-known-lines'
 import { translateSoulListItem } from './bot-soul-preview-text'
 

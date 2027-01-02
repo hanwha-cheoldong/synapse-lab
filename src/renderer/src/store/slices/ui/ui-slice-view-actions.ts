@@ -229,8 +229,6 @@ export function createUiViewActions(set: AppStoreSet, get: AppStoreGet): Partial
       set((state) => ({
         activeView: state.previousViewBeforeWiki,
         worktreeNavHistoryIndex: rewindHistoryIndexPastView(state, 'wiki')
-      })),
-    setNewWorkspaceDraft: (draft) => set({ newWorkspaceDraft: draft }),
-    clearNewWorkspaceDraft: () => set({ newWorkspaceDraft: null })
+      }))
   }
 }

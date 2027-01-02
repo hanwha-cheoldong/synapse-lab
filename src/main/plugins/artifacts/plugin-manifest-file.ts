@@ -67,15 +67,3 @@ export async function readPluginManifestFileText(rootDir: string): Promise<strin
 export async function readPluginManifestText(rootDir: string): Promise<string> {
   return (await readPluginManifestFile(rootDir)).text
 }
-
-export async function declaredPublisher(rootDir: string): Promise<string | undefined> {
-  try {
-    const raw: unknown = JSON.parse(await readPluginManifestText(rootDir))
-    return raw && typeof raw === 'object' && 'publisher' in raw && typeof raw.publisher === 'string'
-      ? raw.publisher
-      : undefined
-  } catch {
-    // Why undefined: staging reports the unreadable manifest with its real error.
-    return undefined
-  }
-}

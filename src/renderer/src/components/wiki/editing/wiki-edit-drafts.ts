@@ -3,7 +3,7 @@ import { isIntentionalAppRestartInProgress } from '@/app-shell/updates/updater-b
 import {
   ORCA_APP_RESTART_STARTED_EVENT,
   ORCA_UPDATER_QUIT_AND_INSTALL_STARTED_EVENT
-} from '../../../../../shared/updater/updater-renderer-events'
+} from '#shared/updater/updater-renderer-events'
 import {
   flushWikiEditor,
   isWikiSessionDirty,

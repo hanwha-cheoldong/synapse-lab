@@ -1,11 +1,11 @@
 import { resolve } from 'node:path'
-import { parseRepoConfigFile } from '../../shared/workspace-setup/orca-yaml'
-import type { EnvironmentDoctorCheck } from '../../shared/workspace-setup/environment-doctor/environment-doctor-types'
+import type { EnvironmentDoctorCheck } from '#shared/workspace-setup/environment-doctor/environment-doctor-types'
+import { parseRepoConfigFile } from '#shared/workspace-setup/orca-yaml'
 import {
   LEGACY_REPO_CONFIG_FILE_NAME,
   PREFERRED_REPO_CONFIG_FILE_NAME
-} from '../../shared/workspace-setup/repo-config-file'
-import { errorMessage } from '../../shared/errors/error-message'
+} from '#shared/workspace-setup/repo-config-file'
+import { errorMessage } from '#shared/errors/error-message'
 import {
   check,
   PROBE_TIMEOUT_MS,

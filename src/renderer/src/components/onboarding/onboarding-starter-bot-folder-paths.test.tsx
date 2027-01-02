@@ -33,7 +33,7 @@ vi.mock('../feature-wall/setup/mobile-bots/mobile-bot-setup-install', () => ({
 vi.mock('@/lib/bot-group-rpc', () => ({ callBotGroupRpc: callBotGroupRpcMock }))
 vi.mock('@/lib/bot-group-catalog-snapshot', () => ({ readBotGroupsOnHost: () => [] }))
 vi.mock('@/lib/bot-group-list', () => ({ refreshBotHostGroups: async () => undefined }))
-vi.mock('../bots/bot-folder-storage', () => ({ saveFolders: saveFoldersMock }))
+vi.mock('../bots/folders/bot-folder-storage', () => ({ saveFolders: saveFoldersMock }))
 vi.mock('@/diagnostics/telemetry/telemetry', () => ({ track: () => undefined }))
 vi.mock('@/app-shell/appearance/document-theme', () => ({ applyDocumentTheme: () => undefined }))
 vi.mock('./onboarding-completion-agent-launch', () => ({
@@ -57,7 +57,7 @@ vi.mock('@/store', () => ({
   }
 }))
 
-import type { FolderLayout } from '../bots/bot-sidebar-folders'
+import type { FolderLayout } from '../bots/folders/bot-sidebar-folders'
 import type * as OnboardingFlowStateModule from './onboarding-flow-state'
 import { ONBOARDING_STARTER_BOT_FOLDER_ICON } from './onboarding-starter-bot-folder'
 import {

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { buildBotPreamble } from './bot-preamble'
+import { buildBotPreamble } from './turns/bot-preamble'
 
 const rule = 'Talk with your owner in Korean by default'
 const base = { name: 'Planner', agent: 'claude' as const, soul: null, memory: null }

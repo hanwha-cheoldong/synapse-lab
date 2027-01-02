@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { defaultAllowedGlobalSkills } from './bot-skill-allowlist'
-import { BOT_TEMPLATES } from './bot-templates'
+import { BOT_TEMPLATES } from './create/bot-templates'
 
 const COMMON_ORCA_SKILLS = [
   'orca-cli',

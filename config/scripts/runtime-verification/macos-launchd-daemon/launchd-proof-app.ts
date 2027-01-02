@@ -25,11 +25,11 @@ import {
   getDaemonSocketPath,
   getDaemonTokenPath
 } from '../../../../src/main/daemon/launch/daemon-spawner'
-import { daemonJitDownloadUrl } from '../../../../src/main/runtime/daemon-jit-download'
+import { daemonJitDownloadUrl } from '../../../../src/main/bun-runtime/daemon-jit-download'
 import {
   setBunAotFallbackObserver,
   setBunAotReadyObserver
-} from '../../../../src/main/runtime/bun-aot-runtime-health'
+} from '../../../../src/main/bun-runtime/bun-aot-runtime-health'
 import { setAppEnvironment } from '../../../../src/shared/app-lifecycle/app-environment'
 import {
   resolveDaemonJitRuntimePath,
@@ -188,7 +188,10 @@ export async function proveIdentity(session: Session, runtime: Runtime): Promise
   }
   check(isExpected, `the launchd daemon runs on ${runtime}`)
   check(getLastMacDaemonForkReason() === null, 'the launch did not fall back to a fork')
-  check(launchdService(pid).startsWith('com.stablyai.orca.terminal.'), 'launchd owns the daemon')
+  check(
+    launchdService(pid).startsWith('com.hanwha.synapselab.terminal.'),
+    'launchd owns the daemon'
+  )
   const daemon = codeIdentity(pid)
   const app = codeIdentity(process.pid)
   check(

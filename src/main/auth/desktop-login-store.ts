@@ -136,10 +136,6 @@ export function setActiveDesktopLoginStore(store: DesktopLoginStore | null): voi
   activeStore = store
 }
 
-export function getActiveDesktopLoginStore(): DesktopLoginStore | null {
-  return activeStore
-}
-
 export function isDesktopLoginAuthenticated(): boolean {
   return activeStore ? activeStore.isAuthenticated() : true
 }

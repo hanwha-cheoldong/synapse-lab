@@ -1,7 +1,7 @@
 // The MCP servers one chat launch actually hands to Claude Code.
 import { forgetClaudeNeedsAuth } from '../../configuration/claude-needs-auth-cache'
 import { deliverHostMcpServers } from '../../../mcp-servers/session-host-mcp-delivery'
-import { claudeOwnServerNames } from '../../../bots/bot-tools-claude'
+import { claudeOwnServerNames } from '../../../bots/tools/bot-tools-claude'
 import type { SessionMcpTools } from '../../../mcp-servers/session-mcp-tools'
 import type { ClaudeCliLaunch } from '../../cli-capabilities/claude-cli-flag-support'
 import {

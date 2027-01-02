@@ -11,7 +11,7 @@ import type {
   BotGlobalSkillsView,
   BotOwnSkillsView,
   BotSkillProjectView
-} from '../../shared/bots/bot-skill-projects'
+} from '../../shared/bots/skills/bot-skill-projects'
 import {
   DEV_BOT_TOKEN_QUOTA_RULES,
   isDevBotTemplateId
@@ -27,12 +27,12 @@ import {
   botRulesSections,
   quotedBotMemory,
   readBotHomeFiles
-} from './bot-preamble'
-import { botHomeFolder, localBotHomeFilesystem } from './bot-home'
-import { botToolsPath } from './bot-tools-path'
+} from './turns/bot-preamble'
+import { botHomeFolder, localBotHomeFilesystem } from './workspaces/bot-home'
+import { botToolsPath } from './tools/bot-tools-path'
 import { mcpHostListFolder } from '../mcp-servers/mcp-host-list-folder'
-import { BOT_ACTIVE_WORK } from './bot-active-work'
-import { BOT_RECENT_CHATS } from './bot-recent-chats'
+import { BOT_ACTIVE_WORK } from './chats/bot-active-work'
+import { BOT_RECENT_CHATS } from './chats/bot-recent-chats'
 
 async function countToolsFileServers(folder: string): Promise<number> {
   try {

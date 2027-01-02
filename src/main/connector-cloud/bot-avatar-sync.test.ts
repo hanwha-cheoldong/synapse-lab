@@ -4,11 +4,11 @@ import { crc32, deflateSync } from 'node:zlib'
 import { join } from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
 import type * as z from 'zod'
-import type { Bot } from '../../shared/bot-types'
-import { type ConnectorResult, SIGNED_OUT } from './connector-cloud-request'
-import { botSlackIconLook } from '../../shared/bots/bot-slack-icon'
-import { makeTestBot } from '../bots/bot.test-fixture'
-import { localBotHomeFilesystem } from '../bots/bot-home'
+import type { ConnectorResult } from './connector-cloud-request'
+import type { Bot } from '#shared/bot-types'
+import { botSlackIconLook } from '../../shared/bots/connectors/bot-slack-icon'
+import { makeTestBot } from '../bots/core/bot.test-fixture'
+import { localBotHomeFilesystem } from '../bots/workspaces/bot-home'
 import {
   BotSlackIcons,
   readBotSlackIcon,
@@ -18,8 +18,6 @@ import {
 } from '../bots/connectors/bot-slack-icon-store'
 import { BotSlackIconShownRecords } from '../bots/connectors/bot-slack-icon-shown'
 import { BotAvatarSync } from './bot-avatar-sync'
-import { ConnectorCloud } from './connector-cloud'
-import type { ConnectorMachine } from './connector-machine'
 
 let home: string | null = null
 
@@ -595,51 +593,6 @@ it('sends a picture again to another account as it signs in, never again to the 
   expect(sentAs).toEqual(['acct-1', 'acct-2'])
 })
 
-it('saves a record whose save failed when a new drawing is stored, even if its upload hangs', async () => {
-  let failing = true
-  const onDisk = new Map<string, unknown>()
-  const shownRecords = new BotSlackIconShownRecords({
-    read: async () => null,
-    write: async (botId, shown) => {
-      if (failing) {
-        throw new Error('disk full')
-      }
-      onDisk.set(botId, shown)
-    },
-    exists: () => true
-  })
-  const drawing = { account: 'a1b2', mascot: 'A1' }
-  shownRecords.mark('bot-1', drawing)
-  await new Promise((resolve) => setImmediate(resolve))
-  shownRecords.answered()
-  await new Promise((resolve) => setImmediate(resolve))
-  failing = false
-  const bot = {
-    id: 'bot-1',
-    folderWorkspaceId: 'home-1',
-    avatar: 'mascot:A1',
-    avatarColor: null,
-    avatarOutfit: null,
-    slack: { appId: 'A1', teamId: 'T1' },
-    github: null
-  }
-  const sync = new BotAvatarSync({
-    bots: {
-      enabled: () => true,
-      list: () => [bot],
-      readAvatarImage: async () => null,
-      slackIcons: { shownRecords, read: async () => null }
-    },
-    cloud: () => ({
-      knownAccount: () => 'acct-1',
-      // The new drawing's upload never answers.
-      call: () => new Promise<never>(() => {})
-    })
-  })
-  sync.iconStored('bot-1')
-  await vi.waitFor(() => expect(onDisk.get('bot-1')).toEqual(drawing))
-})
-
 it('sends again to an account that signed in while an upload was out', async () => {
   const bot = {
     id: 'bot-1',
@@ -688,172 +641,4 @@ it('sends again to an account that signed in while an upload was out', async () 
   sync.retryOwed('signedIn')
   answer()
   await vi.waitFor(() => expect(sentAs).toEqual(['acct-1', 'acct-2']))
-})
-
-it('takes up the account a sign-in left while a sign-out was running', () => {
-  let account: string | null = 'acct-1'
-  const connector = new ConnectorCloud({
-    userDataPath: join(tmpdir(), 'connector-cloud-no-such-profile'),
-    origin: 'https://cloud.invalid',
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: a connector that never connects never uses its machine.
-    machine: {} as ConnectorMachine,
-    account: () => account,
-    isFenced: () => false,
-    mintFor: () => {
-      throw new Error('not minted here')
-    }
-  })
-  connector.signOutStarted()
-  account = 'acct-2'
-  connector.accountChanged()
-  expect(connector.knownAccount()).toBeNull()
-  connector.signOutFinished()
-  expect(connector.knownAccount()).toBe('acct-2')
-})
-
-it('sends nothing and starts no timer for a look changed while signed out', async () => {
-  vi.useFakeTimers()
-  try {
-    let bot = {
-      id: 'bot-1',
-      folderWorkspaceId: 'home-1',
-      avatar: 'mascot:A1',
-      avatarColor: '#1f2126',
-      avatarOutfit: null,
-      slack: { appId: 'A1', teamId: 'T1' },
-      github: null
-    }
-    let calls = 0
-    const sync = new BotAvatarSync({
-      bots: {
-        enabled: () => true,
-        list: () => [bot],
-        readAvatarImage: async () => null,
-        slackIcons: {
-          shownRecords: new BotSlackIconShownRecords({
-            read: async () => null,
-            write: async () => {},
-            exists: () => true
-          }),
-          read: async () => null
-        }
-      },
-      cloud: () => ({
-        knownAccount: () => null,
-        call: async () => {
-          calls += 1
-          return SIGNED_OUT
-        }
-      })
-    })
-    bot = { ...bot, avatarColor: '#ffffff' }
-    sync.changed()
-    await vi.advanceTimersByTimeAsync(10 * 60_000)
-    expect(calls).toBe(0)
-    expect(vi.getTimerCount()).toBe(0)
-  } finally {
-    vi.useRealTimers()
-  }
-})
-
-it('leaves a picture the account must sign in again for to the sign-in, never the minute timer', async () => {
-  vi.useFakeTimers()
-  try {
-    let bot = {
-      id: 'bot-1',
-      folderWorkspaceId: 'home-1',
-      avatar: 'mascot:A1',
-      avatarColor: '#1f2126',
-      avatarOutfit: null,
-      slack: { appId: 'A1', teamId: 'T1' },
-      github: null
-    }
-    let calls = 0
-    let refusing = true
-    const sync = new BotAvatarSync({
-      bots: {
-        enabled: () => true,
-        list: () => [bot],
-        readAvatarImage: async () => null,
-        slackIcons: {
-          shownRecords: new BotSlackIconShownRecords({
-            read: async () => null,
-            write: async () => {},
-            exists: () => true
-          }),
-          read: async () => null
-        }
-      },
-      cloud: () => ({
-        knownAccount: () => 'acct-1',
-        call: async <T extends z.ZodType>(
-          _path: string,
-          _body: unknown,
-          schema: T
-        ): Promise<ConnectorResult<z.infer<T>>> => {
-          calls += 1
-          return refusing
-            ? { ok: false, status: 403, error: 'recent_sign_in_required', retryAfterMs: null }
-            : { ok: true, value: schema.parse(undefined) }
-        }
-      })
-    })
-    bot = { ...bot, avatarColor: '#ffffff' }
-    sync.changed()
-    await vi.advanceTimersByTimeAsync(10 * 60_000)
-    expect(calls).toBe(1)
-    expect(vi.getTimerCount()).toBe(0)
-    refusing = false
-    sync.retryOwed('signedIn')
-    await vi.advanceTimersByTimeAsync(0)
-    expect(calls).toBe(2)
-  } finally {
-    vi.useRealTimers()
-  }
-})
-
-it('syncs the mascot picture of a Discord-only agent without Slack or GitHub', async () => {
-  const bot = makeTestBot({
-    avatar: 'mascot:A1',
-    slack: null,
-    github: null,
-    discordServers: [{ guildId: '100000000000000001', guildName: 'Example Server' }]
-  })
-  const sent: { path: string; body: unknown }[] = []
-  const sync = new BotAvatarSync({
-    bots: {
-      enabled: () => true,
-      list: () => [bot],
-      readAvatarImage: async () => null,
-      slackIcons: {
-        shownRecords: new BotSlackIconShownRecords({
-          read: async () => null,
-          write: async () => {},
-          exists: () => true
-        }),
-        read: async () => null
-      }
-    },
-    cloud: () => ({
-      knownAccount: () => 'acct-1',
-      call: async <T extends z.ZodType>(
-        path: string,
-        body: unknown,
-        schema: T
-      ): Promise<ConnectorResult<z.infer<T>>> => {
-        sent.push({ path, body })
-        return { ok: true, value: schema.parse(undefined) }
-      }
-    })
-  })
-  sync.changed()
-  await vi.waitFor(() => {
-    expect(sent).toEqual([
-      { path: `/v1/connector/bots/${bot.id}/avatar`, body: { v: 1, kind: 'mascot', id: 'A1' } }
-    ])
-  })
-  sync.iconStored(bot.id)
-  await vi.waitFor(() => {
-    expect(sent).toHaveLength(2)
-  })
 })

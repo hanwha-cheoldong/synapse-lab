@@ -22,7 +22,7 @@ import {
 import { useIntegrationSubordinateRowClass } from '../presentation/integration-card-presentation'
 import { ConfluenceDataCenterCredentialsDialog } from './confluence-datacenter-credentials-dialog'
 import { useTranslate } from '@/i18n/use-translate'
-import type { SettingsHostScope } from '@/components/settings/host-scope/settings-host-scope'
+import type { SettingsHostScope } from '@/runtime/hosts/selection/settings-host-scope'
 
 type CardStatus = 'checking' | 'connected' | 'unavailable' | 'not-configured'
 

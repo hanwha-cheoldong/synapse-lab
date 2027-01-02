@@ -1,12 +1,12 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
-import { ConfirmationDialogContext } from '@/components/dismiss/confirmation/confirmation-dialog-context'
+import { ConfirmationDialogContext } from '@/lib/confirmation/confirmation-dialog-context'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import type { Bot } from '../../../../../shared/bot-types'
-import { makeTestBotItem } from '../../../../../shared/bots/bot-item.test-fixture'
-import { clearNativeChatComposerDraftsForTests } from '../../native-chat/drafts/native-chat-draft-reset'
-import { BotItemCommentBox } from './BotItemCommentBox'
+import { makeTestBotItem } from '../../../../../shared/bots/items/bot-item.test-fixture'
+import { clearNativeChatComposerDraftsForTests } from '../../../store/native-chat/drafts/native-chat-draft-reset'
+import { BotItemCommentBox } from './comments/BotItemCommentBox'
 
 afterEach(() => {
   cleanup()

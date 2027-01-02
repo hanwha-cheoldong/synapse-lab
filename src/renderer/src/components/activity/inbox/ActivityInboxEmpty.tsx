@@ -29,7 +29,7 @@ export function ActivityInboxEmpty({
           {t('activityInbox.showRead', 'Show read activity')}
         </Button>
       ) : (
-        <span className="text-xs leading-relaxed text-muted-foreground">
+        <span className="self-stretch -mx-2 text-balance text-xs leading-relaxed text-muted-foreground">
           {t(
             'activityInbox.caughtUpDetail',
             'Agents waiting on you, CoBots with tasks for you and finished work show up here. Running agents stay on their workspace cards.'

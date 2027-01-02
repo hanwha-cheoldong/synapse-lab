@@ -19,12 +19,12 @@ import {
   readBotToolsSnapshot,
   withSavedBotToolEnv,
   type BotToolsSnapshot
-} from '../bots/bot-tools-file'
+} from '../bots/tools/bot-tools-file'
 import {
   isLaunchServerAuthenticated,
   savedValueServerNames
 } from '../bots/bot-tool-launch-authentication'
-import type { BotToolEntry } from '../bots/bot-tool-entry-extras'
+import type { BotToolEntry } from '../bots/tools/bot-tool-entry-extras'
 import { mcpHostListFolder } from './mcp-host-list-folder'
 import { sharedIds, type McpLaunchServers } from './mcp-shared-process-servers'
 import { isFileMissing } from '../../shared/errors/errno-code'

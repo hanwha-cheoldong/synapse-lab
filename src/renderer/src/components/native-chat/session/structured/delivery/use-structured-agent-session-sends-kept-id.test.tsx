@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { cleanup, renderHook, act } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
-import { getStructuredAgentSessionPendingSends } from './structured-agent-session-pending-sends'
+import { getStructuredAgentSessionPendingSends } from '@/lib/agent-session/messaging/structured-agent-session-pending-sends'
 import { useStructuredAgentSessionSends } from './use-structured-agent-session-sends'
 
 vi.mock('@/runtime/rpc/calls/runtime-rpc-call', async (original) => ({

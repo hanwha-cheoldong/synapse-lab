@@ -1,30 +1,28 @@
 import {
   CONFLUENCE_DC_FAILURE_COPY,
+  type ConfluenceCreatePageArgs,
+  type ConfluencePageSummary,
   type ConfluenceReadResult,
   type ConfluenceSearchResult,
   type ConfluenceSpace,
-  type ConfluenceSpaceListResult
+  type ConfluenceSpaceListResult,
+  type ConfluenceUpdatePageArgs,
+  type ConfluenceWriteResult
 } from '#shared/confluence-datacenter/types'
 import { escapeCqlString, validateConfluencePageId } from '#shared/confluence-datacenter/url'
-import { storageFormatToPlainText } from '#shared/confluence-datacenter/storage-format'
+import {
+  detectStorageLossRisk,
+  plainTextToStorageFormat,
+  storageFormatToPlainText
+} from '#shared/confluence-datacenter/storage-format'
 import type { ConfluenceDataCenterAuthConfig } from './auth-config'
 import {
   CONFLUENCE_READ_TIMEOUT_MS,
   CONFLUENCE_VERIFY_TIMEOUT_MS,
+  CONFLUENCE_WRITE_TIMEOUT_MS,
   ConfluenceHttpError,
   requestConfluenceJson
 } from './http-client'
-import {
-  asNumber,
-  asString,
-  buildWebUiUrl,
-  clampLimit,
-  clampStart,
-  mapPageSummary,
-  type RawContent
-} from './api-shared'
-
-export { createConfluencePage, updateConfluencePage } from './api-write'
 
 type RawUser = {
   type?: unknown
@@ -40,6 +38,62 @@ type RawSpace = {
   type?: unknown
   status?: unknown
   _links?: { webui?: unknown }
+}
+
+type RawContent = {
+  id?: unknown
+  type?: unknown
+  title?: unknown
+  space?: { key?: unknown; name?: unknown }
+  version?: { number?: unknown }
+  ancestors?: { id?: unknown; title?: unknown }[]
+  body?: { storage?: { value?: unknown } }
+  excerpt?: unknown
+  _links?: { webui?: unknown }
+}
+
+function asString(value: unknown): string | null {
+  return typeof value === 'string' && value.trim().length > 0 ? value.trim() : null
+}
+
+function asNumber(value: unknown): number | null {
+  return typeof value === 'number' && Number.isFinite(value) ? value : null
+}
+
+function buildWebUiUrl(baseUrl: string, webui: unknown): string | null {
+  const path = asString(webui)
+  if (!path) {
+    return null
+  }
+  const normalizedBase = baseUrl.replace(/\/+$/, '')
+  return path.startsWith('/') ? `${normalizedBase}${path}` : `${normalizedBase}/${path}`
+}
+
+function clampLimit(limit: number | undefined, fallback = 25): number {
+  if (typeof limit !== 'number' || !Number.isFinite(limit)) {
+    return fallback
+  }
+  return Math.max(1, Math.min(100, Math.floor(limit)))
+}
+
+function clampStart(start: number | undefined): number {
+  if (typeof start !== 'number' || !Number.isFinite(start)) {
+    return 0
+  }
+  return Math.max(0, Math.floor(start))
+}
+
+function mapPageSummary(baseUrl: string, raw: RawContent): ConfluencePageSummary {
+  return {
+    id: asString(raw.id) ?? '',
+    title: asString(raw.title) ?? '',
+    type: asString(raw.type) ?? 'page',
+    spaceKey: asString(raw.space?.key),
+    spaceName: asString(raw.space?.name),
+    version: asNumber(raw.version?.number),
+    url: buildWebUiUrl(baseUrl, raw._links?.webui),
+    excerpt: asString(raw.excerpt)
+  }
 }
 
 export type ConfluenceVerifyResult =
@@ -231,6 +285,178 @@ export async function readConfluencePage(
         hasTables: extracted.hasTables,
         ...(params.includeStorage ? { bodyStorage: storageValue } : {})
       }
+    }
+  } catch (error) {
+    const httpError =
+      error instanceof ConfluenceHttpError ? error : new ConfluenceHttpError('unreachable')
+    return { ok: false, error: httpError.message, errorCode: httpError.errorCode }
+  }
+}
+
+export async function createConfluencePage(
+  auth: ConfluenceDataCenterAuthConfig,
+  args: ConfluenceCreatePageArgs
+): Promise<ConfluenceWriteResult> {
+  const spaceKey = args.spaceKey.trim()
+  const title = args.title.trim()
+  const storageValue =
+    args.representation === 'storage' ? args.body : plainTextToStorageFormat(args.body)
+
+  if (args.parentPageId && !validateConfluencePageId(args.parentPageId)) {
+    return {
+      ok: false,
+      error: CONFLUENCE_DC_FAILURE_COPY.invalidPageId,
+      errorCode: 'invalidPageId'
+    }
+  }
+
+  // Owner policy: bot/CLI writes require explicit confirmation before sending POST.
+  if (args.confirm !== true) {
+    return {
+      ok: false,
+      error: CONFLUENCE_DC_FAILURE_COPY.confirmationRequired,
+      errorCode: 'confirmationRequired',
+      confirmation: {
+        action: 'create',
+        spaceKey,
+        title,
+        summary: `Create page "${title}" in space "${spaceKey}" (${storageValue.length} bytes).`,
+        lossRiskWarning: null
+      }
+    }
+  }
+
+  const payload: Record<string, unknown> = {
+    type: 'page',
+    title,
+    space: { key: spaceKey },
+    body: {
+      storage: {
+        value: storageValue,
+        representation: 'storage'
+      }
+    }
+  }
+  if (args.parentPageId) {
+    payload.ancestors = [{ id: validateConfluencePageId(args.parentPageId) }]
+  }
+
+  try {
+    const { data } = await requestConfluenceJson<RawContent>(auth, '/rest/api/content', {
+      method: 'POST',
+      body: payload,
+      timeoutMs: CONFLUENCE_WRITE_TIMEOUT_MS
+    })
+    const summary = mapPageSummary(auth.baseUrl, data)
+    return {
+      ok: true,
+      page: summary,
+      version: summary.version ?? 1
+    }
+  } catch (error) {
+    const httpError =
+      error instanceof ConfluenceHttpError ? error : new ConfluenceHttpError('unreachable')
+    return { ok: false, error: httpError.message, errorCode: httpError.errorCode }
+  }
+}
+
+export async function updateConfluencePage(
+  auth: ConfluenceDataCenterAuthConfig,
+  args: ConfluenceUpdatePageArgs
+): Promise<ConfluenceWriteResult> {
+  const pageId = validateConfluencePageId(args.pageId)
+  if (!pageId) {
+    return {
+      ok: false,
+      error: CONFLUENCE_DC_FAILURE_COPY.invalidPageId,
+      errorCode: 'invalidPageId'
+    }
+  }
+
+  let current: RawContent
+  try {
+    const response = await requestConfluenceJson<RawContent>(
+      auth,
+      `/rest/api/content/${encodeURIComponent(pageId)}?expand=body.storage,version,space`,
+      { timeoutMs: CONFLUENCE_READ_TIMEOUT_MS }
+    )
+    current = response.data
+  } catch (error) {
+    const httpError =
+      error instanceof ConfluenceHttpError ? error : new ConfluenceHttpError('unreachable')
+    return { ok: false, error: httpError.message, errorCode: httpError.errorCode }
+  }
+
+  const currentVersion = asNumber(current?.version?.number) ?? 1
+  const nextVersion = currentVersion + 1
+  const currentTitle = asString(current?.title) ?? ''
+  const nextTitle = args.title?.trim() || currentTitle
+  const spaceKey = asString(current?.space?.key)
+  const existingStorage =
+    typeof current?.body?.storage?.value === 'string' ? current.body.storage.value : ''
+  const nextStorage =
+    args.representation === 'storage' ? args.body : plainTextToStorageFormat(args.body)
+  const lossRisk =
+    args.representation === 'storage' ? { warning: null } : detectStorageLossRisk(existingStorage)
+
+  if (args.expectedVersion !== undefined && args.expectedVersion !== currentVersion) {
+    return {
+      ok: false,
+      error: CONFLUENCE_DC_FAILURE_COPY.conflict,
+      errorCode: 'conflict'
+    }
+  }
+
+  // Owner policy: bot/CLI writes require explicit confirmation before sending PUT.
+  if (args.confirm !== true) {
+    return {
+      ok: false,
+      error: CONFLUENCE_DC_FAILURE_COPY.confirmationRequired,
+      errorCode: 'confirmationRequired',
+      confirmation: {
+        action: 'update',
+        pageId,
+        spaceKey,
+        title: nextTitle,
+        currentVersion,
+        nextVersion,
+        summary: `Update page #${pageId} "${nextTitle}" (v${currentVersion} -> v${nextVersion}, ${nextStorage.length} bytes).`,
+        lossRiskWarning: lossRisk.warning
+      }
+    }
+  }
+
+  const payload = {
+    id: pageId,
+    type: 'page',
+    title: nextTitle,
+    version: {
+      number: nextVersion,
+      ...(args.minorEdit ? { minorEdit: true } : {})
+    },
+    body: {
+      storage: {
+        value: nextStorage,
+        representation: 'storage'
+      }
+    }
+  }
+
+  try {
+    const { data } = await requestConfluenceJson<RawContent>(
+      auth,
+      `/rest/api/content/${encodeURIComponent(pageId)}`,
+      {
+        method: 'PUT',
+        body: payload,
+        timeoutMs: CONFLUENCE_WRITE_TIMEOUT_MS
+      }
+    )
+    const summary = mapPageSummary(auth.baseUrl, data)
+    return {
+      ok: true,
+      page: summary,
+      version: summary.version ?? nextVersion
     }
   } catch (error) {
     const httpError =

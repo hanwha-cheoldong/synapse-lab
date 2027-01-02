@@ -3,7 +3,7 @@ import type {
   WikiFileChangePlan,
   WikiFileChangeResult,
   WikiLinkFailureReason
-} from '../../../../../shared/wiki/wiki-file-change'
+} from '#shared/wiki/wiki-file-change'
 
 type Failure =
   | Extract<WikiFileChangePlan, { ok: false }>['reason']

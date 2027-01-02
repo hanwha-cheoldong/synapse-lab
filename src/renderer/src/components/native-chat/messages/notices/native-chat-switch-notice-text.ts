@@ -4,7 +4,7 @@
 import { i18n } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { ANTIGRAVITY_NATIVE_ACCOUNT_CHANGED } from '../../../../../../shared/agent-accounts/antigravity/antigravity-launch-messages'
-import { mcpCliWithheldText } from '../../../../../../shared/mcp-servers/mcp-saved-key-cli'
+import { mcpCliWithheldText } from '#shared/mcp-servers/mcp-saved-key-cli'
 import { agentPermissionSettingsSourceName } from '../../../../../../shared/agent-launch/permissions/agent-permission-settings-source'
 import * as Fallback from '../../../../../../shared/native-chat/transcript/notices/claude-model-fallback'
 import * as CodexReroute from '../../../../../../shared/native-chat/transcript/notices/codex-model-reroute'
@@ -21,7 +21,7 @@ import {
   AGENT_PERMISSION_OWN_NEXT_MESSAGE_COPY
 } from '../../../../../../shared/native-chat/transcript/notices/agent-permission-next-message-notice'
 import type { NativeChatNoticeLook } from '../../../../../../shared/native-chat/transcript/notices/native-chat-notice'
-import { nativeChatPermissionModeLabel } from '../../session/options/controls/native-chat-permission-mode-labels'
+import { nativeChatPermissionModeLabel } from '@/lib/agent-session/options/native-chat-permission-mode-labels'
 
 const UNKNOWN_ACCOUNT_KEYS: Record<AgentAccountUnknownCopy, string> = {
   accountSwitchFromUnknown: 'components.native-chat.notices.accountSwitchFromUnknown',

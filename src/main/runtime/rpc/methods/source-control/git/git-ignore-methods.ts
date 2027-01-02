@@ -9,6 +9,7 @@ export const GIT_IGNORE_METHODS = [
     name: 'git.checkIgnored',
     permission: 'workspace',
     share: 'not-shared',
+    callers: { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
     params: GitCheckIgnored,
     handler: async (params, { runtime }) =>
       runtime.checkRuntimeGitIgnoredPaths(params.worktree, params.paths)
@@ -17,6 +18,7 @@ export const GIT_IGNORE_METHODS = [
     name: 'git.addToGitignore',
     permission: 'workspace',
     share: 'not-shared',
+    callers: { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
     params: GitAddToGitignore,
     handler: async (params, { runtime }) =>
       runtime.addRuntimeGitPathToGitignore(params.worktree, params.relativePath, params.isDirectory)

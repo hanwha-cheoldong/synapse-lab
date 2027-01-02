@@ -266,7 +266,7 @@ run('/usr/bin/plutil', [
   entitlementsPath
 ])
 const appPath = await assembleApp(scratch, identity, entitlementsPath, 'next')
-const nodeHelper = join(appPath, 'Contents/Helpers/Orca Agents.app')
+const nodeHelper = join(appPath, 'Contents/Helpers/Synapse Lab Agents.app')
 const ranMarker = join(scratch, 'refused-code-ran')
 const { assets, jitHelper } = await buildProofAssets({
   scratch,
@@ -318,7 +318,9 @@ function proveBehavior() {
     'lifecycle',
     'strike-planted',
     'strike-exits',
-    'strike-hangs'
+    'strike-hangs',
+    'crash-kill',
+    'crash-segv'
   ]) {
     runPhase(phase)
   }
@@ -329,7 +331,7 @@ if (process.argv[2] === 'performance' || process.argv[2] === 'memory') {
 } else if (process.argv[2] === 'cold') {
   measureColdLaunches()
 } else if (process.argv[2] === 'short') {
-  for (const phase of ['trust', 'delivery', 'strike-planted']) {
+  for (const phase of ['trust', 'delivery', 'strike-planted', 'crash-kill']) {
     runPhase(phase)
   }
   await provePrivacyOnce({ scratch, proof, app: appPath })

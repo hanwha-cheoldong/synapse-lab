@@ -4,15 +4,15 @@ import type {
   WikiEditDocument,
   WikiWriteRequest,
   WikiWriteResult
-} from '../../shared/wiki/wiki-editing'
+} from '#shared/wiki/wiki-editing'
 import type {
   WikiBacklinks,
   WikiFileChangeApply,
   WikiFileChangePlan,
   WikiFileChangeRequest,
   WikiFileChangeResult
-} from '../../shared/wiki/wiki-file-change'
-import type { WikiDocumentView, WikiHomeView } from '../../shared/wiki/wiki-home'
+} from '#shared/wiki/wiki-file-change'
+import type { WikiDocumentView, WikiHomeView } from '#shared/wiki/wiki-home'
 import type { WikiIncludeChange, WikiSettingsView } from '../../shared/wiki/wiki-settings'
 
 export type WikiApi = {

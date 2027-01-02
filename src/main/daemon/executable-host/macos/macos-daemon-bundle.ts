@@ -9,10 +9,9 @@ import { DAEMON_V8_FLAGS } from '../../launch/daemon-launched-child-spawn'
 import { ensurePrivateDirAsync } from '../../endpoint/publication/daemon-private-file-modes'
 import { inspectMacProcessCodeIdentity } from './daemon-mac-code-identity'
 import { withMacBundlePublishLock } from './macos-bundle-publish-lock'
+import { MAC_TERMINAL_HOST_BUNDLE, MAC_TERMINAL_HOST_EXECUTABLE } from './macos-daemon-bundle-names'
+export { MAC_TERMINAL_HOST_BUNDLE, MAC_TERMINAL_HOST_EXECUTABLE }
 
-/** Both helpers share this name; only the Node one ships inside the app. */
-export const MAC_TERMINAL_HOST_BUNDLE = 'Synapse Lab Agents.app'
-export const MAC_TERMINAL_HOST_EXECUTABLE = 'Synapse Lab Agents'
 export const MAC_DAEMON_COPY_PREFIX = 'terminal-host-'
 
 export type MacDaemonRuntime = 'node' | 'bun-jit'
@@ -212,19 +211,22 @@ export async function publishMacDaemonCopy(
   await withMacBundlePublishLock(
     join(root, `${basename(copy.directory)}.lock`),
     signal,
-    async () => {
+    async (discard) => {
       if (await isCopyComplete(copy)) {
         return
       }
-      await rename(staging, copy.directory).catch(async (error: unknown) => {
-        if (await isCopyComplete(copy)) {
-          return
-        }
+      const moveIntoPlace = (): Promise<void> =>
+        rename(staging, copy.directory).catch(async (error: unknown) => {
+          if (!(await isCopyComplete(copy))) {
+            throw error
+          }
+        })
+      await moveIntoPlace().catch(async (error: unknown) => {
         if (signal.aborted) {
           throw error
         }
-        await rm(copy.directory, { recursive: true, force: true }).catch(() => {})
-        await rename(staging, copy.directory)
+        await discard(copy.directory).catch(() => {})
+        await moveIntoPlace()
       })
     }
   )

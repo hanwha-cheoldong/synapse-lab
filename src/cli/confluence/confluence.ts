@@ -128,8 +128,7 @@ function formatWrite(result: ConfluenceWriteResult): string {
 export const CONFLUENCE_HANDLERS: Record<string, CommandHandler> = {
   'confluence status': async (context) => {
     rejectSecretFlags(context.flags)
-    const response =
-      await context.client.call<ConfluenceDataCenterConnectionStatus>('confluence.status')
+    const response = await context.client.call('confluence.status')
     printResult(response, context.json, formatStatus)
   },
   'confluence spaces': async (context) => {
@@ -140,7 +139,7 @@ export const CONFLUENCE_HANDLERS: Record<string, CommandHandler> = {
     if (rawType !== undefined && rawType !== 'global' && rawType !== 'personal') {
       throw new RuntimeClientError('invalid_argument', '--type must be global or personal.')
     }
-    const response = await context.client.call<ConfluenceSpaceListResult>('confluence.spaces', {
+    const response = await context.client.call('confluence.spaces', {
       limit,
       start,
       type: rawType
@@ -160,7 +159,7 @@ export const CONFLUENCE_HANDLERS: Record<string, CommandHandler> = {
     }
     const limit = getOptionalPositiveIntegerFlag(context.flags, 'limit')
     const start = getOptionalNonNegativeInt(context.flags, 'start')
-    const response = await context.client.call<ConfluenceSearchResult>('confluence.search', {
+    const response = await context.client.call('confluence.search', {
       cql,
       query,
       spaceKey,
@@ -174,7 +173,7 @@ export const CONFLUENCE_HANDLERS: Record<string, CommandHandler> = {
     const pageId = getRequiredStringFlag(context.flags, 'id')
     const maxChars = getOptionalPositiveIntegerFlag(context.flags, 'max-chars')
     const includeStorage = context.flags.get('include-storage') === true
-    const response = await context.client.call<ConfluenceReadResult>('confluence.read', {
+    const response = await context.client.call('confluence.read', {
       pageId,
       maxChars,
       includeStorage: includeStorage || undefined
@@ -192,7 +191,7 @@ export const CONFLUENCE_HANDLERS: Record<string, CommandHandler> = {
       throw new RuntimeClientError('invalid_argument', '--format must be text or storage.')
     }
     const confirm = context.flags.get('confirm') === true
-    const response = await context.client.call<ConfluenceWriteResult>('confluence.create', {
+    const response = await context.client.call('confluence.create', {
       spaceKey,
       title,
       body,
@@ -214,7 +213,7 @@ export const CONFLUENCE_HANDLERS: Record<string, CommandHandler> = {
     const expectedVersion = getOptionalPositiveIntegerFlag(context.flags, 'expected-version')
     const minorEdit = context.flags.get('minor-edit') === true
     const confirm = context.flags.get('confirm') === true
-    const response = await context.client.call<ConfluenceWriteResult>('confluence.update', {
+    const response = await context.client.call('confluence.update', {
       pageId,
       title,
       body,

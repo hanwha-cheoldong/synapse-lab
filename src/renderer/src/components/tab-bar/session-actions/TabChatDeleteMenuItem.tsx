@@ -11,7 +11,7 @@ import {
   type OrcaChatDeleteTarget
 } from '@/lib/agent-session/chat-deletion/orca-chat-delete'
 import { createNonSecureContextUuid } from '../../../../../shared/identifiers/non-secure-context-uuid'
-import { isBotGroupMemberSession } from '../../../../../shared/bots/bot-group'
+import { isBotGroupMemberSession } from '../../../../../shared/bots/groups/bot-group'
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import type { AiVaultSession } from '../../../../../shared/ai-vault/contracts/ai-vault-types'
 import type { TerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-types'

@@ -4,8 +4,8 @@ import '@/lib/editor/monaco/monaco-setup'
 import { monacoTypographyOptions } from '@/lib/editor/appearance/editor-typography'
 import { useEditorTypography } from '@/lib/editor/appearance/use-editor-typography'
 import { useMonacoTheme } from '@/lib/editor/appearance/use-monaco-theme'
-import { splitByteOrderMark } from '../../../../../shared/text/byte-order-mark'
-import { restoreLineEndings } from '../../../../../shared/wiki/wiki-editing'
+import { splitByteOrderMark } from '#shared/text/byte-order-mark'
+import { restoreLineEndings } from '#shared/wiki/wiki-editing'
 import { setWikiContent } from './wiki-edit-session'
 
 /** Uncontrolled: the owner remounts it, by key, when the content is replaced. */

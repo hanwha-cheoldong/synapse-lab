@@ -4,7 +4,7 @@ import { Switch } from '@/components/ui/switch'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import type { Bot } from '../../../../../shared/bot-types'
 import type { BotContextBreakdown } from '../../../../../shared/bots/bot-context-breakdown'
-import type { BotGlobalSkillsView } from '../../../../../shared/bots/bot-skill-projects'
+import type { BotGlobalSkillsView } from '../../../../../shared/bots/skills/bot-skill-projects'
 
 export type BotSkillPolicyUpdate = {
   isolateUserSkills?: boolean

@@ -1,8 +1,4 @@
-import {
-  claimHostMallocTunables,
-  dropInheritedOrcaIdentityEnv,
-  withHostProcessBootstrap
-} from '../ipc/pty/host-env/host-process-bootstrap'
+import { bootstrapHostProcess } from '../pty/host-env/host-process-bootstrap'
 import { leaseAppImageGenerationForCurrentProcess } from '../cli/appimage/appimage-generation-lease'
 import { readCurrentProcessMacSystemResolverHealth } from '../network/macos-system-resolver-health'
 import { probeMacosLoginSessionAlive } from '../providers/shell-launch/macos/tcc-login-shell'
@@ -26,7 +22,11 @@ import { MacosLoginSessionDeathWatch } from './process-scopes/macos-login-sessio
 import { PROTOCOL_VERSION } from './protocol/daemon-protocol-version'
 import { uncaughtExceptionLogDetails } from './pty-subprocess/daemon-native-pty-exception'
 import { DaemonRelayServer } from './server/daemon-relay-server'
-import { errorMessage } from '../../shared/errors/error-message'
+import {
+  MAC_TERMINAL_HOST_BUNDLE,
+  MAC_TERMINAL_HOST_EXECUTABLE
+} from './executable-host/macos/macos-daemon-bundle-names'
+import { errorMessage } from '#shared/errors/error-message'
 
 function canHostProviderSpawn(): boolean {
   if (
@@ -36,14 +36,13 @@ function canHostProviderSpawn(): boolean {
   ) {
     return false
   }
-  return process.execPath.endsWith('/Orca Agents.app/Contents/MacOS/Orca Agents')
+  return process.execPath.endsWith(
+    `/${MAC_TERMINAL_HOST_BUNDLE}/Contents/MacOS/${MAC_TERMINAL_HOST_EXECUTABLE}`
+  )
 }
 
 export async function runRelayDaemonEntry(argv = process.argv.slice(2)): Promise<void> {
-  withHostProcessBootstrap('daemon-relay-entry', (host) => {
-    claimHostMallocTunables(host)
-    dropInheritedOrcaIdentityEnv(host)
-  })
+  bootstrapHostProcess('daemon-relay-entry')
   process.stderr.on('error', () => {})
   setDaemonProcessName()
 

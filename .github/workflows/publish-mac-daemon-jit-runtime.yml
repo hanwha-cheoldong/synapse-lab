@@ -90,8 +90,8 @@ jobs:
       contents: read
     env:
       TEAM_ID: 6CX3WHS9HZ
-      BUNDLE: ${{ github.workspace }}/.build/jit/Orca Agents.app
-      NODE_HELPER: ${{ github.workspace }}/.build/release/Orca.app/Contents/Helpers/Orca Agents.app
+      BUNDLE: ${{ github.workspace }}/.build/jit/Synapse Lab Agents.app
+      NODE_HELPER: ${{ github.workspace }}/.build/release/Orca.app/Contents/Helpers/Synapse Lab Agents.app
     steps:
       # The packaging scripts come from main, not from the tag, so an old tag cannot change what gets signed.
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -202,9 +202,9 @@ jobs:
           node -e 'const fs=require("node:fs");fs.writeFileSync(process.argv[2],require("node:zlib").zstdDecompressSync(fs.readFileSync(process.argv[1])))' \
             ".build/asset/orca-daemon-runtime-darwin-${{ matrix.arch }}.zst" .build/helper.tar
           tar -xf .build/helper.tar -C .build/unpacked
-          codesign --verify --strict -R '=notarized' ".build/unpacked/Orca Agents.app"
+          codesign --verify --strict -R '=notarized' ".build/unpacked/Synapse Lab Agents.app"
           node config/scripts/desktop-build/build-mac-daemon-jit-asset.mjs check \
-            --bundle ".build/unpacked/Orca Agents.app"
+            --bundle ".build/unpacked/Synapse Lab Agents.app"
       # `publish` takes only what passed here, so one bad architecture cannot hold back the other.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

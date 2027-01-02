@@ -1,15 +1,15 @@
 import { useMemo } from 'react'
 import type { BotRef } from '@/lib/bot-hosts'
-import type { BotChatTreeChat } from '../../../../shared/bots/bot-chat-tree'
+import type { BotChatTreeChat } from '../../../../shared/bots/chat-tree/bot-chat-tree'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
-import { botHomeOfSession, isOwnBotHome } from '../../../../shared/bots/bot-home-of'
+import { botHomeOfSession, isOwnBotHome } from '../../../../shared/bots/chats/bot-home-of'
 import type { Bot } from '../../../../shared/bot-types'
 import {
   botChatCompletion,
   botChatCompletions,
   type BotChatCompletion
 } from '../../../../shared/bots/bot-chat-completion'
-import { useBotChatItems, useBotItems } from './items/use-bot-items'
+import { useBotChatItems, useBotItems } from './items/list/use-bot-items'
 
 const NO_ENDED: ReadonlyMap<string, BotChatCompletion> = new Map()
 

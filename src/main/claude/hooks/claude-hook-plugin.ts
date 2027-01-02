@@ -82,7 +82,7 @@ function buildClaudeHookPluginHooks(
   return hooks
 }
 
-/** A Claude started with a config folder Orca never hooked loads these through its pane's shell function. */
+/** A Claude started with a config folder that has no Orca hooks loads these through its pane's shell function. */
 export function publishClaudeHookPlugin(
   service: { agent: AgentHookInstallStatus['agent']; settings: ClaudeCompatibleHookSettings },
   merged: NonNullable<HooksConfig['hooks']>,

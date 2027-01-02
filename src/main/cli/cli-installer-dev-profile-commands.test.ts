@@ -14,9 +14,11 @@ import {
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { prepareDevCliTerminalWrappers } from '../../../config/scripts/development/launch/dev-cli-terminal-wrapper.mjs'
 import { CliInstaller } from './cli-installer'
 import { ensureDevLauncher } from './launchers/cli-dev-launcher'
+
+const devCliWrapperModulePath =
+  '../../../config/scripts/development/launch/dev-cli-terminal-wrapper.mjs'
 
 let root: string
 let installed: string
@@ -95,6 +97,15 @@ describe.skipIf(process.platform === 'win32')('packaged CLI registration and dev
   })
 
   it('skips the checkout wrapper folder instead of refusing to register', async () => {
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: dynamic import of a relative JS module in test.
+    const { prepareDevCliTerminalWrappers } = (await import(devCliWrapperModulePath)) as {
+      prepareDevCliTerminalWrappers: (args: {
+        repoRoot: string
+        userDataPath: string
+        electronExecutable: string
+        platform: NodeJS.Platform
+      }) => { binDir: string }
+    }
     const { binDir } = prepareDevCliTerminalWrappers({
       repoRoot: join(root, 'repo'),
       userDataPath: join(root, 'wrapper-profile'),
